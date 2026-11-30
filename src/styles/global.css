@@ -2468,13 +2468,24 @@ textarea::-webkit-scrollbar-thumb:hover {
 .plan-hero__cta:focus-visible,
 .plan-hero__ghost:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
 
+/* Settings plans: three roomy cards per row, a short last row centred */
 .plan-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(14.5rem, 1fr));
-  gap: 1.25rem;
+  --plan-grid-gap: 1.5rem;
+  --plan-grid-columns: 3;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 2rem var(--plan-grid-gap); /* taller row gap leaves room for the ribbons */
   align-items: stretch;
   padding-top: 0.75rem; /* room for the ribbons */
 }
+.plan-grid > * {
+  flex: 0 0 calc((100% - (var(--plan-grid-columns) - 1) * var(--plan-grid-gap)) / var(--plan-grid-columns));
+  min-width: 0;
+}
+.plan-grid .plan-card { padding: 1.5rem 1.5rem 1.25rem; gap: 1rem; }
+@media (max-width: 1100px) { .plan-grid { --plan-grid-columns: 2; } }
+@media (max-width: 700px) { .plan-grid { --plan-grid-columns: 1; } }
 .plan-card {
   position: relative;
   display: flex;

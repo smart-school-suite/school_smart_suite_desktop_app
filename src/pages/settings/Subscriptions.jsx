@@ -431,8 +431,8 @@ function PageSkeleton() {
         ))}
       </div>
       <div className="plan-grid">
-        {[...Array(4)].map((_, index) => (
-          <RectangleSkeleton key={index} height="22rem" />
+        {[...Array(3)].map((_, index) => (
+          <RectangleSkeleton key={index} height="24rem" />
         ))}
       </div>
     </div>
