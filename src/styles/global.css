@@ -2470,8 +2470,8 @@ textarea::-webkit-scrollbar-thumb:hover {
 
 .plan-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr));
-  gap: 1rem;
+  grid-template-columns: repeat(auto-fit, minmax(14.5rem, 1fr));
+  gap: 1.25rem;
   align-items: stretch;
   padding-top: 0.75rem; /* room for the ribbons */
 }
@@ -2713,28 +2713,29 @@ textarea::-webkit-scrollbar-thumb:hover {
 .signup-plans__meta { font-size: 0.7rem; color: var(--iron-400); }
 .signup-plans__strong { color: var(--sp-strong); }
 .signup-plans__muted { color: var(--sp-muted); }
-.signup-plans__grid {
+.plan-grid--fixed {
   display: grid;
   grid-template-columns: repeat(var(--plan-columns, 4), minmax(0, 1fr));
   gap: 1.25rem;
   align-items: stretch;
   padding-top: 0.75rem; /* room for the ribbons */
 }
-@media (max-width: 1100px) { .signup-plans__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-@media (max-width: 640px) { .signup-plans__grid { grid-template-columns: 1fr; } }
-.signup-plans__card { animation: signup-plan-in 0.45s cubic-bezier(0.2, 0.7, 0.2, 1) both; animation-delay: calc(var(--plan-index, 0) * 60ms); }
-.signup-plans__card:not(.plan-card--recommended):hover { transform: translateY(-2px); }
-@keyframes signup-plan-in { from { opacity: 0; transform: translateY(10px); } }
-.signup-plans__card.plan-card--recommended { animation-name: signup-plan-in-featured; }
-@keyframes signup-plan-in-featured { from { opacity: 0; transform: translateY(6px); } to { transform: translateY(-4px); } }
+@media (max-width: 1100px) { .plan-grid--fixed { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 640px) { .plan-grid--fixed { grid-template-columns: 1fr; } }
+.plan-card--enter { animation: plan-card-in 0.45s cubic-bezier(0.2, 0.7, 0.2, 1) both; animation-delay: calc(var(--plan-index, 0) * 60ms); }
+.plan-card--enter:not(.plan-card--recommended):hover { transform: translateY(-2px); }
+@keyframes plan-card-in { from { opacity: 0; transform: translateY(10px); } }
+.plan-card--enter.plan-card--recommended { animation-name: plan-card-in-featured; }
+@keyframes plan-card-in-featured { from { opacity: 0; transform: translateY(6px); } to { transform: translateY(-4px); } }
 @media (prefers-reduced-motion: reduce) {
-  .signup-plans__card { animation: none; }
-  .signup-plans__card:not(.plan-card--recommended):hover { transform: none; }
+  .plan-card--enter { animation: none; }
+  .plan-card--enter:not(.plan-card--recommended):hover { transform: none; }
 }
-.signup-plans__cta { display: inline-flex; align-items: center; justify-content: center; gap: 0.35rem; }
-.signup-plans__cta-arrow { transition: transform 0.15s ease; }
-.signup-plans__cta:hover .signup-plans__cta-arrow { transform: translateX(2px); }
-.signup-plans__promises {
+.plan-card__cta--arrow { display: inline-flex; align-items: center; justify-content: center; gap: 0.35rem; min-width: 0; }
+.plan-card__cta-label { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; }
+.plan-card__cta-arrow { transition: transform 0.15s ease; }
+.plan-card__cta--arrow:hover .plan-card__cta-arrow { transform: translateX(2px); }
+.plan-promises {
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
@@ -2742,14 +2743,14 @@ textarea::-webkit-scrollbar-thumb:hover {
   margin: 2rem 0 0;
   padding: 0;
 }
-.signup-plans__promises li { display: flex; align-items: center; gap: 0.6rem; }
-.signup-plans__promise-icon {
+.plan-promises li { display: flex; align-items: center; gap: 0.6rem; }
+.plan-promises__icon {
   display: grid;
   place-items: center;
   width: 1.9rem;
   height: 1.9rem;
   border-radius: 0.6rem;
-  border: 1px solid var(--sp-line);
+  border: 1px solid var(--sp-line, var(--iron-200));
   color: var(--iron-600);
   flex-shrink: 0;
 }
@@ -2783,7 +2784,7 @@ textarea::-webkit-scrollbar-thumb:hover {
 .signup-plans--dark .plan-card__ribbon--popular { background: #2a2416; color: #f3d9a4; border-color: #4a3d20; }
 .signup-plans--dark .plan-card__link,
 .signup-plans--dark .plan-card__more { color: #777; }
-.signup-plans--dark .signup-plans__promise-icon { color: #aaa; }
+.signup-plans--dark .plan-promises__icon { color: #aaa; }
 
 .usage-meter { height: 0.5rem; border-radius: 999px; background: var(--iron-100); overflow: hidden; }
 .usage-meter__fill { display: block; height: 100%; border-radius: inherit; }

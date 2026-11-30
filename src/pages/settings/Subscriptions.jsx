@@ -1,6 +1,6 @@
 import { Badge, BADGE_CONTEXT } from "@/components/Renderer/badges";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
-import { BarChart3, CalendarClock, CircleAlert, Headset, Layers, ShieldCheck, Zap } from "lucide-react";
+import { ArrowRight, BarChart3, CalendarClock, Check, CircleAlert, Headset, Layers, ShieldCheck, Zap } from "lucide-react";
 import { useRef, useState } from "react";
 import { ModalButton } from "../../components/DataTableComponents/ActionComponent";
 import SectionCard from "../../components/Election/SectionCard";
@@ -303,13 +303,17 @@ function HeroActions({ recommendation, plan, currentPlan, subscription, focusKey
 
 function PlansPanel({ plans, currentPlan, subscription, renewalDue, focusKeys }) {
   return (
-    <div className="d-flex flex-column gap-4">
+    <div className="d-flex flex-column gap-2">
       <div className="plan-grid">
-        {plans.map((plan) => (
+        {plans.map((plan, index) => (
           <PlanCard
             key={plan.id}
             plan={plan}
+            maxFeatures={5}
             focusKeys={focusKeys}
+            className="plan-card--enter"
+            style={{ "--plan-index": index }}
+            gainsHeading={currentPlan ? `Everything in ${currentPlan.name}, plus` : undefined}
             cta={
               <PlanCta
                 plan={plan}
@@ -320,30 +324,32 @@ function PlansPanel({ plans, currentPlan, subscription, renewalDue, focusKeys })
               />
             }
             details={
-              <ModalButton action={{ modalContent: PlanDetailsDialog }} rowData={{ plan }} size="md">
-                <button type="button" className="plan-card__link">See all limits</button>
-              </ModalButton>
+              plan.features?.length > 0 && (
+                <ModalButton action={{ modalContent: PlanDetailsDialog }} rowData={{ plan }} size="md">
+                  <button type="button" className="plan-card__link">See all {plan.features.length} limits</button>
+                </ModalButton>
+              )
             }
           />
         ))}
       </div>
 
-      <div className="d-grid gap-3" style={{ gridTemplateColumns: "repeat(auto-fit, minmax(14rem, 1fr))" }}>
+      <ul className="plan-promises list-unstyled">
         {PLAN_PROMISES.map((promise) => {
           const PromiseIcon = PROMISE_ICONS[promise.icon];
           return (
-            <div key={promise.title} className="d-flex flex-row gap-3 align-items-start">
-              <div className="d-grid rounded-3 bg-primary-50 text-primary-600 flex-shrink-0" style={{ width: "2.25rem", height: "2.25rem", placeItems: "center" }}>
-                <PromiseIcon size={16} />
-              </div>
-              <div className="d-flex flex-column">
-                <span className="fw-semibold font-size-sm">{promise.title}</span>
-                <span className="font-size-xs text-iron-500" style={{ lineHeight: 1.5 }}>{promise.description}</span>
-              </div>
-            </div>
+            <li key={promise.title}>
+              <span className="plan-promises__icon" aria-hidden="true">
+                <PromiseIcon size={14} />
+              </span>
+              <span className="d-flex flex-column">
+                <span className="fw-semibold font-size-xs text-iron-900">{promise.title}</span>
+                <span className="text-iron-500" style={{ fontSize: "0.7rem" }}>{promise.description}</span>
+              </span>
+            </li>
           );
         })}
-      </div>
+      </ul>
     </div>
   );
 }
@@ -356,15 +362,17 @@ function PlanCta({ plan, currentPlan, subscription, renewalDue, focusKeys }) {
       rowData={{ mode, plan, currentPlan, subscription, focusKeys }}
       size="md"
     >
-      <button type="button" className={`plan-card__cta ${primary ? "plan-card__cta--primary" : ""}`}>
-        {label}
+      <button type="button" title={label} className={`plan-card__cta plan-card__cta--arrow ${primary ? "plan-card__cta--primary" : ""}`}>
+        <span className="plan-card__cta-label">{label}</span>
+        <ArrowRight size={14} className="plan-card__cta-arrow flex-shrink-0" aria-hidden="true" />
       </button>
     </ModalButton>
   );
 
   if (plan.action === "current") {
     return renewalDue ? open("renew", "Renew plan", true) : (
-      <button type="button" className="plan-card__cta" disabled>
+      <button type="button" className="plan-card__cta plan-card__cta--arrow" disabled>
+        <Check size={14} aria-hidden="true" />
         Your current plan
       </button>
     );
