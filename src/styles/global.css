@@ -2549,6 +2549,133 @@ textarea::-webkit-scrollbar-thumb:hover {
   text-underline-offset: 2px;
 }
 .plan-card__link:hover { color: var(--primary-color-600); }
+.plan-card__link:focus-visible,
+.plan-card__cta:focus-visible { outline: 2px solid var(--primary-color-400); outline-offset: 2px; }
+.plan-card__price { font-variant-numeric: tabular-nums; }
+/* hairline sheen across the top of the featured card */
+.plan-card--recommended::before {
+  content: "";
+  position: absolute;
+  inset: 0 1.25rem auto;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgb(255 255 255 / 90%), transparent);
+  pointer-events: none;
+}
+.plan-card__more { font-size: 0.7rem; color: var(--iron-400); padding-left: 1.6rem; }
+
+/* sign-up: choose a plan (pages/Signup/SubcriptionPlans.jsx) */
+.signup-plans {
+  --sp-bg: #fff;
+  --sp-strong: var(--iron-900);
+  --sp-muted: var(--iron-500);
+  --sp-line: var(--iron-200);
+  background:
+    radial-gradient(60rem 22rem at 50% -6rem, rgb(14 167 233 / 6%), transparent 70%),
+    var(--sp-bg);
+  color: var(--iron-800);
+  overflow-y: auto;
+}
+.signup-plans__logo { width: 2rem; height: 2rem; object-fit: contain; border-radius: 0.4rem; }
+.signup-plans__help,
+.signup-plans__back {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  border: none;
+  background: transparent;
+  padding: 0;
+  font-size: 0.78rem;
+  color: var(--sp-muted);
+  text-decoration: none;
+  transition: color 0.15s ease;
+}
+.signup-plans__help:hover,
+.signup-plans__back:hover { color: var(--primary-color-600); }
+.signup-plans__eyebrow {
+  padding: 0.2rem 0.65rem;
+  border-radius: 999px;
+  border: 1px solid var(--sp-line);
+  font-size: 0.68rem;
+  font-weight: 500;
+  color: var(--sp-muted);
+  letter-spacing: 0.01em;
+}
+.signup-plans__title { font-size: 1.45rem; font-weight: 700; color: var(--sp-strong); letter-spacing: var(--tracking-tighter); }
+.signup-plans__subtitle { font-size: 0.82rem; color: var(--sp-muted); max-width: 34rem; line-height: 1.5; }
+.signup-plans__meta { font-size: 0.7rem; color: var(--iron-400); }
+.signup-plans__strong { color: var(--sp-strong); }
+.signup-plans__muted { color: var(--sp-muted); }
+.signup-plans__grid {
+  display: grid;
+  grid-template-columns: repeat(var(--plan-columns, 4), minmax(0, 1fr));
+  gap: 1.25rem;
+  align-items: stretch;
+  padding-top: 0.75rem; /* room for the ribbons */
+}
+@media (max-width: 1100px) { .signup-plans__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 640px) { .signup-plans__grid { grid-template-columns: 1fr; } }
+.signup-plans__card { animation: signup-plan-in 0.45s cubic-bezier(0.2, 0.7, 0.2, 1) both; animation-delay: calc(var(--plan-index, 0) * 60ms); }
+.signup-plans__card:not(.plan-card--recommended):hover { transform: translateY(-2px); }
+@keyframes signup-plan-in { from { opacity: 0; transform: translateY(10px); } }
+.signup-plans__card.plan-card--recommended { animation-name: signup-plan-in-featured; }
+@keyframes signup-plan-in-featured { from { opacity: 0; transform: translateY(6px); } to { transform: translateY(-4px); } }
+@media (prefers-reduced-motion: reduce) {
+  .signup-plans__card { animation: none; }
+  .signup-plans__card:not(.plan-card--recommended):hover { transform: none; }
+}
+.signup-plans__cta { display: inline-flex; align-items: center; justify-content: center; gap: 0.35rem; }
+.signup-plans__cta-arrow { transition: transform 0.15s ease; }
+.signup-plans__cta:hover .signup-plans__cta-arrow { transform: translateX(2px); }
+.signup-plans__promises {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.75rem 2.5rem;
+  margin: 2rem 0 0;
+  padding: 0;
+}
+.signup-plans__promises li { display: flex; align-items: center; gap: 0.6rem; }
+.signup-plans__promise-icon {
+  display: grid;
+  place-items: center;
+  width: 1.9rem;
+  height: 1.9rem;
+  border-radius: 0.6rem;
+  border: 1px solid var(--sp-line);
+  color: var(--iron-600);
+  flex-shrink: 0;
+}
+
+.signup-plans--dark {
+  --sp-bg: #111;
+  --sp-strong: #ededed;
+  --sp-muted: #999;
+  --sp-line: #2a2a2a;
+  color: #bbb;
+}
+.signup-plans--dark .plan-card { background: #171717; border-color: #2a2a2a; }
+.signup-plans--dark .plan-card:hover { border-color: #3a3a3a; box-shadow: 0 8px 24px rgb(0 0 0 / 40%); }
+.signup-plans--dark .plan-card--recommended { border-color: var(--primary-color-500); box-shadow: 0 12px 32px rgb(14 167 233 / 14%); }
+.signup-plans--dark .plan-card--recommended::before { background: linear-gradient(90deg, transparent, rgb(255 255 255 / 25%), transparent); }
+.signup-plans--dark .plan-card__divider { border-top-color: #2a2a2a; }
+.signup-plans--dark .plan-card .fw-semibold,
+.signup-plans--dark .plan-card__price { color: #ededed; }
+.signup-plans--dark .plan-card .text-primary-700,
+.signup-plans--dark .plan-card .text-primary-600 { color: var(--primary-color-300) !important; }
+.signup-plans--dark .plan-card .text-fern-600 { color: #4ade80 !important; }
+.signup-plans--dark .plan-card .text-iron-900 { color: #ededed !important; }
+.signup-plans--dark .plan-card .text-iron-700 { color: #bbb !important; }
+.signup-plans--dark .plan-card .text-iron-500,
+.signup-plans--dark .plan-card .text-iron-400 { color: #888 !important; }
+.signup-plans--dark .plan-card .bg-fern-50 { background: rgb(34 197 94 / 12%) !important; }
+.signup-plans--dark .plan-card .bg-primary-100,
+.signup-plans--dark .plan-card .bg-primary-50 { background: rgb(14 167 233 / 16%) !important; }
+.signup-plans--dark .plan-card__cta:not(.plan-card__cta--primary) { background: #1f1f1f; border-color: #333; color: #ddd; }
+.signup-plans--dark .plan-card__cta:not(.plan-card__cta--primary):hover { background: #262626; border-color: #444; }
+.signup-plans--dark .plan-card__ribbon--popular { background: #2a2416; color: #f3d9a4; border-color: #4a3d20; }
+.signup-plans--dark .plan-card__link,
+.signup-plans--dark .plan-card__more { color: #777; }
+.signup-plans--dark .signup-plans__promise-icon { color: #aaa; }
 
 .usage-meter { height: 0.5rem; border-radius: 999px; background: var(--iron-100); overflow: hidden; }
 .usage-meter__fill { display: block; height: 100%; border-radius: inherit; }
