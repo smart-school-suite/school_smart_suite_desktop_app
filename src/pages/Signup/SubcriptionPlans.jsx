@@ -47,7 +47,7 @@ function SubcriptionPlan() {
         </div>
 
         {isLoading ? (
-          <div className="signup-plans__grid">
+          <div className="plan-grid--fixed">
             {[...Array(4)].map((_, index) => (
               <RectangleSkeleton key={index} height="24rem" speed={1} />
             ))}
@@ -59,13 +59,13 @@ function SubcriptionPlan() {
           />
         ) : (
           <>
-            <div className="signup-plans__grid" style={{ "--plan-columns": Math.min(plans.length, 4) || 1 }}>
+            <div className="plan-grid--fixed" style={{ "--plan-columns": Math.min(plans.length, 4) || 1 }}>
               {plans.map((plan, index) => (
                 <PlanCard
                   key={plan.id}
                   plan={plan}
                   maxFeatures={5}
-                  className="signup-plans__card"
+                  className="plan-card--enter"
                   style={{ "--plan-index": index }}
                   gainsHeading={plan.below_name ? `Everything in ${plan.below_name}, plus` : undefined}
                   cta={<PickPlan plan={plan} countryId={schoolCredentials?.country_id?.id} />}
@@ -86,12 +86,12 @@ function SubcriptionPlan() {
               ))}
             </div>
 
-            <ul className="signup-plans__promises list-unstyled">
+            <ul className="plan-promises list-unstyled">
               {SIGNUP_PROMISES.map((promise) => {
                 const PromiseIcon = PROMISE_ICONS[promise.icon];
                 return (
                   <li key={promise.title}>
-                    <span className="signup-plans__promise-icon" aria-hidden="true">
+                    <span className="plan-promises__icon" aria-hidden="true">
                       <PromiseIcon size={14} />
                     </span>
                     <span className="d-flex flex-column">
@@ -134,9 +134,9 @@ function PickPlan({ plan, countryId }) {
       }}
       size={"xl"}
     >
-      <button type="button" className={`plan-card__cta signup-plans__cta ${plan.is_featured ? "plan-card__cta--primary" : ""}`}>
-        Choose {plan.name}
-        <ArrowRight size={14} className="signup-plans__cta-arrow" aria-hidden="true" />
+      <button type="button" className={`plan-card__cta plan-card__cta--arrow ${plan.is_featured ? "plan-card__cta--primary" : ""}`}>
+        <span className="plan-card__cta-label">Choose {plan.name}</span>
+        <ArrowRight size={14} className="plan-card__cta-arrow flex-shrink-0" aria-hidden="true" />
       </button>
     </DrawerTrigger>
   );
