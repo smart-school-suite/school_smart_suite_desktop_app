@@ -2563,6 +2563,114 @@ textarea::-webkit-scrollbar-thumb:hover {
 }
 .plan-card__more { font-size: 0.7rem; color: var(--iron-400); padding-left: 1.6rem; }
 
+/* renew / upgrade dialog (ModalContent/Subscription/ChangePlanDialog.jsx) */
+.change-plan__summary {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 0.875rem;
+  padding: 0.95rem 1rem;
+  border: 1px solid var(--iron-200);
+  border-radius: 0.9rem;
+  background: linear-gradient(180deg, var(--iron-50), #fff 70%);
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 90%), 0 1px 2px rgb(0 0 0 / 3%);
+}
+.change-plan__tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  align-self: flex-start;
+  padding: 0.1rem 0.5rem;
+  border-radius: 999px;
+  font-size: 0.62rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  background: var(--fern-50);
+  color: var(--fern-700);
+  border: 1px solid var(--fern-100);
+}
+.change-plan__tag--upgrade { background: var(--primary-color-50); color: var(--primary-color-700); border-color: var(--primary-color-100); }
+.change-plan__price { font-size: 1.35rem; font-weight: 700; line-height: 1.1; letter-spacing: var(--tracking-tighter); font-variant-numeric: tabular-nums; color: var(--iron-900); white-space: nowrap; }
+.change-plan__label { font-size: 0.66rem; font-weight: 500; color: var(--iron-500); }
+.change-plan__timeline { display: flex; align-items: center; gap: 0.75rem; font-size: 0.78rem; padding-top: 0.75rem; border-top: 1px dashed var(--iron-200); }
+.change-plan__track { position: relative; flex: 1; display: grid; place-items: center; height: 1rem; }
+.change-plan__track::before {
+  content: "";
+  position: absolute;
+  inset: 50% 0 auto;
+  height: 2px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, var(--primary-color-200), var(--primary-color-500));
+}
+.change-plan__track::after {
+  content: "";
+  position: absolute;
+  right: -2px;
+  top: 50%;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  transform: translateY(-50%);
+  background: var(--primary-color-500);
+  box-shadow: 0 0 0 3px var(--primary-color-100);
+}
+.change-plan__track span { position: relative; padding: 0 0.45rem; background: #fff; border-radius: 999px; font-size: 0.62rem; color: var(--iron-500); border: 1px solid var(--iron-200); }
+.change-plan__step { display: inline-flex; align-items: center; gap: 0.45rem; font-size: 0.75rem; font-weight: 600; color: var(--iron-700); }
+.change-plan__step-dot {
+  display: inline-grid;
+  place-items: center;
+  width: 1rem;
+  height: 1rem;
+  border-radius: 50%;
+  font-size: 0.6rem;
+  background: var(--iron-100);
+  color: var(--iron-600);
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+.change-plan__step-dot--done { background: var(--primary-color-500); color: #fff; }
+.change-plan__methods { display: grid; grid-template-columns: repeat(auto-fill, minmax(10rem, 1fr)); gap: 0.5rem; }
+.change-plan__method {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  padding: 0.55rem 0.65rem;
+  border: 1px solid var(--iron-200);
+  border-radius: 0.75rem;
+  background: #fff;
+  cursor: pointer;
+  min-width: 0;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease, background-color 0.15s ease;
+}
+.change-plan__method:hover { border-color: var(--primary-color-200); }
+.change-plan__method:focus-within { outline: 2px solid var(--primary-color-400); outline-offset: 2px; }
+.change-plan__method--selected { border-color: var(--primary-color-500); background: var(--primary-color-50); box-shadow: 0 0 0 3px rgb(14 167 233 / 12%); }
+.change-plan__radio {
+  display: grid;
+  place-items: center;
+  width: 1rem;
+  height: 1rem;
+  border-radius: 50%;
+  border: 1.5px solid var(--iron-300);
+  color: #fff;
+  flex-shrink: 0;
+  transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+.change-plan__method--selected .change-plan__radio { border-color: var(--primary-color-500); background: var(--primary-color-500); }
+.change-plan__phone {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0 0.75rem;
+  border: 1px solid var(--iron-200);
+  border-radius: 0.75rem;
+  background: #fff;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+.change-plan__phone:focus-within { border-color: var(--primary-color-400); box-shadow: 0 0 0 3px rgb(14 167 233 / 12%); }
+.change-plan__phone input { flex: 1; min-width: 0; border: none; outline: none; background: transparent; padding: 0.55rem 0; font-variant-numeric: tabular-nums; letter-spacing: 0.02em; }
+.change-plan__total { display: flex; flex-direction: column; gap: 0.35rem; padding-top: 0.75rem; border-top: 1px dashed var(--iron-200); }
+
 /* sign-up: choose a plan (pages/Signup/SubcriptionPlans.jsx) */
 .signup-plans {
   --sp-bg: #fff;
