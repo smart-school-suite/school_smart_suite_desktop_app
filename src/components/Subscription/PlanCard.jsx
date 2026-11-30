@@ -6,8 +6,11 @@ import { formatLimit, formatMoney, planGains } from "../../utils/subscription/pl
  * first; the full list opens on demand (`details`).
  *
  *   <PlanCard plan={plan} cta={<button/>} details={<ModalButton/>} focusKeys={["school.courses"]} />
+ *
+ * `gainsHeading` replaces "What you gain" (sign-up: "Everything in Basic, plus");
+ * `style` lets a grid stagger the entrance (`--plan-index`).
  */
-export default function PlanCard({ plan, cta, details, maxFeatures = 4, focusKeys = [] }) {
+export default function PlanCard({ plan, cta, details, maxFeatures = 4, focusKeys = [], gainsHeading, className = "", style }) {
   const ribbon = plan.is_recommended
     ? { className: "plan-card__ribbon--recommended", icon: Sparkles, label: "Recommended for you" }
     : plan.is_current
@@ -18,11 +21,14 @@ export default function PlanCard({ plan, cta, details, maxFeatures = 4, focusKey
 
   const gains = planGains(plan, maxFeatures, focusKeys);
   const showsGains = gains.some((feature) => feature.change === "up");
+  const hiddenCount = Math.max(0, (plan.features?.length ?? 0) - gains.length);
+  const featured = plan.is_recommended || plan.is_featured;
   const RibbonIcon = ribbon?.icon;
 
   return (
     <article
-      className={`plan-card ${plan.is_recommended ? "plan-card--recommended" : ""} ${plan.is_current ? "plan-card--current" : ""}`}
+      className={`plan-card ${featured ? "plan-card--recommended" : ""} ${plan.is_current ? "plan-card--current" : ""} ${className}`}
+      style={style}
       aria-label={`${plan.name}${ribbon ? `, ${ribbon.label}` : ""}`}
     >
       {ribbon && (
@@ -58,7 +64,7 @@ export default function PlanCard({ plan, cta, details, maxFeatures = 4, focusKey
 
       <div className="d-flex flex-column gap-2">
         <span className="font-size-xs fw-semibold text-iron-700">
-          {showsGains ? "What you gain" : "Includes"}
+          {showsGains ? gainsHeading ?? "What you gain" : "Includes"}
         </span>
         <ul className="list-unstyled m-0 d-flex flex-column gap-2">
           {gains.map((feature) => (
@@ -80,6 +86,9 @@ export default function PlanCard({ plan, cta, details, maxFeatures = 4, focusKey
               )}
             </li>
           ))}
+          {hiddenCount > 0 && (
+            <li className="plan-card__more">+ {hiddenCount} more {hiddenCount === 1 ? "limit" : "limits"} included</li>
+          )}
         </ul>
       </div>
 

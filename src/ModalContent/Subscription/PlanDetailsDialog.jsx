@@ -1,19 +1,23 @@
 import { ArrowDown, Check, CircleX, Minus, TrendingUp } from "lucide-react";
 import { formatLimit, formatMoney } from "../../utils/subscription/planDisplay";
 
-const CHANGE = {
-  up: { icon: TrendingUp, className: "text-primary-600", label: "More than your plan" },
-  same: { icon: Check, className: "text-fern-500", label: "Same as your plan" },
-  down: { icon: ArrowDown, className: "text-iron-400", label: "Less than your plan" },
-};
+const changeLook = (baseline) => ({
+  up: { icon: TrendingUp, className: "text-primary-600", label: `More than ${baseline}` },
+  same: { icon: Check, className: "text-fern-500", label: `Same as ${baseline}` },
+  down: { icon: ArrowDown, className: "text-iron-400", label: `Less than ${baseline}` },
+  included: { icon: Check, className: "text-fern-500", label: "Included" },
+});
 
 /**
  * Every limit of one plan, compared with the current plan.
  *
  *   <ModalButton action={{ modalContent: PlanDetailsDialog }} rowData={{ plan }} />
+ *
+ * `rowData.baseline` names what the plan is compared with (default "your plan").
  */
 export default function PlanDetailsDialog({ handleClose, rowData }) {
-  const { plan } = rowData ?? {};
+  const { plan, baseline = "your plan" } = rowData ?? {};
+  const CHANGE = changeLook(baseline);
   return (
     <div className="w-100 d-flex flex-column font-size-sm">
       <div className="border-bottom rounded-top-4 px-3 py-2 d-flex flex-row align-items-center justify-content-between bg-iron-50">
@@ -35,7 +39,8 @@ export default function PlanDetailsDialog({ handleClose, rowData }) {
         {plan?.description && <p className="m-0 text-iron-600" style={{ lineHeight: 1.6 }}>{plan.description}</p>}
         <ul className="list-unstyled m-0 d-flex flex-column">
           {(plan?.features ?? []).map((feature) => {
-            const change = CHANGE[feature.change];
+            const available = feature.limit_type === "boolean" ? feature.value : true;
+            const change = CHANGE[feature.change ?? (available ? "included" : "")];
             const ChangeIcon = change?.icon ?? Minus;
             return (
               <li key={feature.key} className="d-flex flex-row align-items-center gap-3 py-2 border-bottom">
@@ -47,7 +52,7 @@ export default function PlanDetailsDialog({ handleClose, rowData }) {
                 <div className="d-flex flex-column align-items-end flex-shrink-0">
                   <span className="fw-semibold">{formatLimit(feature)}</span>
                   {feature.change === "up" && feature.multiplier > 1 && (
-                    <span className="text-primary-600" style={{ fontSize: "0.68rem" }}>{feature.multiplier}× your plan</span>
+                    <span className="text-primary-600" style={{ fontSize: "0.68rem" }}>{feature.multiplier}× {baseline}</span>
                   )}
                 </div>
               </li>
