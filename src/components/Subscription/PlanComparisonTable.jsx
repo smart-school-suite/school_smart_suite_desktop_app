@@ -1,7 +1,9 @@
+import { Check, Minus } from "lucide-react";
 import { formatLimit, formatMoney } from "../../utils/subscription/planDisplay";
 
 /**
- * Every feature limit side by side, the recommended plan's column tinted.
+ * Every feature limit side by side. The current plan's column sits on grey,
+ * the recommended one is outlined.
  *
  *   <PlanComparisonTable plans={insights.plans} />
  */
@@ -18,27 +20,23 @@ export default function PlanComparisonTable({ plans = [] }) {
   );
 
   const columnClass = (plan) =>
-    plan.is_recommended ? "plan-compare__col--recommended" : plan.is_current ? "plan-compare__col--current" : "";
+    plan.is_current ? "bl-compare__col--current" : plan.is_recommended ? "bl-compare__col--recommended" : "";
 
   return (
-    <div className="scroll-bar-sm over-flow-x-auto">
-      <table className="plan-compare">
+    <div className="bl-panel bl-table-wrap scroll-bar-sm">
+      <table className="bl-table bl-compare">
         <caption className="visually-hidden">Feature limits by plan</caption>
         <thead>
           <tr>
-            <th scope="col" className="text-iron-500 fw-medium">Feature</th>
+            <th scope="col" style={{ minWidth: "12rem" }}>Feature</th>
             {plans.map((plan) => (
-              <th key={plan.id} scope="col" className={columnClass(plan)}>
-                <div className="d-flex flex-column align-items-center">
-                  <span>{plan.name}</span>
-                  <span className="fw-normal text-iron-500" style={{ fontSize: "0.68rem" }}>
-                    {formatMoney(plan.price, plan.currency)}
+              <th key={plan.id} scope="col" className={columnClass(plan)} style={{ minWidth: "8.5rem" }}>
+                <div className="bl-compare__plan">
+                  <strong>{plan.name}</strong>
+                  <span className="bl-num">{formatMoney(plan.price, plan.currency)} / yr</span>
+                  <span style={{ minHeight: "1rem", color: "var(--iron-700)", fontWeight: 500 }}>
+                    {plan.is_current ? "Current" : plan.is_recommended ? "Recommended" : ""}
                   </span>
-                  {(plan.is_recommended || plan.is_current) && (
-                    <span className="fw-semibold" style={{ fontSize: "0.62rem" }}>
-                      {plan.is_recommended ? "Recommended" : "Current"}
-                    </span>
-                  )}
                 </div>
               </th>
             ))}
@@ -47,14 +45,14 @@ export default function PlanComparisonTable({ plans = [] }) {
         <tbody>
           {features.map((feature) => (
             <tr key={feature.key}>
-              <th scope="row" className="fw-normal text-iron-700" title={feature.description}>
+              <th scope="row" className="fw-normal" title={feature.description} style={{ color: "var(--iron-700)" }}>
                 {feature.name}
               </th>
               {plans.map((plan) => {
                 const cell = plan.features.find((f) => f.key === feature.key);
                 return (
                   <td key={plan.id} className={columnClass(plan)}>
-                    {formatLimit(cell)}
+                    <Cell feature={cell} />
                   </td>
                 );
               })}
@@ -64,4 +62,16 @@ export default function PlanComparisonTable({ plans = [] }) {
       </table>
     </div>
   );
+}
+
+function Cell({ feature }) {
+  if (!feature) return <Minus size={14} style={{ color: "var(--iron-400)" }} aria-label="Not available" />;
+  if (feature.limit_type === "boolean") {
+    return feature.value ? (
+      <Check size={14} strokeWidth={2.5} style={{ color: "var(--iron-700)" }} aria-label="Included" />
+    ) : (
+      <Minus size={14} style={{ color: "var(--iron-400)" }} aria-label="Not included" />
+    );
+  }
+  return formatLimit(feature);
 }

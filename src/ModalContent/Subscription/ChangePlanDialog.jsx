@@ -5,6 +5,7 @@ import RectangleSkeleton from "../../components/SkeletonPageLoader/RectangularSk
 import { useFormError } from "../../hooks/form/useFormError";
 import { useGetPaymentMethod } from "../../hooks/paymentMethod/useGetPaymentMethod";
 import { useRenewPlan, useUpgradePlan } from "../../hooks/subscription/useChangePlan";
+import "../../styles/billing.css";
 import { formatDate, formatLimit, formatMoney, planGains } from "../../utils/subscription/planDisplay";
 
 /**
@@ -63,12 +64,13 @@ export default function ChangePlanDialog({ handleClose, rowData }) {
       error={formError}
       errorRef={errorBannerRef}
       onDismissError={clearFormError}
+      tone="neutral"
     >
-      <section className="change-plan__summary" aria-label="Plan summary">
+      <section className="change-plan change-plan__summary" aria-label="Plan summary">
         <div className="d-flex flex-row align-items-start justify-content-between gap-3">
           <div className="d-flex flex-column gap-1" style={{ minWidth: 0 }}>
-            <span className={`change-plan__tag ${isRenew ? "" : "change-plan__tag--upgrade"}`}>
-              {isRenew ? <RefreshCw size={10} aria-hidden="true" /> : <Sparkles size={10} aria-hidden="true" />}
+            <span className="change-plan__label d-inline-flex align-items-center gap-1">
+              {isRenew ? <RefreshCw size={12} aria-hidden="true" /> : <Sparkles size={12} aria-hidden="true" />}
               {isRenew ? "Renewal" : "Upgrade"}
             </span>
             <div className="d-flex flex-row align-items-center gap-2" style={{ minWidth: 0 }}>
@@ -78,16 +80,16 @@ export default function ChangePlanDialog({ handleClose, rowData }) {
                   <ArrowRight size={13} className="text-iron-400 flex-shrink-0" aria-hidden="true" />
                 </>
               )}
-              <span className="fw-semibold text-iron-900 text-truncate" style={{ fontSize: "0.95rem" }}>{plan?.name}</span>
-              {plan?.max_plan && <Crown size={13} className="text-old-lace-500 flex-shrink-0" aria-label="Top plan" />}
+              <span className="fw-semibold text-iron-800 text-truncate" style={{ fontSize: "0.875rem" }}>{plan?.name}</span>
+              {plan?.max_plan && <Crown size={13} className="text-iron-500 flex-shrink-0" aria-label="Top plan" />}
             </div>
           </div>
           <div className="d-flex flex-column align-items-end flex-shrink-0">
-            <span className="change-plan__price">
+            <span className="bl-price">
               {formatMoney(plan?.price)}
-              <span className="font-size-xs fw-medium text-iron-500 ms-1">{plan?.currency} / year</span>
+              <small>{plan?.currency} / year</small>
             </span>
-            <span className="text-iron-400" style={{ fontSize: "0.68rem" }}>
+            <span className="text-iron-500" style={{ fontSize: "0.75rem" }}>
               About {formatMoney(Math.round((Number(plan?.price) || 0) / 12), plan?.currency)} a month
             </span>
           </div>
@@ -103,7 +105,7 @@ export default function ChangePlanDialog({ handleClose, rowData }) {
           </span>
           <div className="d-flex flex-column align-items-end">
             <span className="change-plan__label">Covered until</span>
-            <span className="fw-semibold text-iron-900">{period.end}</span>
+            <span className="fw-semibold text-iron-800">{period.end}</span>
           </div>
         </div>
 
@@ -113,18 +115,12 @@ export default function ChangePlanDialog({ handleClose, rowData }) {
             <ul className="list-unstyled m-0 d-flex flex-column gap-2">
               {(isRenew ? keeps : gains).map((feature) => (
                 <li key={feature.key} className="d-flex flex-row align-items-center gap-2 font-size-xs" style={{ minWidth: 0 }}>
-                  <span
-                    className={`d-grid rounded-circle flex-shrink-0 ${isRenew ? "bg-fern-50 text-fern-600" : "bg-primary-100 text-primary-600"}`}
-                    style={{ width: "1.1rem", height: "1.1rem", placeItems: "center" }}
-                    aria-hidden="true"
-                  >
-                    <Check size={10} strokeWidth={3} />
-                  </span>
+                  <Check size={14} strokeWidth={2.5} className="text-iron-600 flex-shrink-0" aria-hidden="true" />
                   <span className="text-truncate text-iron-700">
-                    <span className="fw-semibold text-iron-900">{formatLimit(feature)}</span> {feature.name}
+                    <span className="fw-semibold text-iron-800">{formatLimit(feature)}</span> {feature.name}
                   </span>
                   {!isRenew && feature.multiplier > 1 && (
-                    <span className="ms-auto flex-shrink-0 rounded-pill px-2 bg-primary-50 text-primary-700 fw-semibold" style={{ fontSize: "0.65rem" }}>
+                    <span className="ms-auto flex-shrink-0 text-iron-500 fw-medium" style={{ fontSize: "0.75rem" }}>
                       {feature.multiplier}×
                     </span>
                   )}
@@ -209,10 +205,10 @@ export default function ChangePlanDialog({ handleClose, rowData }) {
           <span>{formatMoney(plan?.price, plan?.currency)}</span>
         </div>
         <div className="d-flex flex-row justify-content-between align-items-baseline">
-          <span className="fw-semibold text-iron-900">Total due today</span>
-          <span className="change-plan__price" style={{ fontSize: "1.05rem" }}>{formatMoney(plan?.price, plan?.currency)}</span>
+          <span className="fw-semibold text-iron-800">Total due today</span>
+          <span className="bl-price" style={{ fontSize: "1rem", lineHeight: "1.5rem" }}>{formatMoney(plan?.price, plan?.currency)}</span>
         </div>
-        <span className="d-flex flex-row align-items-center gap-1 text-iron-400" style={{ fontSize: "0.68rem" }}>
+        <span className="d-flex flex-row align-items-center gap-1 text-iron-500" style={{ fontSize: "0.75rem" }}>
           <Lock size={11} aria-hidden="true" />
           {isRenew
             ? "Approve the request on your phone to finish. Nothing changes in your school."

@@ -1,11 +1,11 @@
 import { ArrowDown, Check, CircleX, Minus, TrendingUp } from "lucide-react";
 import { formatLimit, formatMoney } from "../../utils/subscription/planDisplay";
 
-const changeLook = (baseline) => ({
-  up: { icon: TrendingUp, className: "text-primary-600", label: `More than ${baseline}` },
-  same: { icon: Check, className: "text-fern-500", label: `Same as ${baseline}` },
+const changeLook = (baseline, monochrome) => ({
+  up: { icon: TrendingUp, className: monochrome ? "text-iron-800" : "text-primary-600", label: `More than ${baseline}` },
+  same: { icon: Check, className: monochrome ? "text-iron-500" : "text-fern-500", label: `Same as ${baseline}` },
   down: { icon: ArrowDown, className: "text-iron-400", label: `Less than ${baseline}` },
-  included: { icon: Check, className: "text-fern-500", label: "Included" },
+  included: { icon: Check, className: monochrome ? "text-iron-600" : "text-fern-500", label: "Included" },
 });
 
 /**
@@ -13,11 +13,12 @@ const changeLook = (baseline) => ({
  *
  *   <ModalButton action={{ modalContent: PlanDetailsDialog }} rowData={{ plan }} />
  *
- * `rowData.baseline` names what the plan is compared with (default "your plan").
+ * `rowData.baseline` names what the plan is compared with (default "your plan");
+ * `rowData.monochrome` keeps it to the Iron greys (Settings → Subscription & Billing).
  */
 export default function PlanDetailsDialog({ handleClose, rowData }) {
-  const { plan, baseline = "your plan" } = rowData ?? {};
-  const CHANGE = changeLook(baseline);
+  const { plan, baseline = "your plan", monochrome = false } = rowData ?? {};
+  const CHANGE = changeLook(baseline, monochrome);
   return (
     <div className="w-100 d-flex flex-column font-size-sm">
       <div className="border-bottom rounded-top-4 px-3 py-2 d-flex flex-row align-items-center justify-content-between bg-iron-50">
@@ -52,7 +53,7 @@ export default function PlanDetailsDialog({ handleClose, rowData }) {
                 <div className="d-flex flex-column align-items-end flex-shrink-0">
                   <span className="fw-semibold">{formatLimit(feature)}</span>
                   {feature.change === "up" && feature.multiplier > 1 && (
-                    <span className="text-primary-600" style={{ fontSize: "0.68rem" }}>{feature.multiplier}× {baseline}</span>
+                    <span className={monochrome ? "text-iron-500" : "text-primary-600"} style={{ fontSize: "0.68rem" }}>{feature.multiplier}× {baseline}</span>
                   )}
                 </div>
               </li>
