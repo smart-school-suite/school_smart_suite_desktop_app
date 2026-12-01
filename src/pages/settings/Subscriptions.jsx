@@ -1,25 +1,18 @@
-import { Badge, BADGE_CONTEXT } from "@/components/Renderer/badges";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
-import { ArrowRight, BarChart3, CalendarClock, Check, CircleAlert, Headset, Layers, ShieldCheck, Zap } from "lucide-react";
+import { BarChart3, CalendarClock, Gauge, Headset, Layers, ShieldCheck, Zap } from "lucide-react";
 import { useRef, useState } from "react";
 import { ModalButton } from "../../components/DataTableComponents/ActionComponent";
-import SectionCard from "../../components/Election/SectionCard";
-import StatTile from "../../components/Election/StatTile";
 import RectangleSkeleton from "../../components/SkeletonPageLoader/RectangularSkeleton";
-import PlanCard from "../../components/Subscription/PlanCard";
+import BillingPlanCard from "../../components/Subscription/BillingPlanCard";
 import PlanComparisonTable from "../../components/Subscription/PlanComparisonTable";
-import RecommendationHero from "../../components/Subscription/RecommendationHero";
-import UsageCard from "../../components/Subscription/UsageCard";
+import RecommendationPanel from "../../components/Subscription/RecommendationPanel";
+import UsageTable from "../../components/Subscription/UsageTable";
 import EmptyState from "../../components/errors/EmptyState";
 import { useGetPlanInsights } from "../../hooks/subscription/useGetPlanInsights";
 import ChangePlanDialog from "../../ModalContent/Subscription/ChangePlanDialog";
 import PlanDetailsDialog from "../../ModalContent/Subscription/PlanDetailsDialog";
-import {
-  PLAN_PROMISES,
-  SALES_CONTACT_URL,
-  formatDate,
-  formatMoney,
-} from "../../utils/subscription/planDisplay";
+import "../../styles/billing.css";
+import { PLAN_PROMISES, SALES_CONTACT_URL, formatDate, formatMoney } from "../../utils/subscription/planDisplay";
 
 const TABS = [
   { id: "plans", label: "Plans" },
@@ -28,6 +21,13 @@ const TABS = [
 ];
 
 const PROMISE_ICONS = { zap: Zap, shield: ShieldCheck, chart: BarChart3 };
+
+const SUBSCRIPTION_STATUS = {
+  active: { label: "Active", tone: "" },
+  expired: { label: "Expired", tone: "alert" },
+  cancelled: { label: "Cancelled", tone: "muted" },
+  pending: { label: "Pending", tone: "muted" },
+};
 
 function Subscriptions() {
   const { data: insights, isLoading, error, refetch } = useGetPlanInsights();
@@ -40,9 +40,9 @@ function Subscriptions() {
   };
 
   return (
-    <div className="h-100 d-flex flex-column">
-      <div className="flex-grow-1 scroll-bar-sm over-flow-y-auto over-flow-x-hidden pe-1" style={{ minHeight: 0 }}>
-        <div className="d-flex flex-column gap-4 pb-4 pt-1">
+    <div className="billing h-100 d-flex flex-column">
+      <div className="flex-grow-1 scroll-bar-sm over-flow-y-auto over-flow-x-hidden" style={{ minHeight: 0 }}>
+        <div className="d-flex flex-column gap-4 px-1 pt-2 pb-5">
           <PageHeader subscription={insights?.subscription} />
 
           {isLoading ? (
@@ -55,7 +55,7 @@ function Subscriptions() {
               title={error?.response?.data?.errors?.title ?? "We couldn't load your plans"}
               description={error?.response?.data?.errors?.description ?? "Check your connection and try again."}
               actions={
-                <button type="button" className="border-none rounded-3 primary-background text-white font-size-sm px-3 py-2" onClick={() => refetch()}>
+                <button type="button" className="bl-btn bl-btn--primary" onClick={() => refetch()}>
                   Try again
                 </button>
               }
@@ -79,23 +79,25 @@ function Subscriptions() {
 export default Subscriptions;
 
 function PageHeader({ subscription }) {
+  const status = SUBSCRIPTION_STATUS[subscription?.status] ?? (subscription?.status ? { label: subscription.status, tone: "muted" } : null);
   return (
-    <div className="d-flex flex-row flex-wrap align-items-end justify-content-between gap-2">
-      <div className="d-flex flex-column">
-        <span className="fw-semibold">Subscription & Billing</span>
-        <span className="font-size-sm text-iron-500">
-          The right plan keeps your school running at full speed. Here's what fits you best.
-        </span>
+    <header className="bl-header">
+      <div className="d-flex flex-column gap-1">
+        <h1 className="bl-title">Subscription & Billing</h1>
+        <span className="bl-muted">Your plan, how your school uses it, and the plans that fit as you grow.</span>
       </div>
       {subscription && (
-        <div className="d-flex flex-row align-items-center gap-2 font-size-xs text-iron-500">
-          {subscription?.status && <Badge status={subscription.status} context={BADGE_CONTEXT.SUBSCRIPTION} />}
+        <div className="bl-header__plan">
+          {status && (
+            <span className={`bl-status ${status.tone ? `bl-status--${status.tone}` : ""} text-capitalize`}>{status.label}</span>
+          )}
+          <span className="bl-header__sep" aria-hidden="true" />
           <span>
-            {subscription.plan?.name} · renews {formatDate(subscription.end_date)}
+            <strong>{subscription.plan?.name}</strong> · renews {formatDate(subscription.end_date)}
           </span>
         </div>
       )}
-    </div>
+    </header>
   );
 }
 
@@ -110,11 +112,13 @@ function Content({ insights, tab, setTab, showTab, plansRef }) {
 
   return (
     <>
-      <RecommendationHero
+      {subscription && <Overview subscription={subscription} summary={summary} renewalDue={renewalDue} />}
+
+      <RecommendationPanel
         recommendation={recommendation}
         subscription={subscription}
         actions={
-          <HeroActions
+          <RecommendationActions
             recommendation={recommendation}
             plan={planById(recommendation?.plan_id)}
             currentPlan={currentPlan}
@@ -125,63 +129,28 @@ function Content({ insights, tab, setTab, showTab, plansRef }) {
         }
       />
 
-      {subscription && (
-        <div className="d-grid gap-3" style={{ gridTemplateColumns: "repeat(auto-fit, minmax(13rem, 1fr))" }}>
-          <StatTile
-            icon={Layers}
-            label="Current plan"
-            value={subscription.plan?.name}
-            hint={`${formatMoney(subscription.plan?.price, subscription.plan?.currency)} / year`}
-          />
-          <StatTile
-            icon={CalendarClock}
-            tone={renewalDue ? "warning" : "neutral"}
-            label="Renews on"
-            value={formatDate(subscription.end_date)}
-            hint={subscription.days_left !== null ? `${subscription.days_left} days left` : undefined}
-          />
-          <StatTile
-            icon={CircleAlert}
-            tone={summary?.at_risk ? "warning" : "success"}
-            label="Features near their limit"
-            value={summary?.at_risk ?? 0}
-            suffix={`of ${summary?.features ?? 0}`}
-            hint={summary?.at_risk ? "See Usage & limits" : "Everything has room to grow"}
-          />
-          <StatTile
-            icon={BarChart3}
-            tone="primary"
-            label="Busiest feature"
-            value={summary?.busiest ? `${summary.busiest.percent}%` : "—"}
-            hint={summary?.busiest?.name}
-          />
-        </div>
-      )}
-
-      <section ref={plansRef} className="d-flex flex-column gap-3" aria-labelledby="plans-title" style={{ scrollMarginTop: "0.5rem" }}>
-        <div className="d-flex flex-row flex-wrap align-items-end justify-content-between gap-2">
-          <div className="d-flex flex-column">
-            <span id="plans-title" className="fw-semibold">Find the plan that fits your school</span>
-            <span className="font-size-xs text-iron-500">
+      <section ref={plansRef} className="bl-section" aria-labelledby="bl-plans-title" style={{ scrollMarginTop: "0.5rem" }}>
+        <div className="bl-section__head">
+          <div className="d-flex flex-column gap-1">
+            <h2 id="bl-plans-title" className="bl-heading">Plans</h2>
+            <span className="bl-muted">
               Every plan includes the full Smart School Suite. Higher plans raise the limits you use the most.
             </span>
           </div>
-          <div className="subscription-tabs" role="tablist" aria-label="Plan views">
+          <div className="bl-tabs" role="tablist" aria-label="Plan views">
             {TABS.map((item) => (
               <button
                 key={item.id}
                 type="button"
                 role="tab"
-                id={`subscription-tab-${item.id}`}
+                id={`bl-tab-${item.id}`}
                 aria-selected={tab === item.id}
-                aria-controls={`subscription-panel-${item.id}`}
+                aria-controls={`bl-panel-${item.id}`}
                 onClick={() => setTab(item.id)}
               >
                 {item.label}
                 {item.id === "usage" && summary?.at_risk > 0 && (
-                  <span className="ms-1 rounded-pill px-1 bg-old-lace-100 text-old-lace-700 fw-semibold" style={{ fontSize: "0.62rem" }}>
-                    {summary.at_risk}
-                  </span>
+                  <span className="bl-tabs__count" aria-label={`${summary.at_risk} near their limit`}>{summary.at_risk}</span>
                 )}
               </button>
             ))}
@@ -192,12 +161,12 @@ function Content({ insights, tab, setTab, showTab, plansRef }) {
           <motion.div
             key={tab}
             role="tabpanel"
-            id={`subscription-panel-${tab}`}
-            aria-labelledby={`subscription-tab-${tab}`}
-            initial={reduceMotion ? false : { opacity: 0, y: 6 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={reduceMotion ? undefined : { opacity: 0, y: -4 }}
-            transition={{ duration: 0.2 }}
+            id={`bl-panel-${tab}`}
+            aria-labelledby={`bl-tab-${tab}`}
+            initial={reduceMotion ? false : { opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={reduceMotion ? undefined : { opacity: 0 }}
+            transition={{ duration: 0.15 }}
           >
             {tab === "plans" && (
               <PlansPanel
@@ -208,31 +177,23 @@ function Content({ insights, tab, setTab, showTab, plansRef }) {
                 focusKeys={focusKeys}
               />
             )}
-            {tab === "usage" && <UsagePanel usage={usage} plans={plans} currentPlan={currentPlan} />}
-            {tab === "compare" && (
-              <SectionCard
-                title="Compare every limit"
-                description="Hover a feature to see what it covers."
-                bodyClassName="pt-2"
-              >
-                <PlanComparisonTable plans={plans} />
-              </SectionCard>
-            )}
+            {tab === "usage" && <UsagePanel usage={usage} summary={summary} plans={plans} currentPlan={currentPlan} />}
+            {tab === "compare" && <PlanComparisonTable plans={plans} />}
           </motion.div>
         </AnimatePresence>
       </section>
 
-      <div className="d-flex flex-row flex-wrap align-items-center justify-content-between gap-3 border rounded-4 bg-white p-3">
+      <div className="bl-panel bl-sales">
         <div className="d-flex flex-row align-items-center gap-3" style={{ minWidth: 0 }}>
-          <div className="d-grid rounded-3 bg-iron-100 text-iron-700 flex-shrink-0" style={{ width: "2.5rem", height: "2.5rem", placeItems: "center" }}>
-            <Headset size={18} />
-          </div>
+          <span className="bl-icon" aria-hidden="true">
+            <Headset size={16} />
+          </span>
           <div className="d-flex flex-column" style={{ minWidth: 0 }}>
-            <span className="fw-semibold font-size-sm">Need custom limits or several campuses?</span>
-            <span className="font-size-xs text-iron-500">Our team builds plans for large institutions and school groups.</span>
+            <span className="bl-card-title">Need custom limits or several campuses?</span>
+            <span className="bl-meta">Our team builds plans for large institutions and school groups.</span>
           </div>
         </div>
-        <a href={SALES_CONTACT_URL} className="border rounded-3 px-3 py-2 font-size-sm text-iron-800 text-decoration-none fw-medium">
+        <a href={SALES_CONTACT_URL} className="bl-btn">
           Talk to sales
         </a>
       </div>
@@ -240,62 +201,111 @@ function Content({ insights, tab, setTab, showTab, plansRef }) {
   );
 }
 
-function HeroActions({ recommendation, plan, currentPlan, subscription, focusKeys, showTab }) {
-  if (!recommendation) return null;
-  const changePlan = (mode, target) => (
+function Overview({ subscription, summary, renewalDue }) {
+  const cells = [
+    {
+      icon: Layers,
+      label: "Current plan",
+      value: subscription.plan?.name ?? "—",
+      hint: `${formatMoney(subscription.plan?.price, subscription.plan?.currency)} / year`,
+    },
+    {
+      icon: CalendarClock,
+      label: renewalDue ? "Renewal due" : "Renews on",
+      value: formatDate(subscription.end_date),
+      hint: subscription.days_left !== null && subscription.days_left !== undefined ? `${subscription.days_left} days left` : undefined,
+    },
+    {
+      icon: Gauge,
+      label: "Near their limit",
+      value: summary?.at_risk ?? 0,
+      suffix: `of ${summary?.features ?? 0} features`,
+      hint: summary?.at_risk ? "See Usage & limits" : "Everything has room to grow",
+    },
+    {
+      icon: BarChart3,
+      label: "Busiest feature",
+      value: summary?.busiest ? `${summary.busiest.percent}%` : "—",
+      hint: summary?.busiest?.name,
+    },
+  ];
+
+  return (
+    <div className="bl-panel bl-overview" role="list" aria-label="Subscription overview">
+      {cells.map(({ icon: CellIcon, label, value, suffix, hint }) => (
+        <div key={label} className="bl-overview__cell" role="listitem">
+          <span className="bl-icon" aria-hidden="true">
+            <CellIcon size={16} />
+          </span>
+          <div className="d-flex flex-column" style={{ minWidth: 0 }}>
+            <span className="bl-meta">{label}</span>
+            <span className="bl-overview__value bl-num" title={typeof value === "string" ? value : undefined}>
+              {value}
+              {suffix && <small>{suffix}</small>}
+            </span>
+            {hint && <span className="bl-meta text-truncate" title={hint}>{hint}</span>}
+          </div>
+        </div>
+      ))}
+    </div>
+  );
+}
+
+function ChangePlanButton({ mode, plan, currentPlan, subscription, focusKeys, label, primary = true }) {
+  return (
     <ModalButton
       classname="w-100"
       action={{ modalContent: ChangePlanDialog }}
-      rowData={{ mode, plan: target, currentPlan, subscription, focusKeys }}
+      rowData={{ mode, plan, currentPlan, subscription, focusKeys }}
       size="md"
     >
-      <button type="button" className="plan-hero__cta w-100">
-        {recommendation.cta_text}
+      <button type="button" className={`bl-btn bl-btn--block ${primary ? "bl-btn--primary" : ""}`} title={label}>
+        <span>{label}</span>
       </button>
     </ModalButton>
+  );
+}
+
+function RecommendationActions({ recommendation, plan, currentPlan, subscription, focusKeys, showTab }) {
+  if (!recommendation) return null;
+  const target = plan ?? recommendation.plan;
+  const secondary = (label, id) => (
+    <button type="button" className="bl-btn bl-btn--block" onClick={() => showTab(id)}>
+      {label}
+    </button>
   );
 
   switch (recommendation.type) {
     case "upgrade":
       return (
         <>
-          {changePlan("upgrade", plan ?? recommendation.plan)}
-          <button type="button" className="plan-hero__ghost w-100" onClick={() => showTab("compare")}>
-            Compare all plans
-          </button>
+          <ChangePlanButton mode="upgrade" plan={target} currentPlan={currentPlan} subscription={subscription} focusKeys={focusKeys} label={recommendation.cta_text} />
+          {secondary("Compare plans", "compare")}
         </>
       );
     case "renew":
       return (
         <>
-          {changePlan("renew", plan ?? recommendation.plan)}
-          <button type="button" className="plan-hero__ghost w-100" onClick={() => showTab("plans")}>
-            See bigger plans
-          </button>
+          <ChangePlanButton mode="renew" plan={target} currentPlan={currentPlan} subscription={subscription} focusKeys={focusKeys} label={recommendation.cta_text} />
+          {secondary("See bigger plans", "plans")}
         </>
       );
     case "top_plan":
       return (
         <>
-          <a href={SALES_CONTACT_URL} className="plan-hero__cta w-100 text-center text-decoration-none">
+          <a href={SALES_CONTACT_URL} className="bl-btn bl-btn--block bl-btn--primary">
             {recommendation.cta_text}
           </a>
-          <button type="button" className="plan-hero__ghost w-100" onClick={() => showTab("usage")}>
-            See usage
-          </button>
+          {secondary("See usage", "usage")}
         </>
       );
     default:
       return (
         <>
-          <button type="button" className="plan-hero__cta w-100" onClick={() => showTab("plans")}>
+          <button type="button" className="bl-btn bl-btn--block bl-btn--primary" onClick={() => showTab("plans")}>
             {recommendation.cta_text ?? "Compare plans"}
           </button>
-          {subscription && (
-            <button type="button" className="plan-hero__ghost w-100" onClick={() => showTab("usage")}>
-              See usage
-            </button>
-          )}
+          {subscription && secondary("See usage", "usage")}
         </>
       );
   }
@@ -303,30 +313,19 @@ function HeroActions({ recommendation, plan, currentPlan, subscription, focusKey
 
 function PlansPanel({ plans, currentPlan, subscription, renewalDue, focusKeys }) {
   return (
-    <div className="d-flex flex-column gap-2">
-      <div className="plan-grid">
-        {plans.map((plan, index) => (
-          <PlanCard
+    <div className="d-flex flex-column gap-4">
+      <div className="bl-plans">
+        {plans.map((plan) => (
+          <BillingPlanCard
             key={plan.id}
             plan={plan}
-            maxFeatures={5}
+            currentPlan={currentPlan}
             focusKeys={focusKeys}
-            className="plan-card--enter"
-            style={{ "--plan-index": index }}
-            gainsHeading={currentPlan ? `Everything in ${currentPlan.name}, plus` : undefined}
-            cta={
-              <PlanCta
-                plan={plan}
-                currentPlan={currentPlan}
-                subscription={subscription}
-                renewalDue={renewalDue}
-                focusKeys={focusKeys}
-              />
-            }
+            cta={<PlanCta plan={plan} currentPlan={currentPlan} subscription={subscription} renewalDue={renewalDue} focusKeys={focusKeys} />}
             details={
               plan.features?.length > 0 && (
-                <ModalButton action={{ modalContent: PlanDetailsDialog }} rowData={{ plan }} size="md">
-                  <button type="button" className="plan-card__link">See all {plan.features.length} limits</button>
+                <ModalButton action={{ modalContent: PlanDetailsDialog }} rowData={{ plan, monochrome: true }} size="md">
+                  <button type="button" className="bl-link">See all {plan.features.length} limits</button>
                 </ModalButton>
               )
             }
@@ -334,17 +333,17 @@ function PlansPanel({ plans, currentPlan, subscription, renewalDue, focusKeys })
         ))}
       </div>
 
-      <ul className="plan-promises list-unstyled">
+      <ul className="bl-promises">
         {PLAN_PROMISES.map((promise) => {
           const PromiseIcon = PROMISE_ICONS[promise.icon];
           return (
             <li key={promise.title}>
-              <span className="plan-promises__icon" aria-hidden="true">
-                <PromiseIcon size={14} />
+              <span className="bl-icon" aria-hidden="true">
+                <PromiseIcon size={16} />
               </span>
               <span className="d-flex flex-column">
-                <span className="fw-semibold font-size-xs text-iron-900">{promise.title}</span>
-                <span className="text-iron-500" style={{ fontSize: "0.7rem" }}>{promise.description}</span>
+                <span className="fw-medium" style={{ color: "var(--iron-800)" }}>{promise.title}</span>
+                <span className="bl-meta">{promise.description}</span>
               </span>
             </li>
           );
@@ -355,39 +354,28 @@ function PlansPanel({ plans, currentPlan, subscription, renewalDue, focusKeys })
 }
 
 function PlanCta({ plan, currentPlan, subscription, renewalDue, focusKeys }) {
-  const open = (mode, label, primary) => (
-    <ModalButton
-      classname="w-100"
-      action={{ modalContent: ChangePlanDialog }}
-      rowData={{ mode, plan, currentPlan, subscription, focusKeys }}
-      size="md"
-    >
-      <button type="button" title={label} className={`plan-card__cta plan-card__cta--arrow ${primary ? "plan-card__cta--primary" : ""}`}>
-        <span className="plan-card__cta-label">{label}</span>
-        <ArrowRight size={14} className="plan-card__cta-arrow flex-shrink-0" aria-hidden="true" />
-      </button>
-    </ModalButton>
-  );
+  const props = { plan, currentPlan, subscription, focusKeys };
 
   if (plan.action === "current") {
-    return renewalDue ? open("renew", "Renew plan", true) : (
-      <button type="button" className="plan-card__cta plan-card__cta--arrow" disabled>
-        <Check size={14} aria-hidden="true" />
+    return renewalDue ? (
+      <ChangePlanButton mode="renew" label="Renew plan" {...props} />
+    ) : (
+      <button type="button" className="bl-btn bl-btn--block" disabled>
         Your current plan
       </button>
     );
   }
   if (plan.action === "upgrade") {
-    return open("upgrade", `Upgrade to ${plan.name}`, plan.is_recommended);
+    return <ChangePlanButton mode="upgrade" label={`Upgrade to ${plan.name}`} primary={plan.is_recommended} {...props} />;
   }
   return (
-    <button type="button" className="plan-card__cta" disabled title="Downgrades are handled by our support team">
+    <button type="button" className="bl-btn bl-btn--block" disabled title="Downgrades are handled by our support team">
       {plan.action === "downgrade" ? "Below your current plan" : "Available at sign-up"}
     </button>
   );
 }
 
-function UsagePanel({ usage, plans, currentPlan }) {
+function UsagePanel({ usage, summary, plans, currentPlan }) {
   if (!usage.length) {
     return (
       <EmptyState
@@ -413,10 +401,16 @@ function UsagePanel({ usage, plans, currentPlan }) {
   };
 
   return (
-    <div className="usage-grid">
-      {usage.map((row) => (
-        <UsageCard key={row.key} row={row} nextPlan={nextPlanFor(row)} />
-      ))}
+    <div className="d-flex flex-column gap-3">
+      {summary && (
+        <span className="bl-meta bl-num">
+          {summary.at_risk > 0
+            ? `${summary.at_risk} of ${summary.features} features are near their limit`
+            : `All ${summary.features} features have room to grow`}
+          {summary.average_percent !== undefined && ` · ${summary.average_percent}% average use`}
+        </span>
+      )}
+      <UsageTable usage={usage} nextPlanFor={nextPlanFor} />
     </div>
   );
 }
@@ -424,13 +418,9 @@ function UsagePanel({ usage, plans, currentPlan }) {
 function PageSkeleton() {
   return (
     <div className="d-flex flex-column gap-4">
-      <RectangleSkeleton height="15rem" />
-      <div className="d-grid gap-3" style={{ gridTemplateColumns: "repeat(auto-fit, minmax(13rem, 1fr))" }}>
-        {[...Array(4)].map((_, index) => (
-          <RectangleSkeleton key={index} height="4.5rem" />
-        ))}
-      </div>
-      <div className="plan-grid">
+      <RectangleSkeleton height="5rem" />
+      <RectangleSkeleton height="13rem" />
+      <div className="bl-plans">
         {[...Array(3)].map((_, index) => (
           <RectangleSkeleton key={index} height="24rem" />
         ))}

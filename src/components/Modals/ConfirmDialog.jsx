@@ -24,7 +24,7 @@ export function DialogHeader({ icon: HeaderIcon, title, description, tone = "pri
     <div className="border-bottom rounded-top-4 px-3 py-2 d-flex flex-row align-items-center justify-content-between gap-2 bg-iron-50">
       <div className="d-flex flex-row align-items-center gap-2 overflow-hidden">
         {HeaderIcon && (
-          <HeaderIcon size={16} className={`flex-shrink-0 ${tone === "danger" ? "text-red-500" : "text-primary-500"}`} />
+          <HeaderIcon size={16} className={`flex-shrink-0 ${tone === "danger" ? "text-red-500" : tone === "neutral" ? "text-iron-600" : "text-primary-500"}`} />
         )}
         <div className="d-flex flex-column overflow-hidden">
           <span className="font-size-sm fw-semibold text-truncate">{title}</span>
@@ -62,7 +62,7 @@ export default function ConfirmDialog({
   errorRef,
   onDismissError,
 }) {
-  const confirmClass = tone === "danger" ? "bg-red-500 text-white" : "primary-background text-white";
+  const confirmClass = tone === "danger" ? "bg-red-500 text-white" : tone === "neutral" ? "bg-iron-800 text-iron-50" : "primary-background text-white";
   return (
     <div className="w-100 d-flex flex-column">
       <DialogHeader icon={HeaderIcon} title={title} tone={tone} onClose={onCancel} closeDisabled={cancelDisabled} />

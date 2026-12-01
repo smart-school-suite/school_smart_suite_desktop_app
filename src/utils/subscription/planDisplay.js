@@ -1,4 +1,3 @@
-import { BADGE_VARIANT } from "@/components/Renderer/badges";
 // Display helpers for the subscription page (pages/settings/Subscriptions.jsx).
 
 export const formatMoney = (value, currency) => {
@@ -23,22 +22,27 @@ export const formatLimit = (feature) => {
   return new Intl.NumberFormat("en-US").format(feature.value ?? 0);
 };
 
-export const USAGE_BAR_CLASS = {
-  [BADGE_VARIANT.SUCCESS]: "bg-fern-400",
-  [BADGE_VARIANT.WARNING]: "bg-old-lace-400",
-  [BADGE_VARIANT.DANGER]: "bg-red-400",
-  [BADGE_VARIANT.PRIMARY]: "bg-primary-400",
-  [BADGE_VARIANT.NEUTRAL]: "bg-iron-300",
+// Recommendation type → the panel's label and the plan it shows.
+export const RECOMMENDATION_LOOK = {
+  upgrade: { eyebrow: "Recommendation", planLabel: "Recommended plan" },
+  start: { eyebrow: "Recommendation", planLabel: "Recommended plan" },
+  renew: { eyebrow: "Renewal due", planLabel: "Your plan" },
+  stay: { eyebrow: "Plan health", planLabel: "Your plan" },
+  top_plan: { eyebrow: "Beyond your plan", planLabel: "Your plan" },
 };
 
-// Recommendation type → hero look and wording around the headline.
-export const RECOMMENDATION_LOOK = {
-  upgrade: { eyebrow: "Recommended for your school", tone: "primary", icon: "sparkles" },
-  start: { eyebrow: "Our pick for you", tone: "primary", icon: "sparkles" },
-  renew: { eyebrow: "Renewal due", tone: "warning", icon: "calendar" },
-  stay: { eyebrow: "You're on the right plan", tone: "success", icon: "check" },
-  top_plan: { eyebrow: "Beyond our biggest plan", tone: "dark", icon: "crown" },
+// Usage status → wording and how loudly the status reads.
+export const USAGE_STATUS = {
+  healthy: { label: "Healthy", tone: "muted" },
+  unlimited: { label: "Unlimited", tone: "muted" },
+  included: { label: "Included", tone: "muted" },
+  warning: { label: "Near limit", tone: "default" },
+  critical: { label: "Almost full", tone: "alert" },
+  exceeded: { label: "Over limit", tone: "alert" },
+  locked: { label: "Not included", tone: "muted" },
 };
+
+export const usageStatus = (status) => USAGE_STATUS[status] ?? USAGE_STATUS.healthy;
 
 /**
  * The features a plan card leads with: gains on the features the school uses
