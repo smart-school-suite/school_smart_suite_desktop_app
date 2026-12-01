@@ -11,7 +11,7 @@ import EmptyState from "../../components/errors/EmptyState";
 import { useGetPlanInsights } from "../../hooks/subscription/useGetPlanInsights";
 import ChangePlanDialog from "../../ModalContent/Subscription/ChangePlanDialog";
 import PlanDetailsDialog from "../../ModalContent/Subscription/PlanDetailsDialog";
-import "../../styles/billing.css";
+import { IconBox, PANEL, StatusLabel, buttonProps, ironBorder, ironOutline } from "../../components/Subscription/BillingParts";
 import { PLAN_PROMISES, SALES_CONTACT_URL, formatDate, formatMoney } from "../../utils/subscription/planDisplay";
 
 const TABS = [
@@ -23,7 +23,7 @@ const TABS = [
 const PROMISE_ICONS = { zap: Zap, shield: ShieldCheck, chart: BarChart3 };
 
 const SUBSCRIPTION_STATUS = {
-  active: { label: "Active", tone: "" },
+  active: { label: "Active", tone: "default" },
   expired: { label: "Expired", tone: "alert" },
   cancelled: { label: "Cancelled", tone: "muted" },
   pending: { label: "Pending", tone: "muted" },
@@ -40,7 +40,7 @@ function Subscriptions() {
   };
 
   return (
-    <div className="billing h-100 d-flex flex-column">
+    <div className="h-100 d-flex flex-column bg-iron-50 text-iron-800 font-size-sm" style={ironBorder(200)}>
       <div className="flex-grow-1 scroll-bar-sm over-flow-y-auto over-flow-x-hidden" style={{ minHeight: 0 }}>
         <div className="d-flex flex-column gap-4 px-1 pt-2 pb-5">
           <PageHeader subscription={insights?.subscription} />
@@ -55,7 +55,7 @@ function Subscriptions() {
               title={error?.response?.data?.errors?.title ?? "We couldn't load your plans"}
               description={error?.response?.data?.errors?.description ?? "Check your connection and try again."}
               actions={
-                <button type="button" className="bl-btn bl-btn--primary" onClick={() => refetch()}>
+                <button type="button" {...buttonProps("primary")} onClick={() => refetch()}>
                   Try again
                 </button>
               }
@@ -81,19 +81,17 @@ export default Subscriptions;
 function PageHeader({ subscription }) {
   const status = SUBSCRIPTION_STATUS[subscription?.status] ?? (subscription?.status ? { label: subscription.status, tone: "muted" } : null);
   return (
-    <header className="bl-header">
+    <header className="d-flex flex-row flex-wrap align-items-end justify-content-between gap-3">
       <div className="d-flex flex-column gap-1">
-        <h1 className="bl-title">Subscription & Billing</h1>
-        <span className="bl-muted">Your plan, how your school uses it, and the plans that fit as you grow.</span>
+        <h1 className="m-0 font-size-lg fw-semibold text-iron-800">Subscription & Billing</h1>
+        <span className="text-iron-500">Your plan, how your school uses it, and the plans that fit as you grow.</span>
       </div>
       {subscription && (
-        <div className="bl-header__plan">
-          {status && (
-            <span className={`bl-status ${status.tone ? `bl-status--${status.tone}` : ""} text-capitalize`}>{status.label}</span>
-          )}
-          <span className="bl-header__sep" aria-hidden="true" />
+        <div className="d-flex flex-row align-items-center gap-3 font-size-xs text-iron-500">
+          {status && <StatusLabel tone={status.tone} className="text-capitalize">{status.label}</StatusLabel>}
+          <span className="border-start align-self-stretch" aria-hidden="true" />
           <span>
-            <strong>{subscription.plan?.name}</strong> · renews {formatDate(subscription.end_date)}
+            <strong className="fw-medium text-iron-700">{subscription.plan?.name}</strong> · renews {formatDate(subscription.end_date)}
           </span>
         </div>
       )}
@@ -129,28 +127,34 @@ function Content({ insights, tab, setTab, showTab, plansRef }) {
         }
       />
 
-      <section ref={plansRef} className="bl-section" aria-labelledby="bl-plans-title" style={{ scrollMarginTop: "0.5rem" }}>
-        <div className="bl-section__head">
+      <section ref={plansRef} className="d-flex flex-column gap-3" aria-labelledby="billing-plans-title" style={{ scrollMarginTop: "0.5rem" }}>
+        <div className="d-flex flex-row flex-wrap align-items-end justify-content-between gap-3">
           <div className="d-flex flex-column gap-1">
-            <h2 id="bl-plans-title" className="bl-heading">Plans</h2>
-            <span className="bl-muted">
+            <h2 id="billing-plans-title" className="m-0 font-size-md fw-semibold text-iron-800">Plans</h2>
+            <span className="text-iron-500">
               Every plan includes the full Smart School Suite. Higher plans raise the limits you use the most.
             </span>
           </div>
-          <div className="bl-tabs" role="tablist" aria-label="Plan views">
+          <div className="d-inline-flex gap-1 p-1 rounded-3 bg-iron-100" style={ironOutline(200)} role="tablist" aria-label="Plan views">
             {TABS.map((item) => (
               <button
                 key={item.id}
                 type="button"
                 role="tab"
-                id={`bl-tab-${item.id}`}
+                id={`billing-tab-${item.id}`}
                 aria-selected={tab === item.id}
-                aria-controls={`bl-panel-${item.id}`}
+                aria-controls={`billing-panel-${item.id}`}
                 onClick={() => setTab(item.id)}
+                className={`d-inline-flex align-items-center gap-2 px-3 py-1 rounded-2 font-size-sm transition-all ${
+                  tab === item.id
+                    ? "bg-white text-iron-800 fw-medium"
+                    : "bg-transparent text-iron-500 hover-text-iron-800"
+                }`}
+                style={ironOutline(tab === item.id ? 200 : "transparent")}
               >
                 {item.label}
                 {item.id === "usage" && summary?.at_risk > 0 && (
-                  <span className="bl-tabs__count" aria-label={`${summary.at_risk} near their limit`}>{summary.at_risk}</span>
+                  <span className="px-1 rounded-2 bg-iron-800 text-iron-50 fw-semibold text-center" style={{ minWidth: "1.25rem", fontSize: "0.6875rem", lineHeight: "1.125rem" }} aria-label={`${summary.at_risk} near their limit`}>{summary.at_risk}</span>
                 )}
               </button>
             ))}
@@ -161,8 +165,8 @@ function Content({ insights, tab, setTab, showTab, plansRef }) {
           <motion.div
             key={tab}
             role="tabpanel"
-            id={`bl-panel-${tab}`}
-            aria-labelledby={`bl-tab-${tab}`}
+            id={`billing-panel-${tab}`}
+            aria-labelledby={`billing-tab-${tab}`}
             initial={reduceMotion ? false : { opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={reduceMotion ? undefined : { opacity: 0 }}
@@ -183,17 +187,15 @@ function Content({ insights, tab, setTab, showTab, plansRef }) {
         </AnimatePresence>
       </section>
 
-      <div className="bl-panel bl-sales">
+      <div className={`${PANEL} d-flex flex-row flex-wrap align-items-center justify-content-between gap-3 px-4 py-3`}>
         <div className="d-flex flex-row align-items-center gap-3" style={{ minWidth: 0 }}>
-          <span className="bl-icon" aria-hidden="true">
-            <Headset size={16} />
-          </span>
+          <IconBox icon={Headset} />
           <div className="d-flex flex-column" style={{ minWidth: 0 }}>
-            <span className="bl-card-title">Need custom limits or several campuses?</span>
-            <span className="bl-meta">Our team builds plans for large institutions and school groups.</span>
+            <span className="fw-semibold text-iron-800">Need custom limits or several campuses?</span>
+            <span className="font-size-xs text-iron-500">Our team builds plans for large institutions and school groups.</span>
           </div>
         </div>
-        <a href={SALES_CONTACT_URL} className="bl-btn">
+        <a href={SALES_CONTACT_URL} {...buttonProps("ghost")}>
           Talk to sales
         </a>
       </div>
@@ -231,19 +233,22 @@ function Overview({ subscription, summary, renewalDue }) {
   ];
 
   return (
-    <div className="bl-panel bl-overview" role="list" aria-label="Subscription overview">
-      {cells.map(({ icon: CellIcon, label, value, suffix, hint }) => (
-        <div key={label} className="bl-overview__cell" role="listitem">
-          <span className="bl-icon" aria-hidden="true">
-            <CellIcon size={16} />
-          </span>
+    <div className={`${PANEL} row g-0 overflow-hidden`} role="list" aria-label="Subscription overview">
+      {cells.map(({ icon, label, value, suffix, hint }, index) => (
+        <div
+          key={label}
+          className={`col-12 col-md-6 col-xl-3 d-flex flex-row align-items-start gap-3 px-4 py-3 ${index > 0 ? "border-start" : ""}`}
+          role="listitem"
+          style={{ minWidth: 0 }}
+        >
+          <IconBox icon={icon} />
           <div className="d-flex flex-column" style={{ minWidth: 0 }}>
-            <span className="bl-meta">{label}</span>
-            <span className="bl-overview__value bl-num" title={typeof value === "string" ? value : undefined}>
+            <span className="font-size-xs text-iron-500">{label}</span>
+            <span className="font-size-md fw-semibold text-iron-800 text-truncate" title={typeof value === "string" ? value : undefined}>
               {value}
-              {suffix && <small>{suffix}</small>}
+              {suffix && <span className="font-size-xs fw-normal text-iron-500 ms-1">{suffix}</span>}
             </span>
-            {hint && <span className="bl-meta text-truncate" title={hint}>{hint}</span>}
+            {hint && <span className="font-size-xs text-iron-500 text-truncate" title={hint}>{hint}</span>}
           </div>
         </div>
       ))}
@@ -259,8 +264,8 @@ function ChangePlanButton({ mode, plan, currentPlan, subscription, focusKeys, la
       rowData={{ mode, plan, currentPlan, subscription, focusKeys }}
       size="md"
     >
-      <button type="button" className={`bl-btn bl-btn--block ${primary ? "bl-btn--primary" : ""}`} title={label}>
-        <span>{label}</span>
+      <button type="button" {...buttonProps(primary ? "primary" : "ghost", "w-100")} title={label}>
+        <span className="text-truncate">{label}</span>
       </button>
     </ModalButton>
   );
@@ -270,7 +275,7 @@ function RecommendationActions({ recommendation, plan, currentPlan, subscription
   if (!recommendation) return null;
   const target = plan ?? recommendation.plan;
   const secondary = (label, id) => (
-    <button type="button" className="bl-btn bl-btn--block" onClick={() => showTab(id)}>
+    <button type="button" {...buttonProps("ghost", "w-100")} onClick={() => showTab(id)}>
       {label}
     </button>
   );
@@ -293,7 +298,7 @@ function RecommendationActions({ recommendation, plan, currentPlan, subscription
     case "top_plan":
       return (
         <>
-          <a href={SALES_CONTACT_URL} className="bl-btn bl-btn--block bl-btn--primary">
+          <a href={SALES_CONTACT_URL} {...buttonProps("primary", "w-100")}>
             {recommendation.cta_text}
           </a>
           {secondary("See usage", "usage")}
@@ -302,7 +307,7 @@ function RecommendationActions({ recommendation, plan, currentPlan, subscription
     default:
       return (
         <>
-          <button type="button" className="bl-btn bl-btn--block bl-btn--primary" onClick={() => showTab("plans")}>
+          <button type="button" {...buttonProps("primary", "w-100")} onClick={() => showTab("plans")}>
             {recommendation.cta_text ?? "Compare plans"}
           </button>
           {subscription && secondary("See usage", "usage")}
@@ -314,8 +319,9 @@ function RecommendationActions({ recommendation, plan, currentPlan, subscription
 function PlansPanel({ plans, currentPlan, subscription, renewalDue, focusKeys }) {
   return (
     <div className="d-flex flex-column gap-4">
-      <div className="bl-plans">
+      <div className="row g-3">
         {plans.map((plan) => (
+          <div key={plan.id} className="col-12 col-lg-6 col-xxl-4">
           <BillingPlanCard
             key={plan.id}
             plan={plan}
@@ -325,29 +331,27 @@ function PlansPanel({ plans, currentPlan, subscription, renewalDue, focusKeys })
             details={
               plan.features?.length > 0 && (
                 <ModalButton action={{ modalContent: PlanDetailsDialog }} rowData={{ plan, monochrome: true }} size="md">
-                  <button type="button" className="bl-link">See all {plan.features.length} limits</button>
+                  <button type="button" className="border-0 bg-transparent p-0 font-size-xs text-iron-500 hover-text-iron-800 transition-all">
+                    See all {plan.features.length} limits
+                  </button>
                 </ModalButton>
               )
             }
           />
+          </div>
         ))}
       </div>
 
-      <ul className="bl-promises">
-        {PLAN_PROMISES.map((promise) => {
-          const PromiseIcon = PROMISE_ICONS[promise.icon];
-          return (
-            <li key={promise.title}>
-              <span className="bl-icon" aria-hidden="true">
-                <PromiseIcon size={16} />
-              </span>
-              <span className="d-flex flex-column">
-                <span className="fw-medium" style={{ color: "var(--iron-800)" }}>{promise.title}</span>
-                <span className="bl-meta">{promise.description}</span>
-              </span>
-            </li>
-          );
-        })}
+      <ul className="row g-3 list-unstyled m-0">
+        {PLAN_PROMISES.map((promise) => (
+          <li key={promise.title} className="col-12 col-lg-4 d-flex flex-row align-items-start gap-3">
+            <IconBox icon={PROMISE_ICONS[promise.icon]} />
+            <span className="d-flex flex-column">
+              <span className="fw-medium text-iron-800">{promise.title}</span>
+              <span className="font-size-xs text-iron-500">{promise.description}</span>
+            </span>
+          </li>
+        ))}
       </ul>
     </div>
   );
@@ -360,7 +364,7 @@ function PlanCta({ plan, currentPlan, subscription, renewalDue, focusKeys }) {
     return renewalDue ? (
       <ChangePlanButton mode="renew" label="Renew plan" {...props} />
     ) : (
-      <button type="button" className="bl-btn bl-btn--block" disabled>
+      <button type="button" {...buttonProps("disabled", "w-100")} disabled>
         Your current plan
       </button>
     );
@@ -369,7 +373,7 @@ function PlanCta({ plan, currentPlan, subscription, renewalDue, focusKeys }) {
     return <ChangePlanButton mode="upgrade" label={`Upgrade to ${plan.name}`} primary={plan.is_recommended} {...props} />;
   }
   return (
-    <button type="button" className="bl-btn bl-btn--block" disabled title="Downgrades are handled by our support team">
+    <button type="button" {...buttonProps("disabled", "w-100")} disabled title="Downgrades are handled by our support team">
       {plan.action === "downgrade" ? "Below your current plan" : "Available at sign-up"}
     </button>
   );
@@ -403,7 +407,7 @@ function UsagePanel({ usage, summary, plans, currentPlan }) {
   return (
     <div className="d-flex flex-column gap-3">
       {summary && (
-        <span className="bl-meta bl-num">
+        <span className="font-size-xs text-iron-500">
           {summary.at_risk > 0
             ? `${summary.at_risk} of ${summary.features} features are near their limit`
             : `All ${summary.features} features have room to grow`}
@@ -420,9 +424,11 @@ function PageSkeleton() {
     <div className="d-flex flex-column gap-4">
       <RectangleSkeleton height="5rem" />
       <RectangleSkeleton height="13rem" />
-      <div className="bl-plans">
+      <div className="row g-3">
         {[...Array(3)].map((_, index) => (
-          <RectangleSkeleton key={index} height="24rem" />
+          <div key={index} className="col-12 col-lg-6 col-xxl-4">
+            <RectangleSkeleton height="24rem" />
+          </div>
         ))}
       </div>
     </div>

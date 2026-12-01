@@ -1,5 +1,6 @@
 import { ArrowRight, Lightbulb } from "lucide-react";
 import { RECOMMENDATION_LOOK, formatDate, formatLimit, formatMoney } from "../../utils/subscription/planDisplay";
+import { Eyebrow, PANEL, Price } from "./BillingParts";
 import { MeterRow } from "./UsageMeter";
 
 /**
@@ -17,72 +18,81 @@ export default function RecommendationPanel({ recommendation, subscription, acti
   const showPeriod = ["renew", "stay"].includes(recommendation.type) && subscription?.elapsed_percent != null;
 
   return (
-    <section className="bl-panel bl-rec" aria-labelledby="bl-rec-title">
-      <div className="bl-rec__body">
-        <div className="d-flex flex-column gap-1">
-          <span className="bl-eyebrow">
-            <Lightbulb size={12} aria-hidden="true" />
-            {look.eyebrow}
-          </span>
-          <h2 id="bl-rec-title" className="bl-rec__headline">{recommendation.headline}</h2>
-          {recommendation.description && (
-            <p className="m-0 bl-text" style={{ maxWidth: "40rem" }}>{recommendation.description}</p>
+    <section className={`${PANEL} overflow-hidden`} aria-labelledby="billing-rec-title">
+      <div className="row g-0">
+        <div className="col-12 col-xl d-flex flex-column gap-3 px-4 py-4" style={{ minWidth: 0 }}>
+          <div className="d-flex flex-column gap-1">
+            <Eyebrow icon={Lightbulb}>{look.eyebrow}</Eyebrow>
+            <h2 id="billing-rec-title" className="m-0 font-size-md fw-semibold text-iron-800">
+              {recommendation.headline}
+            </h2>
+            {recommendation.description && (
+              <p className="m-0 font-size-sm text-iron-700" style={{ maxWidth: "40rem", lineHeight: 1.6 }}>
+                {recommendation.description}
+              </p>
+            )}
+          </div>
+
+          {reasons.length > 0 && (
+            <div className="d-flex flex-column gap-2">
+              <span className="font-size-xs text-iron-500">
+                {reasons.length === 1 ? "The feature behind this" : "The features behind this"}
+              </span>
+              <div className="border rounded-3">
+                {reasons.map((reason, index) => (
+                  <Reason
+                    key={reason.key}
+                    reason={reason}
+                    planName={recommendation.type === "upgrade" ? plan?.name : null}
+                    divided={index > 0}
+                  />
+                ))}
+              </div>
+            </div>
+          )}
+
+          {showPeriod && (
+            <div className="d-flex flex-column gap-2" style={{ maxWidth: "28rem" }}>
+              <div className="d-flex flex-row justify-content-between font-size-xs text-iron-500">
+                <span>
+                  Billing period · {formatDate(subscription.start_date)} – {formatDate(subscription.end_date)}
+                </span>
+                <span>{subscription.days_left} days left</span>
+              </div>
+              <MeterRow
+                percent={subscription.elapsed_percent}
+                status={subscription.renewal_due ? "critical" : "healthy"}
+                label="Billing period elapsed"
+              />
+            </div>
           )}
         </div>
 
-        {reasons.length > 0 && (
-          <div className="d-flex flex-column gap-2">
-            <span className="bl-meta">
-              {reasons.length === 1 ? "The feature behind this" : "The features behind this"}
-            </span>
-            <div className="bl-reasons">
-              {reasons.map((reason) => (
-                <Reason key={reason.key} reason={reason} planName={recommendation.type === "upgrade" ? plan?.name : null} />
-              ))}
+        {plan && (
+          <div
+            className="col-12 col-xl-3 d-flex flex-column gap-3 px-4 py-4 bg-iron-50 border-start"
+            role="complementary"
+            aria-label={look.planLabel}
+          >
+            <div className="d-flex flex-column gap-1">
+              <span className="font-size-xs text-iron-500">{look.planLabel}</span>
+              <span className="font-size-sm fw-semibold text-iron-800">{plan.name}</span>
             </div>
-          </div>
-        )}
-
-        {showPeriod && (
-          <div className="d-flex flex-column gap-2" style={{ maxWidth: "28rem" }}>
-            <div className="d-flex flex-row justify-content-between bl-meta">
-              <span>
-                Billing period · {formatDate(subscription.start_date)} – {formatDate(subscription.end_date)}
+            <div className="d-flex flex-column">
+              <Price amount={formatMoney(plan.price)} currency={plan.currency} />
+              <span className="font-size-xs text-iron-500">
+                About {formatMoney(Math.round((Number(plan.price) || 0) / 12), plan.currency)} a month
               </span>
-              <span className="bl-num">{subscription.days_left} days left</span>
             </div>
-            <MeterRow
-              percent={subscription.elapsed_percent}
-              status={subscription.renewal_due ? "critical" : "healthy"}
-              label="Billing period elapsed"
-            />
+            {actions && <div className="d-flex flex-column gap-2 mt-auto">{actions}</div>}
           </div>
         )}
       </div>
-
-      {plan && (
-        <div className="bl-rec__aside" role="complementary" aria-label={look.planLabel}>
-          <div className="d-flex flex-column gap-1">
-            <span className="bl-meta">{look.planLabel}</span>
-            <span className="bl-card-title">{plan.name}</span>
-          </div>
-          <div className="d-flex flex-column">
-            <span className="bl-price">
-              {formatMoney(plan.price)}
-              <small>{plan.currency} / year</small>
-            </span>
-            <span className="bl-meta">
-              About {formatMoney(Math.round((Number(plan.price) || 0) / 12), plan.currency)} a month
-            </span>
-          </div>
-          {actions && <div className="bl-rec__actions">{actions}</div>}
-        </div>
-      )}
     </section>
   );
 }
 
-function Reason({ reason, planName }) {
+function Reason({ reason, planName, divided }) {
   const isBoolean = reason.limit_type === "boolean";
   const target = reason.recommended_unlimited
     ? "Unlimited"
@@ -91,26 +101,28 @@ function Reason({ reason, planName }) {
       : null;
 
   return (
-    <div className="bl-reason">
-      <div className="d-flex flex-column" style={{ minWidth: 0 }}>
-        <span className="fw-medium text-truncate" style={{ color: "var(--iron-800)" }} title={reason.name}>{reason.name}</span>
-        <span className="bl-meta bl-num">
+    <div className={`row gx-3 gy-2 align-items-center mx-0 px-3 py-3 ${divided ? "border-top" : ""}`}>
+      <div className="col-12 col-md-4 d-flex flex-column ps-0" style={{ minWidth: 0 }}>
+        <span className="font-size-sm fw-medium text-iron-800 text-truncate" title={reason.name}>{reason.name}</span>
+        <span className="font-size-xs text-iron-500">
           {isBoolean ? "Not in your plan" : `${formatLimit({ value: reason.used })} of ${formatLimit({ value: reason.current_limit })} used`}
         </span>
       </div>
-      {isBoolean ? (
-        <span className="bl-meta">{reason.message}</span>
-      ) : (
-        <MeterRow percent={reason.percent} status={reason.status} label={`${reason.name} usage`} />
-      )}
-      {target && planName ? (
-        <span className="bl-reason__target" title={`On the ${planName}`}>
-          <ArrowRight size={12} aria-hidden="true" />
-          <strong className="bl-num">{target}</strong> on {planName}
-        </span>
-      ) : (
-        <span />
-      )}
+      <div className="col-12 col-md-5">
+        {isBoolean ? (
+          <span className="font-size-xs text-iron-500">{reason.message}</span>
+        ) : (
+          <MeterRow percent={reason.percent} status={reason.status} label={`${reason.name} usage`} />
+        )}
+      </div>
+      <div className="col-12 col-md-3 d-flex justify-content-md-end pe-0">
+        {target && planName && (
+          <span className="d-inline-flex align-items-center gap-1 font-size-xs text-iron-500 text-nowrap" title={`On the ${planName}`}>
+            <ArrowRight size={12} aria-hidden="true" />
+            <strong className="fw-semibold text-iron-800">{target}</strong> on {planName}
+          </span>
+        )}
+      </div>
     </div>
   );
 }

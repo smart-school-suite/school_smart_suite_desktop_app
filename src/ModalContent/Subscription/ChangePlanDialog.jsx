@@ -5,8 +5,10 @@ import RectangleSkeleton from "../../components/SkeletonPageLoader/RectangularSk
 import { useFormError } from "../../hooks/form/useFormError";
 import { useGetPaymentMethod } from "../../hooks/paymentMethod/useGetPaymentMethod";
 import { useRenewPlan, useUpgradePlan } from "../../hooks/subscription/useChangePlan";
-import "../../styles/billing.css";
+import { Price, ironBorder, ironOutline } from "../../components/Subscription/BillingParts";
 import { formatDate, formatLimit, formatMoney, planGains } from "../../utils/subscription/planDisplay";
+
+const STEP_DOT = { width: "1rem", height: "1rem", placeItems: "center", fontSize: "0.625rem" };
 
 /**
  * Upgrade to another plan or renew the current one.
@@ -64,12 +66,11 @@ export default function ChangePlanDialog({ handleClose, rowData }) {
       error={formError}
       errorRef={errorBannerRef}
       onDismissError={clearFormError}
-      tone="neutral"
     >
-      <section className="change-plan change-plan__summary" aria-label="Plan summary">
+      <section className="d-flex flex-column gap-3 p-3 border rounded-3 bg-iron-50 text-iron-800" style={ironBorder(200)} aria-label="Plan summary">
         <div className="d-flex flex-row align-items-start justify-content-between gap-3">
           <div className="d-flex flex-column gap-1" style={{ minWidth: 0 }}>
-            <span className="change-plan__label d-inline-flex align-items-center gap-1">
+            <span className="font-size-xs fw-medium text-iron-500 d-inline-flex align-items-center gap-1">
               {isRenew ? <RefreshCw size={12} aria-hidden="true" /> : <Sparkles size={12} aria-hidden="true" />}
               {isRenew ? "Renewal" : "Upgrade"}
             </span>
@@ -85,33 +86,33 @@ export default function ChangePlanDialog({ handleClose, rowData }) {
             </div>
           </div>
           <div className="d-flex flex-column align-items-end flex-shrink-0">
-            <span className="bl-price">
-              {formatMoney(plan?.price)}
-              <small>{plan?.currency} / year</small>
-            </span>
+            <Price amount={formatMoney(plan?.price)} currency={plan?.currency} />
             <span className="text-iron-500" style={{ fontSize: "0.75rem" }}>
               About {formatMoney(Math.round((Number(plan?.price) || 0) / 12), plan?.currency)} a month
             </span>
           </div>
         </div>
 
-        <div className="change-plan__timeline" aria-label="Coverage">
+        <div className="d-flex flex-row align-items-center gap-3 pt-3 border-top font-size-sm" style={ironBorder(200)} aria-label="Coverage">
           <div className="d-flex flex-column">
-            <span className="change-plan__label">{isRenew ? "New period starts" : "New limits from"}</span>
+            <span className="font-size-xs fw-medium text-iron-500">{isRenew ? "New period starts" : "New limits from"}</span>
             <span className="fw-medium text-iron-800">{period.start}</span>
           </div>
-          <span className="change-plan__track" aria-hidden="true">
-            <span>12 months</span>
+          <span className="d-flex flex-row align-items-center flex-grow-1" aria-hidden="true">
+            <span className="flex-grow-1 border-top" style={ironBorder(300)} />
+            <span className="px-2 rounded-2 bg-white text-iron-500" style={{ fontSize: "0.6875rem", ...ironOutline(200) }}>12 months</span>
+            <span className="flex-grow-1 border-top" style={ironBorder(300)} />
+            <span className="rounded-circle bg-iron-800 flex-shrink-0" style={{ width: "0.375rem", height: "0.375rem" }} />
           </span>
           <div className="d-flex flex-column align-items-end">
-            <span className="change-plan__label">Covered until</span>
+            <span className="font-size-xs fw-medium text-iron-500">Covered until</span>
             <span className="fw-semibold text-iron-800">{period.end}</span>
           </div>
         </div>
 
         {(gains.length > 0 || keeps.length > 0) && (
           <div className="d-flex flex-column gap-2">
-            <span className="change-plan__label">{isRenew ? "Your limits stay the same" : "What you gain"}</span>
+            <span className="font-size-xs fw-medium text-iron-500">{isRenew ? "Your limits stay the same" : "What you gain"}</span>
             <ul className="list-unstyled m-0 d-flex flex-column gap-2">
               {(isRenew ? keeps : gains).map((feature) => (
                 <li key={feature.key} className="d-flex flex-row align-items-center gap-2 font-size-xs" style={{ minWidth: 0 }}>
@@ -132,8 +133,8 @@ export default function ChangePlanDialog({ handleClose, rowData }) {
       </section>
 
       <fieldset className="d-flex flex-column gap-2 border-0 p-0 m-0">
-        <legend className="change-plan__step mb-1">
-          <span className={`change-plan__step-dot ${methodId ? "change-plan__step-dot--done" : ""}`}>
+        <legend className="d-inline-flex align-items-center gap-2 font-size-xs fw-semibold text-iron-700 mb-1">
+          <span className={`d-inline-grid flex-shrink-0 rounded-circle transition-all ${methodId ? "bg-iron-800 text-iron-50" : "bg-iron-200 text-iron-600"}`} style={STEP_DOT}>
             {methodId ? <Check size={9} strokeWidth={3} /> : "1"}
           </span>
           Pay with
@@ -143,11 +144,17 @@ export default function ChangePlanDialog({ handleClose, rowData }) {
         ) : paymentMethods.length === 0 ? (
           <span className="text-iron-500 font-size-xs">No payment method is available for your country yet. Contact support to change your plan.</span>
         ) : (
-          <div className="change-plan__methods" role="radiogroup">
+          <div className="d-grid gap-2" style={{ gridTemplateColumns: "repeat(auto-fill, minmax(10rem, 1fr))" }} role="radiogroup">
             {paymentMethods.map((method) => {
               const selected = methodId === method.id;
               return (
-                <label key={method.id} className={`change-plan__method ${selected ? "change-plan__method--selected" : ""}`}>
+                <label
+                  key={method.id}
+                  className={`d-flex flex-row align-items-center gap-2 px-3 py-2 rounded-3 cursor-pointer transition-all ${
+                    selected ? "bg-iron-100" : "bg-white hover-bg-iron-50"
+                  }`}
+                  style={{ minWidth: 0, ...ironOutline(selected ? 800 : 200) }}
+                >
                   <input
                     type="radio"
                     name="payment-method"
@@ -165,7 +172,11 @@ export default function ChangePlanDialog({ handleClose, rowData }) {
                     style={{ width: 26, height: 26 }}
                   />
                   <span className="font-size-xs fw-medium text-truncate flex-grow-1">{method.name}</span>
-                  <span className="change-plan__radio" aria-hidden="true">
+                  <span
+                    className={`d-grid flex-shrink-0 rounded-circle transition-all text-iron-50 ${selected ? "bg-iron-800" : ""}`}
+                    style={{ width: "1rem", height: "1rem", placeItems: "center", ...ironOutline(selected ? 800 : 300) }}
+                    aria-hidden="true"
+                  >
                     {selected && <Check size={10} strokeWidth={3} />}
                   </span>
                 </label>
@@ -176,19 +187,19 @@ export default function ChangePlanDialog({ handleClose, rowData }) {
       </fieldset>
 
       <label className="d-flex flex-column gap-1">
-        <span className="change-plan__step">
-          <span className={`change-plan__step-dot ${paymentReady ? "change-plan__step-dot--done" : ""}`}>
+        <span className="d-inline-flex align-items-center gap-2 font-size-xs fw-semibold text-iron-700">
+          <span className={`d-inline-grid flex-shrink-0 rounded-circle transition-all ${paymentReady ? "bg-iron-800 text-iron-50" : "bg-iron-200 text-iron-600"}`} style={STEP_DOT}>
             {paymentReady ? <Check size={9} strokeWidth={3} /> : "2"}
           </span>
           Mobile money number
         </span>
-        <span className="change-plan__phone">
+        <span className="d-flex flex-row align-items-center gap-2 px-3 rounded-3 bg-white transition-all" style={ironOutline(200)}>
           <Smartphone size={14} className="text-iron-400 flex-shrink-0" aria-hidden="true" />
           <input
             type="tel"
             inputMode="tel"
             autoComplete="tel"
-            className="font-size-sm"
+            className="form-control border-0 shadow-none bg-transparent px-0 py-2 font-size-sm text-iron-800"
             placeholder="6XXXXXXXX"
             value={phone}
             onChange={(e) => {
@@ -199,14 +210,14 @@ export default function ChangePlanDialog({ handleClose, rowData }) {
         </span>
       </label>
 
-      <div className="change-plan__total">
+      <div className="d-flex flex-column gap-2 pt-3 border-top" style={ironBorder(200)}>
         <div className="d-flex flex-row justify-content-between text-iron-500 font-size-xs">
           <span>{plan?.name} · 12 months</span>
           <span>{formatMoney(plan?.price, plan?.currency)}</span>
         </div>
         <div className="d-flex flex-row justify-content-between align-items-baseline">
           <span className="fw-semibold text-iron-800">Total due today</span>
-          <span className="bl-price" style={{ fontSize: "1rem", lineHeight: "1.5rem" }}>{formatMoney(plan?.price, plan?.currency)}</span>
+          <span className="font-size-md fw-semibold text-iron-800 text-nowrap">{formatMoney(plan?.price, plan?.currency)}</span>
         </div>
         <span className="d-flex flex-row align-items-center gap-1 text-iron-500" style={{ fontSize: "0.75rem" }}>
           <Lock size={11} aria-hidden="true" />
