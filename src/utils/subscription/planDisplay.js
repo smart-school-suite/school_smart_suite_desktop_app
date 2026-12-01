@@ -181,3 +181,21 @@ export const SIGNUP_PROMISES = [
   { icon: "zap", title: "Upgrade any time", description: "Move up a plan later and keep all your data." },
   { icon: "headset", title: "Real people to help", description: "Our team helps you set up your school." },
 ];
+
+// Buttons for the Subscription & Billing section, built from the utility classes.
+// Use buttonProps() from components/Subscription/BillingParts, which also draws the border.
+const BUTTON_BASE = "d-inline-flex align-items-center justify-content-center gap-2 rounded-3 font-size-sm fw-medium px-3 py-2 text-nowrap text-decoration-none transition-all";
+export const BILLING_BUTTON = {
+  primary: `${BUTTON_BASE} primary-background text-white hover-bg-primary-600`,
+  ghost: `${BUTTON_BASE} bg-transparent text-iron-700 hover-bg-iron-100 hover-text-iron-800`,
+  disabled: `${BUTTON_BASE} bg-iron-100 text-iron-400`,
+};
+
+// Usage status → the meter's fill shade.
+export const USAGE_FILL = {
+  healthy: "bg-iron-500",
+  warning: "bg-iron-700",
+  critical: "bg-iron-900",
+  exceeded: "bg-iron-900",
+  unlimited: "bg-iron-300",
+};

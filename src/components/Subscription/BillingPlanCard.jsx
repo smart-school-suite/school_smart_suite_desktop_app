@@ -1,5 +1,6 @@
 import { Check, Crown, Sparkles, Star } from "lucide-react";
 import { formatLimit, formatMoney, planGains } from "../../utils/subscription/planDisplay";
+import { Price, ironBorder, ironOutline } from "./BillingParts";
 
 /**
  * Plan card for Settings → Subscription & Billing: neutral, equal-height,
@@ -21,55 +22,57 @@ export default function BillingPlanCard({ plan, currentPlan, cta, details, maxFe
   const gains = planGains(plan, maxFeatures, focusKeys);
   const showsGains = gains.some((feature) => feature.change === "up");
   const hidden = Math.max(0, (plan.features?.length ?? 0) - gains.length);
+  const surface = plan.is_current ? "bg-iron-50" : "bg-white";
+  const border = plan.is_current ? 300 : plan.is_recommended ? 700 : 200;
 
   return (
     <article
-      className={`bl-panel bl-plan ${plan.is_current ? "bl-plan--current" : ""} ${plan.is_recommended ? "bl-plan--recommended" : ""}`}
+      className={`h-100 d-flex flex-column gap-3 p-4 rounded-3 transition-all ${surface}`}
+      style={{ ...ironOutline(border), ...ironBorder(200), ...(plan.is_recommended ? { boxShadow: "inset 0 0 0 1px var(--iron-700)" } : {}) }}
       aria-label={`${plan.name}${tag ? `, ${tag.label}` : ""}`}
     >
       <div className="d-flex flex-column gap-1">
-        <div className="bl-plan__head">
-          <span className="bl-card-title d-inline-flex align-items-center gap-2" style={{ minWidth: 0 }}>
+        <div className="d-flex flex-row align-items-start justify-content-between gap-3">
+          <span className="d-inline-flex align-items-center gap-2 font-size-sm fw-semibold text-iron-800" style={{ minWidth: 0 }}>
             <span className="text-truncate">{plan.name}</span>
-            {plan.max_plan && <Crown size={14} className="flex-shrink-0" style={{ color: "var(--iron-500)" }} aria-label="Top plan" />}
+            {plan.max_plan && <Crown size={14} className="flex-shrink-0 text-iron-500" aria-label="Top plan" />}
           </span>
           {tag && (
-            <span className="bl-plan__tag">
+            <span className={`d-inline-flex align-items-center gap-1 flex-shrink-0 text-nowrap ${plan.is_recommended ? "fw-semibold text-iron-800" : "fw-medium text-iron-600"}`} style={{ fontSize: "0.6875rem" }}>
               <TagIcon size={12} aria-hidden="true" />
               {tag.label}
             </span>
           )}
         </div>
-        <span className="bl-plan__desc" title={plan.description}>{plan.description}</span>
+        <span className="line-clamp-2 font-size-xs text-iron-500" style={{ minHeight: "2.5rem", lineHeight: 1.65 }} title={plan.description}>
+          {plan.description}
+        </span>
       </div>
 
       <div className="d-flex flex-column">
-        <span className="bl-price">
-          {formatMoney(plan.price)}
-          <small>{plan.currency} / year</small>
-        </span>
-        <span className="bl-meta bl-num">
+        <Price amount={formatMoney(plan.price)} currency={plan.currency} />
+        <span className="font-size-xs text-iron-500">
           {plan.price_delta > 0
             ? `+${formatMoney(plan.price_delta, plan.currency)} a year over your plan`
             : `About ${formatMoney(plan.monthly_price, plan.currency)} a month`}
         </span>
       </div>
 
-      <hr className="bl-divider" />
+      <div className="border-top" />
 
       <div className="d-flex flex-column gap-2">
-        <span className="bl-meta fw-medium">
+        <span className="font-size-xs fw-medium text-iron-500">
           {showsGains && currentPlan ? `Everything in ${currentPlan.name}, plus` : "Includes"}
         </span>
-        <ul className="bl-features">
+        <ul className="list-unstyled m-0 d-flex flex-column gap-2">
           {gains.map((feature) => (
-            <li key={feature.key} className="bl-feature">
-              <Check size={14} strokeWidth={2.5} aria-hidden="true" />
-              <span className="bl-feature__name" title={feature.description}>
-                <strong className="bl-num">{formatLimit(feature)}</strong> {feature.name}
+            <li key={feature.key} className="d-flex flex-row align-items-center gap-2 font-size-sm text-iron-700" style={{ minWidth: 0 }}>
+              <Check size={14} strokeWidth={2.5} className="flex-shrink-0 text-iron-600" aria-hidden="true" />
+              <span className="text-truncate" title={feature.description}>
+                <strong className="fw-semibold text-iron-800">{formatLimit(feature)}</strong> {feature.name}
               </span>
               {feature.change === "up" && feature.multiplier > 1 && (
-                <span className="bl-feature__x" title={`${feature.multiplier} times your current limit`}>
+                <span className="ms-auto flex-shrink-0 font-size-xs fw-medium text-iron-500" title={`${feature.multiplier} times your current limit`}>
                   {feature.multiplier}×
                 </span>
               )}
@@ -77,13 +80,13 @@ export default function BillingPlanCard({ plan, currentPlan, cta, details, maxFe
           ))}
         </ul>
         {hidden > 0 && (
-          <span className="bl-meta" style={{ paddingLeft: "1.375rem" }}>
+          <span className="font-size-xs text-iron-500" style={{ paddingLeft: "1.375rem" }}>
             + {hidden} more {hidden === 1 ? "limit" : "limits"}
           </span>
         )}
       </div>
 
-      <div className="bl-plan__foot">
+      <div className="mt-auto d-flex flex-column gap-2">
         {cta}
         {details && <div className="d-flex justify-content-center">{details}</div>}
       </div>
