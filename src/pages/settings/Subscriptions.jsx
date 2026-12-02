@@ -40,7 +40,7 @@ function Subscriptions() {
   };
 
   return (
-    <div className="h-100 d-flex flex-column bg-iron-50 text-iron-800 font-size-sm" style={ironBorder(200)}>
+    <div className="h-100 d-flex flex-column bg-white text-iron-800 font-size-sm" style={ironBorder(200)}>
       <div className="flex-grow-1 scroll-bar-sm over-flow-y-auto over-flow-x-hidden" style={{ minHeight: 0 }}>
         <div className="d-flex flex-column gap-4 px-1 pt-2 pb-5">
           <PageHeader subscription={insights?.subscription} />
