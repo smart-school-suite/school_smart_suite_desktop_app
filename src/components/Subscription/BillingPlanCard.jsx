@@ -4,8 +4,8 @@ import { Price, SOLID_BORDER, ironBorder } from "./BillingParts";
 
 /**
  * Plan card for Settings → Subscription & Billing: neutral, equal-height,
- * the current plan on a grey surface and the recommended one with a dark
- * border. The strongest gains over the current plan come first.
+ * the current plan on a grey surface and the recommended one with a
+ * primary border. The strongest gains over the current plan come first.
  *
  *   <BillingPlanCard plan={plan} currentPlan={current} cta={<button/>} details={<DrawerTrigger/>} />
  */
@@ -26,13 +26,13 @@ export default function BillingPlanCard({ plan, currentPlan, cta, details, maxFe
   const border = plan.is_current
     ? "border-iron-300"
     : plan.is_recommended
-      ? "border-iron-700"
+      ? "border-primary-500"
       : "border-iron-200 hover-border-primary-200";
 
   return (
     <article
       className={`h-100 d-flex flex-column gap-3 p-4 rounded-3 transition-all ${surface} ${border}`}
-      style={{ ...SOLID_BORDER, ...ironBorder(200), ...(plan.is_recommended ? { boxShadow: "inset 0 0 0 1px var(--iron-700)" } : {}) }}
+      style={{ ...SOLID_BORDER, ...ironBorder(200), ...(plan.is_recommended ? { boxShadow: "0 0 0 3px var(--primary-color-100)" } : {}) }}
       aria-label={`${plan.name}${tag ? `, ${tag.label}` : ""}`}
     >
       <div className="d-flex flex-column gap-1">
@@ -42,7 +42,7 @@ export default function BillingPlanCard({ plan, currentPlan, cta, details, maxFe
             {plan.max_plan && <Crown size={14} className="flex-shrink-0 text-iron-500" aria-label="Top plan" />}
           </span>
           {tag && (
-            <span className={`d-inline-flex align-items-center gap-1 flex-shrink-0 text-nowrap ${plan.is_recommended ? "fw-semibold text-iron-800" : "fw-medium text-iron-600"}`} style={{ fontSize: "0.6875rem" }}>
+            <span className={`d-inline-flex align-items-center gap-1 flex-shrink-0 text-nowrap ${plan.is_recommended ? "fw-semibold text-primary-600" : "fw-medium text-iron-600"}`} style={{ fontSize: "0.6875rem" }}>
               <TagIcon size={12} aria-hidden="true" />
               {tag.label}
             </span>
