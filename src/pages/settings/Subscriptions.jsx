@@ -1,7 +1,7 @@
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { BarChart3, CalendarClock, Gauge, Headset, Layers, ShieldCheck, Zap } from "lucide-react";
 import { useRef, useState } from "react";
-import { ModalButton } from "../../components/DataTableComponents/ActionComponent";
+import DrawerTrigger from "../../components/drawer/DrawerTrigger";
 import RectangleSkeleton from "../../components/SkeletonPageLoader/RectangularSkeleton";
 import BillingPlanCard from "../../components/Subscription/BillingPlanCard";
 import PlanComparisonTable from "../../components/Subscription/PlanComparisonTable";
@@ -9,8 +9,8 @@ import RecommendationPanel from "../../components/Subscription/RecommendationPan
 import UsageTable from "../../components/Subscription/UsageTable";
 import EmptyState from "../../components/errors/EmptyState";
 import { useGetPlanInsights } from "../../hooks/subscription/useGetPlanInsights";
-import ChangePlanDialog from "../../ModalContent/Subscription/ChangePlanDialog";
-import PlanDetailsDialog from "../../ModalContent/Subscription/PlanDetailsDialog";
+import ChangePlanDrawer from "../../DrawerContent/Subscription/ChangePlanDrawer";
+import PlanLimitsDrawer from "../../DrawerContent/Subscription/PlanLimitsDrawer";
 import { IconBox, PANEL, StatusLabel, buttonProps, ironBorder, ironOutline } from "../../components/Subscription/BillingParts";
 import { PLAN_PROMISES, SALES_CONTACT_URL, formatDate, formatMoney } from "../../utils/subscription/planDisplay";
 
@@ -258,16 +258,19 @@ function Overview({ subscription, summary, renewalDue }) {
 
 function ChangePlanButton({ mode, plan, currentPlan, subscription, focusKeys, label, primary = true }) {
   return (
-    <ModalButton
-      classname="w-100"
-      action={{ modalContent: ChangePlanDialog }}
-      rowData={{ mode, plan, currentPlan, subscription, focusKeys }}
+    <DrawerTrigger
+      className="w-100"
+      title={mode === "renew" ? `Renew ${plan?.name}` : `Upgrade to ${plan?.name}`}
+      placement="right"
       size="md"
+      drawerChildren={ChangePlanDrawer}
+      drawerData={{ mode, plan, currentPlan, subscription, focusKeys }}
+      closeOnOutsideClick={false}
     >
       <button type="button" {...buttonProps(primary ? "primary" : "ghost", "w-100")} title={label}>
         <span className="text-truncate">{label}</span>
       </button>
-    </ModalButton>
+    </DrawerTrigger>
   );
 }
 
@@ -330,11 +333,18 @@ function PlansPanel({ plans, currentPlan, subscription, renewalDue, focusKeys })
             cta={<PlanCta plan={plan} currentPlan={currentPlan} subscription={subscription} renewalDue={renewalDue} focusKeys={focusKeys} />}
             details={
               plan.features?.length > 0 && (
-                <ModalButton action={{ modalContent: PlanDetailsDialog }} rowData={{ plan, monochrome: true }} size="md">
+                <DrawerTrigger
+                  className=""
+                  title={`${plan.name} limits`}
+                  placement="right"
+                  size="md"
+                  drawerChildren={PlanLimitsDrawer}
+                  drawerData={{ plan, monochrome: true }}
+                >
                   <button type="button" className="border-0 bg-transparent p-0 font-size-xs text-iron-500 hover-text-iron-800 transition-all">
                     See all {plan.features.length} limits
                   </button>
-                </ModalButton>
+                </DrawerTrigger>
               )
             }
           />

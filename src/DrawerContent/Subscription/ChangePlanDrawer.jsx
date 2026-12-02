@@ -1,23 +1,25 @@
-import { ArrowRight, Check, Crown, Lock, RefreshCw, Rocket, Smartphone, Sparkles } from "lucide-react";
+import { ArrowRight, Check, Crown, Lock, RefreshCw, Smartphone, Sparkles } from "lucide-react";
 import { useState } from "react";
-import ConfirmDialog from "../../components/Modals/ConfirmDialog";
+import FormErrorBanner from "../../components/errors/FormErrorBanner";
+import { SingleSpinner } from "../../components/Spinners/Spinners";
 import RectangleSkeleton from "../../components/SkeletonPageLoader/RectangularSkeleton";
 import { useFormError } from "../../hooks/form/useFormError";
 import { useGetPaymentMethod } from "../../hooks/paymentMethod/useGetPaymentMethod";
 import { useRenewPlan, useUpgradePlan } from "../../hooks/subscription/useChangePlan";
-import { Price, ironBorder, ironOutline } from "../../components/Subscription/BillingParts";
+import { Price, buttonProps, ironBorder, ironOutline } from "../../components/Subscription/BillingParts";
 import { formatDate, formatLimit, formatMoney, planGains } from "../../utils/subscription/planDisplay";
 
 const STEP_DOT = { width: "1rem", height: "1rem", placeItems: "center", fontSize: "0.625rem" };
 
 /**
- * Upgrade to another plan or renew the current one.
+ * Drawer to upgrade to another plan or renew the current one: the plan and
+ * what it covers, how to pay, and the total, with Pay pinned at the bottom.
  *
- *   <ModalButton action={{ modalContent: ChangePlanDialog }}
- *     rowData={{ mode: "upgrade" | "renew", plan, currentPlan, subscription }} />
+ *   <DrawerTrigger drawerChildren={ChangePlanDrawer} title="Upgrade to Growth Plan"
+ *     drawerData={{ mode: "upgrade" | "renew", plan, currentPlan, subscription }} />
  */
-export default function ChangePlanDialog({ handleClose, rowData }) {
-  const { mode = "upgrade", plan, currentPlan, subscription, focusKeys = [] } = rowData ?? {};
+export default function ChangePlanDrawer({ handleClose, drawerData }) {
+  const { mode = "upgrade", plan, currentPlan, subscription, focusKeys = [] } = drawerData ?? {};
   const isRenew = mode === "renew";
   const { formError, errorBannerRef, setClientError, handleServerError, clearFormError } = useFormError(
     isRenew ? "Renewal failed" : "Upgrade failed",
@@ -56,17 +58,9 @@ export default function ChangePlanDialog({ handleClose, rowData }) {
   const paymentReady = Boolean(methodId) && phone.replace(/\s/g, "").length >= 8;
 
   return (
-    <ConfirmDialog
-      title={isRenew ? `Renew ${plan?.name}` : `Upgrade to ${plan?.name}`}
-      icon={isRenew ? RefreshCw : Rocket}
-      confirmLabel={`Pay ${formatMoney(plan?.price, plan?.currency)}`}
-      onConfirm={handleConfirm}
-      onCancel={handleClose}
-      isPending={isPending}
-      error={formError}
-      errorRef={errorBannerRef}
-      onDismissError={clearFormError}
-    >
+    <div className="d-flex flex-column flex-grow-1 font-size-sm text-iron-800" style={{ minHeight: 0 }}>
+      <div className="drawer-content d-flex flex-column gap-4 px-3 py-3">
+      <FormErrorBanner ref={errorBannerRef} error={formError} onDismiss={clearFormError} className="m-0" />
       <section className="d-flex flex-column gap-3 p-3 border rounded-3 bg-iron-50 text-iron-800" style={ironBorder(200)} aria-label="Plan summary">
         <div className="d-flex flex-row align-items-start justify-content-between gap-3">
           <div className="d-flex flex-column gap-1" style={{ minWidth: 0 }}>
@@ -226,7 +220,17 @@ export default function ChangePlanDialog({ handleClose, rowData }) {
             : "Approve the request on your phone. New limits apply right away, and all your data stays."}
         </span>
       </div>
-    </ConfirmDialog>
+      </div>
+
+      <div className="drawer-footer border-top px-3 py-3" style={ironBorder(200)}>
+        <button type="button" {...buttonProps("ghost")} onClick={() => handleClose?.()} disabled={isPending}>
+          Cancel
+        </button>
+        <button type="button" {...buttonProps("primary")} onClick={handleConfirm} disabled={isPending} style={{ ...buttonProps("primary").style, minWidth: "9rem" }}>
+          {isPending ? <SingleSpinner /> : `Pay ${formatMoney(plan?.price, plan?.currency)}`}
+        </button>
+      </div>
+    </div>
   );
 }
 

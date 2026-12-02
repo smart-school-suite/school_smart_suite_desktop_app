@@ -3,13 +3,12 @@ import { useMemo } from "react";
 import { useSelector } from "react-redux";
 import { useNavigate } from "react-router-dom";
 import SubscriptionCheckOutWizzard from "../../DrawerContent/Subscription/SubscriptionCheckout/SubscriptionCheckoutWizzard";
-import { ModalButton } from "../../components/DataTableComponents/ActionComponent";
 import RectangleSkeleton from "../../components/SkeletonPageLoader/RectangularSkeleton";
 import PlanCard from "../../components/Subscription/PlanCard";
 import DrawerTrigger from "../../components/drawer/DrawerTrigger";
 import { NotFoundError } from "../../components/errors/Error";
 import { useGetSubscriptionPlans } from "../../hooks/subscription/useGetSubscriptionPlans";
-import PlanDetailsDialog from "../../ModalContent/Subscription/PlanDetailsDialog";
+import PlanLimitsDrawer from "../../DrawerContent/Subscription/PlanLimitsDrawer";
 import { SALES_CONTACT_URL, SIGNUP_PROMISES, toSignupPlans } from "../../utils/subscription/planDisplay";
 
 const PROMISE_ICONS = { lock: Lock, zap: Zap, headset: Headset };
@@ -71,15 +70,18 @@ function SubcriptionPlan() {
                   cta={<PickPlan plan={plan} countryId={schoolCredentials?.country_id?.id} />}
                   details={
                     plan.features.length > 0 && (
-                      <ModalButton
-                        action={{ modalContent: PlanDetailsDialog }}
-                        rowData={{ plan, baseline: plan.below_name ?? "the plan below" }}
+                      <DrawerTrigger
+                        className=""
+                        title={`${plan.name} limits`}
+                        placement="right"
                         size="md"
+                        drawerChildren={PlanLimitsDrawer}
+                        drawerData={{ plan, baseline: plan.below_name ?? "the plan below" }}
                       >
                         <button type="button" className="plan-card__link">
                           See all {plan.features.length} limits
                         </button>
-                      </ModalButton>
+                      </DrawerTrigger>
                     )
                   }
                 />
