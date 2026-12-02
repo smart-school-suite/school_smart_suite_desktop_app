@@ -3,7 +3,7 @@
  * styled only with the utility classes.
  */
 
-import { BILLING_BUTTON } from "../../utils/subscription/planDisplay";
+import { BILLING_BUTTON, STATUS_DOT } from "../../utils/subscription/planDisplay";
 
 export const PANEL = "bg-white border rounded-3";
 
@@ -12,15 +12,17 @@ export const PANEL = "bg-white border rounded-3";
  * .border-top / -start / -bottom read --bs-border-color. ironBorder() sets
  * that variable (the section root sets Iron 200 for everything inside);
  * ironOutline() draws a full border in one Iron shade on an element that
- * does not use .border.
+ * does not use .border. SOLID_BORDER draws the width and style only, so a
+ * border-* class sets the colour and hover-border-* classes can change it.
  */
 export const ironBorder = (shade) => ({ "--bs-border-color": `var(--iron-${shade})` });
 export const ironOutline = (shade) => ({ border: `1px solid ${shade === "transparent" ? "transparent" : `var(--iron-${shade})`}` });
+export const SOLID_BORDER = { borderWidth: 1, borderStyle: "solid" };
 
 /** Props for a section button: `primary` (app colour), `ghost` or `disabled`. */
 export const buttonProps = (variant = "ghost", className = "") => ({
   className: `${BILLING_BUTTON[variant]} ${className}`.trim(),
-  style: variant === "primary" ? { border: "1px solid var(--primary-color)" } : ironOutline(200),
+  style: SOLID_BORDER,
 });
 
 /** Grey square that holds a section icon. */
@@ -37,19 +39,14 @@ export function IconBox({ icon: BoxIcon, size = 16 }) {
 }
 
 /**
- * A dot and a word. `tone`: "default" (dark dot), "alert" (dark dot, bold)
- * or "muted" (hollow dot, grey text).
+ * A coloured dot and a word. `tone`: "success" (fern), "warning" (old lace),
+ * "danger" (red, bold) or "muted" (hollow dot, grey text).
  */
-export function StatusLabel({ tone = "default", children, className = "" }) {
-  const dot =
-    tone === "muted"
-      ? "bg-transparent"
-      : tone === "alert"
-        ? "bg-iron-950"
-        : "bg-iron-800";
+export function StatusLabel({ tone = "success", children, className = "" }) {
+  const dot = STATUS_DOT[tone] ?? STATUS_DOT.success;
   return (
     <span
-      className={`d-inline-flex align-items-center gap-2 font-size-xs text-nowrap ${tone === "muted" ? "text-iron-500" : "text-iron-800"} ${tone === "alert" ? "fw-semibold" : "fw-medium"} ${className}`}
+      className={`d-inline-flex align-items-center gap-2 font-size-xs text-nowrap ${tone === "muted" ? "text-iron-500" : "text-iron-800"} ${tone === "danger" ? "fw-semibold" : "fw-medium"} ${className}`}
     >
       <span
         className={`d-inline-block rounded-circle flex-shrink-0 ${dot}`}

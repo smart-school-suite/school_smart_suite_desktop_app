@@ -43,7 +43,7 @@ function UsageRow({ row, nextPlan, last }) {
   const none = <span className="text-iron-400">—</span>;
 
   return (
-    <tr className="hover-bg-iron-50">
+    <tr className="hover-bg-primary-50 transition-all">
       <th scope="row" className={`${td} fw-normal`}>
         <div className="d-flex flex-column" style={{ minWidth: 0, maxWidth: "18rem" }}>
           <span className="fw-medium text-iron-800 text-truncate" title={row.name}>{row.name}</span>

@@ -33,12 +33,12 @@ export const RECOMMENDATION_LOOK = {
 
 // Usage status → wording and how loudly the status reads.
 export const USAGE_STATUS = {
-  healthy: { label: "Healthy", tone: "muted" },
-  unlimited: { label: "Unlimited", tone: "muted" },
-  included: { label: "Included", tone: "muted" },
-  warning: { label: "Near limit", tone: "default" },
-  critical: { label: "Almost full", tone: "alert" },
-  exceeded: { label: "Over limit", tone: "alert" },
+  healthy: { label: "Healthy", tone: "success" },
+  unlimited: { label: "Unlimited", tone: "success" },
+  included: { label: "Included", tone: "success" },
+  warning: { label: "Near limit", tone: "warning" },
+  critical: { label: "Almost full", tone: "danger" },
+  exceeded: { label: "Over limit", tone: "danger" },
   locked: { label: "Not included", tone: "muted" },
 };
 
@@ -186,16 +186,24 @@ export const SIGNUP_PROMISES = [
 // Use buttonProps() from components/Subscription/BillingParts, which also draws the border.
 const BUTTON_BASE = "d-inline-flex align-items-center justify-content-center gap-2 rounded-3 font-size-sm fw-medium px-3 py-2 text-nowrap text-decoration-none transition-all";
 export const BILLING_BUTTON = {
-  primary: `${BUTTON_BASE} primary-background text-white hover-bg-primary-600`,
-  ghost: `${BUTTON_BASE} bg-transparent text-iron-700 hover-bg-iron-100 hover-text-iron-800`,
-  disabled: `${BUTTON_BASE} bg-iron-100 text-iron-400`,
+  primary: `${BUTTON_BASE} border-primary-500 primary-background text-white hover-bg-primary-600 hover-border-primary-600`,
+  ghost: `${BUTTON_BASE} border-iron-200 bg-transparent text-iron-700 hover-bg-primary-50 hover-border-primary-200 hover-text-primary-700`,
+  disabled: `${BUTTON_BASE} border-iron-200 bg-iron-100 text-iron-400`,
 };
 
-// Usage status → the meter's fill shade.
+// Usage status → the meter's fill colour.
 export const USAGE_FILL = {
-  healthy: "bg-iron-500",
-  warning: "bg-iron-700",
-  critical: "bg-iron-900",
-  exceeded: "bg-iron-900",
-  unlimited: "bg-iron-300",
+  healthy: "bg-fern-500",
+  warning: "bg-old-lace-400",
+  critical: "bg-red-400",
+  exceeded: "bg-red-500",
+  unlimited: "bg-fern-200",
+};
+
+// Status tone → the dot beside a status word.
+export const STATUS_DOT = {
+  success: "bg-fern-500",
+  warning: "bg-old-lace-400",
+  danger: "bg-red-500",
+  muted: "bg-transparent",
 };

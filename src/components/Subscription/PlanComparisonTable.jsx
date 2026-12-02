@@ -89,7 +89,7 @@ function Cell({ feature }) {
   if (!feature) return <Minus size={14} className="text-iron-400" aria-label="Not available" />;
   if (feature.limit_type === "boolean") {
     return feature.value ? (
-      <Check size={14} strokeWidth={2.5} className="text-iron-700" aria-label="Included" />
+      <Check size={14} strokeWidth={2.5} className="text-fern-500" aria-label="Included" />
     ) : (
       <Minus size={14} className="text-iron-400" aria-label="Not included" />
     );

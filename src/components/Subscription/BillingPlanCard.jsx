@@ -1,6 +1,6 @@
 import { Check, Crown, Sparkles, Star } from "lucide-react";
 import { formatLimit, formatMoney, planGains } from "../../utils/subscription/planDisplay";
-import { Price, ironBorder, ironOutline } from "./BillingParts";
+import { Price, SOLID_BORDER, ironBorder } from "./BillingParts";
 
 /**
  * Plan card for Settings → Subscription & Billing: neutral, equal-height,
@@ -23,12 +23,16 @@ export default function BillingPlanCard({ plan, currentPlan, cta, details, maxFe
   const showsGains = gains.some((feature) => feature.change === "up");
   const hidden = Math.max(0, (plan.features?.length ?? 0) - gains.length);
   const surface = plan.is_current ? "bg-iron-50" : "bg-white";
-  const border = plan.is_current ? 300 : plan.is_recommended ? 700 : 200;
+  const border = plan.is_current
+    ? "border-iron-300"
+    : plan.is_recommended
+      ? "border-iron-700"
+      : "border-iron-200 hover-border-primary-200";
 
   return (
     <article
-      className={`h-100 d-flex flex-column gap-3 p-4 rounded-3 transition-all ${surface}`}
-      style={{ ...ironOutline(border), ...ironBorder(200), ...(plan.is_recommended ? { boxShadow: "inset 0 0 0 1px var(--iron-700)" } : {}) }}
+      className={`h-100 d-flex flex-column gap-3 p-4 rounded-3 transition-all ${surface} ${border}`}
+      style={{ ...SOLID_BORDER, ...ironBorder(200), ...(plan.is_recommended ? { boxShadow: "inset 0 0 0 1px var(--iron-700)" } : {}) }}
       aria-label={`${plan.name}${tag ? `, ${tag.label}` : ""}`}
     >
       <div className="d-flex flex-column gap-1">
@@ -67,7 +71,7 @@ export default function BillingPlanCard({ plan, currentPlan, cta, details, maxFe
         <ul className="list-unstyled m-0 d-flex flex-column gap-2">
           {gains.map((feature) => (
             <li key={feature.key} className="d-flex flex-row align-items-center gap-2 font-size-sm text-iron-700" style={{ minWidth: 0 }}>
-              <Check size={14} strokeWidth={2.5} className="flex-shrink-0 text-iron-600" aria-hidden="true" />
+              <Check size={14} strokeWidth={2.5} className="flex-shrink-0 text-fern-500" aria-hidden="true" />
               <span className="text-truncate" title={feature.description}>
                 <strong className="fw-semibold text-iron-800">{formatLimit(feature)}</strong> {feature.name}
               </span>
