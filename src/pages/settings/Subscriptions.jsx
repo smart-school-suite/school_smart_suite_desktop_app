@@ -23,8 +23,8 @@ const TABS = [
 const PROMISE_ICONS = { zap: Zap, shield: ShieldCheck, chart: BarChart3 };
 
 const SUBSCRIPTION_STATUS = {
-  active: { label: "Active", tone: "default" },
-  expired: { label: "Expired", tone: "alert" },
+  active: { label: "Active", tone: "success" },
+  expired: { label: "Expired", tone: "danger" },
   cancelled: { label: "Cancelled", tone: "muted" },
   pending: { label: "Pending", tone: "muted" },
 };
@@ -148,7 +148,7 @@ function Content({ insights, tab, setTab, showTab, plansRef }) {
                 className={`d-inline-flex align-items-center gap-2 px-3 py-1 rounded-2 font-size-sm transition-all ${
                   tab === item.id
                     ? "bg-white text-iron-800 fw-medium"
-                    : "bg-transparent text-iron-500 hover-text-iron-800"
+                    : "bg-transparent text-iron-500 hover-text-primary-600"
                 }`}
                 style={ironOutline(tab === item.id ? 200 : "transparent")}
               >
@@ -341,7 +341,7 @@ function PlansPanel({ plans, currentPlan, subscription, renewalDue, focusKeys })
                   drawerChildren={PlanLimitsDrawer}
                   drawerData={{ plan, monochrome: true }}
                 >
-                  <button type="button" className="border-0 bg-transparent p-0 font-size-xs text-iron-500 hover-text-iron-800 transition-all">
+                  <button type="button" className="border-0 bg-transparent p-0 font-size-xs text-iron-500 hover-text-primary-600 transition-all">
                     See all {plan.features.length} limits
                   </button>
                 </DrawerTrigger>

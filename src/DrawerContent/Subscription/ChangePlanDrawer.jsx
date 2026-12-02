@@ -6,7 +6,7 @@ import RectangleSkeleton from "../../components/SkeletonPageLoader/RectangularSk
 import { useFormError } from "../../hooks/form/useFormError";
 import { useGetPaymentMethod } from "../../hooks/paymentMethod/useGetPaymentMethod";
 import { useRenewPlan, useUpgradePlan } from "../../hooks/subscription/useChangePlan";
-import { Price, buttonProps, ironBorder, ironOutline } from "../../components/Subscription/BillingParts";
+import { Price, SOLID_BORDER, buttonProps, ironBorder, ironOutline } from "../../components/Subscription/BillingParts";
 import { formatDate, formatLimit, formatMoney, planGains } from "../../utils/subscription/planDisplay";
 
 const STEP_DOT = { width: "1rem", height: "1rem", placeItems: "center", fontSize: "0.625rem" };
@@ -110,7 +110,7 @@ export default function ChangePlanDrawer({ handleClose, drawerData }) {
             <ul className="list-unstyled m-0 d-flex flex-column gap-2">
               {(isRenew ? keeps : gains).map((feature) => (
                 <li key={feature.key} className="d-flex flex-row align-items-center gap-2 font-size-xs" style={{ minWidth: 0 }}>
-                  <Check size={14} strokeWidth={2.5} className="text-iron-600 flex-shrink-0" aria-hidden="true" />
+                  <Check size={14} strokeWidth={2.5} className="text-fern-500 flex-shrink-0" aria-hidden="true" />
                   <span className="text-truncate text-iron-700">
                     <span className="fw-semibold text-iron-800">{formatLimit(feature)}</span> {feature.name}
                   </span>
@@ -128,7 +128,7 @@ export default function ChangePlanDrawer({ handleClose, drawerData }) {
 
       <fieldset className="d-flex flex-column gap-2 border-0 p-0 m-0">
         <legend className="d-inline-flex align-items-center gap-2 font-size-xs fw-semibold text-iron-700 mb-1">
-          <span className={`d-inline-grid flex-shrink-0 rounded-circle transition-all ${methodId ? "bg-iron-800 text-iron-50" : "bg-iron-200 text-iron-600"}`} style={STEP_DOT}>
+          <span className={`d-inline-grid flex-shrink-0 rounded-circle transition-all ${methodId ? "primary-background text-white" : "bg-iron-200 text-iron-600"}`} style={STEP_DOT}>
             {methodId ? <Check size={9} strokeWidth={3} /> : "1"}
           </span>
           Pay with
@@ -145,9 +145,9 @@ export default function ChangePlanDrawer({ handleClose, drawerData }) {
                 <label
                   key={method.id}
                   className={`d-flex flex-row align-items-center gap-2 px-3 py-2 rounded-3 cursor-pointer transition-all ${
-                    selected ? "bg-iron-100" : "bg-white hover-bg-iron-50"
+                    selected ? "bg-primary-50 border-primary-500" : "bg-white border-iron-200 hover-bg-primary-50 hover-border-primary-200"
                   }`}
-                  style={{ minWidth: 0, ...ironOutline(selected ? 800 : 200) }}
+                  style={{ minWidth: 0, ...SOLID_BORDER }}
                 >
                   <input
                     type="radio"
@@ -167,8 +167,8 @@ export default function ChangePlanDrawer({ handleClose, drawerData }) {
                   />
                   <span className="font-size-xs fw-medium text-truncate flex-grow-1">{method.name}</span>
                   <span
-                    className={`d-grid flex-shrink-0 rounded-circle transition-all text-iron-50 ${selected ? "bg-iron-800" : ""}`}
-                    style={{ width: "1rem", height: "1rem", placeItems: "center", ...ironOutline(selected ? 800 : 300) }}
+                    className={`d-grid flex-shrink-0 rounded-circle transition-all text-white ${selected ? "primary-background border-primary-500" : "border-iron-300"}`}
+                    style={{ width: "1rem", height: "1rem", placeItems: "center", ...SOLID_BORDER }}
                     aria-hidden="true"
                   >
                     {selected && <Check size={10} strokeWidth={3} />}
@@ -182,12 +182,12 @@ export default function ChangePlanDrawer({ handleClose, drawerData }) {
 
       <label className="d-flex flex-column gap-1">
         <span className="d-inline-flex align-items-center gap-2 font-size-xs fw-semibold text-iron-700">
-          <span className={`d-inline-grid flex-shrink-0 rounded-circle transition-all ${paymentReady ? "bg-iron-800 text-iron-50" : "bg-iron-200 text-iron-600"}`} style={STEP_DOT}>
+          <span className={`d-inline-grid flex-shrink-0 rounded-circle transition-all ${paymentReady ? "primary-background text-white" : "bg-iron-200 text-iron-600"}`} style={STEP_DOT}>
             {paymentReady ? <Check size={9} strokeWidth={3} /> : "2"}
           </span>
           Mobile money number
         </span>
-        <span className="d-flex flex-row align-items-center gap-2 px-3 rounded-3 bg-white transition-all" style={ironOutline(200)}>
+        <span className="d-flex flex-row align-items-center gap-2 px-3 rounded-3 bg-white border-iron-200 hover-border-primary-200 transition-all" style={SOLID_BORDER}>
           <Smartphone size={14} className="text-iron-400 flex-shrink-0" aria-hidden="true" />
           <input
             type="tel"

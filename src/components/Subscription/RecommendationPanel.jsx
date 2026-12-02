@@ -61,7 +61,7 @@ export default function RecommendationPanel({ recommendation, subscription, acti
               </div>
               <MeterRow
                 percent={subscription.elapsed_percent}
-                status={subscription.renewal_due ? "critical" : "healthy"}
+                status={subscription.renewal_due ? "warning" : "healthy"}
                 label="Billing period elapsed"
               />
             </div>
