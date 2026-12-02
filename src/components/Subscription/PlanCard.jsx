@@ -5,7 +5,7 @@ import { formatLimit, formatMoney, planGains } from "../../utils/subscription/pl
  * Fixed-size plan summary. The strongest gains over the current plan come
  * first; the full list opens on demand (`details`).
  *
- *   <PlanCard plan={plan} cta={<button/>} details={<ModalButton/>} focusKeys={["school.courses"]} />
+ *   <PlanCard plan={plan} cta={<button/>} details={<DrawerTrigger/>} focusKeys={["school.courses"]} />
  *
  * `gainsHeading` replaces "What you gain" (sign-up: "Everything in Basic, plus");
  * `style` lets a grid stagger the entrance (`--plan-index`).

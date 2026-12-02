@@ -7,7 +7,7 @@ import { Price, ironBorder, ironOutline } from "./BillingParts";
  * the current plan on a grey surface and the recommended one with a dark
  * border. The strongest gains over the current plan come first.
  *
- *   <BillingPlanCard plan={plan} currentPlan={current} cta={<button/>} details={<ModalButton/>} />
+ *   <BillingPlanCard plan={plan} currentPlan={current} cta={<button/>} details={<DrawerTrigger/>} />
  */
 export default function BillingPlanCard({ plan, currentPlan, cta, details, maxFeatures = 5, focusKeys = [] }) {
   const tag = plan.is_current
