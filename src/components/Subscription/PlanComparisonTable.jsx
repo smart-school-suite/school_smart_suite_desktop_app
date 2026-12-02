@@ -2,7 +2,8 @@ import { Check, Minus } from "lucide-react";
 import { formatLimit, formatMoney } from "../../utils/subscription/planDisplay";
 import { PANEL } from "./BillingParts";
 
-const CELL = "px-3 py-2 border-bottom text-center text-nowrap align-middle";
+const BASE = "px-3 py-2 border-bottom text-nowrap align-middle";
+const CELL = `${BASE} text-center font-size-sm`;
 
 /**
  * Every feature limit side by side. The current plan's column sits on grey,
@@ -26,9 +27,9 @@ export default function PlanComparisonTable({ plans = [] }) {
     plan.is_current
       ? { className: "bg-iron-100" }
       : plan.is_recommended
-        ? { style: { boxShadow: "inset 1px 0 0 var(--iron-300), inset -1px 0 0 var(--iron-300)" } }
+        ? { style: { boxShadow: "inset 1px 0 0 var(--primary-color-200), inset -1px 0 0 var(--primary-color-200)" } }
         : {};
-  const sticky = "position-sticky start-0 text-start bg-white";
+  const sticky = `${BASE} position-sticky start-0 text-start bg-white`;
 
   return (
     <div className={`${PANEL} overflow-auto scroll-bar-sm`}>
@@ -36,7 +37,7 @@ export default function PlanComparisonTable({ plans = [] }) {
         <caption className="visually-hidden">Feature limits by plan</caption>
         <thead className="bg-transparent">
           <tr>
-            <th scope="col" className={`${CELL} ${sticky} bg-iron-50 font-size-xs fw-medium text-iron-500`} style={{ minWidth: "12rem", zIndex: 1 }}>
+            <th scope="col" className={`${sticky} bg-iron-50 font-size-xs fw-medium text-iron-500`} style={{ minWidth: "12rem", zIndex: 1 }}>
               Feature
             </th>
             {plans.map((plan) => {
@@ -46,7 +47,7 @@ export default function PlanComparisonTable({ plans = [] }) {
                   <div className="d-flex flex-column align-items-center gap-0-5">
                     <span className="font-size-sm fw-semibold text-iron-800">{plan.name}</span>
                     <span className="font-size-xs fw-normal text-iron-500">{formatMoney(plan.price, plan.currency)} / yr</span>
-                    <span className="font-size-xs fw-medium text-iron-700" style={{ minHeight: "1rem" }}>
+                    <span className={`font-size-xs fw-medium ${plan.is_recommended ? "text-primary-600" : "text-iron-700"}`} style={{ minHeight: "1rem" }}>
                       {plan.is_current ? "Current" : plan.is_recommended ? "Recommended" : ""}
                     </span>
                   </div>
@@ -60,7 +61,7 @@ export default function PlanComparisonTable({ plans = [] }) {
             const edge = index === features.length - 1 ? "border-0" : "";
             return (
               <tr key={feature.key}>
-                <th scope="row" className={`${CELL} ${sticky} ${edge} fw-normal text-iron-700`} style={{ zIndex: 1 }} title={feature.description}>
+                <th scope="row" className={`${sticky} ${edge} font-size-sm fw-normal text-iron-700`} style={{ zIndex: 1 }} title={feature.description}>
                   {feature.name}
                 </th>
                 {plans.map((plan) => {
