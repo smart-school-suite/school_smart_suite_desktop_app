@@ -3,8 +3,9 @@ import { formatLimit, formatMoney, planGains } from "../../utils/subscription/pl
 import { Price, SOLID_BORDER, ironBorder } from "./BillingParts";
 
 /**
- * Plan card for Settings → Subscription & Billing: neutral, equal-height,
- * the current plan on a grey surface and the recommended one with a
+ * Plan card for Settings → Subscription & Billing: equal-height, a grey
+ * top section (name, description, price) over a white body, the current
+ * plan on a darker grey and the recommended one with a
  * primary border. The strongest gains over the current plan come first.
  *
  *   <BillingPlanCard plan={plan} currentPlan={current} cta={<button/>} details={<DrawerTrigger/>} />
@@ -22,7 +23,8 @@ export default function BillingPlanCard({ plan, currentPlan, cta, details, maxFe
   const gains = planGains(plan, maxFeatures, focusKeys);
   const showsGains = gains.some((feature) => feature.change === "up");
   const hidden = Math.max(0, (plan.features?.length ?? 0) - gains.length);
-  const surface = plan.is_current ? "bg-iron-50" : "bg-white";
+  // Chrome-style toolbar: a grey top section over a white body; darker grey marks the current plan
+  const top = plan.is_current ? "bg-iron-100" : "bg-iron-50";
   const border = plan.is_current
     ? "border-iron-300"
     : plan.is_recommended
@@ -31,15 +33,16 @@ export default function BillingPlanCard({ plan, currentPlan, cta, details, maxFe
 
   return (
     <article
-      className={`h-100 d-flex flex-column gap-3 p-4 rounded-3 transition-all ${surface} ${border}`}
+      className={`h-100 d-flex flex-column rounded-4 overflow-hidden bg-white transition-all ${border}`}
       style={{ ...SOLID_BORDER, ...ironBorder(200), ...(plan.is_recommended ? { boxShadow: "0 0 0 3px var(--primary-color-100)" } : {}) }}
       aria-label={`${plan.name}${tag ? `, ${tag.label}` : ""}`}
     >
+      <header className={`d-flex flex-column gap-3 px-4 pt-4 pb-3 border-bottom ${top}`}>
       <div className="d-flex flex-column gap-1">
-        <div className="d-flex flex-row align-items-start justify-content-between gap-3">
-          <span className="d-inline-flex align-items-center gap-2 font-size-sm fw-semibold text-iron-800" style={{ minWidth: 0 }}>
+        <div className="d-flex flex-row align-items-center justify-content-between gap-3">
+          <span className="d-inline-flex align-items-center gap-2 font-size-md fw-semibold text-iron-800" style={{ minWidth: 0 }}>
             <span className="text-truncate">{plan.name}</span>
-            {plan.max_plan && <Crown size={14} className="flex-shrink-0 text-iron-500" aria-label="Top plan" />}
+            {plan.max_plan && <Crown size={16} className="flex-shrink-0 text-iron-500" aria-label="Top plan" />}
           </span>
           {tag && (
             <span className={`d-inline-flex align-items-center gap-1 flex-shrink-0 text-nowrap ${plan.is_recommended ? "fw-semibold text-primary-600" : "fw-medium text-iron-600"}`} style={{ fontSize: "0.6875rem" }}>
@@ -61,9 +64,9 @@ export default function BillingPlanCard({ plan, currentPlan, cta, details, maxFe
             : `About ${formatMoney(plan.monthly_price, plan.currency)} a month`}
         </span>
       </div>
+      </header>
 
-      <div className="border-top" />
-
+      <div className="d-flex flex-column gap-3 flex-grow-1 p-4">
       <div className="d-flex flex-column gap-2">
         <span className="font-size-xs fw-medium text-iron-500">
           {showsGains && currentPlan ? `Everything in ${currentPlan.name}, plus` : "Includes"}
@@ -93,6 +96,7 @@ export default function BillingPlanCard({ plan, currentPlan, cta, details, maxFe
       <div className="mt-auto d-flex flex-column gap-2">
         {cta}
         {details && <div className="d-flex justify-content-center">{details}</div>}
+      </div>
       </div>
     </article>
   );
