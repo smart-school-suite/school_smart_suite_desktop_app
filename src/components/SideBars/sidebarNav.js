@@ -15,6 +15,7 @@ import {
   FileCheck2,
   FileSpreadsheet,
   GraduationCap,
+  LayoutDashboard,
   Megaphone,
   PlusCircle,
   Receipt,
@@ -35,6 +36,7 @@ import {
   adminRoutes,
   announcementRoutes,
   courseRoutes,
+  dashboardRoutes,
   electionRoutes,
   eventRoutes,
   examRoutes,
@@ -61,6 +63,13 @@ import {
  * Add a section or item here and both sidebars pick it up.
  */
 export const sideBarData = [
+  {
+    key: "dashboard",
+    title: "Dashboard",
+    icon: LayoutDashboard,
+    path: "/",
+    routes: dashboardRoutes,
+  },
   {
     key: "administrator",
     title: "Administrator",
