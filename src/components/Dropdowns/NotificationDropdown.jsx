@@ -1,5 +1,4 @@
 import React from "react";
-import { Icon } from "@iconify/react";
 import { CSSTransition } from "react-transition-group";
 import {
   useFloating,
@@ -14,6 +13,8 @@ import { useGetNotifications } from "../../hooks/notification/useGetNotification
 import { useMarkAllNotificationsAsRead } from "../../hooks/notification/useMarkAllNotifcationAsRead";
 import { formatISOTimeSince } from "../../utils/functions";
 import { useSelector } from "react-redux";
+import { HEAD_ACTION, HEAD_ACTION_SIZE, headActionTone } from "../NavBars/headAction";
+import { Bell } from "lucide-react";
 function NotificationDropdown() {
   const [isToggled, setIsToggeled] = useState(false);
   const darkMode = useSelector((state) => state.theme.darkMode);
@@ -44,13 +45,16 @@ function NotificationDropdown() {
   return (
     <>
       <div
-        className={`${darkMode ? 'dark-bg' : "bg-white"} gainsboro-color dashboard-nav circle-action pointer-cursor position-relative`}
+        className={`${HEAD_ACTION} ${headActionTone(darkMode)} position-relative`}
+        style={HEAD_ACTION_SIZE}
         ref={refs.setReference}
         onClick={toggleDropdown}
+        role="button"
+        aria-label="Notifications"
       >
-        <Icon icon="solar:bell-linear" className="z-1" />
+        <Bell size={15} className="z-1" aria-hidden="true" />
         {notifications?.data?.unread.length > 0 ? (
-          <button className="notification-pill">
+          <button className="notification-pill" style={{ top: "-0.4rem", right: "-0.4rem" }}>
             {isLoading ? null : notifications?.data?.unread?.length}
           </button>
         ) : null}
