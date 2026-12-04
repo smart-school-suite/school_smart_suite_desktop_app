@@ -70,7 +70,7 @@ export default function RecommendationPanel({ recommendation, subscription, acti
 
         {plan && (
           <div
-            className="col-12 col-xl-3 d-flex flex-column gap-3 px-3 py-3 bg-iron-100 border-start"
+            className="col-12 col-xl-3 d-flex flex-column gap-3 px-3 py-3 bg-white border-start"
             role="complementary"
             aria-label={look.planLabel}
           >
