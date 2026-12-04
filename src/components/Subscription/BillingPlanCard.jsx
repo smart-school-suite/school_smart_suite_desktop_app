@@ -1,11 +1,11 @@
 import { Check, Crown, Sparkles, Star } from "lucide-react";
 import { formatLimit, formatMoney, planGains } from "../../utils/subscription/planDisplay";
-import { Price, SOLID_BORDER, ironBorder } from "./BillingParts";
+import { Price, SOLID_BORDER, ironBorder, ironOutline } from "./BillingParts";
 
 /**
  * Plan card for Settings → Subscription & Billing: equal-height, a grey
  * top section (name, description, price) over a white body, the current
- * plan on a darker grey and the recommended one with a
+ * plan marked by a white "Current plan" pill and the recommended one with a
  * primary border. The strongest gains over the current plan come first.
  *
  *   <BillingPlanCard plan={plan} currentPlan={current} cta={<button/>} details={<DrawerTrigger/>} />
@@ -23,8 +23,8 @@ export default function BillingPlanCard({ plan, currentPlan, cta, details, maxFe
   const gains = planGains(plan, maxFeatures, focusKeys);
   const showsGains = gains.some((feature) => feature.change === "up");
   const hidden = Math.max(0, (plan.features?.length ?? 0) - gains.length);
-  // Chrome-style toolbar: a grey top section over a white body; darker grey marks the current plan
-  const top = plan.is_current ? "bg-iron-200" : "bg-iron-100";
+  // Chrome-style toolbar: the same grey top section on every card over a white body
+  const top = "bg-iron-100";
   const border = plan.is_current
     ? "border-iron-300"
     : plan.is_recommended
@@ -45,7 +45,16 @@ export default function BillingPlanCard({ plan, currentPlan, cta, details, maxFe
             {plan.max_plan && <Crown size={16} className="flex-shrink-0 text-iron-500" aria-label="Top plan" />}
           </span>
           {tag && (
-            <span className={`d-inline-flex align-items-center gap-1 flex-shrink-0 text-nowrap ${plan.is_recommended ? "fw-semibold text-primary-600" : "fw-medium text-iron-600"}`} style={{ fontSize: "0.6875rem" }}>
+            <span
+              className={`d-inline-flex align-items-center gap-1 flex-shrink-0 text-nowrap ${
+                plan.is_current
+                  ? "bg-white rounded-pill px-2 py-1 fw-medium text-iron-800"
+                  : plan.is_recommended
+                    ? "fw-semibold text-primary-600"
+                    : "fw-medium text-iron-600"
+              }`}
+              style={{ fontSize: "0.6875rem", lineHeight: 1.2, ...(plan.is_current ? ironOutline(200) : {}) }}
+            >
               <TagIcon size={12} aria-hidden="true" />
               {tag.label}
             </span>
