@@ -53,7 +53,7 @@ function NotificationDropdown() {
         aria-label="Notifications"
       >
         <Bell size={15} className="z-1" aria-hidden="true" />
-        {notifications?.data?.unread.length > 0 ? (
+        {notifications?.data?.unread?.length > 0 ? (
           <button className="notification-pill" style={{ top: "-0.4rem", right: "-0.4rem" }}>
             {isLoading ? null : notifications?.data?.unread?.length}
           </button>
@@ -88,7 +88,7 @@ export default NotificationDropdown;
 function Notifications({ notificationData, isLoading }) {
   const { mutate: markAllNotificationAsRead } = useMarkAllNotificationsAsRead();
   useEffect(() => {
-    if (notificationData.unread.length > 0) {
+    if (notificationData?.unread?.length > 0) {
       markAllNotificationAsRead();
     }
   }, [notificationData?.unread]);
@@ -96,7 +96,7 @@ function Notifications({ notificationData, isLoading }) {
     <>
       {isLoading ? null : (
         <>
-          {notificationData?.unread.map((items) => (
+          {(notificationData?.unread ?? []).map((items) => (
             <>
               <div className="d-flex flex-row align-items-center gap-2 w-100 px-1">
                 <div className="blue-pill"></div>
@@ -122,7 +122,7 @@ function Notifications({ notificationData, isLoading }) {
               </div>
             </>
           ))}
-          {notificationData?.read.map((items) => (
+          {(notificationData?.read ?? []).map((items) => (
             <>
               <div className="d-flex flex-row align-items-center gap-2 w-100 px-1">
                 <div className="d-flex flex-column w-100 gap-2">

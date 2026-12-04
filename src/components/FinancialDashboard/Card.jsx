@@ -1,17 +1,16 @@
 import { ClipboardCheck, Coins, Receipt, Wallet } from "lucide-react";
 import { useSelector } from "react-redux";
-import { useGetCardStats } from "../../hooks/financialAnalytics/useGetCardStats";
-import { useGetSchoolRevenue } from "../../hooks/financialAnalytics/useGetSchoolRevenue";
 import { formatNumber } from "../../utils/functions";
 import { StatCards } from "../Dashboard/DashboardPanel";
+import { useFinancialCards, useFinancialRevenue } from "../../hooks/dashboard/useDashboardData";
 
 const share = (part, whole) => (Number(whole) > 0 ? (Number(part) / Number(whole)) * 100 : 0);
 const shareNote = (part, whole) => (Number(whole) > 0 ? `${share(part, whole).toFixed(1)}% of revenue` : "No revenue recorded yet");
 
 /** Financial headline figures: revenue, then the API's card-stats. */
 function FinanceDashboardCard() {
-  const cards = useGetCardStats(2025);
-  const revenueQuery = useGetSchoolRevenue(2025);
+  const cards = useFinancialCards();
+  const revenueQuery = useFinancialRevenue();
   const currency = useSelector((state) => state.auth.user?.schoolDetails?.school?.country?.currency);
   const revenue = revenueQuery.data?.data?.revenue ?? 0;
   const stats = cards.data?.data ?? {};

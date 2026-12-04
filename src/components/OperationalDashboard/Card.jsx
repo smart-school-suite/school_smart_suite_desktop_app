@@ -1,13 +1,12 @@
 import { Boxes, Building2, DoorOpen, Users } from "lucide-react";
-import { useGetCardStats } from "../../hooks/operationalAnalytics/useGetCardStats";
-import { useGetStudentTotal } from "../../hooks/operationalAnalytics/useGetTotalStudent";
 import { formatNumber } from "../../utils/functions";
 import { StatCards } from "../Dashboard/DashboardPanel";
+import { useOperationalCards, useStudentTotal } from "../../hooks/dashboard/useDashboardData";
 
 /** Operational headline figures: current students, then departments, specialties and halls. */
 function OperationalDashboardCard() {
-  const cards = useGetCardStats();
-  const students = useGetStudentTotal();
+  const cards = useOperationalCards();
+  const students = useStudentTotal();
   const stats = cards.data?.data ?? {};
   const total = students.data?.data ?? {};
   const enrolled = Number(total.enrolled_students) || 0;

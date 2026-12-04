@@ -1,13 +1,13 @@
 import { useSelector } from "react-redux";
-import { useGetStudentRegistration } from "../../hooks/operationalAnalytics/useGetStudentRegistration";
 import { formatNumber } from "../../utils/functions";
 import { DashboardPanel, PanelError, PanelSkeleton } from "../Dashboard/DashboardPanel";
+import { useStudentRegistration } from "../../hooks/dashboard/useDashboardData";
 
 const TITLE = "Academic Enrollment";
 
 /** Registered students this year, with the per-gender totals the API returns. */
 function StudentRegistrationCard() {
-  const { data: registration, isLoading, error } = useGetStudentRegistration(2025);
+  const { data: registration, isLoading, error } = useStudentRegistration();
   const darkMode = useSelector((state) => state.theme.darkMode);
   if (isLoading) return <PanelSkeleton />;
   if (error) return <PanelError title={TITLE} />;
