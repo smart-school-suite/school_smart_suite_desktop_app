@@ -11,7 +11,7 @@ function StudentLevelDropoutRate() {
   const rows = dropoutRate?.data ?? [];
   return (
     <DashboardPanel title={TITLE} description="Enrollment and dropouts at each level.">
-      <div className="border rounded-3 overflow-hidden">
+      <div className="rounded-3 overflow-hidden">
         <table className="dashboard-table">
           <thead>
             <tr>
