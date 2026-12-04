@@ -2,6 +2,7 @@ import {
   AtSign,
   Dot,
   ImageUp,
+  KeyRound,
   Mail,
   MapPin,
   Phone,
@@ -17,6 +18,7 @@ import ProfileAvatar, { getAvatarSources, getInitials } from "../../components/P
 import ProfilePhotoMenu from "../../components/Profile/ProfilePhotoMenu";
 import { useProfilePhoto } from "../../components/Profile/useProfilePhoto";
 import RectangleSkeleton from "../../components/SkeletonPageLoader/RectangularSkeleton";
+import ChangePassword from "../../DrawerContent/Profile/ChangePassword";
 import EditProfile from "../../DrawerContent/Profile/EditProfile";
 import { useGetAuthSchoolAdmin } from "../../hooks/schoolAdmin/useGetAuthSchoolAdmin";
 
@@ -57,6 +59,7 @@ function Profile() {
   const { data, isLoading, error } = useGetAuthSchoolAdmin();
   const tone = useSettingsTone();
   const [drawer, setDrawer] = useState({ open: false, focusField: null });
+  const [passwordOpen, setPasswordOpen] = useState(false);
   const schoolAdmin = data?.data?.authSchoolAdmin;
   const school = data?.data?.schoolDetails?.school;
   const photoSources = getAvatarSources(schoolAdmin);
@@ -178,7 +181,27 @@ function Profile() {
         </SettingsSection>
       ))}
 
+      <SettingsSection title="Security">
+        <SettingsRow
+          icon={KeyRound}
+          label="Password"
+          value="••••••••••"
+          plain
+          onClick={() => setPasswordOpen(true)}
+        />
+      </SettingsSection>
+
       {photo.elements}
+
+      <Drawer
+        isOpen={passwordOpen}
+        onClose={() => setPasswordOpen(false)}
+        title="Change password"
+        size="md"
+        closeOnOutsideClick={false}
+      >
+        <ChangePassword handleClose={() => setPasswordOpen(false)} />
+      </Drawer>
 
       <Drawer isOpen={drawer.open} onClose={closeEditor} title="Edit profile" size="md" className="profile-drawer">
         <EditProfile handleClose={closeEditor} drawerData={{ schoolAdmin, focusField: drawer.focusField }} />
