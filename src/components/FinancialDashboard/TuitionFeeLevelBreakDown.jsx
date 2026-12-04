@@ -1,66 +1,48 @@
 import { useGetTuitionFeePaidVsUnpaidLevel } from "../../hooks/financialAnalytics/useGetTuitionFeePaidVsUnpaidLevel";
 import { formatNumber } from "../../utils/functions";
-import RectangleSkeleton from "../SkeletonPageLoader/RectangularSkeleton";
-import { useSelector } from "react-redux";
+import { DashboardPanel, PanelError, PanelSkeleton } from "../Dashboard/DashboardPanel";
+
+const TITLE = "Tuition Fee Breakdown";
+
 function TuitionFeeLevelBreakDown() {
-  const {
-    data: tuitionFeeBreakDown,
-    isLoading,
-    error,
-  } = useGetTuitionFeePaidVsUnpaidLevel(2025);
-  const schoolData = useSelector((state) => state.auth.user);
-  const currency = schoolData.schoolDetails.school.country.currency;
-  const darkMode = useSelector((state) => state.theme.darkMode);
+  const { data: breakdown, isLoading, error } = useGetTuitionFeePaidVsUnpaidLevel(2025);
+  if (isLoading) return <PanelSkeleton />;
+  if (error) return <PanelError title={TITLE} />;
+  const rows = breakdown?.data ?? [];
   return (
-    <>
-      {isLoading ? (
-        <RectangleSkeleton width="50%" height="40dvh" />
-      ) : error ? (
-        <h1>Opps An Error Occurred</h1>
-      ) : (
-        <div
-          style={{ width: "50%", height: "50dvh" }}
-          className={`${
-            darkMode ? "dark-bg" : "bg-white"
-          } gainsboro-color  rounded-4 p-2`}
-        >
-          <div className="text-start mb-1">
-            <span className="fw-semibold font-size-sm">
-              Tuition Fee BreakDown
-            </span>
-            <p className="fw-light font-size-sm">
-              Shows monthly distribution of school-related costs over the year.
-            </p>
-          </div>
-          <div className="dashboard-table-container scroll-bar-sm">
-            <table className="dashboard-table">
-            <thead>
-              <tr>
-                <th>#</th>
-                <th>Level</th>
-                <th>Level Name</th>
-                <th>Amount Paid</th>
-                <th>Amount Left</th>
-                <th>Payment Rate</th>
+    <DashboardPanel title={TITLE} description="Tuition paid and still owed at each level.">
+      <div className="border rounded-3 overflow-hidden">
+        <table className="dashboard-table">
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>Level</th>
+              <th>Level name</th>
+              <th>Amount paid</th>
+              <th>Amount left</th>
+              <th>Payment rate</th>
+            </tr>
+          </thead>
+          <tbody>
+            {rows.map((item, index) => (
+              <tr key={item.level_id}>
+                <td>{index + 1}</td>
+                <td>{item.level}</td>
+                <td>{item.level_name}</td>
+                <td>{formatNumber(item.tuition_fee_paid)}</td>
+                <td>{formatNumber(item.tuition_fee_unpaid)}</td>
+                <td>{item.payment_rate}%</td>
               </tr>
-            </thead>
-            <tbody>
-              {tuitionFeeBreakDown.data.map((items) => (
-                <tr key={items.level_id}>
-                  <td>1</td>
-                  <td>{items.level}</td>
-                  <td>Level 100</td>
-                  <td>{formatNumber(items.tuition_fee_paid)}</td>
-                  <td>{formatNumber(items.tuition_fee_unpaid)}</td>
-                  <td>{items.payment_rate}%</td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-          </div>
-        </div>
-      )}
-    </>
+            ))}
+            {rows.length === 0 && (
+              <tr>
+                <td colSpan={6} className="text-iron-500">No tuition data for this year yet.</td>
+              </tr>
+            )}
+          </tbody>
+        </table>
+      </div>
+    </DashboardPanel>
   );
 }
 export default TuitionFeeLevelBreakDown;

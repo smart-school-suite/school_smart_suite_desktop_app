@@ -4,7 +4,8 @@ import { Chart as ChartJS, ArcElement, Tooltip, Legend, Title } from "chart.js";
 
 ChartJS.register(ArcElement, Tooltip, Legend, Title);
 
-const DoughnutChart = ({ labels, compData, label }) => {
+/** Pass `height` to fill a sized box (otherwise it keeps its aspect ratio at 75% height). */
+const DoughnutChart = ({ labels, compData, label, height }) => {
   const data = {
     labels: labels,
     datasets: [
@@ -54,7 +55,7 @@ const DoughnutChart = ({ labels, compData, label }) => {
 
   const options = {
     responsive: true,
-    maintainAspectRatio: true,
+    maintainAspectRatio: !height,
     plugins: {
       legend: {
         position: "top",
@@ -69,7 +70,7 @@ const DoughnutChart = ({ labels, compData, label }) => {
   };
   const styles = {
     width: "100%",
-    height: "75%",
+    height: height ?? "75%",
     display: "flex",
     flexDirection: "row",
     alignItems: "center",

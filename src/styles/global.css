@@ -258,25 +258,6 @@ body {
   align-items: center;
 }
 
-/* Dashboard pages scroll inside DashboardLayout's content area. */
-.dashboard-content-box {
-  width: 100%;
-  overflow-x: hidden;
-}
-
-.dashboard-content-box::-webkit-scrollbar-thumb {
-  background-color: #ccc;
-  border-radius: 10px;
-}
-
-.dashboard-content-box::-webkit-scrollbar-thumb:hover {
-  background: #ccc;
-}
-
-.dashboard-content-box::-webkit-scrollbar {
-  width: 5px;
-}
-
 .announcement-dashboard-content {
   height: 100%;
   overflow-y: auto;
@@ -1911,17 +1892,6 @@ textarea::-webkit-scrollbar-thumb:hover {
   box-shadow: 0 2px 6px rgba(223, 249, 228, 0.3);
 }
 
-.tuition-fee-progress-container {
-  width: 100%;
-  height: 1dvh;
-  background-color: #eeee;
-  border-radius: 1rem;
-}
-.tuition-fee-progress {
-  height: 100%;
-  background-color: #58d073;
-  border-radius: 1rem;
-}
 .dashboard-table {
   width: 100%;
   border-collapse: collapse;
@@ -1951,15 +1921,6 @@ textarea::-webkit-scrollbar-thumb:hover {
   color: var(--primary-color-400);
   transition: all 0.3s;
 }
-.dashboard-table-container {
-  min-height: 80%;
-  max-height: 85%;
-  overflow-x: hidden;
-  overflow-y: scroll;
-  border: 1px solid #eee;
-  border-radius: 8px;
-}
-
 .day-calendar-container {
   display: grid;
   grid-template-columns: repeat(7, 1fr);
