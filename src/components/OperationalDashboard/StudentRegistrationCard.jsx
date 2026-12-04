@@ -1,71 +1,41 @@
+import { useSelector } from "react-redux";
 import { useGetStudentRegistration } from "../../hooks/operationalAnalytics/useGetStudentRegistration";
 import { formatNumber } from "../../utils/functions";
-import RectangleSkeleton from "../SkeletonPageLoader/RectangularSkeleton";
+import { DashboardPanel, PanelError, PanelSkeleton } from "../Dashboard/DashboardPanel";
+
+const TITLE = "Academic Enrollment";
+
+/** Registered students this year, with the per-gender totals the API returns. */
 function StudentRegistrationCard() {
-  const {
-    data: studentRegistration,
-    isLoading,
-    error,
-  } = useGetStudentRegistration(2025);
+  const { data: registration, isLoading, error } = useGetStudentRegistration(2025);
+  const darkMode = useSelector((state) => state.theme.darkMode);
+  if (isLoading) return <PanelSkeleton />;
+  if (error) return <PanelError title={TITLE} />;
+  const breakdown = registration?.data?.breakdown ?? [];
+  const strong = darkMode ? "text-iron-100" : "text-iron-800";
   return (
-    <>
-      {isLoading ? (
-        <div className="w-50 d-flex flex-row gap-3" style={{ height: "40dvh" }}>
-          <div className="w-50 h-100">
-            <RectangleSkeleton width="100%" height="100%" speed={1} />
-          </div>
-          <div className="w-50 h-100 gap-3 d-flex flex-column">
-            <div className="w-100 h-50">
-              <RectangleSkeleton width="100%" height="100%" speed={1} />
-            </div>
-            <div className="w-100 h-50">
-              <RectangleSkeleton width="100%" height="100%" speed={1} />
-            </div>
-          </div>
+    <DashboardPanel title={TITLE} description="Students registered this academic year.">
+      <div className="d-flex flex-column gap-2 h-100">
+        <div className="d-flex flex-column px-1">
+          <span className="font-size-xs text-iron-500">Total students</span>
+          <span className={`fw-semibold ${strong}`} style={{ fontSize: "2.25rem", lineHeight: 1.1 }}>
+            {formatNumber(registration?.data?.total_registered_students ?? 0)}
+          </span>
         </div>
-      ) : error ? (
-        <h1>Registration Error</h1>
-      ) : (
-        <div className="w-50 d-flex flex-row gap-3" style={{ height: "40dvh" }}>
-          <div className="bg-white rounded-4 w-50 h-100 p-3 d-flex flex-column">
-            <span>Academic Enrollment</span>
-            <div className="d-flex flex-row align-items-center justify-content-between mt-auto">
-              <div className="d-flex flex-column">
-                <span className="font-size-sm">Total Students</span>
-                <span style={{ fontSize: "3.5rem", margin: 0 }}>{formatNumber(studentRegistration.data.total_registered_students)}</span>
+        {breakdown.length > 0 && (
+          <div className="row g-2 mt-auto">
+            {breakdown.map((item) => (
+              <div key={item.gender_id} className="col-6">
+                <div className={`h-100 d-flex flex-column p-2 rounded-3 ${darkMode ? "bg-iron-900" : "bg-iron-50"}`}>
+                  <span className="font-size-xs text-iron-500 text-capitalize">{item.gender}</span>
+                  <span className={`fw-semibold ${strong}`} style={{ fontSize: "1.25rem" }}>{formatNumber(item.total ?? 0)}</span>
+                </div>
               </div>
-              <div>
-                <span>+30%</span>
-              </div>
-            </div>
+            ))}
           </div>
-          <div className="d-flex flex-column w-50 gap-3 h-100">
-            <div className="bg-white rounded-4 h-50 p-3 d-flex flex-column justify-content-center">
-              <div className="d-flex flex-row align-items-center justify-content-between">
-                <div className="d-flex flex-column">
-                  <span>Females</span>
-                  <span style={{ fontSize: "2.5rem", margin: 0 }}>1000</span>
-                </div>
-                <div>
-                  <span>+30%</span>
-                </div>
-              </div>
-            </div>
-            <div className="bg-white rounded-4 h-50 p-3 d-flex flex-column justify-content-center">
-              <div className="d-flex flex-row align-items-center justify-content-between">
-                <div className="d-flex flex-column">
-                  <span>Males</span>
-                  <span style={{ fontSize: "2.5rem", margin: 0 }}>1000</span>
-                </div>
-                <div>
-                  <span>+30%</span>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      )}
-    </>
+        )}
+      </div>
+    </DashboardPanel>
   );
 }
 export default StudentRegistrationCard;

@@ -18,7 +18,8 @@ import {
     Tooltip,
     Legend
   );
-function BarChart({ config }){
+/** `height` sizes the chart inside its parent (default 80%). */
+function BarChart({ config, height }){
     const data = {
         labels: config.labels,
         datasets: [
@@ -100,7 +101,7 @@ function BarChart({ config }){
       };
 
       return (
-          <div style={{ width:"100%", height:"80%"}}>
+          <div style={{ width:"100%", height: height ?? "80%"}}>
             <Bar data={data} options={options} />
           </div>
       );

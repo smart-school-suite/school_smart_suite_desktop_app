@@ -12,11 +12,11 @@ function Revenue() {
       {isLoading ? (
         <div className="w-100 d-flex flex-row align-items-end justify-content-between">
           <div className="d-flex flex-column gap-2 w-50">
-            <RectangleSkeleton width="20%" height="2dvh" speed={1} />
-            <RectangleSkeleton width="65%" height="4dvh" speed={1} />
+            <RectangleSkeleton width="20%" height="0.875rem" speed={1} />
+            <RectangleSkeleton width="65%" height="2rem" speed={1} />
           </div>
           <div className="w-50 d-flex flex-row justify-content-end">
-            <RectangleSkeleton width="50%" height="4dvh" speed={1} />
+            <RectangleSkeleton width="50%" height="2rem" speed={1} />
           </div>
         </div>
       ) : error ? (
