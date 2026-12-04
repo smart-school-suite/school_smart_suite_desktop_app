@@ -7,7 +7,7 @@ import TuitionFeePaymentRate from "../../components/FinancialDashboard/TuitionFe
 /** Financial analysis. */
 function Dashboard() {
   return (
-    <div className="d-flex flex-column gap-2 px-2 pb-2">
+    <div className="d-flex flex-column gap-2 pb-2">
       <FinanceDashboardCard />
       <div className="row g-2">
         <div className="col-12 col-xl-8"><MonthlyExpense /></div>
