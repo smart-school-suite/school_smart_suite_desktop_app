@@ -1,4 +1,5 @@
 import { useSelector } from "react-redux";
+import { SettingsDivider } from "../../components/Settings/SettingsSection";
 function Generalsettings() {
   const darkMode = useSelector((state) => state.theme.darkMode);
   return (
@@ -17,12 +18,12 @@ function Generalsettings() {
                 <span>Country Name</span>
                 <span className="gainsboro-color fw-light">Cameroon</span>
               </div>
-              <hr />
+              <SettingsDivider />
               <div className="d-flex flex-column">
                 <span>Official Language</span>
                 <span className="gainsboro-color fw-light">French</span>
               </div>
-              <hr />
+              <SettingsDivider />
               <div className="d-flex flex-column">
                 <span>Currency</span>
                 <span className="gainsboro-color fw-light">XAF</span>
@@ -40,12 +41,12 @@ function Generalsettings() {
                   School Smart Suite (SSS) Desktop
                 </span>
               </div>
-              <hr />
+              <SettingsDivider />
               <div className="d-flex flex-column">
                 <span>Version</span>
                 <span className="gainsboro-color fw-light">1.23.10</span>
               </div>
-              <hr />
+              <SettingsDivider />
               <div className="d-flex flex-row align-items-center justify-content-between">
                 <div className="d-flex flex-column">
                   <span>Push Notifications</span>

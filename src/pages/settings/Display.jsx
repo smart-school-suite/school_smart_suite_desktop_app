@@ -1,6 +1,7 @@
 import { Icon } from "@iconify/react";
 import { useDispatch, useSelector } from "react-redux";
 import { setDarkMode } from "../../Slices/Asynslices/ThemeSlice";
+import { SettingsDivider } from "../../components/Settings/SettingsSection";
 function Display() {
   const darkMode = useSelector((state) => state.theme.darkMode);
   const dispatch = useDispatch();
@@ -41,7 +42,7 @@ function Display() {
                   </div>
                 </div>
               </div>
-              <hr />
+              <SettingsDivider />
               <div className="d-flex flex-row align-items-center justify-content-between">
                 <div className="d-flex flex-column">
                   <span className="fw-semibold">Light Mode</span>
@@ -64,7 +65,7 @@ function Display() {
                   </div>
                 </div>
               </div>
-              <hr />
+              <SettingsDivider />
               <div className="d-flex flex-row align-items-center justify-content-between">
                 <div className="d-flex flex-column">
                   <span className="fw-semibold">Custom Themes</span>

@@ -179,7 +179,7 @@ function School() {
         </div>
       </SettingsSection>
 
-      <SettingsSection title="School details">
+      <SettingsSection title="School details" divided>
         <EditableRow modal={UpdateSchoolName} icon={Building2} label="School name" value={school?.name} emptyText="Add the school name" />
         <EditableRow
           modal={UpdateEstablishedDate}
@@ -233,7 +233,7 @@ function School() {
         )}
       </SettingsSection>
 
-      <SettingsSection title="Danger zone" tone="danger">
+      <SettingsSection title="Danger zone" tone="danger" divided dividerInset="0 1rem">
         <div className="profile-row d-flex align-items-center justify-content-between gap-3 px-3">
           <span className="d-flex flex-column gap-1">
             <span className="fw-medium lh-none">Suspend school</span>
