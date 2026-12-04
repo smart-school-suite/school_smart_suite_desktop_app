@@ -24,7 +24,7 @@ export default function BillingPlanCard({ plan, currentPlan, cta, details, maxFe
   const showsGains = gains.some((feature) => feature.change === "up");
   const hidden = Math.max(0, (plan.features?.length ?? 0) - gains.length);
   // Chrome-style toolbar: a grey top section over a white body; darker grey marks the current plan
-  const top = plan.is_current ? "bg-iron-100" : "bg-iron-50";
+  const top = plan.is_current ? "bg-iron-200" : "bg-iron-100";
   const border = plan.is_current
     ? "border-iron-300"
     : plan.is_recommended
@@ -37,7 +37,7 @@ export default function BillingPlanCard({ plan, currentPlan, cta, details, maxFe
       style={{ ...SOLID_BORDER, ...ironBorder(200), ...(plan.is_recommended ? { boxShadow: "0 0 0 3px var(--primary-color-100)" } : {}) }}
       aria-label={`${plan.name}${tag ? `, ${tag.label}` : ""}`}
     >
-      <header className={`d-flex flex-column gap-3 px-4 pt-4 pb-3 border-bottom ${top}`}>
+      <header className={`d-flex flex-column gap-3 px-3 pt-3 pb-2 border-bottom ${top}`}>
       <div className="d-flex flex-column gap-1">
         <div className="d-flex flex-row align-items-center justify-content-between gap-3">
           <span className="d-inline-flex align-items-center gap-2 font-size-md fw-semibold text-iron-800" style={{ minWidth: 0 }}>
@@ -66,7 +66,7 @@ export default function BillingPlanCard({ plan, currentPlan, cta, details, maxFe
       </div>
       </header>
 
-      <div className="d-flex flex-column gap-3 flex-grow-1 p-4">
+      <div className="d-flex flex-column gap-3 flex-grow-1 p-3">
       <div className="d-flex flex-column gap-2">
         <span className="font-size-xs fw-medium text-iron-500">
           {showsGains && currentPlan ? `Everything in ${currentPlan.name}, plus` : "Includes"}

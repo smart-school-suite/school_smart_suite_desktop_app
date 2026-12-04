@@ -20,7 +20,7 @@ export default function RecommendationPanel({ recommendation, subscription, acti
   return (
     <section className={`${PANEL} overflow-hidden`} aria-labelledby="billing-rec-title">
       <div className="row g-0">
-        <div className="col-12 col-xl d-flex flex-column gap-3 px-4 py-4" style={{ minWidth: 0 }}>
+        <div className="col-12 col-xl d-flex flex-column gap-3 px-3 py-3" style={{ minWidth: 0 }}>
           <div className="d-flex flex-column gap-1">
             <Eyebrow icon={Lightbulb}>{look.eyebrow}</Eyebrow>
             <h2 id="billing-rec-title" className="m-0 font-size-md fw-semibold text-iron-800">
@@ -70,7 +70,7 @@ export default function RecommendationPanel({ recommendation, subscription, acti
 
         {plan && (
           <div
-            className="col-12 col-xl-3 d-flex flex-column gap-3 px-4 py-4 bg-iron-50 border-start"
+            className="col-12 col-xl-3 d-flex flex-column gap-3 px-3 py-3 bg-iron-100 border-start"
             role="complementary"
             aria-label={look.planLabel}
           >
@@ -101,7 +101,7 @@ function Reason({ reason, planName, divided }) {
       : null;
 
   return (
-    <div className={`row gx-3 gy-2 align-items-center mx-0 px-3 py-3 ${divided ? "border-top" : ""}`}>
+    <div className={`row gx-3 gy-2 align-items-center mx-0 px-2 py-2 ${divided ? "border-top" : ""}`}>
       <div className="col-12 col-md-4 d-flex flex-column ps-0" style={{ minWidth: 0 }}>
         <span className="font-size-sm fw-medium text-iron-800 text-truncate" title={reason.name}>{reason.name}</span>
         <span className="font-size-xs text-iron-500">

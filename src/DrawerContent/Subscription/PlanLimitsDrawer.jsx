@@ -23,8 +23,8 @@ export default function PlanLimitsDrawer({ drawerData }) {
   const features = plan?.features ?? [];
 
   return (
-    <div className="drawer-content d-flex flex-column gap-3 px-3 py-3 font-size-sm text-iron-800">
-      <div className="d-flex flex-column gap-1 p-3 rounded-3 bg-iron-50 border">
+    <div className="drawer-content d-flex flex-column gap-3 px-2 py-2 font-size-sm text-iron-800">
+      <div className="d-flex flex-column gap-1 p-2 rounded-3 bg-iron-50 border">
         <span className="fw-semibold text-nowrap" style={{ fontSize: "1.25rem", letterSpacing: "-0.02em" }}>
           {formatMoney(plan?.price)}
           <span className="font-size-xs fw-normal text-iron-500 ms-1" style={{ letterSpacing: 0 }}>{plan?.currency} / year</span>

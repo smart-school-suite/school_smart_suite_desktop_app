@@ -2,8 +2,8 @@ import { formatLimit, usageStatus } from "../../utils/subscription/planDisplay";
 import { PANEL, StatusLabel } from "./BillingParts";
 import { MeterRow } from "./UsageMeter";
 
-const TH = "px-3 py-2 bg-iron-50 border-bottom font-size-xs fw-medium text-iron-500 text-nowrap";
-const TD = "px-3 py-3 border-bottom align-middle font-size-sm";
+const TH = "px-2 py-2 bg-iron-100 border-bottom font-size-xs fw-medium text-iron-500 text-nowrap";
+const TD = "px-2 py-2 border-bottom align-middle font-size-sm";
 
 /**
  * Every feature's usage against its limit, one row each, busiest first.
