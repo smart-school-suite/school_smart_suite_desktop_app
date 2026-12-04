@@ -2,7 +2,7 @@ import { Check, Minus } from "lucide-react";
 import { formatLimit, formatMoney } from "../../utils/subscription/planDisplay";
 import { PANEL } from "./BillingParts";
 
-const BASE = "px-3 py-2 border-bottom text-nowrap align-middle";
+const BASE = "px-2 py-2 border-bottom text-nowrap align-middle";
 const CELL = `${BASE} text-center font-size-sm`;
 
 /**
@@ -25,7 +25,7 @@ export default function PlanComparisonTable({ plans = [] }) {
 
   const column = (plan) =>
     plan.is_current
-      ? { className: "bg-iron-100" }
+      ? { className: "bg-iron-50", head: "bg-iron-200" }
       : plan.is_recommended
         ? { style: { boxShadow: "inset 1px 0 0 var(--primary-color-200), inset -1px 0 0 var(--primary-color-200)" } }
         : {};
@@ -37,13 +37,13 @@ export default function PlanComparisonTable({ plans = [] }) {
         <caption className="visually-hidden">Feature limits by plan</caption>
         <thead className="bg-transparent">
           <tr>
-            <th scope="col" className={`${sticky} bg-iron-50 font-size-xs fw-medium text-iron-500`} style={{ minWidth: "12rem", zIndex: 1 }}>
+            <th scope="col" className={`${sticky} bg-iron-100 font-size-xs fw-medium text-iron-500`} style={{ minWidth: "12rem", zIndex: 1 }}>
               Feature
             </th>
             {plans.map((plan) => {
               const col = column(plan);
               return (
-                <th key={plan.id} scope="col" className={`${CELL} ${col.className ?? "bg-iron-50"}`} style={{ minWidth: "8.5rem", ...col.style }}>
+                <th key={plan.id} scope="col" className={`${CELL} ${col.head ?? "bg-iron-100"}`} style={{ minWidth: "8.5rem", ...col.style }}>
                   <div className="d-flex flex-column align-items-center gap-0-5">
                     <span className="font-size-sm fw-semibold text-iron-800">{plan.name}</span>
                     <span className="font-size-xs fw-normal text-iron-500">{formatMoney(plan.price, plan.currency)} / yr</span>

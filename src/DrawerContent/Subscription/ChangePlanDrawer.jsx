@@ -59,9 +59,9 @@ export default function ChangePlanDrawer({ handleClose, drawerData }) {
 
   return (
     <div className="d-flex flex-column flex-grow-1 font-size-sm text-iron-800" style={{ minHeight: 0 }}>
-      <div className="drawer-content d-flex flex-column gap-4 px-3 py-3">
+      <div className="drawer-content d-flex flex-column gap-4 px-2 py-2">
       <FormErrorBanner ref={errorBannerRef} error={formError} onDismiss={clearFormError} className="m-0" />
-      <section className="d-flex flex-column gap-3 p-3 border rounded-3 bg-iron-50 text-iron-800" style={ironBorder(200)} aria-label="Plan summary">
+      <section className="d-flex flex-column gap-3 p-2 border rounded-3 bg-iron-50 text-iron-800" style={ironBorder(200)} aria-label="Plan summary">
         <div className="d-flex flex-row align-items-start justify-content-between gap-3">
           <div className="d-flex flex-column gap-1" style={{ minWidth: 0 }}>
             <span className="font-size-xs fw-medium text-iron-500 d-inline-flex align-items-center gap-1">
@@ -87,7 +87,7 @@ export default function ChangePlanDrawer({ handleClose, drawerData }) {
           </div>
         </div>
 
-        <div className="d-flex flex-row align-items-center gap-3 pt-3 border-top font-size-sm" style={ironBorder(200)} aria-label="Coverage">
+        <div className="d-flex flex-row align-items-center gap-3 pt-2 border-top font-size-sm" style={ironBorder(200)} aria-label="Coverage">
           <div className="d-flex flex-column">
             <span className="font-size-xs fw-medium text-iron-500">{isRenew ? "New period starts" : "New limits from"}</span>
             <span className="fw-medium text-iron-800">{period.start}</span>
@@ -144,7 +144,7 @@ export default function ChangePlanDrawer({ handleClose, drawerData }) {
               return (
                 <label
                   key={method.id}
-                  className={`d-flex flex-row align-items-center gap-2 px-3 py-2 rounded-3 cursor-pointer transition-all ${
+                  className={`d-flex flex-row align-items-center gap-2 px-2 py-2 rounded-3 cursor-pointer transition-all ${
                     selected ? "bg-primary-50 border-primary-500" : "bg-white border-iron-200 hover-bg-primary-50 hover-border-primary-200"
                   }`}
                   style={{ minWidth: 0, ...SOLID_BORDER }}
@@ -187,7 +187,7 @@ export default function ChangePlanDrawer({ handleClose, drawerData }) {
           </span>
           Mobile money number
         </span>
-        <span className="d-flex flex-row align-items-center gap-2 px-3 rounded-3 bg-white border-iron-200 hover-border-primary-200 transition-all" style={SOLID_BORDER}>
+        <span className="d-flex flex-row align-items-center gap-2 px-2 rounded-3 bg-white border-iron-200 hover-border-primary-200 transition-all" style={SOLID_BORDER}>
           <Smartphone size={14} className="text-iron-400 flex-shrink-0" aria-hidden="true" />
           <input
             type="tel"
@@ -204,7 +204,7 @@ export default function ChangePlanDrawer({ handleClose, drawerData }) {
         </span>
       </label>
 
-      <div className="d-flex flex-column gap-2 pt-3 border-top" style={ironBorder(200)}>
+      <div className="d-flex flex-column gap-2 pt-2 border-top" style={ironBorder(200)}>
         <div className="d-flex flex-row justify-content-between text-iron-500 font-size-xs">
           <span>{plan?.name} · 12 months</span>
           <span>{formatMoney(plan?.price, plan?.currency)}</span>
@@ -222,7 +222,7 @@ export default function ChangePlanDrawer({ handleClose, drawerData }) {
       </div>
       </div>
 
-      <div className="drawer-footer border-top px-3 py-3" style={ironBorder(200)}>
+      <div className="drawer-footer border-top px-2 py-2" style={ironBorder(200)}>
         <button type="button" {...buttonProps("ghost")} onClick={() => handleClose?.()} disabled={isPending}>
           Cancel
         </button>

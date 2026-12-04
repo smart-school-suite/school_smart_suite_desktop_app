@@ -40,7 +40,7 @@ function Subscriptions() {
   };
 
   return (
-    <div className="h-100 d-flex flex-column bg-white text-iron-800 font-size-sm" style={ironBorder(200)}>
+    <div className="h-100 d-flex flex-column text-iron-800 font-size-sm" style={ironBorder(200)}>
       <div className="flex-grow-1 scroll-bar-sm over-flow-y-auto over-flow-x-hidden" style={{ minHeight: 0 }}>
         <div className="d-flex flex-column gap-4 px-1 pt-2 pb-5">
           <PageHeader subscription={insights?.subscription} />
@@ -145,7 +145,7 @@ function Content({ insights, tab, setTab, showTab, plansRef }) {
                 aria-selected={tab === item.id}
                 aria-controls={`billing-panel-${item.id}`}
                 onClick={() => setTab(item.id)}
-                className={`d-inline-flex align-items-center gap-2 px-3 py-1 rounded-2 font-size-sm transition-all ${
+                className={`d-inline-flex align-items-center gap-2 px-2 py-1 rounded-2 font-size-sm transition-all ${
                   tab === item.id
                     ? "bg-white text-iron-800 fw-medium"
                     : "bg-transparent text-iron-500 hover-text-primary-600"
@@ -187,7 +187,7 @@ function Content({ insights, tab, setTab, showTab, plansRef }) {
         </AnimatePresence>
       </section>
 
-      <div className={`${PANEL} d-flex flex-row flex-wrap align-items-center justify-content-between gap-3 px-4 py-3`}>
+      <div className={`${PANEL} d-flex flex-row flex-wrap align-items-center justify-content-between gap-3 px-3 py-2`}>
         <div className="d-flex flex-row align-items-center gap-3" style={{ minWidth: 0 }}>
           <IconBox icon={Headset} />
           <div className="d-flex flex-column" style={{ minWidth: 0 }}>
@@ -237,7 +237,7 @@ function Overview({ subscription, summary, renewalDue }) {
       {cells.map(({ icon, label, value, suffix, hint }, index) => (
         <div
           key={label}
-          className={`col-12 col-md-6 col-xl-3 d-flex flex-row align-items-start gap-3 px-4 py-3 ${index > 0 ? "border-start" : ""}`}
+          className={`col-12 col-md-6 col-xl-3 d-flex flex-row align-items-start gap-3 px-3 py-2 ${index > 0 ? "border-start" : ""}`}
           role="listitem"
           style={{ minWidth: 0 }}
         >

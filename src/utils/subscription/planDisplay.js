@@ -184,7 +184,7 @@ export const SIGNUP_PROMISES = [
 
 // Buttons for the Subscription & Billing section, built from the utility classes.
 // Use buttonProps() from components/Subscription/BillingParts, which also draws the border.
-const BUTTON_BASE = "d-inline-flex align-items-center justify-content-center gap-2 rounded-3 font-size-sm fw-medium px-3 py-2 text-nowrap text-decoration-none transition-all";
+const BUTTON_BASE = "d-inline-flex align-items-center justify-content-center gap-2 rounded-3 font-size-sm fw-medium px-2 py-2 text-nowrap text-decoration-none transition-all";
 export const BILLING_BUTTON = {
   primary: `${BUTTON_BASE} border-primary-500 primary-background text-white hover-bg-primary-600 hover-border-primary-600`,
   ghost: `${BUTTON_BASE} border-iron-200 bg-transparent text-iron-700 hover-bg-primary-50 hover-border-primary-200 hover-text-primary-700`,
