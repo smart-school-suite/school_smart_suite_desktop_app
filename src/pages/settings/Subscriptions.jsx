@@ -135,7 +135,7 @@ function Content({ insights, tab, setTab, showTab, plansRef }) {
               Every plan includes the full Smart School Suite. Higher plans raise the limits you use the most.
             </span>
           </div>
-          <div className="d-inline-flex gap-1 p-1 rounded-3 bg-iron-100" style={ironOutline(200)} role="tablist" aria-label="Plan views">
+          <div className="d-inline-flex gap-1 p-1 rounded-3 bg-white" style={ironOutline(200)} role="tablist" aria-label="Plan views">
             {TABS.map((item) => (
               <button
                 key={item.id}
@@ -147,14 +147,14 @@ function Content({ insights, tab, setTab, showTab, plansRef }) {
                 onClick={() => setTab(item.id)}
                 className={`d-inline-flex align-items-center gap-2 px-2 py-1 rounded-2 font-size-sm transition-all ${
                   tab === item.id
-                    ? "bg-white text-iron-800 fw-medium"
-                    : "bg-transparent text-iron-500 hover-text-primary-600"
+                    ? "bg-primary-50 text-primary-700 fw-medium"
+                    : "bg-transparent text-iron-500 hover-bg-primary-50 hover-text-primary-600"
                 }`}
-                style={ironOutline(tab === item.id ? 200 : "transparent")}
+                style={{ border: `1px solid ${tab === item.id ? "var(--primary-color-100)" : "transparent"}` }}
               >
                 {item.label}
                 {item.id === "usage" && summary?.at_risk > 0 && (
-                  <span className="px-1 rounded-2 bg-iron-800 text-iron-50 fw-semibold text-center" style={{ minWidth: "1.25rem", fontSize: "0.6875rem", lineHeight: "1.125rem" }} aria-label={`${summary.at_risk} near their limit`}>{summary.at_risk}</span>
+                  <span className="px-1 rounded-2 primary-background text-white fw-semibold text-center" style={{ minWidth: "1.25rem", fontSize: "0.6875rem", lineHeight: "1.125rem" }} aria-label={`${summary.at_risk} near their limit`}>{summary.at_risk}</span>
                 )}
               </button>
             ))}
