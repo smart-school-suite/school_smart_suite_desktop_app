@@ -8,24 +8,38 @@ export const CHART_HEIGHT = "16rem";
 const useDark = () => useSelector((state) => state.theme.darkMode);
 
 /**
- * A dashboard card: title, optional description and legend (`aside`), then
- * the content. It takes its natural height; panels in one row stretch to
- * the tallest.
+ * Chrome-style surfaces: a light Iron frame carries the label (like a
+ * browser's toolbar) and a white inner surface holds the content.
+ */
+const useSurfaces = () => {
+  const darkMode = useDark();
+  return {
+    darkMode,
+    frame: `rounded-4 border p-1 ${darkMode ? "bg-iron-900" : "bg-iron-100"}`,
+    inner: `rounded-3 border ${darkMode ? "dark-bg" : "bg-white"}`,
+    strong: darkMode ? "text-iron-100" : "text-iron-800",
+  };
+};
+
+/**
+ * A dashboard card: title, optional description and legend (`aside`) on
+ * the frame, the content on the white surface below. It takes its natural
+ * height; panels in one row stretch to the tallest.
  */
 export function DashboardPanel({ title, description, aside, children, className = "", bodyClassName = "" }) {
-  const darkMode = useDark();
+  const { frame, inner, strong } = useSurfaces();
   return (
-    <section className={`h-100 d-flex flex-column gap-2 p-2 rounded-4 border ${darkMode ? "dark-bg" : "bg-white"} ${className}`}>
+    <section className={`h-100 d-flex flex-column ${frame} ${className}`}>
       {(title || aside) && (
-        <div className="d-flex flex-row align-items-start justify-content-between gap-2 px-1 pt-1">
+        <div className="d-flex flex-row align-items-start justify-content-between gap-2 px-2 pt-1 pb-2">
           <div className="d-flex flex-column" style={{ minWidth: 0 }}>
-            <span className={`fw-semibold font-size-sm ${darkMode ? "text-iron-100" : "text-iron-800"}`}>{title}</span>
+            <span className={`fw-semibold font-size-sm ${strong}`}>{title}</span>
             {description && <span className="font-size-xs text-iron-500">{description}</span>}
           </div>
           {aside}
         </div>
       )}
-      <div className={`flex-grow-1 ${bodyClassName}`} style={{ minHeight: 0 }}>
+      <div className={`flex-grow-1 p-2 ${inner} ${bodyClassName}`} style={{ minHeight: 0 }}>
         {children}
       </div>
     </section>
@@ -58,26 +72,67 @@ export function LegendDot({ color, label }) {
   );
 }
 
-const STAT_TONES = [
-  "bg-primary-50 text-primary-600",
-  "bg-old-lace-50 text-old-lace-700",
-  "bg-fern-50 text-fern-600",
-];
+/** Dotted meter, filled to `percent` (0–100) in `color`, on an Iron track. */
+export function DottedMeter({ percent = 0, color = "var(--primary-color-500)", label }) {
+  const value = Math.max(0, Math.min(100, Number(percent) || 0));
+  const dots = (fill) => `repeating-linear-gradient(90deg, ${fill} 0 2px, transparent 2px 4px)`;
+  return (
+    <div
+      className="position-relative w-100"
+      style={{ height: "0.375rem", background: dots("var(--iron-300)") }}
+      role="meter"
+      aria-valuemin={0}
+      aria-valuemax={100}
+      aria-valuenow={value}
+      aria-label={label}
+    >
+      <span className="position-absolute top-0 start-0 h-100" style={{ width: `${value}%`, background: dots(color) }} />
+    </div>
+  );
+}
 
 /**
- * A row of three headline numbers.
+ * One headline figure: the label and icon on the frame, the value on the
+ * white surface, then an optional dotted meter and a short note.
  *
- *   <StatCards isLoading={isLoading} error={error}
- *     items={[{ label: "Total Expenses", value: 1200, prefix: "XAF", icon: <ExpensesIconFilled /> }]} />
+ *   <StatCard label="Total Students" icon={Users} value={1318} note="of 1,350 enrolled"
+ *     meter={{ percent: 97.6, color: "var(--fern-500)", label: "Still enrolled" }} />
+ */
+export function StatCard({ label, icon: CardIcon, value, prefix, decimals = 0, note, meter }) {
+  const { frame, inner, strong } = useSurfaces();
+  return (
+    <div className={`h-100 d-flex flex-column ${frame}`}>
+      <div className="d-flex flex-row align-items-center justify-content-between gap-2 px-2 pt-1 pb-2">
+        <span className="font-size-xs fw-medium text-iron-600 text-truncate">{label}</span>
+        {CardIcon && <CardIcon size={14} strokeWidth={1.75} className="flex-shrink-0 text-iron-500" aria-hidden="true" />}
+      </div>
+      <div className={`flex-grow-1 d-flex flex-column gap-2 px-2 py-2 ${inner}`}>
+        <span className={`fw-semibold text-nowrap ${strong}`} style={{ fontSize: "1.5rem", lineHeight: 1.2, letterSpacing: "-0.01em" }}>
+          {prefix && <span className="font-size-xs fw-medium text-iron-500 me-1">{prefix}</span>}
+          <NumberFlow
+            value={Number(value) || 0}
+            format={{ minimumFractionDigits: decimals, maximumFractionDigits: decimals }}
+          />
+        </span>
+        {meter && <DottedMeter {...meter} />}
+        {note && <span className="font-size-xs text-iron-500 mt-auto">{note}</span>}
+      </div>
+    </div>
+  );
+}
+
+/**
+ * A row of four headline figures (two per row on medium screens).
+ *
+ *   <StatCards isLoading={isLoading} error={error} items={[{ label, icon, value, ... }]} />
  */
 export function StatCards({ items = [], isLoading, error }) {
-  const darkMode = useDark();
   if (isLoading) {
     return (
       <div className="row g-2">
-        {[0, 1, 2].map((index) => (
-          <div key={index} className="col-12 col-md-4">
-            <PanelSkeleton height="4.5rem" />
+        {[0, 1, 2, 3].map((index) => (
+          <div key={index} className="col-12 col-md-6 col-xl-3">
+            <PanelSkeleton height="7.5rem" />
           </div>
         ))}
       </div>
@@ -86,24 +141,9 @@ export function StatCards({ items = [], isLoading, error }) {
   if (error) return <PanelError message="We couldn't load these figures. Try again in a moment." />;
   return (
     <div className="row g-2">
-      {items.map((item, index) => (
-        <div key={item.label} className="col-12 col-md-4">
-          <div className={`h-100 d-flex flex-row align-items-center gap-2 p-2 rounded-4 border ${darkMode ? "dark-bg" : "bg-white"}`}>
-            <span
-              className={`d-grid flex-shrink-0 rounded-3 ${STAT_TONES[index % STAT_TONES.length]}`}
-              style={{ width: "2.5rem", height: "2.5rem", placeItems: "center" }}
-              aria-hidden="true"
-            >
-              {item.icon}
-            </span>
-            <div className="d-flex flex-column" style={{ minWidth: 0 }}>
-              <span className="font-size-xs text-iron-500 text-truncate">{item.label}</span>
-              <span className={`fw-semibold text-nowrap ${darkMode ? "text-iron-100" : "text-iron-800"}`} style={{ fontSize: "1.25rem", lineHeight: 1.3 }}>
-                {item.prefix && <span className="font-size-xs fw-medium text-iron-500 me-1">{item.prefix}</span>}
-                <NumberFlow value={Number(item.value) || 0} />
-              </span>
-            </div>
-          </div>
+      {items.map((item) => (
+        <div key={item.label} className="col-12 col-md-6 col-xl-3">
+          <StatCard {...item} />
         </div>
       ))}
     </div>

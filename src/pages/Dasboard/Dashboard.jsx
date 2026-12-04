@@ -1,6 +1,5 @@
 import FinanceDashboardCard from "../../components/FinancialDashboard/Card";
 import MonthlyExpense from "../../components/FinancialDashboard/MonthlyExpense";
-import Revenue from "../../components/FinancialDashboard/Revenue";
 import SchoolExpenseCategory from "../../components/FinancialDashboard/SchoolExpenseCategory";
 import TuitionFeeLevelBreakDown from "../../components/FinancialDashboard/TuitionFeeLevelBreakDown";
 import TuitionFeePaymentRate from "../../components/FinancialDashboard/TuitionFeePaymentRate";
@@ -9,7 +8,6 @@ import TuitionFeePaymentRate from "../../components/FinancialDashboard/TuitionFe
 function Dashboard() {
   return (
     <div className="d-flex flex-column gap-2 px-2 pb-2">
-      <Revenue />
       <FinanceDashboardCard />
       <div className="row g-2">
         <div className="col-12 col-xl-8"><MonthlyExpense /></div>

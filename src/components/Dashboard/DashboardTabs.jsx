@@ -12,7 +12,8 @@ export const DASHBOARD_TABS = [
 
 /**
  * Financial / Operational / Academic switcher at the top of the dashboard
- * pages, with small vertical dividers between tabs. A divider next to the
+ * pages, with small vertical dividers between tabs. The selected tab is an
+ * Iron grey on the white track. A divider next to the
  * selected tab is hidden, like a browser's tab strip.
  */
 export default function DashboardTabs() {
@@ -51,10 +52,10 @@ export default function DashboardTabs() {
                 active
                   ? darkMode
                     ? "dark-mode-active fw-medium"
-                    : "bg-primary-50 text-primary-700 fw-medium"
-                  : `bg-transparent text-iron-500 ${darkMode ? "hover-bg-iron-900" : "hover-bg-primary-50"} hover-text-primary-600`
+                    : "bg-iron-100 text-iron-800 fw-medium"
+                  : `bg-transparent text-iron-500 ${darkMode ? "hover-bg-iron-900 hover-text-iron-100" : "hover-bg-iron-50 hover-text-iron-800"}`
               }`}
-              style={{ border: `1px solid ${active && !darkMode ? "var(--primary-color-100)" : "transparent"}` }}
+              style={{ border: `1px solid ${active && !darkMode ? "var(--iron-200)" : "transparent"}` }}
             >
               <TabIcon size={14} aria-hidden="true" />
               {label}
