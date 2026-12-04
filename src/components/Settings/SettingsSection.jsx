@@ -49,10 +49,30 @@ export function SettingsRow({ icon: Icon, label, value, emptyText, plain, onClic
 }
 
 /**
- * A titled settings card. `divided` puts a HorizontalLine between rows,
- * starting under the row labels (past the icon) like a settings list.
+ * The divider between rows of a settings card: the app's HorizontalLine in
+ * Iron 200 (Iron 800 in dark mode). `inset` is the CSS margin, e.g.
+ * "0 1rem 0 4rem" to start under a row's label, past its icon.
  */
-export function SettingsSection({ title, action, tone: sectionTone = "default", padded = false, divided = false, children }) {
+export function SettingsDivider({ inset = "0.5rem 0", tone: lineTone = "default" }) {
+  const { darkMode } = useSettingsTone();
+  const color = lineTone === "danger" ? "var(--red-100)" : darkMode ? "var(--iron-800)" : "var(--iron-200)";
+  return <HorizontalLine color={color} thickness={1} style={{ margin: inset }} />;
+}
+
+/**
+ * A titled settings card. `divided` puts a SettingsDivider between rows,
+ * starting under the row labels (past the icon) like a settings list;
+ * `dividerInset` changes that margin for rows without an icon.
+ */
+export function SettingsSection({
+  title,
+  action,
+  tone: sectionTone = "default",
+  padded = false,
+  divided = false,
+  dividerInset = "0 1rem 0 4rem",
+  children,
+}) {
   const tone = useSettingsTone();
   const rows = divided ? Children.toArray(children).filter(isValidElement) : null;
   return (
@@ -73,13 +93,7 @@ export function SettingsSection({ title, action, tone: sectionTone = "default", 
         {divided
           ? rows.map((row, index) => (
               <Fragment key={row.key ?? index}>
-                {index > 0 && (
-                  <HorizontalLine
-                    color={tone.darkMode ? "var(--iron-800)" : "var(--iron-200)"}
-                    thickness={1}
-                    style={{ margin: "0 1rem 0 4rem" }}
-                  />
-                )}
+                {index > 0 && <SettingsDivider inset={dividerInset} tone={sectionTone} />}
                 {row}
               </Fragment>
             ))

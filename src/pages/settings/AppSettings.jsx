@@ -1,7 +1,7 @@
 import { ChevronRight, Info } from "lucide-react";
 import { useState } from "react";
 import { useSelector } from "react-redux";
-import HorizontalDashedLine from "../../components/DashedLine/HorizonetalDashedLine";
+import { SettingsDivider } from "../../components/Settings/SettingsSection";
 import { Drawer } from "../../components/drawer/Drawer";
 import { NotFoundError } from "../../components/errors/Error";
 import Switch from "../../components/input/Switch";
@@ -219,11 +219,7 @@ function AppSettings() {
                         </div>
                       )}
                       {!isLastElement(index, ordered) && (
-                        <HorizontalDashedLine
-                          color={"#ccc"}
-                          dashed={false}
-                          thickness={0.2}
-                        />
+                        <SettingsDivider inset="0.25rem 0" />
                       )}
                     </div>
                   );
