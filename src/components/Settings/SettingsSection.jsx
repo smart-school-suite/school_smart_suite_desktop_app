@@ -1,5 +1,7 @@
 import { PenLine } from "lucide-react";
+import { Children, Fragment, isValidElement } from "react";
 import { useSelector } from "react-redux";
+import HorizontalLine from "../DashedLine/HorizontalLine";
 
 export function useSettingsTone() {
   const darkMode = useSelector((state) => state.theme.darkMode);
@@ -46,8 +48,13 @@ export function SettingsRow({ icon: Icon, label, value, emptyText, plain, onClic
   );
 }
 
-export function SettingsSection({ title, action, tone: sectionTone = "default", padded = false, children }) {
+/**
+ * A titled settings card. `divided` puts a HorizontalLine between rows,
+ * starting under the row labels (past the icon) like a settings list.
+ */
+export function SettingsSection({ title, action, tone: sectionTone = "default", padded = false, divided = false, children }) {
   const tone = useSettingsTone();
+  const rows = divided ? Children.toArray(children).filter(isValidElement) : null;
   return (
     <section className="d-flex flex-column gap-2">
       <div className="d-flex align-items-end justify-content-between gap-2 px-1">
@@ -63,7 +70,20 @@ export function SettingsSection({ title, action, tone: sectionTone = "default", 
           sectionTone === "danger" ? "settings-card--danger" : ""
         } ${tone.card}`}
       >
-        {children}
+        {divided
+          ? rows.map((row, index) => (
+              <Fragment key={row.key ?? index}>
+                {index > 0 && (
+                  <HorizontalLine
+                    color={tone.darkMode ? "var(--iron-800)" : "var(--iron-200)"}
+                    thickness={1}
+                    style={{ margin: "0 1rem 0 4rem" }}
+                  />
+                )}
+                {row}
+              </Fragment>
+            ))
+          : children}
       </div>
     </section>
   );
