@@ -355,7 +355,7 @@ function PlansPanel({ plans, currentPlan, subscription, renewalDue, focusKeys })
       <ul className="row g-3 list-unstyled m-0">
         {PLAN_PROMISES.map((promise) => (
           <li key={promise.title} className="col-12 col-lg-4 d-flex flex-row align-items-start gap-3">
-            <IconBox icon={PROMISE_ICONS[promise.icon]} />
+            <IconBox icon={PROMISE_ICONS[promise.icon]} variant="white" />
             <span className="d-flex flex-column">
               <span className="fw-medium text-iron-800">{promise.title}</span>
               <span className="font-size-xs text-iron-500">{promise.description}</span>

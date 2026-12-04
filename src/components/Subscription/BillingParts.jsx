@@ -25,12 +25,16 @@ export const buttonProps = (variant = "ghost", className = "") => ({
   style: SOLID_BORDER,
 });
 
-/** Grey square that holds a section icon. */
-export function IconBox({ icon: BoxIcon, size = 16 }) {
+/**
+ * Square that holds a section icon: grey (`variant="grey"`, on white panels)
+ * or white with a light border and a primary icon (`variant="white"`, on the page background).
+ */
+export function IconBox({ icon: BoxIcon, size = 16, variant = "grey" }) {
+  const white = variant === "white";
   return (
     <span
-      className="d-grid flex-shrink-0 rounded-3 bg-iron-100 text-iron-600"
-      style={{ width: "2rem", height: "2rem", placeItems: "center" }}
+      className={`d-grid flex-shrink-0 rounded-3 ${white ? "bg-white text-primary-600" : "bg-iron-100 text-iron-600"}`}
+      style={{ width: "2rem", height: "2rem", placeItems: "center", ...(white ? ironOutline(200) : {}) }}
       aria-hidden="true"
     >
       <BoxIcon size={size} />
