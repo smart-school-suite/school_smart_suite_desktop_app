@@ -7,7 +7,7 @@ import StudentRegistrationCard from "../../components/OperationalDashboard/Stude
 /** Operational analysis. */
 function OperationalStatistics() {
   return (
-    <div className="d-flex flex-column gap-2 px-2 pb-2">
+    <div className="d-flex flex-column gap-2 pb-2">
       <OperationalDashboardCard />
       <div className="row g-2">
         <div className="col-12 col-xl-5"><StudentRegistrationCard /></div>

@@ -7,7 +7,7 @@ function DashboardLayout() {
   return (
     <main className="main-container gap-2">
       <Navbar />
-      <div className="d-flex px-2 pt-1">
+      <div className="d-flex pt-1">
         <DashboardTabs />
       </div>
       <div className="flex-grow-1 overflow-y-auto overflow-x-hidden scrollbar-xs" style={{ minHeight: 0 }}>
