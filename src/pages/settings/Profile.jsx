@@ -160,7 +160,7 @@ function Profile() {
       </SettingsSection>
 
       {SECTIONS.map((section) => (
-        <SettingsSection key={section.title} title={section.title}>
+        <SettingsSection key={section.title} title={section.title} divided>
           {section.rows.map((row) => {
             const raw = schoolAdmin?.[row.field];
             return (
