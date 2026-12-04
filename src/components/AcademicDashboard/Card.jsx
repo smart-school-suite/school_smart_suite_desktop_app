@@ -1,12 +1,11 @@
 import { FileText, GraduationCap, RotateCcw, UserCheck } from "lucide-react";
-import { useGetCardStats } from "../../hooks/academicAnalytics/useGetCardStats";
-import { useGetSchoolAverageGpa } from "../../hooks/academicAnalytics/useGetSchoolAverageGpa";
 import { StatCards } from "../Dashboard/DashboardPanel";
+import { useAcademicCards, useAverageGpa } from "../../hooks/dashboard/useDashboardData";
 
 /** Academic headline figures: average GPA, then evaluated students, exams and resits. */
 function AcademicCardStats() {
-  const cards = useGetCardStats(2026);
-  const gpa = useGetSchoolAverageGpa(2026);
+  const cards = useAcademicCards();
+  const gpa = useAverageGpa();
   const stats = cards.data?.data ?? {};
   return (
     <StatCards

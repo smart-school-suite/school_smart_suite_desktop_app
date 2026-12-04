@@ -1,11 +1,11 @@
-import { useGetStudentLevelRegistration } from "../../hooks/operationalAnalytics/useGetStudentLevelRegistration";
 import BarChart from "../chartcomponents/barChart";
 import { CHART_HEIGHT, DashboardPanel, LegendDot, PanelError, PanelSkeleton } from "../Dashboard/DashboardPanel";
+import { useRegistrationByLevel } from "../../hooks/dashboard/useDashboardData";
 
 const TITLE = "Student Registrations By Level";
 
 function StudentRegistrationLevelCard() {
-  const { data: registration, isLoading, error } = useGetStudentLevelRegistration(2025);
+  const { data: registration, isLoading, error } = useRegistrationByLevel();
   if (isLoading) return <PanelSkeleton />;
   if (error) return <PanelError title={TITLE} />;
   return (

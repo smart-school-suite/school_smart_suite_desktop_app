@@ -1,14 +1,14 @@
 import { useSelector } from "react-redux";
-import { useGetStudentDropoutRate } from "../../hooks/operationalAnalytics/useGetStudentDropoutRate";
 import { formatNumber } from "../../utils/functions";
 import GuageChart from "../chartcomponents/GuageChart";
 import { DashboardPanel, PanelError, PanelSkeleton } from "../Dashboard/DashboardPanel";
 import VerticalDashedLine from "../DashedLine/VerticalDashedLine";
+import { useDropoutRate } from "../../hooks/dashboard/useDashboardData";
 
 const TITLE = "School Dropout Rate";
 
 function StudentDropoutRate() {
-  const { data: dropoutRate, isLoading, error } = useGetStudentDropoutRate(2025);
+  const { data: dropoutRate, isLoading, error } = useDropoutRate();
   const darkMode = useSelector((state) => state.theme.darkMode);
   if (isLoading) return <PanelSkeleton />;
   if (error) return <PanelError title={TITLE} />;

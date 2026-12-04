@@ -1,11 +1,11 @@
-import { useGetTuitionFeePaidVsUnpaidLevel } from "../../hooks/financialAnalytics/useGetTuitionFeePaidVsUnpaidLevel";
 import { formatNumber } from "../../utils/functions";
 import { DashboardPanel, PanelError, PanelSkeleton } from "../Dashboard/DashboardPanel";
+import { useTuitionByLevel } from "../../hooks/dashboard/useDashboardData";
 
 const TITLE = "Tuition Fee Breakdown";
 
 function TuitionFeeLevelBreakDown() {
-  const { data: breakdown, isLoading, error } = useGetTuitionFeePaidVsUnpaidLevel(2025);
+  const { data: breakdown, isLoading, error } = useTuitionByLevel();
   if (isLoading) return <PanelSkeleton />;
   if (error) return <PanelError title={TITLE} />;
   const rows = breakdown?.data ?? [];

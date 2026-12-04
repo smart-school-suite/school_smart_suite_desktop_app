@@ -1,11 +1,11 @@
-import { useGetMonthlySchoolExpense } from "../../hooks/financialAnalytics/useGetMonthlySchoolExpense";
 import BarChart from "../chartcomponents/barChart";
 import { CHART_HEIGHT, DashboardPanel, LegendDot, PanelError, PanelSkeleton } from "../Dashboard/DashboardPanel";
+import { useMonthlyExpenses } from "../../hooks/dashboard/useDashboardData";
 
 const TITLE = "School Expenses Over Months";
 
 function MonthlyExpense() {
-  const { data: monthlyExpense, isLoading, error } = useGetMonthlySchoolExpense(2025);
+  const { data: monthlyExpense, isLoading, error } = useMonthlyExpenses();
   if (isLoading) return <PanelSkeleton />;
   if (error) return <PanelError title={TITLE} />;
   return (

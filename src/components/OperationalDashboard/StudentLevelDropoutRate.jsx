@@ -1,11 +1,11 @@
-import { useGetStudentDropoutRateLevel } from "../../hooks/operationalAnalytics/useGetStudentDropoutRateLevel";
 import { formatNumber } from "../../utils/functions";
 import { DashboardPanel, PanelError, PanelSkeleton } from "../Dashboard/DashboardPanel";
+import { useDropoutByLevel } from "../../hooks/dashboard/useDashboardData";
 
 const TITLE = "Dropout By Level";
 
 function StudentLevelDropoutRate() {
-  const { data: dropoutRate, isLoading, error } = useGetStudentDropoutRateLevel(2025);
+  const { data: dropoutRate, isLoading, error } = useDropoutByLevel();
   if (isLoading) return <PanelSkeleton />;
   if (error) return <PanelError title={TITLE} />;
   const rows = dropoutRate?.data ?? [];
