@@ -15,8 +15,8 @@ const useSurfaces = () => {
   const darkMode = useDark();
   return {
     darkMode,
-    frame: `rounded-4 border p-1 ${darkMode ? "bg-iron-900" : "bg-iron-100"}`,
-    inner: `rounded-3 border ${darkMode ? "dark-bg" : "bg-white"}`,
+    frame: `rounded-3 border p-1 ${darkMode ? "bg-iron-900" : "bg-iron-100"}`,
+    inner: `rounded-2 border ${darkMode ? "dark-bg" : "bg-white"}`,
     strong: darkMode ? "text-iron-100" : "text-iron-800",
   };
 };

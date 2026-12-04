@@ -11,7 +11,7 @@ function TuitionFeeLevelBreakDown() {
   const rows = breakdown?.data ?? [];
   return (
     <DashboardPanel title={TITLE} description="Tuition paid and still owed at each level.">
-      <div className="rounded-3 overflow-hidden">
+      <div className="rounded-2 overflow-hidden">
         <table className="dashboard-table">
           <thead>
             <tr>

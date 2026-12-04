@@ -26,7 +26,7 @@ function StudentRegistrationCard() {
           <div className="row g-2 mt-auto">
             {breakdown.map((item) => (
               <div key={item.gender_id} className="col-6">
-                <div className={`h-100 d-flex flex-column p-2 rounded-3 ${darkMode ? "bg-iron-900" : "bg-iron-50"}`}>
+                <div className={`h-100 d-flex flex-column p-2 rounded-2 ${darkMode ? "bg-iron-900" : "bg-iron-50"}`}>
                   <span className="font-size-xs text-iron-500 text-capitalize">{item.gender}</span>
                   <span className={`fw-semibold ${strong}`} style={{ fontSize: "1.25rem" }}>{formatNumber(item.total ?? 0)}</span>
                 </div>
