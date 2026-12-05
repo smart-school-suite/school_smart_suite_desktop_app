@@ -3471,6 +3471,18 @@ textarea::-webkit-scrollbar-thumb:hover {
 .sss-chart-card--dark .sss-gauge--goal-reached .sss-gauge__label {
   color: var(--fern-400);
 }
+.sss-gauge--score .sss-gauge__value {
+  font-weight: 700;
+  letter-spacing: -0.03em;
+}
+.sss-gauge--score .sss-gauge__affix {
+  margin-left: 0.3em;
+  font-size: 0.36em;
+  font-weight: 500;
+  letter-spacing: 0;
+  color: var(--iron-400);
+  opacity: 1;
+}
 .sss-gauge__segment--clickable {
   cursor: pointer;
 }

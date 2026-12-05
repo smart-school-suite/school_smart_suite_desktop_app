@@ -7,6 +7,8 @@ export const CHART_PALETTES = {
   // Brand sky blue.
   primary: ["#0284c7", "#0ea7e9", "#7dd4fc"],
   ocean: ["#0369a1", "#0ea7e9", "#2dd4bf"],
+  // Score / performance blue.
+  cobalt: ["#4a6cf0", "#5f7ff5"],
   // Savings / goal green.
   emerald: ["#16a865", "#2cc27a"],
   success: ["#2c692d", "#45a245", "#9dd89d"],

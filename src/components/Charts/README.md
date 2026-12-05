@@ -24,6 +24,7 @@ Charts/
     ├── GaugeChart    the chart
     ├── GaugeCard     GaugeChart inside a ChartCard with a summary line
     ├── GoalGauge     thin open arc with a knob: progress towards a goal
+    ├── ScoreGauge    fine tick marks around a tinted dial: a score out of a maximum
     └── gaugeModel.js pure maths (value ↔ angle, segments, bands)
 ```
 
@@ -93,6 +94,7 @@ const [passMark, setPassMark] = useState(50);
 | `variant` | `"segmented"` | `"segmented"` (pills) or `"continuous"` (smooth arc). |
 | `segments` | `30` | Number of segments. |
 | `segmentGap` | `0.35` | Gap as a share of a segment's width (0…0.9). |
+| `segmentShape` | `"wedge"` | `"wedge"` (widens outwards, keeps even gutters) or `"bar"` (constant width, for tick-mark dials). |
 | `segmentRadius` | `1` | Corner roundness: `1` = pill, `0` = square. Also rounds the continuous arc's ends. |
 | `thickness` | `0.3` | Ring thickness as a share of the radius. |
 | `startAngle` / `endAngle` | `-90` / `90` | Degrees, 0° = top, clockwise. `-135`/`135` gives a ¾ dial. |
@@ -116,6 +118,7 @@ const [passMark, setPassMark] = useState(50);
 | `valuePrefix` / `valueSuffix` | — | Shown smaller beside the value (`"%"`, `"XAF"`). |
 | `formatValue(v)` | grouped number, compact ≥ 100 000 | Custom formatting (used in the centre, tooltips and range labels). |
 | `showValue` | `true` | Hide the number (e.g. icon-only centre). |
+| `face` | `false` | Soft tinted dial behind the centre, brightening towards the ring. `true` uses the palette's first colour (the value's colour with `colorMode="value"`); or pass a hex colour. |
 | `valueScale` / `labelScale` | `1` / `1` | Shrink or grow the centre text. The value is sized for the widest number the scale can show, so it keeps one size while counting up. |
 | `centerContent` | — | Node, or `({ value, ratio, color, format }) => node`, replacing the whole centre. |
 | `target` / `targetLabel` | — / `"Target"` | Tick on the ring with its own tooltip ("2.6% to go"). |
@@ -149,6 +152,29 @@ accessibility, and any GaugeChart prop can still override its look.
 Defaults it sets on GaugeChart: `variant="continuous"`, `startAngle={-120}`,
 `endAngle={120}`, `thickness={0.075}`, `colors="emerald"`,
 `trackColor="neutral"`, `showIndicator`.
+
+## ScoreGauge
+
+A score out of a maximum on a dial of fine tick marks with a tinted face:
+average marks, performance indexes, completion scores. Also a `GaugeChart`
+design, so every GaugeChart prop still applies.
+
+```jsx
+<ScoreGauge value={75} />                                         // "75 / 100", 0 and 100 at the ends
+<ScoreGauge value={14.5} max={20} step={0.5} label="Class average" />
+<ScoreGauge value={score} colors="health" colorMode="value" />     // red → amber → green by score
+<ScoreGauge value={score} onChange={setScore} />                   // drag to set
+```
+
+| Prop | Default | |
+| --- | --- | --- |
+| `value`, `min`, `max` | — / `0` / `100` | The score and its scale. |
+| `showMax` | `true` | Prints "/ max" beside the score. |
+| `formatValue` | — | Custom number formatting (also used for the max). |
+
+Defaults it sets on GaugeChart: 50 `segments` with `segmentShape="bar"`,
+`segmentGap={0.6}`, `thickness={0.17}`, `colors="cobalt"`, `face`,
+`showRangeLabels`, and a tooltip that reads "88 – 90 · 13 points to go".
 
 ## GaugeCard
 

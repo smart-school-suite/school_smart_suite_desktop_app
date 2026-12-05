@@ -4,7 +4,7 @@ import { useControllableState } from "../../../hooks/common/useControllableState
 import { useElementSize } from "../../../hooks/common/useElementSize";
 import { colorAt } from "../core/color";
 import { formatChartNumber, snapToStep, stepDecimals } from "../core/format";
-import { cartesianToAngle, clamp, polarToCartesian, ringSectorPath } from "../core/geometry";
+import { cartesianToAngle, clamp, pieSlicePath, polarToCartesian, ringSectorPath } from "../core/geometry";
 import { resolvePalette } from "../core/palettes";
 import {
   OUTER_RADIUS,
@@ -55,6 +55,7 @@ export default function GaugeChart({
   segments = 30,
   segmentGap = 0.35,
   segmentRadius = 1,
+  segmentShape = "wedge",
   thickness = 0.3,
   startAngle = -90,
   endAngle = 90,
@@ -70,6 +71,7 @@ export default function GaugeChart({
   valueSuffix,
   formatValue,
   showValue = true,
+  face = false,
   valueScale = 1,
   labelScale = 1,
   centerContent,
@@ -238,8 +240,10 @@ export default function GaugeChart({
   const pitchAtInner = ((sweep / segmentList.length) * Math.PI * r) / 180;
   const gap = variant === "continuous" ? 0 : clamp(segmentGap, 0, 0.9) * pitchAtInner;
   const corner = clamp(segmentRadius, 0, 1) * band;
+  // "bar": ticks of one width (the inner pitch minus the gap) instead of wedges that widen outwards.
+  const barWidth = variant !== "continuous" && segmentShape === "bar" ? pitchAtInner - gap : undefined;
   const sector = (a0, a1, opts = {}) =>
-    ringSectorPath({ cx: 0, cy: 0, innerRadius: opts.inner ?? r, outerRadius: opts.outer ?? R, start: a0, end: a1, gap: opts.gap ?? gap, corner: opts.corner ?? corner });
+    ringSectorPath({ cx: 0, cy: 0, innerRadius: opts.inner ?? r, outerRadius: opts.outer ?? R, start: a0, end: a1, gap: opts.gap ?? gap, corner: opts.corner ?? corner, width: opts.width ?? barWidth });
 
   const filledColor = (segment) =>
     colorMode === "value" ? valueColor : segment.color;
@@ -389,6 +393,16 @@ export default function GaugeChart({
           aria-hidden="true"
           focusable="false"
         >
+          {face && (
+            <DialFace
+              uid={uid}
+              color={loading ? "#a3a3a3" : typeof face === "string" ? face : colorMode === "value" ? valueColor : colorAt(stops, 0)}
+              radius={r - Math.max(5, band * 0.35)}
+              start={start}
+              end={end}
+            />
+          )}
+
           {variant === "continuous" ? (
             <ContinuousArc
               uid={uid}
@@ -555,5 +569,22 @@ function Indicator({ point, radius, color }) {
       <circle cx={point.x} cy={point.y + 1} r={radius + 1.5} fill="rgba(0,0,0,0.12)" />
       <circle cx={point.x} cy={point.y} r={radius} fill="#fff" stroke={color} strokeWidth={Math.max(2, radius * 0.42)} />
     </g>
+  );
+}
+
+/** Soft tinted disc behind the centre text, brightening towards the ring. */
+function DialFace({ uid, color, radius, start, end }) {
+  const id = `gauge-face-${uid}`;
+  return (
+    <>
+      <defs>
+        <radialGradient id={id} cx="0" cy="0" r={radius} gradientUnits="userSpaceOnUse">
+          <stop offset="0%" stopColor={color} stopOpacity={0.02} />
+          <stop offset="70%" stopColor={color} stopOpacity={0.06} />
+          <stop offset="100%" stopColor={color} stopOpacity={0.13} />
+        </radialGradient>
+      </defs>
+      <path d={pieSlicePath({ cx: 0, cy: 0, radius, start, end })} fill={`url(#${id})`} className="sss-gauge__face" />
+    </>
   );
 }

@@ -26,13 +26,17 @@ const pt = ({ x, y }) => `${r3(x)} ${r3(y)}`;
  * (in viewBox units) taken off both sides, so neighbouring slices keep
  * parallel gutters instead of wedge-shaped ones. `corner` is the corner
  * radius, clamped so it always fits.
+ *
+ * Pass `width` instead of `gap` for a bar of constant width centred in the
+ * slice (a tick mark) rather than a wedge that widens outwards.
  */
-export function ringSectorPath({ cx, cy, innerRadius, outerRadius, start, end, gap = 0, corner = 0 }) {
+export function ringSectorPath({ cx, cy, innerRadius, outerRadius, start, end, gap = 0, corner = 0, width }) {
   const deg = (len, r) => ((len / r) * 180) / Math.PI;
-  const oS = start + deg(gap / 2, outerRadius);
-  const oE = end - deg(gap / 2, outerRadius);
-  const iS = start + deg(gap / 2, innerRadius);
-  const iE = end - deg(gap / 2, innerRadius);
+  const mid = (start + end) / 2;
+  const oS = width ? mid - deg(width / 2, outerRadius) : start + deg(gap / 2, outerRadius);
+  const oE = width ? mid + deg(width / 2, outerRadius) : end - deg(gap / 2, outerRadius);
+  const iS = width ? mid - deg(width / 2, innerRadius) : start + deg(gap / 2, innerRadius);
+  const iE = width ? mid + deg(width / 2, innerRadius) : end - deg(gap / 2, innerRadius);
   if (iE <= iS || oE <= oS) return "";
 
   const innerLen = ((iE - iS) * Math.PI * innerRadius) / 180;
@@ -94,4 +98,11 @@ export function ringBounds({ cx, cy, innerRadius, outerRadius, start, end }) {
   const xs = points.map((p) => p.x);
   const ys = points.map((p) => p.y);
   return { minX: Math.min(...xs), maxX: Math.max(...xs), minY: Math.min(...ys), maxY: Math.max(...ys) };
+}
+
+/** Pie slice from the centre out to `radius`, between `start` and `end`. */
+export function pieSlicePath({ cx, cy, radius, start, end }) {
+  const a = polarToCartesian(cx, cy, radius, start);
+  const b = polarToCartesian(cx, cy, radius, end);
+  return `M ${r3(cx)} ${r3(cy)} L ${pt(a)} A ${r3(radius)} ${r3(radius)} 0 ${end - start > 180 ? 1 : 0} 1 ${pt(b)} Z`;
 }
