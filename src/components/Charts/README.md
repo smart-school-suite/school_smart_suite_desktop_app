@@ -15,20 +15,31 @@ Charts/
 ├── core/             shared by every chart type
 │   ├── ChartCard     card frame: title, ⋯ menu, footer, error / empty states
 │   ├── ChartMenu     the ⋯ menu (built on components/Popover)
+│   ├── ChartLegend   series toggles (line or square swatch) for cartesian charts
 │   ├── TrendBadge    "↗ 25%" pill, coloured by whether the change is good news
 │   ├── palettes.js   named colour ramps (mint, primary, health, risk…)
 │   ├── color.js      hex helpers, gradient sampling (colorAt)
 │   ├── geometry.js   polar maths, rounded ring sectors, tight bounds
-│   └── format.js     number formatting, snapping to a step
-└── Gauge/
-    ├── GaugeChart    the chart
-    ├── GaugeCard     GaugeChart inside a ChartCard with a summary line
-    ├── GoalGauge     thin open arc with a knob: progress towards a goal
-    ├── ScoreGauge    fine tick marks around a tinted dial: a score out of a maximum
-    └── gaugeModel.js pure maths (value ↔ angle, segments, bands)
+│   ├── scale.js      nice ticks, linear scales, axis label thinning
+│   └── format.js     number formatting, compact axis numbers, valueFormatter (money)
+├── Gauge/
+│   ├── GaugeChart    the chart
+│   ├── GaugeCard     GaugeChart inside a ChartCard with a summary line
+│   ├── GoalGauge     thin open arc with a knob: progress towards a goal
+│   ├── ScoreGauge    fine tick marks around a tinted dial: a score out of a maximum
+│   └── gaugeModel.js pure maths (value ↔ angle, segments, bands)
 ├── Line/
-│   ├── LineChart     smooth multi-series lines with gradient areas
-│   └── lineModel.js  scales, nice ticks, monotone curve paths
+│   ├── LineChart       smooth multi-series lines with gradient areas
+│   ├── MetricLineChart one KPI with a stem, ring dot and floating card
+│   └── lineModel.js    monotone curve paths, gaps
+├── Bar/
+│   ├── BarChart          the engine: grouped / stacked bars or a stepped histogram
+│   ├── DivergingBarChart gains and losses around zero, clustered (weeks under months)
+│   ├── StepBarChart      touching columns under one area, average pill line
+│   ├── HighlightBarChart neutral bars, one in colour with its value, average pill line
+│   ├── PillBarChart      many slim fully-rounded bars (daily values)
+│   ├── MetricBarChart    one KPI per period, rounded tops, floating card
+│   └── barModel.js       bands, stacks, bar / step shapes
 └── Heatmap/
     ├── HeatmapChart    grid of cells coloured by value, with legend
     ├── CalendarHeatmap daily activity as dots: weeks × weekdays, month labels
@@ -39,7 +50,7 @@ Charts/
 Generic hooks used by the charts live in `src/hooks/common/`
 (`useControllableState`, `useAnimatedNumber`, `useElementSize`,
 `usePrefersReducedMotion`, `useDarkMode`). Styles are the `.sss-chart*` / `.sss-gauge*`
-block at the end of `src/styles/global.css`.
+block at the end of `src/styles/global.css` (`.sss-line*`, `.sss-bar*`; tooltips `.sss-chart-tooltip*` / `.sss-chart-card-tip*` and the legend `.sss-chart-legend*` are shared).
 
 ### Adding a chart type
 
@@ -412,3 +423,123 @@ import { MetricLineChart } from "../components/Charts";
 | `formatValue` | number | Overrides the card value format. |
 | `restingIndex` | `"last"` | Where the card sits when nothing is hovered. |
 | …rest | | Any `LineChart` prop (`height` 220, `yTicks` 6, `referenceLines`, `activeIndex`/`onActiveIndexChange`, `loading`, …). |
+
+## BarChart
+
+The bar engine. Every bar design below is a preset of it, so anything a
+preset does can be mixed into another (a stacked chart with an average
+pill, a diverging chart with value labels…).
+
+```jsx
+import { BarChart } from "../components/Charts";
+
+// grouped: one bar per series side by side
+<BarChart data={classes} xKey="cls" series={[{ key: "boys", label: "Boys" }, { key: "girls", label: "Girls" }]} valueLabels="all" />
+
+// stacked, synced with a LineChart through one activeIndex
+<BarChart data={months} xKey="m" stacked series={[{ key: "paid" }, { key: "partial" }, { key: "unpaid" }]}
+  activeIndex={active} onActiveIndexChange={setActive} />
+```
+
+**Spotlight:** the spotlighted bar is the hovered one, else the selected
+one (`selectable`, click or Enter), else the resting one (`restingIndex`).
+`emphasis` decides what the others do: `"dim"` (fade), `"mute"` (switch to
+their tint, `series[].mutedColor`), `"lighten"` (the spotlighted bar
+brightens) or `"none"`. With `groupBy`, `highlight="group"` spotlights the
+whole cluster.
+
+**Keyboard:** focus the chart, ← → / Home / End read the bars (a screen
+reader announces "Feb · W6: $22,000"), Enter selects and calls
+`onBarClick`, Esc clears. A hidden table holds every number.
+
+| Prop | Default | |
+| --- | --- | --- |
+| `data`, `xKey` | `[]`, `"x"` | Rows of `{ [xKey]: x, [seriesKey]: value }`. x may be labels or Dates. |
+| `series` | — | `[{ key, label?, color?, negativeColor?, mutedColor?, mutedNegativeColor? }]`. Colours default to `SERIES_COLORS`; muted ones to a tint of the colour. |
+| `stacked` | `false` | Stack the series (positives up, negatives down) instead of grouping them side by side. Only the outer segment gets rounded. |
+| `groupBy`, `formatGroup` | — | Key or `(row, i) => group`: consecutive rows with the same group cluster together under one axis label (weeks under their month). |
+| `shape` | `"bar"` | `"step"`: touching columns drawn as one stepped area with dividers (first visible series). |
+| `height` | `240` | px. The width follows the container. |
+| `barRadius` | `6` | Corner radius at the value end, px, or `"full"` for a round cap. |
+| `barPadding` | `0.3` | Share of each slot left empty (0 = touching). |
+| `maxBarWidth`, `minBarWidth` | `48`, `2` | Bar width limits, px. |
+| `groupGap` | `0.8` | Extra space between groups, in bar slots. |
+| `grid`, `showXAxis`, `showYAxis` | `true` | |
+| `xTickInterval` | auto | Label every n-th bar (7 for weekly marks on daily data). Auto thins labels so they never overlap. |
+| `referenceLines` | `[]` | `[{ y, label?, color?, variant? }]`. `y: "average"` uses the mean of the first series (label defaults to "Avg …"). `variant: "dashed"` (label on the right) or `"pill"` (dotted line, dark pill label on the left). |
+| `yDomain`, `yTicks`, `includeZero` | auto, `5`, `true` | As `LineChart`. |
+| `formatY`, `formatX`, `formatTooltipX`, `formatValue` | numbers / labels / dates | Axis labels, tooltip heading, values. |
+| `emphasis` | `"dim"` | `"dim"`, `"mute"`, `"lighten"`, `"none"` (see Spotlight). |
+| `highlight` | `"bar"` | `"group"` spotlights the whole `groupBy` cluster. |
+| `valueLabels` | `"none"` | `"active"` (spotlighted bar) or `"all"`. Inside the bar's top when it fits, above it otherwise; stacks show their total. |
+| `activeLabel` | `"bold"` | How the spotlighted x label shows: `"bold"`, `"pill"` (tinted pill, spanning the cluster with `highlight="group"`), `"none"`. |
+| `hoverBand` | `false` | Soft column behind the hovered bar. |
+| `tooltip` | `true` | `false`, or `({ index, row, x, series, formatValue }) => node`. |
+| `tooltipVariant` | `"dark"` | `"dark"` small tooltip above the bar, or `"card"` white card with value, label and a bar (as `MetricLineChart`). Both move beside the bar when it reaches the top. |
+| `activeIndex` / `defaultActiveIndex` / `onActiveIndexChange` | — | The hovered bar (index or `null`). Control it to sync charts. |
+| `selectable`, `selectedIndex` / `defaultSelectedIndex` / `onSelectedIndexChange` | `false` | Click / Enter pins a bar; clicking it again unpins. |
+| `restingIndex` | — | Spotlight when nothing is hovered or selected: index, `"last"`, `"first"`, `"max"`, `"min"`. |
+| `hiddenSeries` / `defaultHiddenSeries` / `onHiddenSeriesChange` | `[]` | Keys of hidden series (legend toggles). |
+| `legend` | when > 1 series | |
+| `onBarClick(row, index)` | — | Click or Enter on a bar. |
+| `loading` | `false` | Grey pulsing bars. |
+| `emptyText` | "No data to show yet" | |
+| `animate` | `true` | Bars grow from the axis one after another; changes glide. |
+| `ariaLabel` | `"Bar chart"` | |
+
+## Bar designs
+
+All take `data`, `xKey`, `valueKey` (default `"value"`), `label`, `color`,
+`currency` / `locale` / `formatValue`, and pass every other prop to
+`BarChart` (so `height`, `selectedIndex`, `onBarClick`, `loading`… work on
+each).
+
+### DivergingBarChart — "Profit over time"
+
+Positive bars rise in `positiveColor` (cyan), negative ones drop in
+`negativeColor` (red), with round caps. Weeks cluster under their month
+(`groupBy`); the spotlighted month keeps full colour, the others fade to
+tints, and its label sits in a pill. Rests on the latest month; click pins one.
+
+```jsx
+<DivergingBarChart data={weeks} xKey="week" valueKey="profit" groupBy="month" label="Profit" currency="XAF" />
+```
+
+### StepBarChart — "Balance" histogram
+
+Touching columns under one tinted area with a stepped top edge, faint
+dividers and a dotted average line with a pill label. Hover lights a
+column. `average` (default `true`), `averageLabel` (string or `(avg) => string`).
+
+```jsx
+<StepBarChart data={days} xKey="day" valueKey="rate" label="Balance" formatValue={(v) => `${v.toFixed(1)}%`} />
+```
+
+### HighlightBarChart — one bar in colour
+
+Wide neutral bars (`mutedColor`), the spotlighted one in `color` with its
+value inside its top and its label in a pill, plus the average pill line.
+Hover moves the spotlight, click pins it, otherwise it rests on the latest.
+
+```jsx
+<HighlightBarChart data={months} xKey="month" valueKey="balance" label="Balance" currency="XAF"
+  selectedIndex={selected} onSelectedIndexChange={setSelected} />
+```
+
+### PillBarChart — slim daily bars
+
+Many thin bars with round caps; hover fades the others and shows the date
+and value.
+
+```jsx
+<PillBarChart data={days} xKey="date" valueKey="sales" label="Sales" currency="XAF" xTickInterval={7} />
+```
+
+### MetricBarChart — one KPI per period
+
+Solid bars with rounded tops over a light grid; the hovered bar brightens
+and a white card shows its value, label and date. Pairs with `MetricLineChart`.
+
+```jsx
+<MetricBarChart data={days} xKey="date" valueKey="views" label="Page views" xTickInterval={7} />
+```

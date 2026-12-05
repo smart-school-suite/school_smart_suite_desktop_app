@@ -32,3 +32,19 @@ export function snapToStep(value, step, min = 0) {
   const decimals = stepDecimals(step);
   return Number((Math.round((value - min) / step) * step + min).toFixed(decimals));
 }
+
+const compactFormatter = new Intl.NumberFormat(undefined, { notation: "compact", maximumFractionDigits: 1 });
+
+// Short axis numbers: 0, 10K, 2.5M.
+export const formatCompact = (value) => (Number.isFinite(value) ? compactFormatter.format(value) : "—");
+
+// The value formatter a chart preset hands its engine: `formatValue` when
+// given, money when `currency` is given ("FCFA 39,800", "$16,152.96"; whole
+// amounts drop the ".00"), else a grouped number.
+export function valueFormatter({ formatValue, currency, locale, decimals = 2 } = {}) {
+  if (formatValue) return formatValue;
+  const f = currency
+    ? new Intl.NumberFormat(locale, { style: "currency", currency, currencyDisplay: "narrowSymbol", minimumFractionDigits: 0 })
+    : new Intl.NumberFormat(locale, { maximumFractionDigits: decimals });
+  return (value) => (Number.isFinite(value) ? f.format(value) : "—");
+}

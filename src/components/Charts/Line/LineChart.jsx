@@ -2,6 +2,7 @@ import { useCallback, useId, useMemo, useState } from "react";
 import { useControllableState } from "../../../hooks/common/useControllableState";
 import { useElementSize } from "../../../hooks/common/useElementSize";
 import { formatChartNumber } from "../core/format";
+import ChartLegend from "../core/ChartLegend";
 import { SERIES_COLORS } from "../core/palettes";
 import {
   areaPath,
@@ -105,6 +106,8 @@ export default function LineChart({
   );
   const visible = series.filter((s) => !hidden?.includes(s.key));
   const showLegend = legend ?? series.length > 1;
+  // Legend hover highlights a series, but never one that has just been hidden.
+  const focused = focusSeries && !hidden?.includes(focusSeries) ? focusSeries : null;
 
   // ---- x ---------------------------------------------------------------------------
   const xValues = useMemo(() => data.map((row) => row[xKey]), [data, xKey]);
@@ -199,13 +202,16 @@ export default function LineChart({
   const activeIndex = hoverIndex ?? restIndex;
   const moveTo = (index) => setActive(index);
 
-  const handlePointerMove = (event) => {
-    if (loading || !xs.length) return;
+  // Point under the pointer (null outside the plot). Clicks use it too, so a
+  // click right after a fast move never acts on a stale hover.
+  const indexAt = (event) => {
+    if (loading || !xs.length) return null;
     const rect = event.currentTarget.getBoundingClientRect();
     const px = event.clientX - rect.left;
-    if (px < m.left - 12 || px > m.left + plotW + 12) return moveTo(null);
-    moveTo(nearestIndex(xs, px));
+    if (px < m.left - 12 || px > m.left + plotW + 12) return null;
+    return nearestIndex(xs, px);
   };
+  const handlePointerMove = (event) => moveTo(indexAt(event));
 
   const handleKeyDown = (event) => {
     if (loading || !data.length) return;
@@ -255,10 +261,10 @@ export default function LineChart({
         <>
           <span className="sss-chart-tooltip__muted">{fmtTooltipX(xValues[activeIndex])}</span>
           {rows.map((s) => (
-            <span key={s.key} className="sss-line__tooltip-row">
+            <span key={s.key} className="sss-chart-tooltip__row">
               <span className="sss-chart-tooltip__dot" style={{ background: s.color }} />
-              <span className="sss-line__tooltip-label">{s.label}</span>
-              <span className="sss-line__tooltip-value">{s.value === null ? "—" : fmtValue(s.value)}</span>
+              <span className="sss-chart-tooltip__label">{s.label}</span>
+              <span className="sss-chart-tooltip__value">{s.value === null ? "—" : fmtValue(s.value)}</span>
             </span>
           ))}
         </>
@@ -277,20 +283,20 @@ export default function LineChart({
           content
         ) : rows.length === 1 ? (
           <>
-            <span className="sss-line-card-tip__value">{rows[0].value === null ? "—" : fmtValue(rows[0].value)}</span>
-            <span className="sss-line-card-tip__label">{rows[0].label}</span>
-            <span className="sss-line-card-tip__bar" style={{ color: rows[0].color }}>
+            <span className="sss-chart-card-tip__value">{rows[0].value === null ? "—" : fmtValue(rows[0].value)}</span>
+            <span className="sss-chart-card-tip__label">{rows[0].label}</span>
+            <span className="sss-chart-card-tip__bar" style={{ color: rows[0].color }}>
               <span style={{ width: `${Math.max(0, Math.min(100, ((rows[0].value ?? 0) / peak) * 100))}%` }} />
             </span>
           </>
         ) : (
           <>
-            <span className="sss-line-card-tip__label">{fmtTooltipX(xValues[activeIndex])}</span>
+            <span className="sss-chart-card-tip__label">{fmtTooltipX(xValues[activeIndex])}</span>
             {rows.map((r) => (
-              <span key={r.key} className="sss-line__tooltip-row">
+              <span key={r.key} className="sss-chart-tooltip__row">
                 <span className="sss-chart-tooltip__dot" style={{ background: r.color }} />
-                <span className="sss-line-card-tip__label">{r.label}</span>
-                <span className="sss-line__tooltip-value">{r.value === null ? "—" : fmtValue(r.value)}</span>
+                <span className="sss-chart-card-tip__label">{r.label}</span>
+                <span className="sss-chart-tooltip__value">{r.value === null ? "—" : fmtValue(r.value)}</span>
               </span>
             ))}
           </>
@@ -299,7 +305,7 @@ export default function LineChart({
       const sideTop = Math.min(Math.max(topY, m.top + 42), m.top + plotH - 42);
       tooltipNode = (
         <div
-          className={`sss-line-card-tip ${below ? `sss-line-card-tip--side-${side}` : `sss-line-card-tip--${lean}`}`}
+          className={`sss-chart-card-tip ${below ? `sss-chart-card-tip--side-${side}` : `sss-chart-card-tip--${lean}`}`}
           role="presentation"
           style={{ left: x, top: below ? sideTop : topY - 18 }}
         >
@@ -321,7 +327,7 @@ export default function LineChart({
   }
 
   // ---- render ------------------------------------------------------------------
-  const classes = ["sss-line", animate && "sss-line--animate", loading && "sss-line--loading", focusSeries && "sss-line--focus", className]
+  const classes = ["sss-line", animate && "sss-line--animate", loading && "sss-line--loading", focused && "sss-line--focus", className]
     .filter(Boolean)
     .join(" ");
 
@@ -345,7 +351,14 @@ export default function LineChart({
             className="sss-line__svg"
             onPointerMove={handlePointerMove}
             onPointerLeave={() => moveTo(null)}
-            onClick={onPointClick && activeIndex !== null ? () => onPointClick(data[activeIndex], activeIndex) : undefined}
+            onClick={
+              onPointClick
+                ? (event) => {
+                    const index = indexAt(event);
+                    if (index !== null) onPointClick(data[index], index);
+                  }
+                : undefined
+            }
             style={{ cursor: onPointClick ? "pointer" : undefined }}
             aria-hidden="true"
           >
@@ -425,7 +438,7 @@ export default function LineChart({
                     : line.segments.map((seg, i) => (
                         <path
                           key={`${line.key}-area-${i}`}
-                          className={`sss-line__area ${focusSeries && focusSeries !== line.key ? "sss-line__series--dim" : ""}`}
+                          className={`sss-line__area ${focused && focused !== line.key ? "sss-line__series--dim" : ""}`}
                           d={areaPath(seg, baseline, line.curve ?? curve)}
                           fill={`url(#line-area-${uid}-${line.key})`}
                         />
@@ -438,7 +451,7 @@ export default function LineChart({
                         <path
                           key={`${line.key}-line-${i}`}
                           className={`sss-line__path ${line.dashed ? "sss-line__path--dashed" : ""} ${
-                            focusSeries && focusSeries !== line.key ? "sss-line__series--dim" : ""
+                            focused && focused !== line.key ? "sss-line__series--dim" : ""
                           }`}
                           d={linePath(seg, line.curve ?? curve)}
                           stroke={line.color}
@@ -473,7 +486,7 @@ export default function LineChart({
                 {/* points */}
                 {lines.map((line) =>
                   hidden?.includes(line.key) ? null : (
-                    <g key={`${line.key}-dots`} className={focusSeries && focusSeries !== line.key ? "sss-line__series--dim" : ""}>
+                    <g key={`${line.key}-dots`} className={focused && focused !== line.key ? "sss-line__series--dim" : ""}>
                       {line.points.map((p) => {
                         if (p.y === null) return null;
                         const isActive = activeIndex === p.index;
@@ -511,28 +524,7 @@ export default function LineChart({
       </div>
 
       {showLegend && !loading && (
-        <div className="sss-line__legend">
-          {series.map((s) => {
-            const off = hidden?.includes(s.key);
-            return (
-              <button
-                key={s.key}
-                type="button"
-                className={`sss-line__legend-item ${off ? "sss-line__legend-item--off" : ""}`}
-                aria-pressed={!off}
-                title={off ? `Show ${s.label}` : `Hide ${s.label}`}
-                onClick={() => toggleSeries(s.key)}
-                onPointerEnter={() => !off && setFocusSeries(s.key)}
-                onPointerLeave={() => setFocusSeries(null)}
-                onFocus={() => !off && setFocusSeries(s.key)}
-                onBlur={() => setFocusSeries(null)}
-              >
-                <span className={`sss-line__legend-swatch ${s.dashed ? "sss-line__legend-swatch--dashed" : ""}`} style={{ color: s.color }} />
-                {s.label}
-              </button>
-            );
-          })}
-        </div>
+        <ChartLegend items={series} hidden={hidden ?? []} onToggle={toggleSeries} onFocusItem={setFocusSeries} />
       )}
 
       {/* The numbers behind the chart, for screen readers. */}

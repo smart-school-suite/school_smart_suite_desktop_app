@@ -45,7 +45,7 @@ small variation; add a prop to the shared component rather than copying it.
 | Plan summary card (ribbon, price, gains vs current plan) | `components/Subscription/PlanCard` |
 | Usage of a limited feature (meter + status) | `components/Subscription/UsageCard` / `UsageMeter` |
 | Plan recommendation banner / feature-by-plan table | `components/Subscription/RecommendationHero` / `PlanComparisonTable` |
-| Chart (gauge, …) and its card, trend badge, ⋯ menu | `components/Charts` (`GaugeChart`, `GaugeCard`, `GoalGauge`, `ScoreGauge`, `HeatmapChart`, `CalendarHeatmap`, `LineChart`, `MetricLineChart`, `ChartCard`, `TrendBadge`); see `components/Charts/README.md`. The `ChartComponents/` and `chartcomponents/` folders are legacy |
+| Chart (gauge, …) and its card, trend badge, ⋯ menu | `components/Charts` (`GaugeChart`, `GaugeCard`, `GoalGauge`, `ScoreGauge`, `HeatmapChart`, `CalendarHeatmap`, `LineChart`, `MetricLineChart`, `BarChart`, `DivergingBarChart`, `StepBarChart`, `HighlightBarChart`, `PillBarChart`, `MetricBarChart`, `ChartCard`, `TrendBadge`); see `components/Charts/README.md`. The `ChartComponents/` and `chartcomponents/` folders are legacy |
 
 Only create a new component when nothing reusable exists, and put it in
 `src/components/` so the next page can use it. Pieces that only one page

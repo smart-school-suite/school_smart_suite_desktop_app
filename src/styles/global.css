@@ -3986,28 +3986,28 @@ textarea::-webkit-scrollbar-thumb:hover {
 .sss-chart-tooltip--side-left {
   transform: translate(calc(-100% - 14px), 0);
 }
-.sss-line__tooltip-row {
+.sss-chart-tooltip__row {
   display: flex;
   align-items: center;
   gap: 0.4rem;
 }
-.sss-line__tooltip-label {
+.sss-chart-tooltip__label {
   color: var(--iron-300);
 }
-.sss-line__tooltip-value {
+.sss-chart-tooltip__value {
   margin-left: auto;
   padding-left: 0.75rem;
   font-weight: 600;
   font-variant-numeric: tabular-nums;
 }
-.sss-line__legend {
+.sss-chart-legend {
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
   gap: 0.25rem 0.75rem;
   margin-top: 0.5rem;
 }
-.sss-line__legend-item {
+.sss-chart-legend__item {
   display: inline-flex;
   align-items: center;
   gap: 0.4rem;
@@ -4019,26 +4019,31 @@ textarea::-webkit-scrollbar-thumb:hover {
   border-radius: 0.375rem;
   transition: background-color 0.15s, opacity 0.15s;
 }
-.sss-line__legend-item:hover {
+.sss-chart-legend__item:hover {
   background: var(--iron-100);
 }
-.sss-line__legend-item:focus-visible {
+.sss-chart-legend__item:focus-visible {
   outline: 2px solid var(--primary-color-300);
 }
-.sss-line__legend-item--off {
+.sss-chart-legend__item--off {
   opacity: 0.45;
 }
-.sss-line__legend-item--off .sss-line__legend-swatch {
+.sss-chart-legend__item--off .sss-chart-legend__swatch {
   background: transparent;
   box-shadow: inset 0 0 0 1.5px currentColor;
 }
-.sss-line__legend-swatch {
+.sss-chart-legend__swatch {
   width: 0.9rem;
   height: 0.25rem;
   border-radius: 999px;
   background: currentColor;
 }
-.sss-line__legend-swatch--dashed {
+.sss-chart-legend__swatch--square {
+  width: 0.6rem;
+  height: 0.6rem;
+  border-radius: 0.2rem;
+}
+.sss-chart-legend__swatch--dashed {
   background: repeating-linear-gradient(90deg, currentColor 0 4px, transparent 4px 6px);
 }
 .sss-chart-card--dark .sss-line__grid { stroke: var(--iron-800); }
@@ -4047,8 +4052,8 @@ textarea::-webkit-scrollbar-thumb:hover {
 .sss-chart-card--dark .sss-line__axis-text--active { fill: #fff; }
 .sss-chart-card--dark .sss-line__crosshair { stroke: var(--iron-600); }
 .sss-chart-card--dark .sss-line__skeleton { stroke: var(--iron-800); }
-.sss-chart-card--dark .sss-line__legend-item { color: var(--iron-300); }
-.sss-chart-card--dark .sss-line__legend-item:hover { background: var(--iron-800); }
+.sss-chart-card--dark .sss-chart-legend__item { color: var(--iron-300); }
+.sss-chart-card--dark .sss-chart-legend__item:hover { background: var(--iron-800); }
 @media (prefers-reduced-motion: reduce) {
   .sss-line__path,
   .sss-line__area,
@@ -4058,7 +4063,7 @@ textarea::-webkit-scrollbar-thumb:hover {
   }
 }
 
-/* Line chart spotlight (card tooltip, solid stem, ring dot) */
+/* Line chart spotlight (solid stem, ring dot) and the card tooltip shared by line and bar charts */
 .sss-line__stem {
   stroke-width: 2;
   stroke-linecap: round;
@@ -4072,7 +4077,7 @@ textarea::-webkit-scrollbar-thumb:hover {
   stroke-width: 2.5;
   filter: drop-shadow(0 1px 3px rgba(16, 24, 40, 0.3));
 }
-.sss-line-card-tip {
+.sss-chart-card-tip {
   position: absolute;
   z-index: 5;
   display: flex;
@@ -4092,29 +4097,29 @@ textarea::-webkit-scrollbar-thumb:hover {
   pointer-events: none;
   transition: left 0.18s ease, top 0.18s ease;
 }
-.sss-line-card-tip--start {
+.sss-chart-card-tip--start {
   transform: translate(-20%, -100%);
 }
-.sss-line-card-tip--end {
+.sss-chart-card-tip--end {
   transform: translate(-80%, -100%);
 }
-.sss-line-card-tip--side-right {
+.sss-chart-card-tip--side-right {
   transform: translate(20px, -50%);
 }
-.sss-line-card-tip--side-left {
+.sss-chart-card-tip--side-left {
   transform: translate(calc(-100% - 20px), -50%);
 }
-.sss-line-card-tip__value {
+.sss-chart-card-tip__value {
   font-size: 0.95rem;
   font-weight: 700;
   letter-spacing: -0.01em;
   font-variant-numeric: tabular-nums;
 }
-.sss-line-card-tip__label {
+.sss-chart-card-tip__label {
   font-size: 0.7rem;
   color: var(--iron-500);
 }
-.sss-line-card-tip__bar {
+.sss-chart-card-tip__bar {
   position: relative;
   width: 100%;
   height: 4px;
@@ -4124,34 +4129,187 @@ textarea::-webkit-scrollbar-thumb:hover {
   background: currentColor;
   opacity: 1;
 }
-.sss-line-card-tip__bar::before {
+.sss-chart-card-tip__bar::before {
   content: "";
   position: absolute;
   inset: 0;
   background: var(--sss-chart-surface, #fff);
   opacity: 0.8;
 }
-.sss-line-card-tip__bar > span {
+.sss-chart-card-tip__bar > span {
   position: absolute;
   inset: 0 auto 0 0;
   border-radius: 999px;
   background: currentColor;
   transition: width 0.25s ease;
 }
-.sss-chart-card--dark .sss-line-card-tip {
+.sss-chart-card--dark .sss-chart-card-tip {
   color: #fff;
   background: var(--iron-800);
   border-color: var(--iron-700);
 }
-.sss-chart-card--dark .sss-line-card-tip__label {
+.sss-chart-card--dark .sss-chart-card-tip__label {
   color: var(--iron-400);
 }
-.sss-chart-card--dark .sss-line-card-tip__bar::before {
+.sss-chart-card--dark .sss-chart-card-tip__bar::before {
   background: var(--iron-800);
 }
 @media (prefers-reduced-motion: reduce) {
-  .sss-line-card-tip,
+  .sss-chart-card-tip,
   .sss-line__ring circle {
+    transition: none;
+  }
+}
+
+/* Bar chart */
+.sss-bar {
+  width: 100%;
+  min-width: 0;
+}
+.sss-bar__stage {
+  position: relative;
+  width: 100%;
+  border-radius: 0.5rem;
+  outline: none;
+}
+.sss-bar__stage:focus-visible {
+  outline: 2px solid var(--primary-color-300);
+  outline-offset: 4px;
+}
+.sss-bar__svg {
+  display: block;
+  overflow: visible;
+  touch-action: pan-y;
+}
+.sss-bar__grid {
+  stroke: var(--iron-100);
+  stroke-width: 1;
+}
+.sss-bar__zero {
+  stroke: var(--iron-300);
+  stroke-width: 1;
+}
+.sss-bar__axis-text {
+  font-size: 11px;
+  fill: var(--iron-400);
+  font-variant-numeric: tabular-nums;
+  transition: fill 0.15s;
+}
+.sss-bar__axis-text--active {
+  fill: var(--iron-900);
+  font-weight: 600;
+}
+.sss-bar__label-pill {
+  transition: x 0.25s ease, width 0.25s ease;
+}
+.sss-bar__bar {
+  transition: d 0.4s ease, fill 0.2s ease, opacity 0.2s ease;
+}
+.sss-bar__bar--dim {
+  opacity: 0.35;
+}
+.sss-bar--animate .sss-bar__bar {
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+  animation: sss-bar-grow 0.6s cubic-bezier(0.2, 0.8, 0.2, 1) backwards;
+  animation-delay: calc(min(var(--i, 0), 40) * 14ms);
+}
+.sss-bar--animate .sss-bar__bar--neg {
+  transform-origin: 50% 0%;
+}
+@keyframes sss-bar-grow {
+  from { transform: scaleY(0); }
+  to { transform: scaleY(1); }
+}
+.sss-bar__value {
+  font-size: 10.5px;
+  font-weight: 600;
+  fill: var(--iron-700);
+  font-variant-numeric: tabular-nums;
+  pointer-events: none;
+}
+.sss-bar__value--inside {
+  font-size: 10px;
+}
+.sss-bar__hover-band {
+  fill: var(--iron-100);
+  pointer-events: none;
+}
+.sss-bar__step-area,
+.sss-bar__step-line {
+  transition: d 0.4s ease;
+}
+.sss-bar__step-line {
+  fill: none;
+  stroke-width: 2;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+}
+.sss-bar__step-divider {
+  stroke: currentColor;
+  stroke-opacity: 0.18;
+  stroke-width: 1;
+}
+.sss-bar__step-active rect {
+  opacity: 0.2;
+}
+.sss-bar__step-active line {
+  stroke-width: 3.5;
+  stroke-linecap: round;
+}
+.sss-bar--animate .sss-bar__step {
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+  animation: sss-bar-grow 0.7s cubic-bezier(0.2, 0.8, 0.2, 1) backwards;
+}
+.sss-bar__reference line {
+  stroke: var(--iron-400);
+  stroke-width: 1;
+  stroke-dasharray: 4 4;
+}
+.sss-bar__reference text {
+  font-size: 10.5px;
+  font-weight: 600;
+  fill: var(--iron-500);
+}
+.sss-bar__reference--pill line {
+  stroke: var(--iron-700);
+  stroke-width: 1.25;
+  stroke-dasharray: 1.5 3.5;
+  stroke-linecap: round;
+}
+.sss-bar__reference--pill rect {
+  fill: var(--iron-900);
+}
+.sss-bar__reference--pill text {
+  font-size: 10px;
+  fill: #fff;
+}
+.sss-bar__skeleton path {
+  fill: var(--iron-200);
+  animation: sss-gauge-pulse 1.2s ease-in-out infinite;
+}
+.sss-bar__empty {
+  font-size: 12px;
+  fill: var(--iron-400);
+}
+.sss-chart-card--dark .sss-bar__grid { stroke: var(--iron-800); }
+.sss-chart-card--dark .sss-bar__zero { stroke: var(--iron-600); }
+.sss-chart-card--dark .sss-bar__axis-text { fill: var(--iron-500); }
+.sss-chart-card--dark .sss-bar__axis-text--active { fill: #fff; }
+.sss-chart-card--dark .sss-bar__value { fill: var(--iron-200); }
+.sss-chart-card--dark .sss-bar__hover-band { fill: var(--iron-800); }
+.sss-chart-card--dark .sss-bar__skeleton path { fill: var(--iron-800); }
+.sss-chart-card--dark .sss-bar__reference--pill line { stroke: var(--iron-400); }
+.sss-chart-card--dark .sss-bar__reference--pill rect { fill: var(--iron-100); }
+.sss-chart-card--dark .sss-bar__reference--pill text { fill: var(--iron-900); }
+@media (prefers-reduced-motion: reduce) {
+  .sss-bar__bar,
+  .sss-bar__step,
+  .sss-bar__step-area,
+  .sss-bar__step-line,
+  .sss-bar__label-pill {
+    animation: none !important;
     transition: none;
   }
 }

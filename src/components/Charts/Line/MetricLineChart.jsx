@@ -1,7 +1,6 @@
 import { useMemo } from "react";
+import { formatCompact, valueFormatter } from "../core/format";
 import LineChart from "./LineChart";
-
-const compact = new Intl.NumberFormat(undefined, { notation: "compact", maximumFractionDigits: 1 });
 
 /**
  * One metric over time with a spotlight: a smooth line and area, a ring on
@@ -28,15 +27,7 @@ export default function MetricLineChart({
   restingIndex = "last",
   ...lineProps
 }) {
-  const format = useMemo(() => {
-    if (formatValue) return formatValue;
-    if (currency) {
-      const f = new Intl.NumberFormat(locale, { style: "currency", currency, currencyDisplay: "narrowSymbol" });
-      return (v) => f.format(v);
-    }
-    const f = new Intl.NumberFormat(locale, { maximumFractionDigits: 2 });
-    return (v) => f.format(v);
-  }, [formatValue, currency, locale]);
+  const format = useMemo(() => valueFormatter({ formatValue, currency, locale }), [formatValue, currency, locale]);
 
   const series = useMemo(() => [{ key: valueKey, label, color }], [valueKey, label, color]);
 
@@ -49,7 +40,7 @@ export default function MetricLineChart({
       crosshair="solid"
       tooltipVariant="card"
       activeDot="ring"
-      formatY={(v) => compact.format(v)}
+      formatY={formatCompact}
       ariaLabel={label}
       {...lineProps}
       data={data}
