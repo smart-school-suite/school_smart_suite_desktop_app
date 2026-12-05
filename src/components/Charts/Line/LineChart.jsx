@@ -38,8 +38,10 @@ const defaultFormatX = (type) => {
  * Data:      data, xKey, series [{ key, label, color?, area?, dashed?, curve? }]
  * Look:      height, curve, area, dots, grid, showXAxis, showYAxis, referenceLines
  * Scale:     yDomain, yTicks, includeZero, formatY, formatX, formatTooltipX, formatValue
- * Behaviour: activeIndex / onActiveIndexChange (sync several charts), hiddenSeries /
+ * Behaviour: activeIndex / onActiveIndexChange (sync several charts), restingIndex, hiddenSeries /
  *            onHiddenSeriesChange, onPointClick, legend, tooltip, loading, animate
+ * Spotlight: crosshair ("dashed" | "solid" | "none"), tooltipVariant ("side" | "card"),
+ *            activeDot ("default" | "ring")
  *
  * Hover (or focus the chart and use ← →) to move the crosshair: every visible
  * series' value at that point shows in one tooltip. Legend items show or
@@ -79,6 +81,10 @@ export default function LineChart({
   defaultHiddenSeries = [],
   onHiddenSeriesChange,
   onPointClick,
+  restingIndex = null,
+  crosshair = "dashed",
+  tooltipVariant = "side",
+  activeDot = "default",
 
   loading = false,
   animate = true,
@@ -177,7 +183,20 @@ export default function LineChart({
   const hasData = data.length > 0 && visible.some((s) => data.some((row) => row[s.key] !== null && row[s.key] !== undefined));
 
   // ---- interaction -------------------------------------------------------------
-  const activeIndex = active !== null && active !== undefined && active < data.length ? active : null;
+  const hoverIndex = active !== null && active !== undefined && active < data.length ? active : null;
+  // The resting point stays spotlighted while nobody is hovering ("last", "max", "min" or an index).
+  const restIndex = useMemo(() => {
+    if (restingIndex === null || restingIndex === undefined || !data.length) return null;
+    if (typeof restingIndex === "number") return restingIndex < data.length ? restingIndex : null;
+    const key = visible[0]?.key;
+    const idx = data.map((row, i) => ({ i, v: row[key] })).filter((p) => p.v !== null && p.v !== undefined);
+    if (!idx.length) return null;
+    if (restingIndex === "last") return idx[idx.length - 1].i;
+    const pick = restingIndex === "min" ? (a, b) => (b.v < a.v ? b : a) : (a, b) => (b.v > a.v ? b : a);
+    return idx.reduce(pick).i;
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [restingIndex, data, visible[0]?.key]);
+  const activeIndex = hoverIndex ?? restIndex;
   const moveTo = (index) => setActive(index);
 
   const handlePointerMove = (event) => {
@@ -244,16 +263,61 @@ export default function LineChart({
           ))}
         </>
       );
-    const right = (x - m.left) / Math.max(1, plotW) < 0.6;
-    tooltipNode = (
-      <div
-        className={`sss-chart-tooltip sss-chart-tooltip--side sss-chart-tooltip--side-${right ? "right" : "left"}`}
-        role="presentation"
-        style={{ left: x, top: m.top }}
-      >
-        {content}
-      </div>
-    );
+    if (tooltipVariant === "card") {
+      // White card above the highest active point; beside it (away from the nearer edge)
+      // when there's no room above, so it never covers the stem or the curve below.
+      const ys = lines.filter((l) => !hidden?.includes(l.key)).map((l) => l.points[activeIndex]?.y).filter((y) => y !== null && y !== undefined);
+      const topY = ys.length ? Math.min(...ys) : m.top + plotH / 2;
+      const below = topY - m.top < 78;
+      const across = (x - m.left) / Math.max(1, plotW);
+      const lean = across < 0.15 ? "start" : across > 0.85 ? "end" : "center";
+      const peak = Math.max(Math.abs(yScaleInfo.max), Math.abs(yScaleInfo.min)) || 1;
+      const cardContent =
+        typeof tooltip === "function" ? (
+          content
+        ) : rows.length === 1 ? (
+          <>
+            <span className="sss-line-card-tip__value">{rows[0].value === null ? "—" : fmtValue(rows[0].value)}</span>
+            <span className="sss-line-card-tip__label">{rows[0].label}</span>
+            <span className="sss-line-card-tip__bar" style={{ color: rows[0].color }}>
+              <span style={{ width: `${Math.max(0, Math.min(100, ((rows[0].value ?? 0) / peak) * 100))}%` }} />
+            </span>
+          </>
+        ) : (
+          <>
+            <span className="sss-line-card-tip__label">{fmtTooltipX(xValues[activeIndex])}</span>
+            {rows.map((r) => (
+              <span key={r.key} className="sss-line__tooltip-row">
+                <span className="sss-chart-tooltip__dot" style={{ background: r.color }} />
+                <span className="sss-line-card-tip__label">{r.label}</span>
+                <span className="sss-line__tooltip-value">{r.value === null ? "—" : fmtValue(r.value)}</span>
+              </span>
+            ))}
+          </>
+        );
+      const side = across < 0.5 ? "right" : "left";
+      const sideTop = Math.min(Math.max(topY, m.top + 42), m.top + plotH - 42);
+      tooltipNode = (
+        <div
+          className={`sss-line-card-tip ${below ? `sss-line-card-tip--side-${side}` : `sss-line-card-tip--${lean}`}`}
+          role="presentation"
+          style={{ left: x, top: below ? sideTop : topY - 18 }}
+        >
+          {cardContent}
+        </div>
+      );
+    } else {
+      const right = (x - m.left) / Math.max(1, plotW) < 0.6;
+      tooltipNode = (
+        <div
+          className={`sss-chart-tooltip sss-chart-tooltip--side sss-chart-tooltip--side-${right ? "right" : "left"}`}
+          role="presentation"
+          style={{ left: x, top: m.top }}
+        >
+          {content}
+        </div>
+      );
+    }
   }
 
   // ---- render ------------------------------------------------------------------
@@ -384,9 +448,27 @@ export default function LineChart({
                 )}
 
                 {/* crosshair */}
-                {activeIndex !== null && (
+                {activeIndex !== null && crosshair === "dashed" && (
                   <line className="sss-line__crosshair" x1={xs[activeIndex]} x2={xs[activeIndex]} y1={m.top} y2={m.top + plotH} />
                 )}
+                {activeIndex !== null && crosshair === "solid" && (() => {
+                  // A solid stem from the highest active point down to the axis, fading out.
+                  const lead = lines.find((l) => !hidden?.includes(l.key) && l.points[activeIndex]?.y !== null);
+                  if (!lead) return null;
+                  const top = Math.min(...lines.filter((l) => !hidden?.includes(l.key)).map((l) => l.points[activeIndex]?.y ?? Infinity));
+                  const bottom = m.top + plotH;
+                  return (
+                    <>
+                      <defs>
+                        <linearGradient id={`line-stem-${uid}`} x1="0" x2="0" y1={top} y2={bottom} gradientUnits="userSpaceOnUse">
+                          <stop offset="0%" stopColor={lead.color} stopOpacity={1} />
+                          <stop offset="100%" stopColor={lead.color} stopOpacity={0.35} />
+                        </linearGradient>
+                      </defs>
+                      <line className="sss-line__stem" x1={xs[activeIndex]} x2={xs[activeIndex]} y1={top} y2={bottom} stroke={`url(#line-stem-${uid})`} />
+                    </>
+                  );
+                })()}
 
                 {/* points */}
                 {lines.map((line) =>
@@ -396,6 +478,14 @@ export default function LineChart({
                         if (p.y === null) return null;
                         const isActive = activeIndex === p.index;
                         if (!showDots && !isActive) return null;
+                        if (isActive && activeDot === "ring") {
+                          return (
+                            <g key={p.index} className="sss-line__ring">
+                              <circle cx={p.x} cy={p.y} r={12} fill={line.color} opacity={0.16} />
+                              <circle cx={p.x} cy={p.y} r={6.5} fill={line.color} className="sss-line__ring-core" />
+                            </g>
+                          );
+                        }
                         return (
                           <circle
                             key={p.index}
@@ -416,7 +506,7 @@ export default function LineChart({
         )}
         {tooltipNode}
         <span className="visually-hidden" aria-live="polite">
-          {activeIndex !== null && !loading ? describePoint(activeIndex) : ""}
+          {hoverIndex !== null && !loading ? describePoint(hoverIndex) : ""}
         </span>
       </div>
 

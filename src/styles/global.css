@@ -4057,3 +4057,101 @@ textarea::-webkit-scrollbar-thumb:hover {
     transition: none;
   }
 }
+
+/* Line chart spotlight (card tooltip, solid stem, ring dot) */
+.sss-line__stem {
+  stroke-width: 2;
+  stroke-linecap: round;
+  pointer-events: none;
+}
+.sss-line__ring circle {
+  transition: cx 0.2s ease, cy 0.2s ease;
+}
+.sss-line__ring-core {
+  stroke: var(--sss-chart-surface, #fff);
+  stroke-width: 2.5;
+  filter: drop-shadow(0 1px 3px rgba(16, 24, 40, 0.3));
+}
+.sss-line-card-tip {
+  position: absolute;
+  z-index: 5;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.15rem;
+  min-width: 7.5rem;
+  padding: 0.55rem 0.8rem 0.6rem;
+  text-align: center;
+  white-space: nowrap;
+  color: var(--iron-900);
+  background: #fff;
+  border: 1px solid var(--iron-200);
+  border-radius: 0.625rem;
+  box-shadow: 0 10px 24px -10px rgba(16, 24, 40, 0.25), 0 2px 6px -2px rgba(16, 24, 40, 0.08);
+  transform: translate(-50%, -100%);
+  pointer-events: none;
+  transition: left 0.18s ease, top 0.18s ease;
+}
+.sss-line-card-tip--start {
+  transform: translate(-20%, -100%);
+}
+.sss-line-card-tip--end {
+  transform: translate(-80%, -100%);
+}
+.sss-line-card-tip--side-right {
+  transform: translate(20px, -50%);
+}
+.sss-line-card-tip--side-left {
+  transform: translate(calc(-100% - 20px), -50%);
+}
+.sss-line-card-tip__value {
+  font-size: 0.95rem;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  font-variant-numeric: tabular-nums;
+}
+.sss-line-card-tip__label {
+  font-size: 0.7rem;
+  color: var(--iron-500);
+}
+.sss-line-card-tip__bar {
+  position: relative;
+  width: 100%;
+  height: 4px;
+  margin-top: 0.35rem;
+  overflow: hidden;
+  border-radius: 999px;
+  background: currentColor;
+  opacity: 1;
+}
+.sss-line-card-tip__bar::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--sss-chart-surface, #fff);
+  opacity: 0.8;
+}
+.sss-line-card-tip__bar > span {
+  position: absolute;
+  inset: 0 auto 0 0;
+  border-radius: 999px;
+  background: currentColor;
+  transition: width 0.25s ease;
+}
+.sss-chart-card--dark .sss-line-card-tip {
+  color: #fff;
+  background: var(--iron-800);
+  border-color: var(--iron-700);
+}
+.sss-chart-card--dark .sss-line-card-tip__label {
+  color: var(--iron-400);
+}
+.sss-chart-card--dark .sss-line-card-tip__bar::before {
+  background: var(--iron-800);
+}
+@media (prefers-reduced-motion: reduce) {
+  .sss-line-card-tip,
+  .sss-line__ring circle {
+    transition: none;
+  }
+}

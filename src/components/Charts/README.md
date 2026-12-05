@@ -372,7 +372,43 @@ Missing values (`null`) leave a gap unless `connectNulls`.
 | `activeIndex` / `defaultActiveIndex` / `onActiveIndexChange` | — | The crosshair position (row index or `null`). Control it to sync charts. |
 | `hiddenSeries` / `defaultHiddenSeries` / `onHiddenSeriesChange` | `[]` | Keys of hidden series. |
 | `onPointClick(row, index)` | — | Click (or Enter) at the crosshair. |
+| `restingIndex` | — | Point the crosshair returns to when the pointer leaves: an index, `"last"`, `"max"` or `"min"`. Without it the crosshair hides. |
+| `crosshair` | `"dashed"` | `"dashed"` full-height guide, `"solid"` stem from the point down to the axis, or `"none"`. |
+| `tooltipVariant` | `"side"` | `"side"` panel beside the crosshair, or `"card"`: a floating card above the point (beside it when the point is near the top). One series shows value, label and a bar (value as a share of the peak). |
+| `activeDot` | `"default"` | `"ring"` gives the active point a white-ringed dot with a soft halo. |
 | `loading` | `false` | Grey pulsing wave over the grid. |
 | `emptyText` | "No data to show yet" | Shown when there is nothing to plot. |
 | `animate` | `true` | Lines draw in, areas fade in, changes glide. |
 | `ariaLabel` | `"Line chart"` | |
+
+## MetricLineChart
+
+One metric over time, e.g. fees collected per month. It is `LineChart` set
+up for a single KPI: one smooth line with a soft area, compact y labels
+(`0, 10K … 60K`), a solid stem down to the axis, a ringed dot and a
+floating card with the value, its label and a bar. The card rests on a point
+(the latest by default), so the chart always shows a value, and follows the
+pointer or the arrow keys.
+
+```jsx
+import { MetricLineChart } from "../components/Charts";
+
+<MetricLineChart
+  data={monthly}             // [{ month: "Jan", value: 6200 }, …]
+  xKey="month"
+  label="Collected"
+  currency="XAF"             // or formatValue={(v) => `${v}%`}
+  restingIndex="last"        // index | "last" | "max" | "min"
+/>
+```
+
+| Prop | Default | |
+| --- | --- | --- |
+| `data`, `xKey` | `[]`, `"x"` | As `LineChart`. |
+| `valueKey` | `"value"` | Field holding the metric. |
+| `label` | `"Value"` | Shown in the card and read by screen readers. |
+| `color` | `"#3d8bf2"` | Line, area, dot and bar colour. |
+| `currency`, `locale` | — | Formats the card value as money (`Intl.NumberFormat`). |
+| `formatValue` | number | Overrides the card value format. |
+| `restingIndex` | `"last"` | Where the card sits when nothing is hovered. |
+| …rest | | Any `LineChart` prop (`height` 220, `yTicks` 6, `referenceLines`, `activeIndex`/`onActiveIndexChange`, `loading`, …). |

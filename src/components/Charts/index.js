@@ -4,4 +4,4 @@
 export * from "./core";
 export { GaugeChart, GaugeCard, GoalGauge, ScoreGauge } from "./Gauge";
 export { HeatmapChart, CalendarHeatmap, buildHeatmapData, buildCalendar, MONTHS_SHORT, WEEKDAYS_SHORT } from "./Heatmap";
-export { LineChart } from "./Line";
+export { LineChart, MetricLineChart } from "./Line";
