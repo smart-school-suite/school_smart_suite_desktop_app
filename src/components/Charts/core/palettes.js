@@ -29,6 +29,10 @@ export const CHART_PALETTES = {
   reds: ["#fee4e2", "#fda29b", "#f04438", "#b42318", "#7a271a"],
 };
 
+// Distinct colours for separate series (lines, bars, slices), in order.
+// Picked to stay apart from each other on white and on dark cards.
+export const SERIES_COLORS = ["#4f6bed", "#2ec4b6", "#f5a524", "#e85d9e", "#8b5cf6", "#22a06b", "#f97316", "#0ea7e9"];
+
 // Dark-mode versions of the sequential ramps. On a dark surface low values
 // should fade into the background and high values glow, so these run from a
 // dim shade (low) to a bright one (high) instead of light → dark.

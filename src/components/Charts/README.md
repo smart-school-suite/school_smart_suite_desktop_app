@@ -26,6 +26,9 @@ Charts/
     ├── GoalGauge     thin open arc with a knob: progress towards a goal
     ├── ScoreGauge    fine tick marks around a tinted dial: a score out of a maximum
     └── gaugeModel.js pure maths (value ↔ angle, segments, bands)
+├── Line/
+│   ├── LineChart     smooth multi-series lines with gradient areas
+│   └── lineModel.js  scales, nice ticks, monotone curve paths
 └── Heatmap/
     ├── HeatmapChart    grid of cells coloured by value, with legend
     ├── CalendarHeatmap daily activity as dots: weeks × weekdays, month labels
@@ -311,3 +314,65 @@ Defaults it sets on HeatmapChart: `cellShape="circle"`, `maxCellSize={18}`,
 `legendVariant="ranges"`, `emptyText="No activity"`, `showShare={false}`.
 Tooltips and cell names read the full date: "Tue, Apr 14, 2026 · 6 activities".
 `buildCalendar` (the date logic) is exported too.
+
+## LineChart
+
+Smooth lines for one or more series, each with a soft gradient area: marks
+over the year, attendance per day, fees collected per month. Drawn at real
+pixel size (it measures its container), so text and strokes stay crisp at
+any width.
+
+```jsx
+import { LineChart } from "@/components/Charts";
+
+<LineChart
+  data={[{ month: "Sep", maths: 52, english: 60 }, { month: "Oct", maths: 55, english: 58 }, …]}
+  xKey="month"
+  series={[{ key: "maths", label: "Maths" }, { key: "english", label: "English" }]}
+  yDomain={[0, 100]}
+  referenceLines={[{ y: 50, label: "Pass mark", color: "#f04438" }]}
+  formatValue={(v) => `${v}%`}
+/>
+
+// Two charts sharing one crosshair
+const [active, setActive] = useState(null);
+<LineChart … activeIndex={active} onActiveIndexChange={setActive} />
+<LineChart … activeIndex={active} onActiveIndexChange={setActive} />
+```
+
+**Interaction:** hovering moves a crosshair to the nearest point; one
+tooltip lists every visible series there (it sits beside the crosshair so
+it never covers the points). Focus the chart and use ← → / Home / End to
+read the points; a screen reader announces each one ("Dec: Maths 58%,
+English 65%"), and a hidden table holds all the numbers. Legend items
+toggle a series (the y-axis rescales, lines glide to their new shape) and
+highlight it on hover. The last visible series can't be hidden.
+
+**Curves:** `"monotone"` (default) is smooth but never overshoots the data,
+so every peak and dip is a real value; also `"linear"` and `"step"`.
+Missing values (`null`) leave a gap unless `connectNulls`.
+
+| Prop | Default | |
+| --- | --- | --- |
+| `data`, `xKey` | `[]`, `"x"` | Rows of `{ [xKey]: x, [seriesKey]: value }`. x may be labels (evenly spaced), numbers or Dates (spaced by value). |
+| `series` | — | `[{ key, label?, color?, area?, dashed?, curve? }]`. Colours default to `SERIES_COLORS`. |
+| `height` | `240` | px. The width follows the container. |
+| `curve` | `"monotone"` | `"monotone"`, `"linear"`, `"step"` (per series via `series[].curve`). |
+| `area` | `true` | Gradient fill under every line (per series via `series[].area`). |
+| `dots` | `"auto"` | `true` / `false`; `"auto"` shows them while there's room (≤ 30 points, ≥ 14 px apart). The hovered point always gets a dot. |
+| `connectNulls` | `false` | Bridge missing values instead of leaving a gap. |
+| `grid`, `showXAxis`, `showYAxis` | `true` | |
+| `referenceLines` | `[]` | `[{ y, label?, color? }]`: dashed horizontal lines (pass mark, target). Kept inside the y-range. |
+| `yDomain` | auto | `[min, max]`; either end may be `"auto"`. Auto ends are rounded to nice numbers. |
+| `yTicks` | `5` | Roughly how many y labels. |
+| `includeZero` | `true` | Start the y-axis at 0. Turn off for values in a narrow band (attendance 70–100 %). |
+| `formatY`, `formatX`, `formatTooltipX`, `formatValue` | numbers / labels / dates | Axis labels, tooltip heading (Dates get the full date), tooltip and screen-reader values. |
+| `legend` | when > 1 series | |
+| `tooltip` | `true` | `false`, or `({ index, row, x, series, formatValue }) => node`. |
+| `activeIndex` / `defaultActiveIndex` / `onActiveIndexChange` | — | The crosshair position (row index or `null`). Control it to sync charts. |
+| `hiddenSeries` / `defaultHiddenSeries` / `onHiddenSeriesChange` | `[]` | Keys of hidden series. |
+| `onPointClick(row, index)` | — | Click (or Enter) at the crosshair. |
+| `loading` | `false` | Grey pulsing wave over the grid. |
+| `emptyText` | "No data to show yet" | Shown when there is nothing to plot. |
+| `animate` | `true` | Lines draw in, areas fade in, changes glide. |
+| `ariaLabel` | `"Line chart"` | |
