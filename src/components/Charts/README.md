@@ -21,7 +21,7 @@ Charts/
 │   ├── color.js      hex helpers, gradient sampling (colorAt)
 │   ├── geometry.js   polar maths, rounded ring sectors, tight bounds
 │   ├── scale.js      nice ticks, linear scales, axis label thinning
-│   └── format.js     number formatting, compact axis numbers, valueFormatter (money)
+│   └── format.js     number formatting, compact axis numbers (compactFormatter for money), valueFormatter
 ├── Gauge/
 │   ├── GaugeChart    the chart
 │   ├── GaugeCard     GaugeChart inside a ChartCard with a summary line
@@ -39,6 +39,7 @@ Charts/
 │   ├── HighlightBarChart neutral bars, one in colour with its value, average pill line
 │   ├── PillBarChart      many slim fully-rounded bars (daily values)
 │   ├── MetricBarChart    one KPI per period, rounded tops, floating card
+│   ├── HatchedBarChart   striped grey bars, one in colour with a level line and card
 │   └── barModel.js       bands, stacks, bar / step shapes
 └── Heatmap/
     ├── HeatmapChart    grid of cells coloured by value, with legend
@@ -472,10 +473,13 @@ reader announces "Feb · W6: $22,000"), Enter selects and calls
 | `emphasis` | `"dim"` | `"dim"`, `"mute"`, `"lighten"`, `"none"` (see Spotlight). |
 | `highlight` | `"bar"` | `"group"` spotlights the whole `groupBy` cluster. |
 | `valueLabels` | `"none"` | `"active"` (spotlighted bar) or `"all"`. Inside the bar's top when it fits, above it otherwise; stacks show their total. |
-| `activeLabel` | `"bold"` | How the spotlighted x label shows: `"bold"`, `"pill"` (tinted pill, spanning the cluster with `highlight="group"`), `"none"`. |
+| `activeLabel` | `"bold"` | How the spotlighted x label shows: `"bold"`, `"pill"` (tinted pill, spanning the cluster with `highlight="group"`), `"color"` (in the bar's colour), `"none"`. |
 | `hoverBand` | `false` | Soft column behind the hovered bar. |
+| `barPattern` | `"none"` | `"hatch"`: diagonal stripes in a lighter shade of each bar's colour (muted and spotlighted bars alike). |
+| `activeLine` | `false` | Dashed line across the chart at the spotlighted bar's value, in its colour. |
 | `tooltip` | `true` | `false`, or `({ index, row, x, series, formatValue }) => node`. |
-| `tooltipVariant` | `"dark"` | `"dark"` small tooltip above the bar, or `"card"` white card with value, label and a bar (as `MetricLineChart`). Both move beside the bar when it reaches the top. |
+| `tooltipVariant` | `"dark"` | `"dark"` small tooltip above the bar, `"card"` white card with value, label and a bar (as `MetricLineChart`), or `"stat"` white card with a small heading over a large value. All move beside the bar when it reaches the top. |
+| `tooltipTrigger` | `"hover"` | `"spotlight"` keeps the tooltip on the spotlighted bar (selected or resting) when nothing is hovered. |
 | `activeIndex` / `defaultActiveIndex` / `onActiveIndexChange` | — | The hovered bar (index or `null`). Control it to sync charts. |
 | `selectable`, `selectedIndex` / `defaultSelectedIndex` / `onSelectedIndexChange` | `false` | Click / Enter pins a bar; clicking it again unpins. |
 | `restingIndex` | — | Spotlight when nothing is hovered or selected: index, `"last"`, `"first"`, `"max"`, `"min"`. |
@@ -542,4 +546,19 @@ and a white card shows its value, label and date. Pairs with `MetricLineChart`.
 
 ```jsx
 <MetricBarChart data={days} xKey="date" valueKey="views" label="Page views" xTickInterval={7} />
+```
+
+### HatchedBarChart — "Current balances"
+
+Grey bars with light diagonal stripes; the spotlighted bar is striped in
+`color` (orange), a dashed line marks its level across the chart, a card
+above it shows the date and value, and its axis label takes the colour. The
+card stays up when nobody hovers: on the selected bar (click or Enter), else
+on the latest (`restingIndex`). Y labels are compact money ("$20K") when
+`currency` is given; Date x values show as "Jan" on the axis and "Jun 2025"
+in the card. `mutedColor` sets the grey.
+
+```jsx
+<HatchedBarChart data={months} xKey="month" valueKey="balance" label="Balance" currency="USD"
+  selectedIndex={selected} onSelectedIndexChange={setSelected} />
 ```

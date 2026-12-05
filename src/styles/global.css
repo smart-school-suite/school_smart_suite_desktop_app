@@ -4143,6 +4143,19 @@ textarea::-webkit-scrollbar-thumb:hover {
   background: currentColor;
   transition: width 0.25s ease;
 }
+.sss-chart-card-tip--stat {
+  align-items: flex-start;
+  gap: 0.05rem;
+  min-width: 6.5rem;
+  padding: 0.45rem 0.7rem 0.5rem;
+  text-align: left;
+}
+.sss-chart-card-tip--stat .sss-chart-card-tip__value {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-size: 1rem;
+}
 .sss-chart-card--dark .sss-chart-card-tip {
   color: #fff;
   background: var(--iron-800);
@@ -4230,6 +4243,12 @@ textarea::-webkit-scrollbar-thumb:hover {
 }
 .sss-bar__value--inside {
   font-size: 10px;
+}
+.sss-bar__active-line {
+  stroke-width: 1.25;
+  stroke-dasharray: 5 4;
+  pointer-events: none;
+  transition: y1 0.25s ease, y2 0.25s ease;
 }
 .sss-bar__hover-band {
   fill: var(--iron-100);

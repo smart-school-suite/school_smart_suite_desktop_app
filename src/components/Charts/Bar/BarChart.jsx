@@ -3,7 +3,7 @@ import { useControllableState } from "../../../hooks/common/useControllableState
 import { useDarkMode } from "../../../hooks/common/useDarkMode";
 import { useElementSize } from "../../../hooks/common/useElementSize";
 import ChartLegend from "../core/ChartLegend";
-import { mix, readableTextColor } from "../core/color";
+import { luminance, mix, readableTextColor } from "../core/color";
 import { formatChartNumber } from "../core/format";
 import { SERIES_COLORS } from "../core/palettes";
 import { labelStep, linearScale, nearestIndex, niceTicks } from "../core/scale";
@@ -37,8 +37,9 @@ const isValue = (v) => v !== null && v !== undefined && Number.isFinite(Number(v
  *            ([{ y: number | "average", label, color, variant: "dashed" | "pill" }])
  * Scale:     yDomain, yTicks, includeZero, formatY, formatX, formatGroup, formatTooltipX, formatValue
  * Spotlight: emphasis ("dim" | "mute" | "lighten" | "none"), highlight ("bar" | "group"),
- *            valueLabels ("none" | "active" | "all"), activeLabel ("bold" | "pill" | "none"),
- *            hoverBand, tooltip, tooltipVariant ("dark" | "card")
+ *            valueLabels ("none" | "active" | "all"), activeLabel ("bold" | "pill" | "color" | "none"),
+ *            hoverBand, barPattern ("none" | "hatch"), activeLine (dashed line at the spotlighted value),
+ *            tooltip, tooltipVariant ("dark" | "card" | "stat"), tooltipTrigger ("hover" | "spotlight")
  * State:     activeIndex / onActiveIndexChange (hover, sync charts), selectable + selectedIndex /
  *            onSelectedIndexChange (click to pin), restingIndex, hiddenSeries / onHiddenSeriesChange
  * Other:     onBarClick, legend, loading, animate, emptyText, ariaLabel
@@ -83,8 +84,11 @@ export default function BarChart({
   valueLabels = "none",
   activeLabel = "bold",
   hoverBand = false,
+  barPattern = "none",
+  activeLine = false,
   tooltip = true,
   tooltipVariant = "dark",
+  tooltipTrigger = "hover",
 
   activeIndex: activeProp,
   defaultActiveIndex = null,
@@ -349,9 +353,11 @@ export default function BarChart({
   };
 
   // ---- tooltip -----------------------------------------------------------------
+  // "spotlight" keeps the tooltip on the resting / selected bar too, not only while hovering.
+  const tipIndex = tooltipTrigger === "spotlight" ? spot : hoverIndex;
   let tooltipNode = null;
-  if (tooltip && hoverIndex !== null && !loading && hasData && centers.length) {
-    const i = hoverIndex;
+  if (tooltip && tipIndex !== null && !loading && hasData && centers.length) {
+    const i = tipIndex;
     const x = centers[i];
     const topY = topAt(i);
     const list = drawn.map((s) => ({ key: s.key, label: s.label, color: isValue(data[i][s.key]) && data[i][s.key] < 0 ? s.negativeColor : s.color, value: isValue(data[i][s.key]) ? Number(data[i][s.key]) : null }));
@@ -359,7 +365,30 @@ export default function BarChart({
     const lean = across < 0.12 ? "start" : across > 0.88 ? "end" : "center";
     const custom = typeof tooltip === "function" ? tooltip({ index: i, row: data[i], x: xValues[i], series: list, formatValue: fmtValue }) : null;
 
-    if (tooltipVariant === "card") {
+    if (tooltipVariant === "stat") {
+      // Small heading over a large value, above the bar (beside it when the bar reaches the top).
+      const beside = topY - m.top < 62;
+      const side = across < 0.5 ? "right" : "left";
+      tooltipNode = (
+        <div
+          className={`sss-chart-card-tip sss-chart-card-tip--stat ${beside ? `sss-chart-card-tip--side-${side}` : `sss-chart-card-tip--${lean}`}`}
+          role="presentation"
+          style={{ left: beside ? x + (side === "right" ? 1 : -1) * (bands[i].width / 2) : x, top: beside ? Math.min(Math.max(topY + 24, m.top + 30), m.top + plotH - 30) : topY - 10 }}
+        >
+          {custom ?? (
+            <>
+              <span className="sss-chart-card-tip__label">{headingOf(i)}</span>
+              {list.map((r) => (
+                <span key={r.key} className="sss-chart-card-tip__value">
+                  {list.length > 1 && <span className="sss-chart-tooltip__dot" style={{ background: r.color }} />}
+                  {r.value === null ? "—" : fmtValue(r.value)}
+                </span>
+              ))}
+            </>
+          )}
+        </div>
+      );
+    } else if (tooltipVariant === "card") {
       const peak = Math.max(Math.abs(yScaleInfo.max), Math.abs(yScaleInfo.min)) || 1;
       const beside = topY - m.top < 78;
       const side = across < 0.5 ? "right" : "left";
@@ -428,6 +457,18 @@ export default function BarChart({
   // ---- pieces --------------------------------------------------------------------
   const spotColor = drawn[0]?.color ?? SERIES_COLORS[0];
   const pillFill = mix(spotColor, surface, dark ? 0.7 : 0.86);
+  const spotBar = spot !== null && !isStep ? bars[spot]?.find((b) => b.value !== null) : null;
+  const spotFill = spotBar ? colorOf(spotBar) : spotColor;
+
+  // Diagonal stripes ("hatch"): one pattern per fill colour, stripes a lighter shade of it.
+  const patternId = (fill) => `bar-hatch-${uid}-${fill.replace("#", "")}`;
+  const hatchFills =
+    barPattern === "hatch" && !isStep ? [...new Set(bars.flatMap((group, i) => group.filter((b) => b.value !== null).map((b) => fillOf(b, i))))] : [];
+  const stripeOf = (fill) => {
+    const l = luminance(fill);
+    return mix(fill, LIGHT, l > 0.6 ? 0.7 : l < 0.05 ? 0.07 : 0.22);
+  };
+  const paintOf = (bar, i) => (barPattern === "hatch" ? `url(#${patternId(fillOf(bar, i))})` : fillOf(bar, i));
 
   const axisLabel = (key, x, text, isActive, spanWidth) => {
     const pill = isActive && activeLabel === "pill";
@@ -436,7 +477,13 @@ export default function BarChart({
     return (
       <g key={key}>
         {pill && <rect className="sss-bar__label-pill" x={x - w / 2} y={y - 13} width={w} height={20} rx={10} fill={pillFill} />}
-        <text className={`sss-bar__axis-text ${isActive && activeLabel !== "none" ? "sss-bar__axis-text--active" : ""}`} x={x} y={y} textAnchor="middle">
+        <text
+          className={`sss-bar__axis-text ${isActive && activeLabel !== "none" ? "sss-bar__axis-text--active" : ""}`}
+          x={x}
+          y={y}
+          textAnchor="middle"
+          style={isActive && activeLabel === "color" ? { fill: spotFill } : undefined}
+        >
           {text}
         </text>
       </g>
@@ -496,6 +543,16 @@ export default function BarChart({
             style={{ cursor: (selectable || onBarClick) && hoverIndex !== null ? "pointer" : undefined }}
             aria-hidden="true"
           >
+            {hatchFills.length > 0 && (
+              <defs>
+                {hatchFills.map((fill) => (
+                  <pattern key={fill} id={patternId(fill)} width="9" height="9" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+                    <rect width="9" height="9" fill={fill} />
+                    <line x1="0" y1="0" x2="0" y2="9" stroke={stripeOf(fill)} strokeWidth="4" />
+                  </pattern>
+                ))}
+              </defs>
+            )}
             {isStep && stepSeries && (
               <defs>
                 <linearGradient id={`bar-step-${uid}`} x1="0" x2="0" y1={m.top} y2={base} gradientUnits="userSpaceOnUse">
@@ -592,7 +649,7 @@ export default function BarChart({
                               .join(" ")}
                             style={{ "--i": i }}
                             d={barPath(bar.x, bar.width, bar.y0, bar.y1, radiusFor(bar))}
-                            fill={fillOf(bar, i)}
+                            fill={paintOf(bar, i)}
                           />
                         )
                       )
@@ -604,6 +661,18 @@ export default function BarChart({
                           : null
                       )}
                   </g>
+                )}
+
+                {/* dashed line across the chart at the spotlighted value */}
+                {activeLine && spot !== null && (isStep || spotBar) && (
+                  <line
+                    className="sss-bar__active-line"
+                    x1={m.left}
+                    x2={m.left + plotW}
+                    y1={topAt(spot)}
+                    y2={topAt(spot)}
+                    style={{ stroke: spotFill }}
+                  />
                 )}
 
                 {/* zero line when bars go both ways */}
