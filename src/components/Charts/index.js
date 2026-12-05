@@ -2,4 +2,4 @@
 //   import { GaugeChart, GaugeCard } from "@/components/Charts";
 // One folder per chart type (Gauge/, later Bar/, Line/…); shared pieces in core/.
 export * from "./core";
-export { GaugeChart, GaugeCard } from "./Gauge";
+export { GaugeChart, GaugeCard, GoalGauge } from "./Gauge";

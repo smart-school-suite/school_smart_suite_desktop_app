@@ -23,6 +23,7 @@ Charts/
 └── Gauge/
     ├── GaugeChart    the chart
     ├── GaugeCard     GaugeChart inside a ChartCard with a summary line
+    ├── GoalGauge     thin open arc with a knob: progress towards a goal
     └── gaugeModel.js pure maths (value ↔ angle, segments, bands)
 ```
 
@@ -104,7 +105,7 @@ const [passMark, setPassMark] = useState(50);
 | `colors` | `"mint"` | Palette name (`mint`, `primary`, `ocean`, `success`, `warning`, `danger`, `violet`, `health`, `risk`) or hex stops (`["#0ea7e9", "#2dd4bf"]` or `[{ offset, color }]`). |
 | `colorMode` | `"gradient"` | `"gradient"`: each segment keeps its place on the ramp. `"value"`: every lit segment takes the colour of the current value (good with `health` / `risk`). |
 | `bands` | — | `[{ from, to, color, label }]`. Overrides `colors`; the label shows in the tooltip and screen-reader text. |
-| `trackColor` | — | Solid colour for the unlit part. By default it is a faint tint of each segment's own colour, which previews the scale and works on light and dark backgrounds. |
+| `trackColor` | — | Solid colour for the unlit part, or `"neutral"` for a theme-aware grey. By default it is a faint tint of each segment's own colour, which previews the scale and works on light and dark backgrounds. |
 | `trackOpacity` | `0.2` | Strength of that tint. |
 
 **Centre and extras**
@@ -115,13 +116,39 @@ const [passMark, setPassMark] = useState(50);
 | `valuePrefix` / `valueSuffix` | — | Shown smaller beside the value (`"%"`, `"XAF"`). |
 | `formatValue(v)` | grouped number, compact ≥ 100 000 | Custom formatting (used in the centre, tooltips and range labels). |
 | `showValue` | `true` | Hide the number (e.g. icon-only centre). |
+| `valueScale` / `labelScale` | `1` / `1` | Shrink or grow the centre text. The value is sized for the widest number the scale can show, so it keeps one size while counting up. |
 | `centerContent` | — | Node, or `({ value, ratio, color, format }) => node`, replacing the whole centre. |
 | `target` / `targetLabel` | — / `"Target"` | Tick on the ring with its own tooltip ("2.6% to go"). |
 | `showRangeLabels` | `false` | `min` and `max` under the ends of the arc. |
-| `showIndicator` | `true` when editable | Draggable knob at the value. |
+| `showIndicator` / `indicatorSize` | `true` when editable / auto | Knob at the value (draggable when editable); radius in viewBox units (outer radius = 100). |
 | `tooltip` | `true` | `false`, or `(info) => node` with `{ kind, from, to, value, reached, band, color, format }`. |
 | `onSegmentClick(segment)` | — | Drill down from a segment (read-only gauges). |
 | `ariaLabel` / `getAriaValueText(v)` | label / formatted value + band | Screen-reader text. |
+
+## GoalGauge
+
+Progress towards a goal (savings, fees collected against a budget, credits
+earned) on a thin open arc with a knob at the current amount. It's a
+`GaugeChart` design, so it has the same dragging, animation, tooltips and
+accessibility, and any GaugeChart prop can still override its look.
+
+```jsx
+<GoalGauge value={1052.98} goal={1200} currency="USD" />          // "$1,052.98" / "of $1,200"
+<GoalGauge value={collected} goal={budget} currency="XAF" label="collected this term" />
+<GoalGauge value={amount} onChange={setAmount} goal={1200} currency="USD" />  // drag the knob
+```
+
+| Prop | Default | |
+| --- | --- | --- |
+| `value`, `goal`, `min` | — / — / `0` | Amount, goal (the end of the arc) and start. |
+| `currency`, `locale` | — | Formats as money (`"USD"` → `$1,052.98`, `"XAF"` → `FCFA 18,450,000`) and snaps to the currency's smallest unit. A round goal drops its cents: "of $1,200". |
+| `formatValue` | — | Custom formatting instead of `currency`. |
+| `label` | `"of <goal>"` | Caption under the amount. |
+| `reachedLabel` | `"Goal reached"` | Caption once `value >= goal` (shown in green). Amounts above the goal still show in full; the arc stays full. |
+
+Defaults it sets on GaugeChart: `variant="continuous"`, `startAngle={-120}`,
+`endAngle={120}`, `thickness={0.075}`, `colors="emerald"`,
+`trackColor="neutral"`, `showIndicator`.
 
 ## GaugeCard
 

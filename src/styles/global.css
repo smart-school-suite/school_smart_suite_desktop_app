@@ -3454,6 +3454,23 @@ textarea::-webkit-scrollbar-thumb:hover {
 .sss-gauge__segment {
   transition: fill 0.25s ease, fill-opacity 0.25s ease, transform 0.18s ease;
 }
+.sss-gauge__track--neutral {
+  fill: var(--iron-200);
+}
+.sss-chart-card--dark .sss-gauge__track--neutral {
+  fill: var(--iron-800);
+}
+.sss-gauge--goal .sss-gauge__value {
+  font-weight: 500;
+  letter-spacing: -0.01em;
+}
+.sss-gauge--goal-reached .sss-gauge__label {
+  color: var(--fern-600);
+  font-weight: 600;
+}
+.sss-chart-card--dark .sss-gauge--goal-reached .sss-gauge__label {
+  color: var(--fern-400);
+}
 .sss-gauge__segment--clickable {
   cursor: pointer;
 }
@@ -3491,6 +3508,7 @@ textarea::-webkit-scrollbar-thumb:hover {
 }
 .sss-gauge__center {
   position: absolute;
+  width: max-content;
   display: flex;
   flex-direction: column;
   align-items: center;

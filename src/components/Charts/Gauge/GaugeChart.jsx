@@ -33,7 +33,7 @@ const HOVER_LIFT = 3;
  *
  * Look:      variant, segments, segmentGap, segmentRadius, thickness, startAngle, endAngle
  * Colour:    colors (palette name or hex stops), colorMode, bands, trackColor, trackOpacity
- * Centre:    label, valuePrefix, valueSuffix, formatValue, showValue, centerContent
+ * Centre:    label, valuePrefix, valueSuffix, formatValue, showValue, valueScale, labelScale, centerContent
  * Extras:    target, showRangeLabels, showIndicator, tooltip, onSegmentClick
  * Behaviour: value / defaultValue / onChange / onChangeEnd, step, readOnly, disabled, loading, animate
  *
@@ -70,12 +70,15 @@ export default function GaugeChart({
   valueSuffix,
   formatValue,
   showValue = true,
+  valueScale = 1,
+  labelScale = 1,
   centerContent,
 
   target,
   targetLabel = "Target",
   showRangeLabels = false,
   showIndicator,
+  indicatorSize,
   tooltip = true,
   onSegmentClick,
 
@@ -114,11 +117,13 @@ export default function GaugeChart({
   const decimals = stepDecimals(step);
 
   // ---- value & animation ---------------------------------------------------
-  const safeValue = Number.isFinite(Number(value)) ? clamp(Number(value), min, max) : min;
-  const shown = useAnimatedNumber(safeValue, {
+  const rawValue = Number.isFinite(Number(value)) ? Number(value) : min;
+  const safeValue = clamp(rawValue, min, max);
+  // The number shows the real value (savings can pass their goal); the ring stops at max.
+  const shown = useAnimatedNumber(editable ? safeValue : rawValue, {
     enabled: animate && !dragging && !loading,
     duration: userChanged ? 220 : animationDuration,
-    from: min,
+    from: Math.min(min, rawValue),
   });
   const shownRatio = valueToRatio(shown, min, max);
   const valueRatio = valueToRatio(safeValue, min, max);
@@ -158,7 +163,8 @@ export default function GaugeChart({
   const isOnRing = (event, slack = 1) => {
     const { x, y } = pointerToSvg(event);
     const dist = Math.hypot(x, y);
-    return dist >= r - band * 0.6 * slack && dist <= R + band * 0.5 * slack;
+    const reach = Math.max(band * 0.6, 12) * slack;
+    return dist >= r - reach && dist <= R + reach;
   };
 
   const commit = (next) => {
@@ -218,10 +224,13 @@ export default function GaugeChart({
   const unit = stageWidth ? stageWidth / viewBox.width : 1.6;
   const innerPx = r * unit;
   // The value shrinks to fit inside the ring: long values ("18,450,000") get a smaller font.
-  const valueChars = `${valuePrefix ?? ""}${format(safeValue)}`.length + (valueSuffix ? String(valueSuffix).length * 0.5 : 0);
+  // Sized for the widest value the gauge can show (min, max or the current one), so the
+  // number keeps one size while it counts up and between gauges on the same scale.
+  const widest = Math.max(...[min, max, rawValue].map((v) => String(format(v)).length));
+  const valueChars = (valuePrefix ? String(valuePrefix).length : 0) + widest + (valueSuffix ? String(valueSuffix).length * 0.5 : 0);
   const fitWidth = innerPx * (sweep > 200 ? 1.45 : 1.3);
-  const valueFont = clamp(Math.min(innerPx * (sweep > 200 ? 0.5 : 0.52), fitWidth / (valueChars * 0.62)), 14, 72);
-  const labelFont = clamp(innerPx * 0.16, 10.5, 15);
+  const valueFont = clamp(Math.min(innerPx * (sweep > 200 ? 0.5 : 0.52) * valueScale, fitWidth / (valueChars * 0.62)), 14, 72);
+  const labelFont = clamp(innerPx * 0.16 * labelScale, 10.5, 15);
   const pct = (x, y) => ({ left: `${((x - viewBox.x) / viewBox.width) * 100}%`, top: `${((y - viewBox.y) / viewBox.height) * 100}%` });
   const centerAnchoredBottom = sweep <= 200;
 
@@ -234,7 +243,9 @@ export default function GaugeChart({
 
   const filledColor = (segment) =>
     colorMode === "value" ? valueColor : segment.color;
-  const restColor = (segment) => trackColor ?? segment.color;
+  // trackColor="neutral" is a theme-aware grey (styled in CSS); any other value is used as is.
+  const neutralTrack = trackColor === "neutral";
+  const restColor = (segment) => (neutralTrack ? undefined : trackColor ?? segment.color);
   const restOpacity = trackColor ? 1 : trackOpacity;
 
   const lift = (angle) => {
@@ -331,7 +342,7 @@ export default function GaugeChart({
 
   // ---- accessibility ------------------------------------------------------
   const valueText = getAriaValueText
-    ? getAriaValueText(safeValue)
+    ? getAriaValueText(rawValue)
     : `${valuePrefix ?? ""}${format(safeValue)}${valueSuffix ?? ""}${bandAt(bands, safeValue)?.label ? `, ${bandAt(bands, safeValue).label}` : ""}`;
   const a11y = loading
     ? { role: "img", "aria-label": `${ariaLabel ?? label ?? "Gauge"}: loading`, "aria-busy": true }
@@ -408,7 +419,7 @@ export default function GaugeChart({
                   <path
                     key={segment.index}
                     d={sector(segment.start, segment.end)}
-                    className={`sss-gauge__segment ${loading ? "sss-gauge__segment--loading" : ""} ${clickable ? "sss-gauge__segment--clickable" : ""}`}
+                    className={`sss-gauge__segment ${loading ? "sss-gauge__segment--loading" : ""} ${clickable ? "sss-gauge__segment--clickable" : ""} ${!loading && !filled && neutralTrack ? "sss-gauge__track--neutral" : ""}`}
                     fill={loading ? "currentColor" : filled ? filledColor(segment) : restColor(segment)}
                     fillOpacity={loading ? undefined : filled ? 1 : hovered && !trackColor ? Math.min(1, restOpacity + 0.3) : restOpacity}
                     style={{
@@ -442,7 +453,7 @@ export default function GaugeChart({
           {indicatorOn && (
             <Indicator
               point={polarToCartesian(0, 0, (R + r) / 2, valueAngle)}
-              radius={band * 0.42}
+              radius={indicatorSize ?? Math.max(band * 0.42, Math.min(band * 0.95, 8))}
               color={valueColor}
             />
           )}
@@ -512,6 +523,8 @@ function ContinuousArc({ uid, start, end, valueAngle, showFill, sector, corner, 
 
       {loading ? (
         <path d={sector(start, end)} fill="currentColor" className="sss-gauge__segment--loading" />
+      ) : trackColor === "neutral" ? (
+        <path d={sector(start, end)} className="sss-gauge__track--neutral" />
       ) : trackColor ? (
         <path d={sector(start, end)} fill={trackColor} />
       ) : (
@@ -540,7 +553,7 @@ function Indicator({ point, radius, color }) {
     <g className="sss-gauge__indicator" pointerEvents="none">
       <circle cx={point.x} cy={point.y} r={radius + 7} className="sss-gauge__indicator-halo" fill={color} />
       <circle cx={point.x} cy={point.y + 1} r={radius + 1.5} fill="rgba(0,0,0,0.12)" />
-      <circle cx={point.x} cy={point.y} r={radius} fill="#fff" stroke={color} strokeWidth={radius * 0.45} />
+      <circle cx={point.x} cy={point.y} r={radius} fill="#fff" stroke={color} strokeWidth={Math.max(2, radius * 0.42)} />
     </g>
   );
 }
