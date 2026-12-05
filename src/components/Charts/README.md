@@ -41,6 +41,11 @@ Charts/
 │   ├── MetricBarChart    one KPI per period, rounded tops, floating card
 │   ├── HatchedBarChart   striped grey bars, one in colour with a level line and card
 │   └── barModel.js       bands, stacks, bar / step shapes
+├── Micro/              small, axis-free charts for metric cards
+│   ├── Sparkline       trend line with soft area, latest dot, hover tip
+│   ├── MiniBars        row of small bars, a range in colour
+│   ├── MicroProgress   thin progress bar with an optional marker tick
+│   └── SegmentBar      one bar split into parts (controlled active part)
 └── Heatmap/
     ├── HeatmapChart    grid of cells coloured by value, with legend
     ├── CalendarHeatmap daily activity as dots: weeks × weekdays, month labels
@@ -562,3 +567,34 @@ in the card. `mutedColor` sets the grey.
 <HatchedBarChart data={months} xKey="month" valueKey="balance" label="Balance" currency="USD"
   selectedIndex={selected} onSelectedIndexChange={setSelected} />
 ```
+
+### Highlighting a range
+
+`LineChart` and `BarChart` (so every bar preset) take
+`highlightRange={[startIndex, endIndex]}`: a soft band behind those points,
+e.g. the selected reporting period inside a longer trend.
+
+## Micro charts
+
+Small charts for metric cards: no axes, sized by their container, a short
+tooltip on hover, `role="img"` / `role="meter"` with a label.
+
+```jsx
+import { Sparkline, MiniBars, MicroProgress, SegmentBar } from "../components/Charts";
+
+<Sparkline data={[{ label: "Sep 2026", value: 134e6 }, …]} color="#0ea7e9" highlight={[9, 11]}
+  formatValue={money.compact} ariaLabel="Tuition collected per month" />
+<MiniBars data={months} color="#14b8a6" highlight={[9, 11]} formatValue={money.compact} ariaLabel="…" />
+<MicroProgress value={58.6} marker={56.1} label="Tuition collected" markerLabel="Last year: 56.1%" />
+<SegmentBar segments={[{ key: "tuition", label: "Tuition", value: 233e6, color: "#0ea7e9" }, …]}
+  activeKey={key} onActiveKeyChange={setKey} formatValue={money.compact} />
+```
+
+| Chart | Main props |
+| --- | --- |
+| Sparkline | `data`, `color`, `height`, `area`, `includeZero`, `highlight`, `formatValue`, `ariaLabel` |
+| MiniBars | `data`, `color`, `mutedColor`, `height`, `highlight`, `formatValue`, `ariaLabel` |
+| MicroProgress | `value`, `marker` (0–100), `color`, `height`, `label`, `markerLabel` |
+| SegmentBar | `segments`, `activeKey` / `onActiveKeyChange`, `formatValue`, `ariaLabel` |
+
+Styles: `.sss-micro*`, `.sss-micro-progress*`, `.sss-segment-bar*` in `global.css`.

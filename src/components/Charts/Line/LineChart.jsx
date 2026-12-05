@@ -37,7 +37,8 @@ const defaultFormatX = (type) => {
  *   />
  *
  * Data:      data, xKey, series [{ key, label, color?, area?, dashed?, curve? }]
- * Look:      height, curve, area, dots, grid, showXAxis, showYAxis, referenceLines
+ * Look:      height, curve, area, dots, grid, showXAxis, showYAxis, referenceLines,
+ *            highlightRange ([startIndex, endIndex]: soft band behind a stretch, e.g. the selected period)
  * Scale:     yDomain, yTicks, includeZero, formatY, formatX, formatTooltipX, formatValue
  * Behaviour: activeIndex / onActiveIndexChange (sync several charts), restingIndex, hiddenSeries /
  *            onHiddenSeriesChange, onPointClick, legend, tooltip, loading, animate
@@ -64,6 +65,7 @@ export default function LineChart({
   showXAxis = true,
   showYAxis = true,
   referenceLines = [],
+  highlightRange,
 
   yDomain,
   yTicks = 5,
@@ -419,6 +421,15 @@ export default function LineChart({
               </text>
             ) : (
               <g clipPath={`url(#line-clip-${uid})`}>
+                {/* soft band behind a stretch of points (the selected period) */}
+                {highlightRange && xs.length > 0 && (() => {
+                  const [a, b] = [Math.max(0, highlightRange[0]), Math.min(xs.length - 1, highlightRange[1])];
+                  if (a > b) return null;
+                  const left = a > 0 ? (xs[a - 1] + xs[a]) / 2 : m.left;
+                  const right = b < xs.length - 1 ? (xs[b] + xs[b + 1]) / 2 : m.left + plotW;
+                  return <rect className="sss-line__band" x={left} y={m.top} width={right - left} height={plotH} rx={8} fill={visible[0]?.color} />;
+                })()}
+
                 {/* reference lines (pass mark, target…) */}
                 {referenceLines.map((ref) => (
                   <g key={`${ref.y}-${ref.label}`} className="sss-line__reference">

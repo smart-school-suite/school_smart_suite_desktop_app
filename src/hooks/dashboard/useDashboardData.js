@@ -16,13 +16,7 @@ const useMockQuery = (key, data) =>
     staleTime: Infinity,
   });
 
-// Financial
-export const useFinancialRevenue = () => useMockQuery(["financial", "revenue"], mock.FINANCIAL_REVENUE);
-export const useFinancialCards = () => useMockQuery(["financial", "cards"], mock.FINANCIAL_CARDS);
-export const useMonthlyExpenses = () => useMockQuery(["financial", "monthly-expenses"], mock.FINANCIAL_MONTHLY_EXPENSES);
-export const useExpensesByCategory = () => useMockQuery(["financial", "expenses-by-category"], mock.FINANCIAL_EXPENSES_BY_CATEGORY);
-export const useTuitionByLevel = () => useMockQuery(["financial", "tuition-by-level"], mock.FINANCIAL_TUITION_BY_LEVEL);
-export const useTuitionPaymentRate = () => useMockQuery(["financial", "tuition-payment-rate"], mock.FINANCIAL_TUITION_PAYMENT_RATE);
+// Financial: see hooks/dashboard/useFinancialDashboard.js
 
 // Operational
 export const useOperationalCards = () => useMockQuery(["operational", "cards"], mock.OPERATIONAL_CARDS);

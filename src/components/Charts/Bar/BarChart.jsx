@@ -38,7 +38,7 @@ const isValue = (v) => v !== null && v !== undefined && Number.isFinite(Number(v
  * Scale:     yDomain, yTicks, includeZero, formatY, formatX, formatGroup, formatTooltipX, formatValue
  * Spotlight: emphasis ("dim" | "mute" | "lighten" | "none"), highlight ("bar" | "group"),
  *            valueLabels ("none" | "active" | "all"), activeLabel ("bold" | "pill" | "color" | "none"),
- *            hoverBand, barPattern ("none" | "hatch"), activeLine (dashed line at the spotlighted value),
+ *            hoverBand, highlightRange ([startIndex, endIndex]: soft band behind a stretch of bars), barPattern ("none" | "hatch"), activeLine (dashed line at the spotlighted value),
  *            tooltip, tooltipVariant ("dark" | "card" | "stat"), tooltipTrigger ("hover" | "spotlight")
  * State:     activeIndex / onActiveIndexChange (hover, sync charts), selectable + selectedIndex /
  *            onSelectedIndexChange (click to pin), restingIndex, hiddenSeries / onHiddenSeriesChange
@@ -84,6 +84,7 @@ export default function BarChart({
   valueLabels = "none",
   activeLabel = "bold",
   hoverBand = false,
+  highlightRange,
   barPattern = "none",
   activeLine = false,
   tooltip = true,
@@ -597,6 +598,16 @@ export default function BarChart({
               </text>
             ) : (
               <>
+                {/* soft band behind a stretch of rows (e.g. the selected period) */}
+                {highlightRange && bands.length > 0 && (() => {
+                  const a = Math.max(0, highlightRange[0]);
+                  const b = Math.min(bands.length - 1, highlightRange[1]);
+                  if (a > b) return null;
+                  const left = bands[a].bandStart;
+                  const right = bands[b].bandStart + bands[b].band;
+                  return <rect className="sss-bar__highlight" x={left} y={m.top} width={right - left} height={plotH} rx={8} fill={spotColor} />;
+                })()}
+
                 {/* soft column behind the hovered row */}
                 {hoverBand && hoverIndex !== null && bands[hoverIndex] && (
                   <rect className="sss-bar__hover-band" x={bands[hoverIndex].bandStart} y={m.top} width={bands[hoverIndex].band} height={plotH} rx={6} />
