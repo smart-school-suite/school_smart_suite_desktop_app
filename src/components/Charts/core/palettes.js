@@ -19,6 +19,14 @@ export const CHART_PALETTES = {
   health: ["#f04438", "#f5b40b", "#45a245"],
   // Low is good, high is bad (dropout rate, absences, debt…).
   risk: ["#45a245", "#f5b40b", "#f04438"],
+
+  // Sequential ramps for heatmaps and density charts: light (low) → dark (high).
+  blues: ["#dfe6fb", "#a9bbf4", "#6f8cf0", "#3e64e6", "#1b45d6"],
+  greens: ["#e3f5e3", "#9dd89d", "#5cb85c", "#348534", "#224523"],
+  skies: ["#e0f2fe", "#7dd4fc", "#0ea7e9", "#0369a1", "#083049"],
+  oranges: ["#fdf3e2", "#f4c17d", "#ea8125", "#b64f18", "#753619"],
+  purples: ["#ede9fe", "#c4b5fd", "#8b5cf6", "#6d28d9", "#4c1d95"],
+  reds: ["#fee4e2", "#fda29b", "#f04438", "#b42318", "#7a271a"],
 };
 
 export const resolvePalette = (colors) =>

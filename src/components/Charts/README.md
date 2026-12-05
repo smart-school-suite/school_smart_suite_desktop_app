@@ -26,6 +26,9 @@ Charts/
     ├── GoalGauge     thin open arc with a knob: progress towards a goal
     ├── ScoreGauge    fine tick marks around a tinted dial: a score out of a maximum
     └── gaugeModel.js pure maths (value ↔ angle, segments, bands)
+└── Heatmap/
+    ├── HeatmapChart   grid of cells coloured by value, with legend
+    └── heatmapModel.js grid building, colour scale, buildHeatmapData
 ```
 
 Generic hooks used by the charts live in `src/hooks/common/`
@@ -202,3 +205,62 @@ card design. Every prop not listed here is passed to `GaugeChart`.
 | `error`, `onRetry` | `true`, a message or `{ title, message }`; shows a Retry button when `onRetry` is given. |
 | `empty` | `true` or a message when there is nothing to plot. |
 | `gaugeMaxWidth` | Gauge width cap inside the card (default `17rem`). |
+
+## HeatmapChart
+
+A grid of cells coloured by value: activity by weekday × month, attendance
+by class × week, marks by student × subject. Built from HTML (CSS grid), so
+labels stay crisp and every cell is reachable by keyboard and screen reader.
+
+```jsx
+import { HeatmapChart, WEEKDAYS_SHORT, MONTHS_SHORT, buildHeatmapData } from "@/components/Charts";
+
+// A matrix aligned with rows × columns
+<HeatmapChart rows={WEEKDAYS_SHORT} columns={MONTHS_SHORT} data={matrix}
+  valueLabel={(v) => (v === 1 ? "contribution" : "contributions")} />
+
+// Raw records grouped into cells
+const data = buildHeatmapData(absences, {
+  row: (a) => WEEKDAYS_SHORT[new Date(a.date).getDay()],
+  column: (a) => MONTHS_SHORT[new Date(a.date).getMonth()],
+});
+<HeatmapChart rows={WEEKDAYS_SHORT} columns={MONTHS_SHORT} data={data} colors="greens" valueLabel="absences" />
+
+// Selectable, values printed in the cells, continuous colour
+<HeatmapChart rows={classes} columns={weeks} data={attendance} colors="health" levels="continuous"
+  min={70} max={100} showValues showShare={false} selected={cell} onSelect={setCell} />
+```
+
+**Interaction:** hovering or focusing a cell shows its tooltip and makes its
+row and column labels bold; hovering or focusing a legend step fades every
+cell outside it. The grid is one tab stop: arrow keys move, Home/End jump
+along the row, PageUp/PageDown to the first/last row, Enter/Space selects,
+Escape clears the selection. Cells pop in on mount (diagonal wave, off with
+reduced motion).
+
+| Prop | Default | |
+| --- | --- | --- |
+| `rows`, `columns` | — | Axis items: plain values (`"Mon"`) or `{ key, label }`. |
+| `data` | — | `data[row][column]` matrix, or `[{ row, column, value }]` matched by key. Missing / `null` values draw as empty grey cells ("No data"). |
+| `min`, `max` | `min(0, data)` / data max | Colour scale domain. |
+| `colors` | `"blues"` | Light → dark ramp: `blues`, `greens`, `skies`, `oranges`, `purples`, `reds`, any other palette (`health`, `risk`) or hex stops. |
+| `levels` | `5` | Number of equal colour steps (and legend swatches), or `"continuous"` for a smooth scale with a gradient legend. |
+| `thresholds` | — | Custom step boundaries, e.g. `[1, 10, 25, 50]`. |
+| `cellHeight` / `cellAspectRatio` | — / `0.8` | Fixed cell height, otherwise width ÷ height. Cells always share the width equally. |
+| `cellGap`, `cellRadius` | `4`, `5` | In px. |
+| `columnLabelPosition` | `"bottom"` | Or `"top"`. |
+| `rowLabelEvery`, `columnLabelEvery` | `1` | Show every n-th label (dense grids, e.g. 52 weeks). |
+| `showValues` | `false` | Print values in the cells, in black or white, whichever reads better on the colour. |
+| `legend`, `legendLabels` | `true`, `["Less", "More"]` | |
+| `formatValue(v)`, `valueLabel` | grouped number, — | `valueLabel` is a unit string or `(v) => string` ("1 absence" / "3 absences"). |
+| `tooltip` | `true` | `false`, or `(cell) => node` with `{ row, column, value, datum, color, share, format, describe }`. |
+| `showShare` | `true` | "x% of the total" line in the tooltip. Turn it off for averages and rates. |
+| `selected` / `defaultSelected` / `onSelect` | — | Controlled selection: `{ row, column }` keys, or `null`. Clicking the selected cell clears it. |
+| `onCellClick(cell)` | — | Drill down. |
+| `loading` | `false` | Pulsing grey cells in the same grid. |
+| `animate` | `true` | Entrance wave. |
+| `ariaLabel` | `"Heatmap"` | Names the grid; each cell reads "Wed, Jun: 53 contributions". |
+
+`buildHeatmapData(records, { row, column, value? })` groups records into
+`{ row, column, value }` cells (summing `value`, or counting records).
+`WEEKDAYS_SHORT` and `MONTHS_SHORT` are ready-made axes.

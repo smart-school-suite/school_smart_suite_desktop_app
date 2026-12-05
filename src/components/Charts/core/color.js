@@ -44,3 +44,16 @@ export function colorAt(stops, t) {
   }
   return s[s.length - 1].color;
 }
+
+// WCAG relative luminance of a hex colour (0 = black, 1 = white).
+export function luminance(hex) {
+  const { r, g, b } = hexToRgb(hex);
+  const lin = (c) => {
+    const v = c / 255;
+    return v <= 0.03928 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4);
+  };
+  return 0.2126 * lin(r) + 0.7152 * lin(g) + 0.0722 * lin(b);
+}
+
+// Text colour that stays readable on `background`: near-black on light fills, white on dark ones.
+export const readableTextColor = (background) => (luminance(background) > 0.36 ? "#1a1a1a" : "#ffffff");
