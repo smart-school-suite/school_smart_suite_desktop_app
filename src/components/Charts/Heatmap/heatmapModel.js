@@ -25,13 +25,15 @@ export function buildGrid({ rows, columns, data }) {
       const source = isMatrix ? data[row.index]?.[column.index] : lookup.get(`${row.key}\u0000${column.key}`);
       const raw = source && typeof source === "object" ? source.value : source;
       const value = raw === undefined || raw === null || Number.isNaN(Number(raw)) ? null : Number(raw);
-      return { row, column, value, datum: source && typeof source === "object" ? source : undefined };
+      const datum = source && typeof source === "object" ? source : undefined;
+      // { hidden: true } keeps the slot but draws nothing (e.g. calendar days outside the range).
+      return { row, column, value, datum, hidden: Boolean(datum?.hidden) };
     })
   );
 }
 
 export function valueDomain(grid, { min, max } = {}) {
-  const values = grid.flat().map((c) => c.value).filter((v) => v !== null);
+  const values = grid.flat().filter((c) => !c.hidden).map((c) => c.value).filter((v) => v !== null);
   const lo = min ?? (values.length ? Math.min(0, ...values) : 0);
   const hi = max ?? (values.length ? Math.max(...values) : 1);
   return { min: lo, max: hi === lo ? lo + 1 : hi, total: values.reduce((a, b) => a + b, 0), count: values.length };
@@ -68,6 +70,8 @@ export function createScale({ min, max, levels = 5, thresholds, stops }) {
     color: colorOfLevel(i),
     from: i === 0 ? min : bounds[i - 1],
     to: i === count - 1 ? max : bounds[i],
+    // With custom thresholds the top step has no upper bound ("5+").
+    openEnded: Boolean(thresholds?.length) && i === count - 1,
   }));
   return { continuous: false, levelOf, colorOf: (v) => colorOfLevel(levelOf(v)), legend };
 }

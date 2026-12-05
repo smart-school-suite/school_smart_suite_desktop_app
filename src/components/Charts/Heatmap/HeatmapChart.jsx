@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { useControllableState } from "../../../hooks/common/useControllableState";
+import { useDarkMode } from "../../../hooks/common/useDarkMode";
 import { readableTextColor } from "../core/color";
 import { formatChartNumber } from "../core/format";
 import { resolvePalette } from "../core/palettes";
@@ -19,10 +20,10 @@ const NAV_KEYS = ["ArrowUp", "ArrowDown", "ArrowLeft", "ArrowRight", "Home", "En
  *   />
  *
  * Data:      rows, columns, data, min, max
- * Colour:    colors (ramp name or hex stops, light → dark), levels, thresholds
- * Layout:    cellHeight / cellAspectRatio, cellGap, cellRadius, columnLabelPosition,
- *            rowLabelEvery, columnLabelEvery, showValues
- * Legend:    legend, legendLabels
+ * Colour:    colors (ramp name or hex stops, light → dark), darkColors, levels, thresholds
+ * Layout:    cellShape, cellHeight / cellAspectRatio, maxCellSize, cellGap, cellRadius,
+ *            columnLabelPosition, columnGroups, rowLabelEvery, columnLabelEvery, showValues
+ * Legend:    legend, legendLabels, legendVariant
  * Behaviour: selected / defaultSelected / onSelect, onCellClick, tooltip, showShare, loading, animate
  *
  * Hover or focus a cell for its tooltip (its row and column labels light
@@ -40,20 +41,25 @@ export default function HeatmapChart({
   max,
 
   colors = "blues",
+  darkColors,
   levels = 5,
   thresholds,
 
   cellHeight,
   cellAspectRatio = 0.8,
+  cellShape = "rounded",
+  maxCellSize,
   cellGap = 4,
   cellRadius = 5,
   columnLabelPosition = "bottom",
   rowLabelEvery = 1,
   columnLabelEvery = 1,
   showValues = false,
+  columnGroups,
 
   legend = true,
   legendLabels = ["Less", "More"],
+  legendVariant = "scale",
 
   formatValue,
   valueLabel,
@@ -70,12 +76,19 @@ export default function HeatmapChart({
   className = "",
   style,
   ariaLabel = "Heatmap",
+  cellLabel,
+  emptyText = "No data",
 }) {
   const rows = useMemo(() => normalizeAxis(rowsProp), [rowsProp]);
   const columns = useMemo(() => normalizeAxis(columnsProp), [columnsProp]);
   const grid = useMemo(() => buildGrid({ rows, columns, data }), [rows, columns, data]);
   const domain = useMemo(() => valueDomain(grid, { min, max }), [grid, min, max]);
-  const stops = useMemo(() => resolvePalette(colors), [colors]);
+  // In dark mode named ramps switch to their dim → bright versions (see CHART_PALETTES_DARK).
+  const dark = useDarkMode();
+  const stops = useMemo(
+    () => (dark && darkColors ? resolvePalette(darkColors) : resolvePalette(colors, { dark })),
+    [colors, darkColors, dark]
+  );
   const scale = useMemo(
     () => createScale({ min: domain.min, max: domain.max, levels, thresholds, stops }),
     [domain.min, domain.max, levels, thresholds, stops]
@@ -83,7 +96,8 @@ export default function HeatmapChart({
 
   const format = useCallback((v) => (formatValue ? formatValue(v) : formatChartNumber(v, 2)), [formatValue]);
   const unit = (v) => (typeof valueLabel === "function" ? valueLabel(v) : valueLabel ?? "");
-  const describe = (v) => (v === null ? "No data" : `${format(v)}${unit(v) ? ` ${unit(v)}` : ""}`);
+  const describe = (v) => (v === null ? emptyText : `${format(v)}${unit(v) ? ` ${unit(v)}` : ""}`);
+  const labelOfCell = (cell) => (cellLabel ? cellLabel(cell) : `${cell.row.label}, ${cell.column.label}`);
 
   const [selected, setSelected] = useControllableState({ value: selectedProp, defaultValue: defaultSelected, onChange: onSelect });
   const isSelected = (cell) => selected && selected.row === cell.row.key && selected.column === cell.column.key;
@@ -110,10 +124,19 @@ export default function HeatmapChart({
     return { x, y: below ? top + cell.height : top, below, across: x / box.width };
   };
 
-  // Keep the keyboard position inside the grid when rows/columns change.
+  // Keep the keyboard position on a visible cell inside the grid when the data changes
+  // (the grid's single tab stop must never be a hidden cell).
   useEffect(() => {
-    setActive((a) => ({ r: Math.min(a.r, Math.max(0, rows.length - 1)), c: Math.min(a.c, Math.max(0, columns.length - 1)) }));
-  }, [rows.length, columns.length]);
+    setActive((a) => {
+      const r = Math.min(a.r, Math.max(0, rows.length - 1));
+      const c = Math.min(a.c, Math.max(0, columns.length - 1));
+      if (!grid[r]?.[c]?.hidden) return r === a.r && c === a.c ? a : { r, c };
+      for (let cc = 0; cc < columns.length; cc++) {
+        for (let rr = 0; rr < rows.length; rr++) if (!grid[rr][cc].hidden) return { r: rr, c: cc };
+      }
+      return { r, c };
+    });
+  }, [grid, rows.length, columns.length]);
 
   const focusCell = (r, c) => {
     setActive({ r, c });
@@ -136,17 +159,23 @@ export default function HeatmapChart({
       event.preventDefault();
       setKeyboard(true);
       setHover(null);
-      const next = {
-        ArrowUp: [Math.max(0, r - 1), c],
-        ArrowDown: [Math.min(lastR, r + 1), c],
-        ArrowLeft: [r, Math.max(0, c - 1)],
-        ArrowRight: [r, Math.min(lastC, c + 1)],
-        Home: [r, 0],
-        End: [r, lastC],
-        PageUp: [0, c],
-        PageDown: [lastR, c],
+      // [start row, start column, row step, column step]: walk that way past hidden cells.
+      const move = {
+        ArrowUp: [r - 1, c, -1, 0],
+        ArrowDown: [r + 1, c, 1, 0],
+        ArrowLeft: [r, c - 1, 0, -1],
+        ArrowRight: [r, c + 1, 0, 1],
+        Home: [r, 0, 0, 1],
+        End: [r, lastC, 0, -1],
+        PageUp: [0, c, 1, 0],
+        PageDown: [lastR, c, -1, 0],
       }[event.key];
-      focusCell(...next);
+      let [nr, nc] = move;
+      while (nr >= 0 && nr <= lastR && nc >= 0 && nc <= lastC && grid[nr][nc].hidden) {
+        nr += move[2];
+        nc += move[3];
+      }
+      if (nr >= 0 && nr <= lastR && nc >= 0 && nc <= lastC) focusCell(nr, nc);
     } else if ((event.key === "Enter" || event.key === " ") && interactive) {
       event.preventDefault();
       choose(grid[r][c]);
@@ -169,7 +198,7 @@ export default function HeatmapChart({
         ) : (
           <>
             <span className="sss-chart-tooltip__muted">
-              {cell.row.label} · {cell.column.label}
+              {cellLabel ? cellLabel(cell) : `${cell.row.label} · ${cell.column.label}`}
             </span>
             <span className="sss-chart-tooltip__title">
               {color && <span className="sss-chart-tooltip__dot" style={{ background: color }} />}
@@ -194,13 +223,35 @@ export default function HeatmapChart({
   // ---- layout -------------------------------------------------------------------
   const hasRowLabels = rows.some((r) => r.label !== undefined && r.label !== "");
   const lit = hover ?? (keyboard ? active : null);
+  const round = cellShape === "circle";
   const gridStyle = {
-    gridTemplateColumns: `${hasRowLabels ? "max-content " : ""}repeat(${columns.length}, minmax(0, 1fr))`,
+    // maxCellSize stops cells (dots especially) from growing huge in wide containers.
+    gridTemplateColumns: `${hasRowLabels ? "max-content " : ""}repeat(${columns.length}, minmax(0, ${maxCellSize ? `${maxCellSize}px` : "1fr"}))`,
     gap: cellGap,
+    justifyContent: maxCellSize ? "center" : undefined,
   };
-  const cellBox = cellHeight !== undefined ? { height: cellHeight } : { aspectRatio: cellAspectRatio };
+  const cellBox = round ? { aspectRatio: 1 } : cellHeight !== undefined ? { height: cellHeight } : { aspectRatio: cellAspectRatio };
+  const radius = round ? "50%" : cellRadius;
 
-  const columnLabels = (
+  const columnLabels = columnGroups?.length ? (
+    // One label across several columns, e.g. a month over its weeks.
+    <div role="row" className="sss-heatmap__row">
+      {hasRowLabels && <span className="sss-heatmap__corner" aria-hidden="true" />}
+      {columnGroups.map((group) => (
+        <span
+          key={`${group.start}-${group.label}`}
+          role="columnheader"
+          aria-colspan={group.span}
+          className={`sss-heatmap__col-label sss-heatmap__col-label--group ${
+            lit && lit.c >= group.start && lit.c < group.start + group.span ? "sss-heatmap__label--active" : ""
+          }`}
+          style={{ gridColumn: `span ${group.span}` }}
+        >
+          {group.span >= 2 ? group.label : ""}
+        </span>
+      ))}
+    </div>
+  ) : (
     <div role="row" className="sss-heatmap__row">
       {hasRowLabels && <span className="sss-heatmap__corner" aria-hidden="true" />}
       {columns.map((col) => (
@@ -242,6 +293,9 @@ export default function HeatmapChart({
               </span>
             )}
             {rowCells.map((cell, c) => {
+              if (cell.hidden) {
+                return <div key={cell.column.key} role="gridcell" aria-hidden="true" className="sss-heatmap__cell sss-heatmap__cell--hidden" style={cellBox} />;
+              }
               const empty = cell.value === null;
               const background = empty || loading ? undefined : scale.colorOf(cell.value);
               const level = empty ? null : scale.levelOf(cell.value);
@@ -265,11 +319,11 @@ export default function HeatmapChart({
                   role="gridcell"
                   tabIndex={isActive && !loading ? 0 : -1}
                   aria-selected={interactive ? Boolean(isSelected(cell)) : undefined}
-                  aria-label={loading ? undefined : `${cell.row.label}, ${cell.column.label}: ${describe(cell.value)}`}
+                  aria-label={loading ? undefined : `${labelOfCell(cell)}: ${describe(cell.value)}`}
                   className={classes}
                   style={{
                     ...cellBox,
-                    borderRadius: cellRadius,
+                    borderRadius: radius,
                     background,
                     color: showValues && background ? readableTextColor(background) : undefined,
                     animationDelay: animate ? `${Math.min(600, (r + c) * 22)}ms` : undefined,
@@ -294,8 +348,8 @@ export default function HeatmapChart({
       </div>
 
       {legend && !loading && (
-        <div className="sss-heatmap__legend">
-          {legendLabels?.[0] && <span>{legendLabels[0]}</span>}
+        <div className={`sss-heatmap__legend sss-heatmap__legend--${legendVariant}`}>
+          {legendVariant !== "ranges" && legendLabels?.[0] && <span>{legendLabels[0]}</span>}
           {scale.continuous ? (
             <span
               className="sss-heatmap__legend-ramp"
@@ -303,22 +357,33 @@ export default function HeatmapChart({
               title={`${format(domain.min)} – ${format(domain.max)}`}
             />
           ) : (
-            scale.legend.map((step) => (
-              <button
-                key={step.level}
-                type="button"
-                className={`sss-heatmap__legend-step ${legendLevel === step.level ? "sss-heatmap__legend-step--active" : ""}`}
-                style={{ background: step.color, borderRadius: Math.min(cellRadius, 5) }}
-                aria-label={`${format(step.from)} to ${format(step.to)}${unit(step.to) ? ` ${unit(step.to)}` : ""}: highlight these cells`}
-                title={`${format(step.from)} – ${format(step.to)}`}
-                onPointerEnter={() => setLegendLevel(step.level)}
-                onPointerLeave={() => setLegendLevel(null)}
-                onFocus={() => setLegendLevel(step.level)}
-                onBlur={() => setLegendLevel(null)}
-              />
-            ))
+            scale.legend.map((step) => {
+              const range = step.openEnded ? `${format(step.from)}+` : `${format(step.from)}–${format(step.to)}`;
+              const swatch = (
+                <span
+                  className="sss-heatmap__legend-swatch"
+                  style={{ background: step.color, borderRadius: round ? "50%" : Math.min(cellRadius, 5) }}
+                />
+              );
+              return (
+                <button
+                  key={step.level}
+                  type="button"
+                  className={`sss-heatmap__legend-step ${legendLevel === step.level ? "sss-heatmap__legend-step--active" : ""}`}
+                  aria-label={`${range}${unit(step.to) ? ` ${unit(step.to)}` : ""}: highlight these cells`}
+                  title={legendVariant === "ranges" ? undefined : range}
+                  onPointerEnter={() => setLegendLevel(step.level)}
+                  onPointerLeave={() => setLegendLevel(null)}
+                  onFocus={() => setLegendLevel(step.level)}
+                  onBlur={() => setLegendLevel(null)}
+                >
+                  {swatch}
+                  {legendVariant === "ranges" && <span className="sss-heatmap__legend-text">{range}</span>}
+                </button>
+              );
+            })
           )}
-          {legendLabels?.[1] && <span>{legendLabels[1]}</span>}
+          {legendVariant !== "ranges" && legendLabels?.[1] && <span>{legendLabels[1]}</span>}
         </div>
       )}
     </div>

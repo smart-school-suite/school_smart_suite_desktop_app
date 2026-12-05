@@ -3792,22 +3792,62 @@ textarea::-webkit-scrollbar-thumb:hover {
   margin-left: 0.25rem;
 }
 .sss-heatmap__legend-step {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+  padding: 0;
+  font: inherit;
+  color: inherit;
+  background: transparent;
+  border: 0;
+  border-radius: 999px;
+  cursor: default;
+  outline: none;
+}
+.sss-heatmap__legend-swatch {
+  display: block;
   width: 1.375rem;
   height: 1.375rem;
-  padding: 0;
-  border: 0;
-  cursor: default;
   transition: transform 0.15s ease, box-shadow 0.15s ease;
 }
-.sss-heatmap__legend-step:hover,
-.sss-heatmap__legend-step:focus-visible,
-.sss-heatmap__legend-step--active {
-  outline: none;
+.sss-heatmap__legend-step:hover .sss-heatmap__legend-swatch,
+.sss-heatmap__legend-step:focus-visible .sss-heatmap__legend-swatch,
+.sss-heatmap__legend-step--active .sss-heatmap__legend-swatch {
   transform: translateY(-2px);
   box-shadow: 0 0 0 2px #fff, 0 0 0 3.5px var(--iron-300);
 }
-.sss-chart-card--dark .sss-heatmap__legend-step--active {
+.sss-chart-card--dark .sss-heatmap__legend-step--active .sss-heatmap__legend-swatch {
   box-shadow: 0 0 0 2px var(--iron-900), 0 0 0 3.5px var(--iron-600);
+}
+.sss-heatmap__legend--ranges {
+  gap: 1.125rem;
+  color: var(--iron-500);
+}
+.sss-heatmap__legend--ranges .sss-heatmap__legend-swatch {
+  width: 0.7rem;
+  height: 0.7rem;
+}
+.sss-heatmap__legend--ranges .sss-heatmap__legend-step:hover .sss-heatmap__legend-swatch,
+.sss-heatmap__legend--ranges .sss-heatmap__legend-step--active .sss-heatmap__legend-swatch {
+  transform: scale(1.25);
+}
+.sss-heatmap__legend-step--active .sss-heatmap__legend-text {
+  color: var(--iron-900);
+  font-weight: 600;
+}
+.sss-chart-card--dark .sss-heatmap__legend-step--active .sss-heatmap__legend-text {
+  color: #fff;
+}
+.sss-heatmap__legend-text {
+  font-variant-numeric: tabular-nums;
+  transition: color 0.15s;
+}
+.sss-heatmap__cell--hidden {
+  visibility: hidden;
+  animation: none !important;
+}
+.sss-heatmap__col-label--group {
+  text-align: center;
 }
 .sss-heatmap__legend-ramp {
   width: 7rem;

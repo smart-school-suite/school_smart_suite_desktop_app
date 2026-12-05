@@ -29,5 +29,20 @@ export const CHART_PALETTES = {
   reds: ["#fee4e2", "#fda29b", "#f04438", "#b42318", "#7a271a"],
 };
 
-export const resolvePalette = (colors) =>
-  typeof colors === "string" ? CHART_PALETTES[colors] ?? [colors] : colors;
+// Dark-mode versions of the sequential ramps. On a dark surface low values
+// should fade into the background and high values glow, so these run from a
+// dim shade (low) to a bright one (high) instead of light → dark.
+export const CHART_PALETTES_DARK = {
+  blues: ["#1d2748", "#22378a", "#2f55d4", "#6584f2", "#a9bbf7"],
+  greens: ["#16301a", "#1f5c27", "#2f8a3a", "#56b356", "#a6dca6"],
+  skies: ["#0b2533", "#0a4f73", "#0284c7", "#38bff8", "#bae7fd"],
+  oranges: ["#33170b", "#7a3518", "#c85f19", "#ef9d48", "#f9dbaf"],
+  purples: ["#25124d", "#4c1d95", "#7c3aed", "#a78bfa", "#ddd6fe"],
+  reds: ["#3a1210", "#7f1d1d", "#d92d20", "#f97066", "#fecdca"],
+};
+
+/** A palette name (or hex stops) → hex stops; `dark` picks the dark-mode ramp when there is one. */
+export const resolvePalette = (colors, { dark = false } = {}) => {
+  if (typeof colors !== "string") return colors;
+  return (dark && CHART_PALETTES_DARK[colors]) || CHART_PALETTES[colors] || [colors];
+};

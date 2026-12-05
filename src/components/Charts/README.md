@@ -27,13 +27,15 @@ Charts/
     ├── ScoreGauge    fine tick marks around a tinted dial: a score out of a maximum
     └── gaugeModel.js pure maths (value ↔ angle, segments, bands)
 └── Heatmap/
-    ├── HeatmapChart   grid of cells coloured by value, with legend
-    └── heatmapModel.js grid building, colour scale, buildHeatmapData
+    ├── HeatmapChart    grid of cells coloured by value, with legend
+    ├── CalendarHeatmap daily activity as dots: weeks × weekdays, month labels
+    ├── heatmapModel.js grid building, colour scale, buildHeatmapData
+    └── calendarModel.js dates → weeks × weekdays, month groups
 ```
 
 Generic hooks used by the charts live in `src/hooks/common/`
 (`useControllableState`, `useAnimatedNumber`, `useElementSize`,
-`usePrefersReducedMotion`). Styles are the `.sss-chart*` / `.sss-gauge*`
+`usePrefersReducedMotion`, `useDarkMode`). Styles are the `.sss-chart*` / `.sss-gauge*`
 block at the end of `src/styles/global.css`.
 
 ### Adding a chart type
@@ -243,15 +245,20 @@ reduced motion).
 | `rows`, `columns` | — | Axis items: plain values (`"Mon"`) or `{ key, label }`. |
 | `data` | — | `data[row][column]` matrix, or `[{ row, column, value }]` matched by key. Missing / `null` values draw as empty grey cells ("No data"). |
 | `min`, `max` | `min(0, data)` / data max | Colour scale domain. |
-| `colors` | `"blues"` | Light → dark ramp: `blues`, `greens`, `skies`, `oranges`, `purples`, `reds`, any other palette (`health`, `risk`) or hex stops. |
+| `colors` | `"blues"` | Light → dark ramp: `blues`, `greens`, `skies`, `oranges`, `purples`, `reds`, any other palette (`health`, `risk`) or hex stops. In dark mode these six switch automatically to dim → bright versions (`CHART_PALETTES_DARK`), so low values fade into the dark card instead of glowing. |
+| `darkColors` | — | Your own stops for dark mode when `colors` is a custom array. |
 | `levels` | `5` | Number of equal colour steps (and legend swatches), or `"continuous"` for a smooth scale with a gradient legend. |
 | `thresholds` | — | Custom step boundaries, e.g. `[1, 10, 25, 50]`. |
+| `cellShape` | `"rounded"` | Or `"circle"` (dots; always square). |
 | `cellHeight` / `cellAspectRatio` | — / `0.8` | Fixed cell height, otherwise width ÷ height. Cells always share the width equally. |
+| `maxCellSize` | — | Caps a cell's width in px (the grid then centres instead of stretching). |
 | `cellGap`, `cellRadius` | `4`, `5` | In px. |
 | `columnLabelPosition` | `"bottom"` | Or `"top"`. |
 | `rowLabelEvery`, `columnLabelEvery` | `1` | Show every n-th label (dense grids, e.g. 52 weeks). |
+| `columnGroups` | — | `[{ label, start, span }]`: one label across several columns (months over weeks). Replaces the per-column labels. |
 | `showValues` | `false` | Print values in the cells, in black or white, whichever reads better on the colour. |
 | `legend`, `legendLabels` | `true`, `["Less", "More"]` | |
+| `legendVariant` | `"scale"` | `"scale"`: Less ▢▢▢ More. `"ranges"`: each step labelled ("0–1", "1–2", "2–5", "5+"; the top step of custom `thresholds` is open-ended). |
 | `formatValue(v)`, `valueLabel` | grouped number, — | `valueLabel` is a unit string or `(v) => string` ("1 absence" / "3 absences"). |
 | `tooltip` | `true` | `false`, or `(cell) => node` with `{ row, column, value, datum, color, share, format, describe }`. |
 | `showShare` | `true` | "x% of the total" line in the tooltip. Turn it off for averages and rates. |
@@ -260,7 +267,47 @@ reduced motion).
 | `loading` | `false` | Pulsing grey cells in the same grid. |
 | `animate` | `true` | Entrance wave. |
 | `ariaLabel` | `"Heatmap"` | Names the grid; each cell reads "Wed, Jun: 53 contributions". |
+| `cellLabel(cell)` | row, column | Text naming a cell (screen readers and the tooltip's first line). |
+| `emptyText` | `"No data"` | What an empty cell says. |
+
+Cells given as `{ hidden: true }` keep their slot but draw nothing and are
+skipped by the keyboard (used for calendar days outside the range).
 
 `buildHeatmapData(records, { row, column, value? })` groups records into
 `{ row, column, value }` cells (summing `value`, or counting records).
 `WEEKDAYS_SHORT` and `MONTHS_SHORT` are ready-made axes.
+
+## CalendarHeatmap
+
+Daily activity as a calendar of dots: one column per week, one row per
+weekday, month names over their weeks, and a legend that labels each
+range. A `HeatmapChart` design, so every HeatmapChart prop still applies.
+
+```jsx
+<CalendarHeatmap data={activity} startDate="2026-01-01" endDate="2026-06-30" thresholds={[1, 2, 5]} />
+
+// Raw records (each counts 1), school days only, weekday names shown
+<CalendarHeatmap
+  data={absences.map((a) => ({ date: a.date }))}
+  days={[1, 2, 3, 4, 5]} showWeekdays colors="reds" thresholds={[1, 3, 5]}
+  valueLabel={(v) => (v === 1 ? "absence" : "absences")} emptyText="No absences"
+  selected={day} onSelect={setDay}
+/>
+```
+
+| Prop | Default | |
+| --- | --- | --- |
+| `data` | — | `[{ date, value? }]`. `date` is a Date or `"yyyy-mm-dd"` (read as a local date). Values on the same day are added up; a missing value counts as 1. |
+| `startDate`, `endDate` | — | The range. Days outside it are left blank. |
+| `weeks` | `26` | Range length when `startDate` is not given, ending at `endDate` or the latest date in the data. |
+| `weekStartsOn` | `1` | `0` = Sunday, `1` = Monday. |
+| `days` | all 7 | Weekdays to show, e.g. `[1, 2, 3, 4, 5]` for a school week. |
+| `showWeekdays` | `false` | Weekday names on the left (every other one when there are more than 5 rows). |
+| `locale` | app locale | Month, weekday and date names. |
+| `valueLabel` | "activity" / "activities" | Unit in tooltips and screen-reader text. |
+
+Defaults it sets on HeatmapChart: `cellShape="circle"`, `maxCellSize={18}`,
+`cellGap={5}`, `levels={4}`, `min={0}`, month labels on top,
+`legendVariant="ranges"`, `emptyText="No activity"`, `showShare={false}`.
+Tooltips and cell names read the full date: "Tue, Apr 14, 2026 · 6 activities".
+`buildCalendar` (the date logic) is exported too.
