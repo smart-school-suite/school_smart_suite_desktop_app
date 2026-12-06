@@ -5,21 +5,24 @@ import { DashboardPanel, LegendDot, PanelError, PanelSkeleton } from "../Dashboa
 import { useResitPayments, useResitsByLevel, useTopResitCourses } from "../../hooks/dashboard/useDashboardData";
 
 /**
- * Resit analytics as one bento grid:
- *   - paid vs expected resit fees (the large tile)
- *   - resit fees by level (paid and outstanding, one stacked bar per level)
- *   - number of resits by level
- *   - the five courses with the most resits
- * Only the fees-by-level tile is a chart; the rest are figures and bars in
- * shades of the app blue, so the section reads as numbers, not a chart wall.
+ * Resit analytics as one compact bento:
+ *   - a solid blue tile: resit fees paid against expected, and a dot per
+ *     student showing who has paid in full
+ *   - resits by level: one strip, each level a block sized by its count
+ *   - resit fees by level: the only chart (paid and outstanding, stacked)
+ *   - the five courses with the most resits, ranked
+ * Everything is in shades of the app blue.
  */
 
 // App blue (utility.css). The bar chart blends colours in JS, so it needs hex values.
 const PAID_COLOR = "#0286c7"; // --primary-color-600
 const OWED_COLOR = "#bae7fd"; // --primary-color-200
 const OWED_COLOR_DARK = "#7dd4fc"; // --primary-color-300, apart from the paid blue on the dark panel
-// Darkest shade for the level with the most resits, lighter for the rest.
-const RANK_SHADES = ["var(--primary-color-600)", "var(--primary-color-500)", "var(--primary-color-400)", "var(--primary-color-300)"];
+// Level blocks, darkest for the level with the most resits.
+const LEVEL_SHADES = ["--primary-color-700", "--primary-color-600", "--primary-color-500", "--primary-color-300"];
+// At most this many dots in the students grid; above it each dot stands for several students.
+const MAX_DOTS = 100;
+const CHART_HEIGHT_PX = 205;
 
 const grouped = new Intl.NumberFormat("en-US", { maximumFractionDigits: 0 });
 const compact = new Intl.NumberFormat("en-US", { notation: "compact", maximumFractionDigits: 1 });
@@ -44,96 +47,128 @@ function useMoney() {
 }
 
 function ResitFees() {
-  const darkMode = useSelector((state) => state.theme.darkMode);
   return (
-    <section className="sss-resit d-flex flex-column gap-2" aria-labelledby="resit-fees-heading">
-      <div className="d-flex flex-column px-1">
-        <h2 id="resit-fees-heading" className={`fw-semibold font-size-sm m-0 ${darkMode ? "text-iron-100" : "text-iron-800"}`}>
-          Resits
-        </h2>
-        <span className="font-size-xs text-iron-500">Who is resitting, in which courses, and how much of the resit fees has come in.</span>
-      </div>
+    <div className="sss-resit">
       <div className="sss-resit__grid">
         <div className="sss-resit__tile sss-resit__tile--payments"><ResitPayments /></div>
-        <div className="sss-resit__tile sss-resit__tile--fees"><ResitFeesByLevel /></div>
         <div className="sss-resit__tile sss-resit__tile--levels"><ResitsByLevel /></div>
+        <div className="sss-resit__tile sss-resit__tile--fees"><ResitFeesByLevel /></div>
         <div className="sss-resit__tile sss-resit__tile--courses"><TopResitCourses /></div>
       </div>
-    </section>
+    </div>
   );
 }
 export default ResitFees;
 
-/** Large tile: resit fees paid against expected, with the figures behind the rate. */
+/** Solid blue tile: share of the resit fees paid, the amounts, and a dot per student. */
 function ResitPayments() {
-  const TITLE = "Resit Fees Collected";
   const { data, isLoading, error } = useResitPayments();
-  const darkMode = useSelector((state) => state.theme.darkMode);
   const money = useMoney();
 
-  if (isLoading) return <PanelSkeleton height="16rem" />;
-  if (error) return <PanelError title={TITLE} />;
+  if (isLoading) return <PanelSkeleton height="15rem" />;
+  if (error) return <PanelError title="Resit Fees Collected" />;
 
   const expected = toNumber(data?.data?.expected_amount);
   // Never show more paid than billed (a refund or a rounding error upstream).
-  const paid = Math.min(toNumber(data?.data?.paid_amount), expected || Infinity);
-  const outstanding = Math.max(0, expected - paid);
+  const paid = Math.min(toNumber(data?.data?.paid_amount), expected);
   const rate = percent(paid, expected);
   const resits = toNumber(data?.data?.total_resits);
   const students = toNumber(data?.data?.students_with_resits);
   const settled = Math.min(toNumber(data?.data?.students_fully_paid), students);
-  const strong = darkMode ? "text-iron-100" : "text-iron-800";
+
+  // One dot per student, or per group of students when there are many.
+  const perDot = Math.max(1, Math.ceil(students / MAX_DOTS));
+  const dots = Math.ceil(students / perDot);
+  const filled = Math.round(settled / perDot);
 
   return (
-    <DashboardPanel title={TITLE} description="Resit fees paid against what was billed." bodyClassName="sss-resit__hero">
+    <section className="sss-resit__hero" aria-label="Resit fees collected">
+      <div className="d-flex align-items-start justify-content-between gap-2">
+        <span className="sss-resit__hero-label">Resit fees collected</span>
+        <span className="sss-resit__hero-chip">{grouped.format(resits)} resits</span>
+      </div>
+
       {expected === 0 ? (
-        <Empty>No resit fees have been billed this year yet.</Empty>
+        <span className="sss-resit__hero-muted my-auto">No resit fees have been billed this year yet.</span>
       ) : (
-        <div className="d-flex flex-column gap-3 h-100">
-          <div className="d-flex align-items-start justify-content-between gap-2">
-            <div className="d-flex flex-column gap-1" style={{ minWidth: 0 }}>
-              <span className="font-size-xs text-iron-500">Paid so far</span>
-              <span className={`fw-semibold text-nowrap ${strong}`} style={{ fontSize: "1.75rem", lineHeight: 1.15, letterSpacing: "-0.01em" }}>
-                {money.full(paid)}
-              </span>
-              <span className="font-size-xs text-iron-500">
-                of <span className={`fw-medium ${strong}`}>{money.full(expected)}</span> expected
+        <>
+          <div className="d-flex flex-column">
+            <span className="sss-resit__hero-rate">{formatPercent(rate)}</span>
+            <span className="sss-resit__hero-muted">
+              <strong>{money.full(paid)}</strong> of {money.full(expected)}
+            </span>
+            <span className="sss-resit__hero-muted">{money.full(expected - paid)} still outstanding</span>
+          </div>
+
+          {students > 0 && (
+            <div className="d-flex flex-column gap-2 mt-auto">
+              <div className="sss-resit__dots" role="img" aria-label={`${settled} of ${students} students have paid their resit fees in full`}>
+                {Array.from({ length: dots }, (_, index) => (
+                  <span key={index} className={index < filled ? "is-paid" : ""} />
+                ))}
+              </div>
+              <span className="sss-resit__hero-muted">
+                <strong>{grouped.format(settled)}</strong> of {grouped.format(students)} students paid in full
+                {perDot > 1 && ` · 1 dot = ${perDot} students`}
               </span>
             </div>
-            <span className="sss-resit__rate" title="Share of the expected resit fees that has been paid">
-              {formatPercent(rate)}
-            </span>
-          </div>
+          )}
+        </>
+      )}
+    </section>
+  );
+}
 
-          {/* Expected, paid and outstanding side by side, each against what was expected. */}
-          <div className="sss-resit__compare my-auto">
-            <CompareBar label="Expected" value={money.full(expected)} percent={100} color="var(--primary-color-200)" strong={strong} />
-            <CompareBar label="Paid" value={money.full(paid)} percent={rate} color="var(--primary-color-600)" strong={strong} />
-            <CompareBar
-              label="Outstanding"
-              value={money.full(outstanding)}
-              percent={100 - rate}
-              color="var(--primary-color-400)"
-              strong={strong}
-              note={`${formatPercent(100 - rate)} of expected`}
-            />
-          </div>
+/** Resits per level as one strip: each level a block as wide as its count. */
+function ResitsByLevel() {
+  const TITLE = "Resits by Level";
+  const { data, isLoading, error } = useResitsByLevel();
 
-          <div className="sss-resit__figures mt-auto">
-            <Figure label="Resits billed" value={grouped.format(resits)} />
-            <Figure label="Average fee per resit" value={resits > 0 ? money.full(expected / resits) : "—"} />
-            <Figure
-              label="Students paid in full"
-              value={
-                <>
-                  {grouped.format(settled)}
-                  <span className="fw-normal text-iron-500"> / {grouped.format(students)}</span>
-                </>
-              }
-            />
-            <Figure label="Students still owing" value={grouped.format(students - settled)} />
-          </div>
-        </div>
+  const { levels, total } = useMemo(() => {
+    const list = (Array.isArray(data?.data) ? data.data : []).map((item) => ({
+      key: item?.level_id ?? item?.level,
+      label: item?.level_name ?? `Level ${item?.level ?? "—"}`,
+      count: toNumber(item?.total_resits),
+    }));
+    const ranked = [...list].sort((a, b) => b.count - a.count);
+    list.forEach((level) => {
+      const shade = LEVEL_SHADES[Math.min(ranked.indexOf(level), LEVEL_SHADES.length - 1)];
+      level.background = `var(${shade})`;
+      level.light = shade === "--primary-color-300"; // the light block takes dark text
+    });
+    return { levels: list.filter((level) => level.count > 0), total: list.reduce((sum, level) => sum + level.count, 0) };
+  }, [data]);
+
+  if (isLoading) return <PanelSkeleton height="6rem" />;
+  if (error) return <PanelError title={TITLE} />;
+
+  return (
+    <DashboardPanel title={TITLE} aside={<span className="font-size-xs text-iron-500 text-nowrap">{grouped.format(total)} in total</span>}>
+      {total === 0 ? (
+        <Empty>No resits this year.</Empty>
+      ) : (
+        <ul className="sss-resit__strip list-unstyled m-0">
+          {levels.map((level) => {
+            const share = percent(level.count, total);
+            return (
+              <li
+                key={level.key}
+                className={`sss-resit__block ${level.light ? "sss-resit__block--light" : ""}`}
+                style={{ flexGrow: level.count, background: level.background }}
+                title={`${level.label}: ${level.count} resits (${formatPercent(share)})`}
+              >
+                {/* The block is a size container: when narrow, the count stacks over the label. */}
+                <span className="sss-resit__block-inner">
+                  <span className="sss-resit__block-count">{grouped.format(level.count)}</span>
+                  <span className="sss-resit__block-label">{level.label}</span>
+                  <span className="sss-resit__block-share">
+                    {Math.round(share)}%<span className="sss-resit__block-share-text"> of resits</span>
+                  </span>
+                </span>
+              </li>
+            );
+          })}
+        </ul>
       )}
     </DashboardPanel>
   );
@@ -157,17 +192,16 @@ function ResitFeesByLevel() {
     [data]
   );
 
-  if (isLoading) return <PanelSkeleton height="16rem" />;
+  if (isLoading) return <PanelSkeleton height="13rem" />;
   if (error) return <PanelError title={TITLE} />;
 
   return (
     <DashboardPanel
       title={TITLE}
-      description="Resit fees paid and still owed at each level."
       aside={
-        <div className="d-flex flex-wrap justify-content-end gap-3">
+        <div className="d-flex flex-wrap justify-content-end gap-2">
           <LegendDot color={PAID_COLOR} label="Paid" />
-          <LegendDot color={owedColor} label="Outstanding" />
+          <LegendDot color={owedColor} label="Owed" />
         </div>
       }
     >
@@ -178,78 +212,23 @@ function ResitFeesByLevel() {
           stacked
           series={[
             { key: "paid", label: "Paid", color: PAID_COLOR },
-            { key: "outstanding", label: "Outstanding", color: owedColor },
+            { key: "outstanding", label: "Owed", color: owedColor },
           ]}
-          height={210}
+          height={CHART_HEIGHT_PX}
           legend={false}
-          maxBarWidth={44}
+          maxBarWidth={36}
+          yTicks={4}
           formatValue={money.full}
           formatY={money.short}
-          emphasis="dim"
           emptyText="No resit fees billed yet"
-          ariaLabel="Resit fees paid and outstanding by level"
+          ariaLabel="Resit fees paid and owed by level"
         />
       </div>
     </DashboardPanel>
   );
 }
 
-/** Number of resits at each level, as figures with a bar of their share. */
-function ResitsByLevel() {
-  const TITLE = "Resits by Level";
-  const { data, isLoading, error } = useResitsByLevel();
-  const darkMode = useSelector((state) => state.theme.darkMode);
-
-  const { levels, total } = useMemo(() => {
-    const list = (Array.isArray(data?.data) ? data.data : []).map((item) => ({
-      key: item?.level_id ?? item?.level,
-      label: item?.level_name ?? `Level ${item?.level ?? "—"}`,
-      count: toNumber(item?.total_resits),
-    }));
-    // Shade by rank: the level with the most resits gets the darkest blue.
-    const ranked = [...list].sort((a, b) => b.count - a.count);
-    list.forEach((level) => {
-      level.shade = RANK_SHADES[Math.min(ranked.indexOf(level), RANK_SHADES.length - 1)];
-    });
-    return { levels: list, total: list.reduce((sum, level) => sum + level.count, 0) };
-  }, [data]);
-
-  if (isLoading) return <PanelSkeleton height="16rem" />;
-  if (error) return <PanelError title={TITLE} />;
-  const strong = darkMode ? "text-iron-100" : "text-iron-800";
-
-  return (
-    <DashboardPanel
-      title={TITLE}
-      description="How many course resits each level has."
-      aside={<span className="font-size-xs text-iron-500 text-nowrap">{grouped.format(total)} in total</span>}
-    >
-      {total === 0 ? (
-        <Empty>No resits this year.</Empty>
-      ) : (
-        <ul className="sss-resit__levels list-unstyled m-0">
-          {levels.map((level) => {
-            const share = percent(level.count, total);
-            return (
-              <li key={level.key} className={`sss-resit__level ${darkMode ? "bg-iron-900" : "bg-iron-50"}`}>
-                <span className="font-size-xs text-iron-500 text-truncate">{level.label}</span>
-                <span className={`fw-semibold ${strong}`} style={{ fontSize: "1.25rem", lineHeight: 1.2 }}>
-                  {grouped.format(level.count)}
-                </span>
-                <span className="sss-resit__share" role="img" aria-label={`${formatPercent(share)} of all resits`}>
-                  <span style={{ width: `${share}%`, background: level.shade }} />
-                </span>
-                <span className="font-size-xs text-iron-500">{formatPercent(share)} of resits</span>
-              </li>
-            );
-          })}
-        </ul>
-      )}
-    </DashboardPanel>
-  );
-}
-
-/** The five courses with the most resits, ranked, with bars against the top course. */
+/** The five courses with the most resits, ranked, the count in a pill. */
 function TopResitCourses() {
   const TITLE = "Most Resat Courses";
   const { data, isLoading, error } = useTopResitCourses();
@@ -270,42 +249,29 @@ function TopResitCourses() {
     [data]
   );
 
-  if (isLoading) return <PanelSkeleton height="16rem" />;
+  if (isLoading) return <PanelSkeleton height="13rem" />;
   if (error) return <PanelError title={TITLE} />;
-  const top = courses[0]?.count ?? 0;
   const strong = darkMode ? "text-iron-100" : "text-iron-800";
 
   return (
-    <DashboardPanel title={TITLE} description="The five courses with the most resits.">
+    <DashboardPanel title={TITLE} aside={<span className="font-size-xs text-iron-500 text-nowrap">Top 5</span>}>
       {courses.length === 0 ? (
         <Empty>No resits this year.</Empty>
       ) : (
         <ol className="sss-resit__courses list-unstyled m-0">
           {courses.map((course, index) => (
-            <li key={course.key} className="sss-resit__course">
-              <span className={`sss-resit__rank ${index === 0 ? "sss-resit__rank--top" : ""}`} aria-hidden="true">
-                {index + 1}
-              </span>
-              <div className="d-flex flex-column gap-1" style={{ minWidth: 0 }}>
-                <div className="d-flex align-items-baseline gap-2" style={{ minWidth: 0 }}>
-                  <span className={`font-size-sm fw-medium text-truncate ${strong}`} title={course.title}>
-                    {course.title}
-                  </span>
-                  <span className="font-size-xs text-iron-500 text-nowrap">
-                    {course.code}
-                    {course.level ? ` · Level ${course.level}` : ""}
-                  </span>
-                </div>
-                <span className="sss-resit__share" aria-hidden="true">
-                  <span
-                    style={{
-                      width: `${percent(course.count, top)}%`,
-                      background: index === 0 ? "var(--primary-color-600)" : "var(--primary-color-400)",
-                    }}
-                  />
+            <li key={course.key} className={`sss-resit__course ${index === 0 ? "is-top" : ""}`}>
+              <span className="sss-resit__rank" aria-hidden="true">{index + 1}</span>
+              <span className="d-flex flex-column" style={{ minWidth: 0 }}>
+                <span className={`font-size-sm fw-medium text-truncate ${strong}`} title={course.title}>
+                  {course.title}
                 </span>
-              </div>
-              <span className={`font-size-sm fw-semibold text-end ${strong}`}>
+                <span className="font-size-xs text-iron-500 text-truncate">
+                  {course.code}
+                  {course.level ? ` · Level ${course.level}` : ""}
+                </span>
+              </span>
+              <span className="sss-resit__count">
                 {grouped.format(course.count)}
                 <span className="visually-hidden"> resits</span>
               </span>
@@ -317,39 +283,6 @@ function TopResitCourses() {
   );
 }
 
-function CompareBar({ label, value, percent: share, color, strong, note }) {
-  const width = Math.max(0, Math.min(100, share));
-  return (
-    <div className="d-flex flex-column gap-1">
-      <div className="d-flex align-items-baseline justify-content-between gap-2">
-        <span className="font-size-xs text-iron-500">{label}</span>
-        <span className={`font-size-sm fw-semibold text-nowrap ${strong}`}>
-          {value}
-          {note && <span className="fw-normal font-size-xs text-iron-500 ms-1">· {note}</span>}
-        </span>
-      </div>
-      <span className="sss-resit__bar" role="img" aria-label={`${label}: ${value}`}>
-        <span style={{ width: `${width}%`, background: color }} />
-      </span>
-    </div>
-  );
-}
-
-function Figure({ label, value, accent }) {
-  const darkMode = useSelector((state) => state.theme.darkMode);
-  return (
-    <div className={`d-flex flex-column gap-1 rounded-3 px-3 py-2 ${darkMode ? "bg-iron-900" : "bg-iron-50"}`} style={{ minWidth: 0 }}>
-      <span className="d-flex align-items-center gap-1 font-size-xs text-iron-500 text-truncate">
-        {accent && <span className="rounded-circle flex-shrink-0" style={{ width: 8, height: 8, background: accent }} aria-hidden="true" />}
-        {label}
-      </span>
-      <span className={`fw-semibold font-size-sm text-truncate ${darkMode ? "text-iron-100" : "text-iron-800"}`}>{value}</span>
-    </div>
-  );
-}
-
 function Empty({ children }) {
-  return (
-    <div className="d-flex align-items-center justify-content-center h-100 py-5 text-center font-size-sm text-iron-500">{children}</div>
-  );
+  return <div className="d-flex align-items-center justify-content-center h-100 py-4 text-center font-size-sm text-iron-500">{children}</div>;
 }
