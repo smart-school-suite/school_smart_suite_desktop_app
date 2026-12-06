@@ -33,6 +33,11 @@ export const CHART_PALETTES = {
 // Picked to stay apart from each other on white and on dark cards.
 export const SERIES_COLORS = ["#4f6bed", "#2ec4b6", "#f5a524", "#e85d9e", "#8b5cf6", "#22a06b", "#f97316", "#0ea7e9"];
 
+// Slice colours for DonutChart: indigo and lavender around the app's sky blue
+// (--primary-color-500 / -300 / -700 / -400). Hex values because charts mix
+// colours in JS; neighbours alternate dark and light so slices stay apart.
+export const DONUT_COLORS = ["#4f46e5", "#0ea7e9", "#8b85f0", "#7dd4fc", "#036aa1", "#c4c1f8", "#38bff8", "#312e81"];
+
 // Dark-mode versions of the sequential ramps. On a dark surface low values
 // should fade into the background and high values glow, so these run from a
 // dim shade (low) to a bright one (high) instead of light → dark.

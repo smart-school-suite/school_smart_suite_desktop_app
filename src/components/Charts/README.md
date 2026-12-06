@@ -41,6 +41,9 @@ Charts/
 │   ├── MetricBarChart    one KPI per period, rounded tops, floating card
 │   ├── HatchedBarChart   striped grey bars, one in colour with a level line and card
 │   └── barModel.js       bands, stacks, bar / step shapes
+├── Donut/
+│   ├── DonutChart      rounded slices with gaps, labels around the ring, live centre
+│   └── donutModel.js   slices, thickness, label layout
 ├── Micro/              small, axis-free charts for metric cards
 │   ├── Sparkline       trend line with soft area, latest dot, hover tip
 │   ├── MiniBars        row of small bars, a range in colour
@@ -598,3 +601,47 @@ import { Sparkline, MiniBars, MicroProgress, SegmentBar } from "../components/Ch
 | SegmentBar | `segments`, `activeKey` / `onActiveKeyChange`, `formatValue`, `ariaLabel` |
 
 Styles: `.sss-micro*`, `.sss-micro-progress*`, `.sss-segment-bar*` in `global.css`.
+
+## DonutChart
+
+Shares of a whole as rounded slices with gaps. Bigger slices stand out
+further from the ring, each slice's share and name sit beside it, and the
+centre shows the total, or the hovered / selected slice. It fills its
+parent's width; labels go beside the ring when there is room and in a
+legend below it when there isn't.
+
+```jsx
+import { DonutChart, formatCompact } from "../components/Charts";
+
+<DonutChart
+  data={[{ label: "Campaign", value: 1520 }, { label: "Social media", value: 950 }, …]}
+  centerLabel="User engagement"
+  formatValue={formatCompact}
+/>
+
+// expenses by category, biggest first, selection controlled by the parent
+<DonutChart data={categories} sort centerLabel="Total spent" formatValue={money}
+  selectedKey={category} onSelectedKeyChange={setCategory} />
+```
+
+| Prop | Default | |
+| --- | --- | --- |
+| `data`, `nameKey`, `valueKey`, `keyKey` | — / `"label"` / `"value"` / `"key"` | Rows. Rows without a positive value are left out. |
+| `colors` | `DONUT_COLORS` | Hex list or palette name; used in order. |
+| `sort` | `false` | Largest slice first. |
+| `startAngle` | `0` | Where the first slice starts (0° = top, clockwise). |
+| `height` | `240` | Height of the ring's box (the legend adds below it). |
+| `thickness` | `0.3` | Ring band as a share of the radius. |
+| `varyThickness`, `minThickness` | `true` / `0.62` | Bigger slices stand out further; the smallest gets `minThickness` of the band. |
+| `gap`, `cornerRadius` | `4` / `6` | Gap between slices and corner rounding (px). |
+| `labels`, `labelWidth` | `"auto"` / `112` | `"outside"`, `"legend"`, `"none"` or `"auto"` (outside when it fits). |
+| `centerLabel`, `centerValue`, `centerContent`, `showActiveInCenter` | `"Total"` / total / — / `true` | Centre text; `centerContent` may be `({ slice, total, format }) => node`. |
+| `formatValue`, `currency`, `locale` | grouped number | Value formatting (`currency` must be an ISO code). |
+| `activeKey` / `onActiveKeyChange` | — | Hovered slice (controlled or not). |
+| `selectedKey` / `defaultSelectedKey` / `onSelectedKeyChange`, `selectable` | — / `null` / — / `true` | Click a slice or label to keep it in the centre; click again to clear. |
+| `onSliceClick(row, slice)` | — | Drill down. |
+| `loading`, `emptyMessage` | `false` / `"No data yet"` | Skeleton ring / empty ring with a message. |
+| `animate`, `animationDuration` | `true` / `700` | Sweeps in on mount (skipped with reduced motion). |
+| `ariaLabel` | `"Breakdown"` | Screen-reader summary prefix; labels are keyboard-focusable buttons. |
+
+Styles: `.sss-donut*` in `global.css`; dark mode follows the app setting.
