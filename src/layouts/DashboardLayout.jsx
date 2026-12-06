@@ -24,7 +24,7 @@ function DashboardLayout() {
       <div className="d-flex pt-1">
         <DashboardTabs />
       </div>
-      <div className="flex-grow-1 overflow-y-auto overflow-x-hidden scrollbar-xs" style={{ minHeight: 0 }}>
+      <div className="flex-grow-1 overflow-y-auto overflow-x-hidden scrollbar-xs pe-1" style={{ minHeight: 0 }}>
         <Outlet />
       </div>
     </main>

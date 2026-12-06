@@ -538,29 +538,33 @@ export default function LineChart({
         <ChartLegend items={series} hidden={hidden ?? []} onToggle={toggleSeries} onFocusItem={setFocusSeries} />
       )}
 
-      {/* The numbers behind the chart, for screen readers. */}
+      {/* The numbers behind the chart, for screen readers. A table grows to fit
+          its rows, so it hides inside a div that keeps the 1px box (otherwise
+          the invisible rows still stretch the page and add a scrollbar). */}
       {!loading && hasData && (
-        <table className="visually-hidden">
-          <caption>{ariaLabel}</caption>
-          <thead>
-            <tr>
-              <th scope="col">{xKey}</th>
-              {visible.map((s) => (
-                <th key={s.key} scope="col">{s.label}</th>
-              ))}
-            </tr>
-          </thead>
-          <tbody>
-            {data.map((row, i) => (
-              <tr key={i}>
-                <th scope="row">{fmtTooltipX(xValues[i])}</th>
+        <div className="visually-hidden">
+          <table>
+            <caption>{ariaLabel}</caption>
+            <thead>
+              <tr>
+                <th scope="col">{xKey}</th>
                 {visible.map((s) => (
-                  <td key={s.key}>{row[s.key] === null || row[s.key] === undefined ? "—" : fmtValue(Number(row[s.key]))}</td>
+                  <th key={s.key} scope="col">{s.label}</th>
                 ))}
               </tr>
-            ))}
-          </tbody>
-        </table>
+            </thead>
+            <tbody>
+              {data.map((row, i) => (
+                <tr key={i}>
+                  <th scope="row">{fmtTooltipX(xValues[i])}</th>
+                  {visible.map((s) => (
+                    <td key={s.key}>{row[s.key] === null || row[s.key] === undefined ? "—" : fmtValue(Number(row[s.key]))}</td>
+                  ))}
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
       )}
     </div>
   );

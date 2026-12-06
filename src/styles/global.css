@@ -3817,6 +3817,7 @@ textarea::-webkit-scrollbar-thumb:hover {
 
 /* Line chart */
 .sss-line {
+  position: relative;
   width: 100%;
   min-width: 0;
 }
@@ -4122,6 +4123,7 @@ textarea::-webkit-scrollbar-thumb:hover {
 
 /* Bar chart */
 .sss-bar {
+  position: relative;
   width: 100%;
   min-width: 0;
 }
