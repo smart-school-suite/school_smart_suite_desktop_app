@@ -1,3 +1,4 @@
+import AdditionalBreaksStep from "../../../DrawerContent/SemesterTimetable/Constraints/Schedule/BreakPeriod/AdditionalBreaksStep";
 import CustomBreakDayStep from "../../../DrawerContent/SemesterTimetable/Constraints/Schedule/BreakPeriod/CustomBreakDayStep";
 import DefaultBreakStep from "../../../DrawerContent/SemesterTimetable/Constraints/Schedule/BreakPeriod/DefaultBreakStep";
 import IntroductionStep from "../../../DrawerContent/SemesterTimetable/Constraints/Schedule/BreakPeriod/IntroductionStep";
@@ -36,6 +37,12 @@ export const BREAK_PERIOD_STEP_FLOW = [
     title: "Custom break days",
     label: "Break Period Custom Break Day",
     component: CustomBreakDayStep,
+  },
+  {
+    step: "BREAK_PERIOD_ADDITIONAL_BREAKS",
+    title: "More breaks",
+    label: "Break Period Additional Breaks",
+    component: AdditionalBreaksStep,
   },
   {
     step: "BREAK_PERIOD_REVIEW_STEP",

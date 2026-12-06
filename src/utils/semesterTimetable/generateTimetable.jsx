@@ -114,6 +114,17 @@ const buildRequestBody = (
       no_break_exceptions: hardConstraints.break_period.no_break_exceptions,
     }),
   },
+  // More breaks the same day; periods are laid out around every break.
+  ...((hardConstraints.break_period.additional_breaks ?? []).some((item) => item.start_time && item.end_time) && {
+    additional_breaks: hardConstraints.break_period.additional_breaks
+      .filter((item) => item.start_time && item.end_time)
+      .map((item, index) => ({
+        name: item.name?.trim() || `Break ${index + 2}`,
+        start_time: item.start_time,
+        end_time: item.end_time,
+        ...(item.days?.length && { days: item.days }),
+      })),
+  }),
   operational_period: {
     start_time: hardConstraints.operational_period.start_time.value,
     end_time: hardConstraints.operational_period.end_time.value,
