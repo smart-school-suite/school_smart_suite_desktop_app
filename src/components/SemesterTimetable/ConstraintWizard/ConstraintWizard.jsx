@@ -2,12 +2,14 @@ import { Icon } from "@iconify/react";
 import { AnimatePresence, motion } from "framer-motion";
 import { useCallback, useState } from "react";
 import "../../../styles/constraintWizard.css";
+import ImportSteps from "../../Import/ImportSteps";
 
 /**
  * Shared frame for every semester-timetable constraint drawer.
  *
- * The shell owns the header (constraint name, category, progress) and step
- * navigation. Each step renders <WizardStep> for its own body and footer, and
+ * The shell owns the header (constraint name, category) and the step bar,
+ * the same compact one as the import dialog (ImportSteps). Each step renders
+ * <WizardStep> for its own body and footer, and
  * keeps receiving the same props the steps used before:
  * handleClose, currentStep, fullStep, nextStep, previousStep, handleNavigate,
  * drawerData.
@@ -93,39 +95,15 @@ function ConstraintWizard({
           </button>
         </div>
 
-        <nav className="cw-progress" aria-label="Steps">
-          <ol className="cw-progress__track">
-            {flow.map((entry, index) => {
-              const state =
-                index === stepIndex
-                  ? "is-current"
-                  : index <= furthestIndex
-                    ? "is-done"
-                    : "";
-              const reachable = index <= furthestIndex && index !== stepIndex;
-              return (
-                <li key={entry.step} className="cw-progress__item">
-                  <button
-                    type="button"
-                    className={`cw-progress__seg ${state}`}
-                    onClick={() => reachable && goTo(index)}
-                    disabled={!reachable}
-                    aria-current={index === stepIndex ? "step" : undefined}
-                    aria-label={`Step ${index + 1}: ${stepTitle(entry)}`}
-                    title={stepTitle(entry)}
-                  />
-                </li>
-              );
-            })}
-          </ol>
-          <div className="cw-progress__meta">
-            <span className="cw-progress__count">
-              Step {stepIndex + 1} of {flow.length}
-            </span>
-            <span className="cw-progress__label">{stepTitle(currentEntry)}</span>
-          </div>
-        </nav>
       </header>
+
+      <ImportSteps
+        ariaLabel="Steps"
+        steps={flow.map((entry) => ({ step: entry.step, label: stepTitle(entry) }))}
+        stepIndex={stepIndex}
+        canJumpTo={(index) => index <= furthestIndex}
+        navigate={goTo}
+      />
 
       <AnimatePresence mode="wait" initial={false} custom={direction}>
         <motion.div
