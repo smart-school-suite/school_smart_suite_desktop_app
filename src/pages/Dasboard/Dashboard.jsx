@@ -1,4 +1,3 @@
-import AdditionalFees from "../../components/FinancialDashboard/AdditionalFees";
 import FinanceDashboardCard from "../../components/FinancialDashboard/Card";
 import MonthlyExpense from "../../components/FinancialDashboard/MonthlyExpense";
 import SchoolExpenseCategory from "../../components/FinancialDashboard/SchoolExpenseCategory";
@@ -18,7 +17,6 @@ function Dashboard() {
         <div className="col-12 col-xl-7"><TuitionFeeLevelBreakDown /></div>
         <div className="col-12 col-xl-5"><TuitionFeePaymentRate /></div>
       </div>
-      <AdditionalFees />
     </div>
   );
 }
