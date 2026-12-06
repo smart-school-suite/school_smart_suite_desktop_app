@@ -17,8 +17,78 @@ const LEVELS = [
 // ── Financial ────────────────────────────────────────────
 export const FINANCIAL_REVENUE = { revenue: 48250000.5 };
 
+// ── Additional fees (academic year 2026/27, to 6 Dec 2026) ──
+// One row per fee category. Each student billed a fee has paid it in full,
+// in part (`partial_paid_share` of it on average) or not at all. A fee is
+// overdue once its due date has passed; then every student who hasn't paid
+// in full has missed the deadline. Totals below are derived from these rows.
+const ADDITIONAL_FEE_AS_OF = "2026-12-06";
+const ADDITIONAL_FEE_ROWS = [
+  { category_id: "afc-lab", title: "Laboratory & practicals", amount: 15000, due_date: "2026-10-31", paid: 102, partial: 18, unpaid: 20, partial_paid_share: 0.5 },
+  { category_id: "afc-exam", title: "Exam & certification", amount: 10000, due_date: "2026-11-15", paid: 96, partial: 10, unpaid: 14, partial_paid_share: 0.4 },
+  { category_id: "afc-ict", title: "ICT & computer lab", amount: 8000, due_date: "2026-12-20", paid: 52, partial: 12, unpaid: 26, partial_paid_share: 0.5 },
+  { category_id: "afc-sports", title: "Sports & clubs", amount: 5000, due_date: "2026-11-30", paid: 30, partial: 6, unpaid: 44, partial_paid_share: 0.6 },
+  { category_id: "afc-trip", title: "Field trip", amount: 12000, due_date: "2027-01-15", paid: 8, partial: 3, unpaid: 14, partial_paid_share: 0.5 },
+];
+
+const additionalFeeCategories = ADDITIONAL_FEE_ROWS.map(({ paid, partial, unpaid, partial_paid_share, ...row }) => {
+  const studentsBilled = paid + partial + unpaid;
+  const expected = row.amount * studentsBilled;
+  const collected = row.amount * paid + Math.round(row.amount * partial_paid_share) * partial;
+  const outstanding = expected - collected;
+  const overdue = row.due_date < ADDITIONAL_FEE_AS_OF;
+  return {
+    ...row,
+    students_billed: studentsBilled,
+    paid_students: paid,
+    partial_students: partial,
+    unpaid_students: unpaid,
+    expected,
+    collected,
+    outstanding,
+    overdue_amount: overdue ? outstanding : 0,
+    overdue_students: overdue ? partial + unpaid : 0,
+  };
+});
+
+const sumOf = (key) => additionalFeeCategories.reduce((total, row) => total + row[key], 0);
+
+// Collected per month of the academic year (Sep → Aug). This year's months
+// add up to the categories' collected total; December is month to date.
+const ADDITIONAL_FEE_MONTHS = ["sep", "oct", "nov", "dec", "jan", "feb", "mar", "apr", "may", "jun", "jul", "aug"];
+const ADDITIONAL_FEE_THIS_YEAR = [1320000, 1050000, 760000];
+const ADDITIONAL_FEE_LAST_YEAR = [1140000, 920000, 640000, 420000, 380000, 310000, 220000, 160000, 120000, 90000, 40000, 30000];
+
+export const FINANCIAL_ADDITIONAL_FEES = (() => {
+  const collected = sumOf("collected");
+  const thisYear = [...ADDITIONAL_FEE_THIS_YEAR, collected - ADDITIONAL_FEE_THIS_YEAR.reduce((a, b) => a + b, 0)];
+  return {
+    academic_year: "2026/27",
+    previous_academic_year: "2025/26",
+    as_of: ADDITIONAL_FEE_AS_OF,
+    summary: {
+      expected: sumOf("expected"),
+      collected,
+      outstanding: sumOf("outstanding"),
+      overdue_amount: sumOf("overdue_amount"),
+      // Distinct students: one student can owe several fees.
+      students_billed: 318,
+      students_owing: 131,
+      students_overdue: 86,
+      // The same point (6 Dec) of last academic year.
+      previous: { expected: 4450000, collected: 2990000, overdue_amount: 910000, students_overdue: 97 },
+    },
+    categories: additionalFeeCategories,
+    monthly: ADDITIONAL_FEE_MONTHS.map((month, index) => ({
+      month,
+      current: index < thisYear.length ? thisYear[index] : null,
+      previous: ADDITIONAL_FEE_LAST_YEAR[index],
+    })),
+  };
+})();
+
 export const FINANCIAL_CARDS = {
-  additional_fee: 3200000,
+  additional_fee: FINANCIAL_ADDITIONAL_FEES.summary.collected,
   school_expense: 12750000,
   registration_fee: 5400000,
 };
