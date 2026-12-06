@@ -23,6 +23,9 @@ export const useMonthlyExpenses = () => useMockQuery(["financial", "monthly-expe
 export const useExpensesByCategory = () => useMockQuery(["financial", "expenses-by-category"], mock.FINANCIAL_EXPENSES_BY_CATEGORY);
 export const useTuitionByLevel = () => useMockQuery(["financial", "tuition-by-level"], mock.FINANCIAL_TUITION_BY_LEVEL);
 export const useTuitionPaymentRate = () => useMockQuery(["financial", "tuition-payment-rate"], mock.FINANCIAL_TUITION_PAYMENT_RATE);
+export const useResitsByLevel = () => useMockQuery(["financial", "resits-by-level"], mock.FINANCIAL_RESITS_BY_LEVEL);
+export const useTopResitCourses = () => useMockQuery(["financial", "top-resit-courses"], mock.FINANCIAL_TOP_RESIT_COURSES);
+export const useResitPayments = () => useMockQuery(["financial", "resit-payments"], mock.FINANCIAL_RESIT_PAYMENTS);
 
 // Operational
 export const useOperationalCards = () => useMockQuery(["operational", "cards"], mock.OPERATIONAL_CARDS);

@@ -59,6 +59,38 @@ export const FINANCIAL_TUITION_PAYMENT_RATE = {
   payment_rate: 68.2,
 };
 
+// Resits. Each resit is one student retaking one course; its fee is billed
+// to the student and can be paid in parts, so paid_amount <= expected_amount.
+const RESITS_BY_LEVEL = [
+  // [resits, expected fees, paid fees]
+  [34, 170000, 136000],
+  [27, 135000, 99000],
+  [18, 90000, 54000],
+  [9, 45000, 36000],
+];
+export const FINANCIAL_RESITS_BY_LEVEL = LEVELS.map((level, index) => {
+  const [total_resits, expected_amount, paid_amount] = RESITS_BY_LEVEL[index];
+  return { ...level, total_resits, expected_amount, paid_amount };
+});
+
+/** Courses with the most resits this year, most first. */
+export const FINANCIAL_TOP_RESIT_COURSES = [
+  { course_id: "crs-mat201", course_code: "MAT201", course_title: "Linear Algebra", level: "200", total_resits: 14 },
+  { course_id: "crs-csc305", course_code: "CSC305", course_title: "Data Structures", level: "300", total_resits: 11 },
+  { course_id: "crs-phy210", course_code: "PHY210", course_title: "Electromagnetism", level: "200", total_resits: 9 },
+  { course_id: "crs-sta220", course_code: "STA220", course_title: "Probability Theory", level: "200", total_resits: 7 },
+  { course_id: "crs-acc410", course_code: "ACC410", course_title: "Cost Accounting", level: "400", total_resits: 6 },
+];
+
+/** Resit fees billed (expected) against paid, and how many students have settled them. */
+export const FINANCIAL_RESIT_PAYMENTS = {
+  expected_amount: RESITS_BY_LEVEL.reduce((sum, row) => sum + row[1], 0),
+  paid_amount: RESITS_BY_LEVEL.reduce((sum, row) => sum + row[2], 0),
+  total_resits: RESITS_BY_LEVEL.reduce((sum, row) => sum + row[0], 0),
+  students_with_resits: 61,
+  students_fully_paid: 41,
+};
+
 // ── Operational ──────────────────────────────────────────
 export const OPERATIONAL_CARDS = { total_department: 6, total_specialty: 18, total_hall: 24 };
 

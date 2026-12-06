@@ -2,6 +2,7 @@ import FinanceDashboardCard from "../../components/FinancialDashboard/Card";
 import MonthlyExpense from "../../components/FinancialDashboard/MonthlyExpense";
 import SchoolExpenseCategory from "../../components/FinancialDashboard/SchoolExpenseCategory";
 import TuitionFeeLevelBreakDown from "../../components/FinancialDashboard/TuitionFeeLevelBreakDown";
+import ResitFees from "../../components/FinancialDashboard/ResitFees";
 import TuitionFeePaymentRate from "../../components/FinancialDashboard/TuitionFeePaymentRate";
 
 /** Financial analysis. */
@@ -17,6 +18,7 @@ function Dashboard() {
         <div className="col-12 col-xl-7"><TuitionFeeLevelBreakDown /></div>
         <div className="col-12 col-xl-5"><TuitionFeePaymentRate /></div>
       </div>
+      <ResitFees />
     </div>
   );
 }

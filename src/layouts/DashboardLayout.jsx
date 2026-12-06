@@ -24,7 +24,8 @@ function DashboardLayout() {
       <div className="d-flex pt-1">
         <DashboardTabs />
       </div>
-      <div className="flex-grow-1 overflow-y-auto overflow-x-hidden scrollbar-xs pe-1" style={{ minHeight: 0 }}>
+      {/* position-relative: hidden screen-reader text inside is clipped here instead of stretching the window. */}
+      <div className="flex-grow-1 overflow-y-auto overflow-x-hidden scrollbar-xs pe-1 position-relative" style={{ minHeight: 0 }}>
         <Outlet />
       </div>
     </main>
