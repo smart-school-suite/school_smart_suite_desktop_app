@@ -49,6 +49,18 @@ const slideVariants = {
 
 const backdropTransition = { duration: 0.25, ease: "easeOut" };
 
+/** The slide for `placement`, retimed to `duration` seconds when one is given. */
+const variantsFor = (placement, duration) => {
+  const base = slideVariants[placement];
+  if (!duration) return base;
+  const ease = [0.32, 0.72, 0, 1];
+  return {
+    initial: base.initial,
+    animate: { ...base.animate, transition: { duration, ease } },
+    exit: { ...base.exit, transition: { duration, ease } },
+  };
+};
+
 export const DRAWER_SIZES = ["sm", "md", "lg", "xl"];
 export const DEFAULT_DRAWER_SIZE = "md";
 
@@ -89,6 +101,7 @@ export const Drawer = ({
   closeOnOutsideClick = true,
   closeOnEscape = true,
   showHeader = true,
+  duration,
 }) => {
   const { refs, context } = useFloating({
     open: isOpen,
@@ -132,7 +145,7 @@ export const Drawer = ({
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
-              transition={backdropTransition}
+              transition={duration ? { duration, ease: "easeOut" } : backdropTransition}
               className="drawer-backdrop"
               style={{}}
               onClick={closeOnOutsideClick ? onClose : undefined}
@@ -142,7 +155,7 @@ export const Drawer = ({
               <motion.div
                 ref={refs.setFloating}
                 {...getFloatingProps()}
-                variants={slideVariants[placement]}
+                variants={variantsFor(placement, duration)}
                 initial="initial"
                 animate="animate"
                 exit="exit"

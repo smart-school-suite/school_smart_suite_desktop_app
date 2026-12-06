@@ -1,5 +1,6 @@
 import { memo } from "react";
-import { Bell, CalendarClock, CalendarDays, GraduationCap, Megaphone, Users, Vote, Wallet } from "lucide-react";
+import { motion, useReducedMotion } from "framer-motion";
+import { Bell, CalendarClock, CalendarDays, Check, GraduationCap, Megaphone, Trash2, Users, Vote, Wallet } from "lucide-react";
 import { formatFullTime, formatNotificationTime, parseEmphasis, plainText } from "../../utils/notification/notifications";
 
 const CATEGORY_ICON = {
@@ -13,20 +14,35 @@ const CATEGORY_ICON = {
   general: Bell,
 };
 
+/** Every notification animation stays at or under 140ms. */
+export const NOTIF_MOTION = { duration: 0.14, ease: [0.2, 0, 0, 1] };
+
 /**
- * One notification row: category icon, title, time, and up to two lines of
- * message. Unread rows are tinted with a dot and a bolder title.
+ * One notification row: category icon, title, time, up to two lines of
+ * message, and actions (mark as read, delete) that show on hover or focus.
+ * Unread rows are tinted with a dot and a bolder title. It fades in, and
+ * fades and collapses when removed (inside an AnimatePresence).
  *
- *   <NotificationItem item={{ id, title, message, category, createdAt, read }} now={Date.now()} />
+ *   <NotificationItem item={{ id, title, message, category, createdAt, read }} now={Date.now()}
+ *     onMarkRead={(id) => ...} onDelete={(id) => ...} />
  */
-function NotificationItem({ item, now }) {
+function NotificationItem({ item, now, onMarkRead, onDelete }) {
+  const reduceMotion = useReducedMotion();
   const Icon = CATEGORY_ICON[item.category] ?? Bell;
   const unread = !item.read;
   const fullTime = formatFullTime(item.createdAt);
   const message = plainText(item.message);
+  const transition = reduceMotion ? { duration: 0 } : NOTIF_MOTION;
 
   return (
-    <li className={`sss-notif-item ${unread ? "sss-notif-item--unread" : ""}`}>
+    <motion.li
+      className={`sss-notif-item ${unread ? "sss-notif-item--unread" : ""}`}
+      initial={reduceMotion ? false : { opacity: 0, y: -4 }}
+      animate={{ opacity: 1, y: 0, height: "auto" }}
+      exit={{ opacity: 0, height: 0, paddingTop: 0, paddingBottom: 0, marginTop: 0 }}
+      transition={transition}
+      style={{ overflow: "hidden" }}
+    >
       <span className={`sss-notif-item__icon sss-notif-item__icon--${item.category}`} aria-hidden="true">
         <Icon size={15} strokeWidth={2} />
       </span>
@@ -48,8 +64,35 @@ function NotificationItem({ item, now }) {
           </p>
         )}
       </div>
-      {unread && <span className="sss-notif-item__dot" aria-hidden="true" />}
-    </li>
+
+      <div className="sss-notif-item__side">
+        {unread && <span className="sss-notif-item__dot" aria-hidden="true" />}
+        <div className="sss-notif-item__actions">
+          {unread && onMarkRead && (
+            <button
+              type="button"
+              className="sss-notif-item__action"
+              onClick={() => onMarkRead(item.id)}
+              aria-label={`Mark "${item.title}" as read`}
+              title="Mark as read"
+            >
+              <Check size={14} aria-hidden="true" />
+            </button>
+          )}
+          {onDelete && (
+            <button
+              type="button"
+              className="sss-notif-item__action sss-notif-item__action--danger"
+              onClick={() => onDelete(item.id)}
+              aria-label={`Delete "${item.title}"`}
+              title="Delete"
+            >
+              <Trash2 size={14} aria-hidden="true" />
+            </button>
+          )}
+        </div>
+      </div>
+    </motion.li>
   );
 }
 

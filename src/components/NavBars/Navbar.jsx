@@ -1,6 +1,6 @@
 import { LayoutDashboard, Search } from "lucide-react";
 import { useSelector } from "react-redux";
-import NotificationDropdown from "../Dropdowns/NotificationDropdown";
+import NotificationBell from "../Notifications/NotificationBell";
 import { HEAD_ACTION, HEAD_ACTION_SIZE, headActionTone } from "./headAction";
 import { useGetSchoolBranchDetails } from "../../hooks/schoolBranch/useGetSchoolBranchDetail";
 import { useGetAuthSchoolAdmin } from "../../hooks/schoolAdmin/useGetAuthSchoolAdmin";
@@ -38,7 +38,7 @@ function Navbar() {
         <button type="button" className={`${HEAD_ACTION} ${headActionTone(darkMode)} p-0`} style={HEAD_ACTION_SIZE} aria-label="Search">
           <Search size={15} />
         </button>
-        <NotificationDropdown />
+        <NotificationBell />
         <ProfileAvatar
           src={getAvatarSources(admin)}
           initials={getInitials(admin?.first_name, admin?.last_name, admin?.name)}
