@@ -84,7 +84,24 @@ const buildSoftConstraints = (softConstraints) => {
     const requests = buildRequestPayload(softConstraints, config);
     if (requests.length) body[config.key] = requests;
   });
+  const dailyLimits = buildDailyClassLimits(softConstraints.schedule_periods_per_day);
+  if (dailyLimits) body.schedule_periods_per_day = dailyLimits;
   return body;
+};
+
+/** Fewest and most classes a day, with the days that differ; null until saved. */
+export const buildDailyClassLimits = (limits) => {
+  const isPair = (item) =>
+    Number.isInteger(item?.min_periods) && Number.isInteger(item?.max_periods) && item.min_periods <= item.max_periods;
+  if (!limits?.enabled || !isPair(limits)) return null;
+  const dayExceptions = (limits.day_exceptions ?? [])
+    .filter(isPair)
+    .map(({ day, min_periods, max_periods }) => ({ day, min_periods, max_periods }));
+  return {
+    min_periods: limits.min_periods,
+    max_periods: limits.max_periods,
+    ...(dayExceptions.length > 0 && { day_exceptions: dayExceptions }),
+  };
 };
 
 const buildRequestBody = (
