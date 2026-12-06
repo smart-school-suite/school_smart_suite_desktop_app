@@ -18,6 +18,10 @@ function isIsoCurrency(code) {
   }
 }
 
+// App blue from utility.css (--primary-color-600 → --primary-color-500). The gauge blends
+// colours in JS, so it needs the hex values rather than var(--…).
+const GAUGE_BLUE = ["#0286c7", "#0ea7e9"];
+
 const formatRate = (value) => `${Number(value).toFixed(1)}%`;
 
 const toAmount = (value) => {
@@ -61,11 +65,12 @@ function TuitionFeePaymentRate() {
           {/* sss-chart-card--dark switches the gauge's text and track to dark colours; the panel keeps its own background. */}
           <div
             className={`mx-auto w-100 ${darkMode ? "sss-chart-card--dark" : ""}`}
-            style={{ maxWidth: "17rem", ...(darkMode && { background: "transparent", "--sss-chart-surface": "#111" }) }}
+            style={{ maxWidth: "12rem", ...(darkMode && { background: "transparent", "--sss-chart-surface": "#111" }) }}
           >
             <GoalGauge
               value={Math.min(100, Math.max(0, rate))}
               goal={100}
+              colors={GAUGE_BLUE}
               step={0.1}
               formatValue={formatRate}
               label="of tuition paid"
@@ -74,8 +79,8 @@ function TuitionFeePaymentRate() {
             />
           </div>
           <div className="d-flex gap-2 mt-auto">
-            <TuitionFigure color="var(--fern-500)" label="Paid" value={money(paid)} darkMode={darkMode} />
-            <TuitionFigure color="var(--iron-300)" label="Still owed" value={money(unpaid)} darkMode={darkMode} />
+            <TuitionFigure color="var(--primary-color-500)" label="Paid" value={money(paid)} darkMode={darkMode} />
+            <TuitionFigure color="var(--primary-color-200)" label="Still owed" value={money(unpaid)} darkMode={darkMode} />
             <TuitionFigure label="Total billed" value={money(owed)} darkMode={darkMode} />
           </div>
         </div>
