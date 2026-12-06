@@ -1,28 +1,75 @@
-import BarChart from "../chartcomponents/barChart";
+import { useMemo } from "react";
+import { useSelector } from "react-redux";
+import { LineChart } from "../Charts";
 import { CHART_HEIGHT, DashboardPanel, LegendDot, PanelError, PanelSkeleton } from "../Dashboard/DashboardPanel";
 import { useMonthlyExpenses } from "../../hooks/dashboard/useDashboardData";
 
 const TITLE = "School Expenses Over Months";
+// Light shade of the app blue (utility.css --primary-color-400).
+const LINE_COLOR = "#38bff8";
+
+const grouped = new Intl.NumberFormat("en-US", { maximumFractionDigits: 0 });
+const compact = new Intl.NumberFormat("en-US", { notation: "compact", maximumFractionDigits: 1 });
 
 function MonthlyExpense() {
   const { data: monthlyExpense, isLoading, error } = useMonthlyExpenses();
+  const currency = useSelector((state) => state.auth.user?.schoolDetails?.school?.country?.currency);
+  const darkMode = useSelector((state) => state.theme.darkMode);
+
+  // "XAF 1,200,000" in the tooltip, "XAF 1.2M" on the axis; any currency text works.
+  const money = useMemo(() => {
+    const prefix = currency ? `${currency} ` : "";
+    return {
+      full: (value) => (Number.isFinite(value) ? `${prefix}${grouped.format(value)}` : "—"),
+      axis: (value) => (Number.isFinite(value) ? `${prefix}${compact.format(value)}` : "—"),
+    };
+  }, [currency]);
+
+  const rows = useMemo(
+    () =>
+      (Array.isArray(monthlyExpense?.data) ? monthlyExpense.data : []).map((item) => {
+        const month = String(item?.month_short ?? "");
+        const amount = Number(item?.expense_total);
+        return { month: month.charAt(0).toUpperCase() + month.slice(1), expenses: Number.isFinite(amount) ? amount : null };
+      }),
+    [monthlyExpense]
+  );
+  const values = rows.map((row) => row.expenses).filter((value) => value !== null);
+  const average = values.length ? values.reduce((sum, value) => sum + value, 0) / values.length : null;
+
   if (isLoading) return <PanelSkeleton />;
   if (error) return <PanelError title={TITLE} />;
   return (
     <DashboardPanel
       title={TITLE}
       description="How school spending is spread across the months of the year."
-      aside={<LegendDot color="#fd9d74" label="School expenses" />}
+      aside={
+        <div className="d-flex flex-column align-items-end gap-1">
+          <LegendDot color={LINE_COLOR} label="School expenses" />
+          {average !== null && (
+            <span className="d-inline-flex align-items-center gap-1 font-size-xs text-iron-500">
+              <span aria-hidden="true" style={{ width: 12, borderTop: "1.5px dashed #0286c7" }} />
+              Average {money.axis(average)} / month
+            </span>
+          )}
+        </div>
+      }
     >
-      <div style={{ height: CHART_HEIGHT }}>
-        <BarChart
-          height="100%"
-          config={{
-            backgroundColor: "#ffe4d5",
-            borderColor: "#fd9d74",
-            labels: monthlyExpense?.data?.map((item) => item.month_short.toUpperCase()) || [],
-            data: monthlyExpense?.data?.map((item) => item.expense_total) || [],
-          }}
+      {/* sss-chart-card--dark gives the chart its dark text and grid; the panel keeps its own background. */}
+      <div className={darkMode ? "sss-chart-card--dark" : ""} style={darkMode ? { background: "transparent" } : undefined}>
+        <LineChart
+          data={rows}
+          xKey="month"
+          series={[{ key: "expenses", label: "School expenses", color: LINE_COLOR }]}
+          height={parseFloat(CHART_HEIGHT) * 16 + 44}
+          legend={false}
+          formatValue={money.full}
+          formatY={money.axis}
+          referenceLines={average !== null ? [{ y: average, color: "#0286c7" }] : []}
+          tooltipVariant="card"
+          activeDot="ring"
+          emptyText="No expenses recorded this year yet"
+          ariaLabel="School expenses per month"
         />
       </div>
     </DashboardPanel>
