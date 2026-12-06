@@ -12,7 +12,7 @@ import {
 import ToastSuccess from "../../../../../components/Toast/ToastSuccess";
 import { resolveScheduleDays } from "../../../../../utils/semesterTimetable/timeUtils";
 
-function ReviewDefaultStep({ handleClose, nextStep, previousStep }) {
+function ReviewDefaultStep({ handleClose, nextStep, previousStep, goToStep }) {
   const breakPeriod = useSelector(
     (state) => state.semesterTimetable.hard_constraints.break_period,
   );
@@ -56,7 +56,7 @@ function ReviewDefaultStep({ handleClose, nextStep, previousStep }) {
       </Section>
 
       <Section
-        label="Do any days need a different break?"
+        label="Is the break the same every day?"
         hint="For example no break on a short day, or a later break on Fridays."
       >
         <div className="cw-choices">
@@ -71,6 +71,12 @@ function ReviewDefaultStep({ handleClose, nextStep, previousStep }) {
             title="Yes, some days are different"
             text="Remove the break from some days or give them another time."
             onClick={nextStep}
+          />
+          <ChoiceCard
+            icon="lucide:coffee"
+            title="Add more breaks"
+            text="The day has other breaks too, such as a morning break or lunch."
+            onClick={() => goToStep("BREAK_PERIOD_ADDITIONAL_BREAKS")}
           />
         </div>
       </Section>

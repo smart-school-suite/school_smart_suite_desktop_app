@@ -66,6 +66,9 @@ const initialState = {
       end_time: makeTimeField(),
       day_exceptions: [],
       no_break_exceptions: [],
+      // More breaks the same day: [{ id, name, start_time, end_time, days }].
+      // Empty `days` means every school day. Older saved state may lack it.
+      additional_breaks: [],
     },
     operational_period: {
       operational_days: [],
@@ -209,6 +212,30 @@ const semesterTimetableSlice = createSlice({
       if (bp[field]) {
         bp[field].value = value;
       }
+    },
+    addAdditionalBreak(state, action) {
+      const bp = state.hard_constraints.break_period;
+      bp.additional_breaks ??= [];
+      bp.additional_breaks.push({
+        id: `break-${Date.now().toString(36)}-${bp.additional_breaks.length}`,
+        name: action.payload?.name ?? "",
+        start_time: action.payload?.start_time ?? null,
+        end_time: action.payload?.end_time ?? null,
+        days: action.payload?.days ?? [],
+      });
+    },
+    updateAdditionalBreak(state, action) {
+      const { id, patch } = action.payload;
+      const bp = state.hard_constraints.break_period;
+      bp.additional_breaks = (bp.additional_breaks ?? []).map((item) =>
+        item.id === id ? { ...item, ...patch } : item,
+      );
+    },
+    removeAdditionalBreak(state, action) {
+      const bp = state.hard_constraints.break_period;
+      bp.additional_breaks = (bp.additional_breaks ?? []).filter(
+        (item) => item.id !== action.payload.id,
+      );
     },
     setBreakPeriodValidation(state, action) {
       const { field, value } = action.payload;
@@ -730,6 +757,9 @@ export const {
   setOperationalPeriodValidation,
   setBreakPeriodField,
   setBreakPeriodValidation,
+  addAdditionalBreak,
+  updateAdditionalBreak,
+  removeAdditionalBreak,
   setPeriodDurationField,
   setPeriodDurationValidation,
   addRequestedFreePeriodDays,

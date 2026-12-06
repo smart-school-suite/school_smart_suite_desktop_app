@@ -24,6 +24,7 @@ import {
   dayLabel,
   isValidRange,
   resolveScheduleDays,
+  sortDays,
 } from "../../../../../utils/semesterTimetable/timeUtils";
 
 const MODES = [
@@ -104,7 +105,7 @@ function ReviewStep({ handleClose, previousStep }) {
           onNext={save}
           nextLabel="Save break policy"
           nextIcon="lucide:check"
-          nextDisabled={!allCustomValid}
+          nextDisabled={!allCustomValid || !(breakPeriod.additional_breaks ?? []).every((item) => isValidRange(item.start_time, item.end_time))}
           hint="Fix the custom break times first"
         />
       }
@@ -204,6 +205,24 @@ function ReviewStep({ handleClose, previousStep }) {
           })}
         </ul>
       </Section>
+
+      {(breakPeriod.additional_breaks ?? []).length > 0 && (
+        <Section label="More breaks" hint="Not on days without a break">
+          <ul className="cw-daylist">
+            {breakPeriod.additional_breaks.map((item, index) => (
+              <li key={item.id} className="cw-dayrow">
+                <span className="cw-dayrow__day">{item.name || `Break ${index + 2}`}</span>
+                <span className="cw-dayrow__value d-flex align-items-center gap-2">
+                  <TimeSpan start={item.start_time} end={item.end_time} emptyLabel="Time not set" />
+                  <span className="cw-muted font-size-xs">
+                    {item.days?.length ? sortDays(item.days).map(dayLabel).join(", ") : "Every day"}
+                  </span>
+                </span>
+              </li>
+            ))}
+          </ul>
+        </Section>
+      )}
     </WizardStep>
   );
 }

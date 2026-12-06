@@ -34,8 +34,9 @@ function IntroductionStep({ nextStep }) {
           <PointList
             items={[
               "The timetable generator never schedules a class inside a break.",
-              "One default break applies to every operating day.",
-              "Individual days can skip the break or use a different time.",
+              "One default break applies to every operating day, and you can add more, such as lunch.",
+              "Breaks keep their time: the next class starts as soon as a break ends.",
+              "Individual days can skip the breaks or use a different time.",
             ]}
           />
         </Panel>
@@ -62,6 +63,10 @@ function IntroductionStep({ nextStep }) {
             {
               title: "Custom break days",
               text: "Days where the break starts or ends at another time.",
+            },
+            {
+              title: "More breaks",
+              text: "Other breaks in the day, such as a morning break or lunch.",
             },
             {
               title: "Review",

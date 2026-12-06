@@ -333,7 +333,11 @@ function TimetableGridPlaceholder() {
     },
     {
       label: "Break",
-      value: range(hardConstraints?.break_period?.start_time?.value, hardConstraints?.break_period?.end_time?.value),
+      value: (() => {
+        const main = range(hardConstraints?.break_period?.start_time?.value, hardConstraints?.break_period?.end_time?.value);
+        const more = (hardConstraints?.break_period?.additional_breaks ?? []).filter((item) => item.start_time && item.end_time).length;
+        return more ? `${main} + ${more} more` : main;
+      })(),
       onEdit: editable("break_period"),
     },
   ];

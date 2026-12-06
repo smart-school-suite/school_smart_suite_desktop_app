@@ -59,7 +59,7 @@ function CustomBreakDayStep({ nextStep, previousStep }) {
         <WizardFooter
           onBack={previousStep}
           onNext={nextStep}
-          nextLabel="Review break policy"
+          nextLabel="More breaks"
           nextDisabled={!allValid}
           hint="Each custom day needs a valid break time"
         />

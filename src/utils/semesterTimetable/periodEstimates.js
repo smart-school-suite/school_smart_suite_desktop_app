@@ -1,4 +1,5 @@
-import { minutesBetween } from "./timeUtils";
+import { breaksForDay, layoutDay } from "./periodLayout";
+import { minutesBetween, toMinutes } from "./timeUtils";
 
 /** Opening and closing time for a day, honouring operational exceptions. */
 export const resolveOperatingWindow = (operationalPeriod, day) => {
@@ -18,8 +19,9 @@ export const resolveBreakMinutes = (breakPeriod, day) => {
 };
 
 /**
- * Approximate number of teaching periods that fit in a day, or null when the
- * operating hours or duration are unknown.
+ * Number of full teaching periods in a day, laid out around every break the
+ * way generation does it, or null when the operating hours or duration are
+ * unknown.
  */
 export const estimatePeriodsForDay = ({
   operationalPeriod,
@@ -27,8 +29,10 @@ export const estimatePeriodsForDay = ({
   day,
   durationMinutes,
 }) => {
-  const window = resolveOperatingWindow(operationalPeriod, day);
-  if (!window || !durationMinutes) return null;
-  const teaching = Math.max(0, window - resolveBreakMinutes(breakPeriod, day));
-  return Math.floor(teaching / durationMinutes);
+  const exception = operationalPeriod.day_exceptions.find((item) => item.day === day);
+  const source = exception ?? operationalPeriod;
+  const open = toMinutes(source.start_time?.value);
+  const close = toMinutes(source.end_time?.value);
+  if (open === null || close === null || close <= open || !durationMinutes) return null;
+  return layoutDay(open, close, Number(durationMinutes), breaksForDay(breakPeriod, day)).periods.length;
 };
