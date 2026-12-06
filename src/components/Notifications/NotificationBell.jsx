@@ -100,7 +100,7 @@ export default function NotificationBell() {
         )}
       </button>
 
-      <Drawer isOpen={open} onClose={close} placement="right" size="sm" showHeader={false} duration={NOTIF_MOTION.duration}>
+      <Drawer isOpen={open} onClose={close} placement="right" size="md" showHeader={false} duration={NOTIF_MOTION.duration}>
         <div className={`sss-notif ${dark ? "sss-notif--dark" : ""}`} aria-labelledby="sss-notif-title">
           <header className="sss-notif__head">
             <div className="d-flex align-items-center gap-2" style={{ minWidth: 0 }}>
