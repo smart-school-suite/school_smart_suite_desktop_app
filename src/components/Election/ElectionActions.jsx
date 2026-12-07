@@ -104,7 +104,7 @@ export default function ElectionActions({ election }) {
     <div className="d-flex flex-row align-items-center gap-1" onClick={stop} onKeyDown={stop}>
       {primary && (
         <Button
-          variant={primary.kind === "modal" ? "primary" : "soft"}
+          variant={primary.kind === "modal" ? "pressable" : "soft"}
           size="sm"
           shape="pill"
           className="text-nowrap"

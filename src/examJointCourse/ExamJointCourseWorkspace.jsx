@@ -34,7 +34,7 @@ function ExamJointCourseWorkspace() {
 function FindTimeButton({ course, label, outline = false }) {
   return (
     <DrawerTrigger drawerChildren={GenerateJointExamTimeDrawer} drawerData={{ course }} showHeader={false} closeOnOutsideClick={false}>
-      <Button variant={outline ? "secondary" : "primary"} icon="lucide:sparkles">
+      <Button variant={outline ? "secondary" : "pressable"} icon="lucide:sparkles">
         {label}
       </Button>
     </DrawerTrigger>

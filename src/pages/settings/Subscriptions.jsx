@@ -265,7 +265,7 @@ function ChangePlanButton({ mode, plan, currentPlan, subscription, focusKeys, la
       drawerData={{ mode, plan, currentPlan, subscription, focusKeys }}
       closeOnOutsideClick={false}
     >
-      <Button variant={primary ? "primary" : "secondary"} block title={label}>
+      <Button variant={primary ? "pressable" : "secondary"} block title={label}>
         <span className="text-truncate">{label}</span>
       </Button>
     </DrawerTrigger>

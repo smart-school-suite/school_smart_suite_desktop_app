@@ -54,7 +54,7 @@ function GenerateButton({ course, label, outline = false }) {
       showHeader={false}
       closeOnOutsideClick={false}
     >
-      <Button variant={outline ? "secondary" : "primary"} icon="lucide:sparkles">
+      <Button variant={outline ? "secondary" : "pressable"} icon="lucide:sparkles">
         {label}
       </Button>
     </DrawerTrigger>

@@ -83,9 +83,8 @@ feature-specific `*-btn` class; the styles live in the `.sss-btn` block of
 ```jsx
 import Button, { CloseButton } from "../../components/Buttons/Button";
 
-<Button onClick={save} loading={isPending}>Save</Button>          // primary
+<Button onClick={save} loading={isPending}>Save</Button>          // call to action
 <Button variant="secondary" onClick={handleClose}>Cancel</Button>  // white, bordered
-<Button variant="pressable" icon={Sparkles}>Generate</Button>       // raised 3D primary
 <Button variant="ghost" icon={ArrowLeft}>Back</Button>             // no surface
 <Button variant="link" size="sm">Show more</Button>                // inline text
 <Button variant="soft" icon={Plus}>Add day</Button>                // tinted
@@ -96,7 +95,7 @@ import Button, { CloseButton } from "../../components/Buttons/Button";
 
 | Prop | Values |
 | --- | --- |
-| `variant` | `primary` (default), `pressable`, `secondary`, `soft`, `ghost`, `link` |
+| `variant` | `pressable` (default), `primary`, `secondary`, `soft`, `ghost`, `link` |
 | `danger` | red version of the variant, for destructive actions |
 | `size` | `sm` 32px (cards, compact rows, table toolbars), `md` 36px (default, page toolbars, footers), `lg` 44px (auth forms, landing CTAs) |
 | `shape` | `rounded` (default), `pill`, `circle` (icon-only) |
@@ -115,9 +114,9 @@ import Button, { CloseButton } from "../../components/Buttons/Button";
 - Dialog / drawer triggers: put a `Button` inside `ModalButton` /
   `DrawerTrigger` rather than styling the trigger's `classname`, so the
   trigger is a real, focusable button.
-- `pressable` is the raised, tactile version of `primary`. Use it for one
-  standout call to action on a screen (Generate, Get started), not for every
-  primary action, and not in dialog footers next to flat buttons.
+- Every call to action uses the default `pressable` variant: a raised,
+  tactile button in the brand colour. `primary` is the same colour without
+  the 3D effect; it is kept as an opt-in and nothing uses it today.
 - Dark surfaces (`.dark-bg`) restyle the variants automatically.
 
 Not every `<button>` is a `Button`: selectable cards, chips and toggles
