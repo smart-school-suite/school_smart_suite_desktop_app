@@ -356,6 +356,7 @@ export function ActionComponent(props) {
             </div>
           </div>
         </DropDownMenuItem>
+        <HorizontalLine />
         {rowData.status == "active" ? (
           <DropDownMenuItem
             className={
