@@ -5,6 +5,7 @@ import TextDisplay from "../../components/TextComponents/TextDisplay";
 import { NotFoundError } from "../../components/errors/Error";
 import { useGetCourseDetails } from "../../hooks/course/useGetCourseDetails";
 import { formatDate } from "../../utils/functions";
+import Button from "../../components/Buttons/Button";
 function CourseDetails({ drawerData, handleClose }) {
   const { id: courseId } = drawerData;
   const {
@@ -199,12 +200,9 @@ function CourseDetails({ drawerData, handleClose }) {
                   thickness={0.5}
                 />
                 <div className="d-flex flex-row align-items-center justify-content-between py-3 px-2">
-                  <button
-                    className="border-none bg-none"
-                    onClick={() => handleClose()}
-                  >
+                  <Button variant="ghost" onClick={() => handleClose()}>
                     Cancel
-                  </button>
+                  </Button>
                 </div>
               </div>
             </div>

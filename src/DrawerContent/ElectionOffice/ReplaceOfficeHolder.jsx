@@ -5,11 +5,10 @@ import ParticipantIdentity from "../../components/Election/ParticipantIdentity";
 import PersonPicker from "../../components/Election/PersonPicker";
 import FormErrorBanner from "../../components/errors/FormErrorBanner";
 import { TextAreaInput } from "../../components/FormComponents/InputComponents";
-import { SingleSpinner } from "../../components/Spinners/Spinners";
 import { useReplaceOfficeHolder } from "../../hooks/electionOffice/useReplaceOfficeHolder";
 import { useFormError } from "../../hooks/form/useFormError";
 import { formatElectionDate } from "../../utils/election/electionDisplay";
-
+import Button from "../../components/Buttons/Button";
 /**
  * End a holder's tenure today and hand the remaining academic years to a replacement.
  * drawerData: { holder } (an office holder from the office endpoints)
@@ -91,10 +90,14 @@ export default function ReplaceOfficeHolder({ handleClose, drawerData }) {
         <div className="d-flex flex-column w-100">
           <HorizontalDashedLine dashed={false} color="#ccc" thickness={0.5} />
           <div className="d-flex flex-row align-items-center justify-content-between p-2">
-            <button type="button" className="border-none bg-none" onClick={() => handleClose?.()}>Cancel</button>
-            <button type="button" className="border-none rounded-3 primary-background text-white font-size-sm px-3 py-2" onClick={handleSubmit} disabled={isPending || remaining.length === 0}>
-              {isPending ? <SingleSpinner /> : "Replace Holder"}
-            </button>
+            <Button variant="ghost" onClick={() => handleClose?.()}>Cancel</Button>
+            <Button
+              onClick={handleSubmit}
+              disabled={remaining.length === 0}
+              loading={isPending}
+            >
+              Replace Holder
+            </Button>
           </div>
         </div>
       </div>

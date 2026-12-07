@@ -1,16 +1,7 @@
 import { Badge, BADGE_VARIANT } from "@/components/Renderer/badges";
 import toast from "react-hot-toast";
 import { useDispatch, useSelector } from "react-redux";
-import {
-  EmptyState,
-  IconButton,
-  Section,
-  Stats,
-  TextButton,
-  TimeSpan,
-  WizardFooter,
-  WizardStep,
-} from "../../../../../components/SemesterTimetable/ConstraintWizard/WizardPrimitives";
+import { EmptyState, Section, Stats, TimeSpan, WizardFooter, WizardStep } from "../../../../../components/SemesterTimetable/ConstraintWizard/WizardPrimitives";
 import ToastSuccess from "../../../../../components/Toast/ToastSuccess";
 import { removeRequestedFreePeriodSlot } from "../../../../../Slices/SemesterTimetable/semesterTimetableSlice";
 import {
@@ -21,6 +12,7 @@ import {
   toMinutes,
 } from "../../../../../utils/semesterTimetable/timeUtils";
 
+import Button from "../../../../../components/Buttons/Button";
 function ReviewStep({ handleClose, previousStep, goToStep }) {
   const dispatch = useDispatch();
   const rF = useSelector(
@@ -76,12 +68,13 @@ function ReviewStep({ handleClose, previousStep, goToStep }) {
       <Section
         label="By day"
         action={
-          <TextButton
+          <Button
+            variant="link"
             icon="lucide:pencil"
             onClick={() => goToStep("CONFIGURE_FREE_PERIOD")}
           >
             Edit times
-          </TextButton>
+          </Button>
         }
       >
         {days.length === 0 ? (
@@ -110,10 +103,11 @@ function ReviewStep({ handleClose, previousStep, goToStep }) {
                             start={slot.start_time?.value}
                             end={slot.end_time?.value}
                           />
-                          <IconButton
+                          <Button
+                            variant="ghost"
+                            size="sm"
+                            danger
                             icon="lucide:x"
-                            label="Remove free period"
-                            tone="danger"
                             onClick={() =>
                               dispatch(
                                 removeRequestedFreePeriodSlot({
@@ -122,6 +116,8 @@ function ReviewStep({ handleClose, previousStep, goToStep }) {
                                 }),
                               )
                             }
+                            aria-label="Remove free period"
+                            title="Remove free period"
                           />
                         </span>
                       ))

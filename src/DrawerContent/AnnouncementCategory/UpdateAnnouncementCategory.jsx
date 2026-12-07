@@ -1,4 +1,3 @@
-import { SingleSpinner } from "../../components/Spinners/Spinners";
 import { useEffect, useState } from "react";
 import {
   TextInput,
@@ -16,6 +15,7 @@ import { useUpdateAnnouncementCategory } from "../../hooks/announcement/useUpdat
 import FormErrorBanner from "../../components/errors/FormErrorBanner";
 import { useFormError } from "../../hooks/form/useFormError";
 import { RichTextEditor } from "../../components/FormComponents/RichTextEditor/RichTextEditor";
+import Button from "../../components/Buttons/Button";
 function UpdateAnnouncementCategory({ handleClose, drawerData }) {
   const { id: categoryId, name, description } = drawerData;
   const { mutate: updateCategory, isPending } =
@@ -109,19 +109,10 @@ function UpdateAnnouncementCategory({ handleClose, drawerData }) {
         <div className="d-flex flex-column w-100">
           <HorizontalDashedLine dashed={false} color="#ccc" thickness={0.5} />
           <div className="d-flex flex-row align-items-center justify-content-between p-2">
-            <button
-              className="border-none bg-none"
-              onClick={() => handleClose()}
-            >
+            <Button variant="ghost" onClick={() => handleClose()}>
               Cancel
-            </button>
-            <button
-              className="border-none rounded-3 primary-background text-white font-size-sm px-3 py-2"
-              onClick={() => handleUpdate()}
-              disabled={isPending}
-            >
-              {isPending ? <SingleSpinner /> : "Update Category"}
-            </button>
+            </Button>
+            <Button onClick={() => handleUpdate()} loading={isPending}>Update Category</Button>
           </div>
         </div>
       </div>

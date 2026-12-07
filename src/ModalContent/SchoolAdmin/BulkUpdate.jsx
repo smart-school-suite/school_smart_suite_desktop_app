@@ -1,11 +1,11 @@
 import { useState } from "react";
 import { Icon } from "@iconify/react";
-import { SingleSpinner } from "../../components/Spinners/Spinners";
 import { useBulkUpdateSchoolAdminMutation } from "../../Slices/Asynslices/updateSlice";
 import toast from "react-hot-toast";
 import ToastSuccess from "../../components/Toast/ToastSuccess";
 import FormErrorBanner from "../../components/errors/FormErrorBanner";
 import { useFormError } from "../../hooks/form/useFormError";
+import Button from "../../components/Buttons/Button";
 function BulkUpdate({ handleClose, data }) {
   const { formError, errorBannerRef, setClientError, clearFormError } =
     useFormError("Failed To Bulk Update");
@@ -117,12 +117,7 @@ function BulkUpdate({ handleClose, data }) {
           className="mb-2"
         />
         <div className="mt-2">
-          <button
-            className="rounded-3 p-2 text-white border-none primary-background font-size-sm w-100"
-            onClick={handleBulkUpdate}
-          >
-            {isUpdating ? <SingleSpinner /> : "Update All School Admin"}
-          </button>
+          <Button block onClick={handleBulkUpdate} loading={isUpdating}>Update All School Admin</Button>
         </div>
       </div>
     </>

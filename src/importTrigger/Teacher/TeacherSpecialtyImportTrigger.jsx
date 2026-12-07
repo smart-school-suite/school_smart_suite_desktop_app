@@ -10,6 +10,7 @@ import {
 } from "../../Slices/teacher/teacherSpecialtySlice";
 import { teacherSpecialtyImportColDefs } from "../../utils/table/colDefs/teachers/teacherSpecialtyImportColDefs";
 import { TEACHER_SPECIALTY_COLUMNS } from "../../utils/teacher/teacherSpecialtyColumns";
+import Button from "../../components/Buttons/Button";
 function TeacherSpecialtyImportTrigger() {
   return (
     <>
@@ -29,13 +30,10 @@ function TeacherSpecialtyImportTrigger() {
           module: { name: "Teacher Specialty" },
           importModuleColDefs: teacherSpecialtyImportColDefs,
         }}
-        style={{padding: "0.6rem", height:36}}
-        classname={
-          "border-none border rounded-3 font-size-sm d-flex flex-row align-items-center gap-2 white-bg"
-        }
       >
-        <span style={{ lineHeight: "16px" }}>Import</span>
-        <ArrowUpFromLine size={12} />
+        <Button variant="secondary" iconRight={ArrowUpFromLine}>
+          Import
+        </Button>
       </ModalButton>
     </>
   );

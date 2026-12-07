@@ -1,5 +1,4 @@
 import { useEffect, useState } from "react";
-import { SingleSpinner } from "../../components/Spinners/Spinners";
 import { Icon } from "@iconify/react";
 import { useUpdateTeacher } from "../../hooks/teacher/useUpdateTeacher";
 import {
@@ -18,6 +17,7 @@ import { NotFoundError } from "../../components/errors/Error";
 import { gender } from "../../data/data";
 import FormErrorBanner from "../../components/errors/FormErrorBanner";
 import { useFormError } from "../../hooks/form/useFormError";
+import Button from "../../components/Buttons/Button";
 function UpdateTeacher({ handleClose, rowData }) {
   const { id: teacherId } = rowData;
   const {
@@ -224,14 +224,15 @@ function UpdateTeacher({ handleClose, rowData }) {
               className="mb-2"
             />
             <div className="mt-2">
-              <button
-                className="border-none p-2 font-size-sm primary-background rounded-3 w-100 text-white"
+              <Button
+                block
                 onClick={() => {
                   handleTeacherUpdate();
                 }}
+                loading={isPending}
               >
-                {isPending ? <SingleSpinner /> : <>Update Teacher</>}
-              </button>
+                Update Teacher
+              </Button>
             </div>
           </>
         )}

@@ -1,8 +1,6 @@
-import { X } from "lucide-react";
 import { Fragment, useEffect, useMemo, useState } from "react";
 import HorizontalDashedLine from "../../../components/DashedLine/HorizonetalDashedLine";
 import RectangleSkeleton from "../../../components/SkeletonPageLoader/RectangularSkeleton";
-import { SingleSpinner } from "../../../components/Spinners/Spinners";
 import { NotFoundError } from "../../../components/errors/Error";
 import Check from "../../../components/input/Check";
 import SearchInput from "../../../components/input/search";
@@ -11,7 +9,7 @@ import { useUpdateSetting } from "../../../hooks/schoolBranchSetting/useUpdateSe
 import { isLastElement } from "../../../utils/functions";
 import FormErrorBanner from "../../../components/errors/FormErrorBanner";
 import { useFormError } from "../../../hooks/form/useFormError";
-
+import Button, { CloseButton } from "../../../components/Buttons/Button";
 function AllowedLetterGradeSetting({ handleClose = () => {}, drawerData }) {
   const {
     data: letterGrades,
@@ -155,21 +153,7 @@ function AllowedLetterGradeSetting({ handleClose = () => {}, drawerData }) {
       <div className="d-flex flex-column gap-3 pt-2 mb-2">
         <div className="d-flex flex-row align-items-center justify-content-between border-bottom pb-2 font-size-sm px-2">
           <span className="fw-medium">Allowed Letter Grades</span>
-          <button
-            type="button"
-            className="bg-none border-none border rounded-circle"
-            aria-label="Close drawer"
-            onClick={handleClose}
-            style={{
-              width: "2rem",
-              height: "2rem",
-              display: "grid",
-              placeItems: "center",
-              cursor: "pointer",
-            }}
-          >
-            <X size={16} />
-          </button>
+          <CloseButton aria-label="Close drawer" onClick={handleClose} />
         </div>
         <div className="px-2">
           <SearchInput
@@ -250,13 +234,9 @@ function AllowedLetterGradeSetting({ handleClose = () => {}, drawerData }) {
                       No grades found matching &quot;{debouncedSearchTerm}
                       &quot;.
                     </p>
-                    <button
-                      type="button"
-                      className="btn btn-link btn-sm text-decoration-none p-0"
-                      onClick={() => setSearchTerm("")}
-                    >
+                    <Button variant="link" onClick={() => setSearchTerm("")}>
                       Clear Search
-                    </button>
+                    </Button>
                   </div>
                 ) : (
                   <div className="d-flex flex-column align-items-center gap-2 text-center my-3">
@@ -317,21 +297,10 @@ function AllowedLetterGradeSetting({ handleClose = () => {}, drawerData }) {
         <div className="d-flex flex-column w-100">
           <HorizontalDashedLine dashed={false} color="#ccc" thickness={0.5} />
           <div className="d-flex flex-row align-items-center justify-content-between p-2">
-            <button
-              type="button"
-              className="border-none bg-none p-2"
-              onClick={handleClose}
-            >
+            <Button variant="ghost" onClick={handleClose}>
               Cancel
-            </button>
-            <button
-              type="button"
-              className="border-none rounded-3 bg-primary-500 text-white font-size-sm px-3 py-2"
-              onClick={handleSave}
-              disabled={isPending}
-            >
-              {isPending ? <SingleSpinner /> : "Save Changes"}
-            </button>
+            </Button>
+            <Button onClick={handleSave} loading={isPending}>Save Changes</Button>
           </div>
         </div>
       </div>

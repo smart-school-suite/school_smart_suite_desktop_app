@@ -1,4 +1,4 @@
-import EmptyState, { EmptyStateButton } from "../../components/errors/EmptyState";
+import EmptyState from "../../components/errors/EmptyState";
 import { serverErrorCopy } from "../../utils/election/electionDisplay";
 import {
   CircleCheck,
@@ -10,7 +10,7 @@ import {
 import HorizontalLine from "../../components/DashedLine/HorizontalLine";
 import { useNavigate } from "react-router-dom";
 import { participantTypeLabel } from "../../utils/election/electionDisplay";
-import { Check, X } from "lucide-react";
+import { Check } from "lucide-react";
 import React, {
   useCallback,
   useEffect,
@@ -38,6 +38,7 @@ import { electionApplicationColDef } from "../../utils/table/colDefs/election/el
 import TableToolbar from "../../components/TableFilters/TableToolbar";
 import { TableFilterLayout } from "../../components/TableFilters/TableFilterPanel";
 import { useTableFilters } from "../../components/TableFilters/useTableFilters";
+import Button from "../../components/Buttons/Button";
 function ElectionApplication() {
   const { data: applications, isLoading, error } = useGetElectionApplications();
   const dispatch = useDispatch();
@@ -101,7 +102,7 @@ function ElectionApplication() {
               title="No applications yet"
               description="Applications appear here once an election opens for applications and eligible participants apply for a position."
               actions={
-                <EmptyStateButton icon={Vote} onClick={() => navigate("/elections")}>Go to Elections</EmptyStateButton>
+                <Button icon={Vote} onClick={() => navigate("/elections")}>Go to Elections</Button>
               }
             />
           ) : (

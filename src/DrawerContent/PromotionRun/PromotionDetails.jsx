@@ -4,7 +4,7 @@ import RectangleSkeleton from "../../components/SkeletonPageLoader/RectangularSk
 import { NotFoundError } from "../../components/errors/Error";
 import { useGetPromotionRunDetails } from "../../hooks/promotionRun/useGetPromotionRunDetails";
 import { formatDate, formatNumber } from "../../utils/functions";
-
+import Button from "../../components/Buttons/Button";
 const count = (value) => formatNumber(Number(value ?? 0));
 const dateOr = (value, fallback) => (value ? formatDate(value) : fallback);
 const day = (value) =>
@@ -77,9 +77,9 @@ function PromotionDetails({ drawerData, handleClose }) {
               <div className="d-flex flex-column w-100">
                 <HorizontalDashedLine dashed={false} color="#ccc" thickness={0.5} />
                 <div className="d-flex flex-row align-items-center justify-content-between py-3 px-2">
-                  <button type="button" className="border-none bg-none" onClick={() => handleClose?.()}>
+                  <Button variant="ghost" onClick={() => handleClose?.()}>
                     Close
-                  </button>
+                  </Button>
                 </div>
               </div>
             </div>

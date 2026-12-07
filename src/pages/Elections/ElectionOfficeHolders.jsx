@@ -4,7 +4,7 @@ import { useMemo, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import DrawerTrigger from "../../components/drawer/DrawerTrigger";
 import OfficeHolderCard from "../../components/Election/OfficeHolderCard";
-import EmptyState, { EmptyStateButton } from "../../components/errors/EmptyState";
+import EmptyState from "../../components/errors/EmptyState";
 import SearchInput from "../../components/input/search";
 import RectangleSkeleton from "../../components/SkeletonPageLoader/RectangularSkeleton";
 import AppointOfficeHolder from "../../DrawerContent/ElectionOffice/AppointOfficeHolder";
@@ -16,6 +16,7 @@ import {
   serverErrorCopy,
 } from "../../utils/election/electionDisplay";
 
+import Button from "../../components/Buttons/Button";
 const MASCOT_HEIGHT = "7rem";
 
 const STATUS_TABS = [
@@ -101,11 +102,11 @@ export default function ElectionOfficeHolders() {
           actions={
             <>
               <AppointTrigger>
-                <EmptyStateButton icon={UserPlus}>Appoint Office Holder</EmptyStateButton>
+                <Button icon={UserPlus}>Appoint Office Holder</Button>
               </AppointTrigger>
-              <EmptyStateButton variant="secondary" icon={Award} onClick={() => navigate("/elections")}>
+              <Button variant="secondary" icon={Award} onClick={() => navigate("/elections")}>
                 Go to Elections
-              </EmptyStateButton>
+              </Button>
             </>
           }
         />
@@ -120,7 +121,7 @@ export default function ElectionOfficeHolders() {
           title={debouncedSearch ? "No matching office holders" : "Nobody in this list"}
           description={debouncedSearch ? `No office holder matches "${debouncedSearch}". Try a name, position or election.` : "Choose another tab to see other office holders."}
           actions={
-            <EmptyStateButton
+            <Button
               variant="secondary"
               onClick={() => {
                 setSearch("");
@@ -128,7 +129,7 @@ export default function ElectionOfficeHolders() {
               }}
             >
               Show everyone
-            </EmptyStateButton>
+            </Button>
           }
         />
       );
@@ -181,9 +182,9 @@ export default function ElectionOfficeHolders() {
             disabled={holders.length === 0}
           />
           <AppointTrigger>
-            <button type="button" className="border-none rounded-3 font-size-sm px-3 primary-background text-white text-nowrap d-flex flex-row align-items-center gap-1" style={{ padding: "0.38rem" }}>
+            <Button className="text-nowrap">
               <UserPlus size={14} /> Appoint
-            </button>
+            </Button>
           </AppointTrigger>
         </div>
       </div>

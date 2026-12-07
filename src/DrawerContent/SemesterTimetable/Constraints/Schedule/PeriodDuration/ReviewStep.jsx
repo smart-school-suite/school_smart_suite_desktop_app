@@ -1,19 +1,11 @@
 import { Badge, BADGE_VARIANT } from "@/components/Renderer/badges";
 import toast from "react-hot-toast";
 import { useSelector } from "react-redux";
-import {
-  DayList,
-  DayRow,
-  Section,
-  Stats,
-  TextButton,
-  WizardFooter,
-  WizardStep,
-} from "../../../../../components/SemesterTimetable/ConstraintWizard/WizardPrimitives";
+import { DayList, DayRow, Section, Stats, WizardFooter, WizardStep } from "../../../../../components/SemesterTimetable/ConstraintWizard/WizardPrimitives";
 import ToastSuccess from "../../../../../components/Toast/ToastSuccess";
 import { estimatePeriodsForDay } from "../../../../../utils/semesterTimetable/periodEstimates";
 import { resolveScheduleDays } from "../../../../../utils/semesterTimetable/timeUtils";
-
+import Button from "../../../../../components/Buttons/Button";
 function ReviewStep({ handleClose, previousStep, goToStep }) {
   const { hard_constraints: hardConstraints } = useSelector(
     (state) => state.semesterTimetable,
@@ -87,12 +79,13 @@ function ReviewStep({ handleClose, previousStep, goToStep }) {
       <Section
         label="Weekly grid"
         action={
-          <TextButton
+          <Button
+            variant="link"
             icon="lucide:pencil"
             onClick={() => goToStep("CUSTOM_DURATION_DAYS")}
           >
             Edit custom days
-          </TextButton>
+          </Button>
         }
       >
         <DayList>

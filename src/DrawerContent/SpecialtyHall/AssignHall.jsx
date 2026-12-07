@@ -3,7 +3,6 @@ import { Dot } from "lucide-react";
 import { Fragment, useCallback, useEffect, useMemo, useState } from "react";
 import HorizontalDashedLine from "../../components/DashedLine/HorizonetalDashedLine";
 import RectangleSkeleton from "../../components/SkeletonPageLoader/RectangularSkeleton";
-import { SingleSpinner } from "../../components/Spinners/Spinners";
 import { NotFoundError } from "../../components/errors/Error";
 import SearchInput from "../../components/input/search";
 import { useAssignSpecialtyHall } from "../../hooks/specialtyHall/useAssignSpecialtyHall";
@@ -11,7 +10,7 @@ import { useGetAssignableHalls } from "../../hooks/specialtyHall/useGetAssignabl
 import { SpecialtyIcon } from "../../icons/Icons";
 import FormErrorBanner from "../../components/errors/FormErrorBanner";
 import { useFormError } from "../../hooks/form/useFormError";
-
+import Button from "../../components/Buttons/Button";
 function AssignHall({ handleClose = () => {}, drawerData }) {
   const specialtyId = drawerData?.id;
 
@@ -224,13 +223,9 @@ function AssignHall({ handleClose = () => {}, drawerData }) {
                       Try checking for typos or searching by location or
                       capacity.
                     </p>
-                    <button
-                      type="button"
-                      className="btn btn-link btn-sm text-decoration-none p-0"
-                      onClick={() => setSearchTerm("")}
-                    >
+                    <Button variant="link" onClick={() => setSearchTerm("")}>
                       Clear Search
-                    </button>
+                    </Button>
                   </div>
                 ) : (
                   /* Case 2: Endpoint returned 0 halls */
@@ -337,21 +332,16 @@ function AssignHall({ handleClose = () => {}, drawerData }) {
         <div className="d-flex flex-column w-100">
           <HorizontalDashedLine dashed={false} color="#ccc" thickness={0.5} />
           <div className="d-flex flex-row align-items-center justify-content-between p-2">
-            <button
-              type="button"
-              className="border-none bg-none"
-              onClick={handleClose}
-            >
+            <Button variant="ghost" onClick={handleClose}>
               Cancel
-            </button>
-            <button
-              type="button"
-              className="border-none rounded-3 primary-background text-white font-size-sm px-3 py-2"
+            </Button>
+            <Button
               onClick={handleAssign}
-              disabled={isPending || selectedHallIds.size === 0}
+              disabled={selectedHallIds.size === 0}
+              loading={isPending}
             >
-              {isPending ? <SingleSpinner /> : "Assign Hall To Specialty"}
-            </button>
+              Assign Hall To Specialty
+            </Button>
           </div>
         </div>
       </div>

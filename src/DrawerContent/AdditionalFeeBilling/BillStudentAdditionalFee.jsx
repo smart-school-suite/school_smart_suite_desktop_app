@@ -2,7 +2,6 @@ import { useCreateStudentAdditionalFee } from "../../hooks/additionalFee/useCrea
 import { useRef, useState } from "react";
 import { useGetAdditionalFeeCategory } from "../../hooks/additionalFee/useGetAdditionalFeeCategories";
 import CustomDropdown from "../../components/Dropdowns/Dropdowns";
-import { SingleSpinner } from "../../components/Spinners/Spinners";
 import {
   InputGroup,
   TextAreaInput,
@@ -20,6 +19,7 @@ import FormErrorBanner from "../../components/errors/FormErrorBanner";
 import { useFormError } from "../../hooks/form/useFormError";
 import { useDefaultDueDate } from "../../hooks/additionalFee/useDefaultDueDate";
 import { formatScheduleDate } from "../../utils/feeSchedule/scheduleRules";
+import Button from "../../components/Buttons/Button";
 function BillStudentAdditionalFees({ handleClose, drawerData }) {
   const { id: studentId } = drawerData;
   const amountRef = useRef();
@@ -213,19 +213,10 @@ function BillStudentAdditionalFees({ handleClose, drawerData }) {
         <div className="d-flex flex-column w-100">
           <HorizontalDashedLine dashed={false} color="#ccc" thickness={0.5} />
           <div className="d-flex flex-row align-items-center justify-content-between p-2">
-            <button
-              className="border-none bg-none"
-              onClick={() => handleClose()}
-            >
+            <Button variant="ghost" onClick={() => handleClose()}>
               Cancel
-            </button>
-            <button
-              className="border-none rounded-3 primary-background text-white font-size-sm px-3 py-2"
-              onClick={() => handleSubmit()}
-              disabled={isPending}
-            >
-              {isPending ? <SingleSpinner /> : "Bill Student"}
-            </button>
+            </Button>
+            <Button onClick={() => handleSubmit()} loading={isPending}>Bill Student</Button>
           </div>
         </div>
       </div>

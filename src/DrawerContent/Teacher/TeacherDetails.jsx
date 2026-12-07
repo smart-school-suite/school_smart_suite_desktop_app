@@ -6,6 +6,7 @@ import CircularSkeleton from "../../components/SkeletonPageLoader/CircularSkelet
 import RectangleSkeleton from "../../components/SkeletonPageLoader/RectangularSkeleton";
 import { useGetTeacherDetails } from "../../hooks/teacher/useGetTeacherDetails";
 import { formatDate } from "../../utils/functions";
+import Button from "../../components/Buttons/Button";
 function TeacherDetails({ drawerData, handleClose }) {
   const { id: teacherId } = drawerData;
   const { data: details, isLoading, error } = useGetTeacherDetails(teacherId);
@@ -241,12 +242,9 @@ function TeacherDetails({ drawerData, handleClose }) {
         <div className="d-flex flex-column w-100">
           <HorizontalDashedLine dashed={false} color="#ccc" thickness={0.5} />
           <div className="d-flex flex-row align-items-center justify-content-between py-3 px-2">
-            <button
-              className="border-none bg-none"
-              onClick={() => handleClose()}
-            >
+            <Button variant="ghost" onClick={() => handleClose()}>
               Close
-            </button>
+            </Button>
           </div>
         </div>
       </div>

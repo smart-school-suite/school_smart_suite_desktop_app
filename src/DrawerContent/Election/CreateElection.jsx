@@ -5,7 +5,6 @@ import { useNavigate } from "react-router-dom";
 import HorizontalDashedLine from "../../components/DashedLine/HorizonetalDashedLine";
 import ParticipantAudiencePicker from "../../components/Election/ParticipantAudiencePicker";
 import FormErrorBanner from "../../components/errors/FormErrorBanner";
-import { SingleSpinner } from "../../components/Spinners/Spinners";
 import WizardStepBar from "../../components/Wizard/WizardStepBar";
 import { useCreateElection } from "../../hooks/election/useCreateElection";
 import { useFormError } from "../../hooks/form/useFormError";
@@ -23,6 +22,7 @@ import ElectionDetailsForm, {
   emptyElectionDetails,
 } from "./ElectionDetailsForm";
 
+import Button from "../../components/Buttons/Button";
 const STEPS = [
   { step: "details", label: "Details" },
   { step: "voters", label: "Voters" },
@@ -188,33 +188,19 @@ function CreateElection({ handleClose }) {
         <div className="d-flex flex-column w-100">
           <HorizontalDashedLine dashed={false} color="#ccc" thickness={0.5} />
           <div className="d-flex flex-row align-items-center justify-content-between p-2">
-            <button
-              type="button"
-              className="border-none bg-none"
+            <Button
+              variant="ghost"
               onClick={() => (stepIndex === 0 ? handleClose?.() : goTo(stepIndex - 1))}
               disabled={inTargeting}
             >
               {stepIndex === 0 ? "Cancel" : "Back"}
-            </button>
+            </Button>
             {step.step === "review" ? (
-              <button
-                type="button"
-                className="border-none rounded-3 primary-background text-white font-size-sm px-3 py-2"
-                onClick={handleCreate}
-                disabled={isPending}
-              >
-                {isPending ? <SingleSpinner /> : "Save Draft Election"}
-              </button>
+              <Button onClick={handleCreate} loading={isPending}>Save Draft Election</Button>
             ) : (
-              <button
-                type="button"
-                className="border-none rounded-3 primary-background text-white font-size-sm px-3 py-2"
-                onClick={handleNext}
-                disabled={inTargeting}
-                style={{ opacity: inTargeting ? 0.6 : 1 }}
-              >
+              <Button onClick={handleNext} disabled={inTargeting}>
                 Next
-              </button>
+              </Button>
             )}
           </div>
         </div>

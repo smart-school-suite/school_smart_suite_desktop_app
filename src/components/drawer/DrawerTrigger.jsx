@@ -33,7 +33,7 @@ export default function DrawerTrigger({
     <>
       <div>
         <div
-          className={`${className} pointer-cursor`}
+          className={[className, "pointer-cursor"].filter(Boolean).join(" ")}
           style={style}
           onClick={(e) => {
             e.stopPropagation();

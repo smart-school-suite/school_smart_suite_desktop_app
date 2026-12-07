@@ -12,7 +12,7 @@ import ChipRow from "../Card/ChipRow";
 import { ModalButton } from "../DataTableComponents/ActionComponent";
 import DrawerTrigger from "../drawer/DrawerTrigger";
 import ParticipantIdentity from "./ParticipantIdentity";
-
+import Button from "../Buttons/Button";
 const tenureProgress = (holder) => {
   if (!holder?.started_at || !holder?.expected_end_at) return 0;
   const start = parseISO(holder.started_at);
@@ -72,21 +72,19 @@ export default function OfficeHolderCard({ holder, readOnly = false }) {
         <div className="teacher-card__divider" />
         <div className="d-flex flex-row align-items-center gap-2">
           <ModalButton action={{ modalContent: ParticipantHistoryDialog }} rowData={historyData} size="md" classname="flex-grow-1">
-            <button type="button" className="teacher-card__details-btn d-flex flex-row align-items-center justify-content-center gap-1">
-              <History size={13} /> History
-            </button>
+            <Button variant="secondary" size="sm" shape="pill" block icon={History}>
+              History
+            </Button>
           </ModalButton>
           {!readOnly && occupying && (
             <>
               <DrawerTrigger title="Replace Office Holder" drawerChildren={ReplaceOfficeHolder} drawerData={{ holder }}>
-                <span className="teacher-card__details-btn d-flex flex-row align-items-center justify-content-center gap-1 px-2" title="Replace">
-                  <Repeat2 size={13} /> Replace
-                </span>
+                <Button variant="secondary" size="sm" shape="pill" icon={Repeat2}>
+                  Replace
+                </Button>
               </DrawerTrigger>
               <ModalButton action={{ modalContent: TerminateOfficeHolder }} rowData={holder}>
-                <span className="teacher-card__details-btn d-flex flex-row align-items-center justify-content-center px-2 text-red-500" title="End tenure" aria-label="End tenure">
-                  <UserX size={13} />
-                </span>
+                <Button variant="secondary" size="sm" shape="pill" danger icon={UserX} title="End tenure" aria-label="End tenure" />
               </ModalButton>
             </>
           )}

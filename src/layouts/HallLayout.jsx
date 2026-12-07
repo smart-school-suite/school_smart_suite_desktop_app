@@ -7,6 +7,7 @@ import JobPopOver from "../components/Popover/JobPopover";
 import CreateHall from "../DrawerContent/Hall/CreateHall";
 import { HallIcon } from "../icons/Icons";
 import { HALL_IMPORT_TRIGGER_MAP } from "../utils/maps/hall/hallImportMap";
+import Button from "../components/Buttons/Button";
 function HallLayout() {
   const darkMode = useSelector((state) => state.theme.darkMode);
   const navigate = useNavigate();
@@ -50,9 +51,9 @@ function HallLayout() {
                   placement="right"
                   drawerChildren={CreateHall}
                 >
-                  <button className="border-none border rounded-3 font-size-sm p-2 primary-background text-white text-capitalize" style={{ height: 36 }}>
+                  <Button className="text-capitalize">
                     <span>Create Hall</span>
-                  </button>
+                  </Button>
                 </DrawerTrigger>
               )}
             </div>

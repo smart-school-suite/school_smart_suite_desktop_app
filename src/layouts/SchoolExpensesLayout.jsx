@@ -4,11 +4,10 @@ import { useSelector } from "react-redux";
 import { motion } from "framer-motion";
 import JobPopOver from "../components/Popover/JobPopover";
 import { ModalButton } from "../components/DataTableComponents/ActionComponent";
-import { Icon } from "@iconify/react";
 import DrawerTrigger from "../components/drawer/DrawerTrigger";
 import CreateSchoolExpense from "../DrawerContent/SchoolExpenses/CreateSchoolExpense";
 import CreateExpenseCategory from "../DrawerContent/ExpenseCategory/CreateExpenseCategory";
-
+import Button from "../components/Buttons/Button";
 const CATEGORY_PATH = "/school-expense-category";
 function SchoolExpensesLayout() {
   const darkMode = useSelector((state) => state.theme.darkMode);
@@ -53,15 +52,10 @@ function SchoolExpensesLayout() {
             <div className="d-flex flex-row align-item-center gap-2">
               <JobPopOver category={"Hall"} />
               <ModalButton
-                classname={
-                  "border-none border rounded-3 font-size-sm p-2 d-flex flex-row align-items-center gap-1 white-bg"
-                }
-                style={{ height: 36 }}
               >
-                <span style={{ lineHeight: "16px" }}>Import</span>
-                <span>
-                  <Icon icon="tabler:arrow-down" width={14} height={14} />
-                </span>
+                <Button variant="secondary" iconRight="tabler:arrow-down">
+                  Import
+                </Button>
               </ModalButton>
               <DrawerTrigger
                 key={onCategories ? "category" : "expense"}
@@ -69,9 +63,9 @@ function SchoolExpensesLayout() {
                 placement="right"
                 drawerChildren={onCategories ? CreateExpenseCategory : CreateSchoolExpense}
               >
-                <button className="border-none border rounded-3 font-size-sm p-2 primary-background text-white text-capitalize" style={{ height: 36 }}>
+                <Button className="text-capitalize">
                   <span>{onCategories ? "Create Category" : "Create Expense"}</span>
-                </button>
+                </Button>
               </DrawerTrigger>
             </div>
           </div>

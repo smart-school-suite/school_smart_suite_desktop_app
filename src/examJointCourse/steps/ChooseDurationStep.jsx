@@ -1,12 +1,12 @@
 import { Icon } from "@iconify/react";
 import { AnimatePresence, motion } from "framer-motion";
 import { Check, Dot } from "lucide-react";
-import { Note, TextButton, WizardFooter, WizardStep } from "../../components/SemesterTimetable/ConstraintWizard/WizardPrimitives";
+import { Note, WizardFooter, WizardStep } from "../../components/SemesterTimetable/ConstraintWizard/WizardPrimitives";
 import { formatExamDate, MinutesInput, TimeRange } from "../../examTimetable/constraints/fields";
 import { isRange } from "../../utils/examTimetable/buildRequest";
 import { describeError } from "../../utils/jointCourseTimetable/recommendSlot";
 import { formatDuration } from "../../utils/semesterTimetable/timeUtils";
-
+import Button from "../../components/Buttons/Button";
 const DURATIONS = [60, 90, 120, 150, 180, 240];
 
 const selectedCard = (isSelected) =>
@@ -144,12 +144,22 @@ function ChooseDurationStep({ nextStep, drawerData }) {
                 })}
               </div>
               <div className="d-flex flex-row gap-3">
-                <TextButton icon="lucide:check-check" tone="muted" onClick={() => updateForm({ dates })}>
+                <Button
+                  variant="ghost"
+                  size="sm"
+                  icon="lucide:check-check"
+                  onClick={() => updateForm({ dates })}
+                >
                   All dates
-                </TextButton>
-                <TextButton icon="lucide:eraser" tone="muted" onClick={() => updateForm({ dates: [] })}>
+                </Button>
+                <Button
+                  variant="ghost"
+                  size="sm"
+                  icon="lucide:eraser"
+                  onClick={() => updateForm({ dates: [] })}
+                >
                   Clear
-                </TextButton>
+                </Button>
               </div>
             </>
           )}

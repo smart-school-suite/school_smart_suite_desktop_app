@@ -1,5 +1,4 @@
 import { Icon } from "@iconify/react";
-import { SingleSpinner } from "../../components/Spinners/Spinners";
 import { useState, useMemo, useEffect } from "react";
 import { useAddTeacherSpecialtyPreference } from "../../hooks/teacher/useAddTeacherSpecialtyPreference";
 import { useGetAvialableSpecialtyPreference } from "../../hooks/teacher/useGetAvailableSpecialtyPreference";
@@ -10,7 +9,7 @@ import { NotFoundError } from "../../components/errors/Error";
 import RectangleSkeleton from "../../components/SkeletonPageLoader/RectangularSkeleton";
 import FormErrorBanner from "../../components/errors/FormErrorBanner";
 import { useFormError } from "../../hooks/form/useFormError";
-
+import Button from "../../components/Buttons/Button";
 function ManageTeacherSpecialtyPreference({ rowData, handleClose }) {
   const darkMode = useSelector((state) => state.theme.darkMode);
   const [toggle, setToggle] = useState({
@@ -248,8 +247,9 @@ function AddablePreferences({ teacherId }) {
             onDismiss={clearFormError}
             className="mb-2"
           />
-          <button
-            className="border-none rounded-3 p-2 font-size-sm w-100 mt-4 primary-background text-white"
+          <Button
+            block
+            className="mt-4"
             onClick={() => {
               const formattedData = Array.from(selectedSpecialtyIds).map(
                 (specialtyId) => ({
@@ -261,10 +261,11 @@ function AddablePreferences({ teacherId }) {
               clearFormError();
               addPreference(formattedData, { onError: handleServerError });
             }}
-            disabled={isPending || selectedSpecialtyIds.size === 0}
+            disabled={selectedSpecialtyIds.size === 0}
+            loading={isPending}
           >
-            {isPending ? <SingleSpinner /> : "Add Preferences"}
-          </button>
+            Add Preferences
+          </Button>
         </>
       )}
     </>
@@ -444,8 +445,9 @@ function RemovablePreferences({ teacherId }) {
             onDismiss={clearFormError}
             className="mb-2"
           />
-          <button
-            className="border-none rounded-3 p-2 font-size-sm w-100 mt-4 primary-background text-white"
+          <Button
+            block
+            className="mt-4"
             onClick={() => {
               const formattedData = Array.from(selectedSpecialtyIds).map(
                 (preferenceId) => ({
@@ -457,10 +459,11 @@ function RemovablePreferences({ teacherId }) {
               clearFormError();
               removePreference(formattedData, { onError: handleServerError });
             }}
-            disabled={isPending || selectedSpecialtyIds.size === 0}
+            disabled={selectedSpecialtyIds.size === 0}
+            loading={isPending}
           >
-            {isPending ? <SingleSpinner /> : "Remove Preferences"}
-          </button>
+            Remove Preferences
+          </Button>
         </>
       )}
     </>

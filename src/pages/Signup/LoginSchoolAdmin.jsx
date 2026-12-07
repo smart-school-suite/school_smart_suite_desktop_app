@@ -8,9 +8,9 @@ import {
 } from "../../utils/validation";
 import { TextInput } from "../../components/FormComponents/InputComponents";
 import AuthHero from "../../components/Hero/AuthHero";
-import { SingleSpinner } from "../../components/Spinners/Spinners";
 import { useAuth } from "../../context/authContext";
 import { allFieldsValid } from "../../utils/functions";
+import Button from "../../components/Buttons/Button";
 function LoginSchoolAdmin() {
   const dispatch = useDispatch();
   const emailRef = useRef();
@@ -165,13 +165,7 @@ function LoginSchoolAdmin() {
                 </div>
 
                 <div className="d-flex flex-column gap-4">
-                  <button
-                    className="border-none primary-background text-white rounded-3  w-100"
-                    style={{ padding: "0.6rem" }}
-                    onClick={() => handleSubmit()}
-                  >
-                    {loading.login ? <SingleSpinner /> : "Login"}
-                  </button>
+                  <Button size="lg" block onClick={() => handleSubmit()} loading={loading.login}>Login</Button>
                   <div
                     className="d-flex flex-row align-items-center gap-2 pointer-cursor "
                     onClick={() => navigate("/register-school")}

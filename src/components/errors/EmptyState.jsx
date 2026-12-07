@@ -111,23 +111,3 @@ export default function EmptyState({
     </motion.div>
   );
 }
-
-// Buttons sized and styled for EmptyState actions.
-export function EmptyStateButton({ children, onClick, variant = "primary", icon: Icon }) {
-  const isPrimary = variant === "primary";
-  return (
-    <motion.button
-      type="button"
-      onClick={onClick}
-      whileHover={{ y: -1 }}
-      whileTap={{ scale: 0.97 }}
-      className={`border-none rounded-3 font-size-sm px-3 py-2 d-flex flex-row align-items-center gap-2 ${
-        isPrimary ? "primary-background text-white" : "border bg-white"
-      }`}
-      style={{ cursor: "pointer", color: isPrimary ? undefined : "#083049" }}
-    >
-      {Icon && <Icon size={15} />}
-      {children}
-    </motion.button>
-  );
-}

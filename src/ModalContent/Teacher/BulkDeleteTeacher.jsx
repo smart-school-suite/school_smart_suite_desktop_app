@@ -1,8 +1,7 @@
-import { CircleX } from "lucide-react";
-import { SingleSpinner } from "../../components/Spinners/Spinners";
 import FormErrorBanner from "../../components/errors/FormErrorBanner";
 import { useFormError } from "../../hooks/form/useFormError";
 import { useBulkDeleteTeacher } from "../../hooks/teacher/useBulkDeleteTeacher";
+import Button, { CloseButton } from "../../components/Buttons/Button";
 function BulkDeleteTeacher({ handleClose, rowData, resetAll }) {
   const { selectedTeachers } = rowData;
   const { mutate: bulkDeleteTeacher, isPending } = useBulkDeleteTeacher(
@@ -34,19 +33,7 @@ function BulkDeleteTeacher({ handleClose, rowData, resetAll }) {
                 Delete Teacher Account
               </span>
             </div>
-            <button
-              onClick={() => handleClose()}
-              className="border-none border rounded-circle bg-transparent p-0"
-              style={{
-                width: "2rem",
-                height: "2rem",
-                display: "grid",
-                placeItems: "center",
-                cursor: "pointer",
-              }}
-            >
-              <CircleX size={16} />
-            </button>
+            <CloseButton onClick={() => handleClose()} />
           </div>
         </div>
         <FormErrorBanner
@@ -65,20 +52,18 @@ function BulkDeleteTeacher({ handleClose, rowData, resetAll }) {
 
         <div className="mt-auto border-top p-2" style={{ height: "8dvh" }}>
           <div className="d-flex flex-row align-items-center justify-content-end gap-2 w-100">
-            <button
-              className="border-none px-3 py-2 border rounded-3 font-size-sm w-50 bg-none"
-              onClick={handleClose}
-            >
+            <Button variant="secondary" className="w-50" onClick={handleClose}>
               Cancel
-            </button>
-            <button
-              className="border-none px-3 py-2 rounded-3 font-size-sm primary-background text-white w-50"
+            </Button>
+            <Button
+              className="w-50"
               onClick={() => {
                 handleBulkDeleteTeacher();
               }}
+              loading={isPending}
             >
-              {isPending ? <SingleSpinner /> : "Yes, Delete All"}
-            </button>
+              Yes, Delete All
+            </Button>
           </div>
         </div>
       </div>

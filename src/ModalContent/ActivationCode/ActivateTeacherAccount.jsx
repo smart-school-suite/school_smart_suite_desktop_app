@@ -3,10 +3,10 @@ import { TextInput } from "../../components/FormComponents/InputComponents";
 import { useRef, useState } from "react";
 import { allFieldsValid } from "../../utils/functions";
 import { activationCodeSchema } from "../../utils/validation";
-import { SingleSpinner } from "../../components/Spinners/Spinners";
 import { useActivateTeacherAccount } from "../../hooks/activationCode/useActivateTeacherAccount";
 import FormErrorBanner from "../../components/errors/FormErrorBanner";
 import { useFormError } from "../../hooks/form/useFormError";
+import Button from "../../components/Buttons/Button";
 function ActivateTeacherAccount({ rowData, handleClose }) {
   const codeRef = useRef();
   const { mutate: activateAccount, isPending } =
@@ -85,14 +85,15 @@ function ActivateTeacherAccount({ rowData, handleClose }) {
         />
         <div>
           <div className="d-flex flex-row align-items-center justify-content-end gap-2 w-100">
-            <button
-              className="border-none px-3 py-2 rounded-3 font-size-sm primary-background text-white w-100"
+            <Button
+              block
               onClick={() => {
                 handleActivateAccount();
               }}
+              loading={isPending}
             >
-              {isPending ? <SingleSpinner /> : "Activate Account"}
-            </button>
+              Activate Account
+            </Button>
           </div>
         </div>
       </div>

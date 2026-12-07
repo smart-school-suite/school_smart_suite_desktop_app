@@ -9,9 +9,8 @@ import {
   FloatingOverlay,
 } from "@floating-ui/react";
 import { motion, AnimatePresence } from "framer-motion";
-import { X } from "lucide-react";
 import ErrorBoundary from "../errors/ErrorBoundary";
-
+import { CloseButton } from "../Buttons/Button";
 const slideVariants = {
   right: {
     initial: { x: "100%" },
@@ -166,20 +165,7 @@ export const Drawer = ({
                 {showHeader && (
                   <div className="d-flex flex-row align-items-center justify-content-between border-bottom p-2 font-size-sm">
                     <span className="fw-medium">{title}</span>
-                    <button
-                      onClick={onClose}
-                      className="bg-none border-none border rounded-circle"
-                      aria-label="Close drawer"
-                      style={{
-                        width: "2rem",
-                        height: "2rem",
-                        display: "grid",
-                        placeItems: "center",
-                        cursor: "pointer",
-                      }}
-                    >
-                      <X size={16} />
-                    </button>
+                    <CloseButton onClick={onClose} aria-label="Close drawer" />
                   </div>
                 )}
 

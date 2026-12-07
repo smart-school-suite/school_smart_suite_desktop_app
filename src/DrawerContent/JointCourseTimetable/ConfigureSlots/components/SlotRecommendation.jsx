@@ -1,7 +1,7 @@
 import { Icon } from "@iconify/react";
 import { AnimatePresence, motion } from "framer-motion";
 import { TimeSpan } from "../../../../components/SemesterTimetable/ConstraintWizard/WizardPrimitives";
-
+import Button from "../../../../components/Buttons/Button";
 const reveal = {
   initial: { height: 0, opacity: 0 },
   animate: { height: "auto", opacity: 1 },
@@ -34,12 +34,12 @@ function SlotRecommendation({ entry, onAccept, onRecalculate, onDismiss, onSelec
           height={16}
         />
         <span className="flex-grow-1">{entry.message}</span>
-        <button type="button" className="cw-text-btn" onClick={onRecalculate}>
+        <Button variant="link" onClick={onRecalculate}>
           Try again
-        </button>
-        <button type="button" className="cw-text-btn cw-text-btn--muted" onClick={onDismiss}>
+        </Button>
+        <Button variant="ghost" size="sm" onClick={onDismiss}>
           Dismiss
-        </button>
+        </Button>
       </div>
     );
   }
@@ -88,24 +88,24 @@ function SlotRecommendation({ entry, onAccept, onRecalculate, onDismiss, onSelec
       </AnimatePresence>
 
       <div className="jcs-rec__actions">
-        <button type="button" className="cw-btn cw-btn--primary jcs-btn-sm" onClick={onAccept}>
+        <Button size="sm" onClick={onAccept}>
           <Icon icon="lucide:check" width={14} height={14} />
           <span>Use this slot</span>
-        </button>
+        </Button>
         {alternatives > 0 && (
-          <button type="button" className="cw-text-btn" onClick={onToggleAlternatives}>
+          <Button variant="link" onClick={onToggleAlternatives}>
             {entry.showAlternatives
               ? "Hide alternatives"
               : `View ${alternatives} alternative${alternatives === 1 ? "" : "s"}`}
-          </button>
+          </Button>
         )}
-        <button type="button" className="cw-text-btn" onClick={onRecalculate}>
+        <Button variant="link" onClick={onRecalculate}>
           <Icon icon="lucide:refresh-cw" width={14} height={14} />
           <span>Recalculate</span>
-        </button>
-        <button type="button" className="cw-text-btn cw-text-btn--muted ms-auto" onClick={onDismiss}>
+        </Button>
+        <Button variant="ghost" size="sm" className="ms-auto" onClick={onDismiss}>
           Dismiss
-        </button>
+        </Button>
       </div>
     </div>
   );

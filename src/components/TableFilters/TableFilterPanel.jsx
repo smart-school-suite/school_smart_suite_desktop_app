@@ -16,6 +16,7 @@ import {
   isConditionComplete,
   operatorFor,
 } from "./filterEngine";
+import Button from "../Buttons/Button";
 import "./tableFilters.css";
 
 const PANEL_WIDTH = 320;
@@ -51,14 +52,7 @@ function TableFilterPanel({ filters }) {
       <header className="tf-panel__head p-2 text-iron-600">
         <div className="d-flex flex-row align-items-center justify-content-between w-100">
           <span>General Filter</span>
-          <button
-            type="button"
-            className="tf-icon-btn"
-            onClick={() => filters.togglePanel(false)}
-            aria-label="Close filters"
-          >
-            <X size={16} strokeWidth={1.75} />
-          </button>
+          <Button variant="ghost" size="sm" icon={X} onClick={() => filters.togglePanel(false)} aria-label="Close filters" />
         </div>
       </header>
 
@@ -102,16 +96,15 @@ function TableFilterPanel({ filters }) {
                   <span className="tf-condition__join">
                     {index === 0 ? "Where" : logic === "or" ? "Or" : "And"}
                   </span>
-                  <button
-                    type="button"
-                    className="tf-icon-btn tf-icon-btn--sm"
+                  <Button
+                    variant="ghost"
+                    size="sm"
+                    icon={X}
                     onClick={() =>
                       dispatch(removeCondition({ tableKey, id: condition.id }))
                     }
                     aria-label="Remove condition"
-                  >
-                    <X size={14} strokeWidth={1.75} />
-                  </button>
+                  />
                 </div>
                 <div className="tf-condition__fields">
                   <select
@@ -184,14 +177,9 @@ function TableFilterPanel({ filters }) {
           })}
         </ol>
 
-        <button
-          type="button"
-          className="tf-btn tf-btn--dashed"
-          onClick={() => dispatch(addCondition({ tableKey }))}
-        >
-          <Plus size={14} strokeWidth={2} />
-          <span>Add condition</span>
-        </button>
+        <Button variant="secondary" size="sm" block icon={Plus} onClick={() => dispatch(addCondition({ tableKey }))}>
+          Add condition
+        </Button>
 
         {incomplete.length > 0 && (
           <p className="tf-hint">
@@ -208,24 +196,23 @@ function TableFilterPanel({ filters }) {
           {preview.total} rows
         </span>
         <div className="d-flex gap-2">
-          <button
-            type="button"
-            className="tf-btn tf-btn--ghost"
+          <Button
+            variant="ghost"
+            size="sm"
             onClick={() => dispatch(clearConditions({ tableKey }))}
             disabled={!conditions.some((c) => c.field) && !state.applied.length}
           >
             Clear
-          </button>
-          <button
-            type="button"
-            className="tf-btn tf-btn--primary"
+          </Button>
+          <Button
+            size="sm"
             disabled={!dirty}
             onClick={() =>
               dispatch(applyConditions({ tableKey, conditions: complete }))
             }
           >
             Apply
-          </button>
+          </Button>
         </div>
       </footer>
     </aside>

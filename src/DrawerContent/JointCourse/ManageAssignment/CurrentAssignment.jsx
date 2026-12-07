@@ -1,6 +1,7 @@
 import { Icon } from "@iconify/react";
 import "../../../styles/jointCourseAssignment.css";
 import TeacherAvatar from "./TeacherAvatar";
+import Button from "../../../components/Buttons/Button";
 function CurrentAssignment({ teacher, onChange, onAssign, justUpdatedId }) {
   if (!teacher) {
     return (
@@ -28,16 +29,9 @@ function CurrentAssignment({ teacher, onChange, onAssign, justUpdatedId }) {
           </p>
         </div>
 
-        <button
-          type="button"
-          className="d-flex align-items-center 
-          justify-content-center gap-2 rounded-3
-           bg-primary-500 text-white border-none
-            px-3 py-2 font-size-sm  fw-medium shadow-sm mt-1"
-          onClick={onAssign}
-        >
-          <span>Assign Teacher</span>
-        </button>
+        <Button className="mt-1" onClick={onAssign}>
+          Assign Teacher
+        </Button>
       </div>
     );
   }
@@ -55,17 +49,10 @@ function CurrentAssignment({ teacher, onChange, onAssign, justUpdatedId }) {
                 </span>
               </div>
             </div>
-            <button
-              type="button"
-              className="w-100 border-none border 
-              rounded-pill p-2  bg-none 
-              d-flex flex-row align-items-center gap-2
-                justify-content-center"
-              onClick={onChange}
-            >
+            <Button shape="pill" variant="secondary" block onClick={onChange}>
               <Icon icon="lucide:repeat-2" width={16} height={16} />
               <span>Change Teacher</span>
-            </button>
+            </Button>
           </div>
         </div>
     </div>

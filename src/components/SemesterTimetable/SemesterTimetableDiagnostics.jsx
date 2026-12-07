@@ -4,7 +4,7 @@ import { useSelector } from "react-redux";
 import { useGetSemesterTimetableDiagnostics } from "../../hooks/semesterTimetable/useGetTimetableDiagnostics";
 import { Icon } from "@iconify/react";
 import { useGetParsedDiagnostics } from "../../hooks/semesterTimetable/useGetParsedDiagnostics";
-
+import Button from "../Buttons/Button";
 function DiagnosticWrapper() {
   return (
     <>
@@ -105,9 +105,9 @@ function DiagnosticComponent() {
                   <span>12 Blockers</span>
                 </div>
                 <div>
-                  <button className="w-100 rounded-pill p-2 font-size-sm border-none">
+                  <Button variant="secondary" shape="pill" block>
                     Learn More
-                  </button>
+                  </Button>
                 </div>
               </div>
               <div className="d-flex flex-column font-size-sm gap-2 card p-2 rounded-3 border-none shadow-sm">
@@ -141,29 +141,18 @@ function DiagnosticComponent() {
                   <span>12 Blockers</span>
                 </div>
                 <div>
-                  <button className="w-100 rounded-pill p-2 font-size-sm border-none">
+                  <Button variant="secondary" shape="pill" block>
                     Learn More
-                  </button>
+                  </Button>
                 </div>
               </div>
             </div>
           </div>
           <div className="mt-auto">
             <div>
-              <button
-                className="border-none
-               p-2 text-white primary-background
-                font-size-sm outline-none px-3 w-100 rounded-pill
-                d-flex flex-row align-items-center gap-2 justify-content-center
-                "
-              >
-                <div>
-                  Fix All And Regenerate
-                  <span style={{ lineHeight: 0 }}>
-                    <Icon icon="oui:generate" width="16" height="16" />
-                  </span>
-                </div>
-              </button>
+              <Button shape="pill" block iconRight={<Icon icon="oui:generate" width="16" height="16" />}>
+                Fix All And Regenerate
+              </Button>
             </div>
           </div>
         </>

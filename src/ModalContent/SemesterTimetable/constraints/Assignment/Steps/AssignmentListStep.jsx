@@ -17,6 +17,7 @@ import { TimeRangeInput } from "../../../../../components/FormComponents/InputCo
 import { timeRangeSchema } from "../../../../../utils/validation";
 import CustomDropdown from "../../../../../components/Dropdowns/Dropdowns";
 import { useGetTeachersSemesterId } from "../../../../../hooks/semesterTimetableHelper/useGetTeachersSemesterId";
+import Button from "../../../../../components/Buttons/Button";
 function AssignmentListStep({
   handleClose,
   nextStep,
@@ -148,8 +149,8 @@ function AssignmentListStep({
             <>
               <div className="d-flex flex-column gap-4">
                 <div className="d-flex flex-row justify-content-end gap-2">
-                  <button
-                    className="d-flex flex-row font-size-sm gap-1 align-items-center border transparent-bg px-3 py-2 rounded-pill"
+                  <Button shape="pill"
+                    variant="secondary"
                     onClick={() => {
                       dispatch(
                         addRequestedAssigmentSlot({
@@ -160,9 +161,9 @@ function AssignmentListStep({
                   >
                     <Icon icon="material-symbols:add" width="16" height="16" />
                     <span>Add Requested Assignment</span>
-                  </button>
-                  <button
-                    className="d-flex flex-row font-size-sm gap-1 align-items-center border transparent-bg px-3 py-2 rounded-pill"
+                  </Button>
+                  <Button shape="pill"
+                    variant="secondary"
                     onClick={() => {
                       dispatch(
                         removeAllRequestedAssignmentSlotsByDay({
@@ -173,7 +174,7 @@ function AssignmentListStep({
                   >
                     <Icon icon="mynaui:trash" width="16" height="16" />
                     <span>Remove All</span>
-                  </button>
+                  </Button>
                 </div>
                 <div
                   className="scroll-bar-sm px-1 height-auto overflow-x-hidden overflow-y-scroll overflow-y-auto d-flex flex-column gap-2"
@@ -202,8 +203,7 @@ function AssignmentListStep({
                     Add Requested Assignment for {day} by clicking the time
                     slots below.
                   </p>
-                  <button
-                    className="d-flex flex-row gap-1 align-items-center border-none primary-background text-white px-3 py-2 rounded-pill"
+                  <Button shape="pill"
                     onClick={() => {
                       dispatch(
                         addRequestedAssigmentSlot({
@@ -214,7 +214,7 @@ function AssignmentListStep({
                   >
                     <Icon icon="material-symbols:add" width="16" height="16" />
                     <span>Add Requested Assignment</span>
-                  </button>
+                  </Button>
                 </div>
               </div>
             </>
@@ -222,23 +222,17 @@ function AssignmentListStep({
         </div>
         <div className="w-100 d-flex flex-row align-items-center justify-content-between">
           <div className="d-flex flex-column gap-1">
-            <button
-              className="font-size-sm d-flex flex-row border-none gap-2 bg-transparent px-0"
-              onClick={previousStep}
-            >
+            <Button variant="ghost" onClick={previousStep}>
               <span>
                 <Icon icon="material-symbols:arrow-back-rounded" />
               </span>
               <span>Back</span>
-            </button>
+            </Button>
           </div>
           <div>
-            <button
-              className="font-size-sm p-2 rounded-2 border-none primary-background text-white px-3"
-              onClick={nextStep}
-            >
+            <Button onClick={nextStep}>
               Review Weekly Schedule
-            </button>
+            </Button>
           </div>
         </div>
       </div>
@@ -279,8 +273,11 @@ function SelectTeacherStep({
             <span>
               Step {currentStep} of {fullStep} completed
             </span>
-            <button
-              className="border-none transparent-bg d-flex flex-row align-items-center justify-content-center"
+            <Button
+              variant="ghost"
+              icon={<Icon icon="material-symbols:cancel-outline-rounded" width={20} height={20} />}
+              aria-label="Remove"
+              title="Remove"
               onClick={() => {
                 dispatch(
                   removeRequestedAssignmentSlot({
@@ -289,13 +286,7 @@ function SelectTeacherStep({
                   }),
                 );
               }}
-            >
-              <Icon
-                icon="material-symbols:cancel-outline-rounded"
-                width={20}
-                height={20}
-              />
-            </button>
+            />
           </div>
         </div>
         <div className="d-flex flex-column gap-2">
@@ -367,8 +358,11 @@ function SelectCourseStep({
             <span>
               Step {currentStep} of {fullStep} completed
             </span>
-            <button
-              className="border-none transparent-bg d-flex flex-row align-items-center justify-content-center"
+            <Button
+              variant="ghost"
+              icon={<Icon icon="material-symbols:cancel-outline-rounded" width={20} height={20} />}
+              aria-label="Remove"
+              title="Remove"
               onClick={() => {
                 dispatch(
                   removeRequestedAssignmentSlot({
@@ -377,13 +371,7 @@ function SelectCourseStep({
                   }),
                 );
               }}
-            >
-              <Icon
-                icon="material-symbols:cancel-outline-rounded"
-                width={20}
-                height={20}
-              />
-            </button>
+            />
           </div>
         </div>
         <div className="d-flex flex-column gap-2">
@@ -554,8 +542,11 @@ function SelectTimeStep({
             <span>
               Step {currentStep} of {fullStep} completed
             </span>
-            <button
-              className="border-none transparent-bg d-flex flex-row align-items-center justify-content-center"
+            <Button
+              variant="ghost"
+              icon={<Icon icon="material-symbols:cancel-outline-rounded" width={20} height={20} />}
+              aria-label="Remove"
+              title="Remove"
               onClick={() => {
                 dispatch(
                   removeRequestedAssignmentSlot({
@@ -564,13 +555,7 @@ function SelectTimeStep({
                   }),
                 );
               }}
-            >
-              <Icon
-                icon="material-symbols:cancel-outline-rounded"
-                width={20}
-                height={20}
-              />
-            </button>
+            />
           </div>
         </div>
         <div className="d-flex flex-column gap-4">
@@ -578,21 +563,21 @@ function SelectTimeStep({
           <div className="d-flex flex-column gap-2">
             <div className="d-flex flex-row align-items-center justify-content-between">
               <span>Recommended Slots</span>
-              <button className="d-flex flex-row align-items-center gap-2 font-size-sm border-none border rounded-pill px-2 py-1 bg-transparent">
+              <Button shape="pill" variant="secondary" size="sm">
                 <span>Duration</span>
                 <span style={{ lineHeight: 0 }}>
                   <Icon icon="line-md:chevron-down" />
                 </span>
-              </button>
+              </Button>
             </div>
             <div className="d-flex flex-row flex-wrap gap-2">
               {[...Array(7)].map((_, index) => (
                 <Fragment key={index}>
-                  <button className="border-none border transparent-bg rounded-pill d-flex flex-row align-items-center gap-2 p-2">
+                  <Button shape="pill" variant="secondary">
                     <span>08:00 PM</span>
                     <span>-</span>
                     <span>09:00 PM</span>
-                  </button>
+                  </Button>
                 </Fragment>
               ))}
             </div>
@@ -696,8 +681,11 @@ function SelectHallStep({
             <span>
               Step {currentStep} of {fullStep} completed
             </span>
-            <button
-              className="border-none transparent-bg d-flex flex-row align-items-center justify-content-center"
+            <Button
+              variant="ghost"
+              icon={<Icon icon="material-symbols:cancel-outline-rounded" width={20} height={20} />}
+              aria-label="Remove"
+              title="Remove"
               onClick={() => {
                 dispatch(
                   removeRequestedAssignmentSlot({
@@ -706,13 +694,7 @@ function SelectHallStep({
                   }),
                 );
               }}
-            >
-              <Icon
-                icon="material-symbols:cancel-outline-rounded"
-                width={20}
-                height={20}
-              />
-            </button>
+            />
           </div>
         </div>
         <div className="d-flex flex-column gap-2">
@@ -843,8 +825,11 @@ function ReviewStep({
             <span>
               Step {currentStep} of {fullStep} completed
             </span>
-            <button
-              className="border-none transparent-bg d-flex flex-row align-items-center justify-content-center"
+            <Button
+              variant="ghost"
+              icon={<Icon icon="material-symbols:cancel-outline-rounded" width={20} height={20} />}
+              aria-label="Remove"
+              title="Remove"
               onClick={() => {
                 dispatch(
                   removeRequestedAssignmentSlot({
@@ -853,13 +838,7 @@ function ReviewStep({
                   }),
                 );
               }}
-            >
-              <Icon
-                icon="material-symbols:cancel-outline-rounded"
-                width={20}
-                height={20}
-              />
-            </button>
+            />
           </div>
         </div>
         

@@ -1,6 +1,7 @@
 import { useReverseResitFeeTransactionMutation } from "../../Slices/Asynslices/deleteSlice";
 import { SingleSpinner } from "../../components/Spinners";
 import { useState } from "react";
+import Button from "../../components/Buttons/Button";
 function ReverseTransaction({ row_id:transactionId, handleClose }){
       const [feedback, setFeedback] = useState({
         message: "",
@@ -44,20 +45,17 @@ function ReverseTransaction({ row_id:transactionId, handleClose }){
             data from our servers.s
           </div>
           <div className="mt-4 d-flex justify-content-end gap-2">
-            <button
-              className="border-none px-3 py-2 text-primary rounded-3 font-size-sm"
+            <Button
+              variant="soft"
               onClick={() => {
                 handleClose();
               }}
             >
               Cancel
-            </button>
-            <button
-              className="border-none px-3 py-2 rounded-3 font-size-sm primary-background text-white"
-              onClick={handleReverseTransaction}
-            >
+            </Button>
+            <Button onClick={handleReverseTransaction}>
               Reverse Transaction
-            </button>
+            </Button>
           </div>
         </div>
       ) : (
@@ -72,19 +70,13 @@ function ReverseTransaction({ row_id:transactionId, handleClose }){
             </div>
           )}
           <div className="mt-4 d-flex justify-content-end gap-2">
-            <button
-              className="border-none px-3 py-2 text-primary rounded-3 font-size-sm"
-              onClick={handleClose}
-            >
+            <Button variant="soft" onClick={handleClose}>
               Close
-            </button>
+            </Button>
             {feedback.type === "error" && (
-              <button
-                className="border-none px-3 py-2 rounded-3 font-size-sm primary-background text-white"
-                onClick={handleReverseTransaction}
-              >
+              <Button onClick={handleReverseTransaction}>
                 Try Again
-              </button>
+              </Button>
             )}
           </div>
         </div>

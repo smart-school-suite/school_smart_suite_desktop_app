@@ -1,5 +1,4 @@
 import { useBulkPayStudentResit } from "../../hooks/studentResit/useBulkPayResit";
-import { SingleSpinner } from "../../components/Spinners/Spinners";
 import { useRef, useState } from "react";
 import { useSelector } from "react-redux";
 import { InputGroup } from "../../components/FormComponents/InputComponents";
@@ -10,6 +9,7 @@ import { allFieldsValid } from "../../utils/functions";
 import HorizontalDashedLine from "../../components/DashedLine/HorizonetalDashedLine";
 import FormErrorBanner from "../../components/errors/FormErrorBanner";
 import { useFormError } from "../../hooks/form/useFormError";
+import Button from "../../components/Buttons/Button";
 function BulkPayResitFee({ handleClose, drawerData }) {
   const { selectedResitFees, resetAll  } = drawerData;
   console.log(drawerData);
@@ -129,19 +129,10 @@ function BulkPayResitFee({ handleClose, drawerData }) {
         <div className="d-flex flex-column w-100">
           <HorizontalDashedLine dashed={false} color="#ccc" thickness={0.5} />
           <div className="d-flex flex-row align-items-center justify-content-between p-2">
-            <button
-              className="border-none bg-none"
-              onClick={() => handleClose()}
-            >
+            <Button variant="ghost" onClick={() => handleClose()}>
               Cancel
-            </button>
-            <button
-              className="border-none rounded-3 primary-background text-white font-size-sm px-3 py-2"
-              onClick={() => handleSubmit()}
-              disabled={isPending}
-            >
-              {isPending ? <SingleSpinner /> : "Pay Resit"}
-            </button>
+            </Button>
+            <Button onClick={() => handleSubmit()} loading={isPending}>Pay Resit</Button>
           </div>
         </div>
       </div>

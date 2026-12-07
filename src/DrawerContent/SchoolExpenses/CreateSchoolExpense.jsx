@@ -2,8 +2,6 @@ import { useRef, useState } from "react";
 import CustomDropdown from "../../components/Dropdowns/Dropdowns";
 import { useGetExpensesCategories } from "../../hooks/expenseCategory/useGetExpensesCategories";
 import { useCreateSchoolExpense } from "../../hooks/schoolExpenses/useCreateSchoolExpenses";
-import { Icon } from "@iconify/react";
-import { SingleSpinner } from "../../components/Spinners/Spinners";
 import { useSelector } from "react-redux";
 import {
   DateInput,
@@ -19,6 +17,7 @@ import HorizontalDashedLine from "../../components/DashedLine/HorizonetalDashedL
 import FormErrorBanner from "../../components/errors/FormErrorBanner";
 import { useFormError } from "../../hooks/form/useFormError";
 import { RichTextEditor } from "../../components/FormComponents/RichTextEditor/RichTextEditor";
+import Button from "../../components/Buttons/Button";
 function CreateSchoolExpense({ handleClose }) {
   const dateRef = useRef();
   const amountRef = useRef();
@@ -189,19 +188,10 @@ function CreateSchoolExpense({ handleClose }) {
         <div className="d-flex flex-column w-100">
           <HorizontalDashedLine dashed={false} color="#ccc" thickness={0.5} />
           <div className="d-flex flex-row align-items-center justify-content-between p-2">
-            <button
-              className="border-none bg-none"
-              onClick={() => handleClose()}
-            >
+            <Button variant="ghost" onClick={() => handleClose()}>
               Cancel
-            </button>
-            <button
-              className="border-none rounded-3 primary-background text-white font-size-sm px-3 py-2"
-              onClick={() => handleSubmit()}
-              disabled={isPending}
-            >
-              {isPending ? <SingleSpinner /> : "Create Expense"}
-            </button>
+            </Button>
+            <Button onClick={() => handleSubmit()} loading={isPending}>Create Expense</Button>
           </div>
         </div>
       </div>

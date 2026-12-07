@@ -7,6 +7,7 @@ import { ProgressBar } from "react-bootstrap";
 import SearchInput from "../../components/input/search";
 import { formatNumber, isLastElement } from "../../utils/functions";
 import { Fragment } from "react";
+import Button from "../../components/Buttons/Button";
 function EngagementStats({ drawerData, handleClose }) {
   const { id: announcementId } = drawerData;
   const {
@@ -340,12 +341,9 @@ function EngagementStats({ drawerData, handleClose }) {
                 thickness={0.5}
               />
               <div className="d-flex flex-row align-items-center justify-content-between p-2">
-                <button
-                  className="border-none rounded-3 bg-none font-size-sm px-3 py-2"
-                  onClick={() => handleClose()}
-                >
+                <Button variant="ghost" onClick={() => handleClose()}>
                   Cancel
-                </button>
+                </Button>
               </div>
             </div>
           </div>

@@ -14,6 +14,7 @@ import UpdateBranchPostalCode from "../../ModalContent/SchoolBranch/UpdateBranch
 import UpdateSchoolBranchState from "../../ModalContent/SchoolBranch/UpdateBranchState";
 import UpdateSchoolBranchWebsite from "../../ModalContent/SchoolBranch/UpdateBranchWebsite";
 import { SettingsDivider } from "../../components/Settings/SettingsSection";
+import Button from "../../components/Buttons/Button";
 function SchoolBranch() {
   const darkMode = useSelector((state) => state.theme.darkMode);
   const { data: schoolBranch, isLoading, error } = useGetSchoolBranchDetails();
@@ -287,9 +288,9 @@ function SchoolBranch() {
                     </span>
                   </div>
                   <div>
-                    <button className="border-none rounded-3 bg-danger text-white p-2 font-size-sm">
+                    <Button danger>
                       Delete Branch
-                    </button>
+                    </Button>
                   </div>
                 </div>
                 <SettingsDivider tone="danger" />
@@ -302,9 +303,9 @@ function SchoolBranch() {
                     </span>
                   </div>
                   <div>
-                    <button className="border-none rounded-3 bg-danger text-white p-2 font-size-sm">
+                    <Button danger>
                       Suspend School Branch
-                    </button>
+                    </Button>
                   </div>
                 </div>
               </div>

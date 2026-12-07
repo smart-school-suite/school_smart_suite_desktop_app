@@ -1,4 +1,4 @@
-import EmptyState, { EmptyStateButton } from "../../components/errors/EmptyState";
+import EmptyState from "../../components/errors/EmptyState";
 import { serverErrorCopy } from "../../utils/election/electionDisplay";
 import {
   CircleOff,
@@ -31,6 +31,7 @@ import { electionCandidateColDefs } from "../../utils/table/colDefs/election/ele
 import TableToolbar from "../../components/TableFilters/TableToolbar";
 import { TableFilterLayout } from "../../components/TableFilters/TableFilterPanel";
 import { useTableFilters } from "../../components/TableFilters/useTableFilters";
+import Button from "../../components/Buttons/Button";
 function ElectionCandidate() {
   const { data: candidates, isLoading, error } = useGetElectionCandidates();
   const dispatch = useDispatch();
@@ -88,7 +89,7 @@ function ElectionCandidate() {
               title="No candidates yet"
               description="Applicants become candidates when their application is approved. Review applications from the workspace of each election."
               actions={
-                <EmptyStateButton icon={Vote} onClick={() => navigate("/elections")}>Go to Elections</EmptyStateButton>
+                <Button icon={Vote} onClick={() => navigate("/elections")}>Go to Elections</Button>
               }
             />
           ) : (

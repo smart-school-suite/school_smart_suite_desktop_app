@@ -1,6 +1,7 @@
 import { useDeleteResitFeeTransactionMutation } from "../../Slices/Asynslices/deleteSlice";
 import { useState } from "react";
 import { SingleSpinner } from "../../components/Spinners";
+import Button from "../../components/Buttons/Button";
 function DeleteTransaction({ row_id: transactionId, handleClose }) {
   const [feedback, setFeedback] = useState({
     message: "",
@@ -38,20 +39,17 @@ function DeleteTransaction({ row_id: transactionId, handleClose }) {
             account and remove this account data from our servers.
           </p>
           <div className="mt-4 d-flex justify-content-end gap-2">
-            <button
-              className="border-none px-3 py-2 text-primary rounded-3 font-size-sm"
+            <Button
+              variant="soft"
               onClick={() => {
                 handleClose();
               }}
             >
               Cancel
-            </button>
-            <button
-              className="border-none px-3 py-2 rounded-3 font-size-sm primary-background text-white"
-              onClick={handleDeleteTuitionFeeTransaction}
-            >
+            </Button>
+            <Button onClick={handleDeleteTuitionFeeTransaction}>
               Continue
-            </button>
+            </Button>
           </div>
         </div>
       ) : (
@@ -66,19 +64,13 @@ function DeleteTransaction({ row_id: transactionId, handleClose }) {
             </div>
           )}
           <div className="mt-4 d-flex justify-content-end gap-2">
-            <button
-              className="border-none px-3 py-2 text-primary rounded-3 font-size-sm"
-              onClick={handleClose}
-            >
+            <Button variant="soft" onClick={handleClose}>
               Close
-            </button>
+            </Button>
             {feedback.type === "error" && (
-              <button
-                className="border-none px-3 py-2 rounded-3 font-size-sm primary-background text-white"
-                onClick={handleDeleteTuitionFeeTransaction}
-              >
+              <Button onClick={handleDeleteTuitionFeeTransaction}>
                 Try Again
-              </button>
+              </Button>
             )}
           </div>
         </div>

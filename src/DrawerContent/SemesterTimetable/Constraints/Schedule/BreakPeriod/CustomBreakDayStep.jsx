@@ -1,15 +1,7 @@
 import { useDispatch, useSelector } from "react-redux";
 import { timeRangeSchema } from "../../../../../utils/validation";
 import { TimeRangeInput } from "../../../../../components/FormComponents/InputComponents";
-import {
-  DayPicker,
-  IconButton,
-  Section,
-  TimeField,
-  TimeSpan,
-  WizardFooter,
-  WizardStep,
-} from "../../../../../components/SemesterTimetable/ConstraintWizard/WizardPrimitives";
+import { DayPicker, Section, TimeField, TimeSpan, WizardFooter, WizardStep } from "../../../../../components/SemesterTimetable/ConstraintWizard/WizardPrimitives";
 import {
   addCustomBreakDays,
   removeCustomBreakDays,
@@ -23,6 +15,7 @@ import {
   sortDays,
 } from "../../../../../utils/semesterTimetable/timeUtils";
 
+import Button from "../../../../../components/Buttons/Button";
 function CustomBreakDayStep({ nextStep, previousStep }) {
   const dispatch = useDispatch();
   const breakPeriod = useSelector(
@@ -108,13 +101,16 @@ function CustomBreakDayStep({ nextStep, previousStep }) {
                     emptyLabel="Time not set"
                   />
                 </span>
-                <IconButton
+                <Button
+                  variant="ghost"
+                  size="sm"
+                  danger
                   icon="lucide:x"
-                  label={`Remove ${dayLabel(customBreak.day)}`}
-                  tone="danger"
                   onClick={() =>
                     dispatch(removeCustomBreakDays({ day: customBreak.day }))
                   }
+                  aria-label={`Remove ${dayLabel(customBreak.day)}`}
+                  title={`Remove ${dayLabel(customBreak.day)}`}
                 />
               </div>
               <TimeField>

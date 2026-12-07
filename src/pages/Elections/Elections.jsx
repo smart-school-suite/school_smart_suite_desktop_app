@@ -3,7 +3,7 @@ import { useMemo, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import DrawerTrigger from "../../components/drawer/DrawerTrigger";
 import ElectionCard from "../../components/Election/ElectionCard";
-import EmptyState, { EmptyStateButton } from "../../components/errors/EmptyState";
+import EmptyState from "../../components/errors/EmptyState";
 import SearchInput from "../../components/input/search";
 import RectangleSkeleton from "../../components/SkeletonPageLoader/RectangularSkeleton";
 import CreateElection from "../../DrawerContent/Election/CreateElection";
@@ -17,6 +17,7 @@ import {
   STATUS_FILTERS,
 } from "../../utils/election/electionDisplay";
 
+import Button from "../../components/Buttons/Button";
 const MASCOT_HEIGHT = "7rem";
 
 function CreateElectionTrigger({ children }) {
@@ -92,7 +93,7 @@ function Elections() {
           description="Create your first election: pick an election type, set the application and voting dates, then choose who can vote and who can apply."
           actions={
             <CreateElectionTrigger>
-              <EmptyStateButton icon={Plus}>Create Election</EmptyStateButton>
+              <Button icon={Plus}>Create Election</Button>
             </CreateElectionTrigger>
           }
         />
@@ -105,9 +106,9 @@ function Elections() {
           description="Elections are based on an election type such as Student Union Government, with the positions people can stand for."
           hint="Create a type, add its positions, then come back to create the election."
           actions={
-            <EmptyStateButton icon={Settings2} onClick={() => navigate("/election-type")}>
+            <Button icon={Settings2} onClick={() => navigate("/election-type")}>
               Go to Election Types
-            </EmptyStateButton>
+            </Button>
           }
         />
       );
@@ -125,7 +126,7 @@ function Elections() {
               : "There are no elections with this status yet."
           }
           actions={
-            <EmptyStateButton
+            <Button
               variant="secondary"
               onClick={() => {
                 setSearch("");
@@ -133,7 +134,7 @@ function Elections() {
               }}
             >
               Show all elections
-            </EmptyStateButton>
+            </Button>
           }
         />
       );

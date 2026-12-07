@@ -12,7 +12,8 @@ small variation; add a prop to the shared component rather than copying it.
 
 | Need | Use |
 | --- | --- |
-| Empty, error or "nothing selected" fallback | `components/errors/EmptyState` (+ `EmptyStateButton`) |
+| Any button or button-looking link (see §3a) | `components/Buttons/Button` (+ `CloseButton` for dialog headers) |
+| Empty, error or "nothing selected" fallback | `components/errors/EmptyState` (actions are `Button`s) |
 | Search field | `components/input/search` (`SearchInput`) |
 | Loading placeholder | `components/SkeletonPageLoader/RectangularSkeleton` |
 | Drawer | `components/drawer/DrawerTrigger` |
@@ -71,6 +72,57 @@ will ever use can live in that page's file.
   `src/styles/global.css` (e.g. `.teacher-card*`). Keep this rare.
 - Use the colour variables (`--primary-color-*`, `--iron-*`), not hex codes.
 - Keep inline `style` for one-off values only (a width, a min-height).
+
+## 3a. Buttons
+
+`components/Buttons/Button` is the only button. Never style a `<button>`
+with utility classes (`primary-background text-white px-3 py-2 …`) or add a
+feature-specific `*-btn` class; the styles live in the `.sss-btn` block of
+`global.css`.
+
+```jsx
+import Button, { CloseButton } from "../../components/Buttons/Button";
+
+<Button onClick={save} loading={isPending}>Save</Button>          // call to action
+<Button variant="secondary" onClick={handleClose}>Cancel</Button>  // white, bordered
+<Button variant="ghost" icon={ArrowLeft}>Back</Button>             // no surface
+<Button variant="link" size="sm">Show more</Button>                // inline text
+<Button variant="soft" icon={Plus}>Add day</Button>                // tinted
+<Button danger onClick={remove}>Delete</Button>                    // red, any variant
+<Button variant="ghost" size="sm" icon={Trash2} aria-label="Remove" />  // icon-only
+<CloseButton onClick={handleClose} />                              // dialog header
+```
+
+| Prop | Values |
+| --- | --- |
+| `variant` | `pressable` (default), `primary`, `secondary`, `soft`, `ghost`, `link` |
+| `danger` | red version of the variant, for destructive actions |
+| `size` | `sm` 32px (cards, compact rows, table toolbars), `md` 36px (default, page toolbars, footers), `lg` 44px (auth forms, landing CTAs) |
+| `shape` | `rounded` (default), `pill`, `circle` (icon-only) |
+| `icon` / `iconRight` | a Lucide component (`Plus`), an Iconify name (`"lucide:plus"`) or an element |
+| `loading` | spinner in place of the label, same width, disabled while pending. Use it instead of `{isPending ? <SingleSpinner /> : "Save"}` |
+| `disabled` | the disabled look is built in; don't add `opacity-50` or inline opacity |
+| `block` | full width |
+| `href` | renders an `<a>` that looks like a button |
+
+- `type` defaults to `"button"`; pass `type="submit"` inside a `<form>`.
+- With no children the button is icon-only: give it an `aria-label`.
+- `className` is for layout only (`w-50`, `ms-auto`, `mt-2`, `flex-shrink-0`).
+  If a usage needs a different look, add a variant to `Button`.
+- Dialog footers: `<Button variant="secondary" className="w-50">Cancel</Button>`
+  next to `<Button className="w-50" loading={isPending}>Confirm</Button>`.
+- Dialog / drawer triggers: put a `Button` inside `ModalButton` /
+  `DrawerTrigger` rather than styling the trigger's `classname`, so the
+  trigger is a real, focusable button.
+- Every call to action uses the default `pressable` variant: a raised,
+  tactile button in the brand colour. `primary` is the same colour without
+  the 3D effect; it is kept as an opt-in and nothing uses it today.
+- Dark surfaces (`.dark-bg`) restyle the variants automatically.
+
+Not every `<button>` is a `Button`: selectable cards, chips and toggles
+(`aria-pressed`), tabs, segmented controls (`role="radio"`), accordion
+headers, menu rows and editor toolbars stay native `<button>`s with their own
+component styles.
 
 ## 4. Layout, height and scrolling
 

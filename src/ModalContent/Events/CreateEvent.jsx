@@ -1,10 +1,9 @@
-import { CircleX, Save, X } from "lucide-react";
+import { Save, X } from "lucide-react";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { formatDistanceToNow, parseISO } from "date-fns";
 import { EventWizardStepBar } from "../../DrawerContent/SchoolEvent/CreateSchoolEvent/EventWizardSteps";
 import { useDispatch, useSelector } from "react-redux";
 import { ModalButton } from "../../components/DataTableComponents/ActionComponent";
-import { SingleSpinner } from "../../components/Spinners/Spinners";
 import FormErrorBanner from "../../components/errors/FormErrorBanner";
 import { useFormError } from "../../hooks/form/useFormError";
 import { useCreateSchoolEvent } from "../../hooks/schoolEvent/useCreateSchoolEvent";
@@ -15,6 +14,7 @@ import {
   toImageOrderPayload,
 } from "../../components/FormComponents/MultiImageUploader";
 
+import Button, { CloseButton } from "../../components/Buttons/Button";
 /**
  * Shared pieces of the create / edit-draft school event drawer
  * (DrawerContent/SchoolEvent/CreateSchoolEvent).
@@ -228,29 +228,25 @@ export function EventWizardHeader({
         <div className="d-flex flex-row align-items-center gap-2 flex-shrink-0">
           <AnimatePresence initial={false}>
             {isDirty && (
-              <motion.button
+              <motion.div
                 key="save-draft"
-                type="button"
-                onClick={handleSaveDraft}
-                disabled={isBusy}
                 initial={reduceMotion ? { opacity: 0 } : { opacity: 0, x: 8 }}
                 animate={{ opacity: 1, x: 0 }}
                 exit={reduceMotion ? { opacity: 0 } : { opacity: 0, x: 8 }}
-                whileHover={{ scale: 1.03 }}
-                whileTap={{ scale: 0.97 }}
                 transition={{ duration: 0.18 }}
-                className="border-none border rounded-pill bg-none d-flex flex-row align-items-center gap-1 px-3"
-                style={{ height: "2rem", cursor: isBusy ? "default" : "pointer" }}
               >
-                {isSaving ? (
-                  <SingleSpinner />
-                ) : (
-                  <>
-                    <Save size={14} />
-                    <span>Save draft</span>
-                  </>
-                )}
-              </motion.button>
+                <Button
+                  variant="secondary"
+                  size="sm"
+                  shape="pill"
+                  icon={Save}
+                  onClick={handleSaveDraft}
+                  disabled={isBusy}
+                  loading={isSaving}
+                >
+                  Save draft
+                </Button>
+              </motion.div>
             )}
           </AnimatePresence>
           {isDirty ? (
@@ -330,18 +326,18 @@ export function EventWizardCancel({
       closeOnOutsideClick={false}
       closeOnEscape={false}
     >
-      <button className="border-none bg-none">{label}</button>
+      <Button variant="ghost">{label}</Button>
     </ModalButton>
   ) : (
-    <button
-      className="border-none bg-none"
+    <Button
+      variant="ghost"
       onClick={() => {
         handleClose();
         dispatch(resetCreateEvent());
       }}
     >
       {label}
-    </button>
+    </Button>
   );
 }
 
@@ -400,20 +396,7 @@ function EventDiscardWarning({ handleClose, rowData }) {
                 Dont Loose Progress
               </span>
             </div>
-            <button
-              onClick={() => handleClose()}
-              disabled={isPending}
-              className="border-none border rounded-circle bg-transparent p-0"
-              style={{
-                width: "2rem",
-                height: "2rem",
-                display: "grid",
-                placeItems: "center",
-                cursor: "pointer",
-              }}
-            >
-              <CircleX size={16} />
-            </button>
+            <CloseButton onClick={() => handleClose()} disabled={isPending} />
           </div>
         </div>
         <FormErrorBanner
@@ -432,24 +415,25 @@ function EventDiscardWarning({ handleClose, rowData }) {
         </div>
         <div className="mt-auto border-top p-2" style={{ height: "8dvh" }}>
           <div className="d-flex flex-row align-items-center justify-content-end gap-2 w-100">
-            <button
-              className="border-none px-3 py-2 border rounded-3 font-size-sm w-50 bg-none"
+            <Button
+              variant="secondary"
+              className="w-50"
               onClick={() => {
                 handleDiscard();
               }}
               disabled={isPending}
             >
               Discard
-            </button>
-            <button
-              className="border-none px-3 py-2 rounded-3 font-size-sm primary-background text-white w-50"
+            </Button>
+            <Button
+              className="w-50"
               onClick={() => {
                 handleSaveToDraft();
               }}
-              disabled={isPending}
+              loading={isPending}
             >
-              {isPending ? <SingleSpinner /> : "Yes, Save to draft"}
-            </button>
+              Yes, Save to draft
+            </Button>
           </div>
         </div>
       </div>

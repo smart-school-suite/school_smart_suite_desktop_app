@@ -1,16 +1,14 @@
 import { useRef, useState } from "react";
 import { usePayResit } from "../../hooks/studentResit/usePayResit";
-import { SingleSpinner } from "../../components/Spinners/Spinners";
-import { Icon } from "@iconify/react";
 import { useSelector } from "react-redux";
 import { InputGroup } from "../../components/FormComponents/InputComponents";
 import { numberSchema } from "../../utils/validation";
 import CustomDropdown from "../../components/Dropdowns/Dropdowns";
 import { paymentMethods } from "../../data/data";
 import { allFieldsValid } from "../../utils/functions";
-import { CircleX } from "lucide-react";
 import FormErrorBanner from "../../components/errors/FormErrorBanner";
 import { useFormError } from "../../hooks/form/useFormError";
+import Button, { CloseButton } from "../../components/Buttons/Button";
 function PayStudentResitFee({ rowData, handleClose }) {
   const { id: resitFeeId, resit_fee: amount } = rowData;
   const amountRef = useRef();
@@ -70,19 +68,7 @@ function PayStudentResitFee({ rowData, handleClose }) {
                 Make Resit Fee Payment
               </span>
             </div>
-            <button
-              onClick={() => handleClose()}
-              className="border-none border rounded-circle bg-transparent p-0"
-              style={{
-                width: "2rem",
-                height: "2rem",
-                display: "grid",
-                placeItems: "center",
-                cursor: "pointer",
-              }}
-            >
-              <CircleX size={16} />
-            </button>
+            <CloseButton onClick={() => handleClose()} />
           </div>
         </div>
         <FormErrorBanner
@@ -143,13 +129,7 @@ function PayStudentResitFee({ rowData, handleClose }) {
           </div>
         </div>
         <div className="mt-3 d-flex gap-2 px-2 mb-3">
-          <button
-            className="border-none px-3 py-2 rounded-3 font-size-sm w-100 primary-background text-white"
-            onClick={handleSubmit}
-            disabled={isPending}
-          >
-            {isPending ? <SingleSpinner /> : "Make Payment"}
-          </button>
+          <Button block onClick={handleSubmit} loading={isPending}>Make Payment</Button>
         </div>
       </div>
     </>

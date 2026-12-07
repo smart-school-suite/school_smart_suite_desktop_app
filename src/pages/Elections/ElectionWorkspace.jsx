@@ -2,7 +2,7 @@ import { Badge, BADGE_CONTEXT } from "@/components/Renderer/badges";
 import { motion } from "framer-motion";
 import { ArrowLeft } from "lucide-react";
 import { useNavigate, useParams, useSearchParams } from "react-router-dom";
-import EmptyState, { EmptyStateButton } from "../../components/errors/EmptyState";
+import EmptyState from "../../components/errors/EmptyState";
 import RectangleSkeleton from "../../components/SkeletonPageLoader/RectangularSkeleton";
 import { useGetElectionDetails } from "../../hooks/election/useGetElectionDetail";
 import {
@@ -13,7 +13,7 @@ import CandidatesTab from "./workspace/CandidatesTab";
 import OverviewTab from "./workspace/OverviewTab";
 import ParticipantsTab from "./workspace/ParticipantsTab";
 import ResultsTab from "./workspace/ResultsTab";
-
+import Button from "../../components/Buttons/Button";
 const LOCKED = ["voting_open", "voting_closed", "completed", "cancelled"];
 
 const TABS = [
@@ -64,9 +64,9 @@ function ElectionWorkspace() {
         mascotHeight="7rem"
         {...copy}
         actions={
-          <EmptyStateButton icon={ArrowLeft} onClick={() => navigate("/elections")}>
+          <Button icon={ArrowLeft} onClick={() => navigate("/elections")}>
             Back to elections
-          </EmptyStateButton>
+          </Button>
         }
       />
     );
@@ -82,16 +82,15 @@ function ElectionWorkspace() {
       <div className="page-head">
         <div className="d-flex flex-row align-items-center justify-content-between gap-3">
           <div className="d-flex flex-row align-items-center gap-2" style={{ minWidth: 0 }}>
-            <button
-              type="button"
-              className="border rounded-2 bg-white p-0 d-grid flex-shrink-0 text-iron-600"
-              style={{ width: "1.75rem", height: "1.75rem", placeItems: "center" }}
+            <Button
+              variant="secondary"
+              size="sm"
+              className="flex-shrink-0"
+              icon={ArrowLeft}
               onClick={() => navigate("/elections")}
               aria-label="Back to all elections"
               title="All elections"
-            >
-              <ArrowLeft size={14} />
-            </button>
+            />
             <span className="fw-semibold font-size-sm text-truncate" title={title}>{title}</span>
             <Badge status={election?.status} context={BADGE_CONTEXT.ELECTION} />
             <span className="text-iron-400 font-size-xs text-truncate d-none d-lg-inline">

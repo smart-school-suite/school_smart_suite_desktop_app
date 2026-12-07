@@ -33,6 +33,7 @@ import { Drawer } from "../../components/drawer/Drawer";
 import DrawerTrigger from "../../components/drawer/DrawerTrigger";
 import { useGetCourses } from "../../hooks/course/useGetCourses";
 import { courseColDefs } from "../../utils/table/colDefs/course/courseColDefs";
+import Button from "../../components/Buttons/Button";
 function Courses() {
   const tableWrapperRef = useRef(null);
   const { data: courses, isLoading, error } = useGetCourses();
@@ -97,9 +98,9 @@ function Courses() {
                   drawerChildren={CreateCourse}
                   size="md"
                 >
-                  <button className="border-none border rounded-3 font-size-sm px-3 py-2 primary-background text-white text-capitalize">
+                  <Button className="text-capitalize">
                     <span>Create Course</span>
-                  </button>
+                  </Button>
                 </DrawerTrigger>
               </div>
             </div>
@@ -129,9 +130,9 @@ function Courses() {
                   drawerChildren={CreateCourse}
                   size="md"
                 >
-                  <button className="border-none border rounded-3 font-size-sm px-3 py-2 primary-background text-white text-capitalize">
+                  <Button className="text-capitalize">
                     <span>Create Course</span>
-                  </button>
+                  </Button>
                 </DrawerTrigger>
               </div>
             </div>

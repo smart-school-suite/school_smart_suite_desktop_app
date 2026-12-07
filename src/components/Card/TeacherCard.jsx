@@ -3,7 +3,7 @@ import TeacherQuickView from "../../ModalContent/Teacher/TeacherQuickView";
 import { ModalButton } from "../DataTableComponents/ActionComponent";
 import ChipRow from "./ChipRow";
 import TeacherAvatar from "./TeacherAvatar";
-
+import Button from "../Buttons/Button";
 const unique = (values) => [...new Set(values.filter(Boolean))];
 
 // The details dialog renders inside the card's React tree, so its clicks and
@@ -113,9 +113,9 @@ export default function TeacherCard({
                 rowData={teacher}
                 classname="w-100"
               >
-                <button type="button" className="teacher-card__details-btn">
+                <Button variant="secondary" size="sm" shape="pill" block>
                   View details
-                </button>
+                </Button>
               </ModalButton>
             </div>
           )}

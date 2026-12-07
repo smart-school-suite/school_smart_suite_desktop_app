@@ -10,7 +10,7 @@ import { EventIcon } from "../../icons/Icons";
 import { eventImageUrl } from "./CreateSchoolEvent/EventContent";
 import ImageCarousel from "../../components/image/ImageCarousel";
 import RichTextContent from "../../components/TextComponents/RichTextContent";
-
+import Button from "../../components/Buttons/Button";
 // Show the time as it was entered (the API's wall-clock time), not shifted to
 // the viewer's timezone: drop any timezone suffix before parsing.
 const formatDateTime = (value, pattern = "MMM d, yyyy h:mm a") => {
@@ -184,12 +184,9 @@ function SchoolEventDetails({ handleClose, drawerData }) {
         <div className="d-flex flex-column w-100">
           <HorizontalDashedLine dashed={false} color="#ccc" thickness={0.5} />
           <div className="d-flex flex-row align-items-center justify-content-between p-2">
-            <button
-              className="border-none rounded-3 primary-background text-white font-size-sm px-3 py-2"
-              onClick={() => handleClose()}
-            >
+            <Button onClick={() => handleClose()}>
               Close
-            </button>
+            </Button>
           </div>
         </div>
       </div>

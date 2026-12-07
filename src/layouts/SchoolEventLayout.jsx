@@ -7,7 +7,7 @@ import JobPopOver from "../components/Popover/JobPopover";
 import CreateEventWizzard from "../DrawerContent/SchoolEvent/CreateSchoolEvent/CreateEventWizzard";
 import { EventIcon } from "../icons/Icons";
 import { useGetSchoolEventSummary } from "../hooks/schoolEvent/useGetSchoolEvents";
-
+import Button from "../components/Buttons/Button";
 function SchoolEventLayout() {
   const darkMode = useSelector((state) => state.theme.darkMode);
   const navigate = useNavigate();
@@ -50,17 +50,12 @@ function SchoolEventLayout() {
             </div>
             <div className="d-flex flex-row align-item-center gap-2">
               <JobPopOver category={"Hall"} />
-              <button
-                className={
-                  "border-none border rounded-3 font-size-sm p-2 d-flex flex-row align-items-center gap-1 white-bg"
-                }
-                style={{ height: 36 }}
-              >
+              <Button variant="secondary">
                 <span style={{ lineHeight: "16px" }}>Import</span>
                 <span>
                   <Icon icon="tabler:arrow-down" width={14} height={14} />
                 </span>
-              </button>
+              </Button>
               <DrawerTrigger
                 title="Create School Event"
                 placement="right"
@@ -69,9 +64,9 @@ function SchoolEventLayout() {
                 closeOnEscape={false}
                 showHeader={false}
               >
-                <button className="border-none border rounded-3 font-size-sm p-2 primary-background text-white text-capitalize" style={{ height: 36 }}>
+                <Button className="text-capitalize">
                   <span>Create Event</span>
-                </button>
+                </Button>
               </DrawerTrigger>
             </div>
           </div>

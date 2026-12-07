@@ -8,7 +8,7 @@ import { setOperationalPeriodField } from "../../../../../../Slices/SemesterTime
 import NumberFlow from "@number-flow/react";
 import toast from "react-hot-toast";
 import ToastSuccess from "../../../../../../components/Toast/ToastSuccess";
-
+import Button from "../../../../../../components/Buttons/Button";
 function FinalReviewStep({
   handleClose,
   nextStep,
@@ -100,8 +100,11 @@ function FinalReviewStep({
                 <div className="card font-size-sm rounded-4 p-2 d-flex flex-column gap-2 text-capitalize">
                   <div className="d-flex flex-row align-items-center justify-content-between">
                     <span className="fw-semibold">{items}</span>
-                    <button
-                      className="d-flex flex-row align-items-center gap-2 px-3 py-2 border-none rounded-3 transparent-bg"
+                    <Button
+                      variant="ghost"
+                      icon={<Icon icon="material-symbols:cancel-outline-rounded" width={20} height={20} />}
+                      aria-label="Remove"
+                      title="Remove"
                       onClick={() => {
                         dispatch(
                           setOperationalPeriodField({
@@ -110,15 +113,7 @@ function FinalReviewStep({
                           }),
                         );
                       }}
-                    >
-                      <span>
-                        <Icon
-                          icon="material-symbols:cancel-outline-rounded"
-                          width={20}
-                          height={20}
-                        />
-                      </span>
-                    </button>
+                    />
                   </div>
                   <div className="d-flex flex-row align-items-end justify-content-between">
                     <div className="d-flex flex-column gap-2 justify-content-center ">
@@ -133,16 +128,10 @@ function FinalReviewStep({
                       <span>{formatTime(times.endTime)}</span>
                     </div>
                     <div>
-                      <button className="d-flex flex-row align-items-center gap-2 px-3 py-2 border-none rounded-3">
-                        <span>
-                          <Icon
-                            icon="basil:edit-outline"
-                            width={16}
-                            height={16}
-                          />
-                        </span>
-                        <span>Edit</span>
-                      </button>
+                      <Button
+                        variant="secondary"
+                        icon="basil:edit-outline"
+                      >Edit</Button>
                     </div>
                   </div>
                 </div>
@@ -176,19 +165,15 @@ function FinalReviewStep({
         </div>
         <div className="w-100 d-flex flex-row align-items-center justify-content-between">
           <div className="d-flex flex-column gap-1">
-            <button
-              className="font-size-sm d-flex flex-row border-none gap-2 bg-transparent px-0"
-              onClick={previousStep}
-            >
+            <Button variant="ghost" onClick={previousStep}>
               <span>
                 <Icon icon="material-symbols:arrow-back-rounded" />{" "}
               </span>
               <span>Back</span>
-            </button>
+            </Button>
           </div>
           <div>
-            <button
-              className="font-size-sm p-2 rounded-2 border-none primary-background text-white px-3"
+            <Button
               onClick={() => {
                 handleClose();
                 toast.custom(
@@ -202,7 +187,7 @@ function FinalReviewStep({
               }}
             >
               Finish
-            </button>
+            </Button>
           </div>
         </div>
       </div>

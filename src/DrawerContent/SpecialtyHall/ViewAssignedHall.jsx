@@ -7,7 +7,7 @@ import { NotFoundError } from "../../components/errors/Error";
 import SearchInput from "../../components/input/search";
 import { useGetAssignedHalls } from "../../hooks/specialtyHall/useGetAssignedHalls";
 import { SpecialtyIcon } from "../../icons/Icons";
-
+import Button from "../../components/Buttons/Button";
 function ViewAssignedHall({ handleClose = () => {}, drawerData }) {
   const specialtyId = drawerData?.id;
 
@@ -143,13 +143,9 @@ function ViewAssignedHall({ handleClose = () => {}, drawerData }) {
                       {debouncedSearchTerm}&quot;. Try checking for typos or
                       searching by location or capacity.
                     </p>
-                    <button
-                      type="button"
-                      className="btn btn-link btn-sm text-decoration-none p-0"
-                      onClick={() => setSearchTerm("")}
-                    >
+                    <Button variant="link" onClick={() => setSearchTerm("")}>
                       Clear Search
-                    </button>
+                    </Button>
                   </div>
                 ) : (
                   /* Case 2: Endpoint returned 0 assigned halls */

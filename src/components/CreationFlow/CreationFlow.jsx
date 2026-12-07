@@ -1,8 +1,7 @@
 import { differenceInCalendarDays, format, isValid, parseISO } from "date-fns";
 import { CalendarRange, ChevronLeft, Copy, Info, Lightbulb, ShieldCheck, Sparkles } from "lucide-react";
 import RectangleSkeleton from "../SkeletonPageLoader/RectangularSkeleton";
-import { SingleSpinner } from "../Spinners/Spinners";
-
+import Button from "../Buttons/Button";
 export const toDate = (value) => {
   const date = value ? parseISO(value) : null;
   return date && isValid(date) ? date : null;
@@ -129,35 +128,28 @@ export function CreationSummary({ title, subtitle, start, end, copies = [], copy
 export function FlowFooter({ backLabel, onBack, primaryLabel, onPrimary, canContinue, isPending, secondaryLabel, onSecondary, canSecondary = canContinue }) {
   return (
     <div className="drawer-footer border-top px-3 py-2 font-size-sm">
-      <button
-        type="button"
-        className="step-back-btn d-inline-flex align-items-center gap-1 border-0 bg-transparent p-0 font-size-sm me-auto"
+      <Button
+        variant="link"
+        className="me-auto"
         onClick={onBack}
         disabled={isPending}
       >
         <ChevronLeft size={16} strokeWidth={1.75} />
         {backLabel}
-      </button>
+      </Button>
       {secondaryLabel && (
-        <button
-          type="button"
-          className={`btn btn-light font-size-sm px-3 me-2 ${canSecondary ? "" : "opacity-50"}`}
+        <Button
+          variant="secondary"
+          className="me-2"
           onClick={onSecondary}
           disabled={!canSecondary || isPending}
         >
           {secondaryLabel}
-        </button>
+        </Button>
       )}
-      <button
-        type="button"
-        className={`profile-primary-btn border-0 rounded-3 primary-background text-white font-size-sm px-3 d-inline-flex align-items-center gap-2 text-capitalize ${
-          canContinue ? "" : "opacity-50"
-        }`}
-        onClick={onPrimary}
-        disabled={!canContinue}
-      >
-        {isPending ? <SingleSpinner /> : primaryLabel}
-      </button>
+      <Button className="text-capitalize" onClick={onPrimary} disabled={!canContinue} loading={isPending}>
+        {primaryLabel}
+      </Button>
     </div>
   );
 }

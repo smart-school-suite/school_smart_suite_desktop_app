@@ -1,11 +1,10 @@
 import { useRef, useState } from "react";
 import HorizontalDashedLine from "../../components/DashedLine/HorizonetalDashedLine";
 import FormErrorBanner from "../../components/errors/FormErrorBanner";
-import { SingleSpinner } from "../../components/Spinners/Spinners";
 import { useUpdateElection } from "../../hooks/election/useUpdateElection";
 import { useFormError } from "../../hooks/form/useFormError";
 import ElectionDetailsForm, { detailsFromElection, detailsToPayload } from "./ElectionDetailsForm";
-
+import Button from "../../components/Buttons/Button";
 /**
  * Edit an election's details. The type and academic year are locked once
  * applications exist (the API enforces the same rule).
@@ -59,17 +58,10 @@ function UpdateElection({ handleClose, drawerData }) {
         <div className="d-flex flex-column w-100">
           <HorizontalDashedLine dashed={false} color="#ccc" thickness={0.5} />
           <div className="d-flex flex-row align-items-center justify-content-between p-2">
-            <button type="button" className="border-none bg-none" onClick={() => handleClose?.()}>
+            <Button variant="ghost" onClick={() => handleClose?.()}>
               Cancel
-            </button>
-            <button
-              type="button"
-              className="border-none rounded-3 primary-background text-white font-size-sm px-3 py-2"
-              onClick={handleSave}
-              disabled={isPending}
-            >
-              {isPending ? <SingleSpinner /> : "Save Changes"}
-            </button>
+            </Button>
+            <Button onClick={handleSave} loading={isPending}>Save Changes</Button>
           </div>
         </div>
       </div>

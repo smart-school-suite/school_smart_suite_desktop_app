@@ -20,7 +20,7 @@ import ExamSessionCard from "./ExamSessionCard";
 import ExamTimetableStatusBar from "./ExamTimetableStatusBar";
 import { examTimetableConstraintMap } from "./constraints/constraintMap";
 import { useKindState, useTimetableKind } from "./TimetableKindContext";
-
+import Button from "../components/Buttons/Button";
 // `progress` is the latest realtime event for the selected version (or null).
 // What is shown is decided by the version's scheduler_status alone.
 function GridWrapper({ progress = null }) {
@@ -88,7 +88,7 @@ function ProblemActions() {
     <div className="d-flex flex-row align-items-center gap-2">
       <GenerateButton label="Try Again" variant="outline" />
       <DrawerTrigger title="Problems & solutions" drawerChildren={DiagnosticWrapper}>
-        <button className="p-2 border-none border bg-primary-500 rounded-3 text-white border">View and Fix Problems</button>
+        <Button>View and Fix Problems</Button>
       </DrawerTrigger>
     </div>
   );
@@ -162,19 +162,15 @@ function GenerateButton({ label, variant = "primary" }) {
   const kind = useTimetableKind();
   label ??= `Generate ${kind.Noun} Timetable`;
   const { start, isPending, blockedReason, isSetupLoading } = useStartGeneration();
-  const className =
-    variant === "outline"
-      ? "border p-2 rounded-3 bg-white font-size-sm outline-none px-3"
-      : "border-none p-2 rounded-3 text-white primary-background font-size-sm outline-none px-3";
   return (
-    <button
-      className={`${className} ${blockedReason ? "opacity-50" : ""}`}
+    <Button
+      variant={variant === "outline" ? "secondary" : "primary"}
       onClick={start}
       disabled={isPending || isSetupLoading || Boolean(blockedReason)}
       title={blockedReason ?? undefined}
     >
       {isPending ? "Starting..." : label}
-    </button>
+    </Button>
   );
 }
 
@@ -200,12 +196,12 @@ function GenerationProgress({ version, progress }) {
         description={`We haven't received an update for this ${kind.noun} timetable in a while. The generation may have stopped.`}
       >
         <div className="d-flex flex-row gap-2">
-          <button
-            className="border p-2 rounded-3 bg-white font-size-sm outline-none px-3"
+          <Button
+            variant="secondary"
             onClick={() => queryClient.invalidateQueries({ queryKey: [kind.keys.versions] })}
           >
             Check Again
-          </button>
+          </Button>
           <GenerateButton label="Generate Again" />
         </div>
       </StatusMessage>
@@ -300,10 +296,10 @@ function ConfigurationSummary() {
                 {unscheduled.map((course) => course.course_title).join(", ")} {unscheduled.length === 1 ? "is" : "are"} shared with
                 other specialties and {unscheduled.length === 1 ? "has" : "have"} no exam time yet.
               </span>
-              <button type="button" className="cw-text-btn jcs-link" onClick={() => navigate(kind.joint.path)}>
+              <Button variant="link" onClick={() => navigate(kind.joint.path)}>
                 <span>Configure {kind.joint.pageName.toLowerCase()}</span>
                 <Icon icon="lucide:arrow-up-right" width={15} height={15} />
-              </button>
+              </Button>
             </div>
           </div>
         )}

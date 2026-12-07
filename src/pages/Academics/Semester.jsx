@@ -34,6 +34,7 @@ import { useGetSchoolSemesters } from "../../hooks/schoolSemester/useGetSchoolSe
 import { DeleteIcon, UpdateIcon } from "../../icons/ActionIcons";
 import { SemesterIcon } from "../../icons/Icons";
 import { semesterColDefs } from "../../utils/table/colDefs/semester/semesterColDefs";
+import Button from "../../components/Buttons/Button";
 function Semester() {
   const { data: schoolSemesters, isLoading, error } = useGetSchoolSemesters();
   const darkMode = useSelector((state) => state.theme.darkMode);
@@ -86,13 +87,10 @@ function Semester() {
             <div className="d-flex flex-row align-item-center gap-2">
               <JobPopOver />
               <ModalButton
-                classname={
-                  "border-none border rounded-3 font-size-sm d-flex flex-row align-items-center gap-2 white-bg p-2"
-                }
-                style={{ height: 36, padding: "0.6rem" }}
               >
-                <span style={{ lineHeight: "16px" }}>Import</span>
-                <ArrowDown size={16} />
+                <Button variant="secondary" iconRight={ArrowDown}>
+                  Import
+                </Button>
               </ModalButton>
               <DrawerTrigger
                 title="Create Semester"
@@ -100,9 +98,9 @@ function Semester() {
                 drawerChildren={CreateSemester}
                 size="md"
               >
-                <button className="border-none border rounded-3 font-size-sm p-2 primary-background text-white text-capitalize" style={{ height: 36 }}>
+                <Button className="text-capitalize">
                   <span>Create Semester</span>
-                </button>
+                </Button>
               </DrawerTrigger>
             </div>
           </div>
@@ -138,9 +136,9 @@ function Semester() {
                   drawerChildren={CreateSemester}
                   size="md"
                 >
-                  <button className="border-none border rounded-3 font-size-sm px-3 py-2 primary-background text-white text-capitalize">
+                  <Button className="text-capitalize">
                     <span>Create Semester</span>
-                  </button>
+                  </Button>
                 </DrawerTrigger>
               </div>
             </div>

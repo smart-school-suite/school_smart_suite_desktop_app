@@ -2,12 +2,12 @@ import { Outlet } from "react-router-dom";
 import TuitionFeeSideBar from "../components/SideBars/TuitionFeeSideBar";
 import { MoneyIcon } from "../icons/Icons";
 import { useSelector } from "react-redux";
-import { Icon } from "@iconify/react";
-import { motion, AnimatePresence } from "framer-motion";
+import { motion } from "framer-motion";
 import ImportWizzard from "../ModalContent/Import/ImportWizzard";
 import JobPopOver from "../components/Popover/JobPopover";
 import { ModalButton } from "../components/DataTableComponents/ActionComponent";
 import { useNavigate } from "react-router-dom";
+import Button from "../components/Buttons/Button";
 function TuitionFeeLayout() {
   const darkMode = useSelector((state) => state.theme.darkMode);
   const navigate = useNavigate();
@@ -48,15 +48,10 @@ function TuitionFeeLayout() {
             <div className="d-flex flex-row align-item-center gap-2">
               <JobPopOver category={"Tuition Fee"} />
               <ModalButton
-                classname={
-                  "border-none border rounded-3 font-size-sm p-2 d-flex flex-row align-items-center gap-1 white-bg"
-                }
-                style={{ height: 36 }}
               >
-                <span style={{ lineHeight: "16px" }}>Import</span>
-                <span>
-                  <Icon icon="tabler:arrow-down" width={14} height={14} />
-                </span>
+                <Button variant="secondary" iconRight="tabler:arrow-down">
+                  Import
+                </Button>
               </ModalButton>
             </div>
           </div>

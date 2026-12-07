@@ -13,11 +13,10 @@ import {
 } from "../../Slices/administrator/hallSlice";
 import { HALL_COLUMNS } from "../../utils/hall/hallColumns";
 import { hallImportColDefs } from "../../utils/table/colDefs/hall/hallImportColDefs";
-
+import Button from "../../components/Buttons/Button";
 function HallImportTrigger() {
   return (
     <ModalButton
-      classname="border-none border rounded-3 font-size-sm p-2 d-flex flex-row align-items-center gap-1 white-bg"
       action={{ modalContent: ImportWizzard }}
       closeOnOutsideClick={false}
       size={"xl"}
@@ -36,12 +35,10 @@ function HallImportTrigger() {
         module: { name: "Hall" },
         importModuleColDefs: hallImportColDefs,
       }}
-      style={{ height: 36 }}
     >
-      <span style={{ lineHeight: "16px" }}>Import</span>
-      <span>
-        <ArrowUpFromLine size={12} />
-      </span>
+      <Button variant="secondary" iconRight={ArrowUpFromLine}>
+        Import
+      </Button>
     </ModalButton>
   );
 }

@@ -1,6 +1,5 @@
 import { useRef, useState } from "react";
 import { usePayRegistrationFee } from "../../hooks/registrationFee/usePayRegistrationFee";
-import { SingleSpinner } from "../../components/Spinners/Spinners";
 import { InputGroup } from "../../components/FormComponents/InputComponents";
 import { useSelector } from "react-redux";
 import { numberSchema } from "../../utils/validation";
@@ -10,6 +9,7 @@ import { allFieldsValid } from "../../utils/functions";
 import HorizontalDashedLine from "../../components/DashedLine/HorizonetalDashedLine";
 import FormErrorBanner from "../../components/errors/FormErrorBanner";
 import { useFormError } from "../../hooks/form/useFormError";
+import Button from "../../components/Buttons/Button";
 function PayRegistrationFees({ handleClose, drawerData }) {
   const amountRef = useRef();
   const methodRef = useRef();
@@ -130,19 +130,10 @@ function PayRegistrationFees({ handleClose, drawerData }) {
         <div className="d-flex flex-column w-100">
           <HorizontalDashedLine dashed={false} color="#ccc" thickness={0.5} />
           <div className="d-flex flex-row align-items-center justify-content-between p-2">
-            <button
-              className="border-none bg-none"
-              onClick={() => handleClose()}
-            >
+            <Button variant="ghost" onClick={() => handleClose()}>
               Cancel
-            </button>
-            <button
-              className="border-none rounded-3 primary-background text-white font-size-sm px-3 py-2"
-              onClick={() => handleSubmit()}
-              disabled={isPending}
-            >
-              {isPending ? <SingleSpinner /> : "Pay Registration Fee"}
-            </button>
+            </Button>
+            <Button onClick={() => handleSubmit()} loading={isPending}>Pay Registration Fee</Button>
           </div>
         </div>
       </div>

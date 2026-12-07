@@ -39,6 +39,7 @@ import {
 import { DEPARTMENT_COLUMNS } from "../../utils/department/departmentColumns";
 import { departmentColDefs } from "../../utils/table/colDefs/department/departmentColDefs";
 import { departmentImportColDefs } from "../../utils/table/colDefs/department/departmentImportColDefs";
+import Button from "../../components/Buttons/Button";
 function Departments() {
   const tableRef = useRef();
   const tableWrapperRef = useRef(null);
@@ -109,22 +110,19 @@ function Departments() {
                   module: { name: "Department" },
                   importModuleColDefs: departmentImportColDefs,
                 }}
-                classname={
-                  "border-none border rounded-3 font-size-sm p-2 d-flex flex-row align-items-center gap-2 white-bg"
-                }
-                style={{ height: 36 }}
               >
-                <span style={{ lineHeight: "16px" }}>Import</span>
-                <ArrowUpFromLine size={12} />
+                <Button variant="secondary" iconRight={ArrowUpFromLine}>
+                  Import
+                </Button>
               </ModalButton>
               <DrawerTrigger
                 title="Create Department"
                 placement="right"
                 drawerChildren={CreateDepartment}
               >
-                <button className="border-none border rounded-3 font-size-sm p-2 primary-background text-white text-capitalize" style={{ height: 36 }}>
+                <Button className="text-capitalize">
                   <span>Create Department</span>
-                </button>
+                </Button>
               </DrawerTrigger>
             </div>
           </div>
@@ -158,9 +156,9 @@ function Departments() {
                   placement="right"
                   drawerChildren={CreateDepartment}
                 >
-                  <button className="border-none border rounded-3 font-size-sm px-3 py-2 primary-background text-white text-capitalize">
+                  <Button className="text-capitalize">
                     <span>Create Department</span>
-                  </button>
+                  </Button>
                 </DrawerTrigger>
               </div>
             </div>

@@ -13,6 +13,7 @@ import {
 import { format, parseISO } from "date-fns";
 import { getDayWindow, getTimeRemaining } from "../../utils/time/date";
 import { useGetResitExamDetails } from "../../hooks/resitExam/useGetResitExamDetails";
+import Button from "../../components/Buttons/Button";
 function ResitExamDetails({ drawerData, handleClose }) {
   const { id: examId } = drawerData;
   const { data: examDetails, isLoading, error } = useGetResitExamDetails(examId);
@@ -272,12 +273,9 @@ function ResitExamDetails({ drawerData, handleClose }) {
                   thickness={0.4}
                 />
                 <div className="d-flex flex-row align-items-center justify-content-between py-3 px-2">
-                  <button
-                    className="border-none bg-none"
-                    onClick={() => handleClose()}
-                  >
+                  <Button variant="ghost" onClick={() => handleClose()}>
                     Cancel
-                  </button>
+                  </Button>
                 </div>
               </div>
             </div>
