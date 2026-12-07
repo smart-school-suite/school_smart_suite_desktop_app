@@ -5,7 +5,7 @@ import { NotFoundError } from "../../../components/errors/Error";
 import { Icon } from "@iconify/react";
 import { NumberInput } from "../../../components/FormComponents/InputComponents";
 import { useEffect, useState } from "react";
-import { numberSchema } from "../../../ComponentConfig/YupValidationSchema";
+import { numberSchema } from "../../../utils/validation";
 function UpdateLevelResitFee({ handleClose, rowData }) {
   const { id: schoolBranchSettingId } = rowData;
   const {

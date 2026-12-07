@@ -7,7 +7,7 @@ import {
 import {
   nameSchema,
   textareaSchema,
-} from "../../ComponentConfig/YupValidationSchema";
+} from "../../utils/validation";
 import {
   hasNonEmptyValue,
   optionalValidateObject,

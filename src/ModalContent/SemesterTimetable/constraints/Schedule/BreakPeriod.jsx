@@ -8,7 +8,7 @@ import {
   setBreakPeriodValidation,
 } from "../../../../Slices/SemesterTimetable/semesterTimetableSlice";
 import { useDispatch, useSelector } from "react-redux";
-import { timeRangeSchema } from "../../../../ComponentConfig/YupValidationSchema";
+import { timeRangeSchema } from "../../../../utils/validation";
 function BreakPeriod({ handleClose }) {
   const daysOfWeekRef = useRef();
   const breakPeriodState = useSelector(

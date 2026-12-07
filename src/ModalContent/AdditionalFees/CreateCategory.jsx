@@ -3,7 +3,7 @@ import { useRef, useState } from "react";
 import { useCreateAdditionalFeeCategory } from "../../hooks/additionalFee/useCreateAdditionalFeeCategory";
 import { SingleSpinner } from "../../components/Spinners/Spinners";
 import { TextInput } from "../../components/FormComponents/InputComponents";
-import {  nameSchema } from "../../ComponentConfig/YupValidationSchema";
+import {  nameSchema } from "../../utils/validation";
 import { allFieldsValid } from "../../utils/functions";
 import FormErrorBanner from "../../components/errors/FormErrorBanner";
 import { useFormError } from "../../hooks/form/useFormError";

@@ -5,7 +5,7 @@ import {
   setOperationalPeriodField,
   setOperationalPeriodValidation,
 } from "../../../../../../Slices/SemesterTimetable/semesterTimetableSlice";
-import { timeRangeSchema } from "../../../../../../ComponentConfig/YupValidationSchema";
+import { timeRangeSchema } from "../../../../../../utils/validation";
 function DefaultHoursStep({ handleClose, nextStep, previousStep, fullStep, currentStep }) {
   const operationalPeriodState = useSelector(
     (state) => state.semesterTimetable.hard_constraints.operational_period,

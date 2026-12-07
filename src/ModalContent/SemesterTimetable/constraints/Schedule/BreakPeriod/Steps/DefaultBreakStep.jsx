@@ -1,7 +1,7 @@
 import { Icon } from "@iconify/react";
 import { TimeRangeInput } from "../../../../../../components/FormComponents/InputComponents";
 import { useSelector, useDispatch } from "react-redux";
-import { timeRangeSchema } from "../../../../../../ComponentConfig/YupValidationSchema";
+import { timeRangeSchema } from "../../../../../../utils/validation";
 import {
   setDefaultBreakPeriodField,
   setDefaultBreakPeriodFieldValidation,

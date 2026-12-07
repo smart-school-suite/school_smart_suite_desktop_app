@@ -4,7 +4,7 @@ import { SingleSpinner } from "../../components/Spinners/Spinners";
 import { Icon } from "@iconify/react";
 import { useSelector } from "react-redux";
 import { InputGroup } from "../../components/FormComponents/InputComponents";
-import { numberSchema } from "../../ComponentConfig/YupValidationSchema";
+import { numberSchema } from "../../utils/validation";
 import CustomDropdown from "../../components/Dropdowns/Dropdowns";
 import { paymentMethods } from "../../data/data";
 import { allFieldsValid } from "../../utils/functions";

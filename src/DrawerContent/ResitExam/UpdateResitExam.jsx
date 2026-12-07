@@ -8,7 +8,7 @@ import { useState } from "react";
 import {
   dateRangeValidationSchema,
   numberSchema,
-} from "../../ComponentConfig/YupValidationSchema";
+} from "../../utils/validation";
 import {
   hasNonEmptyValue,
   optionalValidateObject,

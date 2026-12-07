@@ -2,7 +2,7 @@ import { NumberInput } from "../../../components/FormComponents/InputComponents"
 import HorizontalDashedLine from "../../../components/DashedLine/HorizonetalDashedLine";
 import { useRef, useState } from "react";
 import { allFieldsValid } from "../../../utils/functions";
-import { numberSchema } from "../../../ComponentConfig/YupValidationSchema";
+import { numberSchema } from "../../../utils/validation";
 import { useSelector, useDispatch } from "react-redux";
 import { useQueryClient } from "@tanstack/react-query";
 import {

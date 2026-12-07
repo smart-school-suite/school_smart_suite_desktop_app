@@ -2,7 +2,7 @@ import { Icon } from "@iconify/react";
 import { TextInput } from "../../components/FormComponents/InputComponents";
 import { useRef, useState } from "react";
 import { allFieldsValid } from "../../utils/functions";
-import { activationCodeSchema } from "../../ComponentConfig/YupValidationSchema";
+import { activationCodeSchema } from "../../utils/validation";
 import { SingleSpinner } from "../../components/Spinners/Spinners";
 import { useActivateTeacherAccount } from "../../hooks/activationCode/useActivateTeacherAccount";
 import FormErrorBanner from "../../components/errors/FormErrorBanner";

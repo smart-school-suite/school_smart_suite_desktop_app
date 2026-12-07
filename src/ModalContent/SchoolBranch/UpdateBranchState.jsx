@@ -7,7 +7,7 @@ import {
   optionalValidateObject,
 } from "../../utils/functions";
 import { TextInput } from "../../components/FormComponents/InputComponents";
-import { nameSchema } from "../../ComponentConfig/YupValidationSchema";
+import { nameSchema } from "../../utils/validation";
 import FormErrorBanner from "../../components/errors/FormErrorBanner";
 import { useFormError } from "../../hooks/form/useFormError";
 function UpdateSchoolBranchState({ handleClose }) {

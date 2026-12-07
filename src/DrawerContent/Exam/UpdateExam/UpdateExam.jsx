@@ -1,7 +1,7 @@
 import { Badge, BADGE_CONTEXT, APP_STATUS } from "@/components/Renderer/badges";
 import { BookOpenCheck, CalendarClock, ClipboardCheck, Dot, Info, Link2, Users } from "lucide-react";
 import { useMemo, useState } from "react";
-import { numberSchema } from "../../../ComponentConfig/YupValidationSchema";
+import { numberSchema } from "../../../utils/validation";
 import HorizontalDashedLine from "../../../components/DashedLine/HorizonetalDashedLine";
 import CustomDropdown from "../../../components/Dropdowns/Dropdowns";
 import SectionCard from "../../../components/Election/SectionCard";

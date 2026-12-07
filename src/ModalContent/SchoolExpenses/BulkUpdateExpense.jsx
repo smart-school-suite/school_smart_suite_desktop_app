@@ -12,7 +12,7 @@ import {
   dateValidationSchema,
   numberSchema,
   textareaSchema,
-} from "../../ComponentConfig/YupValidationSchema";
+} from "../../utils/validation";
 import { useSelector } from "react-redux";
 import {
   hasNonEmptyValue,

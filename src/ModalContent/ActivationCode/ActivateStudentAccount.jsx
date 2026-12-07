@@ -3,7 +3,7 @@ import { TextInput } from "../../components/FormComponents/InputComponents";
 import { useActivateStudentAccount } from "../../hooks/activationCode/useActivateStudentAccount";
 import { useRef, useState } from "react";
 import { allFieldsValid } from "../../utils/functions";
-import { activationCodeSchema } from "../../ComponentConfig/YupValidationSchema";
+import { activationCodeSchema } from "../../utils/validation";
 import { SingleSpinner } from "../../components/Spinners/Spinners";
 import { CircleX } from "lucide-react";
 import FormErrorBanner from "../../components/errors/FormErrorBanner";

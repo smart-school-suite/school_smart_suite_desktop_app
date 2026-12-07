@@ -1,5 +1,5 @@
 import { useMemo } from "react";
-import { dateValidationSchema } from "../../ComponentConfig/YupValidationSchema";
+import { dateValidationSchema } from "../../utils/validation";
 import { rangeHint } from "../../utils/updateRules/dateRules";
 import { formatScheduleDate } from "../../utils/feeSchedule/scheduleRules";
 import { DateInput } from "../FormComponents/InputComponents";

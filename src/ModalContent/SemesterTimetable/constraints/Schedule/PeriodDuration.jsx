@@ -6,7 +6,7 @@ import {
   setPeriodDurationField,
   setPeriodDurationValidation,
 } from "../../../../Slices/SemesterTimetable/semesterTimetableSlice";
-import { numberSchema } from "../../../../ComponentConfig/YupValidationSchema";
+import { numberSchema } from "../../../../utils/validation";
 import { Fragment } from "react";
 function PeriodDuration({ handleClose }) {
   const periodDurationState = useSelector(

@@ -1,5 +1,5 @@
 import { useDispatch, useSelector } from "react-redux";
-import { timeRangeSchema } from "../../../../../ComponentConfig/YupValidationSchema";
+import { timeRangeSchema } from "../../../../../utils/validation";
 import { TimeRangeInput } from "../../../../../components/FormComponents/InputComponents";
 import {
   DayPicker,

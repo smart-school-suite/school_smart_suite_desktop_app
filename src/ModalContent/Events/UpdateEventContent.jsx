@@ -13,7 +13,7 @@ import {
   dateTimeRangeValidationSchema,
   nameSchema,
   textareaSchema,
-} from "../../ComponentConfig/YupValidationSchema";
+} from "../../utils/validation";
 import { ModalButton } from "../../components/DataTableComponents/ActionComponent";
 import RectangleSkeleton from "../../components/SkeletonPageLoader/RectangularSkeleton";
 import { NotFoundError } from "../../components/errors/Error";

@@ -7,7 +7,7 @@ import {
 import {
   numberSchema,
   nameSchema,
-} from "../../../ComponentConfig/YupValidationSchema";
+} from "../../../utils/validation";
 import { useSelector, useDispatch } from "react-redux";
 import { useState } from "react";
 import { useMaxGpa } from "../../../hooks/schoolBranchSetting/useMaxGpa";

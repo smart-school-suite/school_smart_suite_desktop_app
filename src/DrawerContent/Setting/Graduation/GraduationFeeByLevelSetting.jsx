@@ -1,7 +1,7 @@
 import { X } from "lucide-react";
 import { Fragment, useEffect, useMemo, useState } from "react";
 import { useSelector } from "react-redux";
-import { numberSchema } from "../../../ComponentConfig/YupValidationSchema";
+import { numberSchema } from "../../../utils/validation";
 import HorizontalDashedLine from "../../../components/DashedLine/HorizonetalDashedLine";
 import { NotFoundError } from "../../../components/errors/Error";
 import { NumberInput } from "../../../components/FormComponents/InputComponents";

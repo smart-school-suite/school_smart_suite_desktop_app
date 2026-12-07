@@ -9,7 +9,7 @@ import { TextInput } from "../../components/FormComponents/InputComponents";
 import {
   emailValidationSchema,
   nameSchema,
-} from "../../ComponentConfig/YupValidationSchema";
+} from "../../utils/validation";
 import {
   hasNonEmptyValue,
   optionalValidateObject,

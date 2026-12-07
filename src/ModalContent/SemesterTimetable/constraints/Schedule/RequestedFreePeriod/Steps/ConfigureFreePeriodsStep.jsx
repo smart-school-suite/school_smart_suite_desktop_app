@@ -12,7 +12,7 @@ import {
 import VerticalDashedLine from "../../../../../../components/DashedLine/VerticalDashedLine";
 import NumberFlow from "@number-flow/react";
 import { TimeRangeInput } from "../../../../../../components/FormComponents/InputComponents";
-import { timeRangeSchema } from "../../../../../../ComponentConfig/YupValidationSchema";
+import { timeRangeSchema } from "../../../../../../utils/validation";
 import { parse, format, differenceInMinutes } from "date-fns";
 
 function ConfigureFreePeriodsStep({

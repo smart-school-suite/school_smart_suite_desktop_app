@@ -2,7 +2,7 @@ import { ArrowLeft } from "lucide-react";
 import { useRef, useState } from "react";
 import { useSelector } from "react-redux";
 import { useNavigate } from "react-router-dom";
-import { passwordSchema } from "../../ComponentConfig/YupValidationSchema";
+import { passwordSchema } from "../../utils/validation";
 import { TextInput } from "../../components/FormComponents/InputComponents";
 import AuthHero from "../../components/Hero/AuthHero";
 import { SingleSpinner } from "../../components/Spinners/Spinners";
