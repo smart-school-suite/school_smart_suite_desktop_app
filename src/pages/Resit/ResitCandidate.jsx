@@ -403,6 +403,7 @@ function DropdownItems({ selectedCandidates, resetAll }) {
           <DeleteIcon />
         </div>
       </ModalButton>
+      <HorizontalLine />
       <ModalButton
         classname={"border-none transparent-bg w-100 p-0"}
         //action={{ modalContent:BulkDeactivateCourse }}
@@ -414,6 +415,7 @@ function DropdownItems({ selectedCandidates, resetAll }) {
           <SuspendIcon />
         </div>
       </ModalButton>
+      <HorizontalLine />
       <ModalButton
         classname={"border-none transparent-bg w-100 p-0"}
         // action={{ modalContent: BulkActivateCourse }}

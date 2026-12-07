@@ -562,7 +562,7 @@ function DropdownItems({ selectedStudents, resetAll, onModalStateChange }) {
           <UserRoundPlus size={16} strokeWidth={1.5} />
         </div>
       </DropDownMenuItem>
-      <hr />
+      <HorizontalLine />
       <DropDownMenuItem
         className="remove-button-styles w-100 border-none transparent-bg p-0 rounded-2 pointer-cursor"
         onClick={() =>
@@ -578,7 +578,7 @@ function DropdownItems({ selectedStudents, resetAll, onModalStateChange }) {
           <UserRoundMinus size={16} strokeWidth={1.5} />
         </div>
       </DropDownMenuItem>
-      <hr />
+      <HorizontalLine />
       <DropDownMenuItem
         className="remove-button-styles w-100 border-none transparent-bg p-0 rounded-2 pointer-cursor"
         onClick={() =>
@@ -594,7 +594,7 @@ function DropdownItems({ selectedStudents, resetAll, onModalStateChange }) {
           <UserRoundArrowLeft size={16} strokeWidth={1.5} />
         </div>
       </DropDownMenuItem>
-      <hr />
+      <HorizontalLine />
       <DropDownMenuItem
         className="remove-button-styles w-100 border-none transparent-bg p-0 rounded-2 pointer-cursor"
         onClick={() =>

@@ -116,6 +116,7 @@ export function ActionComponent(props) {
             <MenuLabel label={rowData?.publication_status === "scheduled" ? "Reschedule Results" : "Publish Results"} icon={Megaphone} />
           </DropDownMenuItem>
         )}
+        <HorizontalLine />
         <DropDownMenuItem
           className={ITEM_CLASS}
           onClick={() => setDrawer({ component: ResitEvaluationDetails, title: "Evaluation Details" })}

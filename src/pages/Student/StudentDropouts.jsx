@@ -412,6 +412,7 @@ function DropdownItems({ selectedStudents, resetAll, onModalStateChange }) {
           <ReinstateIcon />
         </div>
       </DropDownMenuItem>
+      <HorizontalLine />
       <DropDownMenuItem
         className="remove-button-styles w-100 border-none transparent-bg p-0 rounded-2 pointer-cursor"
         onClick={() => handleShowModal(BulkDeleteStudent, "md")}

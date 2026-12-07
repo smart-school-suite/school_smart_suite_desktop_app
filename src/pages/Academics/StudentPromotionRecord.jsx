@@ -360,7 +360,7 @@ function DropdownItems({ selectedRecords, resetAll, onModalStateChange }) {
         const ItemIcon = item.icon;
         return (
           <div key={item.label}>
-            {index > 0 && <hr />}
+            {index > 0 && <HorizontalLine />}
             <DropDownMenuItem
               className="remove-button-styles w-100 border-none transparent-bg p-0 rounded-2 pointer-cursor"
               onClick={() => handleShowModal(item.component)}

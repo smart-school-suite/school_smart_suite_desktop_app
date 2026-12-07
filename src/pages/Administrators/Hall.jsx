@@ -501,7 +501,7 @@ function DropdownItems({ selectedHalls, resetAll, onModalStateChange }) {
           <Trash size={16} strokeWidth={1.5} />
         </div>
       </DropDownMenuItem>
-      <hr />
+      <HorizontalLine />
       <DropDownMenuItem
         className="remove-button-styles w-100 border-none transparent-bg p-0 rounded-2 pointer-cursor"
         onClick={() =>
@@ -517,7 +517,7 @@ function DropdownItems({ selectedHalls, resetAll, onModalStateChange }) {
           <CircleOff size={16} strokeWidth={1.5} />
         </div>
       </DropDownMenuItem>
-      <hr />
+      <HorizontalLine />
       <DropDownMenuItem
         className="remove-button-styles w-100 border-none transparent-bg p-0 rounded-2 pointer-cursor"
         onClick={() =>

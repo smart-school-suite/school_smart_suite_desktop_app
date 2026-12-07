@@ -398,17 +398,19 @@ function DropdownItems({ selectedApplications, resetAll, onModalStateChange }) {
   ];
   return (
     <>
-      {items.map((item) => (
-        <DropDownMenuItem
-          key={item.label}
-          className="remove-button-styles w-100 border-none transparent-bg p-0 rounded-2 pointer-cursor"
-          onClick={() => handleShowModal(item.component, "md")}
-        >
-          <div className="py-2 px-1  rounded-1 d-flex flex-row justify-content-between dropdown-content-item dark-mode-text">
-            <span className="font-size-sm">{item.label}</span>
-            {item.icon}
-          </div>
-        </DropDownMenuItem>
+      {items.map((item, index) => (
+        <React.Fragment key={item.label}>
+          {index > 0 && <HorizontalLine />}
+          <DropDownMenuItem
+            className="remove-button-styles w-100 border-none transparent-bg p-0 rounded-2 pointer-cursor"
+            onClick={() => handleShowModal(item.component, "md")}
+          >
+            <div className="py-2 px-1  rounded-1 d-flex flex-row justify-content-between dropdown-content-item dark-mode-text">
+              <span className="font-size-sm">{item.label}</span>
+              {item.icon}
+            </div>
+          </DropDownMenuItem>
+        </React.Fragment>
       ))}
       <CustomModal
         show={showModal}
