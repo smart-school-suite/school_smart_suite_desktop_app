@@ -17,17 +17,27 @@ const TYPE_TO_CATEGORY = Object.fromEntries(
   Object.entries(CATEGORY_BY_TYPE).flatMap(([category, types]) => types.map((type) => [type, category]))
 );
 
-/** Falls back on keywords for types not listed above (new notifications, election_…, …). */
+/**
+ * Falls back on keywords for types not listed above (new notifications,
+ * election_…, and the admin activity types the API sends as
+ * "<thing>_<action>", e.g. department_deleted, hall_created, expense_updated,
+ * student_batch_activated). The school-structure, course, hall and expense
+ * checks come first so "student_batch_…" is not read as a person.
+ */
 function categoryOf(type) {
   if (!type) return "general";
   if (TYPE_TO_CATEGORY[type]) return TYPE_TO_CATEGORY[type];
+  if (/^(department|specialty|student_batch)_/.test(type)) return "structure";
+  if (/^course_/.test(type)) return "course";
+  if (/^hall_/.test(type)) return "facility";
+  if (/expense/.test(type)) return "expense";
   if (/exam|result|resit/.test(type)) return "exam";
   if (/fee|payment|tuition|registration/.test(type)) return "fee";
   if (/event/.test(type)) return "event";
   if (/announce/.test(type)) return "announcement";
   if (/timetable|semester|availability/.test(type)) return "timetable";
   if (/election/.test(type)) return "election";
-  if (/student|teacher|admin|specialty/.test(type)) return "people";
+  if (/student|teacher|admin|parent|specialty/.test(type)) return "people";
   return "general";
 }
 
