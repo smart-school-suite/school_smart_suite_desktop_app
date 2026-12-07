@@ -10,7 +10,7 @@ import { SchoolYearSelector } from "../../components/FormComponents/YearPicker";
 import {
   dateRangeValidationSchema,
   numberSchema,
-} from "../../ComponentConfig/YupValidationSchema";
+} from "../../utils/validation";
 import {
   hasNonEmptyValue,
   optionalValidateObject,

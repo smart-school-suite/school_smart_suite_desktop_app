@@ -11,7 +11,7 @@ import {
   dateTimeRangeValidationSchema,
   nameSchema,
   textareaSchema,
-} from "../../../ComponentConfig/YupValidationSchema";
+} from "../../../utils/validation";
 import { useGetActiveEventCategories } from "../../../hooks/eventCategory/useGetActiveEventCategories";
 import { useGetEventTags } from "../../../hooks/schoolEvent/useGetSchoolEventTags";
 import { useSelector, useDispatch } from "react-redux";

@@ -4,7 +4,7 @@ import {
   numberSchema,
   textareaSchema,
   titleSchema
-} from "../../ComponentConfig/YupValidationSchema";
+} from "../../utils/validation";
 import HorizontalDashedLine from "../../components/DashedLine/HorizonetalDashedLine";
 import CustomDropdown, {
   MultiSelectDropdown,

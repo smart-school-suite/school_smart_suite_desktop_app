@@ -2,7 +2,7 @@ import { Fragment, useCallback, useEffect, useState } from "react";
 import {
   numberSchema,
   titleSchema
-} from "../../ComponentConfig/YupValidationSchema";
+} from "../../utils/validation";
 import HorizontalDashedLine from "../../components/DashedLine/HorizonetalDashedLine";
 import { MultiSelectDropdown } from "../../components/Dropdowns/Dropdowns";
 import {

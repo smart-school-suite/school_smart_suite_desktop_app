@@ -2,7 +2,7 @@ import { Icon } from "@iconify/react";
 import { useGetActivationCodeTypes } from "../../hooks/activationCode/useGetActivationCodeType";
 import { useGetPaymentMethod } from "../../hooks/paymentMethod/useGetPaymentMethod";
 import { NumberInput } from "../../components/FormComponents/InputComponents";
-import { numberSchema } from "../../ComponentConfig/YupValidationSchema";
+import { numberSchema } from "../../utils/validation";
 import { useState, Fragment } from "react";
 import { formatNumber } from "../../utils/functions";
 import { useSelector } from "react-redux";

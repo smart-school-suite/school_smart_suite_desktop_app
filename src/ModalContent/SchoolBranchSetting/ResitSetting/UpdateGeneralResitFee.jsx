@@ -1,7 +1,7 @@
 import { useSelector } from "react-redux";
 import { useState } from "react";
 import { Icon } from "@iconify/react";
-import { numberSchema } from "../../../ComponentConfig/YupValidationSchema";
+import { numberSchema } from "../../../utils/validation";
 import { useUpdateResitSetting } from "../../../hooks/schoolBranchSetting/useUpdateResitSetting";
 import { SingleSpinner } from "../../../components/Spinners/Spinners";
 import { InputGroup } from "../../../components/FormComponents/InputComponents";

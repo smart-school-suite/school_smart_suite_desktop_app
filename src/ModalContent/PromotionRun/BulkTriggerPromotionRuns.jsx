@@ -1,6 +1,6 @@
 import { CalendarClock, Play, Zap } from "lucide-react";
 import { useState } from "react";
-import { dateTimeValidationSchema } from "../../ComponentConfig/YupValidationSchema";
+import { dateTimeValidationSchema } from "../../utils/validation";
 import { DateTimeInput } from "../../components/FormComponents/InputComponents";
 import { useBulkPromotionRunAction } from "../../hooks/promotionRun/useBulkPromotionRunAction";
 import PromotionRunBulkConfirm, { selectedPromotionRuns } from "./PromotionRunBulkConfirm";

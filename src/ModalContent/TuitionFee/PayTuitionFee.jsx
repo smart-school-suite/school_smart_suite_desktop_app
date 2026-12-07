@@ -6,7 +6,7 @@ import { useSelector } from "react-redux";
 import CustomDropdown from "../../components/Dropdowns/Dropdowns";
 import { paymentMethods } from "../../data/data";
 import { InputGroup } from "../../components/FormComponents/InputComponents";
-import { numberSchema } from "../../ComponentConfig/YupValidationSchema";
+import { numberSchema } from "../../utils/validation";
 import { allFieldsValid, formatNumber } from "../../utils/functions";
 import FormErrorBanner from "../../components/errors/FormErrorBanner";
 import { useFormError } from "../../hooks/form/useFormError";

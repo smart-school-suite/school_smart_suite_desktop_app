@@ -9,7 +9,7 @@ import CustomDropdown, {
 import {
   nameSchema,
   textareaSchema,
-} from "../../ComponentConfig/YupValidationSchema";
+} from "../../utils/validation";
 import { useGetAnnouncementCategories } from "../../hooks/announcement/useGetAnnouncementCategories";
 import { useGetAnnouncementLabels } from "../../hooks/announcement/useGetAnnouncementLabels";
 import { useGetAnnouncementTags } from "../../hooks/announcement/useGetAnnouncementTags";

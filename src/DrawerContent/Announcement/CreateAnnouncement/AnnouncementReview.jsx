@@ -2,7 +2,7 @@ import { motion } from "framer-motion";
 import { Megaphone, X } from "lucide-react";
 import { Fragment, useRef } from "react";
 import { useDispatch, useSelector } from "react-redux";
-import { dateTimeValidationSchema } from "../../../ComponentConfig/YupValidationSchema";
+import { dateTimeValidationSchema } from "../../../utils/validation";
 import HorizontalDashedLine from "../../../components/DashedLine/HorizonetalDashedLine";
 import { ModalButton } from "../../../components/DataTableComponents/ActionComponent";
 import { DateTimeInput } from "../../../components/FormComponents/InputComponents";

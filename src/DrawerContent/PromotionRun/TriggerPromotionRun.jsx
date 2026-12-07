@@ -10,7 +10,7 @@ import {
   Zap,
 } from "lucide-react";
 import { useRef, useState } from "react";
-import { dateTimeValidationSchema } from "../../ComponentConfig/YupValidationSchema";
+import { dateTimeValidationSchema } from "../../utils/validation";
 import HorizontalDashedLine from "../../components/DashedLine/HorizonetalDashedLine";
 import { DateTimeInput } from "../../components/FormComponents/InputComponents";
 import { SingleSpinner } from "../../components/Spinners/Spinners";

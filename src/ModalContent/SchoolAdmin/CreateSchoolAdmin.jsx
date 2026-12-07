@@ -3,7 +3,7 @@ import { SingleSpinner } from "../../components/Spinners/Spinners";
 import { Icon } from "@iconify/react";
 import { useCreateSchoolAdmin } from "../../hooks/schoolAdmin/useCreateSchoolAdmin";
 import { TextInput } from "../../components/FormComponents/InputComponents";
-import { emailValidationSchema, nameSchema } from "../../ComponentConfig/YupValidationSchema";
+import { emailValidationSchema, nameSchema } from "../../utils/validation";
 import { allFieldsValid, objectHasEmpty } from "../../utils/functions";
 import FormErrorBanner from "../../components/errors/FormErrorBanner";
 import { useFormError } from "../../hooks/form/useFormError";

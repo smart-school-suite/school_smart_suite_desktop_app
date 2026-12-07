@@ -2,7 +2,7 @@ import { useRef, useState } from "react";
 import {
   emailValidationSchema,
   nameSchema,
-} from "../../ComponentConfig/YupValidationSchema";
+} from "../../utils/validation";
 import HorizontalDashedLine from "../../components/DashedLine/HorizonetalDashedLine";
 import CustomDropdown from "../../components/Dropdowns/Dropdowns";
 import { TextInput } from "../../components/FormComponents/InputComponents";

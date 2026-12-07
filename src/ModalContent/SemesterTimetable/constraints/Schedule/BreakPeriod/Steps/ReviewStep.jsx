@@ -1,6 +1,6 @@
 import { useSelector, useDispatch } from "react-redux";
 import { Icon } from "@iconify/react";
-import { timeRangeSchema } from "../../../../../../ComponentConfig/YupValidationSchema";
+import { timeRangeSchema } from "../../../../../../utils/validation";
 import { daysOfWeek } from "../../../../../../data/data";
 import { Fragment } from "react";
 import VerticalDashedLine from "../../../../../../components/DashedLine/VerticalDashedLine";

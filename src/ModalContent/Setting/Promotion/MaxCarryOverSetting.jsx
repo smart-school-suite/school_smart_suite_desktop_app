@@ -1,6 +1,6 @@
 import { CircleX } from "lucide-react";
 import { useState } from "react";
-import { numberSchema } from "../../../ComponentConfig/YupValidationSchema";
+import { numberSchema } from "../../../utils/validation";
 import { NumberInput } from "../../../components/FormComponents/InputComponents";
 import { SingleSpinner } from "../../../components/Spinners/Spinners";
 import { useUpdateSetting } from "../../../hooks/schoolBranchSetting/useUpdateSetting";

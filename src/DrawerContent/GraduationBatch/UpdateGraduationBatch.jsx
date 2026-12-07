@@ -5,7 +5,7 @@ import {
    dateTimeRangeValidationSchema,
    textareaSchema,
    titleSchema,
-} from "../../ComponentConfig/YupValidationSchema";
+} from "../../utils/validation";
 import HorizontalDashedLine from "../../components/DashedLine/HorizonetalDashedLine";
 import { NotFoundError } from "../../components/errors/Error";
 import {

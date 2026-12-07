@@ -3,7 +3,7 @@ import { SingleSpinner } from "../../components/Spinners/Spinners";
 import { useState } from "react";
 import { Icon } from "@iconify/react";
 import { TextInput } from "../../components/FormComponents/InputComponents";
-import { nameSchema } from "../../ComponentConfig/YupValidationSchema";
+import { nameSchema } from "../../utils/validation";
 import {
   hasNonEmptyValue,
   optionalValidateObject,

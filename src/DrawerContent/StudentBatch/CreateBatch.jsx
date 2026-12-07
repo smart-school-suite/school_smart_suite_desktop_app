@@ -2,7 +2,7 @@ import { useRef, useState } from "react";
 import {
   nameSchema,
   textareaSchema,
-} from "../../ComponentConfig/YupValidationSchema";
+} from "../../utils/validation";
 import HorizontalDashedLine from "../../components/DashedLine/HorizonetalDashedLine";
 import FormErrorBanner from "../../components/errors/FormErrorBanner";
 import {

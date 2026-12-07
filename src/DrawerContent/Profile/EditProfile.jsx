@@ -4,7 +4,7 @@ import {
   emailValidationSchema,
   nameSchema,
   phoneValidationSchema,
-} from "../../ComponentConfig/YupValidationSchema";
+} from "../../utils/validation";
 import { TextInput } from "../../components/FormComponents/InputComponents";
 import FormErrorBanner from "../../components/errors/FormErrorBanner";
 import ProfilePhotoMenu from "../../components/Profile/ProfilePhotoMenu";

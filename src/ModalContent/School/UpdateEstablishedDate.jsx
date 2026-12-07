@@ -7,7 +7,7 @@ import {
   hasNonEmptyValue,
   optionalValidateObject,
 } from "../../utils/functions";
-import { dateValidationSchema } from "../../ComponentConfig/YupValidationSchema";
+import { dateValidationSchema } from "../../utils/validation";
 import FormErrorBanner from "../../components/errors/FormErrorBanner";
 import { useFormError } from "../../hooks/form/useFormError";
 function UpdateEstablishedDate({ handleClose }) {

@@ -6,7 +6,7 @@ import {
   nameSchema,
   passwordSchema,
   phoneValidationSchema,
-} from "../../ComponentConfig/YupValidationSchema";
+} from "../../utils/validation";
 import { FlowFooter, FlowNote, FlowSkeleton, FlowStep, FlowTip, shortDate } from "../../components/CreationFlow/CreationFlow";
 import FormErrorBanner from "../../components/errors/FormErrorBanner";
 import QueryErrorState from "../../components/errors/QueryErrorState";

@@ -10,7 +10,7 @@ import {
   nameSchema,
   addressSchema,
   phoneValidationSchema
-} from "../../ComponentConfig/YupValidationSchema";
+} from "../../utils/validation";
 import CustomDropdown from "../../components/Dropdowns/Dropdowns";
 import { contactMethod, languages } from "../../data/data";
 import {

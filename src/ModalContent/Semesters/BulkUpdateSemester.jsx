@@ -3,7 +3,7 @@ import { useGetSemester } from "../../hooks/semester/useGetSemesters";
 import { SingleSpinner } from "../../components/Spinners/Spinners";
 import { Icon } from "@iconify/react";
 import { DateRangeInput } from "../../components/FormComponents/InputComponents";
-import { dateRangeValidationSchema } from "../../ComponentConfig/YupValidationSchema";
+import { dateRangeValidationSchema } from "../../utils/validation";
 import { SchoolYearSelector } from "../../components/FormComponents/YearPicker";
 import CustomDropdown from "../../components/Dropdowns/Dropdowns";
 import {

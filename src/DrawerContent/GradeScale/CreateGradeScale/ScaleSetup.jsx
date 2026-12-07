@@ -3,7 +3,7 @@ import HorizontalDashedLine from "../../../components/DashedLine/HorizonetalDash
 import { useRef, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { allFieldsValid } from "../../../utils/functions";
-import { numberSchema } from "../../../ComponentConfig/YupValidationSchema";
+import { numberSchema } from "../../../utils/validation";
 import { useSelector, useDispatch } from "react-redux";
 import { useQueryClient } from "@tanstack/react-query";
 import {

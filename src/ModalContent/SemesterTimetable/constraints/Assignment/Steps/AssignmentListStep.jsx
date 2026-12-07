@@ -14,7 +14,7 @@ import {
 import { useGetCoursesSchoolSemesterId } from "../../../../../hooks/semesterTimetableHelper/useGetCoursesSchoolSemesterId";
 import RectangleSkeleton from "../../../../../components/SkeletonPageLoader/RectangularSkeleton";
 import { TimeRangeInput } from "../../../../../components/FormComponents/InputComponents";
-import { timeRangeSchema } from "../../../../../ComponentConfig/YupValidationSchema";
+import { timeRangeSchema } from "../../../../../utils/validation";
 import CustomDropdown from "../../../../../components/Dropdowns/Dropdowns";
 import { useGetTeachersSemesterId } from "../../../../../hooks/semesterTimetableHelper/useGetTeachersSemesterId";
 function AssignmentListStep({

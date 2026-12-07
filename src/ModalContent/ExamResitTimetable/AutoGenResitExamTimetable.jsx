@@ -9,7 +9,7 @@ import { useEffect, useRef, useState } from "react";
 import {
   numberSchema,
   timeRangeSchema,
-} from "../../ComponentConfig/YupValidationSchema";
+} from "../../utils/validation";
 import { allFieldsValid, convertToMySQLTimeHHMM } from "../../utils/functions";
 import { useAutoGenResitExamTimetable } from "../../hooks/resitExamTimetable/useAutoGenResitExamTimetable";
 import { useCreateResitTimetable } from "../../hooks/resitExamTimetable/useCreateResitTimetable";

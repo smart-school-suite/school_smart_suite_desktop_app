@@ -4,7 +4,7 @@ import { Fragment, useRef } from "react";
 import { useDispatch, useSelector } from "react-redux";
 import { motion } from "framer-motion";
 import { DateTimeInput } from "../../../components/FormComponents/InputComponents";
-import { dateTimeValidationSchema } from "../../../ComponentConfig/YupValidationSchema";
+import { dateTimeValidationSchema } from "../../../utils/validation";
 import {
   setPublicationType,
   setPublicationValue,

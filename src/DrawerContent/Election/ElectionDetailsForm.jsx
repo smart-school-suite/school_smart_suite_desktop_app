@@ -1,5 +1,5 @@
 import { forwardRef, useImperativeHandle, useRef, useState } from "react";
-import { dateTimeRangeValidationSchema } from "../../ComponentConfig/YupValidationSchema";
+import { dateTimeRangeValidationSchema } from "../../utils/validation";
 import CustomDropdown from "../../components/Dropdowns/Dropdowns";
 import {
   DateTimeRangeInput,

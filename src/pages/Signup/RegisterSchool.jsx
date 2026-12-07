@@ -4,7 +4,7 @@ import { ArrowLeft, Check } from "lucide-react";
 import { Fragment, useRef, useState } from "react";
 import { useDispatch, useSelector } from "react-redux";
 import { useNavigate } from "react-router-dom";
-import { nameSchema } from "../../ComponentConfig/YupValidationSchema";
+import { nameSchema } from "../../utils/validation";
 import {
   setSignUpFieldError,
   setSignUpFieldValidity,

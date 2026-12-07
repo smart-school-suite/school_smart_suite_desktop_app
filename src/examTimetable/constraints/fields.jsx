@@ -1,6 +1,6 @@
 import { eachDayOfInterval, format, parseISO } from "date-fns";
 import { useMemo } from "react";
-import { timeRangeSchema } from "../../ComponentConfig/YupValidationSchema";
+import { timeRangeSchema } from "../../utils/validation";
 import CustomDropdown, { MultiSelectDropdown } from "../../components/Dropdowns/Dropdowns";
 import {
   NumberInput,
