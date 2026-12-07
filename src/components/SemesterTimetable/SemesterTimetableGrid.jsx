@@ -224,7 +224,7 @@ function GenerateButton({ label = "Generate Timetable", variant = "primary" }) {
   const { start, isPending, isConfigured } = useStartGeneration();
   if (!isConfigured) return null;
   return (
-    <Button variant={variant === "outline" ? "secondary" : "pressable"} onClick={start} disabled={isPending}>
+    <Button variant={variant === "outline" ? "outline" : "pressable"} onClick={start} disabled={isPending}>
       {isPending ? "Starting..." : label}
     </Button>
   );

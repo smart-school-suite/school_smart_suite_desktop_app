@@ -14,8 +14,9 @@ import { Icon } from "@iconify/react";
  *
  * variant  pressable (default: raised, tactile brand button for every call
  *          to action) | primary (the same colour, flat) | secondary (white,
- *          bordered) | soft (tinted) | ghost (no surface; tints and presses
- *          in on use) | link (inline text)
+ *          bordered, raised) | outline (brand border, lightly raised; an
+ *          alternative action next to a CTA) | soft (tinted) | ghost (no
+ *          fill, barely raised) | link (inline text)
  * danger   red version of any variant (destructive actions)
  * size     md (default, 36px) | sm (32px: compact rows, cards, table toolbars)
  *          | lg (44px: auth forms, landing CTAs)
