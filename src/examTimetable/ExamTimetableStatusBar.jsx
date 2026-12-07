@@ -11,7 +11,7 @@ import { SCHEDULER_STATUS } from "../utils/semesterTimetable/schedulerStatus";
 import ActivateExamTimetableVersion from "./ActivateExamTimetableVersion";
 import DiagnosticWrapper from "./DiagnosticWrapper";
 import { useKindState, useTimetableKind } from "./TimetableKindContext";
-
+import Button from "../components/Buttons/Button";
 /** Pinned under a generated exam timetable: its state, whether it is active, and how to activate it. */
 function ExamTimetableStatusBar({ examCount }) {
   const kind = useTimetableKind();
@@ -71,18 +71,19 @@ function ExamTimetableStatusBar({ examCount }) {
       <div className="d-flex align-items-center gap-2 flex-shrink-0">
         {isPartial && (
           <DrawerTrigger title="Problems & solutions" drawerChildren={DiagnosticWrapper}>
-            <button className="border rounded-3 bg-white px-3 py-1 font-size-sm text-nowrap">Review requests</button>
+            <Button variant="secondary" size="sm" className="text-nowrap">Review requests</Button>
           </DrawerTrigger>
         )}
         {!isActive && !examEnded && (
-          <button
-            className="d-inline-flex align-items-center gap-1 border-none rounded-3 primary-background text-white px-3 py-1 font-size-sm text-nowrap"
+          <Button
+            size="sm"
+            className="text-nowrap"
             disabled={isActiveLoading}
             onClick={() => setShowActivate(true)}
           >
             <CalendarCheck size={14} />
             {activeVersion ? "Activate & replace" : "Activate version"}
-          </button>
+          </Button>
         )}
       </div>
 

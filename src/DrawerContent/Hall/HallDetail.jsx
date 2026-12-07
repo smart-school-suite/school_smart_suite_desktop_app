@@ -1,9 +1,9 @@
 import { useGetHallDetail } from "../../hooks/hall/useGetHallDetail";
-import { Icon } from "@iconify/react";
 import RectangleSkeleton from "../../components/SkeletonPageLoader/RectangularSkeleton";
 import { Fragment } from "react";
 import { format, parseISO } from "date-fns";
 import HorizontalDashedLine from "../../components/DashedLine/HorizonetalDashedLine";
+import Button from "../../components/Buttons/Button";
 function HallDetails({ handleClose, drawerData }) {
   const {
     data: hallDetails,
@@ -127,12 +127,9 @@ function HallDetails({ handleClose, drawerData }) {
                   thickness={0.5}
                 />
                 <div className="d-flex flex-row align-items-center justify-content-between py-3 px-2">
-                  <button
-                    className="border-none bg-none"
-                    onClick={() => handleClose()}
-                  >
+                  <Button variant="ghost" onClick={() => handleClose()}>
                     Cancel
-                  </button>
+                  </Button>
                 </div>
               </div>
             </div>

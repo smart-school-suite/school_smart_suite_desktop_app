@@ -1,8 +1,8 @@
-import { CircleX, TriangleAlert } from "lucide-react";
+import { TriangleAlert } from "lucide-react";
 import { Fragment } from "react";
 import RectangleSkeleton from "../../components/SkeletonPageLoader/RectangularSkeleton";
 import { useGetJobErrors } from "../../hooks/job/useGetJobErrors";
-
+import { CloseButton } from "../../components/Buttons/Button";
 /** Colours per reason, so the kind of problem reads at a glance. */
 const REASON_STYLE = {
   already_exists: { background: "#eef4ff", color: "#2f5bd3" },
@@ -42,14 +42,7 @@ function JobError({ handleClose, rowData }) {
             <span className="text-muted">{report.summary}</span>
           )}
         </div>
-        <button
-          onClick={() => handleClose()}
-          className="border-none border rounded-circle bg-transparent p-0"
-          style={{ width: "2rem", height: "2rem", display: "grid", placeItems: "center", cursor: "pointer" }}
-          aria-label="Close"
-        >
-          <CircleX size={16} />
-        </button>
+        <CloseButton onClick={() => handleClose()} />
       </div>
 
       <div

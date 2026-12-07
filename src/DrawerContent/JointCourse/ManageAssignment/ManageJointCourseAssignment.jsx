@@ -12,7 +12,7 @@ import CourseAssignmentSummary from "./CourseAssignmentSummary";
 import CurrentAssignment from "./CurrentAssignment";
 import TeacherAvatar from "./TeacherAvatar";
 import TeacherPicker from "./TeacherPicker";
-
+import Button from "../../../components/Buttons/Button";
 const VIEW = { OVERVIEW: "overview", SELECT: "select" };
 
 const slide = (direction) => ({
@@ -134,16 +134,12 @@ function ManageJointCourseAssignment({ handleClose, drawerData }) {
                   </motion.section>
                 ) : (
                   <motion.div key="select" {...slide(1)}>
-                    <button
-                      type="button"
-                      onClick={backToOverview}
-                      className="btn btn-link p-0 mb-3 d-flex align-items-center gap-1 text-decoration-none fw-medium text-primary-500 font-size-sm"
-                    >
+                    <Button variant="link" className="mb-3 fw-medium" onClick={backToOverview}>
                       <Icon icon="lucide:arrow-left" width={14} height={14} />
                       <span>
                         {current ? "Back to current assignment" : "Back"}
                       </span>
-                    </button>
+                    </Button>
                     <TeacherPicker
                       teachers={teachers}
                       selectedId={selectedId}
@@ -163,14 +159,13 @@ function ManageJointCourseAssignment({ handleClose, drawerData }) {
         <div className="d-flex flex-column w-100">
           <HorizontalDashedLine dashed={false} color="#ccc" thickness={0.5} />
           <div className="d-flex flex-row align-items-center justify-content-between gap-2 p-2">
-            <button
-              type="button"
-              className="border-none bg-none p-2"
+            <Button
+              variant="ghost"
               onClick={() => (view === VIEW.SELECT ? backToOverview() : handleClose())}
               disabled={save.isPending}
             >
               Cancel
-            </button>
+            </Button>
             {view === VIEW.SELECT && assignment && (
               <div className="d-flex flex-row align-items-center gap-2 min-w-0">
                 <div className="d-flex flex-row align-items-center gap-2 min-w-0">
@@ -192,15 +187,14 @@ function ManageJointCourseAssignment({ handleClose, drawerData }) {
                     </span>
                   )}
                 </div>
-                <button
-                  type="button"
-                  className="border-none rounded-3 primary-background text-white font-size-sm px-3 py-2 flex-shrink-0"
+                <Button
+                  className="flex-shrink-0"
                   onClick={confirm}
                   disabled={!canConfirm}
-                  style={{ opacity: canConfirm ? 1 : 0.6 }}
+                  loading={save.isPending}
                 >
-                  {save.isPending ? <SingleSpinner /> : replacing ? "Save Changes" : "Assign Teacher"}
-                </button>
+                  {replacing ? "Save Changes" : "Assign Teacher"}
+                </Button>
               </div>
             )}
           </div>

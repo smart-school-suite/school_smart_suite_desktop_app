@@ -1,9 +1,9 @@
-import { CircleX, Pencil } from "lucide-react";
+import { Pencil } from "lucide-react";
 import {
   formatElectionDateTime,
 } from "../../utils/election/electionDisplay";
 import RichTextContent from "../../components/TextComponents/RichTextContent";
-
+import Button, { CloseButton } from "../../components/Buttons/Button";
 const LOCKED = ["voting_open", "voting_closed", "completed", "cancelled"];
 
 function Row({ label, hint, children }) {
@@ -31,15 +31,7 @@ export default function ElectionSettingsDialog({ rowData: election, handleClose,
           <span className="font-size-sm fw-semibold">Election settings</span>
           <span className="text-iron-500 font-size-xs text-truncate">{election?.title ?? election?.election_type?.election_title}</span>
         </div>
-        <button
-          type="button"
-          onClick={() => handleClose?.()}
-          className="border-none border rounded-circle bg-transparent p-0 d-grid flex-shrink-0"
-          style={{ width: "2rem", height: "2rem", placeItems: "center" }}
-          aria-label="Close"
-        >
-          <CircleX size={16} />
-        </button>
+        <CloseButton className="flex-shrink-0" onClick={() => handleClose?.()} />
       </div>
       <div className="px-3 pt-1 pb-2 d-flex flex-column">
         <Row label="Election type">{election?.election_type?.election_title}</Row>
@@ -59,13 +51,13 @@ export default function ElectionSettingsDialog({ rowData: election, handleClose,
           {editable ? "Settings can change until voting starts." : "Settings are locked once voting starts."}
         </span>
         <div className="d-flex flex-row gap-2">
-          <button type="button" className="border px-3 py-2 rounded-3 font-size-sm bg-white" onClick={() => handleClose?.()}>
+          <Button variant="secondary" onClick={() => handleClose?.()}>
             Close
-          </button>
+          </Button>
           {editable && (
-            <button type="button" className="border-none px-3 py-2 rounded-3 font-size-sm primary-background text-white d-flex flex-row align-items-center gap-1" onClick={onEdit}>
+            <Button onClick={onEdit}>
               <Pencil size={13} /> Edit settings
-            </button>
+            </Button>
           )}
         </div>
       </div>

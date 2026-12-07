@@ -6,6 +6,7 @@ import { setJointCourseTerm } from "../../Slices/jointCourse/jointCourseTimetabl
 import { dayLabel, formatDuration, formatTime, sortDays } from "../../utils/semesterTimetable/timeUtils";
 import DrawerTrigger from "../drawer/DrawerTrigger";
 import TermDropdown from "./TermDropdown";
+import Button from "../Buttons/Button";
 import "../../styles/jointCourseSlots.css";
 
 function JointCourseWorkspace() {
@@ -53,15 +54,9 @@ function GenerateButton({ course, label, outline = false }) {
       showHeader={false}
       closeOnOutsideClick={false}
     >
-      <button
-        type="button"
-        className={`rounded-3 font-size-sm px-3 py-2 d-flex flex-row align-items-center gap-2 ${
-          outline ? "bg-white border" : "border-none primary-background text-white"
-        }`}
-      >
-        <Icon icon="lucide:sparkles" width={16} height={16} />
-        <span>{label}</span>
-      </button>
+      <Button variant={outline ? "secondary" : "pressable"} icon="lucide:sparkles">
+        {label}
+      </Button>
     </DrawerTrigger>
   );
 }

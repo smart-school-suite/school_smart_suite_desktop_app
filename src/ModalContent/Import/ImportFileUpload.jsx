@@ -3,7 +3,7 @@ import { useMemo } from "react";
 import ImportDropzone from "../../components/Import/ImportDropzone";
 import { handleGeneratedTemplateDownload, handleTemplateDownload } from "../../utils/file/fileDownload";
 import { isGroupRequired, splitColumns } from "../../utils/file/importSpreadsheet";
-
+import Button from "../../components/Buttons/Button";
 /**
  * Step 1: choose the file. Says up front which columns the file needs, so
  * people can check their file before going further, and offers the
@@ -81,13 +81,9 @@ export default function ImportFileUpload({ wizard, module, template }) {
             <span className="text-iron-500 font-size-sm">
               The template has every column named so they match on their own, with example rows to replace.
             </span>
-            <button
-              type="button"
-              onClick={downloadTemplate}
-              className="mt-auto border rounded-3 bg-white px-3 py-2 d-flex flex-row align-items-center justify-content-center gap-2 font-size-sm"
-            >
+            <Button variant="secondary" className="mt-auto" onClick={downloadTemplate}>
               <Download size={15} /> Download template
-            </button>
+            </Button>
           </div>
         </div>
       </div>

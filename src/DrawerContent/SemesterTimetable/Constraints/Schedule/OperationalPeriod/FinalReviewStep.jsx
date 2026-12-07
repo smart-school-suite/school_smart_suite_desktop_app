@@ -1,18 +1,7 @@
 import { Badge, BADGE_VARIANT } from "@/components/Renderer/badges";
 import toast from "react-hot-toast";
 import { useDispatch, useSelector } from "react-redux";
-import {
-  DayList,
-  DayRow,
-  EmptyState,
-  IconButton,
-  Section,
-  Stats,
-  TextButton,
-  TimeSpan,
-  WizardFooter,
-  WizardStep,
-} from "../../../../../components/SemesterTimetable/ConstraintWizard/WizardPrimitives";
+import { DayList, DayRow, EmptyState, Section, Stats, TimeSpan, WizardFooter, WizardStep } from "../../../../../components/SemesterTimetable/ConstraintWizard/WizardPrimitives";
 import ToastSuccess from "../../../../../components/Toast/ToastSuccess";
 import { setOperationalPeriodField } from "../../../../../Slices/SemesterTimetable/semesterTimetableSlice";
 import {
@@ -21,6 +10,7 @@ import {
   toHours,
 } from "../../../../../utils/semesterTimetable/timeUtils";
 
+import Button from "../../../../../components/Buttons/Button";
 function FinalReviewStep({ handleClose, previousStep, goToStep }) {
   const dispatch = useDispatch();
   const operationalPeriod = useSelector(
@@ -92,19 +82,21 @@ function FinalReviewStep({ handleClose, previousStep, goToStep }) {
         label="Week at a glance"
         action={
           <>
-            <TextButton
+            <Button
+              variant="ghost"
+              size="sm"
               icon="lucide:clock"
-              tone="muted"
               onClick={() => goToStep("DEFAULT_OPERATIONAL_PERIOD")}
             >
               Normal hours
-            </TextButton>
-            <TextButton
+            </Button>
+            <Button
+              variant="link"
               icon="lucide:pencil"
               onClick={() => goToStep("OPERATIONAL_PERIOD_CONFIGURE_EXCEPTION")}
             >
               Exceptions
-            </TextButton>
+            </Button>
           </>
         }
       >
@@ -124,10 +116,11 @@ function FinalReviewStep({ handleClose, previousStep, goToStep }) {
                     )
                   }
                   actions={
-                    <IconButton
+                    <Button
+                      variant="ghost"
+                      size="sm"
+                      danger
                       icon="lucide:x"
-                      label="Remove day"
-                      tone="danger"
                       onClick={() =>
                         dispatch(
                           setOperationalPeriodField({
@@ -136,6 +129,8 @@ function FinalReviewStep({ handleClose, previousStep, goToStep }) {
                           }),
                         )
                       }
+                      aria-label="Remove day"
+                      title="Remove day"
                     />
                   }
                 >

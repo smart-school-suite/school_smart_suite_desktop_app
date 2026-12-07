@@ -1,6 +1,7 @@
 import { Icon } from "@iconify/react";
 import { useSelector } from "react-redux";
 import { useNavigate } from "react-router-dom";
+import Button from "../../components/Buttons/Button";
 function Hero() {
   const navigate = useNavigate();
   const darkMode = useSelector((state) => state.theme.darkMode);
@@ -101,22 +102,12 @@ function Hero() {
               </div>
 
               <div className="d-flex flex-row align-items-center gap-2 w-50 d-flex flex-row justify-content-center">
-                <button
-                  className="px-5 font-size-sm py-3 rounded-3 border-none primary-background text-white"
-                  onClick={() => {
-                    navigate("/register-school");
-                  }}
-                >
+                <Button size="lg" onClick={() => navigate("/register-school")}>
                   Get Started
-                </button>
-                <button
-                  className="px-5 font-size-sm py-3 rounded-3 rounded-3 border-none primary-background-100 color-primary"
-                  onClick={() => {
-                    navigate("/login-school-admin");
-                  }}
-                >
+                </Button>
+                <Button variant="soft" size="lg" onClick={() => navigate("/login-school-admin")}>
                   Login
-                </button>
+                </Button>
               </div>
             </div>
           </div>

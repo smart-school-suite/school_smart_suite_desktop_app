@@ -11,6 +11,7 @@ import {
   updateSignUpFormField,
 } from "../../Slices/Asynslices/AuthSlice";
 import { allFieldsValid } from "../../utils/functions";
+import Button from "../../components/Buttons/Button";
 function RegisterSchoolBranch() {  
   const signUpForm = useSelector((state) => state.auth.signUpForm);
   const signUpFieldValidity = useSelector((state) => state.auth.signUpFieldValidity);
@@ -251,13 +252,9 @@ function RegisterSchoolBranch() {
                 <span>Back</span>
               </div>
               <div>
-                <button
-                  className="border-none p-2 rounded-2 font-size-sm px-4 primary-background text-white"
-                  onClick={handleNext}
-                  disabled={!isStepComplete}
-                >
+                <Button onClick={handleNext} disabled={!isStepComplete}>
                   Next
-                </button>
+                </Button>
               </div>
             </div>
           </div>

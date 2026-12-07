@@ -13,7 +13,7 @@ import {
 } from "lucide-react";
 import HorizontalLine from "../../components/DashedLine/HorizontalLine";
 import { useNavigate } from "react-router-dom";
-import EmptyState, { EmptyStateButton } from "../../components/errors/EmptyState";
+import EmptyState from "../../components/errors/EmptyState";
 import QueryErrorState from "../../components/errors/QueryErrorState";
 import { isEmptyListError } from "../../utils/query/emptyList";
 import CustomModal from "../../components/Modals/Modal";
@@ -27,6 +27,7 @@ import { tuitionFeeColDefs } from "../../utils/table/colDefs/tuitionfee/tuitionF
 import TableToolbar from "../../components/TableFilters/TableToolbar";
 import { TableFilterLayout } from "../../components/TableFilters/TableFilterPanel";
 import { useTableFilters } from "../../components/TableFilters/useTableFilters";
+import Button from "../../components/Buttons/Button";
 function TuitionFees() {
   const { data: tuitionFees, isLoading, error, refetch, isFetching } = useGetTuitionFees();
   const navigate = useNavigate();
@@ -81,10 +82,10 @@ function TuitionFees() {
               mascotHeight="6rem"
               actions={
                 <div className="d-flex flex-row gap-2 justify-content-center">
-                  <EmptyStateButton icon={Users} onClick={() => navigate("/students")}>Go to students</EmptyStateButton>
-                  <EmptyStateButton variant="secondary" icon={CalendarRange} onClick={() => navigate("/academic-year")}>
+                  <Button icon={Users} onClick={() => navigate("/students")}>Go to students</Button>
+                  <Button variant="secondary" icon={CalendarRange} onClick={() => navigate("/academic-year")}>
                     Go to academic years
-                  </EmptyStateButton>
+                  </Button>
                 </div>
               }
             />

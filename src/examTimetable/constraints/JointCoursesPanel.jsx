@@ -6,7 +6,7 @@ import { EmptyState, Section, Stats, TimeSpan, WizardFooter, WizardStep } from "
 import "../../styles/jointCourseSlots.css";
 import { formatExamDate, SetupNotice, useJointCourseReadiness } from "./fields";
 import { useTimetableKind } from "../TimetableKindContext";
-
+import Button from "../../components/Buttons/Button";
 /**
  * Read-only view of the exam's joint courses. Their times are set on the Joint
  * Course Timetable page; this timetable places them there, and generation waits
@@ -69,9 +69,9 @@ function JointCoursesPanel({ handleClose, constraint }) {
             </div>
             <h2 className="cw-title font-size-sm fw-medium">{constraint?.name ?? kind.joint.rowLabel}</h2>
           </div>
-          <button type="button" className="cw-icon-btn" onClick={handleClose} aria-label="Close">
+          <Button variant="ghost" onClick={handleClose} aria-label="Close">
             <Icon icon="lucide:x" width={18} height={18} />
-          </button>
+          </Button>
         </div>
       </header>
 
@@ -112,10 +112,10 @@ function ConfigureFallback({ courses, allMissing, onConfigure }) {
           </span>
         ))}
       </div>
-      <button type="button" className="cw-btn cw-btn--primary mt-1" onClick={onConfigure}>
+      <Button className="mt-1" onClick={onConfigure}>
         <span>Configure {kind.joint.pageName.toLowerCase()}</span>
         <Icon icon="lucide:arrow-up-right" width={16} height={16} />
-      </button>
+      </Button>
     </div>
   );
 }

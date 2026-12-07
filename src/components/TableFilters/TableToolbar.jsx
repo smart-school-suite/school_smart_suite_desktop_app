@@ -28,6 +28,7 @@ import {
   operatorFor,
 } from "./filterEngine";
 import Popover from "./Popover";
+import Button from "../Buttons/Button";
 import "./tableFilters.css";
 
 function TableToolbar({
@@ -66,37 +67,32 @@ function TableToolbar({
           />
         </div>
         <div className="tf-toolbar__tools">
-          <button
-            type="button"
-            className={`tf-btn ${state.panelOpen || conditionCount ? "is-active" : ""}`}
+          <Button
+            variant={state.panelOpen || conditionCount ? "soft" : "secondary"}
+            size="sm"
+            icon={ListFilter}
             onClick={() => filters.togglePanel()}
             aria-pressed={state.panelOpen}
           >
-            <ListFilter size={15} strokeWidth={1.75} />
-            <span>Filters</span>
+            Filters
             {conditionCount > 0 && (
               <span className="tf-count">{conditionCount}</span>
             )}
-          </button>
+          </Button>
           {activeCount > 0 && (
-            <button
-              type="button"
-              className="tf-btn tf-btn--ghost"
-              onClick={handleReset}
-            >
-              <RotateCcw size={14} strokeWidth={1.75} />
-              <span>Clear all</span>
-            </button>
+            <Button variant="ghost" size="sm" icon={RotateCcw} onClick={handleReset}>
+              Clear all
+            </Button>
           )}
           <span className="tf-divider" aria-hidden="true" />
           <ModalButton
             action={{ modalContent: Export }}
             size="xl"
             rowData={{ tableRef, columns }}
-            classname="tf-btn"
           >
-            <ArrowDownFromLine size={12} strokeWidth={1.75} />
-            <span>Export</span>
+            <Button variant="secondary" size="sm" icon={ArrowDownFromLine}>
+              Export
+            </Button>
           </ModalButton>
           <ModalButton
             action={{ modalContent: TableColumnSetting }}
@@ -106,13 +102,8 @@ function TableToolbar({
               onSaveSuccess: filters.saveColumnLayout,
               onResetSuccess: filters.resetColumnLayout,
             }}
-            classname="tf-btn tf-btn--icon"
           >
-            <Settings2
-              size={15}
-              strokeWidth={1.75}
-              aria-label="Table settings"
-            />
+            <Button variant="secondary" size="sm" icon={Settings2} aria-label="Table settings" title="Table settings" />
           </ModalButton>
           {actions}
         </div>
@@ -280,21 +271,13 @@ function ChipEditor({ filters, column, initial, close }) {
         </span>
         <div className="d-flex gap-2">
           {initial && (
-            <button
-              type="button"
-              className="tf-btn tf-btn--ghost"
-              onClick={() => save(null)}
-            >
+            <Button variant="ghost" size="sm" onClick={() => save(null)}>
               Clear
-            </button>
+            </Button>
           )}
-          <button
-            type="submit"
-            className="tf-btn tf-btn--primary"
-            disabled={!complete}
-          >
+          <Button size="sm" type="submit" disabled={!complete}>
             Apply
-          </button>
+          </Button>
         </div>
       </div>
     </form>

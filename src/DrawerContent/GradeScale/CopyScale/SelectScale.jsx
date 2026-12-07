@@ -1,4 +1,4 @@
-import { Dot, Scale, CircleCheck, X } from "lucide-react";
+import { Dot, Scale, CircleCheck } from "lucide-react";
 import SearchInput from "../../../components/FormComponents/InputComponents/SearchInput";
 import HorizontalDashedLine from "../../../components/DashedLine/HorizonetalDashedLine";
 import { useGetGradeScaleCategories } from "../../../hooks/gradeScale/useGetGradeScaleCategories";
@@ -12,6 +12,7 @@ import {
   setCopyScaleValue,
   resetCopyScaleState,
 } from "../../../Slices/academics/gradeScaleSlice";
+import Button, { CloseButton } from "../../../components/Buttons/Button";
 function SelectScale({
   handleClose,
   nextStep,
@@ -38,23 +39,13 @@ function SelectScale({
     <>
       <div className="d-flex flex-row align-items-center justify-content-between border-bottom p-2 font-size-sm">
         <span className="fw-medium">Copy Grade Scale</span>
-        <button
-          className="bg-none border-none border rounded-circle"
+        <CloseButton
           aria-label="Close drawer"
           onClick={() => {
             dispatch(resetCopyScaleState());
             handleClose();
           }}
-          style={{
-            width: "2rem",
-            height: "2rem",
-            display: "grid",
-            placeItems: "center",
-            cursor: "pointer",
-          }}
-        >
-          <X size={16} />
-        </button>
+        />
       </div>
       <div className="drawer-content px-2 font-size-sm pt-2 pb-5">
         <div className="d-flex flex-column gap-3">
@@ -207,9 +198,9 @@ function SelectScale({
                           <div className="d-flex flex-row align-items-center gap-2 flex-wrap">
                             {category?.grade_scale?.map((grade) => (
                               <Fragment>
-                                <button className="border-none rounded-3 bg-none p-2 border">
+                                <Button variant="secondary">
                                   {grade?.grade?.letter_grade}
-                                </button>
+                                </Button>
                               </Fragment>
                             ))}
                           </div>
@@ -247,24 +238,23 @@ function SelectScale({
         <div className="d-flex flex-column w-100">
           <HorizontalDashedLine dashed={false} color="#ccc" thickness={0.5} />
           <div className="d-flex flex-row align-items-center justify-content-between p-2">
-            <button
-              className="border-none bg-none p-2"
+            <Button
+              variant="ghost"
               onClick={() => {
                 dispatch(resetCopyScaleState());
                 handleClose();
               }}
             >
               cancel
-            </button>
+            </Button>
             {moduleState?.sourceScale && (
-              <button
-                className="rouned primary-background text-white border-none px-3 py-2 rounded-3"
+              <Button
                 onClick={() => {
                   nextStep();
                 }}
               >
                 Review Scale
-              </button>
+              </Button>
             )}
           </div>
         </div>

@@ -8,10 +8,10 @@ import {
   useSortable,
 } from "@dnd-kit/sortable";
 import { CSS } from "@dnd-kit/utilities";
-import { CircleX } from "lucide-react";
 import Check from "../../components/FormComponents/InputComponents/Check";
 import SearchInput from "../../components/FormComponents/InputComponents/SearchInput";
 import { useClientSearch } from "../../hooks/common/useClientSearch";
+import Button, { CloseButton } from "../../components/Buttons/Button";
 
 const DEFAULT_EXCLUDED_FIELDS = [
   "action",
@@ -206,19 +206,7 @@ export default function TableColumnSetting(props) {
           <span className="text-muted font-size-sm">{subtitle}</span>
         </div>
         {handleClose && (
-          <button
-            onClick={handleClose}
-            className="border-none border rounded-circle bg-transparent p-0"
-            style={{
-              width: "2rem",
-              height: "2rem",
-              display: "grid",
-              placeItems: "center",
-              cursor: "pointer",
-            }}
-          >
-            <CircleX size={16} />
-          </button>
+          <CloseButton onClick={handleClose} />
         )}
       </div>
 
@@ -361,18 +349,12 @@ export default function TableColumnSetting(props) {
           Reset to Default
         </button>
         <div className="d-flex flex-row align-items-center gap-2">
-          <button
-            className="border-none border bg-transparent px-3 py-2 font-size-sm rounded-3"
-            onClick={handleClose}
-          >
+          <Button variant="secondary" onClick={handleClose}>
             Cancel
-          </button>
-          <button
-            className="border-none primary-background text-white font-size-sm rounded-3 px-3 py-2"
-            onClick={handleSaveChanges}
-          >
+          </Button>
+          <Button onClick={handleSaveChanges}>
             Save Changes
-          </button>
+          </Button>
         </div>
       </div>
     </div>

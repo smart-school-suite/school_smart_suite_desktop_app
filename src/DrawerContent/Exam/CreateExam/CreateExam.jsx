@@ -1,18 +1,17 @@
-import { BookOpenCheck, Calculator, Dot, X } from "lucide-react";
+import { BookOpenCheck, Calculator, Dot } from "lucide-react";
 import { useMemo, useState } from "react";
 import { useDispatch, useSelector } from "react-redux";
 import { numberSchema } from "../../../utils/validation";
 import HorizontalDashedLine from "../../../components/DashedLine/HorizonetalDashedLine";
 import FormErrorBanner from "../../../components/errors/FormErrorBanner";
 import { NumberInput } from "../../../components/FormComponents/InputComponents";
-import { SingleSpinner } from "../../../components/Spinners/Spinners";
 import RuleDateField from "../../../components/UpdateRules/RuleDateField";
 import { useCreateExam } from "../../../hooks/exam/useCreateExam";
 import { useFormError } from "../../../hooks/form/useFormError";
 import { resetCreateExamState } from "../../../Slices/exam/examSlice";
 import { boundsFor, dateError } from "../../../utils/updateRules/dateRules";
 import { SelectedSemester } from "./SelectExamType";
-
+import Button, { CloseButton } from "../../../components/Buttons/Button";
 const TYPE_LABEL = { ca: "Continuous Assessment", exam: "Semester Exam" };
 
 const scoreSchema = numberSchema({
@@ -129,15 +128,7 @@ function CreateExam({ handleClose, previousStep, fullStep, currentStep }) {
     <>
       <div className="d-flex flex-row align-items-center justify-content-between border-bottom p-2 font-size-sm">
         <span className="fw-medium">Create Exam</span>
-        <button
-          className="bg-none border-none border rounded-circle"
-          aria-label="Close drawer"
-          onClick={close}
-          disabled={isPending}
-          style={{ width: "2rem", height: "2rem", display: "grid", placeItems: "center", cursor: "pointer" }}
-        >
-          <X size={16} />
-        </button>
+        <CloseButton aria-label="Close drawer" onClick={close} disabled={isPending} />
       </div>
       <div className="drawer-content px-2 font-size-sm pt-2 pb-5">
         <FormErrorBanner ref={errorBannerRef} error={formError} onDismiss={clearFormError} />
@@ -200,17 +191,10 @@ function CreateExam({ handleClose, previousStep, fullStep, currentStep }) {
         <div className="d-flex flex-column w-100">
           <HorizontalDashedLine dashed={false} color="#ccc" thickness={0.5} />
           <div className="d-flex flex-row align-items-center justify-content-between p-2">
-            <button type="button" className="border-none bg-none p-2" onClick={previousStep} disabled={isPending}>
+            <Button variant="ghost" onClick={previousStep} disabled={isPending}>
               Back (select exam)
-            </button>
-            <button
-              type="button"
-              className="primary-background text-white border-none px-3 py-2 rounded-3"
-              onClick={handleSubmit}
-              disabled={isPending}
-            >
-              {isPending ? <SingleSpinner /> : "Create Exam"}
-            </button>
+            </Button>
+            <Button onClick={handleSubmit} loading={isPending}>Create Exam</Button>
           </div>
         </div>
       </div>

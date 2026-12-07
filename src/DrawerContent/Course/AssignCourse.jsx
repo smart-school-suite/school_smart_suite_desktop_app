@@ -2,7 +2,6 @@ import { useState } from "react";
 import HorizontalDashedLine from "../../components/DashedLine/HorizonetalDashedLine";
 import FormErrorBanner from "../../components/errors/FormErrorBanner";
 import SearchInput from "../../components/FormComponents/InputComponents/SearchInput";
-import { SingleSpinner } from "../../components/Spinners/Spinners";
 import TeacherSelectList from "../../components/Teacher/TeacherSelectList";
 import { useDebounce } from "../../hooks/common/useDebounce";
 import { useFormError } from "../../hooks/form/useFormError";
@@ -10,7 +9,7 @@ import { useGetTeacherBySpecialty } from "../../hooks/teacher/useGetTeacherBySpe
 import { useAssignTeacherCourse } from "../../hooks/teacherCourse/useAssignTeacherCourse";
 import CourseSummary from "./CourseSummary";
 import { useSpecialtyTeachersEmptyState } from "../../hooks/teacher/useSpecialtyTeachersEmptyState";
-
+import Button from "../../components/Buttons/Button";
 function AssignCourse({ handleClose, drawerData }) {
   const specialtyId = drawerData?.specialtyId;
   const { data, isLoading, error } = useGetTeacherBySpecialty(specialtyId);
@@ -93,18 +92,18 @@ function AssignCourse({ handleClose, drawerData }) {
         <div className="d-flex flex-column w-100">
           <HorizontalDashedLine dashed={false} color="#ccc" thickness={0.5} />
           <div className="d-flex flex-row align-items-center justify-content-between gap-2 p-2">
-            <button type="button" className="border-none bg-none" onClick={() => handleClose?.()}>
+            <Button variant="ghost" onClick={() => handleClose?.()}>
               Cancel
-            </button>
-            <button
-              type="button"
-              className="border-none rounded-3 primary-background text-white font-size-sm px-3 py-2 text-truncate"
-              style={{ maxWidth: "60%", opacity: selected ? 1 : 0.6 }}
+            </Button>
+            <Button
+              className="text-truncate"
+              style={{ maxWidth: "60%" }}
               onClick={handleSubmit}
-              disabled={isPending || !selected}
+              disabled={!selected}
+              loading={isPending}
             >
-              {isPending ? <SingleSpinner /> : selected ? `Assign ${selected.name}` : "Assign Teacher"}
-            </button>
+              {selected ? `Assign ${selected.name}` : "Assign Teacher"}
+            </Button>
           </div>
         </div>
       </div>

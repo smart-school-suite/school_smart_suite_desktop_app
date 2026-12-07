@@ -1,13 +1,10 @@
 import { useDispatch } from "react-redux";
-import {
-  Section,
-  TextButton,
-} from "../../../../components/SemesterTimetable/ConstraintWizard/WizardPrimitives";
+import { Section } from "../../../../components/SemesterTimetable/ConstraintWizard/WizardPrimitives";
 import { addSlot } from "../../../../Slices/jointCourse/jointCourseTimetableSlice";
 import { SLOT_STATUS } from "../../../../utils/jointCourseTimetable/slotValidation";
 import { dayLabel } from "../../../../utils/semesterTimetable/timeUtils";
 import TimetableSlotCard from "./TimetableSlotCard";
-
+import Button from "../../../../components/Buttons/Button";
 /** All slots of one teaching day. Adding a slot here also raises that day's count. */
 function DaySlotSection({
   courseId,
@@ -29,9 +26,13 @@ function DaySlotSection({
       hint={`${slots.length} slot${slots.length === 1 ? "" : "s"} · ${ready} ready`}
       action={
         canAdd && (
-          <TextButton icon="lucide:plus" onClick={() => dispatch(addSlot({ courseId, day }))}>
+          <Button
+            variant="link"
+            icon="lucide:plus"
+            onClick={() => dispatch(addSlot({ courseId, day }))}
+          >
             Add slot
-          </TextButton>
+          </Button>
         )
       }
     >

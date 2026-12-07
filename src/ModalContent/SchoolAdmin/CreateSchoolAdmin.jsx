@@ -1,5 +1,4 @@
 import { useRef, useState } from "react";
-import { SingleSpinner } from "../../components/Spinners/Spinners";
 import { Icon } from "@iconify/react";
 import { useCreateSchoolAdmin } from "../../hooks/schoolAdmin/useCreateSchoolAdmin";
 import { TextInput } from "../../components/FormComponents/InputComponents";
@@ -7,6 +6,7 @@ import { emailValidationSchema, nameSchema } from "../../utils/validation";
 import { allFieldsValid, objectHasEmpty } from "../../utils/functions";
 import FormErrorBanner from "../../components/errors/FormErrorBanner";
 import { useFormError } from "../../hooks/form/useFormError";
+import Button from "../../components/Buttons/Button";
 function CreateSchoolAdmin({ handleClose }) {
   const { mutate: createAdmin, isPending } =
     useCreateSchoolAdmin(handleClose);
@@ -164,13 +164,7 @@ function CreateSchoolAdmin({ handleClose }) {
           className="mb-2"
         />
         <div className="mt-2">
-          <button
-            className="rounded-3 p-2 text-white border-none primary-background font-size-sm w-100"
-            onClick={handleCreateSchoolAdmin}
-            disabled={isPending}
-          >
-            {isPending ? <SingleSpinner /> : "Create School Admin"}
-          </button>
+          <Button block onClick={handleCreateSchoolAdmin} loading={isPending}>Create School Admin</Button>
         </div>
       </div>
     </>

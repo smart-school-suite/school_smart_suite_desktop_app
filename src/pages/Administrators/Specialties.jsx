@@ -39,6 +39,7 @@ import { SpecialtyIcon } from "../../icons/Icons";
 import { SPECIALTY_COLUMNS } from "../../utils/specialty/specialtyColumns";
 import { specialtyColDefs } from "../../utils/table/colDefs/specialty/specialtyColDefs";
 import { specialtyImportColDefs } from "../../utils/table/colDefs/specialty/specialtyImportColDefs";
+import Button from "../../components/Buttons/Button";
 function Specialties() {
   const { data: specialty, isLoading, error } = useGetSpecialties();
   const tableRef = useRef();
@@ -110,22 +111,19 @@ function Specialties() {
                   module: { name: "Specialty" },
                   importModuleColDefs: specialtyImportColDefs,
                 }}
-                classname={
-                  "border-none border rounded-3 font-size-sm p-2 d-flex flex-row align-items-center gap-2 white-bg"
-                }
-                style={{ height: 36 }}
               >
-                <span style={{ lineHeight: "16px" }}>Import</span>
-                <ArrowUpFromLine size={12} />
+                <Button variant="secondary" iconRight={ArrowUpFromLine}>
+                  Import
+                </Button>
               </ModalButton>
               <DrawerTrigger
                 title="Create Specialty"
                 placement="right"
                 drawerChildren={CreateSpecialty}
               >
-                <button className="border-none border rounded-3 font-size-sm p-2 primary-background text-white text-capitalize" style={{ height: 36 }}>
+                <Button className="text-capitalize">
                   <span>Create Specialty</span>
-                </button>
+                </Button>
               </DrawerTrigger>
             </div>
           </div>
@@ -161,9 +159,9 @@ function Specialties() {
                   placement="right"
                   drawerChildren={CreateSpecialty}
                 >
-                  <button className="border-none border rounded-3 font-size-sm px-3 py-2 primary-background text-white text-capitalize">
+                  <Button className="text-capitalize">
                     <span>Create Specialty</span>
-                  </button>
+                  </Button>
                 </DrawerTrigger>
               </div>
             </div>

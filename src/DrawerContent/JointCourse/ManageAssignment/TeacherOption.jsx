@@ -12,7 +12,7 @@ import {
 import { useState } from "react";
 import { isHighWorkload } from "../../../utils/jointCourse/teacherAssignment";
 import TeacherAvatar from "./TeacherAvatar";
-
+import Button from "../../../components/Buttons/Button";
 function TeacherOption({ teacher, selected, onSelect }) {
   const [showAllQualifications, setShowAllQualifications] = useState(false);
 
@@ -131,27 +131,19 @@ function TeacherOption({ teacher, selected, onSelect }) {
             )}
 
             {qualifications.length > 2 && (
-              <button
-                type="button"
-                className={`btn btn-link p-0 mt-2 font-size-xs text-decoration-none d-flex align-items-center gap-1 ${
-                  selected ? "text-primary-500" : "text-primary"
-                }`}
+              <Button
+                variant="link"
+                size="sm"
+                className="mt-2"
+                iconRight={showAllQualifications ? ChevronUp : ChevronDown}
                 onClick={(event) => {
                   event.stopPropagation();
                   setShowAllQualifications((previous) => !previous);
                 }}
                 disabled={disabled}
               >
-                {showAllQualifications ? (
-                  <>
-                    Show less <ChevronUp size={14} />
-                  </>
-                ) : (
-                  <>
-                    View all qualifications <ChevronDown size={14} />
-                  </>
-                )}
-              </button>
+                {showAllQualifications ? "Show less" : "View all qualifications"}
+              </Button>
             )}
           </>
         ) : (

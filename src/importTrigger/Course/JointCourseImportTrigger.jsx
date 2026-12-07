@@ -13,14 +13,11 @@ import {
   setRepeatableGroupValue,
   setStandardGroupValue,
 } from "../../Slices/academics/jointCourseSlice";
-import { Icon } from "@iconify/react";
+import Button from "../../components/Buttons/Button";
 function JointCourseImportTrigger() {
   return (
     <>
       <ModalButton
-        classname={
-          "border-none border rounded-3 font-size-sm p-2 d-flex flex-row align-items-center gap-1 white-bg"
-        }
         action={{ modalContent: ImportWizzard }}
         closeOnOutsideClick={false}
         size={"xl"}
@@ -39,12 +36,10 @@ function JointCourseImportTrigger() {
           module: { name: "Joint Course" },
           importModuleColDefs: jointCourseImportColDefs,
         }}
-        style={{ height: 36 }}
       >
-        <span style={{ lineHeight: "16px" }}>Import</span>
-        <span>
-          <Icon icon="tabler:arrow-down" width={14} height={14} />
-        </span>
+        <Button variant="secondary" iconRight="tabler:arrow-down">
+          Import
+        </Button>
       </ModalButton>
     </>
   );

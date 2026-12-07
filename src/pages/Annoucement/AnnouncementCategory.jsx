@@ -26,12 +26,13 @@ import BulkActionsToast from "../../components/Toast/BulkActionsToast";
 import CustomTooltip from "../../components/Tooltips/Tooltip";
 import { Drawer } from "../../components/drawer/Drawer";
 import CreateFirstState from "../../components/errors/CreateFirstState";
-import EmptyState, { EmptyStateButton } from "../../components/errors/EmptyState";
+import EmptyState from "../../components/errors/EmptyState";
 import CreateAnnouncementCategory from "../../DrawerContent/AnnouncementCategory/CreateAnnouncementCategory";
 import { isEmptyListError } from "../../utils/query/emptyList";
 import { useGetAnnouncementCategories } from "../../hooks/announcement/useGetAnnouncementCategories";
 import { DeleteIcon } from "../../icons/ActionIcons";
 import { announcementCategoryColDefs } from "../../utils/table/colDefs/announcement/announcementCategoryColDefs";
+import Button from "../../components/Buttons/Button";
 // Server titles sometimes end with an emoji ("No Categories Found 📂"); show text only.
 const withoutEmoji = (text) =>
   String(text ?? "")
@@ -98,7 +99,7 @@ function AnnouncementCategory() {
                 withoutEmoji(error?.response?.data?.errors?.description) ||
                 "Check your connection and try again."
               }
-              actions={<EmptyStateButton onClick={() => refetch()}>Try again</EmptyStateButton>}
+              actions={<Button onClick={() => refetch()}>Try again</Button>}
             />
           ) : (
             <>

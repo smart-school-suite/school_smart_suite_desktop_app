@@ -3,9 +3,9 @@ import { useRef, useState } from "react";
 import { phoneValidationSchema } from "../../utils/validation";
 import { allFieldsValid, formatNumber } from "../../utils/functions";
 import { usePurchaseActivationCode } from "../../hooks/activationCode/usePurchaseActivationCode";
-import { SingleSpinner } from "../../components/Spinners/Spinners";
 import FormErrorBanner from "../../components/errors/FormErrorBanner";
 import { useFormError } from "../../hooks/form/useFormError";
+import Button from "../../components/Buttons/Button";
 function OrangePaymentMethod({
   selectedMethod,
   paymentMethod,
@@ -87,18 +87,11 @@ function OrangePaymentMethod({
           className="mb-2"
         />
         <div>
-          <button
-            className="border-none w-100 font-size-sm p-2 rounded-3 primary-background text-white"
-            onClick={() => handleSubmit()}
-          >
-            {isPending ? (
-              <SingleSpinner />
-            ) : (
-              <span>
+          <Button block onClick={() => handleSubmit()} loading={isPending}>
+            <span>
                 Pay {formatNumber(totalPrice)} {currency}
               </span>
-            )}
-          </button>
+          </Button>
         </div>
       </div>
     </>

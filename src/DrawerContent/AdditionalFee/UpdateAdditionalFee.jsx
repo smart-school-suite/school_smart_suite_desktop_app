@@ -1,6 +1,4 @@
 import { useUpdateAdditionalFee } from "../../hooks/additionalFee/useUpdateAdditionalFee";
-import { SingleSpinner } from "../../components/Spinners/Spinners";
-import { Icon } from "@iconify/react";
 import { useState } from "react";
 import CustomDropdown from "../../components/Dropdowns/Dropdowns";
 import { useGetAdditionalFeeCategory } from "../../hooks/additionalFee/useGetAdditionalFeeCategories";
@@ -19,6 +17,7 @@ import {
 } from "../../utils/functions";
 import FormErrorBanner from "../../components/errors/FormErrorBanner";
 import { useFormError } from "../../hooks/form/useFormError";
+import Button from "../../components/Buttons/Button";
 function UpdateAdditionalFee({ handleClose, drawerData }) {
   const currencyState = useSelector((state) => state.auth.user);
   const currency =
@@ -142,19 +141,10 @@ function UpdateAdditionalFee({ handleClose, drawerData }) {
         <div className="d-flex flex-column w-100">
           <HorizontalDashedLine dashed={false} color="#ccc" thickness={0.5} />
           <div className="d-flex flex-row align-items-center justify-content-between p-2">
-            <button
-              className="border-none bg-none"
-              onClick={() => handleClose()}
-            >
+            <Button variant="ghost" onClick={() => handleClose()}>
               Cancel
-            </button>
-            <button
-              className="border-none rounded-3 primary-background text-white font-size-sm px-3 py-2"
-              onClick={() => handleUpdate()}
-              disabled={isPending}
-            >
-              {isPending ? <SingleSpinner /> : "Update Additional Fee"}
-            </button>
+            </Button>
+            <Button onClick={() => handleUpdate()} loading={isPending}>Update Additional Fee</Button>
           </div>
         </div>
       </div>

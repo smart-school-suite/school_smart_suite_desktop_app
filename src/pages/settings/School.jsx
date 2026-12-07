@@ -30,7 +30,7 @@ import UpdateSchoolMotor from "../../ModalContent/School/UpdateSchoolMotor";
 import UpdateSchoolName from "../../ModalContent/School/UpdateSchoolName";
 import { assetUrl } from "../../utils/assets";
 import { schoolBranchColDefs } from "../../utils/table/colDefs/schoolBranch/schoolBranchColDefs";
-
+import Button from "../../components/Buttons/Button";
 const schoolInitials = (name) =>
   String(name ?? "")
     .split(/\s+/)
@@ -157,24 +157,26 @@ function School() {
               JPEG, PNG or WebP. You can crop it first, and transparent backgrounds are kept.
             </span>
           </span>
-          <button
-            type="button"
-            className="btn btn-light border font-size-sm d-inline-flex align-items-center gap-2 flex-shrink-0"
+          <Button
+            variant="secondary"
+            className="flex-shrink-0"
             onClick={logo.openPicker}
           >
             <ImageUp size={15} strokeWidth={1.75} />
             {logo.hasPhoto ? "Change" : "Upload"}
-          </button>
+          </Button>
           {logo.hasPhoto && (
-            <button
-              type="button"
-              className="profile-icon-btn d-grid place-items-center border-0 rounded-circle text-red-600 hover-bg-red-50 flex-shrink-0"
+            <Button
+              variant="ghost"
+              shape="circle"
+              danger
+              className="flex-shrink-0"
               onClick={logo.requestRemove}
               aria-label="Remove school logo"
               title="Remove school logo"
             >
               <Trash2 size={16} strokeWidth={1.75} />
-            </button>
+            </Button>
           )}
         </div>
       </SettingsSection>
@@ -210,13 +212,7 @@ function School() {
             size="md"
             closeOnOutsideClick={false}
           >
-            <button
-              type="button"
-              className="border-0 rounded-3 primary-background text-white font-size-sm px-3 py-1-5 d-inline-flex align-items-center gap-2"
-            >
-              <Plus size={15} strokeWidth={2} />
-              Create branch
-            </button>
+            <Button icon={Plus}>Create branch</Button>
           </DrawerTrigger>
         }
         padded
@@ -239,18 +235,18 @@ function School() {
             <span className="fw-medium lh-none">Suspend school</span>
             <span className="text-iron-500 font-size-xs">Temporarily blocks access for every branch of {school?.name}.</span>
           </span>
-          <button type="button" className="btn btn-outline-danger font-size-sm flex-shrink-0">
+          <Button variant="secondary" danger className="flex-shrink-0">
             Suspend school
-          </button>
+          </Button>
         </div>
         <div className="profile-row d-flex align-items-center justify-content-between gap-3 px-3">
           <span className="d-flex flex-column gap-1">
             <span className="fw-medium lh-none">Delete school</span>
             <span className="text-iron-500 font-size-xs">Permanently removes {school?.name} and all of its branches.</span>
           </span>
-          <button type="button" className="btn bg-red-600 text-white font-size-sm flex-shrink-0">
+          <Button danger className="flex-shrink-0">
             Delete school
-          </button>
+          </Button>
         </div>
       </SettingsSection>
 

@@ -1,7 +1,6 @@
 import { Icon } from "@iconify/react";
 import { useRef, useState } from "react";
 import { useCreateTeacher } from "../../hooks/teacher/useCreateTeacher";
-import { SingleSpinner } from "../../components/Spinners/Spinners";
 import {
   emailValidationSchema,
   nameSchema,
@@ -17,6 +16,7 @@ import { allFieldsValid } from "../../utils/functions";
 import { useGetActiveGender } from "../../hooks/gender/useGetActiveGender";
 import FormErrorBanner from "../../components/errors/FormErrorBanner";
 import { useFormError } from "../../hooks/form/useFormError";
+import Button from "../../components/Buttons/Button";
 function CreateTeacher({ handleClose }) {
   const {
     data: gender,
@@ -242,15 +242,15 @@ function CreateTeacher({ handleClose }) {
           className="mb-2"
         />
         <div className="mt-2">
-          <button
-            className="rounded-3 p-2 text-white border-none primary-background font-size-sm w-100"
+          <Button
+            block
             onClick={() => {
               handleCreateTeacher();
             }}
-            disabled={isPending}
+            loading={isPending}
           >
-            {isPending ? <SingleSpinner /> : "Create Teacher"}
-          </button>
+            Create Teacher
+          </Button>
         </div>
       </div>
     </>

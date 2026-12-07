@@ -3,7 +3,7 @@ import { Icon } from "@iconify/react";
 import { TimeSpan } from "../../../../components/SemesterTimetable/ConstraintWizard/WizardPrimitives";
 import { SLOT_STATUS } from "../../../../utils/jointCourseTimetable/slotValidation";
 import { ORIGIN_LABELS } from "./TimetableSlotCard";
-
+import Button from "../../../../components/Buttons/Button";
 /** Read-only row for the review step, with the slot's issues underneath. */
 function SlotSummary({ slot, number, check, serverConflicts = [], onEdit }) {
   const issues = [
@@ -28,10 +28,10 @@ function SlotSummary({ slot, number, check, serverConflicts = [], onEdit }) {
         </span>
         <span className="jcs-field-hint jcs-summary__origin">{ORIGIN_LABELS[slot.origin] ?? ""}</span>
         <Badge status={serverConflicts.length ? SLOT_STATUS.CONFLICT : check.status} context={BADGE_CONTEXT.SLOT_CHECK} showIcon={false} />
-        <button type="button" className="cw-text-btn" onClick={onEdit}>
+        <Button variant="link" onClick={onEdit}>
           <Icon icon="lucide:pencil" width={14} height={14} />
           <span>Edit</span>
-        </button>
+        </Button>
       </div>
       {(issues.length > 0 || notes.length > 0) && (
         <ul className="jcs-messages ms-4">

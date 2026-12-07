@@ -1,11 +1,11 @@
 import { CircleAlert, CircleCheck, Info, TriangleAlert } from "lucide-react";
 import { useMemo, useState } from "react";
-import EmptyState, { EmptyStateButton } from "../../components/errors/EmptyState";
+import EmptyState from "../../components/errors/EmptyState";
 import SearchInput from "../../components/FormComponents/InputComponents/SearchInput";
 import Table from "../../components/Tables/Tables";
 import { useDebounce } from "../../hooks/common/useDebounce";
 import { reviewRows, rowMatches, splitColumns } from "../../utils/file/importSpreadsheet";
-
+import Button from "../../components/Buttons/Button";
 const STATUS = {
   ready: { label: "Ready", dot: "bg-fern-500", text: "text-fern-700" },
   warning: { label: "Missing optional", dot: "bg-old-lace-500", text: "text-old-lace-800" },
@@ -195,7 +195,7 @@ export default function ImportReview({ wizard, module }) {
             title="No rows to show"
             description={debouncedQuery ? `No row matches "${debouncedQuery}".` : "No row has this status."}
             actions={
-              <EmptyStateButton
+              <Button
                 variant="secondary"
                 onClick={() => {
                   setQuery("");
@@ -203,7 +203,7 @@ export default function ImportReview({ wizard, module }) {
                 }}
               >
                 Show all rows
-              </EmptyStateButton>
+              </Button>
             }
           />
         ) : (

@@ -2,14 +2,7 @@ import { Icon } from "@iconify/react";
 import { ArrowLeft, ArrowRight, RefreshCw } from "lucide-react";
 import { useCallback, useEffect, useState } from "react";
 import CustomModal from "../../../../components/Modals/Modal";
-import {
-  DayTabs,
-  EmptyState,
-  TabPanel,
-  TextButton,
-  WizardFooter,
-  WizardStep,
-} from "../../../../components/SemesterTimetable/ConstraintWizard/WizardPrimitives";
+import { DayTabs, EmptyState, TabPanel, WizardFooter, WizardStep } from "../../../../components/SemesterTimetable/ConstraintWizard/WizardPrimitives";
 import SelectHall from "../../../../ModalContent/JointCourseTimetable/SelectHall";
 import {
   MAX_PICKS,
@@ -21,7 +14,7 @@ import {
 } from "../../../../utils/jointCourseTimetable/slotPicks";
 import { dayShortLabel, formatTime } from "../../../../utils/semesterTimetable/timeUtils";
 import SlotCard from "../components/SlotCard";
-
+import Button from "../../../../components/Buttons/Button";
 /** Minutes until the proposal expires, refreshed every 15 seconds. */
 const useMinutesLeft = (expiresAt) => {
   const [now, setNow] = useState(() => Date.now());
@@ -65,10 +58,10 @@ function PickSlotsStep({ nextStep, previousStep, drawerData }) {
         footer={
           <div className="d-flex flex-row align-items-center justify-content-between gap-3 w-100 px-2 py-2 font-size-sm">
             <div className="d-flex flex-row align-items-center gap-3" style={{ minWidth: 0 }}>
-              <button type="button" className="cw-btn cw-btn--ghost" onClick={previousStep}>
+              <Button variant="ghost" onClick={previousStep}>
                 <ArrowLeft size={16} />
                 <span>Back</span>
-              </button>
+              </Button>
               <div className="d-flex flex-column" style={{ minWidth: 0 }}>
                 <span className="fw-semibold">
                   {picks.length} slot{picks.length === 1 ? "" : "s"} selected
@@ -88,15 +81,10 @@ function PickSlotsStep({ nextStep, previousStep, drawerData }) {
               {ready && (
                 <span className="rounded-pill px-2 font-size-xs fw-medium bg-fern-50 text-fern-700">Ready</span>
               )}
-              <button
-                type="button"
-                className="cw-btn cw-btn--primary"
-                onClick={nextStep}
-                disabled={!ready}
-              >
+              <Button onClick={nextStep} disabled={!ready}>
                 <span>Review selection</span>
                 <ArrowRight size={16} />
-              </button>
+              </Button>
             </div>
           </div>
         }
@@ -127,9 +115,9 @@ function PickSlotsStep({ nextStep, previousStep, drawerData }) {
             <div className="d-flex flex-column gap-1">
               <span className="fw-semibold">These slots have expired</span>
               <span>Free times can change, so find them again before saving. Your picks will be cleared.</span>
-              <TextButton icon="lucide:refresh-cw" onClick={() => runGenerate()}>
+              <Button variant="link" icon="lucide:refresh-cw" onClick={() => runGenerate()}>
                 {generate.isPending ? "Finding free slots…" : "Find free slots again"}
-              </TextButton>
+              </Button>
             </div>
           </div>
         )}

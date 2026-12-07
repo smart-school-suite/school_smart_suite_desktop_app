@@ -2,15 +2,15 @@ import HorizontalDashedLine from "../../../components/DashedLine/HorizonetalDash
 import { useSelector, useDispatch } from "react-redux";
 import { useGetGradeScaleCategoryId } from "../../../hooks/gradeScale/useGetGradeScaleCategoryId";
 import { RESIT_LABEL, RESULT, RESULT_LABEL } from "@/constants";
-import { Dot, Scale, X } from "lucide-react";
+import { Dot, Scale } from "lucide-react";
 import { Fragment } from "react";
 import { NotFoundError } from "../../../components/errors/Error";
 import RectangleSkeleton from "../../../components/SkeletonPageLoader/RectangularSkeleton";
-import { SingleSpinner } from "../../../components/Spinners/Spinners";
 import { resetGradeScaleState } from "../../../Slices/exam/examSlice";
 import { useAddResitExamGradeScale } from "../../../hooks/resitExam/useAddResitExamGradeScale";
 import FormErrorBanner from "../../../components/errors/FormErrorBanner";
 import { useFormError } from "../../../hooks/form/useFormError";
+import Button, { CloseButton } from "../../../components/Buttons/Button";
 function ReviewGradeScale({
   handleClose,
   previousStep,
@@ -40,23 +40,13 @@ function ReviewGradeScale({
     <>
       <div className="d-flex flex-row align-items-center justify-content-between border-bottom p-2 font-size-sm">
         <span className="fw-medium">Configure Resit Exam Grade Scale</span>
-        <button
-          className="bg-none border-none border rounded-circle"
+        <CloseButton
           aria-label="Close drawer"
           onClick={() => {
             dispatch(resetGradeScaleState());
             handleClose();
           }}
-          style={{
-            width: "2rem",
-            height: "2rem",
-            display: "grid",
-            placeItems: "center",
-            cursor: "pointer",
-          }}
-        >
-          <X size={16} />
-        </button>
+        />
       </div>
       <div className="drawer-content px-2 font-size-sm pt-2">
         <div className="d-flex flex-column gap-4">
@@ -133,20 +123,10 @@ function ReviewGradeScale({
         <div className="d-flex flex-column w-100">
           <HorizontalDashedLine dashed={false} color="#ccc" thickness={0.5} />
           <div className="d-flex flex-row align-items-center justify-content-between p-2">
-            <button
-              disabled={isPending}
-              className="border-none bg-none p-2"
-              onClick={() => previousStep()}
-            >
+            <Button variant="ghost" disabled={isPending} onClick={() => previousStep()}>
               Back to selections
-            </button>
-            <button
-              disabled={isPending}
-              className="rouned primary-background text-white border-none px-3 py-2 rounded-3"
-              onClick={() => handleConfigureScale()}
-            >
-              {isPending ? <SingleSpinner /> : "Add Grade Scale"}
-            </button>
+            </Button>
+            <Button onClick={() => handleConfigureScale()} loading={isPending}>Add Grade Scale</Button>
           </div>
         </div>
       </div>

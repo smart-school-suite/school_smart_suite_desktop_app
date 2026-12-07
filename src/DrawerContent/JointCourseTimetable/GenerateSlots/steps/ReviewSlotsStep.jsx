@@ -14,7 +14,7 @@ import { useConfirmJointCourseSlots } from "../../../../hooks/jointCourseTimetab
 import { describeError } from "../../../../utils/jointCourseTimetable/recommendSlot";
 import { sortPicks } from "../../../../utils/jointCourseTimetable/slotPicks";
 import { dayLabel, formatDuration } from "../../../../utils/semesterTimetable/timeUtils";
-
+import Button from "../../../../components/Buttons/Button";
 const DAY_ORDER = daysOfWeek.map((day) => day.value);
 
 // A pick in the shape PeriodCard reads, shown as a plain course card.
@@ -116,14 +116,13 @@ function ReviewSlotsStep({ previousStep, handleNavigate, handleClose, drawerData
                     : saveError.description}
                 </span>
                 {saveError.expired && (
-                  <button
-                    type="button"
-                    className="cw-text-btn jcs-link"
+                  <Button
+                    variant="link"
                     onClick={() => runGenerate(() => handleNavigate(PICK_STEP_INDEX))}
                   >
                     <Icon icon="lucide:refresh-cw" width={14} height={14} />
                     <span>{generate.isPending ? "Finding free slots…" : "Find free slots again"}</span>
-                  </button>
+                  </Button>
                 )}
               </div>
             </div>
@@ -142,16 +141,16 @@ function ReviewSlotsStep({ previousStep, handleNavigate, handleClose, drawerData
                         slot={toPreviewSlot(pick, course, proposal)}
                         style={conflicts.length ? { border: "1px solid var(--red-300)" } : undefined}
                         action={
-                          <button
-                            type="button"
-                            className="d-inline-grid border-0 bg-transparent rounded-circle text-iron-500 hover-bg-red-50 hover-text-red-700 transition-all duration-200"
-                            style={{ width: "1.5rem", height: "1.5rem", placeItems: "center" }}
+                          <Button
+                            variant="ghost"
+                            size="sm"
+                            shape="circle"
+                            danger
+                            icon={X}
                             aria-label={`Remove the ${dayLabel(day)} ${pick.start_time} slot`}
                             title="Remove this slot"
                             onClick={() => setPicks(picks.filter((item) => item.option_id !== pick.option_id))}
-                          >
-                            <X size={14} />
-                          </button>
+                          />
                         }
                       >
                         {pick.hall?.fits === false && (

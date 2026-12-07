@@ -28,9 +28,9 @@ import { useGetTeachers } from "../../hooks/teacher/useGetTeachers";
 import { useGetSchoolAdmins } from "../../hooks/schoolAdmin/useGetSchoolAdmins";
 import { announcementStatus } from "../../data/data";
 import { useCreateAnnouncement } from "../../hooks/announcement/useCreateAnnouncement";
-import { SingleSpinner } from "../../components/Spinners/Spinners";
 import FormErrorBanner from "../../components/errors/FormErrorBanner";
 import { useFormError } from "../../hooks/form/useFormError";
+import Button from "../../components/Buttons/Button";
 function CreateAnnouncement({ handleClose }) {
   const [toggle, setToggle] = useState("createContent");
   const { data: tags, isLoading: isTagLoading } = useGetAnnouncementTags();
@@ -445,15 +445,14 @@ function AnnouncementCreate({
           </span>
           <span>Back</span>
         </div>
-        <button
-          className="border-none rounded-3 px-4 py-2 primary-background text-white font-size-sm"
+        <Button
           onClick={() => {
             handleCreateAnnouncement();
           }}
-          disabled={isPending}
+          loading={isPending}
         >
-          {isPending ? <SingleSpinner /> : <span>Submit</span>}
-        </button>
+          <span>Submit</span>
+        </Button>
       </div>
     </>
   );
@@ -744,14 +743,13 @@ function AnnouncementContent({
         className="mb-2"
       />
       <div className="d-flex flex-row justify-content-end w-100">
-        <button
-          className="border-none rounded-3 px-4 py-2 primary-background text-white font-size-sm"
+        <Button
           onClick={() => {
             handleNext();
           }}
         >
           <span>Next</span>
-        </button>
+        </Button>
       </div>
     </>
   );

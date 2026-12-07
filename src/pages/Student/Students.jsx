@@ -47,6 +47,7 @@ import {
 } from "../../Slices/student/studentSlice";
 import { STUDENT_COLUMNS } from "../../utils/student/studentColumns";
 import { studentColDefs } from "../../utils/table/colDefs/student/studentColDefs";
+import Button from "../../components/Buttons/Button";
 function Students() {
   const { data: students, isLoading, error } = useGetStudents();
   const tableWrapperRef = useRef(null);
@@ -116,25 +117,19 @@ function Students() {
                   module: { name: "Student" },
                   importModuleColDefs: studentColDefs,
                 }}
-                classname={
-                  "border-none border rounded-3 font-size-sm  d-flex flex-row align-items-center gap-2 white-bg"
-                }
-                style={{ height: 36, padding: "0.6rem" }}
               >
-                <span style={{ lineHeight: "16px" }}>Import</span>
-                <ArrowDown size={16} />
+                <Button variant="secondary" iconRight={ArrowDown}>
+                  Import
+                </Button>
               </ModalButton>
               <DrawerTrigger
                 title="Create Student"
                 placement="right"
                 drawerChildren={CreateStudent}
               >
-                <button
-                  className="border-none border rounded-3 font-size-sm p-2 primary-background text-white text-capitalize"
-                  style={{ height: 36 }}
-                >
+                <Button className="text-capitalize">
                   <span>Create Student</span>
-                </button>
+                </Button>
               </DrawerTrigger>
             </div>
           </div>
@@ -172,9 +167,9 @@ function Students() {
                   placement="right"
                   drawerChildren={CreateStudent}
                 >
-                  <button className="border-none border rounded-3 font-size-sm px-3 py-2 primary-background text-white text-capitalize">
+                  <Button className="text-capitalize">
                     <span>Create Student</span>
-                  </button>
+                  </Button>
                 </DrawerTrigger>
               </div>
             </div>

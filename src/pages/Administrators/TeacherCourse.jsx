@@ -3,7 +3,7 @@ import { useMemo, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import CourseCard from "../../components/Card/CourseCard";
 import DrawerTrigger from "../../components/drawer/DrawerTrigger";
-import EmptyState, { EmptyStateButton } from "../../components/errors/EmptyState";
+import EmptyState from "../../components/errors/EmptyState";
 import SearchInput from "../../components/FormComponents/InputComponents/SearchInput";
 import SpecialtyNavigator from "../../components/SideBars/SpecialtyNavigator";
 import RectangleSkeleton from "../../components/SkeletonPageLoader/RectangularSkeleton";
@@ -17,7 +17,7 @@ import {
   isCourseAssigned,
 } from "../../utils/course/courseFilters";
 import { isEmptyListError } from "../../utils/teacher/teacherFilters";
-
+import Button from "../../components/Buttons/Button";
 const MASCOT_HEIGHT = "7rem";
 
 function CourseAction({ course, specialtyId }) {
@@ -29,9 +29,9 @@ function CourseAction({ course, specialtyId }) {
       drawerChildren={assigned ? ManageCourseAssignment : AssignCourse}
       drawerData={{ ...course, specialtyId }}
     >
-      <button type="button" className="teacher-card__details-btn">
+      <Button variant="secondary" size="sm" shape="pill" block>
         {assigned ? "Manage Assignment" : "Assign Teacher"}
-      </button>
+      </Button>
     </DrawerTrigger>
   );
 }
@@ -114,9 +114,9 @@ function TeacherCourse() {
           title="No courses for this specialty"
           description="Create courses for this specialty first, then come back to assign teachers to them."
           actions={
-            <EmptyStateButton icon={BookPlus} onClick={() => navigate("/courses")}>
+            <Button icon={BookPlus} onClick={() => navigate("/courses")}>
               Manage Courses
-            </EmptyStateButton>
+            </Button>
           }
         />
       );
@@ -131,9 +131,9 @@ function TeacherCourse() {
           title="No matching courses"
           description={`No course matches "${debouncedSearch}". Try a title, code, type, teacher or "unassigned".`}
           actions={
-            <EmptyStateButton variant="secondary" onClick={() => setSearch("")}>
+            <Button variant="secondary" onClick={() => setSearch("")}>
               Clear search
-            </EmptyStateButton>
+            </Button>
           }
         />
       );
@@ -195,10 +195,10 @@ function TeacherCourse() {
                   : `${total} course${total === 1 ? "" : "s"}`}
               </span>
             )}
-            <button className="font-size-sm bg-white border-none border rounded-3 p-2 d-flex flex-row align-items-center gap-2">
+            <Button variant="secondary">
               <span>Export</span>
               <ArrowDown size={16} />
-            </button>
+            </Button>
           </div>
         </div>
         {/* the only scrolling region; fills the space under the toolbar */}

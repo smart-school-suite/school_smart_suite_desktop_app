@@ -3,7 +3,7 @@
  * styled only with the utility classes.
  */
 
-import { BILLING_BUTTON, STATUS_DOT } from "../../utils/subscription/planDisplay";
+import { STATUS_DOT } from "../../utils/subscription/planDisplay";
 
 export const PANEL = "bg-white border rounded-3";
 
@@ -18,12 +18,6 @@ export const PANEL = "bg-white border rounded-3";
 export const ironBorder = (shade) => ({ "--bs-border-color": `var(--iron-${shade})` });
 export const ironOutline = (shade) => ({ border: `1px solid ${shade === "transparent" ? "transparent" : `var(--iron-${shade})`}` });
 export const SOLID_BORDER = { borderWidth: 1, borderStyle: "solid" };
-
-/** Props for a section button: `primary` (app colour), `ghost` or `disabled`. */
-export const buttonProps = (variant = "ghost", className = "") => ({
-  className: `${BILLING_BUTTON[variant]} ${className}`.trim(),
-  style: SOLID_BORDER,
-});
 
 /**
  * Square that holds a section icon: grey (`variant="grey"`, on white panels)

@@ -2,7 +2,7 @@ import { BookOpen, Dot, Layers } from "lucide-react";
 import { useState } from "react";
 import HorizontalDashedLine from "../../../components/DashedLine/HorizonetalDashedLine";
 import { htmlToPlainText } from "../../../utils/richText/richText";
-
+import Button from "../../../components/Buttons/Button";
 function CourseAssignmentSummary({ course }) {
   const [isExpanded, setIsExpanded] = useState(false);
   
@@ -67,13 +67,13 @@ function CourseAssignmentSummary({ course }) {
             <p className="ls-2 text-iron-500 fw-light p-0 m-0">
               {displayedDescription}
               {isLongDescription && (
-                <button
-                  type="button"
+                <Button
+                  variant="link"
+                  className="ms-1 fw-medium"
                   onClick={() => setIsExpanded(!isExpanded)}
-                  className="btn btn-link p-0 ms-1 font-size-xs text-primary-500 text-decoration-none fw-medium"
                 >
                   {isExpanded ? "Show less" : "Show more"}
-                </button>
+                </Button>
               )}
             </p>
           </div>

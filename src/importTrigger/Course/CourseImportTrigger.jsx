@@ -12,15 +12,12 @@ import {
   setRepeatableGroupValue,
   setStandardGroupValue,
 } from "../../Slices/administrator/courseSlice";
-import { Icon } from "@iconify/react";
 import { courseInstanceMap } from "../../utils/maps/course/courseInstanceMap";
+import Button from "../../components/Buttons/Button";
 function CourseImportTrigger() {
   return (
     <>
       <ModalButton
-        classname={
-          "border-none border rounded-3 font-size-sm p-2 d-flex flex-row align-items-center gap-1 white-bg"
-        }
         action={{ modalContent: ImportWizzard }}
         closeOnOutsideClick={false}
         size={"xl"}
@@ -39,12 +36,10 @@ function CourseImportTrigger() {
           module: { name: "Course" },
           importModuleColDefs: courseImportColDefs,
         }}
-        style={{ height: 36 }}
       >
-        <span style={{ lineHeight: "16px" }}>Import</span>
-        <span>
-          <Icon icon="tabler:arrow-down" width={14} height={14} />
-        </span>
+        <Button variant="secondary" iconRight="tabler:arrow-down">
+          Import
+        </Button>
       </ModalButton>
     </>
   );

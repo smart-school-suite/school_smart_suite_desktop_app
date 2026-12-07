@@ -3,7 +3,7 @@ import { useMemo, useState } from "react";
 import TeacherCard from "../../components/Card/TeacherCard";
 import TeacherStats from "../../components/Card/TeacherStats";
 import DrawerTrigger from "../../components/drawer/DrawerTrigger";
-import EmptyState, { EmptyStateButton } from "../../components/errors/EmptyState";
+import EmptyState from "../../components/errors/EmptyState";
 import SearchInput from "../../components/FormComponents/InputComponents/SearchInput";
 import SpecialtyNavigator from "../../components/SideBars/SpecialtyNavigator";
 import RectangleSkeleton from "../../components/SkeletonPageLoader/RectangularSkeleton";
@@ -11,7 +11,7 @@ import AssignTeacherSpecialty from "../../DrawerContent/TeacherSpecialty/AssignT
 import { useDebounce } from "../../hooks/common/useDebounce";
 import { useGetTeacherBySpecialty } from "../../hooks/teacher/useGetTeacherBySpecialty";
 import { filterTeachers, isEmptyListError } from "../../utils/teacher/teacherFilters";
-
+import Button from "../../components/Buttons/Button";
 const MASCOT_HEIGHT = "7rem";
 
 function AssignTeacherTrigger({ specialtyId, children }) {
@@ -102,7 +102,7 @@ function TeacherSpecialty() {
           description="This specialty has no teachers yet. Assign teachers so they can be scheduled for its courses."
           actions={
             <AssignTeacherTrigger specialtyId={specialty}>
-              <EmptyStateButton icon={Plus}>Assign Teacher</EmptyStateButton>
+              <Button icon={Plus}>Assign Teacher</Button>
             </AssignTeacherTrigger>
           }
         />
@@ -118,9 +118,9 @@ function TeacherSpecialty() {
           title="No matching teachers"
           description={`No assigned teacher matches "${debouncedSearch}". Try a name, username, qualification or level.`}
           actions={
-            <EmptyStateButton variant="secondary" onClick={() => setSearch("")}>
+            <Button variant="secondary" onClick={() => setSearch("")}>
               Clear search
-            </EmptyStateButton>
+            </Button>
           }
         />
       );
@@ -164,18 +164,15 @@ function TeacherSpecialty() {
                   : `${allTeachers.length} teacher${allTeachers.length === 1 ? "" : "s"}`}
               </span>
             )}
-            <button className="font-size-sm bg-white border-none border rounded-3 p-2 d-flex flex-row align-items-center gap-2">
+            <Button variant="secondary">
               <span>Export</span>
               <ArrowDown size={16} />
-            </button>
+            </Button>
             {specialty && (
               <AssignTeacherTrigger specialtyId={specialty}>
-                <button
-                  className="border-none border rounded-3 font-size-sm px-2 primary-background text-white text-capitalize"
-                  style={{ padding: "0.38rem" }}
-                >
+                <Button size="sm" className="text-capitalize">
                   <span>Assign Teacher</span>
-                </button>
+                </Button>
               </AssignTeacherTrigger>
             )}
           </div>

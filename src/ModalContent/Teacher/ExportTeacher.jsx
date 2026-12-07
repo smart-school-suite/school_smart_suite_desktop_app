@@ -16,7 +16,7 @@ import ToastSuccess from "../../components/Toast/ToastSuccess";
 import {  EXPORT_FORMAT, EXPORT_LABEL } from "@/constants";
 import FormErrorBanner from "../../components/errors/FormErrorBanner";
 import { useFormError } from "../../hooks/form/useFormError";
-
+import Button from "../../components/Buttons/Button";
 function SortableColumnItem({ column }) {
   const {
     attributes,
@@ -465,18 +465,12 @@ function ExportTeacher({ handleClose, rowData }) {
           className="mt-3 mb-0"
         />
         <div className="d-flex flex-row align-items-center gap-2 mt-3">
-          <button
-            onClick={() => handleClose()}
-            className="border-none p-2 rounded-pill bg-transparent font-size-sm w-50 border"
-          >
+          <Button shape="pill" variant="secondary" className="w-50" onClick={() => handleClose()}>
             Cancel
-          </button>
-          <button
-            className="border-none p-2 rounded-pill primary-background text-white font-size-sm w-50"
-            onClick={() => handleGenerate()}
-          >
+          </Button>
+          <Button shape="pill" className="w-50" onClick={() => handleGenerate()}>
             Generate
-          </button>
+          </Button>
         </div>
       </div>
     </>

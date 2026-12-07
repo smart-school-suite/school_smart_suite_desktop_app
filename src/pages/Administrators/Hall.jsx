@@ -33,6 +33,7 @@ import { Drawer } from "../../components/drawer/Drawer";
 import DrawerTrigger from "../../components/drawer/DrawerTrigger";
 import { useGetHalls } from "../../hooks/hall/useGetHalls";
 import { hallColDefs } from "../../utils/table/colDefs/hall/hallColDefs";
+import Button from "../../components/Buttons/Button";
 function Hall() {
   const { data: halls, isLoading, error } = useGetHalls();
   const tableRef = useRef();
@@ -94,9 +95,9 @@ function Hall() {
                   placement="right"
                   drawerChildren={CreateHall}
                 >
-                  <button className="border-none border rounded-3 font-size-sm px-3 py-2 primary-background text-white text-capitalize">
+                  <Button className="text-capitalize">
                     <span>Create Hall</span>
-                  </button>
+                  </Button>
                 </DrawerTrigger>
               </div>
             </div>
@@ -123,9 +124,9 @@ function Hall() {
                   placement="right"
                   drawerChildren={CreateHall}
                 >
-                  <button className="border-none border rounded-3 font-size-sm px-3 py-2 primary-background text-white text-capitalize">
+                  <Button className="text-capitalize">
                     <span>Create Hall</span>
-                  </button>
+                  </Button>
                 </DrawerTrigger>
               </div>
             </div>

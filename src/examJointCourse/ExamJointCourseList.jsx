@@ -3,6 +3,7 @@ import { useMemo, useState } from "react";
 import { useDispatch } from "react-redux";
 import { formatExamDate } from "../examTimetable/constraints/fields";
 import { useJointCourseKind, useJointCourseState } from "./jointCourseKinds";
+import Button from "../components/Buttons/Button";
 import "../styles/constraintWizard.css";
 
 const matches = (course, query) =>
@@ -38,16 +39,16 @@ function ExamJointCourseList() {
     <aside className="ctl" aria-label={copy.listTitle}>
       <div className="ctl-top d-flex flex-column gap-2">
         <span className="fw-semibold">{copy.listTitle}</span>
-        <button
-          type="button"
-          className="ctl-new"
+        <Button
+          variant="secondary"
+          block
           disabled={sync.isPending || examIds.length === 0}
           onClick={() => sync.mutate(examIds)}
           title={copy.findHint}
         >
           <Icon icon={sync.isPending ? "lucide:loader-circle" : "lucide:refresh-cw"} width={16} height={16} className={sync.isPending ? "ctl-spin" : undefined} />
           <span>{sync.isPending ? copy.finding : copy.find}</span>
-        </button>
+        </Button>
       </div>
 
       <section className="ctl-group ctl-group--constraints">

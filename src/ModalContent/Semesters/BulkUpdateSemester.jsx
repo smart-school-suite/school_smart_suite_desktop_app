@@ -1,6 +1,5 @@
 import { useBulkUpdateSchoolSemester } from "../../hooks/schoolSemester/useBulkUpdateSchoolSemesters";
 import { useGetSemester } from "../../hooks/semester/useGetSemesters";
-import { SingleSpinner } from "../../components/Spinners/Spinners";
 import { Icon } from "@iconify/react";
 import { DateRangeInput } from "../../components/FormComponents/InputComponents";
 import { dateRangeValidationSchema } from "../../utils/validation";
@@ -13,6 +12,7 @@ import {
 import { useState } from "react";
 import FormErrorBanner from "../../components/errors/FormErrorBanner";
 import { useFormError } from "../../hooks/form/useFormError";
+import Button from "../../components/Buttons/Button";
 function BulkUpdateSemester({ handleClose, resetAll, bulkData }) {
       const { data: semesters, isLoading: isFetchingSemesters } =
         useGetSemester();
@@ -132,15 +132,15 @@ function BulkUpdateSemester({ handleClose, resetAll, bulkData }) {
         className="mb-2"
       />
       <div className="d-flex mt-3 flex-row align-items-center justify-content-end gap-2 w-100">
-        <button
-          className="border-none px-3 py-2 rounded-3 font-size-sm primary-background text-white w-100"
-          disabled={isPending}
+        <Button
+          block
           onClick={() => {
             handleUpdateSchoolSemester();
           }}
+          loading={isPending}
         >
-          {isPending ? <SingleSpinner /> : "Update Semester"}
-        </button>
+          Update Semester
+        </Button>
       </div>
     </>
   );

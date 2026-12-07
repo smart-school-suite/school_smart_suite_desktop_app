@@ -1,14 +1,13 @@
 import { ArrowRight, Check, Crown, Lock, RefreshCw, Smartphone, Sparkles } from "lucide-react";
 import { useState } from "react";
 import FormErrorBanner from "../../components/errors/FormErrorBanner";
-import { SingleSpinner } from "../../components/Spinners/Spinners";
 import RectangleSkeleton from "../../components/SkeletonPageLoader/RectangularSkeleton";
 import { useFormError } from "../../hooks/form/useFormError";
 import { useGetPaymentMethod } from "../../hooks/paymentMethod/useGetPaymentMethod";
 import { useRenewPlan, useUpgradePlan } from "../../hooks/subscription/useChangePlan";
-import { Price, SOLID_BORDER, buttonProps, ironBorder, ironOutline } from "../../components/Subscription/BillingParts";
+import { Price, SOLID_BORDER, ironBorder, ironOutline } from "../../components/Subscription/BillingParts";
 import { formatDate, formatLimit, formatMoney, planGains } from "../../utils/subscription/planDisplay";
-
+import Button from "../../components/Buttons/Button";
 const STEP_DOT = { width: "1rem", height: "1rem", placeItems: "center", fontSize: "0.625rem" };
 
 /**
@@ -223,12 +222,12 @@ export default function ChangePlanDrawer({ handleClose, drawerData }) {
       </div>
 
       <div className="drawer-footer border-top px-2 py-2" style={ironBorder(200)}>
-        <button type="button" {...buttonProps("ghost")} onClick={() => handleClose?.()} disabled={isPending}>
+        <Button variant="secondary" onClick={() => handleClose?.()} disabled={isPending}>
           Cancel
-        </button>
-        <button type="button" {...buttonProps("primary")} onClick={handleConfirm} disabled={isPending} style={{ ...buttonProps("primary").style, minWidth: "9rem" }}>
-          {isPending ? <SingleSpinner /> : `Pay ${formatMoney(plan?.price, plan?.currency)}`}
-        </button>
+        </Button>
+        <Button onClick={handleConfirm} loading={isPending}>
+          {`Pay ${formatMoney(plan?.price, plan?.currency)}`}
+        </Button>
       </div>
     </div>
   );

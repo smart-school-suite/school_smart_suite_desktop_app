@@ -4,6 +4,7 @@ import RectangleSkeleton from "../../components/SkeletonPageLoader/RectangularSk
 import { useGetEventCategoryDetails } from "../../hooks/eventCategory/useGetEventCategoryDetails";
 import { formatISODate } from "../../utils/functions";
 import RichTextContent from "../../components/TextComponents/RichTextContent";
+import Button from "../../components/Buttons/Button";
 function CategoryDetails({ handleClose, drawerData }) {
   const { id: categoryId } = drawerData;
   const {
@@ -70,12 +71,9 @@ function CategoryDetails({ handleClose, drawerData }) {
         <div className="d-flex flex-column w-100">
           <HorizontalDashedLine dashed={false} color="#ccc" thickness={0.4} />
           <div className="d-flex flex-row align-items-center justify-content-between py-3 px-2">
-            <button
-              className="border-none bg-none"
-              onClick={() => handleClose()}
-            >
+            <Button variant="ghost" onClick={() => handleClose()}>
               Cancel
-            </button>
+            </Button>
           </div>
         </div>
       </div>

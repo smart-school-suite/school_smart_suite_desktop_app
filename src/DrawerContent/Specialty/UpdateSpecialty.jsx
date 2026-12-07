@@ -12,7 +12,6 @@ import {
   TextInput,
 } from "../../components/FormComponents/InputComponents";
 import RectangleSkeleton from "../../components/SkeletonPageLoader/RectangularSkeleton";
-import { SingleSpinner } from "../../components/Spinners/Spinners";
 import { NotFoundError } from "../../components/errors/Error";
 import FormErrorBanner from "../../components/errors/FormErrorBanner";
 import { useGetDepartments } from "../../hooks/department/useGetDepartments";
@@ -25,6 +24,7 @@ import {
   optionalValidateObject,
 } from "../../utils/functions";
 import { RichTextEditor } from "../../components/FormComponents/RichTextEditor/RichTextEditor";
+import Button from "../../components/Buttons/Button";
 function UpdateSpecialty({ handleClose, drawerData }) {
   const { id: specialtyId } = drawerData;
   const {
@@ -318,19 +318,10 @@ function UpdateSpecialty({ handleClose, drawerData }) {
                   thickness={0.5}
                 />
                 <div className="d-flex flex-row align-items-center justify-content-between p-2">
-                  <button
-                    className="border-none bg-none"
-                    onClick={() => handleClose()}
-                  >
+                  <Button variant="ghost" onClick={() => handleClose()}>
                     Cancel
-                  </button>
-                  <button
-                    className="border-none rounded-3 primary-background text-white font-size-sm px-3 py-2"
-                    onClick={() => handleSpecialtyUpdate()}
-                    disabled={isPending}
-                  >
-                    {isPending ? <SingleSpinner /> : "Update Specialty"}
-                  </button>
+                  </Button>
+                  <Button onClick={() => handleSpecialtyUpdate()} loading={isPending}>Update Specialty</Button>
                 </div>
               </div>
             </div>

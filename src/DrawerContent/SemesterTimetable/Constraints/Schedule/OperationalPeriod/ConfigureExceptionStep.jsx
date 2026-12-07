@@ -1,15 +1,7 @@
 import { useDispatch, useSelector } from "react-redux";
 import { timeRangeSchema } from "../../../../../utils/validation";
 import { TimeRangeInput } from "../../../../../components/FormComponents/InputComponents";
-import {
-  EmptyState,
-  IconButton,
-  Section,
-  TimeField,
-  TimeSpan,
-  WizardFooter,
-  WizardStep,
-} from "../../../../../components/SemesterTimetable/ConstraintWizard/WizardPrimitives";
+import { EmptyState, Section, TimeField, TimeSpan, WizardFooter, WizardStep } from "../../../../../components/SemesterTimetable/ConstraintWizard/WizardPrimitives";
 import {
   setOperationalPeriodField,
   setOperationalPeriodValidation,
@@ -20,6 +12,7 @@ import {
   sortDays,
 } from "../../../../../utils/semesterTimetable/timeUtils";
 
+import Button from "../../../../../components/Buttons/Button";
 function ConfigureExceptionStep({ nextStep, previousStep }) {
   const dispatch = useDispatch();
   const operationalPeriod = useSelector(
@@ -86,10 +79,11 @@ function ConfigureExceptionStep({ nextStep, previousStep }) {
                       emptyLabel="Hours not set"
                     />
                   </span>
-                  <IconButton
+                  <Button
+                    variant="ghost"
+                    size="sm"
+                    danger
                     icon="lucide:x"
-                    label={`Remove ${dayLabel(day)}`}
-                    tone="danger"
                     onClick={() =>
                       dispatch(
                         setOperationalPeriodField({
@@ -98,6 +92,8 @@ function ConfigureExceptionStep({ nextStep, previousStep }) {
                         }),
                       )
                     }
+                    aria-label={`Remove ${dayLabel(day)}`}
+                    title={`Remove ${dayLabel(day)}`}
                   />
                 </div>
                 <TimeField>

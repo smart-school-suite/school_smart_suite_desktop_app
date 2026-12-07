@@ -1,12 +1,11 @@
 import { Plus } from "lucide-react";
 import DrawerTrigger from "../../components/drawer/DrawerTrigger";
-import { EmptyStateButton } from "../../components/errors/EmptyState";
 import RectangleSkeleton from "../../components/SkeletonPageLoader/RectangularSkeleton";
 import { useGetElectionTypeDetails } from "../../hooks/electionType/useGetElectionTypeDetails";
 import { formatElectionDate } from "../../utils/election/electionDisplay";
 import CreateElectionRole from "../ElectionRole/CreateElectionRole";
 import RichTextContent from "../../components/TextComponents/RichTextContent";
-
+import Button from "../../components/Buttons/Button";
 function Item({ label, children }) {
   return (
     <div className="d-flex flex-column gap-1 py-2 border-bottom">
@@ -36,7 +35,7 @@ function ElectionTypeDetail({ drawerData }) {
         <div className="d-flex flex-row align-items-center justify-content-between">
           <span className="fw-semibold font-size-sm">Positions</span>
           <DrawerTrigger title="Create Position" drawerChildren={CreateElectionRole} drawerData={{ electionType: type }}>
-            <EmptyStateButton variant="secondary" icon={Plus}>Add position</EmptyStateButton>
+            <Button variant="secondary" icon={Plus}>Add position</Button>
           </DrawerTrigger>
         </div>
         {isLoading ? (

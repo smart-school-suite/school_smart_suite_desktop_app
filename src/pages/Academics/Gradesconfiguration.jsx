@@ -44,6 +44,7 @@ import {
 import { GRADE_SCALE_COLUMNS } from "../../utils/gradeScale/gradeScaleColumns";
 import { gradeScaleColDefs } from "../../utils/table/colDefs/gradeScale/gradeScaleColDefs";
 import { gradeScaleImportColDefs } from "../../utils/table/colDefs/gradeScale/gradeScaleImportColDefs";
+import Button from "../../components/Buttons/Button";
 function Gradesconfiguration() {
   const { data: gradeScales, isLoading, error } = useGetGradeScaleCategories();
   const tableWrapperRef = useRef(null);
@@ -124,13 +125,10 @@ function Gradesconfiguration() {
                       module: { name: "Grade Scale" },
                       importModuleColDefs: gradeScaleImportColDefs,
                     }}
-                    classname={
-                      "border-none border rounded-3 font-size-sm p-2 d-flex flex-row align-items-center gap-2 white-bg"
-                    }
-                    style={{ height: 36 }}
                   >
-                    <span style={{ lineHeight: "16px" }}>Import</span>
-                    <ArrowUpFromLine size={12} />
+                    <Button variant="secondary" iconRight={ArrowUpFromLine}>
+                      Import
+                    </Button>
                   </ModalButton>
                 </div>
               </div>

@@ -3,13 +3,13 @@ import { Fragment, useEffect, useMemo, useState } from "react";
 import { useSelector } from "react-redux";
 import { NotFoundError } from "../../components/errors/Error";
 import RectangleSkeleton from "../../components/SkeletonPageLoader/RectangularSkeleton";
-import { SingleSpinner } from "../../components/Spinners/Spinners";
 import { useAssignSpecialtyHall } from "../../hooks/specialtyHall/useAssignSpecialtyHall";
 import { useGetAssignableHalls } from "../../hooks/specialtyHall/useGetAssignableHalls";
 import { useGetAssignedHalls } from "../../hooks/specialtyHall/useGetAssignedHalls";
 import { useRemoveAssignedSpecialtyHall } from "../../hooks/specialtyHall/useRemoveAssignedSpecialtyHall";
 import FormErrorBanner from "../../components/errors/FormErrorBanner";
 import { useFormError } from "../../hooks/form/useFormError";
+import Button from "../../components/Buttons/Button";
 function ManageSpecialtyHall({ handleClose, rowData }) {
   const darkMode = useSelector((state) => state.theme.darkMode);
   const [toggle, setToggle] = useState({
@@ -287,8 +287,9 @@ function AssignableHall({ specialtyId }) {
             onDismiss={clearFormError}
             className="mb-2"
           />
-          <button
-            className="border-none rounded-3 p-2 font-size-sm w-100 mt-4 primary-background text-white"
+          <Button
+            block
+            className="mt-4"
             onClick={() => {
               const formattedData = Array.from(selectedHallIds).map(
                 (hallId) => ({
@@ -302,10 +303,11 @@ function AssignableHall({ specialtyId }) {
                 specialty_id: specialtyId,
               }, { onError: handleServerError });
             }}
-            disabled={isPending || selectedHallIds.size === 0}
+            disabled={selectedHallIds.size === 0}
+            loading={isPending}
           >
-            {isPending ? <SingleSpinner /> : "Assign Hall To Specialty"}
-          </button>
+            Assign Hall To Specialty
+          </Button>
         </>
       )}
     </>
@@ -526,8 +528,9 @@ function RemovableAssignedHall({ specialtyId }) {
             onDismiss={clearFormError}
             className="mb-2"
           />
-          <button
-            className="border-none rounded-3 p-2 font-size-sm w-100 mt-4 primary-background text-white"
+          <Button
+            block
+            className="mt-4"
             onClick={() => {
               const formattedData = Array.from(selectedHallIds).map(
                 (hallId) => ({
@@ -540,10 +543,11 @@ function RemovableAssignedHall({ specialtyId }) {
                 specialty_id: specialtyId,
               }, { onError: handleServerError });
             }}
-            disabled={isPending || selectedHallIds.size === 0}
+            disabled={selectedHallIds.size === 0}
+            loading={isPending}
           >
-            {isPending ? <SingleSpinner /> : "Remove Assigned Hall"}
-          </button>
+            Remove Assigned Hall
+          </Button>
         </>
       )}
     </>

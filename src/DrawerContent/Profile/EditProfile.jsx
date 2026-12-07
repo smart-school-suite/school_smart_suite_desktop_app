@@ -11,11 +11,10 @@ import ProfilePhotoMenu from "../../components/Profile/ProfilePhotoMenu";
 import { getAvatarSources, getInitials } from "../../components/Profile/ProfileAvatar";
 import UsernameInput from "../../components/Profile/UsernameInput";
 import { useProfilePhoto } from "../../components/Profile/useProfilePhoto";
-import { SingleSpinner } from "../../components/Spinners/Spinners";
 import { useFormError } from "../../hooks/form/useFormError";
 import { useUpdateSchoolAdminProfile } from "../../hooks/schoolAdmin/useUpdateSchoolAdminProfile";
 import { normalizeUsername } from "../../utils/profile/usernameRules";
-
+import Button from "../../components/Buttons/Button";
 const DRAWER_SLIDE_MS = 380;
 
 export const PROFILE_FIELDS = ["name", "first_name", "last_name", "username", "email", "phone", "address"];
@@ -216,17 +215,12 @@ export default function EditProfile({ handleClose, drawerData }) {
             ? "No changes yet"
             : `${changedFields.length} ${changedFields.length === 1 ? "change" : "changes"} to save`}
         </span>
-        <button type="button" className="btn btn-light font-size-sm px-3" onClick={handleClose} disabled={isPending}>
+        <Button variant="secondary" onClick={handleClose} disabled={isPending}>
           Cancel
-        </button>
-        <button
-          type="button"
-          className={`profile-primary-btn border-0 rounded-3 primary-background text-white font-size-sm px-3 d-inline-flex align-items-center gap-2 ${!canSave ? "opacity-50" : ""}`}
-          onClick={save}
-          disabled={!canSave}
-        >
-          {isPending ? <SingleSpinner /> : "Save changes"}
-        </button>
+        </Button>
+        <Button onClick={save} disabled={!canSave} loading={isPending}>
+          Save changes
+        </Button>
       </div>
       {photo.elements}
     </div>

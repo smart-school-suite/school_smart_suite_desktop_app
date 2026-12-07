@@ -4,10 +4,9 @@ import { useRef, useState } from "react";
 import { passwordSchema } from "../../utils/validation";
 import { TextInput } from "../../components/FormComponents/InputComponents";
 import FormErrorBanner from "../../components/errors/FormErrorBanner";
-import { SingleSpinner } from "../../components/Spinners/Spinners";
 import { useFormError } from "../../hooks/form/useFormError";
 import { useChangeSchoolAdminPassword } from "../../hooks/schoolAdmin/useChangeSchoolAdminPassword";
-
+import Button from "../../components/Buttons/Button";
 const MIN_LENGTH = 8;
 const EMPTY = { current_password: "", new_password: "", new_password_confirmation: "" };
 
@@ -133,17 +132,10 @@ export default function ChangePassword({ handleClose }) {
       </form>
 
       <div className="drawer-footer border-top px-3 py-2">
-        <button type="button" className="btn btn-light font-size-sm px-3" onClick={handleClose} disabled={isPending}>
+        <Button variant="secondary" onClick={handleClose} disabled={isPending}>
           Cancel
-        </button>
-        <button
-          type="button"
-          className="profile-primary-btn border-0 rounded-3 primary-background text-white font-size-sm px-3 d-inline-flex align-items-center gap-2"
-          onClick={save}
-          disabled={isPending}
-        >
-          {isPending ? <SingleSpinner /> : "Change password"}
-        </button>
+        </Button>
+        <Button loading={isPending} onClick={save} disabled={isPending}>Change password</Button>
       </div>
     </div>
   );

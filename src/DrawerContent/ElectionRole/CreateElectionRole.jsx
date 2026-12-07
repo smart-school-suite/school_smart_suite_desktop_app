@@ -1,11 +1,10 @@
 import { useRef, useState } from "react";
 import HorizontalDashedLine from "../../components/DashedLine/HorizonetalDashedLine";
 import FormErrorBanner from "../../components/errors/FormErrorBanner";
-import { SingleSpinner } from "../../components/Spinners/Spinners";
 import { useCreateElectionRole } from "../../hooks/electionRole/useCreateElectionRole";
 import { useFormError } from "../../hooks/form/useFormError";
 import PositionForm, { positionFromRole, positionToPayload } from "./PositionForm";
-
+import Button from "../../components/Buttons/Button";
 function CreateElectionRole({ handleClose, drawerData }) {
   const [form, setForm] = useState(() => positionFromRole({ election_type: drawerData?.electionType }));
   const formRef = useRef();
@@ -32,10 +31,8 @@ function CreateElectionRole({ handleClose, drawerData }) {
         <div className="d-flex flex-column w-100">
           <HorizontalDashedLine dashed={false} color="#ccc" thickness={0.5} />
           <div className="d-flex flex-row align-items-center justify-content-between p-2">
-            <button type="button" className="border-none bg-none" onClick={() => handleClose?.()}>Cancel</button>
-            <button type="button" className="border-none rounded-3 primary-background text-white font-size-sm px-3 py-2" onClick={handleSubmit} disabled={isPending}>
-              {isPending ? <SingleSpinner /> : "Create Position"}
-            </button>
+            <Button variant="ghost" onClick={() => handleClose?.()}>Cancel</Button>
+            <Button onClick={handleSubmit} loading={isPending}>Create Position</Button>
           </div>
         </div>
       </div>

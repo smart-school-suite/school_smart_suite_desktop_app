@@ -3,10 +3,9 @@ import { useNavigate } from "react-router-dom";
 import { useMemo, useState } from "react";
 import { CourseTeacher } from "../../components/Card/CourseCard";
 import HorizontalDashedLine from "../../components/DashedLine/HorizonetalDashedLine";
-import EmptyState, { EmptyStateButton } from "../../components/errors/EmptyState";
+import EmptyState from "../../components/errors/EmptyState";
 import FormErrorBanner from "../../components/errors/FormErrorBanner";
 import SearchInput from "../../components/FormComponents/InputComponents/SearchInput";
-import { SingleSpinner } from "../../components/Spinners/Spinners";
 import TeacherSelectList from "../../components/Teacher/TeacherSelectList";
 import { useDebounce } from "../../hooks/common/useDebounce";
 import { useFormError } from "../../hooks/form/useFormError";
@@ -16,7 +15,7 @@ import { useChangeTeacherCourse } from "../../hooks/teacherCourse/useChangeTeach
 import { useRemoveAssignedTeacherCourse } from "../../hooks/teacherCourse/useRemoveTeacherAssignedCourse";
 import CourseSummary from "./CourseSummary";
 import { htmlToPlainText } from "../../utils/richText/richText";
-
+import Button from "../../components/Buttons/Button";
 const ACTIONS = [
   {
     id: "update",
@@ -98,9 +97,9 @@ function ManageCourseAssignment({ handleClose, drawerData }) {
         <>
           <div className="drawer-content px-2" />
           <Footer>
-            <button type="button" className="border-none bg-none" onClick={() => handleClose?.()}>
+            <Button variant="ghost" onClick={() => handleClose?.()}>
               Cancel
-            </button>
+            </Button>
             <span className="text-iron-400">Choose an action to continue</span>
           </Footer>
         </>
@@ -143,7 +142,7 @@ function ChangeTeacher({ drawerData, handleClose }) {
         title: "No other teachers in this specialty",
         description: `${currentTeacher?.name ?? "The current teacher"} is the only teacher in this specialty. Assign more teachers to the specialty to hand this course over.`,
         actions: (
-          <EmptyStateButton
+          <Button
             icon={UserPlus}
             onClick={() => {
               handleClose?.();
@@ -151,7 +150,7 @@ function ChangeTeacher({ drawerData, handleClose }) {
             }}
           >
             Assign Teachers To Specialty
-          </EmptyStateButton>
+          </Button>
         ),
       }
     : specialtyEmpty;
@@ -206,18 +205,18 @@ function ChangeTeacher({ drawerData, handleClose }) {
         </div>
       </div>
       <Footer>
-        <button type="button" className="border-none bg-none" onClick={() => handleClose?.()}>
+        <Button variant="ghost" onClick={() => handleClose?.()}>
           Cancel
-        </button>
-        <button
-          type="button"
-          className="border-none rounded-3 primary-background text-white font-size-sm px-3 py-2 text-truncate"
-          style={{ maxWidth: "60%", opacity: selected ? 1 : 0.6 }}
+        </Button>
+        <Button
+          className="text-truncate"
+          style={{ maxWidth: "60%" }}
           onClick={handleChange}
-          disabled={isPending || !selected}
+          disabled={!selected}
+          loading={isPending}
         >
-          {isPending ? <SingleSpinner /> : selected ? `Change to ${selected.name}` : "Change Teacher"}
-        </button>
+          {selected ? `Change to ${selected.name}` : "Change Teacher"}
+        </Button>
       </Footer>
     </>
   );
@@ -272,22 +271,17 @@ function RemoveAssignment({ drawerData, handleClose, onBack }) {
         )}
       </div>
       <Footer>
-        <button
-          type="button"
-          className="border-none bg-none"
-          onClick={onBack}
-          disabled={isPending}
-        >
+        <Button variant="ghost" onClick={onBack} disabled={isPending}>
           Back
-        </button>
-        <button
-          type="button"
-          className="border-none rounded-3 bg-danger text-white font-size-sm px-3 py-2"
+        </Button>
+        <Button
+          danger
           onClick={handleRemove}
-          disabled={isPending || !currentTeacher}
+          disabled={!currentTeacher}
+          loading={isPending}
         >
-          {isPending ? <SingleSpinner /> : "Remove Assignment"}
-        </button>
+          Remove Assignment
+        </Button>
       </Footer>
     </>
   );

@@ -1,14 +1,6 @@
 import HorizontalDashedLine from "../../../components/DashedLine/HorizonetalDashedLine";
 import { motion } from "framer-motion";
-import {
-  School,
-  GraduationCap,
-  Users,
-  ShieldCheck,
-  ChevronRight,
-  Check,
-  X,
-} from "lucide-react";
+import { School, GraduationCap, Users, ShieldCheck, ChevronRight, Check } from "lucide-react";
 import { useState } from "react";
 import { useSelector, useDispatch } from "react-redux";
 import {
@@ -22,6 +14,7 @@ import { NotFoundError } from "../../../components/errors/Error";
 import RectangleSkeleton from "../../../components/SkeletonPageLoader/RectangularSkeleton";
 import { ModalButton } from "../../../components/DataTableComponents/ActionComponent";
 import AnnouncementDiscardWarning from "../../../ModalContent/Announcement/AnnouncementDiscardWarning";
+import Button, { CloseButton } from "../../../components/Buttons/Button";
 export const tokens = {
   blue: "#0EA7E9",
   blueTint: "#EAF7FD",
@@ -392,36 +385,15 @@ function AnnouncementAudience({
                 closeOnOutsideClick={false}
                 closeOnEscape={false}
               >
-                <button
-                  className="bg-none border-none border rounded-circle"
-                  style={{
-                    width: "2rem",
-                    height: "2rem",
-                    display: "grid",
-                    placeItems: "center",
-                    cursor: "pointer",
-                  }}
-                >
-                  <X size={16} />
-                </button>
+                <CloseButton />
               </ModalButton>
             ) : (
-              <button
-                className="bg-none border-none border rounded-circle"
+              <CloseButton
                 aria-label="Close drawer"
                 onClick={() => {
                   handleClose();
                 }}
-                style={{
-                  width: "2rem",
-                  height: "2rem",
-                  display: "grid",
-                  placeItems: "center",
-                  cursor: "pointer",
-                }}
-              >
-                <X size={16} />
-              </button>
+              />
             )}
           </div>
           <div className="d-flex flex-column px-2 pt-2 font-size-sm">
@@ -444,16 +416,14 @@ function AnnouncementAudience({
                 thickness={0.5}
               />
               <div className="d-flex flex-row align-items-center justify-content-between p-3">
-                <button
-                  className="border-none bg-none cursor-pointer"
+                <Button
+                  variant="ghost"
                   onClick={() => {
                     dispatch(resetTargetingContext());
                   }}
                 >
-                  <div className="d-flex flex-row align-items-center gap-1">
-                    <span>Back To Audience</span>
-                  </div>
-                </button>
+                  <span>Back To Audience</span>
+                </Button>
               </div>
             </div>
           </div>
@@ -472,36 +442,15 @@ function AnnouncementAudience({
                 closeOnOutsideClick={false}
                 closeOnEscape={false}
               >
-                <button
-                  className="bg-none border-none border rounded-circle"
-                  style={{
-                    width: "2rem",
-                    height: "2rem",
-                    display: "grid",
-                    placeItems: "center",
-                    cursor: "pointer",
-                  }}
-                >
-                  <X size={16} />
-                </button>
+                <CloseButton />
               </ModalButton>
             ) : (
-              <button
-                className="bg-none border-none border rounded-circle"
+              <CloseButton
                 aria-label="Close drawer"
                 onClick={() => {
                   handleClose();
                 }}
-                style={{
-                  width: "2rem",
-                  height: "2rem",
-                  display: "grid",
-                  placeItems: "center",
-                  cursor: "pointer",
-                }}
-              >
-                <X size={16} />
-              </button>
+              />
             )}
           </div>
           {error && (
@@ -509,22 +458,12 @@ function AnnouncementAudience({
               <div className="bg-red-50 text-red-800 font-size-sm rounded-2 px-2 py-1">
                 <div className="d-flex flex-row align-items-center justify-content-between">
                   <span className="fw-semibold">{error?.title}</span>
-                  <button
-                    className="bg-none border-none rounded-circle"
+                  <CloseButton
                     aria-label="Close drawer"
                     onClick={() => {
                       setError(null);
                     }}
-                    style={{
-                      width: "2rem",
-                      height: "2rem",
-                      display: "grid",
-                      placeItems: "center",
-                      cursor: "pointer",
-                    }}
-                  >
-                    <X size={16} />
-                  </button>
+                  />
                 </div>
                 <ul>
                   <li>
@@ -619,20 +558,12 @@ function AnnouncementAudience({
                 thickness={0.5}
               />
               <div className="d-flex flex-row align-items-center justify-content-between p-2">
-                <button
-                  className="border-none bg-none cursor-pointer"
-                  onClick={() => previousStep()}
-                >
-                  <div className="d-flex flex-row align-items-center gap-1">
-                    <span>Back To Content</span>
-                  </div>
-                </button>
-                <button
-                  className="border-none rounded-3 primary-background text-white font-size-sm px-3 py-2 cursor-pointer"
-                  onClick={() => handleNext()}
-                >
+                <Button variant="ghost" onClick={() => previousStep()}>
+                  <span>Back To Content</span>
+                </Button>
+                <Button onClick={() => handleNext()}>
                   Next
-                </button>
+                </Button>
               </div>
             </div>
           </div>

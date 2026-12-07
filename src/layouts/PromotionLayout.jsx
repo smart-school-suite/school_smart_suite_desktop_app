@@ -1,10 +1,10 @@
-import { Icon } from "@iconify/react";
 import { motion } from "framer-motion";
 import { Podium } from "lucide-react";
 import { useSelector } from "react-redux";
 import { Outlet, useNavigate } from "react-router-dom";
 import { ModalButton } from "../components/DataTableComponents/ActionComponent";
 import JobPopOver from "../components/Popover/JobPopover";
+import Button from "../components/Buttons/Button";
 function PromotionLayout() {
       const darkMode = useSelector((state) => state.theme.darkMode);
       const navigate = useNavigate();
@@ -53,15 +53,10 @@ function PromotionLayout() {
             <div className="d-flex flex-row align-item-center gap-2">
               <JobPopOver category={"Resit Fee"} />
               <ModalButton
-                classname={
-                  "border-none border rounded-3 font-size-sm p-2 d-flex flex-row align-items-center gap-1 white-bg"
-                }
-                style={{ height: 36 }}
               >
-                <span style={{ lineHeight: "16px" }}>Import</span>
-                <span>
-                  <Icon icon="tabler:arrow-down" width={14} height={14} />
-                </span>
+                <Button variant="secondary" iconRight="tabler:arrow-down">
+                  Import
+                </Button>
               </ModalButton>
             </div>
           </div>

@@ -1,6 +1,5 @@
 import { useBulkAddExamGradingConfigs } from "../../hooks/exam/useBulkAddExamGrading";
 import { useRef, useState } from "react";
-import { SingleSpinner } from "../../components/Spinners/Spinners";
 import { Icon } from "@iconify/react";
 import CustomDropdown from "../../components/Dropdowns/Dropdowns";
 import { useGetSchoolGradeCategories } from "../../hooks/schoolGradeCategory/useGetSchoolGradeCategory";
@@ -9,6 +8,7 @@ import RectangleSkeleton from "../../components/SkeletonPageLoader/RectangularSk
 import { NotFoundError } from "../../components/errors/Error";
 import FormErrorBanner from "../../components/errors/FormErrorBanner";
 import { useFormError } from "../../hooks/form/useFormError";
+import Button from "../../components/Buttons/Button";
 function BulkAddExamGrading({ handleClose, resetAll, bulkData }) {
   const gradeConfigRef = useRef();
   const [errors, setErrors] = useState({
@@ -102,13 +102,7 @@ function BulkAddExamGrading({ handleClose, resetAll, bulkData }) {
             onDismiss={clearFormError}
             className="mb-2"
           />
-          <button
-            className=" w-100 p-2 font-size-sm px-3 primary-background border-none rounded-3 text-white"
-            onClick={handleSaveChanges}
-            disabled={isPending}
-          >
-            {isPending ? <SingleSpinner /> : "Save Changes"}
-          </button>
+          <Button block onClick={handleSaveChanges} loading={isPending}>Save Changes</Button>
         </>
       )}
     </>

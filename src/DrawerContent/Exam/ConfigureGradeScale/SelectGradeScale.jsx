@@ -1,4 +1,4 @@
-import { Dot, Scale, CircleCheck, X, BookOpenCheck, Lock } from "lucide-react";
+import { Dot, Scale, CircleCheck, BookOpenCheck, Lock } from "lucide-react";
 import { useGetExamDetails } from "../../../hooks/exam/useGetExamDetails";
 import SearchInput from "../../../components/FormComponents/InputComponents/SearchInput";
 import HorizontalDashedLine from "../../../components/DashedLine/HorizonetalDashedLine";
@@ -12,6 +12,7 @@ import {
   setSelectedGradeScale,
   resetGradeScaleState,
 } from "../../../Slices/exam/examSlice";
+import Button, { CloseButton } from "../../../components/Buttons/Button";
 function SelectGradeScale({
   handleClose,
   nextStep,
@@ -34,23 +35,13 @@ function SelectGradeScale({
     <>
       <div className="d-flex flex-row align-items-center justify-content-between border-bottom p-2 font-size-sm">
         <span className="fw-medium">Configure Exam Grade Scale</span>
-        <button
-          className="bg-none border-none border rounded-circle"
+        <CloseButton
           aria-label="Close drawer"
           onClick={() => {
             dispatch(resetGradeScaleState());
             handleClose();
           }}
-          style={{
-            width: "2rem",
-            height: "2rem",
-            display: "grid",
-            placeItems: "center",
-            cursor: "pointer",
-          }}
-        >
-          <X size={16} />
-        </button>
+        />
       </div>
       <div className="drawer-content px-2 font-size-sm pt-2 pb-5">
         {gradeScaleLocked && (
@@ -174,9 +165,9 @@ function SelectGradeScale({
                           <div className="d-flex flex-row align-items-center gap-2 flex-wrap">
                             {category?.grade_scale?.map((grade) => (
                               <Fragment>
-                                <button className="border-none rounded-3 bg-none p-2 border">
+                                <Button variant="secondary">
                                   {grade?.grade?.letter_grade}
-                                </button>
+                                </Button>
                               </Fragment>
                             ))}
                           </div>
@@ -215,30 +206,19 @@ function SelectGradeScale({
         <div className="d-flex flex-column w-100">
           <HorizontalDashedLine dashed={false} color="#ccc" thickness={0.5} />
           <div className="d-flex flex-row align-items-center justify-content-between p-2">
-            <button
-              className="border-none bg-none p-2"
+            <Button
+              variant="ghost"
               onClick={() => {
                 dispatch(resetGradeScaleState());
                 handleClose();
               }}
             >
               cancel
-            </button>
+            </Button>
             {moduleState?.selectedGradeScale && (
-              <button
-                className="rouned primary-background text-white border-none px-3 py-2 rounded-3"
-                disabled={gradeScaleLocked}
-                style={
-                  gradeScaleLocked
-                    ? { opacity: 0.5, cursor: "not-allowed" }
-                    : undefined
-                }
-                onClick={() => {
-                  if (!gradeScaleLocked) nextStep();
-                }}
-              >
+              <Button disabled={gradeScaleLocked} onClick={() => nextStep()}>
                 Review Scale
-              </button>
+              </Button>
             )}
           </div>
         </div>

@@ -1,5 +1,5 @@
 import { Minus, Plus } from "lucide-react";
-
+import Button from "../../../../../components/Buttons/Button";
 /** A whole number of classes with − and + buttons. */
 function ClassCountInput({ label, value, onChange, min = 0, max = 20, size = "md" }) {
   const current = Number.isInteger(value) ? value : null;
@@ -11,9 +11,15 @@ function ClassCountInput({ label, value, onChange, min = 0, max = 20, size = "md
         {label}
       </span>
       <div className="d-flex flex-row align-items-center gap-1">
-        <StepButton label={`Fewer: ${label}`} disabled={current !== null && current <= min} onClick={() => set((current ?? min + 1) - 1)}>
-          <Minus size={14} />
-        </StepButton>
+        <Button
+          variant="secondary"
+          size="sm"
+          icon={Minus}
+          aria-label={`Fewer: ${label}`}
+          title={`Fewer: ${label}`}
+          disabled={current !== null && current <= min}
+          onClick={() => set((current ?? min + 1) - 1)}
+        />
         <input
           type="number"
           inputMode="numeric"
@@ -26,28 +32,18 @@ function ClassCountInput({ label, value, onChange, min = 0, max = 20, size = "md
           aria-label={label}
           onChange={(event) => (event.target.value === "" ? onChange(null) : set(Math.round(Number(event.target.value)) || 0))}
         />
-        <StepButton label={`More: ${label}`} disabled={current !== null && current >= max} onClick={() => set((current ?? min - 1) + 1)}>
-          <Plus size={14} />
-        </StepButton>
+        <Button
+          variant="secondary"
+          size="sm"
+          icon={Plus}
+          aria-label={`More: ${label}`}
+          title={`More: ${label}`}
+          disabled={current !== null && current >= max}
+          onClick={() => set((current ?? min - 1) + 1)}
+        />
         <span className="cw-muted font-size-sm ms-1">classes</span>
       </div>
     </div>
-  );
-}
-
-function StepButton({ label, onClick, disabled, children }) {
-  return (
-    <button
-      type="button"
-      className="cw-icon-btn cw-icon-btn--sm border"
-      onClick={onClick}
-      disabled={disabled}
-      aria-label={label}
-      title={label}
-      style={{ opacity: disabled ? 0.4 : 1 }}
-    >
-      {children}
-    </button>
   );
 }
 

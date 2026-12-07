@@ -6,6 +6,7 @@ import { useSelector, useDispatch } from "react-redux";
 import { setDefaultPeriodDuration } from "../../../../../../Slices/SemesterTimetable/semesterTimetableSlice";
 import VerticalDashedLine from "../../../../../../components/DashedLine/VerticalDashedLine";
 import { pdSampleLesson } from "../../../../../../data/data";
+import Button from "../../../../../../components/Buttons/Button";
 function DefaultDurationStep({
   handleClose,
   nextStep,
@@ -198,23 +199,17 @@ function DefaultDurationStep({
         </div>
         <div className="w-100 d-flex flex-row align-items-center justify-content-between">
           <div className="d-flex flex-column gap-1">
-            <button
-              className="font-size-sm d-flex flex-row border-none gap-2 bg-transparent px-0"
-              onClick={previousStep}
-            >
+            <Button variant="ghost" onClick={previousStep}>
               <span>
                 <Icon icon="material-symbols:arrow-back-rounded" />
               </span>
               <span>Back</span>
-            </button>
+            </Button>
           </div>
           <div>
-            <button
-              className="font-size-sm p-2 rounded-2 border-none primary-background text-white px-3"
-              onClick={nextStep}
-            >
+            <Button onClick={nextStep}>
               Review Weekly Schedule
-            </button>
+            </Button>
           </div>
         </div>
       </div>

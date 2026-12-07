@@ -3,6 +3,7 @@ import { daysOfWeek } from "../../../../../../data/data";
 import { Fragment } from "react";
 import { useDispatch, useSelector } from "react-redux";
 import { setOperationalPeriodField } from "../../../../../../Slices/SemesterTimetable/semesterTimetableSlice";
+import Button from "../../../../../../components/Buttons/Button";
 function ExceptionDaysStep({
   handleClose,
   nextStep,
@@ -67,8 +68,9 @@ function ExceptionDaysStep({
               >
                 {opDaysException.map((items, index) => (
                   <Fragment key={index}>
-                    <button
-                      className="font-size-sm border px-2 py-1 rounded-pill bg-transparent d-flex flex-row gap-2"
+                    <Button shape="pill"
+                      variant="secondary"
+                      size="sm"
                       onClick={() => {
                         dispatch(
                           setOperationalPeriodField({
@@ -82,7 +84,7 @@ function ExceptionDaysStep({
                     >
                       <span className="text-capitalize">{items.day}</span>
                       <Icon icon="iconoir:cancel" width={20} height={20} />
-                    </button>
+                    </Button>
                   </Fragment>
                 ))}
               </div>
@@ -105,8 +107,9 @@ function ExceptionDaysStep({
                 )
                 .map((items, index) => (
                   <Fragment key={index}>
-                    <button
-                      className="font-size-sm border px-4 py-2 rounded-pill bg-transparent text-capitalize"
+                    <Button shape="pill"
+                      variant="secondary"
+                      className="text-capitalize"
                       onClick={() => {
                         dispatch(
                           setOperationalPeriodField({
@@ -119,7 +122,7 @@ function ExceptionDaysStep({
                       }}
                     >
                       {items}
-                    </button>
+                    </Button>
                   </Fragment>
                 ))}
             </div>
@@ -163,23 +166,17 @@ function ExceptionDaysStep({
         </div>
         <div className="w-100 d-flex flex-row align-items-center justify-content-between">
           <div className="d-flex flex-column gap-1">
-            <button
-              className="font-size-sm d-flex flex-row border-none gap-2 bg-transparent px-0"
-              onClick={previousStep}
-            >
+            <Button variant="ghost" onClick={previousStep}>
               <span>
                 <Icon icon="material-symbols:arrow-back-rounded" />
               </span>
               <span>Back</span>
-            </button>
+            </Button>
           </div>
           <div>
-            <button
-              className="font-size-sm p-2 rounded-2 border-none primary-background text-white px-3"
-              onClick={nextStep}
-            >
+            <Button onClick={nextStep}>
               Next Step
-            </button>
+            </Button>
           </div>
         </div>
       </div>

@@ -10,14 +10,12 @@ import {
 } from "@dnd-kit/sortable";
 import { CSS } from "@dnd-kit/utilities";
 import toast from "react-hot-toast";
-
 import ExportGenerationService from "../../services/export/ExportGenerationService";
 import ToastSuccess from "../../components/Toast/ToastSuccess";
 import { EXPORT_FORMAT, EXPORT_LABEL } from "@/constants";
-import { CircleX } from "lucide-react";
 import FormErrorBanner from "../../components/errors/FormErrorBanner";
 import { useFormError } from "../../hooks/form/useFormError";
-
+import Button, { CloseButton } from "../../components/Buttons/Button";
 function SortableColumnItem({ column }) {
   const {
     attributes,
@@ -134,19 +132,7 @@ function Export({ handleClose, rowData }) {
         style={{ height: "6dvh", background: "#f9f9f9" }}
       >
         <span className="fw-bold">{title}</span>
-        <button
-          onClick={handleClose}
-          className="border-none border rounded-circle bg-transparent p-0"
-          style={{
-            width: "2rem",
-            height: "2rem",
-            display: "grid",
-            placeItems: "center",
-            cursor: "pointer",
-          }}
-        >
-          <CircleX size={16} />
-        </button>
+        <CloseButton onClick={handleClose} />
       </div>
 
       {/* Main Body Grid */}
@@ -481,12 +467,9 @@ function Export({ handleClose, rowData }) {
         style={{ height: "8dvh" }}
       >
         <div className="d-flex flex-row align-items-end w-50 justify-content-end gap-2">
-          <button
-            className="border-none p-2 rounded-3 primary-background text-white font-size-sm"
-            onClick={handleGenerate}
-          >
+          <Button onClick={handleGenerate}>
             Generate
-          </button>
+          </Button>
         </div>
       </div>
     </div>

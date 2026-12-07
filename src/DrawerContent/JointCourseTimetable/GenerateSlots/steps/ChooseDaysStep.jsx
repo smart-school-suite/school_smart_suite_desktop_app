@@ -18,6 +18,7 @@ import {
   formatTime,
   sortDays,
 } from "../../../../utils/semesterTimetable/timeUtils";
+import Button from "../../../../components/Buttons/Button";
 const COURSE_ASSIGNMENT_PATH = "/joint-course";
 // Dropdown option meaning "use the default duration chosen above".
 const SAME_DURATION = "same";
@@ -381,9 +382,8 @@ function LecturerRequired({ title, onAssign }) {
           the lecturer's other classes, so assign one from the joint course's
           Manage Assignment, then come back.
         </span>
-        <button
-          type="button"
-          className="cw-text-btn jcs-link"
+        <Button
+          variant="link"
           onClick={() => {
             onAssign();
             navigate(COURSE_ASSIGNMENT_PATH);
@@ -391,7 +391,7 @@ function LecturerRequired({ title, onAssign }) {
         >
           <span>Go to joint courses</span>
           <Icon icon="lucide:arrow-up-right" width={15} height={15} />
-        </button>
+        </Button>
       </div>
     </div>
   );

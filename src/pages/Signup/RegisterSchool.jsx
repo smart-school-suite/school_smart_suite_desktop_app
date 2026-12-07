@@ -16,7 +16,7 @@ import AuthHero from "../../components/Hero/AuthHero";
 import { schoolTypes } from "../../data/data";
 import { useGetCountries } from "../../hooks/country/useGetCountry";
 import { allFieldsValid } from "../../utils/functions";
-
+import Button from "../../components/Buttons/Button";
 function RegisterSchool() {
   const { data: country, isPending: isLoading } = useGetCountries();
   const [clientError, setClientError] = useState(null);
@@ -340,13 +340,9 @@ function RegisterSchool() {
               <span>Back</span>
             </button>
             <div>
-              <button
-                className="border-none p-2 rounded-2 font-size-sm px-4 primary-background text-white"
-                onClick={handleNext}
-                disabled={!isStepComplete}
-              >
+              <Button onClick={handleNext} disabled={!isStepComplete}>
                 Next
-              </button>
+              </Button>
             </div>
           </div>
         </div>

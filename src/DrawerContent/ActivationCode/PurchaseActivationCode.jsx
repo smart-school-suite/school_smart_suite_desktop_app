@@ -7,7 +7,7 @@ import { formatNumber } from "../../utils/functions";
 import HorizontalDashedLine from "../../components/DashedLine/HorizonetalDashedLine";
 import { setPurchaseCodeContext } from "../../Slices/activationCode/activationCodeSlice";
 import { useDispatch } from "react-redux";
-
+import Button from "../../components/Buttons/Button";
 function PurchaseActivationCode({
   handleClose,
   nextStep,
@@ -174,16 +174,15 @@ function PurchaseActivationCode({
                     <div className="d-flex flex-column gap-2">
                       <span className="fw-light">How Many Do You Need?</span>
                       <div className="d-flex flex-row gap-2">
-                        <button
-                          type="button"
-                          className="border-none border bg-none rounded-3"
-                          style={{ height: 44, width: 44 }}
+                        <Button
+                          variant="secondary"
+                          size="lg"
+                          icon={Minus}
+                          aria-label="Decrease quantity"
                           onClick={() =>
                             handleQuantityChange(c?.id, Math.max(0, currentQty - 1))
                           }
-                        >
-                          <Minus size={16} />
-                        </button>
+                        />
                         <input
                           type="number"
                           min="0"
@@ -192,27 +191,26 @@ function PurchaseActivationCode({
                           className="form-control font-size-lg text-center border fw-semibold"
                           style={{ flex: 1 }}
                         />
-                        <button
-                          type="button"
-                          className="border-none border bg-none rounded-3"
-                          style={{ height: 44, width: 44 }}
+                        <Button
+                          variant="secondary"
+                          size="lg"
+                          icon={Plus}
+                          aria-label="Increase quantity"
                           onClick={() => handleQuantityChange(c?.id, currentQty + 1)}
-                        >
-                          <Plus size={16} />
-                        </button>
+                        />
                       </div>
 
                       <div className="d-flex flex-row align-items-center gap-2">
                         {[10, 20, 50, 100].map((preset) => (
-                          <button
+                          <Button
                             key={preset}
-                            type="button"
-                            className="border-none border rounded-pill px-3 bg-none fw-light"
-                            style={{ height: 28 }}
+                            variant="secondary"
+                            size="sm"
+                            shape="pill"
                             onClick={() => handleQuantityChange(c?.id, preset)}
                           >
                             {preset}
-                          </button>
+                          </Button>
                         ))}
                       </div>
                     </div>
@@ -281,25 +279,12 @@ function PurchaseActivationCode({
           <HorizontalDashedLine dashed={false} color="#ccc" thickness={0.5} />
 
           <div className="d-flex flex-row align-items-center justify-content-between p-2">
-            <button
-              type="button"
-              className="border-none bg-none"
-              onClick={() => handleClose && handleClose()}
-            >
+            <Button variant="ghost" onClick={() => handleClose && handleClose()}>
               Cancel
-            </button>
-            <button
-              type="button"
-              disabled={totalCodes === 0}
-              className="border-none rounded-3 primary-background text-white font-size-sm px-3 py-2"
-              style={{
-                opacity: totalCodes === 0 ? 0.6 : 1,
-                cursor: totalCodes === 0 ? "not-allowed" : "pointer",
-              }}
-              onClick={() => handleNext()}
-            >
+            </Button>
+            <Button disabled={totalCodes === 0} onClick={() => handleNext()}>
               Continue to Payment
-            </button>
+            </Button>
           </div>
         </div>
       </div>

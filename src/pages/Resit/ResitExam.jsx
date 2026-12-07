@@ -26,6 +26,7 @@ import { resitExamColDefs } from "../../utils/table/colDefs/resit/resitExamColDe
 import TableToolbar from "../../components/TableFilters/TableToolbar";
 import { TableFilterLayout } from "../../components/TableFilters/TableFilterPanel";
 import { useTableFilters } from "../../components/TableFilters/useTableFilters";
+import Button from "../../components/Buttons/Button";
 function ResitExam() {
   const { data: resitExams, isLoading, error } = useGetAllResitExams();
   const darkMode = useSelector((state) => state.theme.darkMode);
@@ -109,13 +110,10 @@ function ResitExam() {
               <div className="d-flex flex-row align-item-center gap-2">
                 <JobPopOver category={"Exam"} />
                 <ModalButton>
-                  <button
-                    className="border-none border rounded-3 px-2 font-size-sm d-flex flex-row align-items-center white-bg gap-2"
-                    style={{ height: 36, padding: "0.65rem" }}
-                  >
+                  <Button variant="secondary" size="lg">
                     <span style={{ lineHeight: "16px" }}>Import</span>
                     <ArrowDown size={16} />
-                  </button>
+                  </Button>
                 </ModalButton>
               </div>
             </div>

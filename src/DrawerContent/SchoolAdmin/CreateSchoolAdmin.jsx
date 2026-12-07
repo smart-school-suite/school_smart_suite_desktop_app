@@ -6,10 +6,10 @@ import {
 import HorizontalDashedLine from "../../components/DashedLine/HorizonetalDashedLine";
 import FormErrorBanner from "../../components/errors/FormErrorBanner";
 import { TextInput } from "../../components/FormComponents/InputComponents";
-import { SingleSpinner } from "../../components/Spinners/Spinners";
 import { useFormError } from "../../hooks/form/useFormError";
 import { useCreateSchoolAdmin } from "../../hooks/schoolAdmin/useCreateSchoolAdmin";
 import { allFieldsValid } from "../../utils/functions";
+import Button from "../../components/Buttons/Button";
 function CreateSchoolAdmin({ handleClose }) {
   const { mutate: createAdmin, isPending } = useCreateSchoolAdmin(handleClose);
   const { formError, errorBannerRef, setClientError, handleServerError, clearFormError } =
@@ -167,19 +167,10 @@ function CreateSchoolAdmin({ handleClose }) {
         <div className="d-flex flex-column w-100">
           <HorizontalDashedLine dashed={false} color="#ccc" thickness={0.5} />
           <div className="d-flex flex-row align-items-center justify-content-between p-2">
-            <button
-              className="border-none bg-none"
-              onClick={() => handleClose()}
-            >
+            <Button variant="ghost" onClick={() => handleClose()}>
               Cancel
-            </button>
-            <button
-              className="border-none rounded-3 primary-background text-white font-size-sm px-3 py-2"
-              onClick={() => handleCreateSchoolAdmin()}
-              disabled={isPending}
-            >
-              {isPending ? <SingleSpinner /> : "Create School Admin"}
-            </button>
+            </Button>
+            <Button onClick={() => handleCreateSchoolAdmin()} loading={isPending}>Create School Admin</Button>
           </div>
         </div>
       </div>

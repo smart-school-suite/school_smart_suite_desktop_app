@@ -1,6 +1,6 @@
 import { ZoomIn, ZoomOut } from "lucide-react";
 import { forwardRef, useCallback, useEffect, useImperativeHandle, useRef, useState } from "react";
-
+import Button from "../Buttons/Button";
 const VIEWPORT = 288;
 const OUTPUT = 512;
 const MIN_ZOOM = 1;
@@ -154,14 +154,14 @@ const PhotoCropper = forwardRef(function PhotoCropper(
         />
       </div>
       <div className="d-flex align-items-center gap-2 w-100 px-3" style={{ maxWidth: VIEWPORT + 32 }}>
-        <button
-          type="button"
-          className="photo-cropper__zoom-btn d-grid place-items-center border-0 rounded-circle text-iron-600 hover-bg-iron-100"
+        <Button
+          variant="ghost"
+          shape="circle"
           onClick={() => changeZoom(zoom - 0.2)}
           aria-label="Zoom out"
         >
           <ZoomOut size={16} strokeWidth={1.75} />
-        </button>
+        </Button>
         <input
           type="range"
           className="form-range flex-grow-1"
@@ -172,14 +172,14 @@ const PhotoCropper = forwardRef(function PhotoCropper(
           onChange={(event) => changeZoom(Number(event.target.value))}
           aria-label="Zoom"
         />
-        <button
-          type="button"
-          className="photo-cropper__zoom-btn d-grid place-items-center border-0 rounded-circle text-iron-600 hover-bg-iron-100"
+        <Button
+          variant="ghost"
+          shape="circle"
           onClick={() => changeZoom(zoom + 0.2)}
           aria-label="Zoom in"
         >
           <ZoomIn size={16} strokeWidth={1.75} />
-        </button>
+        </Button>
       </div>
     </div>
   );

@@ -3,16 +3,15 @@ import NumberFlow from "@number-flow/react";
 import { CircleX, Dot, SearchX, X } from "lucide-react";
 import { ProgressBar } from "react-bootstrap";
 import { RESIT_LABEL, RESULT, RESULT_LABEL } from "@/constants";
-import { SingleSpinner } from "../Spinners/Spinners";
 import RectangleSkeleton from "../SkeletonPageLoader/RectangularSkeleton";
 import VerticalDashedLine from "../DashedLine/VerticalDashedLine";
 import HorizontalDashedLine from "../DashedLine/HorizonetalDashedLine";
 import SearchInput from "../FormComponents/InputComponents/SearchInput";
-import EmptyState, { EmptyStateButton } from "../errors/EmptyState";
+import EmptyState from "../errors/EmptyState";
 import FormErrorBanner from "../errors/FormErrorBanner";
 import QueryErrorState from "../errors/QueryErrorState";
 import { isEnteredScore, toNumber } from "../../utils/evaluation/scoreEntry";
-
+import Button from "../Buttons/Button";
 const resultTone = (result) =>
   result === RESULT.PASSED
     ? "text-fern-500"
@@ -252,7 +251,7 @@ export default function ScoreEntryDialog({
           description={emptyDescription}
           height="100%"
           mascotHeight="7rem"
-          actions={<EmptyStateButton variant="secondary" icon={X} onClick={onClose}>Close</EmptyStateButton>}
+          actions={<Button variant="secondary" icon={X} onClick={onClose}>Close</Button>}
         />
       );
     }
@@ -264,7 +263,7 @@ export default function ScoreEntryDialog({
           description="This exam's grade scale has no valid score ranges, so scores can't be graded. Check the exam's grade scale, then try again."
           height="100%"
           mascotHeight="7rem"
-          actions={<EmptyStateButton variant="secondary" icon={X} onClick={onClose}>Close</EmptyStateButton>}
+          actions={<Button variant="secondary" icon={X} onClick={onClose}>Close</Button>}
         />
       );
     }
@@ -291,7 +290,7 @@ export default function ScoreEntryDialog({
             description={`No course title or code matches "${entry.query}".`}
             height="100%"
             mascotHeight="6rem"
-            actions={<EmptyStateButton variant="secondary" icon={SearchX} onClick={() => entry.setQuery("")}>Clear search</EmptyStateButton>}
+            actions={<Button variant="secondary" icon={SearchX} onClick={() => entry.setQuery("")}>Clear search</Button>}
           />
         ) : (
           <div
@@ -423,22 +422,12 @@ export default function ScoreEntryDialog({
               {entry.errorCount} {entry.errorCount === 1 ? "course needs" : "courses need"} a valid score
             </small>
           )}
-          <button
-            type="button"
-            className="border-0 px-3 py-2 border rounded-3 font-size-sm bg-none"
-            disabled={isSaving}
-            onClick={onClose}
-          >
+          <Button variant="secondary" disabled={isSaving} onClick={onClose}>
             Cancel
-          </button>
-          <button
-            type="button"
-            className={`border-0 px-3 py-2 border rounded-3 font-size-sm primary-background text-white ${saveDisabled && !isSaving ? "opacity-50" : ""}`}
-            disabled={saveDisabled}
-            onClick={onSave}
-          >
-            {isSaving ? <SingleSpinner /> : saveLabel}
-          </button>
+          </Button>
+          <Button disabled={saveDisabled} loading={isSaving} onClick={onSave}>
+            {saveLabel}
+          </Button>
         </div>
       </div>
     </div>

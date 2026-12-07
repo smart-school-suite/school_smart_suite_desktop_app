@@ -10,7 +10,7 @@ import {
   Trash2
 } from "lucide-react";
 import HorizontalLine from "../../components/DashedLine/HorizontalLine";
-import EmptyState, { EmptyStateButton } from "../../components/errors/EmptyState";
+import EmptyState from "../../components/errors/EmptyState";
 import DrawerTrigger from "../../components/drawer/DrawerTrigger";
 import ActionButtonDropdown, {
   DropDownMenuItem,
@@ -28,7 +28,7 @@ import { useGetSchoolEventsByStatus } from "../../hooks/schoolEvent/useGetSchool
 import DeleteEvent from "../../ModalContent/Events/DeleteEvent";
 import UpdateEventContent from "../../ModalContent/Events/UpdateEventContent";
 import { schoolEventColDefs } from "../../utils/table/colDefs/schoolEvent/eventCategoryColDefs";
-
+import Button from "../../components/Buttons/Button";
 // What each tab says when it has no events, and what to do next.
 const EMPTY_COPY = {
   all: {
@@ -78,7 +78,7 @@ function CreateEventButton({ label }) {
       closeOnEscape={false}
       showHeader={false}
     >
-      <EmptyStateButton icon={CalendarPlus}>{label}</EmptyStateButton>
+      <Button icon={CalendarPlus}>{label}</Button>
     </DrawerTrigger>
   );
 }
@@ -100,9 +100,9 @@ function EventsFallback({ status, error, onRetry }) {
           "Something went wrong while fetching school events. Check your connection and try again."
         }
         actions={
-          <EmptyStateButton icon={RotateCcw} onClick={onRetry}>
+          <Button icon={RotateCcw} onClick={onRetry}>
             Try Again
-          </EmptyStateButton>
+          </Button>
         }
       />
     );
@@ -118,13 +118,13 @@ function EventsFallback({ status, error, onRetry }) {
         <>
           {copy.create && <CreateEventButton label={copy.create} />}
           {copy.secondary && (
-            <EmptyStateButton
+            <Button
               variant={copy.create ? "secondary" : "primary"}
               icon={copy.secondary.icon}
               onClick={() => navigate(copy.secondary.path)}
             >
               {copy.secondary.label}
-            </EmptyStateButton>
+            </Button>
           )}
         </>
       }

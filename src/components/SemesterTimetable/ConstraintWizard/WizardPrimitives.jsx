@@ -3,6 +3,7 @@ import { AnimatePresence, motion } from "framer-motion";
 import { useId } from "react";
 import { daysOfWeek } from "../../../data/data";
 import { dayLabel, dayShortLabel, formatDuration, formatTime, minutesBetween } from "../../../utils/semesterTimetable/timeUtils";
+import Button from "../../Buttons/Button";
 export function WizardStep({ title, description, children, footer }) {
   return (
     <div className="cw-step">
@@ -32,24 +33,19 @@ export function WizardFooter({
     <>
       <div className="cw-footer__start p-2">
         {onBack && (
-          <button type="button" className="cw-btn cw-btn--ghost" onClick={onBack}>
+          <Button variant="ghost" onClick={onBack}>
             <Icon icon="lucide:arrow-left" width={16} height={16} />
             <span>Back</span>
-          </button>
+          </Button>
         )}
       </div>
       <div className="cw-footer__end p-2">
         {hint && nextDisabled && <span className="cw-footer__hint">{hint}</span>}
         {onNext && (
-          <button
-            type="button"
-            className="cw-btn cw-btn--primary"
-            onClick={onNext}
-            disabled={nextDisabled}
-          >
+          <Button onClick={onNext} disabled={nextDisabled}>
             <span>{nextLabel}</span>
             {nextIcon && <Icon icon={nextIcon} width={16} height={16} />}
-          </button>
+          </Button>
         )}
       </div>
     </>
@@ -331,33 +327,6 @@ export function Segmented({ value, options, onChange, label }) {
         </button>
       ))}
     </div>
-  );
-}
-
-export function IconButton({ icon, label, onClick, tone }) {
-  return (
-    <button
-      type="button"
-      className={`cw-icon-btn cw-icon-btn--sm ${tone ? `cw-icon-btn--${tone}` : ""}`}
-      onClick={onClick}
-      aria-label={label}
-      title={label}
-    >
-      <Icon icon={icon} width={16} height={16} />
-    </button>
-  );
-}
-
-export function TextButton({ icon, children, onClick, tone }) {
-  return (
-    <button
-      type="button"
-      className={`cw-text-btn ${tone ? `cw-text-btn--${tone}` : ""}`}
-      onClick={onClick}
-    >
-      {icon && <Icon icon={icon} width={15} height={15} />}
-      <span>{children}</span>
-    </button>
   );
 }
 

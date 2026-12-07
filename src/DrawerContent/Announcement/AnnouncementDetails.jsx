@@ -7,6 +7,7 @@ import { getDayWindow, getTimeRemaining } from "../../utils/time/date";
 import { format, parseISO } from "date-fns";
 import { Megaphone } from "lucide-react";
 import RichTextContent from "../../components/TextComponents/RichTextContent";
+import Button from "../../components/Buttons/Button";
 function AnnouncementDetails({ handleClose, drawerData }) {
   const { id: announcementId } = drawerData;
   const {
@@ -170,12 +171,9 @@ function AnnouncementDetails({ handleClose, drawerData }) {
         <div className="d-flex flex-column w-100">
           <HorizontalDashedLine dashed={false} color="#ccc" thickness={0.5} />
           <div className="d-flex flex-row align-items-center justify-content-between p-2">
-            <button
-              className="border-none rounded-3 primary-background text-white font-size-sm px-3 py-2"
-              onClick={() => handleClose()}
-            >
+            <Button onClick={() => handleClose()}>
               Cancel
-            </button>
+            </Button>
           </div>
         </div>
       </div>

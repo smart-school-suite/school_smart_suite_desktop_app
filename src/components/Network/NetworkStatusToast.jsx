@@ -4,7 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { useSelector } from "react-redux";
 import useNetworkStatus from "../../hooks/network/useNetworkStatus";
-
+import Button from "../Buttons/Button";
 const BACK_ONLINE_VISIBLE_MS = 3500;
 const EXIT_ANIMATION_MS = 220;
 
@@ -117,28 +117,24 @@ function NetworkStatusToast() {
         </div>
 
         {offline ? (
-          <button
-            type="button"
-            className="network-toast-action primary-background text-white network-toast-small"
+          <Button
+            size="sm"
+            className="flex-shrink-0"
+            icon={<RefreshCw size={14} strokeWidth={2} className={isChecking ? "network-toast-spin" : ""} />}
             onClick={retry}
             disabled={isChecking}
           >
-            <RefreshCw
-              size={14}
-              strokeWidth={2}
-              className={isChecking ? "network-toast-spin" : ""}
-            />
-            <span>{isChecking ? "Checking" : "Retry"}</span>
-          </button>
+            {isChecking ? "Checking" : "Retry"}
+          </Button>
         ) : (
-          <button
-            type="button"
-            className={`network-toast-close ${darkMode ? "text-white" : ""}`}
+          <Button
+            variant="ghost"
+            size="sm"
+            className={`flex-shrink-0 ${darkMode ? "text-white" : "text-iron-500"}`}
+            icon={X}
             onClick={dismiss}
             aria-label="Dismiss"
-          >
-            <X size={16} strokeWidth={1.75} />
-          </button>
+          />
         )}
       </div>
     </div>,

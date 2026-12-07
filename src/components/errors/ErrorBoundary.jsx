@@ -1,7 +1,7 @@
 import { Component } from "react";
 import { RotateCcw, X } from "lucide-react";
-import EmptyState, { EmptyStateButton } from "./EmptyState";
-
+import EmptyState from "./EmptyState";
+import Button from "../Buttons/Button";
 const keysChanged = (previous = [], next = []) =>
   previous.length !== next.length ||
   previous.some((key, index) => !Object.is(key, next[index]));
@@ -68,13 +68,13 @@ export default class ErrorBoundary extends Component {
           mascotHeight={mascotHeight}
           actions={
             <div className="d-flex flex-row gap-2 justify-content-center">
-              <EmptyStateButton icon={RotateCcw} onClick={this.reset}>
+              <Button icon={RotateCcw} onClick={this.reset}>
                 Try again
-              </EmptyStateButton>
+              </Button>
               {onClose && (
-                <EmptyStateButton variant="secondary" icon={X} onClick={onClose}>
+                <Button variant="secondary" icon={X} onClick={onClose}>
                   Close
-                </EmptyStateButton>
+                </Button>
               )}
             </div>
           }

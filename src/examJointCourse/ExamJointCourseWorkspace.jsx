@@ -1,4 +1,3 @@
-import { Icon } from "@iconify/react";
 import { CalendarClock, CircleAlert, RefreshCw, Users } from "lucide-react";
 import { useDispatch } from "react-redux";
 import DrawerTrigger from "../components/drawer/DrawerTrigger";
@@ -6,7 +5,7 @@ import TermDropdown from "../components/JointCourseTimetable/TermDropdown";
 import { formatExamDate } from "../examTimetable/constraints/fields";
 import GenerateJointExamTimeDrawer from "./GenerateJointExamTimeDrawer";
 import { useJointCourseKind, useJointCourseState } from "./jointCourseKinds";
-
+import Button from "../components/Buttons/Button";
 /** Right side of the joint exam page: the selected joint exam and its one time. */
 function ExamJointCourseWorkspace() {
   const kind = useJointCourseKind();
@@ -35,13 +34,9 @@ function ExamJointCourseWorkspace() {
 function FindTimeButton({ course, label, outline = false }) {
   return (
     <DrawerTrigger drawerChildren={GenerateJointExamTimeDrawer} drawerData={{ course }} showHeader={false} closeOnOutsideClick={false}>
-      <button
-        type="button"
-        className={`rounded-3 font-size-sm px-3 py-2 d-flex flex-row align-items-center gap-2 ${outline ? "bg-white border" : "border-none primary-background text-white"}`}
-      >
-        <Icon icon="lucide:sparkles" width={16} height={16} />
-        <span>{label}</span>
-      </button>
+      <Button variant={outline ? "secondary" : "pressable"} icon="lucide:sparkles">
+        {label}
+      </Button>
     </DrawerTrigger>
   );
 }
@@ -93,14 +88,14 @@ function CourseDetails({ course }) {
               </span>
             </div>
           </div>
-          <button
-            type="button"
-            className="border rounded-3 bg-white px-3 py-1 font-size-sm"
+          <Button
+            variant="secondary"
+            size="sm"
             disabled={remove.isPending}
             onClick={() => remove.mutate({ examJointCourseId: course.id })}
           >
             {remove.isPending ? "Removing…" : "Remove time"}
-          </button>
+          </Button>
         </div>
       ) : (
         <Placeholder text={copy.noTime}>

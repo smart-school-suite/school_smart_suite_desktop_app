@@ -26,7 +26,7 @@ import {
 import { Drawer } from "../drawer/Drawer";
 import CustomModal from "../Modals/Modal";
 import Popover from "../Popover/Popover";
-
+import Button from "../Buttons/Button";
 const LOCKED = ["voting_open", "voting_closed", "completed", "cancelled"];
 
 // Dialogs and drawers render inside the card's React tree; keep their
@@ -103,16 +103,16 @@ export default function ElectionActions({ election }) {
   return (
     <div className="d-flex flex-row align-items-center gap-1" onClick={stop} onKeyDown={stop}>
       {primary && (
-        <button
-          type="button"
+        <Button
+          variant={primary.kind === "modal" ? "pressable" : "soft"}
+          size="sm"
+          shape="pill"
+          className="text-nowrap"
+          icon={primaryConfig.icon}
           onClick={() => run(primary)}
-          className={`border-none rounded-pill font-size-xs px-2 py-1 d-flex flex-row align-items-center gap-1 text-nowrap ${
-            primary.kind === "modal" ? "primary-background text-white" : "bg-primary-50 text-primary-600"
-          }`}
         >
-          <primaryConfig.icon size={12} />
           {primaryConfig.label}
-        </button>
+        </Button>
       )}
       <Popover
         ariaLabel="Election actions"
