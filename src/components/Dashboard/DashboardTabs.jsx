@@ -24,7 +24,7 @@ export default function DashboardTabs() {
 
   return (
     <div
-      className={`d-inline-flex align-items-center gap-1 p-1 rounded-3 border align-self-start ${darkMode ? "dark-bg" : "bg-white"}`}
+      className={`d-inline-flex align-items-center gap-1 p-1 rounded-3 border align-self-start ${darkMode ? "dark-bg" : "bg-iron-50"}`}
       role="tablist"
       aria-label="Dashboard views"
     >
@@ -52,7 +52,7 @@ export default function DashboardTabs() {
                 active
                   ? darkMode
                     ? "dark-mode-active fw-medium"
-                    : "bg-iron-100 text-iron-800 fw-medium"
+                    : "bg-white text-iron-800 fw-medium"
                   : `bg-transparent text-iron-500 ${darkMode ? "hover-bg-iron-900 hover-text-iron-100" : "hover-bg-iron-50 hover-text-iron-800"}`
               }`}
               style={{ border: `1px solid ${active && !darkMode ? "var(--iron-200)" : "transparent"}` }}

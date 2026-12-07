@@ -5,8 +5,8 @@ import { Outlet, useLocation, useNavigate } from "react-router-dom";
 import DrawerTrigger from "../components/drawer/DrawerTrigger";
 import JobPopOver from "../components/Popover/JobPopover";
 import CreateEventWizzard from "../DrawerContent/SchoolEvent/CreateSchoolEvent/CreateEventWizzard";
-import { EventIcon } from "../icons/Icons";
 import { useGetSchoolEventSummary } from "../hooks/schoolEvent/useGetSchoolEvents";
+import { EventIcon } from "../icons/Icons";
 
 function SchoolEventLayout() {
   const darkMode = useSelector((state) => state.theme.darkMode);
@@ -68,6 +68,7 @@ function SchoolEventLayout() {
                 closeOnOutsideClick={false}
                 closeOnEscape={false}
                 showHeader={false}
+                size={"lg"}
               >
                 <button className="border-none border rounded-3 font-size-sm p-2 primary-background text-white text-capitalize" style={{ height: 36 }}>
                   <span>Create Event</span>
