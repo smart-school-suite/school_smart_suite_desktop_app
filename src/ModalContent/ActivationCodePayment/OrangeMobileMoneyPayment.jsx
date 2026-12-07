@@ -1,6 +1,6 @@
 import { useState, useRef } from "react";
 import { useSelector } from "react-redux";
-import { phoneValidationSchema } from "../../ComponentConfig/YupValidationSchema";
+import { phoneValidationSchema } from "../../utils/validation";
 import { allFieldsValid, formatNumber } from "../../utils/functions";
 import { PhoneNumberInput } from "../../components/FormComponents/InputComponents";
 import { usePurchaseActivationCode } from "../../hooks/activationCode/usePurchaseActivationCode";

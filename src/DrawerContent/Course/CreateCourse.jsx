@@ -7,7 +7,7 @@ import {
   numberSchema,
   textareaSchema,
   titleSchema,
-} from "../../ComponentConfig/YupValidationSchema";
+} from "../../utils/validation";
 import {
   FlowFooter,
   FlowNote,

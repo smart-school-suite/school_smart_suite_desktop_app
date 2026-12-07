@@ -1,6 +1,6 @@
 import { AlertCircle, ArrowRight, Dot, Info } from "lucide-react";
 import { useState } from "react";
-import { textareaSchema } from "../../ComponentConfig/YupValidationSchema";
+import { textareaSchema } from "../../utils/validation";
 import HorizontalDashedLine from "../../components/DashedLine/HorizonetalDashedLine";
 import { TextAreaInput } from "../../components/FormComponents/InputComponents";
 import { useApprovePromotion } from "../../hooks/promotionRecord/useApprovePromotion";

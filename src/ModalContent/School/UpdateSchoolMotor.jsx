@@ -2,7 +2,7 @@ import { Icon } from "@iconify/react";
 import { useUpdateSchool } from "../../hooks/school/useUpdateSchool";
 import { useState } from "react";
 import { TextAreaInput } from "../../components/FormComponents/InputComponents";
-import { textareaSchema } from "../../ComponentConfig/YupValidationSchema";
+import { textareaSchema } from "../../utils/validation";
 import {
   hasNonEmptyValue,
   optionalValidateObject,

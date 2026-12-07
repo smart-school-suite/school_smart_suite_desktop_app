@@ -3,7 +3,7 @@ import { AnimatePresence, motion } from "framer-motion";
 import { useRef, useState } from "react";
 import { useDispatch, useSelector } from "react-redux";
 import { useNavigate } from "react-router-dom";
-import { nameSchema } from "../../ComponentConfig/YupValidationSchema";
+import { nameSchema } from "../../utils/validation";
 import { TextInput } from "../../components/FormComponents/InputComponents";
 import AuthHero from "../../components/Hero/AuthHero";
 import {

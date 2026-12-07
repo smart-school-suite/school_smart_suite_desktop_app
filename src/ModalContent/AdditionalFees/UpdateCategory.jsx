@@ -2,7 +2,7 @@ import { useUpdateAdditionalFeeCategory } from "../../hooks/additionalFee/useUpd
 import { Icon } from "@iconify/react";
 import { useState } from "react";
 import { TextInput } from "../../components/FormComponents/InputComponents";
-import {  nameSchema } from "../../ComponentConfig/YupValidationSchema";
+import {  nameSchema } from "../../utils/validation";
 import {
   hasNonEmptyValue,
   optionalValidateObject,

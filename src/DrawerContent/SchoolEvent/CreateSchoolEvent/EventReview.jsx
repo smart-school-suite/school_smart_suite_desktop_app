@@ -9,7 +9,7 @@ import {
 } from "lucide-react";
 import { Fragment, useRef } from "react";
 import { useDispatch, useSelector } from "react-redux";
-import { dateTimeValidationSchema } from "../../../ComponentConfig/YupValidationSchema";
+import { dateTimeValidationSchema } from "../../../utils/validation";
 import HorizontalDashedLine from "../../../components/DashedLine/HorizonetalDashedLine";
 import { DateTimeInput } from "../../../components/FormComponents/InputComponents";
 import FormErrorBanner from "../../../components/errors/FormErrorBanner";

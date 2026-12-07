@@ -2,7 +2,7 @@ import { Icon } from "@iconify/react";
 import { useRef, useState } from "react";
 import { useCreateAnnouncementCategory } from "../../hooks/announcement/useCreateAnnouncementCategory";
 import { TextInput } from "../../components/FormComponents/InputComponents";
-import { nameSchema, textareaSchema } from "../../ComponentConfig/YupValidationSchema";
+import { nameSchema, textareaSchema } from "../../utils/validation";
 import { allFieldsValid } from "../../utils/functions";
 import FormErrorBanner from "../../components/errors/FormErrorBanner";
 import { useFormError } from "../../hooks/form/useFormError";

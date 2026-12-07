@@ -6,7 +6,7 @@ import {
   optionalValidateObject,
 } from "../../utils/functions";
 import { PhoneNumberInput } from "../../components/FormComponents/InputComponents";
-import { phoneValidationSchema } from "../../ComponentConfig/YupValidationSchema";
+import { phoneValidationSchema } from "../../utils/validation";
 import FormErrorBanner from "../../components/errors/FormErrorBanner";
 import { useFormError } from "../../hooks/form/useFormError";
 import Button from "../../components/Buttons/Button";

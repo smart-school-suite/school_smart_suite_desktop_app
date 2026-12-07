@@ -19,7 +19,7 @@ import {
   nameSchema,
   phoneValidationSchema,
   titleSchema,
-} from "../../ComponentConfig/YupValidationSchema";
+} from "../../utils/validation";
 import HorizontalDashedLine from "../../components/DashedLine/HorizonetalDashedLine";
 import CustomDropdown from "../../components/Dropdowns/Dropdowns";
 import {

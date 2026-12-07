@@ -5,7 +5,7 @@ import {
   emailValidationSchema,
   nameSchema,
   phoneValidationSchema,
-} from "../../ComponentConfig/YupValidationSchema";
+} from "../../utils/validation";
 import {
   PhoneNumberInput,
   TextInput,

@@ -12,7 +12,7 @@ import {
 import {
   nameSchema,
   textareaSchema,
-} from "../../ComponentConfig/YupValidationSchema";
+} from "../../utils/validation";
 import { useGetAnnouncementLabels } from "../../hooks/announcement/useGetAnnouncementLabels";
 import { useGetAnnouncementCategories } from "../../hooks/announcement/useGetAnnouncementCategories";
 import { useGetAnnouncementTags } from "../../hooks/announcement/useGetAnnouncementTags";

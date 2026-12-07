@@ -1,7 +1,7 @@
 import { Icon } from "@iconify/react";
 import { useRef, useState } from "react";
 import { useNavigate } from "react-router-dom";
-import { emailValidationSchema } from "../../ComponentConfig/YupValidationSchema";
+import { emailValidationSchema } from "../../utils/validation";
 import { TextInput } from "../../components/FormComponents/InputComponents";
 import AuthHero from "../../components/Hero/AuthHero";
 import { useAuth } from "../../context/authContext";

@@ -1,5 +1,5 @@
 import { forwardRef, useImperativeHandle, useRef, useState } from "react";
-import { nameSchema, textareaSchema } from "../../ComponentConfig/YupValidationSchema";
+import { nameSchema, textareaSchema } from "../../utils/validation";
 import CustomDropdown from "../../components/Dropdowns/Dropdowns";
 import { NumberInput, TextInput } from "../../components/FormComponents/InputComponents";
 import Switch from "../../components/input/Switch";

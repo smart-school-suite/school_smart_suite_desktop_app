@@ -4,7 +4,7 @@ import { useNavigate } from "react-router-dom";
 import {
   phoneValidationSchema,
   promoCodeSchema,
-} from "../../ComponentConfig/YupValidationSchema";
+} from "../../utils/validation";
 import {
   PhoneNumberInput,
   TextInput,

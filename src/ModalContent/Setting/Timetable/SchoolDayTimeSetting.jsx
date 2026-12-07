@@ -1,5 +1,5 @@
 import { useRef, useState } from "react";
-import { timeValidationSchema } from "../../../ComponentConfig/YupValidationSchema";
+import { timeValidationSchema } from "../../../utils/validation";
 import FormErrorBanner from "../../../components/errors/FormErrorBanner";
 import { TimeInput } from "../../../components/FormComponents/InputComponents";
 import { useFormError } from "../../../hooks/form/useFormError";

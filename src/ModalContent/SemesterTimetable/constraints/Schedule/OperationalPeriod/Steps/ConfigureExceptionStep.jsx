@@ -8,7 +8,7 @@ import {
 import { TimeRangeInput } from "../../../../../../components/FormComponents/InputComponents";
 import VerticalDashedLine from "../../../../../../components/DashedLine/VerticalDashedLine";
 import { parse, differenceInMinutes } from "date-fns";
-import { timeRangeSchema } from "../../../../../../ComponentConfig/YupValidationSchema";
+import { timeRangeSchema } from "../../../../../../utils/validation";
 import Button from "../../../../../../components/Buttons/Button";
 function ConfigureExceptionStep({
   handleClose,

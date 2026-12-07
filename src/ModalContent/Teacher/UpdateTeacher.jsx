@@ -9,7 +9,7 @@ import {
   emailValidationSchema,
   nameSchema,
   phoneValidationSchema,
-} from "../../ComponentConfig/YupValidationSchema";
+} from "../../utils/validation";
 import CustomDropdown from "../../components/Dropdowns/Dropdowns";
 import { useGetTeacherDetails } from "../../hooks/teacher/useGetTeacherDetails";
 import RectangleSkeleton from "../../components/SkeletonPageLoader/RectangularSkeleton";

@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { numberSchema } from "../../../ComponentConfig/YupValidationSchema";
+import { numberSchema } from "../../../utils/validation";
 import { NumberInput } from "../../../components/FormComponents/InputComponents";
 import { useUpdateSetting } from "../../../hooks/schoolBranchSetting/useUpdateSetting";
 import FormErrorBanner from "../../../components/errors/FormErrorBanner";

@@ -10,7 +10,7 @@ import {
   numberSchema,
   textareaSchema,
   dateValidationSchema,
-} from "../../ComponentConfig/YupValidationSchema";
+} from "../../utils/validation";
 import { allFieldsValid } from "../../utils/functions";
 import { useSelector } from "react-redux";
 import { useBulkBillStudentAdditionalFee } from "../../hooks/additionalFee/useBulkBillStudentAdditionalFee";

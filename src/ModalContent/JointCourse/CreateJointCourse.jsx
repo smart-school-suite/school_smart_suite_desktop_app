@@ -14,7 +14,7 @@ import {
   nameSchema,
   numberSchema,
   textareaSchema,
-} from "../../ComponentConfig/YupValidationSchema";
+} from "../../utils/validation";
 import { allFieldsValid } from "../../utils/functions";
 import { MultiSelectDropdown } from "../../components/Dropdowns/Dropdowns";
 import { useGetCourseTypes } from "../../hooks/course/useGetCourseTypes";

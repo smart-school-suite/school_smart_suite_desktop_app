@@ -3,7 +3,7 @@ import { Icon } from "@iconify/react";
 import { Dot, Plus, Trash2 } from "lucide-react";
 import { forwardRef, useImperativeHandle, useMemo, useRef, useState } from "react";
 import { useSelector } from "react-redux";
-import { dateValidationSchema, numberSchema } from "../../ComponentConfig/YupValidationSchema";
+import { dateValidationSchema, numberSchema } from "../../utils/validation";
 import HorizontalDashedLine from "../../components/DashedLine/HorizonetalDashedLine";
 import { DateInput, InputGroup } from "../../components/FormComponents/InputComponents";
 import FormErrorBanner from "../../components/errors/FormErrorBanner";

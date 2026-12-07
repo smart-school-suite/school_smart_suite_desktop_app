@@ -13,7 +13,7 @@ import {
   setOperationalPeriodValidation,
 } from "../../../../Slices/SemesterTimetable/semesterTimetableSlice";
 import { useDispatch, useSelector } from "react-redux";
-import { timeRangeSchema } from "../../../../ComponentConfig/YupValidationSchema";
+import { timeRangeSchema } from "../../../../utils/validation";
 function OperationalPeriod({ handleClose }) {
   const daysOfWeekRef = useRef();
   const operationalPeriodState = useSelector(

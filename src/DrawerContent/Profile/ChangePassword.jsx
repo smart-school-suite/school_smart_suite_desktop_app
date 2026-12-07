@@ -1,7 +1,7 @@
 import * as Yup from "yup";
 import { ShieldCheck } from "lucide-react";
 import { useRef, useState } from "react";
-import { passwordSchema } from "../../ComponentConfig/YupValidationSchema";
+import { passwordSchema } from "../../utils/validation";
 import { TextInput } from "../../components/FormComponents/InputComponents";
 import FormErrorBanner from "../../components/errors/FormErrorBanner";
 import { useFormError } from "../../hooks/form/useFormError";

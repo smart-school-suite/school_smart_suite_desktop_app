@@ -2,7 +2,7 @@ import { motion } from "framer-motion";
 import { CircleCheck, Dot, GraduationCap, Plus, SearchX } from "lucide-react";
 import { useMemo, useRef, useState } from "react";
 import { useNavigate } from "react-router-dom";
-import { dateRangeValidationSchema } from "../../ComponentConfig/YupValidationSchema";
+import { dateRangeValidationSchema } from "../../utils/validation";
 import {
   CreationSummary,
   dateSpan,

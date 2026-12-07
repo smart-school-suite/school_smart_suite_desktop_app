@@ -1,7 +1,7 @@
 import { BookOpenCheck, Calculator, Dot } from "lucide-react";
 import { useMemo, useState } from "react";
 import { useDispatch, useSelector } from "react-redux";
-import { numberSchema } from "../../../ComponentConfig/YupValidationSchema";
+import { numberSchema } from "../../../utils/validation";
 import HorizontalDashedLine from "../../../components/DashedLine/HorizonetalDashedLine";
 import FormErrorBanner from "../../../components/errors/FormErrorBanner";
 import { NumberInput } from "../../../components/FormComponents/InputComponents";

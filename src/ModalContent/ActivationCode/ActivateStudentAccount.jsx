@@ -2,7 +2,7 @@ import { TextInput } from "../../components/FormComponents/InputComponents";
 import { useActivateStudentAccount } from "../../hooks/activationCode/useActivateStudentAccount";
 import { useRef, useState } from "react";
 import { allFieldsValid } from "../../utils/functions";
-import { activationCodeSchema } from "../../ComponentConfig/YupValidationSchema";
+import { activationCodeSchema } from "../../utils/validation";
 import FormErrorBanner from "../../components/errors/FormErrorBanner";
 import { useFormError } from "../../hooks/form/useFormError";
 import Button, { CloseButton } from "../../components/Buttons/Button";

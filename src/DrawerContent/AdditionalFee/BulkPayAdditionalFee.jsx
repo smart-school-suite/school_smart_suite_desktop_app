@@ -1,6 +1,6 @@
 import { useState, useRef } from "react";
 import { InputGroup } from "../../components/FormComponents/InputComponents";
-import { numberSchema } from "../../ComponentConfig/YupValidationSchema";
+import { numberSchema } from "../../utils/validation";
 import { useSelector } from "react-redux";
 import CustomDropdown from "../../components/Dropdowns/Dropdowns";
 import { paymentMethods } from "../../data/data";

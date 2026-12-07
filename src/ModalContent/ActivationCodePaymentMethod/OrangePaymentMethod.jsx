@@ -1,6 +1,6 @@
 import { PhoneNumberInput } from "../../components/FormComponents/InputComponents";
 import { useRef, useState } from "react";
-import { phoneValidationSchema } from "../../ComponentConfig/YupValidationSchema";
+import { phoneValidationSchema } from "../../utils/validation";
 import { allFieldsValid, formatNumber } from "../../utils/functions";
 import { usePurchaseActivationCode } from "../../hooks/activationCode/usePurchaseActivationCode";
 import FormErrorBanner from "../../components/errors/FormErrorBanner";

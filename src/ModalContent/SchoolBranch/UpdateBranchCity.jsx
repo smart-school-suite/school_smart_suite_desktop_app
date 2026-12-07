@@ -1,7 +1,7 @@
 import { useUpdateSchoolBranch } from "../../hooks/schoolBranch/useUpdateSchoolBranch";
 import {  useState } from "react";
 import { Icon } from "@iconify/react";
-import { nameSchema } from "../../ComponentConfig/YupValidationSchema";
+import { nameSchema } from "../../utils/validation";
 import { TextInput } from "../../components/FormComponents/InputComponents";
 import { hasNonEmptyValue, optionalValidateObject } from "../../utils/functions";
 import FormErrorBanner from "../../components/errors/FormErrorBanner";

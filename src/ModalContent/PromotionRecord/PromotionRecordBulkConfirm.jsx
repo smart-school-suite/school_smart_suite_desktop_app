@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { textareaSchema } from "../../ComponentConfig/YupValidationSchema";
+import { textareaSchema } from "../../utils/validation";
 import ChipRow from "../../components/Card/ChipRow";
 import { TextAreaInput } from "../../components/FormComponents/InputComponents";
 import ConfirmDialog from "../../components/Modals/ConfirmDialog";

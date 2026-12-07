@@ -8,7 +8,7 @@ import {
   emailValidationSchema,
   nameSchema,
   passwordSchema,
-} from "../../ComponentConfig/YupValidationSchema";
+} from "../../utils/validation";
 import { TextInput } from "../../components/FormComponents/InputComponents";
 import AuthHero from "../../components/Hero/AuthHero";
 import {

@@ -6,7 +6,7 @@ import {
 import CustomDropdown from "../../components/Dropdowns/Dropdowns";
 import { useGetCurrentSystemAcademicYear } from "../../hooks/academicYear/useGetCurrentSystemAcademicYear";
 import { useGetSpecialties } from "../../hooks/specialty/useGetSpecialties";
-import { dateRangeValidationSchema } from "../../ComponentConfig/YupValidationSchema";
+import { dateRangeValidationSchema } from "../../utils/validation";
 import { useRef, useState } from "react";
 import { useCreateSchoolAcademicYear } from "../../hooks/academicYear/useCreateSchoolAcademicYear";
 import { allFieldsValid } from "../../utils/functions";

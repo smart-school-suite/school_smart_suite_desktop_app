@@ -5,7 +5,7 @@ import { useNavigate } from "react-router-dom";
 import {
   emailValidationSchema,
   passwordSchema,
-} from "../../ComponentConfig/YupValidationSchema";
+} from "../../utils/validation";
 import { TextInput } from "../../components/FormComponents/InputComponents";
 import AuthHero from "../../components/Hero/AuthHero";
 import { useAuth } from "../../context/authContext";

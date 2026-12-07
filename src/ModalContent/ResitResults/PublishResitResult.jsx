@@ -1,6 +1,6 @@
 import { CalendarClock, Megaphone, Zap } from "lucide-react";
 import { useState } from "react";
-import { dateTimeValidationSchema } from "../../ComponentConfig/YupValidationSchema";
+import { dateTimeValidationSchema } from "../../utils/validation";
 import { DateTimeInput } from "../../components/FormComponents/InputComponents";
 import ConfirmDialog from "../../components/Modals/ConfirmDialog";
 import { useFormError } from "../../hooks/form/useFormError";

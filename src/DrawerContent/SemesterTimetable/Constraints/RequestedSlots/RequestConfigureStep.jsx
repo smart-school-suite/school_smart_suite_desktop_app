@@ -1,7 +1,7 @@
 import { Badge, APP_STATUS } from "@/components/Renderer/badges";
 import { useMemo, useState } from "react";
 import { useDispatch, useSelector } from "react-redux";
-import { timeRangeSchema } from "../../../../ComponentConfig/YupValidationSchema";
+import { timeRangeSchema } from "../../../../utils/validation";
 import { TimeRangeInput } from "../../../../components/FormComponents/InputComponents";
 import { EmptyState, Section, Stats, TimeField, TimeSpan, WizardFooter, WizardStep, DayTabs, TabPanel } from "../../../../components/SemesterTimetable/ConstraintWizard/WizardPrimitives";
 import { useGetSemesterTimetablePeriods as usePeriods } from "../../../../hooks/semesterTimetable/useSemesterTimetablePeriodDuration";
