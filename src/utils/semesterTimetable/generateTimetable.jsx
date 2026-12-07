@@ -84,7 +84,7 @@ const buildSoftConstraints = (softConstraints) => {
     const requests = buildRequestPayload(softConstraints, config);
     if (requests.length) body[config.key] = requests;
   });
-  const dailyLimits = buildDailyClassLimits(softConstraints.schedule_periods_per_day);
+  const dailyLimits = buildDailyClassLimits(softConstraints?.schedule_periods_per_day);
   if (dailyLimits) body.schedule_periods_per_day = dailyLimits;
   return body;
 };
