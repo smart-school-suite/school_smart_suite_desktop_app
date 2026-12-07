@@ -18,16 +18,17 @@ import {
   SuggestionChip,
 } from "../../components/CreationFlow/CreationFlow";
 import HorizontalDashedLine from "../../components/DashedLine/HorizonetalDashedLine";
-import EmptyState, { EmptyStateButton } from "../../components/errors/EmptyState";
+import EmptyState from "../../components/errors/EmptyState";
 import FormErrorBanner from "../../components/errors/FormErrorBanner";
 import QueryErrorState from "../../components/errors/QueryErrorState";
 import { DateRangeInput } from "../../components/FormComponents/InputComponents";
-import SearchInput from "../../components/input/search";
+import SearchInput from "../../components/FormComponents/InputComponents/SearchInput";
 import { Badge, BADGE_CONTEXT, BADGE_VARIANT } from "../../components/Renderer/badges";
 import { useDebounce } from "../../hooks/common/useDebounce";
 import { useFormError } from "../../hooks/form/useFormError";
 import { useCreateSchoolSemester } from "../../hooks/schoolSemester/useCreateSchoolSemester";
 import { useGetSchoolSemesterCreationOptions } from "../../hooks/schoolSemester/useGetSchoolSemesterCreationOptions";
+import Button from "../../components/Buttons/Button";
 const STEPS = ["Level & semester", "Dates"];
 
 function SemesterChoice({ option, selected, recommended, onSelect }) {
@@ -354,24 +355,24 @@ function CreateSemester({ handleClose }) {
                     height="30dvh"
                     mascotHeight="6rem"
                     actions={
-                      <EmptyStateButton
+                      <Button
                         variant="secondary"
                         icon={SearchX}
                         onClick={() => setQuery("")}
                       >
                         Clear search
-                      </EmptyStateButton>
+                      </Button>
                     }
                   />
                 )}
-                <button
-                  type="button"
-                  className="step-back-btn d-inline-flex align-items-center gap-1 align-self-start border-0 bg-transparent p-0 font-size-xs"
+                <Button
+                  variant="link"
+                  className="align-self-start"
                   onClick={createAcademicYear}
                 >
                   <CalendarPlus size={13} strokeWidth={1.75} />
                   Can't find it? Create an academic year
-                </button>
+                </Button>
               </div>
             ) : (
               <EmptyState
@@ -381,12 +382,12 @@ function CreateSemester({ handleClose }) {
                 height="40dvh"
                 mascotHeight="7rem"
                 actions={
-                  <EmptyStateButton
+                  <Button
                     icon={CalendarPlus}
                     onClick={createAcademicYear}
                   >
                     Create an academic year
-                  </EmptyStateButton>
+                  </Button>
                 }
               />
             )}

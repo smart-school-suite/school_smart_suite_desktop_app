@@ -1,7 +1,7 @@
 import { Plus } from "lucide-react";
 import DrawerTrigger from "../drawer/DrawerTrigger";
-import EmptyState, { EmptyStateButton } from "./EmptyState";
-
+import EmptyState from "./EmptyState";
+import Button from "../Buttons/Button";
 /**
  * An empty list whose fix is to create the first item: a small mascot, what
  * the list is for, and a button that opens the create drawer.
@@ -32,7 +32,7 @@ export default function CreateFirstState({
       mascotHeight={mascotHeight}
       actions={
         <DrawerTrigger title={drawerTitle} placement="right" drawerChildren={createDrawer}>
-          <EmptyStateButton icon={Plus}>{createLabel}</EmptyStateButton>
+          <Button icon={Plus}>{createLabel}</Button>
         </DrawerTrigger>
       }
     />

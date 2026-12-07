@@ -2,11 +2,7 @@ import { Badge, BADGE_CONTEXT } from "@/components/Renderer/badges";
 import { Icon } from "@iconify/react";
 import { useDispatch } from "react-redux";
 import { TimeRangeInput } from "../../../../components/FormComponents/InputComponents";
-import {
-  IconButton,
-  TimeField,
-  TimeSpan,
-} from "../../../../components/SemesterTimetable/ConstraintWizard/WizardPrimitives";
+import { TimeField, TimeSpan } from "../../../../components/SemesterTimetable/ConstraintWizard/WizardPrimitives";
 import {
   removeSlot,
   resetSlot,
@@ -16,7 +12,7 @@ import { SLOT_ORIGIN } from "../../../../utils/jointCourseTimetable/slotDraft";
 import { dayLabel } from "../../../../utils/semesterTimetable/timeUtils";
 import HallSelect from "./HallSelect";
 import SlotRecommendation from "./SlotRecommendation";
-
+import Button from "../../../../components/Buttons/Button";
 export const ORIGIN_LABELS = {
   [SLOT_ORIGIN.MANUAL]: "Set manually",
   [SLOT_ORIGIN.RECOMMENDED]: "From suggestion",
@@ -78,33 +74,38 @@ function TimetableSlotCard({
         </div>
         <div className="d-flex flex-row align-items-center gap-1 flex-shrink-0">
           <Badge status={check.status} context={BADGE_CONTEXT.SLOT_CHECK} showIcon={false} />
-          <button
-            type="button"
-            className="cw-text-btn"
+          <Button
+            variant="link"
             disabled={isBusy}
             onClick={() => recommendations.find(slot)}
             title="Suggest a time and hall when the lecturer and a hall are both free"
           >
             <Icon icon="lucide:sparkles" width={14} height={14} />
             <span>{recommendation ? "Recalculate" : "Find best slot"}</span>
-          </button>
-          <IconButton
+          </Button>
+          <Button
+            variant="ghost"
+            size="sm"
             icon="lucide:rotate-ccw"
-            label="Clear this slot's time and hall"
             onClick={() => {
               recommendations.dismiss(slot.id);
               dispatch(resetSlot({ courseId, slotId: slot.id }));
             }}
+            aria-label="Clear this slot's time and hall"
+            title="Clear this slot's time and hall"
           />
           {canRemove && (
-            <IconButton
+            <Button
+              variant="ghost"
+              size="sm"
+              danger
               icon="lucide:trash-2"
-              label={`Remove this slot (${dayLabel(slot.day)} will have one slot fewer)`}
-              tone="danger"
               onClick={() => {
                 recommendations.dismiss(slot.id);
                 dispatch(removeSlot({ courseId, slotId: slot.id }));
               }}
+              aria-label={`Remove this slot (${dayLabel(slot.day)} will have one slot fewer)`}
+              title={`Remove this slot (${dayLabel(slot.day)} will have one slot fewer)`}
             />
           )}
         </div>

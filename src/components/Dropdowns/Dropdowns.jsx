@@ -19,7 +19,7 @@ import {
 import { useSelector } from "react-redux";
 import HorizontalDashedLine from "../DashedLine/HorizonetalDashedLine";
 import { SingleSpinner } from "../Spinners/Spinners";
-
+import Button from "../Buttons/Button";
 const CustomDropdown = forwardRef(
   (
     {
@@ -319,13 +319,9 @@ const CustomDropdown = forwardRef(
                           No items match &quot;{searchTerm}&quot;. Check for
                           typos or try another search term.
                         </p>
-                        <button
-                          type="button"
-                          className="btn btn-link btn-sm text-decoration-none p-0 font-size-sm"
-                          onClick={() => setSearchTerm("")}
-                        >
+                        <Button variant="link" onClick={() => setSearchTerm("")}>
                           Clear Search
-                        </button>
+                        </Button>
                       </div>
                     ) : (
                       /* Fallback 2: No option data available in dropdown */

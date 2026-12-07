@@ -1,4 +1,3 @@
-import { CircleX } from "lucide-react";
 import { useRef, useState } from "react";
 import { useDispatch, useSelector } from "react-redux";
 import { useNavigate } from "react-router-dom";
@@ -10,10 +9,9 @@ import {
   PhoneNumberInput,
   TextInput,
 } from "../../components/FormComponents/InputComponents";
-import { SingleSpinner } from "../../components/Spinners/Spinners";
 import { useAuth } from "../../context/authContext";
 import { allFieldsValid, formatNumber } from "../../utils/functions";
-
+import Button, { CloseButton } from "../../components/Buttons/Button";
 function MtnMobileMoneyPayment({ handleClose, rowData }) {
   const { method, handleCloseDrawer, plan } = rowData;
   const dispatch = useDispatch();
@@ -111,19 +109,7 @@ function MtnMobileMoneyPayment({ handleClose, rowData }) {
           <div>
             <span className="font-size-sm fw-semibold">{method?.name}</span>
           </div>
-          <button
-            onClick={() => handleClose()}
-            className="border-none border rounded-circle bg-transparent p-0"
-            style={{
-              width: "2rem",
-              height: "2rem",
-              display: "grid",
-              placeItems: "center",
-              cursor: "pointer",
-            }}
-          >
-            <CircleX size={16} />
-          </button>
+          <CloseButton onClick={() => handleClose()} />
         </div>
       </div>
 
@@ -191,20 +177,16 @@ function MtnMobileMoneyPayment({ handleClose, rowData }) {
           We'll send a payment request to this number
         </p>
 
-        <button
-          className="border-none w-100 font-size-sm p-2 rounded-3 primary-background text-white mt-2"
+        <Button
+          block
+          className="mt-2"
           onClick={handleSubscriptionPayment}
           disabled={Boolean(loading?.subscribe)}
+          loading={loading?.subscribe}
         >
-          {loading?.subscribe ? (
-            <SingleSpinner />
-          ) : (
-            <>
-              Pay {formatNumber(parseFloat(plan?.price || 0).toFixed(2))}{" "}
+          Pay {formatNumber(parseFloat(plan?.price || 0).toFixed(2))}{" "}
               {plan?.country?.currency}
-            </>
-          )}
-        </button>
+        </Button>
       </div>
     </>
   );

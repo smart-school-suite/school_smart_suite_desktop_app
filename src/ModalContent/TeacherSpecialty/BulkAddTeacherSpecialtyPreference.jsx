@@ -6,7 +6,7 @@ import { useGetSpecialties } from "../../hooks/specialty/useGetSpecialties";
 import { useBulkAddTeacherSpecialtyPreference } from "../../hooks/teacher/useBulkAddTeacherSpecialtyPreference";
 import FormErrorBanner from "../../components/errors/FormErrorBanner";
 import { useFormError } from "../../hooks/form/useFormError";
-
+import Button from "../../components/Buttons/Button";
 function useDebounce(value, delay) {
   const [debouncedValue, setDebouncedValue] = useState(value);
 
@@ -195,8 +195,9 @@ function BulkAddTeacherSpecialtyPreference({
         onDismiss={clearFormError}
         className="mb-2"
       />
-      <button
-        className="border-none rounded-3 p-2 font-size-sm w-100 mt-4 primary-background text-white"
+      <Button
+        block
+        className="mt-4"
         onClick={() => {
           const specialtyIds = Array.from(selectedSpecialtyIds).map((id) => ({
             specialty_id: id,
@@ -207,10 +208,10 @@ function BulkAddTeacherSpecialtyPreference({
           clearFormError();
           bulkAddTeacherSpecialtyPreference({ teacherIds, specialtyIds }, { onError: handleServerError });
         }}
-        disabled={isPending}
+        loading={isPending}
       >
-        {isPending ? <SingleSpinner /> : "Add Specialty Preference"}
-      </button>
+        Add Specialty Preference
+      </Button>
     </>
   );
 }

@@ -6,6 +6,7 @@ import { SingleSpinner } from "../../components/Spinners/Spinners";
 import { useGetSpecialties } from "../../hooks/specialty/useGetSpecialties";
 import FormErrorBanner from "../../components/errors/FormErrorBanner";
 import { useFormError } from "../../hooks/form/useFormError";
+import Button from "../../components/Buttons/Button";
 function BulkRemoveTeacherSpecialtyPreference({
   handleClose,
   bulkData,
@@ -171,8 +172,9 @@ function BulkRemoveTeacherSpecialtyPreference({
         onDismiss={clearFormError}
         className="mb-2"
       />
-      <button
-        className="border-none rounded-3 p-2 font-size-sm w-100 mt-4 primary-background text-white"
+      <Button
+        block
+        className="mt-4"
         onClick={() => {
           const specialtyIds = Array.from(selectedSpecialtyIds).map((id) => ({
             specialty_id: id,
@@ -183,10 +185,10 @@ function BulkRemoveTeacherSpecialtyPreference({
           clearFormError();
           bulkRemoveTeacherSpecialtyPreference({ teacherIds, specialtyIds }, { onError: handleServerError });
         }}
-        disabled={isPending}
+        loading={isPending}
       >
-        {isPending ? <SingleSpinner /> : "Remove Specialty Preference"}
-      </button>
+        Remove Specialty Preference
+      </Button>
     </>
   );
 }

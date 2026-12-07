@@ -17,6 +17,7 @@ import {
 import NumberFlow from "@number-flow/react";
 import toast from "react-hot-toast";
 import ToastSuccess from "../../../../../../components/Toast/ToastSuccess";
+import Button from "../../../../../../components/Buttons/Button";
 function ReviewStep({
   handleClose,
   nextStep,
@@ -113,8 +114,11 @@ function ReviewStep({
                                 custom break
                               </button>
                             )}
-                            <button
-                              className="d-flex flex-row align-items-center gap-2 px-3 py-2 border-none rounded-3 transparent-bg"
+                            <Button
+                              variant="ghost"
+                              icon={<Icon icon="material-symbols:cancel-outline-rounded" width={20} height={20} />}
+                              aria-label="Remove"
+                              title="Remove"
                               onClick={() => {
                                 isCustomBreak
                                   ? dispatch(
@@ -128,15 +132,7 @@ function ReviewStep({
                                       }),
                                     );
                               }}
-                            >
-                              <span>
-                                <Icon
-                                  icon="material-symbols:cancel-outline-rounded"
-                                  width={20}
-                                  height={20}
-                                />
-                              </span>
-                            </button>
+                            />
                           </div>
                         </div>
                         <TimeRangeInput
@@ -308,9 +304,9 @@ function ReviewStep({
                               {opDay} is selected as a day without breaks
                             </p>
                           </div>
-                          <button
-                            className="font-size-sm border-none rounded-pill p-2 primary-background text-white"
-                            style={{ width: "5rem" }}
+                          <Button
+                            size="sm"
+                            shape="pill"
                             onClick={() => {
                               dispatch(
                                 removeNoBreakPeriodDays({
@@ -320,7 +316,7 @@ function ReviewStep({
                             }}
                           >
                             Add Day
-                          </button>
+                          </Button>
                         </div>
                       </div>
                     </Fragment>
@@ -344,8 +340,11 @@ function ReviewStep({
                                 custom break
                               </button>
                             )}
-                            <button
-                              className="d-flex flex-row align-items-center gap-2 px-3 py-2 border-none rounded-3 transparent-bg"
+                            <Button
+                              variant="ghost"
+                              icon={<Icon icon="material-symbols:cancel-outline-rounded" width={20} height={20} />}
+                              aria-label="Remove"
+                              title="Remove"
                               onClick={() => {
                                 isCustomBreak
                                   ? dispatch(
@@ -359,15 +358,7 @@ function ReviewStep({
                                       }),
                                     );
                               }}
-                            >
-                              <span>
-                                <Icon
-                                  icon="material-symbols:cancel-outline-rounded"
-                                  width={20}
-                                  height={20}
-                                />
-                              </span>
-                            </button>
+                            />
                           </div>
                         </div>
                         <TimeRangeInput
@@ -555,8 +546,11 @@ function ReviewStep({
                                 custom break
                               </button>
                             )}
-                            <button
-                              className="d-flex flex-row align-items-center gap-2 px-3 py-2 border-none rounded-3 transparent-bg"
+                            <Button
+                              variant="ghost"
+                              icon={<Icon icon="material-symbols:cancel-outline-rounded" width={20} height={20} />}
+                              aria-label="Remove"
+                              title="Remove"
                               onClick={() => {
                                 isCustomBreak
                                   ? dispatch(
@@ -570,15 +564,7 @@ function ReviewStep({
                                       }),
                                     );
                               }}
-                            >
-                              <span>
-                                <Icon
-                                  icon="material-symbols:cancel-outline-rounded"
-                                  width={20}
-                                  height={20}
-                                />
-                              </span>
-                            </button>
+                            />
                           </div>
                         </div>
                         <TimeRangeInput
@@ -750,9 +736,10 @@ function ReviewStep({
                               {day.label} is selected as a day without breaks
                             </p>
                           </div>
-                          <button
-                            className="font-size-sm border-none rounded-pill p-2 d-flex flex-row align-items-center justify-content-center fw-medium gap-2"
-                            style={{ width: "10rem" }}
+                          <Button
+                            variant="secondary"
+                            shape="pill"
+                            iconRight="ic:round-plus"
                             onClick={() => {
                               dispatch(
                                 removeNoBreakPeriodDays({
@@ -761,15 +748,8 @@ function ReviewStep({
                               );
                             }}
                           >
-                            <span>Add Day</span>
-                            <span style={{ lineHeight: 0 }}>
-                              <Icon
-                                icon="ic:round-plus"
-                                width={16}
-                                height={16}
-                              />
-                            </span>
-                          </button>
+                            Add Day
+                          </Button>
                         </div>
                       </div>
                     </Fragment>
@@ -793,8 +773,11 @@ function ReviewStep({
                                 custom break
                               </button>
                             )}
-                            <button
-                              className="d-flex flex-row align-items-center gap-2 px-3 py-2 border-none rounded-3 transparent-bg"
+                            <Button
+                              variant="ghost"
+                              icon={<Icon icon="material-symbols:cancel-outline-rounded" width={20} height={20} />}
+                              aria-label="Remove"
+                              title="Remove"
                               onClick={() => {
                                 isCustomBreak
                                   ? dispatch(
@@ -808,15 +791,7 @@ function ReviewStep({
                                       }),
                                     );
                               }}
-                            >
-                              <span>
-                                <Icon
-                                  icon="material-symbols:cancel-outline-rounded"
-                                  width={20}
-                                  height={20}
-                                />
-                              </span>
-                            </button>
+                            />
                           </div>
                         </div>
                         <TimeRangeInput
@@ -1012,19 +987,15 @@ function ReviewStep({
         </div>
         <div className="w-100 d-flex flex-row align-items-center justify-content-between">
           <div className="d-flex flex-column gap-1">
-            <button
-              className="font-size-sm d-flex flex-row border-none gap-2 bg-transparent px-0"
-              onClick={previousStep}
-            >
+            <Button variant="ghost" onClick={previousStep}>
               <span>
                 <Icon icon="material-symbols:arrow-back-rounded" />
               </span>
               <span>Back</span>
-            </button>
+            </Button>
           </div>
           <div>
-            <button
-              className="font-size-sm p-2 rounded-2 border-none primary-background text-white px-3"
+            <Button
               onClick={() => {
                 handleClose();
                 toast.custom(
@@ -1038,7 +1009,7 @@ function ReviewStep({
               }}
             >
               Save Break Policy
-            </button>
+            </Button>
           </div>
         </div>
       </div>

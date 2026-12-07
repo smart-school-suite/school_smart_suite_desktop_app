@@ -1,5 +1,6 @@
 import { Icon } from "@iconify/react";
 import HorizontalDashedLine from "../../../../../../components/DashedLine/HorizonetalDashedLine";
+import Button from "../../../../../../components/Buttons/Button";
 function IntroductionStep({ handleClose, nextStep, previousStep, fullStep, currentStep }) {
   return (
     <>
@@ -96,12 +97,9 @@ function IntroductionStep({ handleClose, nextStep, previousStep, fullStep, curre
         </div>
             <div className="w-100 d-flex flex-row align-items-center justify-content-end">
               <div>
-                <button
-                  className="font-size-sm p-2 rounded-2 border-none primary-background text-white px-3"
-                  onClick={nextStep}
-                >
+                <Button onClick={nextStep}>
                   Next Step
-                </button>
+                </Button>
               </div>
             </div>
       </div>

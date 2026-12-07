@@ -9,6 +9,7 @@ import TimeInput from "../../components/FormComponents/TimeInput";
 import { formatDate } from "../../utils/functions";
 import FormErrorBanner from "../../components/errors/FormErrorBanner";
 import { useFormError } from "../../hooks/form/useFormError";
+import Button from "../../components/Buttons/Button";
 function CreateTimetable({ handleClose, rowData }) {
   const { id:resitExamId, start_date, end_date, exam_name, } = rowData;
   const dispatch = useDispatch();
@@ -94,14 +95,7 @@ const timeTableData = formData
             className="mb-2"
           />
           <div className="d-flex flex-row align-items-center justify-content-end gap-2 mb-2">
-            <button 
-              className="p-2 font-size-sm px-3 text-white border-none rounded-3 p-2 primary-background"
-              onClick={() => { handleCreateTimetable(); }}
-              >
-              {
-                 isPending ? <SingleSpinner /> : "Create Timetable"
-              }
-            </button>
+            <Button onClick={() => { handleCreateTimetable(); }} loading={isPending}>Create Timetable</Button>
           </div>
           <div className="my-1">
             <div className="d-flex flex-column gap-2">

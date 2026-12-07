@@ -1,17 +1,7 @@
 import { Fragment, useEffect, useState } from "react";
 import { useQueryClient } from "@tanstack/react-query";
 import HorizontalDashedLine from "../../../components/DashedLine/HorizonetalDashedLine";
-import {
-  Dot,
-  PenLine,
-  Plus,
-  X,
-  TriangleAlert,
-  Check,
-  OctagonAlert,
-  Info,
-  Scale,
-} from "lucide-react";
+import { Dot, PenLine, Plus, TriangleAlert, Check, OctagonAlert, Info, Scale } from "lucide-react";
 import RectangleSkeleton from "../../../components/SkeletonPageLoader/RectangularSkeleton";
 import { NotFoundError } from "../../../components/errors/Error";
 import { useDispatch, useSelector } from "react-redux";
@@ -36,13 +26,13 @@ import {
   groupGradeScaleErrors,
 } from "../../../utils/gradeScale/gradeScaleHelpers";
 import { useGetGradeScaleCategoryId } from "../../../hooks/gradeScale/useGetGradeScaleCategoryId";
-import { SingleSpinner } from "../../../components/Spinners/Spinners";
 import { ModalButton } from "../../../components/DataTableComponents/ActionComponent";
 import DiscardWarning from "../../../ModalContent/GradesConfig/DiscardWarning";
 import { GRADE_SCALE_ERROR_MAP } from "../../../utils/maps/gradeScale/gradeScaleErrorMap";
 import { useUpdateGradeScale } from "../../../hooks/gradeScale/useUpdateGradeScale";
 import FormErrorBanner from "../../../components/errors/FormErrorBanner";
 import { useFormError } from "../../../hooks/form/useFormError";
+import Button, { CloseButton } from "../../../components/Buttons/Button";
 function GradeList({
   handleClose,
   nextStep,
@@ -173,22 +163,10 @@ function GradeList({
             closeOnOutsideClick={false}
             closeOnEscape={false}
           >
-            <button
-              className="bg-none border-none border rounded-circle"
-              style={{
-                width: "2rem",
-                height: "2rem",
-                display: "grid",
-                placeItems: "center",
-                cursor: "pointer",
-              }}
-            >
-              <X size={16} />
-            </button>
+            <CloseButton />
           </ModalButton>
         ) : (
-          <button
-            className="bg-none border-none border rounded-circle"
+          <CloseButton
             aria-label="Close drawer"
             onClick={() => {
               handleClose();
@@ -200,16 +178,7 @@ function GradeList({
                 ],
               });
             }}
-            style={{
-              width: "2rem",
-              height: "2rem",
-              display: "grid",
-              placeItems: "center",
-              cursor: "pointer",
-            }}
-          >
-            <X size={16} />
-          </button>
+          />
         )}
       </div>
       <div className="drawer-content px-2 font-size-sm pt-2">
@@ -339,13 +308,9 @@ function GradeList({
         <div className="d-flex flex-column w-100">
           <HorizontalDashedLine dashed={false} color="#ccc" thickness={0.5} />
           <div className="d-flex flex-row align-items-center justify-content-between p-2">
-            <button
-              className="border-none bg-none p-2"
-              onClick={() => previousStep()}
-              disabled={isLoading}
-            >
+            <Button variant="ghost" onClick={() => previousStep()} disabled={isLoading}>
               Back
-            </button>
+            </Button>
             <div className="d-flex flex-row align-items-center gap-2">
               {moduleState.isDirty ? (
                 <ModalButton
@@ -360,13 +325,13 @@ function GradeList({
                   closeOnOutsideClick={false}
                   closeOnEscape={false}
                 >
-                  <button className="border rounded-3 bg-none px-3 py-2">
+                  <Button variant="secondary">
                     Cancel
-                  </button>
+                  </Button>
                 </ModalButton>
               ) : (
-                <button
-                  className="border rounded-3 bg-none px-3 py-2"
+                <Button
+                  variant="secondary"
                   disabled={isLoading}
                   onClick={() => {
                     handleClose();
@@ -380,16 +345,16 @@ function GradeList({
                   }}
                 >
                   Cancel
-                </button>
+                </Button>
               )}
               {moduleState.isDirty && (
-                <button
-                  className="rouned primary-background text-white border-none px-3 py-2 rounded-3"
+                <Button
                   onClick={() => handleUpdateGradeScale()}
                   disabled={isLoading}
+                  loading={isPending}
                 >
-                  {isPending ? <SingleSpinner /> : "Update Grade Scale"}
-                </button>
+                  Update Grade Scale
+                </Button>
               )}
             </div>
           </div>
@@ -528,8 +493,8 @@ function GradeListCard({ grade, nextStep, moduleState }) {
               <span className="text-success fw-medium">Passing</span>
             )}
           </div>
-          <button
-            className="font-size-sm border-none bg-none rounded-3 d-flex flex-row align-items-center gap-2 p-2 px-3"
+          <Button
+            variant="ghost"
             onClick={() => {
               dispatch(
                 updatedGradeContext({
@@ -542,7 +507,7 @@ function GradeListCard({ grade, nextStep, moduleState }) {
           >
             <span>Edit Grade</span>
             <PenLine size={16} />
-          </button>
+          </Button>
         </div>
         {isOpen && (
           <HorizontalDashedLine dashed={false} color="#ccc" thickness={0.2} />
@@ -639,8 +604,8 @@ function NotConfiguredCard({ grade, nextStep, moduleState }) {
           grades correctly
         </p>
         <HorizontalDashedLine dashed={false} color="#ccc" thickness={0.2} />
-        <button
-          className="font-size-sm border-none w-25 rounded-3 d-flex flex-row align-items-center gap-2 p-2 px-3 primary-background text-white"
+        <Button
+          className="w-25"
           onClick={() => {
             dispatch(
               updatedGradeContext({
@@ -653,7 +618,7 @@ function NotConfiguredCard({ grade, nextStep, moduleState }) {
         >
           <Plus size={12} />
           <span>Configure Grade</span>
-        </button>
+        </Button>
       </div>
     </>
   );

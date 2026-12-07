@@ -7,12 +7,12 @@ import CustomDropdown from "../../components/Dropdowns/Dropdowns";
 import { useGetCurrentSystemAcademicYear } from "../../hooks/academicYear/useGetCurrentSystemAcademicYear";
 import { useGetSpecialties } from "../../hooks/specialty/useGetSpecialties";
 import { dateRangeValidationSchema } from "../../utils/validation";
-import { SingleSpinner } from "../../components/Spinners/Spinners";
 import { useRef, useState } from "react";
 import { useCreateSchoolAcademicYear } from "../../hooks/academicYear/useCreateSchoolAcademicYear";
 import { allFieldsValid } from "../../utils/functions";
 import FormErrorBanner from "../../components/errors/FormErrorBanner";
 import { useFormError } from "../../hooks/form/useFormError";
+import Button from "../../components/Buttons/Button";
 function CreateAcademicYear({ handleClose }) {
   const dateRangeRef = useRef();
   const specialtyRef = useRef();
@@ -172,14 +172,15 @@ function CreateAcademicYear({ handleClose }) {
         />
         <div>
           <div className="d-flex flex-row align-items-center justify-content-end gap-2 w-100">
-            <button
-              className="border-none px-3 py-2 rounded-3 font-size-sm primary-background text-white w-100"
+            <Button
+              block
               onClick={() => {
                 handleSubmit();
               }}
+              loading={isPending}
             >
-              {isPending ? <SingleSpinner /> : "Create Academic Year"}
-            </button>
+              Create Academic Year
+            </Button>
           </div>
         </div>
       </div>

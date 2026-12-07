@@ -1,4 +1,4 @@
-import Switch from "../../../../components/input/Switch";
+import Switch from "../../../../components/FormComponents/InputComponents/Switch";
 
 export const electionSettingMap = {
   "election_tie_breaker.highest_gpa_winner": {

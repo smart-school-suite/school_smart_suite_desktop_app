@@ -3,13 +3,13 @@ import ElectionTimeline from "../../../components/Election/ElectionTimeline";
 import SectionCard from "../../../components/Election/SectionCard";
 import ElectionStatusHero from "./ElectionStatusHero";
 import StatTile from "../../../components/Election/StatTile";
-import EmptyState, { EmptyStateButton } from "../../../components/errors/EmptyState";
+import EmptyState from "../../../components/errors/EmptyState";
 import { useMemo } from "react";
 import { useNavigate } from "react-router-dom";
 import Table from "../../../components/Tables/Tables";
 import { electionBallotPositionColDefs } from "../../../utils/table/colDefs/election/electionBallotPositionColDefs";
 import { PARTICIPANT_TYPES } from "../../../utils/election/electionDisplay";
-
+import Button from "../../../components/Buttons/Button";
 const breakdown = (summary, key) =>
   Object.entries(summary ?? {})
     .filter(([, counts]) => (counts?.[key] ?? 0) > 0)
@@ -73,9 +73,13 @@ export default function OverviewTab({ details, onTab }) {
         title="Positions on the ballot"
         description={`From the ${election?.election_type?.election_title ?? "election"} type. Tenure rules come from each position's office term.`}
         actions={
-          <button type="button" className="border rounded-3 bg-white font-size-xs px-2 py-1" onClick={() => navigate("/election-roles")}>
+          <Button
+            variant="secondary"
+            size="sm"
+            onClick={() => navigate("/election-roles")}
+          >
             Manage positions
-          </button>
+          </Button>
         }
       >
         {positions.length === 0 ? (
@@ -85,7 +89,7 @@ export default function OverviewTab({ details, onTab }) {
             mascotHeight="6rem"
             title="No positions yet"
             description="Add positions such as President or Secretary to this election type so people can apply."
-            actions={<EmptyStateButton icon={Award} onClick={() => navigate("/election-roles")}>Add Positions</EmptyStateButton>}
+            actions={<Button icon={Award} onClick={() => navigate("/election-roles")}>Add Positions</Button>}
           />
         ) : (
           // header + rows + pagination bar, capped so long ballots scroll inside the grid

@@ -2,7 +2,7 @@ import React, { useState, useMemo, useEffect } from "react";
 import { ChevronDown } from "lucide-react";
 import Form from "react-bootstrap/Form";
 import { motion, AnimatePresence } from "framer-motion";
-import SearchInput from "../input/search";
+import SearchInput from "../FormComponents/InputComponents/SearchInput";
 
 export function MultiSelectAccordion({
   label,

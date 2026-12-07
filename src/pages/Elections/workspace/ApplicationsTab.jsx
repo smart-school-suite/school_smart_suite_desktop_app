@@ -3,8 +3,8 @@ import { CircleCheck, CircleX, FileText } from "lucide-react";
 import { useMemo, useState } from "react";
 import { ModalButton } from "../../../components/DataTableComponents/ActionComponent";
 import ParticipantIdentity from "../../../components/Election/ParticipantIdentity";
-import EmptyState, { EmptyStateButton } from "../../../components/errors/EmptyState";
-import SearchInput from "../../../components/input/search";
+import EmptyState from "../../../components/errors/EmptyState";
+import SearchInput from "../../../components/FormComponents/InputComponents/SearchInput";
 import RectangleSkeleton from "../../../components/SkeletonPageLoader/RectangularSkeleton";
 import { useDebounce } from "../../../hooks/common/useDebounce";
 import { useGetElectionApplications } from "../../../hooks/electionApplication/useGetElectionApplications";
@@ -20,6 +20,7 @@ import {
   serverErrorCopy,
 } from "../../../utils/election/electionDisplay";
 
+import Button from "../../../components/Buttons/Button";
 const REVIEWABLE = ["upcoming", "application_open", "application_closed"];
 const FILTERS = ["pending", "approved", "rejected", "withdrawn"];
 
@@ -68,21 +69,28 @@ function ApplicationCard({ application, canReview, selected, onToggle }) {
         <div className="teacher-card__divider" />
         <div className="d-flex flex-row align-items-center justify-content-between gap-2">
           <ModalButton action={{ modalContent: ApplicationDetailsDialog }} rowData={application} size="lg">
-            <button type="button" className="teacher-card__details-btn d-flex flex-row align-items-center justify-content-center gap-1 text-nowrap px-3" aria-label="Read application">
+            <Button
+              variant="secondary"
+              size="sm"
+              shape="pill"
+              block
+              className="text-nowrap"
+              aria-label="Read application"
+            >
               <FileText size={13} /> Read
-            </button>
+            </Button>
           </ModalButton>
           {canReview && pending && (
             <div className="d-flex flex-row align-items-center gap-2">
               <ModalButton action={{ modalContent: RejectApplicationDialog }} rowData={application}>
-                <button type="button" className="border rounded-pill bg-white px-2 py-1 font-size-xs text-red-500 d-flex flex-row align-items-center gap-1" aria-label="Reject application">
+                <Button shape="pill" variant="secondary" size="sm" danger aria-label="Reject application">
                   <CircleX size={13} /> Reject
-                </button>
+                </Button>
               </ModalButton>
               <ModalButton action={{ modalContent: ApproveApplicationDialog }} rowData={application}>
-                <button type="button" className="border-none rounded-pill primary-background text-white px-2 py-1 font-size-xs d-flex flex-row align-items-center gap-1" aria-label="Approve application">
+                <Button shape="pill" size="sm" aria-label="Approve application">
                   <CircleCheck size={13} /> Approve
-                </button>
+                </Button>
               </ModalButton>
             </div>
           )}
@@ -170,9 +178,9 @@ export default function ApplicationsTab({ election }) {
           description={debouncedSearch ? `No ${status} application matches "${debouncedSearch}".` : "Choose another status to see other applications."}
           actions={
             debouncedSearch && (
-              <EmptyStateButton variant="secondary" onClick={() => setSearch("")}>
+              <Button variant="secondary" onClick={() => setSearch("")}>
                 Clear search
-              </EmptyStateButton>
+              </Button>
             )
           }
         />
@@ -239,12 +247,12 @@ export default function ApplicationsTab({ election }) {
         <div className="d-flex flex-row align-items-center justify-content-between bg-primary-50 rounded-3 px-3 py-2 font-size-sm">
           <span className="text-primary-700 fw-medium">{selectedApplications.length} selected</span>
           <div className="d-flex flex-row gap-2">
-            <button type="button" className="border-none bg-none text-iron-600 font-size-xs" onClick={resetSelection}>Clear</button>
+            <Button variant="ghost" size="sm" onClick={resetSelection}>Clear</Button>
             <ModalButton action={{ modalContent: RejectApplicationDialog }} bulkData={selectedApplications} resetAll={resetSelection}>
-              <button type="button" className="border rounded-3 bg-white px-2 py-1 font-size-xs text-red-500">Reject selected</button>
+              <Button variant="secondary" size="sm" danger>Reject selected</Button>
             </ModalButton>
             <ModalButton action={{ modalContent: ApproveApplicationDialog }} bulkData={selectedApplications} resetAll={resetSelection}>
-              <button type="button" className="border-none rounded-3 primary-background text-white px-2 py-1 font-size-xs">Approve selected</button>
+              <Button size="sm">Approve selected</Button>
             </ModalButton>
           </div>
         </div>

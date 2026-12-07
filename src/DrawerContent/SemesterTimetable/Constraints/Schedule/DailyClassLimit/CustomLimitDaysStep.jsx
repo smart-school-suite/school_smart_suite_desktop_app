@@ -1,6 +1,6 @@
 import { Badge, BADGE_VARIANT } from "@/components/Renderer/badges";
 import { useDispatch } from "react-redux";
-import { DayPicker, IconButton, Section, WizardFooter, WizardStep } from "../../../../../components/SemesterTimetable/ConstraintWizard/WizardPrimitives";
+import { DayPicker, Section, WizardFooter, WizardStep } from "../../../../../components/SemesterTimetable/ConstraintWizard/WizardPrimitives";
 import {
   addDailyClassLimitDay,
   removeDailyClassLimitDay,
@@ -9,7 +9,7 @@ import {
 import { dayLabel, sortDays } from "../../../../../utils/semesterTimetable/timeUtils";
 import ClassCountInput from "./ClassCountInput";
 import { formatLimits, isValidLimit, useSchoolDays } from "./dailyClassLimits";
-
+import Button from "../../../../../components/Buttons/Button";
 function CustomLimitDaysStep({ nextStep, previousStep }) {
   const dispatch = useDispatch();
   const { days, periods, limits } = useSchoolDays();
@@ -70,11 +70,14 @@ function CustomLimitDaysStep({ nextStep, previousStep }) {
                       <span className="cw-muted font-size-xs">{available} periods that day</span>
                     )}
                   </span>
-                  <IconButton
+                  <Button
+                    variant="ghost"
+                    size="sm"
+                    danger
                     icon="lucide:x"
-                    label={`Remove ${dayLabel(item.day)}`}
-                    tone="danger"
                     onClick={() => dispatch(removeDailyClassLimitDay({ day: item.day }))}
+                    aria-label={`Remove ${dayLabel(item.day)}`}
+                    title={`Remove ${dayLabel(item.day)}`}
                   />
                 </div>
                 <div className="d-flex flex-row flex-wrap gap-4">

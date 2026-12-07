@@ -1,10 +1,10 @@
 import { useMemo } from "react";
 import TeacherCard from "../Card/TeacherCard";
 import TeacherStats from "../Card/TeacherStats";
-import EmptyState, { EmptyStateButton } from "../errors/EmptyState";
+import EmptyState from "../errors/EmptyState";
 import RectangleSkeleton from "../SkeletonPageLoader/RectangularSkeleton";
 import { filterTeachers, isEmptyListError } from "../../utils/teacher/teacherFilters";
-
+import Button from "../Buttons/Button";
 const MASCOT_HEIGHT = "6rem";
 
 /**
@@ -83,9 +83,9 @@ export default function TeacherSelectList({
         description={`No ${noun} matches "${search}". Try a name, username, qualification or level.`}
         actions={
           onClearSearch && (
-            <EmptyStateButton variant="secondary" onClick={onClearSearch}>
+            <Button variant="secondary" onClick={onClearSearch}>
               Clear search
-            </EmptyStateButton>
+            </Button>
           )
         }
       />

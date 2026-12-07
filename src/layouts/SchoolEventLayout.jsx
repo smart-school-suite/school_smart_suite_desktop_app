@@ -2,12 +2,11 @@ import { Icon } from "@iconify/react";
 import { motion } from "framer-motion";
 import { useSelector } from "react-redux";
 import { Outlet, useLocation, useNavigate } from "react-router-dom";
+import Button from "../components/Buttons/Button";
 import DrawerTrigger from "../components/drawer/DrawerTrigger";
 import JobPopOver from "../components/Popover/JobPopover";
 import CreateEventWizzard from "../DrawerContent/SchoolEvent/CreateSchoolEvent/CreateEventWizzard";
 import { useGetSchoolEventSummary } from "../hooks/schoolEvent/useGetSchoolEvents";
-import { EventIcon } from "../icons/Icons";
-
 function SchoolEventLayout() {
   const darkMode = useSelector((state) => state.theme.darkMode);
   const navigate = useNavigate();
@@ -50,17 +49,12 @@ function SchoolEventLayout() {
             </div>
             <div className="d-flex flex-row align-item-center gap-2">
               <JobPopOver category={"Hall"} />
-              <button
-                className={
-                  "border-none border rounded-3 font-size-sm p-2 d-flex flex-row align-items-center gap-1 white-bg"
-                }
-                style={{ height: 36 }}
-              >
+              <Button variant="secondary">
                 <span style={{ lineHeight: "16px" }}>Import</span>
                 <span>
                   <Icon icon="tabler:arrow-down" width={14} height={14} />
                 </span>
-              </button>
+              </Button>
               <DrawerTrigger
                 title="Create School Event"
                 placement="right"
@@ -70,9 +64,9 @@ function SchoolEventLayout() {
                 showHeader={false}
                 size={"lg"}
               >
-                <button className="border-none border rounded-3 font-size-sm p-2 primary-background text-white text-capitalize" style={{ height: 36 }}>
+                <Button className="text-capitalize">
                   <span>Create Event</span>
-                </button>
+                </Button>
               </DrawerTrigger>
             </div>
           </div>

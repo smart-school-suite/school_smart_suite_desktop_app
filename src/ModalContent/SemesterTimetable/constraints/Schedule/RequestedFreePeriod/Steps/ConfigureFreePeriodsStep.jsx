@@ -14,7 +14,7 @@ import NumberFlow from "@number-flow/react";
 import { TimeRangeInput } from "../../../../../../components/FormComponents/InputComponents";
 import { timeRangeSchema } from "../../../../../../utils/validation";
 import { parse, format, differenceInMinutes } from "date-fns";
-
+import Button from "../../../../../../components/Buttons/Button";
 function ConfigureFreePeriodsStep({
   handleClose,
   nextStep,
@@ -140,8 +140,10 @@ function ConfigureFreePeriodsStep({
             {hasSlots ? (
               <>
                 <div className="d-flex flex-row justify-content-end gap-2">
-                  <button
-                    className="d-flex flex-row font-size-sm gap-1 align-items-center border-none px-3 py-2 rounded-pill"
+                  <Button
+                    variant="secondary"
+                    shape="pill"
+                    icon="material-symbols:add"
                     onClick={() => {
                       dispatch(
                         addRequestedFreePeriodSlot({
@@ -150,20 +152,20 @@ function ConfigureFreePeriodsStep({
                       );
                     }}
                   >
-                    <Icon icon="material-symbols:add" width="16" height="16" />
-                    <span>Add Free Period</span>
-                  </button>
-                  <button
-                    className="d-flex flex-row font-size-sm gap-1 align-items-center border-none px-3 py-2 rounded-pill"
+                    Add Free Period
+                  </Button>
+                  <Button
+                    variant="secondary"
+                    shape="pill"
+                    icon="mynaui:trash"
                     onClick={() => {
                       dispatch(removeAllRequestedFreePeriodSlotsByDay({
                          day:day
                       }))
                     }}
                   >
-                    <Icon icon="mynaui:trash" width="16" height="16" />
-                    <span>Remove All</span>
-                  </button>
+                    Remove All
+                  </Button>
                 </div>
                 <div
                   className="scroll-bar-sm px-1 height-auto overflow-x-hidden overflow-y-scroll overflow-y-auto d-flex flex-column gap-2"
@@ -174,8 +176,11 @@ function ConfigureFreePeriodsStep({
                       <div className="card font-size-sm rounded-4 p-2 d-flex flex-column gap-2 text-capitalize">
                         <div className="d-flex flex-row align-items-center justify-content-between">
                           <span>{`Requested Free Period #${index + 1}`}</span>
-                          <button
-                            className="d-flex flex-row align-items-center gap-2 border-none rounded-3 transparent-bg"
+                          <Button
+                            variant="ghost"
+                            icon={<Icon icon="material-symbols:cancel-outline-rounded" width={20} height={20} />}
+                            aria-label="Remove"
+                            title="Remove"
                             onClick={() => {
                               dispatch(
                                 removeRequestedFreePeriodSlot({
@@ -184,15 +189,7 @@ function ConfigureFreePeriodsStep({
                                 }),
                               );
                             }}
-                          >
-                            <span>
-                              <Icon
-                                icon="material-symbols:cancel-outline-rounded"
-                                width={20}
-                                height={20}
-                              />
-                            </span>
-                          </button>
+                          />
                         </div>
                         <div className="d-flex flex-row align-items-end justify-content-between">
                           <div className="d-flex flex-column gap-2 justify-content-center">
@@ -283,8 +280,7 @@ function ConfigureFreePeriodsStep({
                       Add free periods for {day} by clicking the time slots
                       below.
                     </p>
-                    <button
-                      className="d-flex flex-row gap-1 align-items-center border-none primary-background text-white px-3 py-2 rounded-pill"
+                    <Button shape="pill"
                       onClick={() => {
                         dispatch(
                           addRequestedFreePeriodSlot({
@@ -299,7 +295,7 @@ function ConfigureFreePeriodsStep({
                         height="16"
                       />
                       <span>Add Free Period</span>
-                    </button>
+                    </Button>
                   </div>
                 </div>
               </>
@@ -332,23 +328,17 @@ function ConfigureFreePeriodsStep({
         </div>
         <div className="w-100 d-flex flex-row align-items-center justify-content-between">
           <div className="d-flex flex-column gap-1">
-            <button
-              className="font-size-sm d-flex flex-row border-none gap-2 bg-transparent px-0"
-              onClick={previousStep}
-            >
+            <Button variant="ghost" onClick={previousStep}>
               <span>
                 <Icon icon="material-symbols:arrow-back-rounded" />
               </span>
               <span>Back</span>
-            </button>
+            </Button>
           </div>
           <div>
-            <button
-              className="font-size-sm p-2 rounded-2 border-none primary-background text-white px-3"
-              onClick={nextStep}
-            >
+            <Button onClick={nextStep}>
               Next Step
-            </button>
+            </Button>
           </div>
         </div>
       </div>

@@ -2,10 +2,10 @@ import { Dot, FileText } from "lucide-react";
 import { Fragment, useEffect, useMemo, useState } from "react";
 import HorizontalDashedLine from "../../components/DashedLine/HorizonetalDashedLine";
 import { NotFoundError } from "../../components/errors/Error";
-import SearchInput from "../../components/input/search";
+import SearchInput from "../../components/FormComponents/InputComponents/SearchInput";
 import RectangleSkeleton from "../../components/SkeletonPageLoader/RectangularSkeleton";
 import { useGetExamStanding } from "../../hooks/examResult/useGetExamStanding";
-
+import Button from "../../components/Buttons/Button";
 const GRID_COLUMNS = "2.5fr 1fr 1fr 1fr 1fr";
 
 function ExamStanding({ drawerData, handleClose }) {
@@ -210,16 +210,15 @@ function ExamStanding({ drawerData, handleClose }) {
                     &quot;. Try checking for typos or searching by full name or
                     username.
                   </p>
-                  <button
-                    type="button"
-                    className="btn btn-link btn-sm text-decoration-none p-0"
+                  <Button
+                    variant="link"
                     onClick={() => {
                       setSearchTerm("");
                       setDebouncedSearchTerm("");
                     }}
                   >
                     Clear Search
-                  </button>
+                  </Button>
                 </div>
               ) : (
                 /* Case 2: Endpoint returned 0 candidates */

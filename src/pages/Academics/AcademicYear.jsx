@@ -22,6 +22,7 @@ import DrawerTrigger from "../../components/drawer/DrawerTrigger";
 import { useGetSchoolAcademicYears } from "../../hooks/academicYear/useGetSchoolAcademicYears";
 import { AcademicYearIcon } from "../../icons/Icons";
 import { academicYearColDefs } from "../../utils/table/colDefs/academicYear/academicYearColDefs";
+import Button from "../../components/Buttons/Button";
 function AcademicYear() {
   const {
     data: schoolAcademicYears,
@@ -80,13 +81,10 @@ function AcademicYear() {
             <div className="d-flex flex-row align-item-center gap-2">
               <JobPopOver />
               <ModalButton
-                classname={
-                  "border-none border rounded-3 font-size-sm d-flex flex-row align-items-center gap-2 white-bg"
-                }
-                style={{ height: 36, padding: "0.6rem" }}
               >
-                <span style={{ lineHeight: "16px" }}>Import</span>
-                <ArrowDown size={16} />
+                <Button variant="secondary" iconRight={ArrowDown}>
+                  Import
+                </Button>
               </ModalButton>
               <DrawerTrigger
                 title="Create Academic Year"
@@ -94,12 +92,9 @@ function AcademicYear() {
                 drawerChildren={CreateAcademicYear}
                 size="md"
               >
-                <button
-                  className="border-none border rounded-3 font-size-sm p-2 primary-background text-white text-capitalize"
-                  style={{ height: 36 }}
-                >
+                <Button className="text-capitalize">
                   <span>Create Academic Year</span>
-                </button>
+                </Button>
               </DrawerTrigger>
             </div>
           </div>
@@ -135,9 +130,9 @@ function AcademicYear() {
                   drawerChildren={CreateAcademicYear}
                 size="md"
                 >
-                  <button className="border-none border rounded-3 font-size-sm px-3 py-2 primary-background text-white text-capitalize">
+                  <Button className="text-capitalize">
                     <span>Create Academic Year</span>
-                  </button>
+                  </Button>
                 </DrawerTrigger>
               </div>
             </div>

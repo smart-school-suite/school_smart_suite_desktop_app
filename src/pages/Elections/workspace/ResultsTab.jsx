@@ -4,7 +4,7 @@ import { useNavigate } from "react-router-dom";
 import { ModalButton } from "../../../components/DataTableComponents/ActionComponent";
 import SectionCard from "../../../components/Election/SectionCard";
 import VoteShareBar from "../../../components/Election/VoteShareBar";
-import EmptyState, { EmptyStateButton } from "../../../components/errors/EmptyState";
+import EmptyState from "../../../components/errors/EmptyState";
 import RectangleSkeleton from "../../../components/SkeletonPageLoader/RectangularSkeleton";
 import { useGetElectionResults } from "../../../hooks/election/useGetElectionResults";
 import PublishElectionResults from "../../../ModalContent/Elections/PublishElectionResults";
@@ -14,6 +14,7 @@ import {
   serverErrorCopy,
 } from "../../../utils/election/electionDisplay";
 
+import Button from "../../../components/Buttons/Button";
 const STARTED = ["voting_open", "voting_closed", "completed"];
 const LIVE_REFRESH_MS = 5000;
 
@@ -90,15 +91,18 @@ export default function ResultsTab({ election }) {
         </div>
         {election?.status === "voting_closed" && (
           <ModalButton action={{ modalContent: PublishElectionResults }} rowData={{ election, results }} size="md">
-            <button type="button" className="border-none rounded-3 primary-background text-white font-size-sm px-3 py-2 d-flex flex-row align-items-center gap-1">
+            <Button>
               <Crown size={14} /> Publish results
-            </button>
+            </Button>
           </ModalButton>
         )}
         {election?.status === "completed" && (
-          <button type="button" className="border rounded-3 bg-white font-size-sm px-3 py-2" onClick={() => navigate("/election-office-holders")}>
+          <Button
+            variant="secondary"
+            onClick={() => navigate("/election-office-holders")}
+          >
             View office holders
-          </button>
+          </Button>
         )}
       </div>
 
@@ -147,9 +151,9 @@ export default function ResultsTab({ election }) {
       )}
       {election?.status === "completed" && results.length > 0 && (
         <div className="d-flex justify-content-center">
-          <EmptyStateButton variant="secondary" onClick={() => navigate("/election-history")}>
+          <Button variant="secondary" onClick={() => navigate("/election-history")}>
             See election history
-          </EmptyStateButton>
+          </Button>
         </div>
       )}
     </div>

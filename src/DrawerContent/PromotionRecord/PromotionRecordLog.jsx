@@ -7,6 +7,7 @@ import { useGetPromotionRecordLogs } from "../../hooks/promotionRecord/useGetPro
 import { isEmptyListError } from "../../utils/teacher/teacherFilters";
 
 
+import Button from "../../components/Buttons/Button";
 const RESULT = {
   failed: { icon: CircleX, className: "text-red-500", label: "Not met" },
   needs_review: { icon: CircleAlert, className: "text-old-lace-600", label: "Needs review" },
@@ -154,9 +155,9 @@ function PromotionRecordLog({ drawerData, handleClose }) {
         <div className="d-flex flex-column w-100">
           <HorizontalDashedLine dashed={false} color="#ccc" thickness={0.5} />
           <div className="d-flex flex-row align-items-center p-2">
-            <button type="button" className="border-none bg-none" onClick={() => handleClose?.()}>
+            <Button variant="ghost" onClick={() => handleClose?.()}>
               Close
-            </button>
+            </Button>
           </div>
         </div>
       </div>

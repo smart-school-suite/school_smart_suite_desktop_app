@@ -1,9 +1,9 @@
-import { Icon } from "@iconify/react";
 import { formatDate } from "../../utils/functions";
 import { useGetSchoolSemesterDetails } from "../../hooks/schoolSemester/useGetSchoolSemesterDetails";
 import RectangleSkeleton from "../../components/SkeletonPageLoader/RectangularSkeleton";
 import { NotFoundError } from "../../components/errors/Error";
 import HorizontalDashedLine from "../../components/DashedLine/HorizonetalDashedLine";
+import Button from "../../components/Buttons/Button";
 function SemesterDetails({ handleClose, drawerData }) {
   const { id: semesterId } = drawerData;
   const {
@@ -116,12 +116,9 @@ function SemesterDetails({ handleClose, drawerData }) {
                   thickness={0.5}
                 />
                 <div className="d-flex flex-row align-items-center justify-content-between py-3 px-2">
-                  <button
-                    className="border-none bg-none"
-                    onClick={() => handleClose()}
-                  >
+                  <Button variant="ghost" onClick={() => handleClose()}>
                     Cancel
-                  </button>
+                  </Button>
                 </div>
               </div>
             </div>

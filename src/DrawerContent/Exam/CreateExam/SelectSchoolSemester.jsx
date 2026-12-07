@@ -1,14 +1,14 @@
 import { Badge, BADGE_CONTEXT, APP_STATUS } from "@/components/Renderer/badges";
 import { motion } from "framer-motion";
-import { ArrowRight, CalendarPlus, CalendarRange, CircleAlert, CircleCheck, CircleDashed, Dot, ScanSearch, SearchX, Sparkles, X } from "lucide-react";
+import { ArrowRight, CalendarPlus, CalendarRange, CircleAlert, CircleCheck, CircleDashed, Dot, ScanSearch, SearchX, Sparkles } from "lucide-react";
 import { useMemo, useState } from "react";
 import { useDispatch, useSelector } from "react-redux";
 import { useNavigate } from "react-router-dom";
 import HorizontalDashedLine from "../../../components/DashedLine/HorizonetalDashedLine";
-import EmptyState, { EmptyStateButton } from "../../../components/errors/EmptyState";
+import EmptyState from "../../../components/errors/EmptyState";
 import FormErrorBanner from "../../../components/errors/FormErrorBanner";
 import QueryErrorState from "../../../components/errors/QueryErrorState";
-import SearchInput from "../../../components/input/search";
+import SearchInput from "../../../components/FormComponents/InputComponents/SearchInput";
 import RectangleSkeleton from "../../../components/SkeletonPageLoader/RectangularSkeleton";
 import { useDebounce } from "../../../hooks/common/useDebounce";
 import { useGetExamCreationOptions } from "../../../hooks/exam/useGetExamCreationOptions";
@@ -21,7 +21,7 @@ import {
   USAGE_LABEL,
 } from "../../../utils/exam/examCreation";
 import { formatScheduleDate } from "../../../utils/feeSchedule/scheduleRules";
-
+import Button, { CloseButton } from "../../../components/Buttons/Button";
 const GROUPS = [
   { key: "recommended", title: "Recommended", hint: "The next semester of each academic year that still needs exams." },
   { key: "available", title: "Other semesters", hint: "You can create exams here too." },
@@ -263,9 +263,9 @@ function SelectSchoolSemester({ handleClose, nextStep, fullStep, currentStep }) 
           mascotHeight="7rem"
           actions={
             summary?.findings?.[0]?.action === "create_academic_year" ? (
-              <EmptyStateButton icon={CalendarPlus} onClick={() => goTo("/academic-year")}>Create an academic year</EmptyStateButton>
+              <Button icon={CalendarPlus} onClick={() => goTo("/academic-year")}>Create an academic year</Button>
             ) : (
-              <EmptyStateButton icon={CalendarPlus} onClick={goToSemesters}>Create semesters</EmptyStateButton>
+              <Button icon={CalendarPlus} onClick={goToSemesters}>Create semesters</Button>
             )
           }
         />
@@ -279,7 +279,7 @@ function SelectSchoolSemester({ handleClose, nextStep, fullStep, currentStep }) 
           description={`Nothing matches "${debouncedQuery}".`}
           height="40dvh"
           mascotHeight="6rem"
-          actions={<EmptyStateButton variant="secondary" icon={SearchX} onClick={() => setQuery("")}>Clear search</EmptyStateButton>}
+          actions={<Button variant="secondary" icon={SearchX} onClick={() => setQuery("")}>Clear search</Button>}
         />
       );
     }
@@ -306,14 +306,7 @@ function SelectSchoolSemester({ handleClose, nextStep, fullStep, currentStep }) 
     <>
       <div className="d-flex flex-row align-items-center justify-content-between border-bottom p-2 font-size-sm">
         <span className="fw-medium">Create Exam</span>
-        <button
-          className="bg-none border-none border rounded-circle"
-          aria-label="Close drawer"
-          onClick={close}
-          style={{ width: "2rem", height: "2rem", display: "grid", placeItems: "center", cursor: "pointer" }}
-        >
-          <X size={16} />
-        </button>
+        <CloseButton aria-label="Close drawer" onClick={close} />
       </div>
       <div className="drawer-content px-2 font-size-sm pt-2 pb-5">
         <FormErrorBanner error={stepError} onDismiss={() => setStepError(null)} />
@@ -350,14 +343,9 @@ function SelectSchoolSemester({ handleClose, nextStep, fullStep, currentStep }) 
         <div className="d-flex flex-column w-100">
           <HorizontalDashedLine dashed={false} color="#ccc" thickness={0.5} />
           <div className="d-flex flex-row align-items-center justify-content-end p-2">
-            <button
-              type="button"
-              className={`primary-background text-white border-none px-3 py-2 rounded-3 ${!selectedId ? "opacity-50" : ""}`}
-              onClick={handleNext}
-              disabled={isLoading || !!error || !selectedId}
-            >
+            <Button onClick={handleNext} disabled={isLoading || !!error || !selectedId}>
               Next
-            </button>
+            </Button>
           </div>
         </div>
       </div>

@@ -6,6 +6,7 @@ import { useGetSchoolAdminPermissions } from "../../hooks/permission/useGetSchoo
 import { useRevokeSchoolAdminPermissions } from "../../hooks/permission/useRevokeSchoolAdminPermission";
 import { useGivePermissionSchoolAdmin } from "../../hooks/permission/useGivePermissionSchoolAdmin";
 import { useSelector } from "react-redux";
+import Button from "../../components/Buttons/Button";
 function RemovePermissions({ schoolAdminId }) {
   const darkMode = useSelector((state) => state.theme.darkMode);
   const {
@@ -231,8 +232,9 @@ function RemovePermissions({ schoolAdminId }) {
             })
           )}
         </div>
-        <button
-          className="border-none rounded-3 p-2 font-size-sm w-100 mt-4 primary-background text-white"
+        <Button
+          block
+          className="mt-4"
           onClick={() => {
             const currentlySelectedNames = Array.from(
               selectedPermissionIds
@@ -252,12 +254,10 @@ function RemovePermissions({ schoolAdminId }) {
               currentlySelectedNames
             })
           }}
-        disabled={isPending}
+          loading={isPending}
         >
-         {
-          isPending ? <SingleSpinner /> : "Remove Permissions"
-         }
-        </button>
+          Remove Permissions
+        </Button>
       </div>
     </>
   );
@@ -533,8 +533,9 @@ function AssignablePermissions({ schoolAdminId }) {
             })
           )}
         </div>
-        <button
-          className="border-none rounded-3 p-2 font-size-sm w-100 mt-4 primary-background text-white"
+        <Button
+          block
+          className="mt-4"
           onClick={() => {
             const currentlySelectedNames = Array.from(
               selectedPermissionIds
@@ -555,10 +556,10 @@ function AssignablePermissions({ schoolAdminId }) {
               permissions: currentlySelectedNames,
             });
           }}
-          disabled={isPending}
+          loading={isPending}
         >
-          {isPending ? <SingleSpinner /> : "Assign Permission"}
-        </button>
+          Assign Permission
+        </Button>
       </div>
     </>
   );

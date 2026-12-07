@@ -6,6 +6,7 @@ import { useSelector, useDispatch } from "react-redux";
 import VerticalDashedLine from "../../../../../../components/DashedLine/VerticalDashedLine";
 import { daysOfWeek } from "../../../../../../data/data";
 import toast from "react-hot-toast";
+import Button from "../../../../../../components/Buttons/Button";
 function ReviewWeeklyScheduleStep({
   handleClose,
   nextStep,
@@ -208,15 +209,12 @@ function ReviewWeeklyScheduleStep({
         </div>
         <div className="w-100 d-flex flex-row align-items-center justify-content-between">
           <div className="d-flex flex-column gap-1">
-            <button
-              className="font-size-sm d-flex flex-row border-none gap-2 bg-transparent px-0"
-              onClick={previousStep}
-            >
+            <Button variant="ghost" onClick={previousStep}>
               <span>
                 <Icon icon="material-symbols:arrow-back-rounded" />
               </span>
               <span>Back</span>
-            </button>
+            </Button>
           </div>
         </div>
       </div>

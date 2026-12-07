@@ -22,7 +22,7 @@ import {
 import { sortDays } from "../../../../utils/semesterTimetable/timeUtils";
 import DaySlotSection from "../components/DaySlotSection";
 import TimetablePreview from "../components/TimetablePreview";
-
+import Button from "../../../../components/Buttons/Button";
 const APP_SETTINGS_PATH = "/settings/app-settings";
 
 const scrollToSlot = (slotId) =>
@@ -105,17 +105,13 @@ function ConfigureTimetableSlots({ nextStep, previousStep, drawerData }) {
             </div>
             <div className="d-flex flex-row align-items-center gap-2 flex-shrink-0">
               {recommendations.readyCount > 1 && (
-                <button
-                  type="button"
-                  className="cw-btn cw-btn--outline jcs-btn-sm"
-                  onClick={recommendations.acceptAll}
-                >
+                <Button variant="secondary" size="sm" onClick={recommendations.acceptAll}>
                   Use all {recommendations.readyCount} suggestions
-                </button>
+                </Button>
               )}
-              <button
-                type="button"
-                className="cw-btn cw-btn--outline jcs-btn-sm"
+              <Button
+                variant="secondary"
+                size="sm"
                 disabled={needsHelp.length === 0 || recommendations.isFindingAll}
                 onClick={() => recommendations.findAll(needsHelp)}
               >
@@ -128,7 +124,7 @@ function ConfigureTimetableSlots({ nextStep, previousStep, drawerData }) {
                 <span>
                   {recommendations.isFindingAll ? "Finding slots…" : "Find all available slots"}
                 </span>
-              </button>
+              </Button>
             </div>
           </div>
 

@@ -2,8 +2,8 @@ import { Badge, BADGE_CONTEXT, getBadgeLabel } from "@/components/Renderer/badge
 import { CircleAlert, Dot, GraduationCap, TriangleAlert } from "lucide-react";
 import { useMemo, useState } from "react";
 import HorizontalDashedLine from "../../components/DashedLine/HorizonetalDashedLine";
-import EmptyState, { EmptyStateButton } from "../../components/errors/EmptyState";
-import SearchInput from "../../components/input/search";
+import EmptyState from "../../components/errors/EmptyState";
+import SearchInput from "../../components/FormComponents/InputComponents/SearchInput";
 import RectangleSkeleton from "../../components/SkeletonPageLoader/RectangularSkeleton";
 import { useDebounce } from "../../hooks/common/useDebounce";
 import { useGetPromotionRunLog } from "../../hooks/promotionRun/useGetPromotionRunLog";
@@ -11,6 +11,7 @@ import { isEmptyListError } from "../../utils/teacher/teacherFilters";
 
 
 
+import Button from "../../components/Buttons/Button";
 const COUNTS = [
   { key: "total", label: "Students" },
   { key: "promoted", label: "Promoted" },
@@ -179,7 +180,7 @@ function LogBody({ log }) {
               mascotHeight="5rem"
               title="No matching students"
               description="No student's name or reason matches your search."
-              actions={<EmptyStateButton variant="secondary" onClick={() => setSearch("")}>Clear search</EmptyStateButton>}
+              actions={<Button variant="secondary" onClick={() => setSearch("")}>Clear search</Button>}
             />
           ) : (
             visibleStudents.map((student) => (
@@ -254,9 +255,9 @@ function PromotionRunLog({ drawerData, handleClose }) {
         <div className="d-flex flex-column w-100">
           <HorizontalDashedLine dashed={false} color="#ccc" thickness={0.5} />
           <div className="d-flex flex-row align-items-center p-2">
-            <button type="button" className="border-none bg-none" onClick={() => handleClose?.()}>
+            <Button variant="ghost" onClick={() => handleClose?.()}>
               Close
-            </button>
+            </Button>
           </div>
         </div>
       </div>

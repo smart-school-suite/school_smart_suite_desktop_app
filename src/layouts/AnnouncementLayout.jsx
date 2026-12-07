@@ -1,4 +1,3 @@
-import { Icon } from "@iconify/react";
 import { motion } from "framer-motion";
 import { Megaphone } from "lucide-react";
 import { useSelector } from "react-redux";
@@ -9,6 +8,7 @@ import JobPopOver from "../components/Popover/JobPopover";
 import CreateAnnouncementWizzard from "../DrawerContent/Announcement/CreateAnnouncement/CreateAnnouncementWizzard";
 import CreateAnnouncementCategory from "../DrawerContent/AnnouncementCategory/CreateAnnouncementCategory";
 import { useGetAnnouncementSummary } from "../hooks/announcement/useGetAnnouncementSummary";
+import Button from "../components/Buttons/Button";
 function AnnouncementLayout() {
   const darkMode = useSelector((state) => state.theme.darkMode);
   const { data: summary, isLoading } = useGetAnnouncementSummary();
@@ -71,15 +71,10 @@ function AnnouncementLayout() {
             <div className="d-flex flex-row align-item-center gap-2">
               <JobPopOver category={"Hall"} />
               <ModalButton
-                classname={
-                  "border-none border rounded-3 font-size-sm p-2 d-flex flex-row align-items-center gap-1 white-bg"
-                }
-                style={{ height: 36 }}
               >
-                <span style={{ lineHeight: "16px" }}>Import</span>
-                <span>
-                  <Icon icon="tabler:arrow-down" width={14} height={14} />
-                </span>
+                <Button variant="secondary" iconRight="tabler:arrow-down">
+                  Import
+                </Button>
               </ModalButton>
               {onCategoryTab ? (
                 <DrawerTrigger
@@ -87,9 +82,9 @@ function AnnouncementLayout() {
                   placement="right"
                   drawerChildren={CreateAnnouncementCategory}
                 >
-                  <button className="border-none border rounded-3 font-size-sm p-2 primary-background text-white text-capitalize" style={{ height: 36 }}>
+                  <Button className="text-capitalize">
                     <span>Create Category</span>
-                  </button>
+                  </Button>
                 </DrawerTrigger>
               ) : (
                 <DrawerTrigger
@@ -101,9 +96,9 @@ function AnnouncementLayout() {
                   showHeader={false}
                   size={"lg"}
                 >
-                  <button className="border-none border rounded-3 font-size-sm p-2 primary-background text-white text-capitalize" style={{ height: 36 }}>
+                  <Button className="text-capitalize">
                     <span>Create Announcement</span>
-                  </button>
+                  </Button>
                 </DrawerTrigger>
               )}
             </div>

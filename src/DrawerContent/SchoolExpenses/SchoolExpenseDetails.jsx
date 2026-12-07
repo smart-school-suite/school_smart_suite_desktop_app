@@ -4,6 +4,7 @@ import RichTextContent from "../../components/TextComponents/RichTextContent";
 import { NotFoundError } from "../../components/errors/Error";
 import { useGetExpenseDetails } from "../../hooks/schoolExpenses/useGetSchoolExpenseDetails";
 import { formatDate, formatNumber } from "../../utils/functions";
+import Button from "../../components/Buttons/Button";
 function SchoolExpenseDetails({ handleClose, drawerData }) {
   const { id: expenseId } = drawerData;
   const {
@@ -97,12 +98,9 @@ function SchoolExpenseDetails({ handleClose, drawerData }) {
         <div className="d-flex flex-column w-100">
           <HorizontalDashedLine dashed={false} color="#ccc" thickness={0.5} />
           <div className="d-flex flex-row align-items-center justify-content-between py-3 px-2">
-            <button
-              className="border-none bg-none"
-              onClick={() => handleClose()}
-            >
+            <Button variant="ghost" onClick={() => handleClose()}>
               Cancel
-            </button>
+            </Button>
           </div>
         </div>
       </div>

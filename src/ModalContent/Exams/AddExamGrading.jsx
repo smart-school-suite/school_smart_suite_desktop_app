@@ -1,5 +1,4 @@
 import { useRef, useState } from "react";
-import { SingleSpinner } from "../../components/Spinners/Spinners";
 import { Icon } from "@iconify/react";
 import { useAddExamGrading } from "../../hooks/exam/useAddExamGrading";
 import CustomDropdown from "../../components/Dropdowns/Dropdowns";
@@ -9,6 +8,7 @@ import RectangleSkeleton from "../../components/SkeletonPageLoader/RectangularSk
 import { NotFoundError } from "../../components/errors/Error";
 import FormErrorBanner from "../../components/errors/FormErrorBanner";
 import { useFormError } from "../../hooks/form/useFormError";
+import Button from "../../components/Buttons/Button";
 function AddExamGrading({ handleClose, rowData }) {
   const { formError, errorBannerRef, setClientError, handleServerError, clearFormError } =
     useFormError("Failed To Add Exam Grading");
@@ -95,13 +95,7 @@ function AddExamGrading({ handleClose, rowData }) {
             onDismiss={clearFormError}
             className="mb-2"
           />
-          <button
-            className=" w-100 p-2 font-size-sm px-3 primary-background border-none rounded-3 text-white"
-            onClick={handleSaveChanges}
-            disabled={isPending}
-          >
-            {isPending ? <SingleSpinner /> : "Save Changes"}
-          </button>
+          <Button block onClick={handleSaveChanges} loading={isPending}>Save Changes</Button>
         </>
       )}
     </>

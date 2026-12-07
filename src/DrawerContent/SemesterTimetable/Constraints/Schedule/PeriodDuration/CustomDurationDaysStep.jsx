@@ -1,12 +1,6 @@
 import { Badge, BADGE_VARIANT } from "@/components/Renderer/badges";
 import { useDispatch, useSelector } from "react-redux";
-import {
-  DayPicker,
-  IconButton,
-  Section,
-  WizardFooter,
-  WizardStep,
-} from "../../../../../components/SemesterTimetable/ConstraintWizard/WizardPrimitives";
+import { DayPicker, Section, WizardFooter, WizardStep } from "../../../../../components/SemesterTimetable/ConstraintWizard/WizardPrimitives";
 import {
   addCustomPeriodDurationDays,
   removeCustomPeriodDurationDays,
@@ -18,7 +12,7 @@ import {
   sortDays,
 } from "../../../../../utils/semesterTimetable/timeUtils";
 import PeriodOptions from "./PeriodOptions";
-
+import Button from "../../../../../components/Buttons/Button";
 function CustomDurationDaysStep({ nextStep, previousStep }) {
   const dispatch = useDispatch();
   const pDState = useSelector(
@@ -93,13 +87,16 @@ function CustomDurationDaysStep({ nextStep, previousStep }) {
                     <Badge variant={BADGE_VARIANT.NEUTRAL}>Not chosen</Badge>
                   )}
                 </span>
-                <IconButton
+                <Button
+                  variant="ghost"
+                  size="sm"
+                  danger
                   icon="lucide:x"
-                  label={`Remove ${dayLabel(customDay.day)}`}
-                  tone="danger"
                   onClick={() =>
                     dispatch(removeCustomPeriodDurationDays({ day: customDay.day }))
                   }
+                  aria-label={`Remove ${dayLabel(customDay.day)}`}
+                  title={`Remove ${dayLabel(customDay.day)}`}
                 />
               </div>
               <PeriodOptions

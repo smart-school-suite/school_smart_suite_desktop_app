@@ -45,6 +45,7 @@ import { useGetSchoolAdmins } from "../../hooks/schoolAdmin/useGetSchoolAdmins";
 import { SchoolAdminIcon } from "../../icons/Icons";
 import { SCHOOL_ADMIN_COLUMNS } from "../../utils/administrator/schoolAdminColumns";
 import { schoolAdminColDefs } from "../../utils/table/colDefs/schoolAdmin/schoolAdminColDefs";
+import Button from "../../components/Buttons/Button";
 function SchoolAdmins() {
   const tableRef = useRef();
   const tableWrapperRef = useRef(null);
@@ -125,22 +126,19 @@ function SchoolAdmins() {
                       module: { name: "School Admin" },
                       importModuleColDefs: schoolAdminColDefs,
                     }}
-                    classname={
-                      "border-none border rounded-3 font-size-sm p-2 d-flex flex-row align-items-center gap-2 white-bg"
-                    }
-                    style={{ height: 36 }}
                   >
-                    <span style={{ lineHeight: "16px" }}>Import</span>
-                    <ArrowUpFromLine size={12} />
+                    <Button variant="secondary" iconRight={ArrowUpFromLine}>
+                      Import
+                    </Button>
                   </ModalButton>
                   <DrawerTrigger
                     title="Create Admin"
                     placement="right"
                     drawerChildren={CreateSchoolAdmin}
                   >
-                    <button className="border-none border rounded-3 font-size-sm p-2 primary-background text-white text-capitalize" style={{ height: 36 }}>
+                    <Button className="text-capitalize">
                       <span>Create Admin</span>
-                    </button>
+                    </Button>
                   </DrawerTrigger>
                 </div>
               </div>

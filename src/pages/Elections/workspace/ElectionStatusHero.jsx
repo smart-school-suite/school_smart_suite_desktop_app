@@ -5,7 +5,6 @@ import { Award, BarChart3, Check, ClipboardCheck, Crown, Rocket, UsersRound } fr
 import { useNavigate } from "react-router-dom";
 import { ModalButton } from "../../../components/DataTableComponents/ActionComponent";
 import DrawerTrigger from "../../../components/drawer/DrawerTrigger";
-import { EmptyStateButton } from "../../../components/errors/EmptyState";
 import ConfigureParticipants from "../../../DrawerContent/Election/ConfigureParticipants";
 import { PublishElectionDialog } from "../../../ModalContent/Elections/ElectionLifecycleDialogs";
 import {
@@ -17,6 +16,7 @@ import {
   relativeTo,
 } from "../../../utils/election/electionDisplay";
 
+import Button from "../../../components/Buttons/Button";
 const toDate = (value) => {
   if (!value) return null;
   const date = parseISO(String(value).replace(" ", "T"));
@@ -85,7 +85,7 @@ function nextStepFor(details, { navigate, onTab }) {
         return {
           title: "Add positions to contest",
           description: `The ${election?.election_type?.election_title ?? "election"} type has no active positions yet.`,
-          action: <EmptyStateButton icon={Award} onClick={() => navigate("/election-roles")}>Manage positions</EmptyStateButton>,
+          action: <Button icon={Award} onClick={() => navigate("/election-roles")}>Manage positions</Button>,
         };
       }
       if (!participants?.total_voters || !participants?.total_applicants) {
@@ -94,7 +94,7 @@ function nextStepFor(details, { navigate, onTab }) {
           description: "Decide who can vote and who can apply for candidacy.",
           action: (
             <DrawerTrigger title="Election Participants" drawerChildren={ConfigureParticipants} drawerData={{ election }}>
-              <EmptyStateButton icon={UsersRound}>Configure participants</EmptyStateButton>
+              <Button icon={UsersRound}>Configure participants</Button>
             </DrawerTrigger>
           ),
         };
@@ -104,7 +104,7 @@ function nextStepFor(details, { navigate, onTab }) {
         description: "Everything is set up. Publishing makes the election visible to its participants.",
         action: (
           <ModalButton action={{ modalContent: PublishElectionDialog }} rowData={election}>
-            <EmptyStateButton icon={Rocket}>Publish election</EmptyStateButton>
+            <Button icon={Rocket}>Publish election</Button>
           </ModalButton>
         ),
       };
@@ -112,32 +112,32 @@ function nextStepFor(details, { navigate, onTab }) {
       return {
         title: "Check who takes part",
         description: "Make sure the right people can vote and apply before applications open.",
-        action: <EmptyStateButton icon={UsersRound} onClick={() => onTab("participants")}>View participants</EmptyStateButton>,
+        action: <Button icon={UsersRound} onClick={() => onTab("participants")}>View participants</Button>,
       };
     case "application_open":
     case "application_closed":
       return {
         title: "Review applications",
         description: "Approve or reject applications so candidates are ready before voting opens.",
-        action: <EmptyStateButton icon={ClipboardCheck} onClick={() => onTab("applications")}>Review applications</EmptyStateButton>,
+        action: <Button icon={ClipboardCheck} onClick={() => onTab("applications")}>Review applications</Button>,
       };
     case "voting_open":
       return {
         title: "Follow the count",
         description: "Results update live while voting is open.",
-        action: <EmptyStateButton icon={BarChart3} onClick={() => onTab("results")}>Live results</EmptyStateButton>,
+        action: <Button icon={BarChart3} onClick={() => onTab("results")}>Live results</Button>,
       };
     case "voting_closed":
       return {
         title: "Publish the results",
         description: "Confirm the winners, resolving any ties. Winners become office holders.",
-        action: <EmptyStateButton icon={Crown} onClick={() => onTab("results")}>Review & publish</EmptyStateButton>,
+        action: <Button icon={Crown} onClick={() => onTab("results")}>Review & publish</Button>,
       };
     case "completed":
       return {
         title: "See who holds office",
         description: "Winners serve their tenure from the start of the academic year.",
-        action: <EmptyStateButton icon={Award} onClick={() => navigate("/election-office-holders")}>Office holders</EmptyStateButton>,
+        action: <Button icon={Award} onClick={() => navigate("/election-office-holders")}>Office holders</Button>,
       };
     default:
       return null;

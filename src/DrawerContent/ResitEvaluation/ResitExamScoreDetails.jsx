@@ -3,7 +3,7 @@ import RectangleSkeleton from "../../components/SkeletonPageLoader/RectangularSk
 import { NotFoundError } from "../../components/errors/Error";
 import HorizontalDashedLine from "../../components/DashedLine/HorizonetalDashedLine";
 import { Dot, Check, CircleX } from "lucide-react";
-import SearchInput from "../../components/input/search";
+import SearchInput from "../../components/FormComponents/InputComponents/SearchInput";
 import { Fragment } from "react";
 import { Icon } from "@iconify/react";
 import { RESULT, RESULT_LABEL } from "@/constants";

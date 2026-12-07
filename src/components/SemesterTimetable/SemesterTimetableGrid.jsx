@@ -48,7 +48,7 @@ import { useGetSemesterTimetableConstraints } from "../../hooks/semesterTimetabl
 import { semesterTimetableConstraintMap } from "../../utils/maps/semesterTimetable/importSemesterTimetableMap";
 import RectangleSkeleton from "../SkeletonPageLoader/RectangularSkeleton";
 import { SingleSpinner } from "../Spinners/Spinners";
-
+import Button from "../Buttons/Button";
 // `progress` is the latest realtime event for the selected version (or null).
 // What is rendered is decided by the version's scheduler_status alone, so a
 // missing or late event can never leave the page in the wrong state.
@@ -96,9 +96,9 @@ function TimetableGridWrapper({ progress = null }) {
                 title={"Problems & solutions"}
                 drawerChildren={SemesterTimetableError}
               >
-                <button className="p-2 border-none border bg-primary-500 rounded-3 text-white border">
+                <Button>
                   View and Fix Errors
-                </button>
+                </Button>
               </DrawerTrigger>
             </div>
           </StatusMessage>
@@ -116,9 +116,9 @@ function TimetableGridWrapper({ progress = null }) {
                 title={"Problems & solutions"}
                 drawerChildren={SemesterTimetableError}
               >
-                <button className="p-2 border-none border bg-primary-500 rounded-3 text-white border">
+                <Button>
                   View and Fix Errors
-                </button>
+                </Button>
               </DrawerTrigger>
             </div>
           </StatusMessage>
@@ -221,14 +221,10 @@ function useStartGeneration() {
 function GenerateButton({ label = "Generate Timetable", variant = "primary" }) {
   const { start, isPending, isConfigured } = useStartGeneration();
   if (!isConfigured) return null;
-  const className =
-    variant === "outline"
-      ? "border p-2 rounded-3 bg-white font-size-sm outline-none px-3"
-      : "border-none p-2 rounded-3 text-white primary-background font-size-sm outline-none px-3";
   return (
-    <button className={className} onClick={start} disabled={isPending}>
+    <Button variant={variant === "outline" ? "secondary" : "pressable"} onClick={start} disabled={isPending}>
       {isPending ? "Starting..." : label}
-    </button>
+    </Button>
   );
 }
 
@@ -256,8 +252,8 @@ function GenerationProgress({ version, progress }) {
         description="We haven't received an update for this timetable in a while. The generation may have stopped. You can check again or start a new generation."
       >
         <div className="d-flex flex-row gap-2">
-          <button
-            className="border p-2 rounded-3 bg-white font-size-sm outline-none px-3"
+          <Button
+            variant="secondary"
             onClick={() =>
               queryClient.invalidateQueries({
                 queryKey: ["semester-timetable-versions"],
@@ -265,7 +261,7 @@ function GenerationProgress({ version, progress }) {
             }
           >
             Check Again
-          </button>
+          </Button>
           <GenerateButton label="Generate Again" />
         </div>
       </StatusMessage>

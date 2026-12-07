@@ -22,6 +22,7 @@ import { subscribeToJobs } from "../../utils/jobs/jobTracker";
 import { jobProgressMap } from "../../utils/maps/jobProgressMap";
 import HorizontalDashedLine from "../DashedLine/HorizonetalDashedLine";
 import RectangleSkeleton from "../SkeletonPageLoader/RectangularSkeleton";
+import Button from "../Buttons/Button";
 /** While a job of this list is running, refresh the list this often, live event or not. */
 const ACTIVE_POLL_INTERVAL_MS = 5000;
 
@@ -215,13 +216,12 @@ export default function JobPopOver({ category }) {
 
   return (
     <>
-      <button
+      <Button
+        variant="secondary"
         ref={refs.setReference}
         {...getReferenceProps()}
-        className="border-none border rounded-3 font-size-sm p-2 d-flex flex-row align-items-center gap-2 white-bg"
-        style={{ height:36}}
       >
-        <span style={{ lineHeight: "16px" }}>Jobs</span>
+        <span>Jobs</span>
         {activeJobsCount > 0 && (
           <span
             className="d-inline-flex align-items-center justify-content-center rounded-circle bg-danger text-white fw-semibold"
@@ -230,7 +230,7 @@ export default function JobPopOver({ category }) {
             {activeJobsCount}
           </span>
         )}
-      </button>
+      </Button>
 
       <FloatingPortal>
         <AnimatePresence>

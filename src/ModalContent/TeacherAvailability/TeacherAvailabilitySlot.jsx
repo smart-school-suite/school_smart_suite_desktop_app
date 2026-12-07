@@ -1,26 +1,15 @@
 import { useGetTeacherAvailabilitySlots } from "../../hooks/teacherAvailability/useGetTeacherAvailabilitySlots";
 import { NotFoundError } from "../../components/errors/Error";
 import RectangleSkeleton from "../../components/SkeletonPageLoader/RectangularSkeleton";
-import { Icon } from "@iconify/react";
 import { days } from "../../constants/day";
 import { Fragment, useState } from "react";
 import { parse, format } from "date-fns";
 import HorizontalDashedLine from "../../components/DashedLine/HorizonetalDashedLine";
-import {
-  CircleX,
-  ChevronDown,
-  Plus,
-  Dot,
-  ArrowRight,
-  Trash2,
-  TriangleAlert,
-  Info,
-  CircleCheck,
-  Minus,
-} from "lucide-react";
+import { Dot, ArrowRight, TriangleAlert, Info, CircleCheck, Minus } from "lucide-react";
 import { isLastElement } from "../../utils/functions";
 import { groupAndFormatSlots } from "../../utils/time/time";
 import InstructorAvailabilitySchedule from "../../components/Schedule/InstructorAvailabilitySchedule";
+import Button from "../../components/Buttons/Button";
 function TeacherAvailabilitySlot({ drawerData, handleClose }) {
   const {
     data: slots,
@@ -197,12 +186,9 @@ function TeacherAvailabilitySlot({ drawerData, handleClose }) {
                 />
                 <div className="d-flex flex-row align-items-center justify-content-between p-2">
                   <span> Last updated {slots?.data?.summary?.last_updated_human}</span>
-                  <button
-                    className="border-none bg-none border p-2 rounded-3"
-                    onClick={() => handleClose()}
-                  >
+                  <Button variant="secondary" onClick={() => handleClose()}>
                     Cancel
-                  </button>
+                  </Button>
                 </div>
               </div>
             </div>

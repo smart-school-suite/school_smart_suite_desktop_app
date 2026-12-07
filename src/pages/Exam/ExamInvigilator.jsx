@@ -3,12 +3,11 @@ import { useMemo, useState } from "react";
 import { useDispatch, useSelector } from "react-redux";
 import InvigilatorCard from "../../components/Card/InvigilatorCard";
 import DrawerTrigger from "../../components/drawer/DrawerTrigger";
-import EmptyState, { EmptyStateButton } from "../../components/errors/EmptyState";
-import SearchInput from "../../components/input/search";
+import EmptyState from "../../components/errors/EmptyState";
+import SearchInput from "../../components/FormComponents/InputComponents/SearchInput";
 import JobPopOver from "../../components/Popover/JobPopover";
 import ExamNavigator, { ExamStatusTag } from "../../components/SideBars/ExamNavigator";
 import RectangleSkeleton from "../../components/SkeletonPageLoader/RectangularSkeleton";
-import { SingleSpinner } from "../../components/Spinners/Spinners";
 import AssignInvigilator from "../../DrawerContent/Invigilator/AssignInvigilator";
 import { useDebounce } from "../../hooks/common/useDebounce";
 import { useGetAssignedInvigilators } from "../../hooks/invigilator/useGetAssignedInvigilators";
@@ -20,7 +19,7 @@ import {
   groupInvigilators,
 } from "../../utils/invigilator/invigilatorFilters";
 import { isEmptyListError } from "../../utils/teacher/teacherFilters";
-
+import Button from "../../components/Buttons/Button";
 const MASCOT_HEIGHT = "7rem";
 
 /**
@@ -59,14 +58,9 @@ function AssignButton({ exam, variant = "header", config = EXAM_INVIGILATOR_CONF
       drawerData={{ selectedExam: exam, ownerKey: config.ownerKey, ...config.drawerData }}
       showHeader={false}
     >
-      {variant === "empty" ? (
-        <EmptyStateButton icon={UserPlus}>Assign Invigilators</EmptyStateButton>
-      ) : (
-        <button className="border-none border rounded-3 font-size-sm p-2 primary-background text-white d-flex flex-row align-items-center gap-2 text-nowrap">
-          <UserPlus size={16} />
-          <span>Assign Invigilators</span>
-        </button>
-      )}
+      <Button icon={UserPlus} className={variant === "empty" ? undefined : "text-nowrap"}>
+        Assign Invigilators
+      </Button>
     </DrawerTrigger>
   );
 }
@@ -211,9 +205,9 @@ export function InvigilatorManager({ config }) {
           title="No matching invigilators"
           description={`Nobody assigned to this ${copy.owner} matches "${debouncedSearch}". Try a name, username, email or phone number.`}
           actions={
-            <EmptyStateButton variant="secondary" onClick={() => setSearch("")}>
+            <Button variant="secondary" onClick={() => setSearch("")}>
               Clear search
-            </EmptyStateButton>
+            </Button>
           }
         />
       );
@@ -239,14 +233,18 @@ export function InvigilatorManager({ config }) {
                     isRemoving && removing?.invigilator_ids?.includes(invigilator?.id);
                   return (
                     <InvigilatorCard key={invigilator?.id} invigilator={invigilator}>
-                      <button
-                        type="button"
-                        className="teacher-card__details-btn invigilator-card__remove"
+                      <Button
+                        variant="secondary"
+                        size="sm"
+                        shape="pill"
+                        block
+                        danger
                         disabled={isRemoving}
+                        loading={pending}
                         onClick={() => handleRemove(invigilator?.id)}
                       >
-                        {pending ? <SingleSpinner /> : copy.remove}
-                      </button>
+                        {copy.remove}
+                      </Button>
                     </InvigilatorCard>
                   );
                 })}
@@ -317,10 +315,10 @@ export function InvigilatorManager({ config }) {
                         : `${total} invigilator${total === 1 ? "" : "s"}`}
                     </span>
                   )}
-                  <button className="font-size-sm bg-white border-none border rounded-3 p-2 d-flex flex-row align-items-center gap-2">
+                  <Button variant="secondary">
                     <span>Export</span>
                     <ArrowDown size={16} />
-                  </button>
+                  </Button>
                   <AssignButton exam={selectedExam} config={config} />
                 </div>
               </div>

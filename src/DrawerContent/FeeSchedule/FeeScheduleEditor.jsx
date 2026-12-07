@@ -8,7 +8,6 @@ import HorizontalDashedLine from "../../components/DashedLine/HorizonetalDashedL
 import { DateInput, InputGroup } from "../../components/FormComponents/InputComponents";
 import FormErrorBanner from "../../components/errors/FormErrorBanner";
 import RectangleSkeleton from "../../components/SkeletonPageLoader/RectangularSkeleton";
-import { SingleSpinner } from "../../components/Spinners/Spinners";
 import { useFormError } from "../../hooks/form/useFormError";
 import {
   amountFor,
@@ -22,7 +21,7 @@ import {
   validateSchedule,
 } from "../../utils/feeSchedule/scheduleRules";
 import { formatNumber } from "../../utils/functions";
-
+import Button from "../../components/Buttons/Button";
 const useCurrencySymbol = () =>
   useSelector((state) => state.auth.user?.schoolDetails?.school?.country?.currency) || "";
 
@@ -103,16 +102,16 @@ function AllocationMeter({ total, onSplitEvenly, canSplit }) {
         <span className="text-iron-500">
           Allocated <span className="fw-semibold text-iron-700">{formatNumber(total, 2)}%</span> of 100%
         </span>
-        <button
-          type="button"
-          className="border rounded-3 bg-white font-size-xs px-2 py-1 d-flex flex-row align-items-center gap-1 color-primary"
+        <Button
+          variant="secondary"
+          size="sm"
+          icon="solar:magic-stick-3-linear"
           onClick={onSplitEvenly}
           disabled={!canSplit}
           title="Share the tuition equally and spread the due dates across the academic year"
         >
-          <Icon icon="solar:magic-stick-3-linear" width={14} height={14} />
           Split evenly
-        </button>
+        </Button>
       </div>
       <div
         className="progress bg-iron-100"
@@ -204,17 +203,16 @@ const InstallmentRow = forwardRef(function InstallmentRow(
         <span className="text-iron-600 text-nowrap">
           {formatNumber(amountFor(tuitionFee, row.fee_percentage), 2)} {currency}
         </span>
-        <button
-          type="button"
-          className="border-none bg-none text-iron-400 p-1 rounded-2"
+        <Button
+          variant="ghost"
+          size="sm"
+          danger
+          icon={Trash2}
           onClick={onRemove}
           disabled={!canRemove}
           aria-label={`Remove ${row.installment?.name}`}
           title={canRemove ? "Remove installment" : "A schedule needs at least one installment"}
-          style={{ opacity: canRemove ? 1 : 0.4 }}
-        >
-          <Trash2 size={15} />
-        </button>
+        />
       </div>
       <div className="row g-2">
         <div className="col-7 d-flex flex-column gap-1">
@@ -377,9 +375,9 @@ export default function FeeScheduleEditor({
         <div className="d-flex flex-column w-100 font-size-sm">
           <HorizontalDashedLine dashed={false} color="#ccc" thickness={0.5} />
           <div className="d-flex flex-row align-items-center justify-content-between gap-3 p-2">
-            <button type="button" className="border-none bg-none" onClick={() => handleClose?.()}>
+            <Button variant="ghost" onClick={() => handleClose?.()}>
               Cancel
-            </button>
+            </Button>
             <div className="d-flex flex-row align-items-center gap-3" style={{ minWidth: 0 }}>
               <span
                 className={`text-truncate ${isValid && (mode === "create" || isDirty) ? "text-fern-600" : "text-iron-500"}`}
@@ -391,15 +389,14 @@ export default function FeeScheduleEditor({
                     : "Ready to save"
                   : problems[0]}
               </span>
-              <button
-                type="button"
-                className="border-none rounded-3 primary-background text-white font-size-sm px-3 py-2 flex-shrink-0"
+              <Button
+                className="flex-shrink-0"
                 onClick={handleSave}
                 disabled={!canSave}
-                style={{ opacity: canSave ? 1 : 0.6 }}
+                loading={isSaving}
               >
-                {isSaving ? <SingleSpinner /> : saveLabel}
-              </button>
+                {saveLabel}
+              </Button>
             </div>
           </div>
         </div>

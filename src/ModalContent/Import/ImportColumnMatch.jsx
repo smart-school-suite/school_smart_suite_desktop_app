@@ -1,8 +1,8 @@
 import { CircleAlert, CircleCheck, Plus, RotateCcw, Sparkles, Trash2, TriangleAlert } from "lucide-react";
 import { useMemo, useState } from "react";
-import EmptyState, { EmptyStateButton } from "../../components/errors/EmptyState";
+import EmptyState from "../../components/errors/EmptyState";
 import ColumnSelect from "../../components/Import/ColumnSelect";
-import SearchInput from "../../components/input/search";
+import SearchInput from "../../components/FormComponents/InputComponents/SearchInput";
 import { useDebounce } from "../../hooks/common/useDebounce";
 import {
   groupMax,
@@ -12,6 +12,7 @@ import {
   splitColumns,
 } from "../../utils/file/importSpreadsheet";
 
+import Button from "../../components/Buttons/Button";
 /** First non-empty value of each column, shown next to it so it is recognisable. */
 const sampleValues = (sheet) => {
   const samples = {};
@@ -81,9 +82,15 @@ export default function ImportColumnMatch({ wizard, module }) {
               : `Choose which column of "${wizard.sheet?.info?.name}" fills each ${module?.name?.toLowerCase() ?? ""} field.`}
           </span>
         </div>
-        <button type="button" onClick={wizard.rematch} className="border rounded-3 bg-white px-2 py-1 font-size-sm d-flex flex-row align-items-center gap-1 flex-shrink-0" title="Match the columns again from their names">
+        <Button
+          variant="secondary"
+          size="sm"
+          className="flex-shrink-0"
+          onClick={wizard.rematch}
+          title="Match the columns again from their names"
+        >
           <RotateCcw size={13} /> Match again
-        </button>
+        </Button>
       </div>
 
       <MatchProgress matched={matchedFields} total={total} problems={wizard.problems} />
@@ -116,7 +123,7 @@ export default function ImportColumnMatch({ wizard, module }) {
           title={onlyAttention && !words.length ? "Nothing needs attention" : "No field matches your search"}
           description={onlyAttention && !words.length ? "Every required field has a column." : `Nothing matches "${debouncedQuery}".`}
           actions={
-            <EmptyStateButton
+            <Button
               variant="secondary"
               onClick={() => {
                 setQuery("");
@@ -124,7 +131,7 @@ export default function ImportColumnMatch({ wizard, module }) {
               }}
             >
               Show all fields
-            </EmptyStateButton>
+            </Button>
           }
         />
       ) : (
@@ -253,16 +260,16 @@ function GroupCard({ group, wizard, headers, samples, usage, hasProblem }) {
             Each row can have several; one set is these columns ({(group.fields ?? []).map((field) => field.label).join(", ")}). {instances.length} of up to {max} {max === 1 ? "set" : "sets"} used.
           </span>
         </div>
-        <button
-          type="button"
+        <Button
+          variant="secondary"
+          size="sm"
+          className="flex-shrink-0"
           onClick={() => wizard.addGroupInstance(group.program_name)}
           disabled={instances.length >= max}
-          className="border rounded-3 bg-white px-2 py-1 font-size-sm d-flex flex-row align-items-center gap-1 flex-shrink-0"
-          style={{ opacity: instances.length >= max ? 0.5 : 1 }}
           title={instances.length >= max ? `At most ${max} sets` : `Add a set of ${group.label} columns`}
         >
           <Plus size={13} /> Add set
-        </button>
+        </Button>
       </div>
 
       {instances.map((instance, index) => (
@@ -270,13 +277,14 @@ function GroupCard({ group, wizard, headers, samples, usage, hasProblem }) {
           <div className="d-flex flex-row align-items-center justify-content-between">
             <span className="text-iron-600 font-size-xs fw-medium">Set {index + 1}</span>
             {instances.length > min && (
-              <button
-                type="button"
-                className="border-0 bg-transparent text-red-600 font-size-xs d-flex flex-row align-items-center gap-1"
+              <Button
+                variant="ghost"
+                size="sm"
+                danger
                 onClick={() => wizard.removeGroupInstance(group.program_name, instance.id)}
               >
                 <Trash2 size={12} /> Remove set
-              </button>
+              </Button>
             )}
           </div>
           {(group.fields ?? []).map((field) => (

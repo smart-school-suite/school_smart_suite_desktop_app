@@ -3,8 +3,8 @@ import { useAssignInvigilators } from "../../hooks/invigilator/useAssignInvigila
 import RectangleSkeleton from "../../components/SkeletonPageLoader/RectangularSkeleton";
 import { NotFoundError } from "../../components/errors/Error";
 import HorizontalDashedLine from "../../components/DashedLine/HorizonetalDashedLine";
-import { Dot, FileText, Circle, X } from "lucide-react";
-import SearchInput from "../../components/input/search";
+import { Dot, FileText, Circle } from "lucide-react";
+import SearchInput from "../../components/FormComponents/InputComponents/SearchInput";
 import { Fragment } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import {
@@ -13,9 +13,9 @@ import {
 } from "../../Slices/exam/examInvigilatorSlice";
 import { useSelector, useDispatch } from "react-redux";
 import { Icon } from "@iconify/react";
-import { SingleSpinner } from "../../components/Spinners/Spinners";
 import FormErrorBanner from "../../components/errors/FormErrorBanner";
 import { useFormError } from "../../hooks/form/useFormError";
+import Button, { CloseButton } from "../../components/Buttons/Button";
 /**
  * Assigns teachers and school admins to supervise an exam. The resit
  * invigilator page passes its own `usePotential` and `useAssign` hooks and
@@ -56,23 +56,13 @@ function AssignInvigilator({ handleClose, drawerData }) {
       <div className="d-flex flex-column gap-4">
         <div className="d-flex flex-row align-items-center justify-content-between border-bottom p-2 font-size-sm">
           <span className="fw-medium">Assign Invigilator</span>
-          <button
-            className="bg-none border-none border rounded-circle"
+          <CloseButton
             aria-label="Close drawer"
             onClick={() => {
               handleClose();
               dispatch(resetAssignInvigilatorState());
             }}
-            style={{
-              width: "2rem",
-              height: "2rem",
-              display: "grid",
-              placeItems: "center",
-              cursor: "pointer",
-            }}
-          >
-            <X size={16} />
-          </button>
+          />
         </div>
         <div className="d-flex flex-column gap-3 px-2">
           <div className="d-flex flex-row align-items-center gap-2">
@@ -266,8 +256,8 @@ function AssignInvigilator({ handleClose, drawerData }) {
         <div className="d-flex flex-column w-100">
           <HorizontalDashedLine dashed={false} color="#ccc" thickness={0.5} />
           <div className="d-flex flex-row align-items-center justify-content-between p-2">
-            <button
-              className="border-none bg-none"
+            <Button
+              variant="ghost"
               onClick={() => {
                 handleClose();
                 dispatch(resetAssignInvigilatorState());
@@ -275,17 +265,16 @@ function AssignInvigilator({ handleClose, drawerData }) {
               disabled={isPending}
             >
               Cancel
-            </button>
+            </Button>
             {moduleState?.assignInvigilator?.selectedInvigilator.length > 0 && (
-              <button
-                disabled={isPending}
-                className="border-none rounded-3 primary-background text-white font-size-sm px-3 py-2"
+              <Button
                 onClick={() => {
                   handleAssignInvigilator();
                 }}
+                loading={isPending}
               >
-                {isPending ? <SingleSpinner /> : `Assign ${moduleState?.assignInvigilator?.selectedInvigilator.length} Invigilator`}
-              </button>
+                {`Assign ${moduleState?.assignInvigilator?.selectedInvigilator.length} Invigilator`}
+              </Button>
             )}
           </div>
         </div>

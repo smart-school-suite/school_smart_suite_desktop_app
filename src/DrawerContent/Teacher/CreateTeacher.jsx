@@ -28,13 +28,12 @@ import {
   TextInput,
 } from "../../components/FormComponents/InputComponents";
 import RectangleSkeleton from "../../components/SkeletonPageLoader/RectangularSkeleton";
-import { SingleSpinner } from "../../components/Spinners/Spinners";
 import { useGetActiveGender } from "../../hooks/gender/useGetActiveGender";
 import { useGetLevels } from "../../hooks/level/useGetLevels";
 import { useGetQualifications } from "../../hooks/qualification/useGetQualification";
 import { useCreateTeacher } from "../../hooks/teacher/useCreateTeacher";
 import { isLastElement } from "../../utils/functions";
-
+import Button from "../../components/Buttons/Button";
 const qInstance = {
   qualification_id: "",
   field_of_study: "",
@@ -354,14 +353,7 @@ function CreateTeacher({ handleClose }) {
                   </ul>
                 )}
               </div>
-              <button
-                type="button"
-                className="border-none bg-none p-0 text-red-700"
-                onClick={clearBannerErrors}
-                aria-label="Dismiss error"
-              >
-                <X size={16} />
-              </button>
+              <Button variant="ghost" size="sm" danger icon={X} onClick={clearBannerErrors} aria-label="Dismiss error" />
             </motion.div>
           )}
         </AnimatePresence>
@@ -669,18 +661,17 @@ function CreateTeacher({ handleClose }) {
                             <small className="text-muted">
                               Qualification #{index + 1}
                             </small>
-                            <motion.button
-                              whileHover={{ scale: 1.1, color: "#dc3545" }}
-                              whileTap={{ scale: 0.9 }}
-                              type="button"
-                              className="btn btn-sm text-danger p-0 border-0 bg-transparent"
+                            <Button
+                              variant="ghost"
+                              size="sm"
+                              danger
+                              icon={Trash2}
                               onClick={() =>
                                 removeQualification(qualification.id)
                               }
                               title="Remove Qualification"
-                            >
-                              <Trash2 size={16} />
-                            </motion.button>
+                              aria-label="Remove Qualification"
+                            />
                           </div>
                           <div className="d-flex flex-column gap-1 w-100">
                             <span className="fw-semibold">Field of Study</span>
@@ -872,22 +863,10 @@ function CreateTeacher({ handleClose }) {
         <div className="d-flex flex-column w-100">
           <HorizontalDashedLine dashed={false} color="#ccc" thickness={0.5} />
           <div className="d-flex flex-row align-items-center justify-content-between p-2">
-            <button
-              type="button"
-              className="border-none bg-none"
-              onClick={() => handleClose()}
-              disabled={isPending}
-            >
+            <Button variant="ghost" onClick={() => handleClose()} disabled={isPending}>
               Cancel
-            </button>
-            <button
-              type="button"
-              className="border-none rounded-3 primary-background text-white font-size-sm px-3 py-2"
-              onClick={handleCreateTeacher}
-              disabled={isPending}
-            >
-              {isPending ? <SingleSpinner /> : "Create Teacher"}
-            </button>
+            </Button>
+            <Button onClick={handleCreateTeacher} loading={isPending}>Create Teacher</Button>
           </div>
         </div>
       </div>

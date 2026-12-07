@@ -13,12 +13,11 @@ import { useRef, useState } from "react";
 import { dateTimeValidationSchema } from "../../utils/validation";
 import HorizontalDashedLine from "../../components/DashedLine/HorizonetalDashedLine";
 import { DateTimeInput } from "../../components/FormComponents/InputComponents";
-import { SingleSpinner } from "../../components/Spinners/Spinners";
 import { useTriggerPromotionRun } from "../../hooks/promotionRun/useTriggerPromotionRun";
 import { allFieldsValid } from "../../utils/functions";
 import FormErrorBanner from "../../components/errors/FormErrorBanner";
 import { useFormError } from "../../hooks/form/useFormError";
-
+import Button from "../../components/Buttons/Button";
 function TriggerPromotionRun({ drawerData = {}, handleClose = () => {} }) {
   const { mutate: triggerPromotionRun, isPending = false } =
     useTriggerPromotionRun(handleClose) || {};
@@ -94,7 +93,6 @@ function TriggerPromotionRun({ drawerData = {}, handleClose = () => {} }) {
   };
 
   const getButtonText = () => {
-    if (isPending) return <SingleSpinner />;
     if (formData?.status === "active") return "Run Promotion Now";
     if (formData?.status === "scheduled") return "Schedule Promotion Run";
     return "Trigger Promotion Run";
@@ -351,23 +349,12 @@ function TriggerPromotionRun({ drawerData = {}, handleClose = () => {} }) {
         <div className="d-flex flex-column w-100">
           <HorizontalDashedLine dashed={false} color="#ccc" thickness={0.5} />
           <div className="d-flex flex-row align-items-center justify-content-between py-2 px-2">
-            <button
-              type="button"
-              className="border-none bg-none cursor-pointer"
-              onClick={() => handleClose?.()}
-            >
+            <Button variant="ghost" onClick={() => handleClose?.()}>
               Close
-            </button>
-            <motion.button
-              whileHover={{ scale: isPending ? 1 : 1.02 }}
-              whileTap={{ scale: isPending ? 1 : 0.98 }}
-              type="button"
-              disabled={isPending}
-              className="border-none rounded-3 primary-background text-white font-size-sm px-3 py-2 cursor-pointer"
-              onClick={handleSubmit}
-            >
+            </Button>
+            <Button loading={isPending} onClick={handleSubmit}>
               {getButtonText()}
-            </motion.button>
+            </Button>
           </div>
         </div>
       </div>

@@ -1,7 +1,7 @@
 import { useDeleteTimetable } from "../../hooks/examTimetable/useDeleteTimetable";
-import { SingleSpinner } from "../../components/Spinners/Spinners";
 import FormErrorBanner from "../../components/errors/FormErrorBanner";
 import { useFormError } from "../../hooks/form/useFormError";
+import Button from "../../components/Buttons/Button";
 function DeleteTimetable({ handleClose, rowData }) {
   const { id: examId } = rowData;
   const { mutate: deleteTimetable, isPending: isDeleting } =
@@ -27,20 +27,15 @@ function DeleteTimetable({ handleClose, rowData }) {
           className="mb-2"
         />
         <div className="mt-4 d-flex justify-content-end gap-2">
-          <button
-            className="border-none px-3 py-2 text-primary rounded-3 font-size-sm"
+          <Button
+            variant="soft"
             onClick={() => {
               handleClose();
             }}
           >
             Cancel
-          </button>
-          <button
-            className="border-none px-3 py-2 rounded-3 font-size-sm primary-background text-white"
-            onClick={handleDeleteTimetable}
-          >
-            {isDeleting ? <SingleSpinner /> : "Yes, Delete"}
-          </button>
+          </Button>
+          <Button onClick={handleDeleteTimetable} loading={isDeleting}>Yes, Delete</Button>
         </div>
       </div>
     </>

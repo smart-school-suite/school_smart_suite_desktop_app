@@ -13,7 +13,7 @@ import ActivateTimetableVersion from "../../ModalContent/SemesterTimetable/Activ
 import { SCHEDULER_STATUS } from "../../utils/semesterTimetable/schedulerStatus";
 import DrawerTrigger from "../drawer/DrawerTrigger";
 import CustomModal from "../Modals/Modal";
-
+import Button from "../Buttons/Button";
 /**
  * Pinned under a generated timetable: what state the version is in, whether
  * it is the active timetable for the semester, and how to activate it.
@@ -86,20 +86,21 @@ function TimetableStatusBar({ slotCount }) {
       <div className="d-flex align-items-center gap-2 flex-shrink-0">
         {isPartial && (
           <DrawerTrigger title="Problems & solutions" drawerChildren={SemesterTimetableError}>
-            <button className="border rounded-3 bg-white px-3 py-1 font-size-sm text-nowrap">
+            <Button variant="secondary" size="sm" className="text-nowrap">
               Review requests
-            </button>
+            </Button>
           </DrawerTrigger>
         )}
         {!isActive && !semesterEnded && (
-          <button
-            className="d-inline-flex align-items-center gap-1 border-none rounded-3 primary-background text-white px-3 py-1 font-size-sm text-nowrap"
+          <Button
+            size="sm"
+            className="text-nowrap"
             disabled={isActiveLoading}
             onClick={() => setShowActivate(true)}
           >
             <CalendarCheck size={14} />
             {activeVersion ? "Activate & replace" : "Activate version"}
-          </button>
+          </Button>
         )}
       </div>
 

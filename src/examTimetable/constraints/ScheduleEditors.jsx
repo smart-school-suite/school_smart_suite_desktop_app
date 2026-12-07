@@ -1,18 +1,11 @@
 import { useDispatch } from "react-redux";
-import Switch from "../../components/input/Switch";
-import {
-  IconButton,
-  Note,
-  OptionTile,
-  Section,
-  Stats,
-  TextButton,
-} from "../../components/SemesterTimetable/ConstraintWizard/WizardPrimitives";
+import Switch from "../../components/FormComponents/InputComponents/Switch";
+import { Note, OptionTile, Section, Stats } from "../../components/SemesterTimetable/ConstraintWizard/WizardPrimitives";
 import { isRange, toMinutes } from "../../utils/examTimetable/buildRequest";
 import { makeExamConstraintEditor } from "./ExamConstraintWizard";
 import { EntitySelect, ExamDateSelect, formatExamDate, MinutesInput, SetupNotice, TimeRange } from "./fields";
 import { useKindState, useTimetableKind } from "../TimetableKindContext";
-
+import Button from "../../components/Buttons/Button";
 const useConstraint = (key) => useKindState((state) => state.constraints?.[key]);
 
 /* -------------------------------------------------------------------------- */
@@ -71,12 +64,13 @@ function OperationalPeriodConfigure({ setup }) {
         label="Different hours on some dates"
         hint="For example a half day."
         action={
-          <TextButton
+          <Button
+            variant="link"
             icon="lucide:plus"
             onClick={() => patch({ date_exceptions: [...exceptions, { date: null, start_time: op.start_time, end_time: op.end_time }] })}
           >
             Add date
-          </TextButton>
+          </Button>
         }
       >
         {exceptions.length === 0 ? (
@@ -94,11 +88,14 @@ function OperationalPeriodConfigure({ setup }) {
                     exclude={exceptions.map((item) => item.date)}
                     onChange={(date) => update({ date })}
                   />
-                  <IconButton
+                  <Button
+                    variant="ghost"
+                    size="sm"
+                    danger
                     icon="lucide:trash-2"
-                    label="Remove"
-                    tone="danger"
                     onClick={() => patch({ date_exceptions: exceptions.filter((_, i) => i !== index) })}
+                    aria-label="Remove"
+                    title="Remove"
                   />
                 </div>
                 <TimeRange
@@ -181,12 +178,13 @@ function SessionDurationConfigure({ setup }) {
         label="Courses with a different length"
         hint="For example a practical exam."
         action={
-          <TextButton
+          <Button
+            variant="link"
             icon="lucide:plus"
             onClick={() => patch({ course_exceptions: [...exceptions, { course_id: null, duration: duration.duration }] })}
           >
             Add course
-          </TextButton>
+          </Button>
         }
       >
         <SetupNotice {...setup} />
@@ -208,11 +206,14 @@ function SessionDurationConfigure({ setup }) {
               <div style={{ width: "8rem", flexShrink: 0 }} title={`Length of ${courseName(exception.course_id)} in minutes`}>
                 <MinutesInput value={exception.duration} onChange={(value) => update({ duration: value })} />
               </div>
-              <IconButton
+              <Button
+                variant="ghost"
+                size="sm"
+                danger
                 icon="lucide:trash-2"
-                label="Remove"
-                tone="danger"
                 onClick={() => patch({ course_exceptions: exceptions.filter((_, i) => i !== index) })}
+                aria-label="Remove"
+                title="Remove"
               />
             </div>
           );
@@ -249,9 +250,23 @@ export const SessionDurationEditor = makeExamConstraintEditor({
 function Stepper({ value, onChange, min = 0, max = 10, label }) {
   return (
     <div className="d-flex flex-row align-items-center gap-2">
-      <IconButton icon="lucide:minus" label={`Fewer ${label}`} onClick={() => onChange(Math.max(min, Number(value) - 1))} />
+      <Button
+        variant="ghost"
+        size="sm"
+        icon="lucide:minus"
+        onClick={() => onChange(Math.max(min, Number(value) - 1))}
+        aria-label={`Fewer ${label}`}
+        title={`Fewer ${label}`}
+      />
       <span className="fw-semibold tabular-nums" style={{ minWidth: "1.5rem", textAlign: "center" }}>{value}</span>
-      <IconButton icon="lucide:plus" label={`More ${label}`} onClick={() => onChange(Math.min(max, Number(value) + 1))} />
+      <Button
+        variant="ghost"
+        size="sm"
+        icon="lucide:plus"
+        onClick={() => onChange(Math.min(max, Number(value) + 1))}
+        aria-label={`More ${label}`}
+        title={`More ${label}`}
+      />
     </div>
   );
 }
@@ -293,14 +308,15 @@ function DailyLoadConfigure({ setup }) {
           <Section
             label="Different limits on some dates"
             action={
-              <TextButton
+              <Button
+                variant="link"
                 icon="lucide:plus"
                 onClick={() =>
                   patch({ date_exceptions: [...exceptions, { date: null, max_sessions: load.max_sessions, min_sessions: 0 }] })
                 }
               >
                 Add date
-              </TextButton>
+              </Button>
             }
           >
             {exceptions.map((exception, index) => {
@@ -311,7 +327,15 @@ function DailyLoadConfigure({ setup }) {
                   <ExamDateSelect value={exception.date} dates={setup.dates} exclude={exceptions.map((item) => item.date)} onChange={(date) => update({ date })} />
                   <span className="text-iron-500 font-size-xs text-nowrap">at most</span>
                   <Stepper label="exams" value={exception.max_sessions} min={1} onChange={(value) => update({ max_sessions: value })} />
-                  <IconButton icon="lucide:trash-2" label="Remove" tone="danger" onClick={() => patch({ date_exceptions: exceptions.filter((_, i) => i !== index) })} />
+                  <Button
+                    variant="ghost"
+                    size="sm"
+                    danger
+                    icon="lucide:trash-2"
+                    onClick={() => patch({ date_exceptions: exceptions.filter((_, i) => i !== index) })}
+                    aria-label="Remove"
+                    title="Remove"
+                  />
                 </div>
               );
             })}

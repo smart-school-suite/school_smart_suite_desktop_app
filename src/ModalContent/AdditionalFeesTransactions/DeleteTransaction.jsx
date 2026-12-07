@@ -1,7 +1,7 @@
-import { SingleSpinner } from "../../components/Spinners/Spinners";
 import { useDeleteAdditionalFeeTransaction } from "../../hooks/additionalFee/useDeleteAdditionalFeeTransaction";
 import FormErrorBanner from "../../components/errors/FormErrorBanner";
 import { useFormError } from "../../hooks/form/useFormError";
+import Button from "../../components/Buttons/Button";
 function DeleteTransaction({ rowData, handleClose }) {
   const { id:transactionId } = rowData;
   const { mutate:deleteTransaction, isPending } = useDeleteAdditionalFeeTransaction(handleClose)
@@ -26,21 +26,22 @@ function DeleteTransaction({ rowData, handleClose }) {
             className="mb-2"
           />
           <div className="mt-4 d-flex justify-content-end gap-2">
-            <button
-              className="border-none px-3 py-2 text-primary rounded-3 font-size-sm w-50"
+            <Button
+              variant="soft"
+              className="w-50"
               onClick={() => {
                 handleClose();
               }}
             >
               Cancel
-            </button>
-            <button
-              className="border-none px-3 py-2 rounded-3 font-size-sm primary-background text-white w-50"
+            </Button>
+            <Button
+              className="w-50"
               onClick={handleDeleteTuitionFeeTransaction}
-              disabled={isPending}
+              loading={isPending}
             >
-              { isPending ? <SingleSpinner /> : "Yes, Delete" }
-            </button>
+              Yes, Delete
+            </Button>
           </div>
         </div>
     </>

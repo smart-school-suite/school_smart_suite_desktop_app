@@ -4,10 +4,9 @@ import { useNavigate } from "react-router-dom";
 import { emailValidationSchema } from "../../utils/validation";
 import { TextInput } from "../../components/FormComponents/InputComponents";
 import AuthHero from "../../components/Hero/AuthHero";
-import { SingleSpinner } from "../../components/Spinners/Spinners";
 import { useAuth } from "../../context/authContext";
 import { allFieldsValid } from "../../utils/functions";
-
+import Button from "../../components/Buttons/Button";
 function ResetPassword() {
   const { handlePasswordReset, loading = {}, authError = {} } = useAuth() || {};
   const navigate = useNavigate();
@@ -127,13 +126,15 @@ function ResetPassword() {
               />
             </div>
 
-            <button
-              className="w-100 mt-2 border-none fw-light text-white rounded-3 p-2 primary-background font-size-sm"
+            <Button
+              block
+              className="mt-2 fw-light"
               type="submit"
               disabled={Boolean(loading?.passwordReset)}
+              loading={loading?.passwordReset}
             >
-              {loading?.passwordReset ? <SingleSpinner /> : "Send Code"}
-            </button>
+              Send Code
+            </Button>
           </form>
         </div>
 

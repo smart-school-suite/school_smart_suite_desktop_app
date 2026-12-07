@@ -10,7 +10,6 @@ import {
   TextInput,
 } from "../../components/FormComponents/InputComponents";
 import RectangleSkeleton from "../../components/SkeletonPageLoader/RectangularSkeleton";
-import { SingleSpinner } from "../../components/Spinners/Spinners";
 import { useGetDepartmentDetails } from "../../hooks/department/useGetDepartmentDetails";
 import { useUpdateDepartment } from "../../hooks/department/useUpdateDepartment";
 import { useFormError } from "../../hooks/form/useFormError";
@@ -19,6 +18,7 @@ import {
   optionalValidateObject,
 } from "../../utils/functions";
 import { RichTextEditor } from "../../components/FormComponents/RichTextEditor/RichTextEditor";
+import Button from "../../components/Buttons/Button";
 function UpdateDepartment({ handleClose, drawerData }) {
   const { mutate: updateDepartment, isPending } =
     useUpdateDepartment(handleClose);
@@ -171,19 +171,10 @@ function UpdateDepartment({ handleClose, drawerData }) {
                   thickness={0.5}
                 />
                 <div className="d-flex flex-row align-items-center justify-content-between p-2">
-                  <button
-                    className="border-none bg-none"
-                    onClick={() => handleClose()}
-                  >
+                  <Button variant="ghost" onClick={() => handleClose()}>
                     Cancel
-                  </button>
-                  <button
-                    className="border-none rounded-3 primary-background text-white font-size-sm px-3 py-2"
-                    onClick={() => handleDepartmentUpdate()}
-                    disabled={isPending}
-                  >
-                    {isPending ? <SingleSpinner /> : "Update Department"}
-                  </button>
+                  </Button>
+                  <Button onClick={() => handleDepartmentUpdate()} loading={isPending}>Update Department</Button>
                 </div>
               </div>
             </div>

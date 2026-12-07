@@ -3,11 +3,10 @@ import { useState } from "react";
 import { textareaSchema } from "../../utils/validation";
 import HorizontalDashedLine from "../../components/DashedLine/HorizonetalDashedLine";
 import { TextAreaInput } from "../../components/FormComponents/InputComponents";
-import { SingleSpinner } from "../../components/Spinners/Spinners";
 import { useApproveContinuation } from "../../hooks/graduationRecord/useApproveContinuation";
 import FormErrorBanner from "../../components/errors/FormErrorBanner";
 import { useFormError } from "../../hooks/form/useFormError";
-
+import Button from "../../components/Buttons/Button";
 function ApproveContinuation({ drawerData = {}, handleClose = () => {} }) {
   const { mutate: approveContinuation, isPending = false } =
     useApproveContinuation(handleClose) || {};
@@ -182,22 +181,10 @@ function ApproveContinuation({ drawerData = {}, handleClose = () => {} }) {
         <div className="d-flex flex-column w-100">
           <HorizontalDashedLine dashed={false} color="#ccc" thickness={0.5} />
           <div className="d-flex flex-row align-items-center justify-content-between py-2 px-2">
-            <button
-              type="button"
-              className="border-none bg-none cursor-pointer"
-              onClick={() => handleClose?.()}
-              disabled={isPending}
-            >
+            <Button variant="ghost" onClick={() => handleClose?.()} disabled={isPending}>
               Close
-            </button>
-            <button
-              type="button"
-              disabled={isPending}
-              className="border-none rounded-3 primary-background text-white font-size-sm px-3 py-2 cursor-pointer"
-              onClick={handleApproveContinuation}
-            >
-              {isPending ? <SingleSpinner /> : "Approve Continuation"}
-            </button>
+            </Button>
+            <Button onClick={handleApproveContinuation} loading={isPending}>Approve Continuation</Button>
           </div>
         </div>
       </div>

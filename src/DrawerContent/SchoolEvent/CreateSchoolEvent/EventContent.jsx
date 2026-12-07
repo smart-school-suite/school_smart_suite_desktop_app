@@ -28,7 +28,7 @@ import {
   EventWizardHeader,
 } from "../../../ModalContent/Events/CreateEvent";
 import { RichTextEditor } from "../../../components/FormComponents/RichTextEditor/RichTextEditor";
-
+import Button from "../../../components/Buttons/Button";
 export const MAX_EVENT_IMAGES = 5;
 export const MAX_EVENT_IMAGE_SIZE = 2 * 1024 * 1024;
 const EVENT_IMAGE_TYPES = ["image/jpeg", "image/png", "image/webp"];
@@ -358,12 +358,9 @@ function EventContent({
               images={images}
               imageOrder={imageOrder}
             />
-            <button
-              className="border-none rounded-3 primary-background text-white font-size-sm px-3 py-2"
-              onClick={() => handleNext()}
-            >
+            <Button onClick={() => handleNext()}>
               Next
-            </button>
+            </Button>
           </div>
         </div>
       </div>

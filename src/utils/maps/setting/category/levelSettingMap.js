@@ -1,5 +1,5 @@
 import { createElement } from "react";
-import Switch from "../../../../components/input/Switch";
+import Switch from "../../../../components/FormComponents/InputComponents/Switch";
 import RegistrationFeeLevelSetting from "../../../../DrawerContent/Setting/Level/RegistrationFeeLevelSetting";
 import TuitionFeeLevelSetting from "../../../../DrawerContent/Setting/Level/TuitionFeeLevelSetting";
 import LevelStartSetting from "../../../../ModalContent/Setting/Level/LevelStartSetting";

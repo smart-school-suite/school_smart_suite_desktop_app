@@ -1,7 +1,7 @@
 import { RotateCcw, X } from "lucide-react";
-import EmptyState, { EmptyStateButton } from "./EmptyState";
+import EmptyState from "./EmptyState";
 import { parseServerError } from "../../utils/functions";
-
+import Button from "../Buttons/Button";
 /**
  * A request that failed to load, inside a dialog or drawer: the server's
  * title and description (or a connection message), with Try again and Close.
@@ -29,14 +29,14 @@ export default function QueryErrorState({
     onRetry || onClose ? (
       <div className="d-flex flex-row gap-2 justify-content-center">
         {onRetry && (
-          <EmptyStateButton icon={RotateCcw} onClick={() => !isRetrying && onRetry()}>
+          <Button icon={RotateCcw} onClick={() => !isRetrying && onRetry()}>
             {isRetrying ? "Retrying…" : "Try again"}
-          </EmptyStateButton>
+          </Button>
         )}
         {onClose && (
-          <EmptyStateButton variant="secondary" icon={X} onClick={onClose}>
+          <Button variant="secondary" icon={X} onClick={onClose}>
             Close
-          </EmptyStateButton>
+          </Button>
         )}
       </div>
     ) : null;

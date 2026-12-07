@@ -42,6 +42,7 @@ import { studentColDefs } from "../../utils/table/colDefs/student/studentColDefs
 import TableToolbar from "../../components/TableFilters/TableToolbar";
 import { TableFilterLayout } from "../../components/TableFilters/TableFilterPanel";
 import { useTableFilters } from "../../components/TableFilters/useTableFilters";
+import Button from "../../components/Buttons/Button";
 function StudentDropOuts() {
   const { data: students, isLoading, error } = useGetDropdoutStudents();
   const tableRef = useRef();
@@ -140,13 +141,10 @@ function StudentDropOuts() {
                       module: { name: "Student" },
                       importModuleColDefs: studentColDefs,
                     }}
-                    classname={
-                      "border-none border rounded-3 font-size-sm p-2 d-flex flex-row align-items-center gap-2 white-bg"
-                    }
-                    style={{ height: 36 }}
                   >
-                    <span style={{ lineHeight: "16px" }}>Import</span>
-                    <ArrowDown size={16} />
+                    <Button variant="secondary" iconRight={ArrowDown}>
+                      Import
+                    </Button>
                   </ModalButton>
                 </div>
               </div>

@@ -5,6 +5,7 @@ import { NotFoundError } from "../../components/errors/Error";
 import { useGetSpecialtyDetails } from "../../hooks/specialty/useGetSpecialtyDetail";
 import { formatDate, formatNumber } from "../../utils/functions";
 import RichTextContent from "../../components/TextComponents/RichTextContent";
+import Button from "../../components/Buttons/Button";
 function SpecialtyDetails({ handleClose, drawerData }) {
   const currency = useSelector((state) => state.auth.user);
   const specialtyId = drawerData.id;
@@ -149,12 +150,9 @@ function SpecialtyDetails({ handleClose, drawerData }) {
                   thickness={0.5}
                 />
                 <div className="d-flex flex-row align-items-center justify-content-between py-3 px-2">
-                  <button
-                    className="border-none bg-none"
-                    onClick={() => handleClose()}
-                  >
+                  <Button variant="ghost" onClick={() => handleClose()}>
                     Cancel
-                  </button>
+                  </Button>
                 </div>
               </div>
             </div>

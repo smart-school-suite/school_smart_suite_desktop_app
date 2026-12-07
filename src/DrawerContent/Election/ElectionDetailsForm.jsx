@@ -6,7 +6,7 @@ import {
   NumberInput,
   TextInput,
 } from "../../components/FormComponents/InputComponents";
-import Switch from "../../components/input/Switch";
+import Switch from "../../components/FormComponents/InputComponents/Switch";
 import { useGetAllSystemAcademicYear } from "../../hooks/academicYear/useGetAllSystemAcademicYear";
 import { useGetActiveElectionTypes } from "../../hooks/electionType/useGetActiveElectionTypes";
 import { RichTextEditor } from "../../components/FormComponents/RichTextEditor/RichTextEditor";

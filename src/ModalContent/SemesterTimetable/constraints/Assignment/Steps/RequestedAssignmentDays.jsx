@@ -6,6 +6,7 @@ import {
   addRequestedAssignmentDays,
   removeRequestedAssignmentDays,
 } from "../../../../../Slices/SemesterTimetable/semesterTimetableSlice";
+import Button from "../../../../../components/Buttons/Button";
 function RequestedAssignmentDays({
   handleClose,
   nextStep,
@@ -69,8 +70,9 @@ function RequestedAssignmentDays({
               >
                 {rADays.map((day, index) => (
                   <Fragment key={index}>
-                    <button
-                      className="font-size-sm border px-2 py-1 rounded-pill bg-transparent d-flex flex-row gap-2"
+                    <Button shape="pill"
+                      variant="secondary"
+                      size="sm"
                       onClick={() => {
                         dispatch(
                           removeRequestedAssignmentDays({
@@ -81,7 +83,7 @@ function RequestedAssignmentDays({
                     >
                       <span className="text-capitalize">{day}</span>
                       <Icon icon="iconoir:cancel" width={20} height={20} />
-                    </button>
+                    </Button>
                   </Fragment>
                 ))}
               </div>
@@ -99,8 +101,9 @@ function RequestedAssignmentDays({
                     .map((items, index) => {
                       return (
                         <Fragment key={index}>
-                          <button
-                            className="font-size-sm border px-4 py-2 rounded-pill bg-transparent text-capitalize"
+                          <Button shape="pill"
+                            variant="secondary"
+                            className="text-capitalize"
                             onClick={() => {
                               dispatch(
                                 addRequestedAssignmentDays({
@@ -110,7 +113,7 @@ function RequestedAssignmentDays({
                             }}
                           >
                             {items}
-                          </button>
+                          </Button>
                         </Fragment>
                       );
                     })
@@ -119,8 +122,9 @@ function RequestedAssignmentDays({
                     .map((items, index) => {
                       return (
                         <Fragment key={index}>
-                          <button
-                            className="font-size-sm border px-4 py-2 rounded-pill bg-transparent text-capitalize"
+                          <Button shape="pill"
+                            variant="secondary"
+                            className="text-capitalize"
                             onClick={() => {
                               dispatch(
                                 addRequestedAssignmentDays({
@@ -130,7 +134,7 @@ function RequestedAssignmentDays({
                             }}
                           >
                             {items.label}
-                          </button>
+                          </Button>
                         </Fragment>
                       );
                     })}
@@ -139,23 +143,17 @@ function RequestedAssignmentDays({
         </div>
         <div className="w-100 d-flex flex-row align-items-center justify-content-between">
           <div className="d-flex flex-column gap-1">
-            <button
-              className="font-size-sm d-flex flex-row border-none gap-2 bg-transparent px-0"
-              onClick={previousStep}
-            >
+            <Button variant="ghost" onClick={previousStep}>
               <span>
                 <Icon icon="material-symbols:arrow-back-rounded" />
               </span>
               <span>Back</span>
-            </button>
+            </Button>
           </div>
           <div>
-            <button
-              className="font-size-sm p-2 rounded-2 border-none primary-background text-white px-3"
-              onClick={nextStep}
-            >
+            <Button onClick={nextStep}>
               Next Step
-            </button>
+            </Button>
           </div>
         </div>
       </div>

@@ -1,4 +1,3 @@
-import { X } from "lucide-react";
 import { useSelector } from "react-redux";
 import EmptyState from "../../components/errors/EmptyState";
 import RectangleSkeleton from "../../components/SkeletonPageLoader/RectangularSkeleton";
@@ -9,7 +8,7 @@ import {
   totalPercentage,
 } from "../../utils/feeSchedule/scheduleRules";
 import { formatNumber } from "../../utils/functions";
-
+import { CloseButton } from "../../components/Buttons/Button";
 /** Read-only view of a payment schedule: each installment's due date, share and amount. */
 function FeeScheduleSlots({ handleClose, rowData: schedule }) {
   const currency =
@@ -26,20 +25,7 @@ function FeeScheduleSlots({ handleClose, rowData: schedule }) {
     <div className="w-100 font-size-sm">
       <div className="border-bottom rounded-top-4 p-2 bg-iron-50 d-flex flex-row align-items-center justify-content-between">
         <span className="fw-semibold">Payment Schedule</span>
-        <button
-          type="button"
-          className="bg-white border rounded-circle"
-          onClick={handleClose}
-          aria-label="Close"
-          style={{
-            width: "2rem",
-            height: "2rem",
-            display: "grid",
-            placeItems: "center",
-          }}
-        >
-          <X size={16} />
-        </button>
+        <CloseButton onClick={handleClose} />
       </div>
 
       <div className="d-flex flex-column gap-3 p-3">

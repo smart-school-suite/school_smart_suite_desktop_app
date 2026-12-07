@@ -1,4 +1,4 @@
-import EmptyState, { EmptyStateButton } from "../../components/errors/EmptyState";
+import EmptyState from "../../components/errors/EmptyState";
 import { serverErrorCopy } from "../../utils/election/electionDisplay";
 import {
   CircleCheck,
@@ -35,10 +35,10 @@ import BulkDeleteElectionRole from "../../ModalContent/ElectionRoles/BulkDeleteE
 import DeactivateRole from "../../ModalContent/ElectionRoles/DeactivateRole";
 import DeleteElectionRole from "../../ModalContent/ElectionRoles/DeleteElectionRole";
 import { electionRoleColDefs } from "../../utils/table/colDefs/election/electionRoleColDefs";
-
 import TableToolbar from "../../components/TableFilters/TableToolbar";
 import { TableFilterLayout } from "../../components/TableFilters/TableFilterPanel";
 import { useTableFilters } from "../../components/TableFilters/useTableFilters";
+import Button from "../../components/Buttons/Button";
 function ElectionRoles() {
   const { data: electionRoles, isLoading, error } = useGetElectionRoles();
   const dispatch = useDispatch();
@@ -101,7 +101,7 @@ function ElectionRoles() {
               description="Positions are what people stand for, such as President or Secretary. Each belongs to an election type and has its own seats and office term."
               actions={
                 <DrawerTrigger title="Create Position" placement="right" drawerChildren={CreateElectionRole}>
-                  <EmptyStateButton icon={Plus}>Create Position</EmptyStateButton>
+                  <Button icon={Plus}>Create Position</Button>
                 </DrawerTrigger>
               }
             />
@@ -115,13 +115,9 @@ function ElectionRoles() {
                   onReset={handleResetSelections}
                   actions={
                     <DrawerTrigger title="Create Position" placement="right" drawerChildren={CreateElectionRole}>
-                      <button
-                        type="button"
-                        className="border-none rounded-3 font-size-sm px-3 primary-background text-white text-nowrap"
-                        style={{ padding: "0.38rem" }}
-                      >
+                      <Button className="text-nowrap">
                         Create Position
-                      </button>
+                      </Button>
                     </DrawerTrigger>
                   }
                 />

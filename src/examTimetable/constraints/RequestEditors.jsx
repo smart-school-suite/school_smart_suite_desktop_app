@@ -1,17 +1,10 @@
-import { Icon } from "@iconify/react";
 import { useDispatch } from "react-redux";
-import {
-  EmptyState,
-  IconButton,
-  Note,
-  Section,
-  TextButton,
-} from "../../components/SemesterTimetable/ConstraintWizard/WizardPrimitives";
+import { EmptyState, Note, Section } from "../../components/SemesterTimetable/ConstraintWizard/WizardPrimitives";
 import { fromMinutes, toMinutes } from "../../utils/examTimetable/buildRequest";
 import { makeExamConstraintEditor } from "./ExamConstraintWizard";
 import { EntitySelect, ExamDateSelect, formatExamDate, MultiPicker, SetupNotice, TimeInput, TimeRange, useExamSetup } from "./fields";
 import { useKindState, useTimetableKind } from "../TimetableKindContext";
-
+import Button from "../../components/Buttons/Button";
 /** Exam length of a course from the session duration constraint. */
 const courseDuration = (constraints, courseId) => {
   const duration = constraints.session_duration;
@@ -63,9 +56,9 @@ function makeRequestEditor(config) {
         <Section
           label={config.listLabel}
           action={
-            <TextButton icon="lucide:plus" onClick={addRow}>
+            <Button variant="link" icon="lucide:plus" onClick={addRow}>
               Add request
-            </TextButton>
+            </Button>
           }
         >
           {rows.length === 0 ? (
@@ -92,7 +85,15 @@ function makeRequestEditor(config) {
                         update(row.id, patch);
                       }}
                     />
-                    <IconButton icon="lucide:trash-2" label="Remove request" tone="danger" onClick={() => dispatch(kind.actions.removeRequest({ key: config.key, id: row.id }))} />
+                    <Button
+                      variant="ghost"
+                      size="sm"
+                      danger
+                      icon="lucide:trash-2"
+                      onClick={() => dispatch(kind.actions.removeRequest({ key: config.key, id: row.id }))}
+                      aria-label="Remove request"
+                      title="Remove request"
+                    />
                   </div>
                   <ExamDateSelect value={row.date} dates={setup.dates} onChange={(date) => update(row.id, { date })} />
                   {isCourse ? (

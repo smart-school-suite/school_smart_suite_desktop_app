@@ -1,5 +1,6 @@
 import { Check } from "lucide-react";
-import { useMemo, useState } from "react";
+import { useClientSearch } from "../../hooks/common/useClientSearch";
+import SearchInput from "../FormComponents/InputComponents/SearchInput";
 import { operatorFor } from "./filterEngine";
 
 /**
@@ -65,14 +66,8 @@ function ConditionValueInput({ column, match, value, onChange, autoFocus }) {
 }
 
 function MultiValuePicker({ options, value, onChange }) {
-  const [query, setQuery] = useState("");
-  const visible = useMemo(
-    () =>
-      options.filter((option) =>
-        option.toLowerCase().includes(query.trim().toLowerCase()),
-      ),
-    [options, query],
-  );
+  const optionSearch = useClientSearch(options);
+  const visible = optionSearch.results;
 
   if (!options.length) {
     return <p className="tf-muted mb-0">No values to choose from.</p>;
@@ -88,12 +83,12 @@ function MultiValuePicker({ options, value, onChange }) {
   return (
     <div className="tf-multi">
       {options.length > 8 && (
-        <input
-          type="search"
-          className="form-control form-control-sm"
+        <SearchInput
+          size="sm"
           placeholder="Find a value"
-          value={query}
-          onChange={(event) => setQuery(event.target.value)}
+          value={optionSearch.query}
+          onChange={optionSearch.setQuery}
+          enableShortcut={false}
         />
       )}
       <ul className="tf-multi__list" role="listbox" aria-multiselectable="true">

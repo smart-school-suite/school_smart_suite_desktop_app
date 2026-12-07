@@ -8,7 +8,7 @@ import {
 } from "../../../../../../Slices/SemesterTimetable/semesterTimetableSlice";
 import VerticalDashedLine from "../../../../../../components/DashedLine/VerticalDashedLine";
 import { parse, format, differenceInMinutes } from "date-fns";
-
+import Button from "../../../../../../components/Buttons/Button";
 function NoBreakDayStep({
   handleClose,
   nextStep,
@@ -114,8 +114,9 @@ function NoBreakDayStep({
               >
                 {noBpDays.map((day, index) => (
                   <Fragment key={index}>
-                    <button
-                      className="font-size-sm border px-2 py-1 rounded-pill bg-transparent d-flex flex-row align-items-center gap-2"
+                    <Button shape="pill"
+                      variant="secondary"
+                      size="sm"
                       onClick={() => {
                         dispatch(
                           removeNoBreakPeriodDays({
@@ -126,7 +127,7 @@ function NoBreakDayStep({
                     >
                       <span className="text-capitalize">{day}</span>
                       <Icon icon="iconoir:cancel" width={18} height={18} />
-                    </button>
+                    </Button>
                   </Fragment>
                 ))}
               </div>
@@ -147,8 +148,9 @@ function NoBreakDayStep({
                     .map((items, index) => {
                       return (
                         <Fragment key={index}>
-                          <button
-                            className="font-size-sm border px-4 py-2 rounded-pill bg-transparent text-capitalize"
+                          <Button shape="pill"
+                            variant="secondary"
+                            className="text-capitalize"
                             onClick={() => {
                               dispatch(
                                 addNoBreakPeriodDays({
@@ -158,7 +160,7 @@ function NoBreakDayStep({
                             }}
                           >
                             {items}
-                          </button>
+                          </Button>
                         </Fragment>
                       );
                     })
@@ -167,8 +169,9 @@ function NoBreakDayStep({
                     .map((items, index) => {
                       return (
                         <Fragment key={index}>
-                          <button
-                            className="font-size-sm border px-4 py-2 rounded-pill bg-transparent text-capitalize"
+                          <Button shape="pill"
+                            variant="secondary"
+                            className="text-capitalize"
                             onClick={() => {
                               dispatch(
                                 addNoBreakPeriodDays({
@@ -178,7 +181,7 @@ function NoBreakDayStep({
                             }}
                           >
                             {items.label}
-                          </button>
+                          </Button>
                         </Fragment>
                       );
                     })}
@@ -187,23 +190,17 @@ function NoBreakDayStep({
         </div>
         <div className="w-100 d-flex flex-row align-items-center justify-content-between mt-2">
           <div className="d-flex flex-column gap-1">
-            <button
-              className="font-size-sm d-flex flex-row border-none gap-2 bg-transparent px-0"
-              onClick={previousStep}
-            >
+            <Button variant="ghost" onClick={previousStep}>
               <span>
                 <Icon icon="material-symbols:arrow-back-rounded" />
               </span>
               <span>Back</span>
-            </button>
+            </Button>
           </div>
           <div>
-            <button
-              className="font-size-sm p-2 rounded-2 border-none primary-background text-white px-3"
-              onClick={nextStep}
-            >
+            <Button onClick={nextStep}>
               Next Step
-            </button>
+            </Button>
           </div>
         </div>
       </div>

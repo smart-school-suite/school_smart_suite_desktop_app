@@ -25,6 +25,7 @@ import { hallSpecialtyColDefs } from "../../utils/table/colDefs/hall/hallSpecial
 import TableToolbar from "../../components/TableFilters/TableToolbar";
 import { TableFilterLayout } from "../../components/TableFilters/TableFilterPanel";
 import { useTableFilters } from "../../components/TableFilters/useTableFilters";
+import Button from "../../components/Buttons/Button";
 function SpecialtyHall() {
   const { data: specialties, isLoading, error } = useGetSpecialties();
   const dispatch = useDispatch();
@@ -90,9 +91,9 @@ function SpecialtyHall() {
                   placement="right"
                   drawerChildren={CreateSpecialty}
                 >
-                  <button className="border-none border rounded-3 font-size-sm px-3 py-2 primary-background text-white text-capitalize">
+                  <Button className="text-capitalize">
                     <span>Create Specialty</span>
-                  </button>
+                  </Button>
                 </DrawerTrigger>
               </div>
             </div>
@@ -121,9 +122,9 @@ function SpecialtyHall() {
                   placement="right"
                   drawerChildren={CreateSpecialty}
                 >
-                  <button className="border-none border rounded-3 font-size-sm px-3 py-2 primary-background text-white text-capitalize">
+                  <Button className="text-capitalize">
                     <span>Create Specialty</span>
-                  </button>
+                  </Button>
                 </DrawerTrigger>
               </div>
             </div>

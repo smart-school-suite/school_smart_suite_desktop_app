@@ -1,3 +1,4 @@
+import Button from "../../components/Buttons/Button";
 function UserPermissions({ handleClose }) {
   const schoolAdminId = useSelector((state) => state.auth.user.id);
   const {
@@ -36,12 +37,9 @@ function UserPermissions({ handleClose }) {
         ))}
       </div>
       <div className="mt-4 d-flex justify-content-end gap-2 w-100">
-        <button
-          className="border-none px-3 py-2 text-primary w-100 rounded-3 font-size-sm"
-          onClick={handleClose}
-        >
+        <Button variant="soft" block onClick={handleClose}>
           Close
-        </button>
+        </Button>
       </div>
     </>
   );

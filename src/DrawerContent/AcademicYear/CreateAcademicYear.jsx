@@ -17,17 +17,17 @@ import {
   SuggestionChip,
 } from "../../components/CreationFlow/CreationFlow";
 import HorizontalDashedLine from "../../components/DashedLine/HorizonetalDashedLine";
-import EmptyState, { EmptyStateButton } from "../../components/errors/EmptyState";
+import EmptyState from "../../components/errors/EmptyState";
 import FormErrorBanner from "../../components/errors/FormErrorBanner";
 import QueryErrorState from "../../components/errors/QueryErrorState";
 import { DateRangeInput } from "../../components/FormComponents/InputComponents";
-import SearchInput from "../../components/input/search";
+import SearchInput from "../../components/FormComponents/InputComponents/SearchInput";
 import { Badge, BADGE_VARIANT } from "../../components/Renderer/badges";
 import { useCreateSchoolAcademicYear } from "../../hooks/academicYear/useCreateSchoolAcademicYear";
 import { useGetSchoolAcademicYearCreationOptions } from "../../hooks/academicYear/useGetSchoolAcademicYearCreationOptions";
 import { useDebounce } from "../../hooks/common/useDebounce";
 import { useFormError } from "../../hooks/form/useFormError";
-
+import Button from "../../components/Buttons/Button";
 const STEPS = ["Year & specialty", "Dates"];
 
 const SOURCE_LABEL = {
@@ -307,17 +307,17 @@ function CreateAcademicYear({ handleClose }) {
                       description={`Nothing matches "${debouncedQuery}".`}
                       height="30dvh"
                       mascotHeight="6rem"
-                      actions={<EmptyStateButton variant="secondary" icon={SearchX} onClick={() => setQuery("")}>Clear search</EmptyStateButton>}
+                      actions={<Button variant="secondary" icon={SearchX} onClick={() => setQuery("")}>Clear search</Button>}
                     />
                   )}
-                  <button
-                    type="button"
-                    className="step-back-btn d-inline-flex align-items-center gap-1 align-self-start border-0 bg-transparent p-0 font-size-xs"
+                  <Button
+                    variant="link"
+                    className="align-self-start"
                     onClick={() => goTo("/specialties")}
                   >
                     <Plus size={13} strokeWidth={1.75} />
                     Can't find it? Create a specialty
-                  </button>
+                  </Button>
                 </>
               ) : (
                 <EmptyState
@@ -326,7 +326,7 @@ function CreateAcademicYear({ handleClose }) {
                   description="Academic years belong to a specialty."
                   height="40dvh"
                   mascotHeight="7rem"
-                  actions={<EmptyStateButton icon={Plus} onClick={() => goTo("/specialties")}>Create a specialty</EmptyStateButton>}
+                  actions={<Button icon={Plus} onClick={() => goTo("/specialties")}>Create a specialty</Button>}
                 />
               )}
             </div>

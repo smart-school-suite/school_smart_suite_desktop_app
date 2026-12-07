@@ -14,7 +14,7 @@ import {
 } from "lucide-react";
 import HorizontalLine from "../../components/DashedLine/HorizontalLine";
 import { useNavigate } from "react-router-dom";
-import EmptyState, { EmptyStateButton } from "../../components/errors/EmptyState";
+import EmptyState from "../../components/errors/EmptyState";
 import QueryErrorState from "../../components/errors/QueryErrorState";
 import { isEmptyListError } from "../../utils/query/emptyList";
 import CustomModal from "../../components/Modals/Modal";
@@ -33,6 +33,7 @@ import { registrationFeeColDefs } from "../../utils/table/colDefs/finance/regist
 import TableToolbar from "../../components/TableFilters/TableToolbar";
 import { TableFilterLayout } from "../../components/TableFilters/TableFilterPanel";
 import { useTableFilters } from "../../components/TableFilters/useTableFilters";
+import Button from "../../components/Buttons/Button";
 function RegistrationFees() {
   const { data: registrationFees, isLoading, error, refetch, isFetching } = useGetRegistrationFees();
   const navigate = useNavigate();
@@ -91,7 +92,7 @@ function RegistrationFees() {
               height="100%"
               mascotHeight="6rem"
               actions={
-                <EmptyStateButton icon={Users} onClick={() => navigate("/students")}>Go to students</EmptyStateButton>
+                <Button icon={Users} onClick={() => navigate("/students")}>Go to students</Button>
               }
             />
           ) : (

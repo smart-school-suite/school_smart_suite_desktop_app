@@ -1,6 +1,6 @@
 import { Badge } from "@/components/Renderer/badges";
 import { motion } from "framer-motion";
-import { ArrowRight, BookOpenCheck, CalendarRange, CircleCheck, Dot, Lock, Sparkles, X } from "lucide-react";
+import { ArrowRight, BookOpenCheck, CalendarRange, CircleCheck, Dot, Lock, Sparkles } from "lucide-react";
 import { useState } from "react";
 import { useDispatch, useSelector } from "react-redux";
 import { useNavigate } from "react-router-dom";
@@ -10,7 +10,7 @@ import FormErrorBanner from "../../../components/errors/FormErrorBanner";
 import { resetCreateExamState, setCreateExamValue } from "../../../Slices/exam/examSlice";
 import { formatScheduleDate } from "../../../utils/feeSchedule/scheduleRules";
 import { IssueNote } from "./SelectSchoolSemester";
-
+import Button, { CloseButton } from "../../../components/Buttons/Button";
 const TYPE_LABEL = { ca: "Continuous Assessment", exam: "Semester Exam" };
 
 /** The semester chosen in step 1, as a header for the next steps. */
@@ -157,17 +157,13 @@ function SelectExamType({ handleClose, nextStep, previousStep, fullStep, current
     <>
       <div className="d-flex flex-row align-items-center justify-content-between border-bottom p-2 font-size-sm">
         <span className="fw-medium">Create Exam</span>
-        <button
-          className="bg-none border-none border rounded-circle"
+        <CloseButton
           aria-label="Close drawer"
           onClick={() => {
             dispatch(resetCreateExamState());
             handleClose();
           }}
-          style={{ width: "2rem", height: "2rem", display: "grid", placeItems: "center", cursor: "pointer" }}
-        >
-          <X size={16} />
-        </button>
+        />
       </div>
       <div className="drawer-content px-2 font-size-sm pt-2 pb-5">
         <FormErrorBanner error={stepError} onDismiss={() => setStepError(null)} />
@@ -206,17 +202,12 @@ function SelectExamType({ handleClose, nextStep, previousStep, fullStep, current
         <div className="d-flex flex-column w-100">
           <HorizontalDashedLine dashed={false} color="#ccc" thickness={0.5} />
           <div className="d-flex flex-row align-items-center justify-content-between p-2">
-            <button type="button" className="border-none bg-none p-2" onClick={previousStep}>
+            <Button variant="ghost" onClick={previousStep}>
               Back (select semester)
-            </button>
-            <button
-              type="button"
-              className={`primary-background text-white border-none px-3 py-2 rounded-3 ${!selectedId ? "opacity-50" : ""}`}
-              onClick={handleNext}
-              disabled={!selectedId}
-            >
+            </Button>
+            <Button onClick={handleNext} disabled={!selectedId}>
               Next
-            </button>
+            </Button>
           </div>
         </div>
       </div>

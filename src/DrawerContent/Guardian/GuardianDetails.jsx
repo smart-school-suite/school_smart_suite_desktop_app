@@ -1,4 +1,3 @@
-import { Icon } from "@iconify/react";
 import { useGetParentDetails } from "../../hooks/parent/useGetParentDetails";
 import RectangleSkeleton from "../../components/SkeletonPageLoader/RectangularSkeleton";
 import { NotFoundError } from "../../components/errors/Error";
@@ -6,6 +5,7 @@ import { format, parseISO } from "date-fns";
 import HorizontalDashedLine from "../../components/DashedLine/HorizonetalDashedLine";
 import { Dot } from "lucide-react";
 import { isLastElement } from "../../utils/functions";
+import Button from "../../components/Buttons/Button";
 function GuardianDetails({ handleClose, drawerData }) {
   const { id: parentId } = drawerData;
   const {
@@ -153,12 +153,9 @@ function GuardianDetails({ handleClose, drawerData }) {
         <div className="d-flex flex-column w-100">
           <HorizontalDashedLine dashed={false} color="#ccc" thickness={0.5} />
           <div className="d-flex flex-row p-2">
-            <button
-              className="border-none bg-none"
-              onClick={() => handleClose()}
-            >
+            <Button variant="ghost" onClick={() => handleClose()}>
               Cancel
-            </button>
+            </Button>
           </div>
         </div>
       </div>

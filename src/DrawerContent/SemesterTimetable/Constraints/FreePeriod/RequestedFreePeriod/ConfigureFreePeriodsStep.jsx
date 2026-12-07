@@ -2,20 +2,7 @@ import { useState } from "react";
 import { useDispatch, useSelector } from "react-redux";
 import { timeRangeSchema } from "../../../../../utils/validation";
 import { TimeRangeInput } from "../../../../../components/FormComponents/InputComponents";
-import {
-  EmptyState,
-  IconButton,
-  Note,
-  Section,
-  Stats,
-  TextButton,
-  TimeField,
-  TimeSpan,
-  WizardFooter,
-  WizardStep,
-  DayTabs,
-  TabPanel,
-} from "../../../../../components/SemesterTimetable/ConstraintWizard/WizardPrimitives";
+import { EmptyState, Note, Section, Stats, TimeField, TimeSpan, WizardFooter, WizardStep, DayTabs, TabPanel } from "../../../../../components/SemesterTimetable/ConstraintWizard/WizardPrimitives";
 import {
   addRequestedFreePeriodSlot,
   removeAllRequestedFreePeriodSlotsByDay,
@@ -33,6 +20,7 @@ import {
   dayShortLabel,
 } from "../../../../../utils/semesterTimetable/timeUtils";
 
+import Button from "../../../../../components/Buttons/Button";
 /** True when two complete slots on the same day overlap. */
 const hasOverlap = (slots) => {
   const ranges = slots
@@ -121,21 +109,23 @@ function ConfigureFreePeriodsStep({ nextStep, previousStep }) {
               action={
                 currentSlots.length > 0 && (
                   <>
-                    <TextButton
+                    <Button
+                      variant="ghost"
+                      size="sm"
                       icon="lucide:trash-2"
-                      tone="muted"
                       onClick={() =>
                         dispatch(removeAllRequestedFreePeriodSlotsByDay({ day }))
                       }
                     >
                       Clear day
-                    </TextButton>
-                    <TextButton
+                    </Button>
+                    <Button
+                      variant="link"
                       icon="lucide:plus"
                       onClick={() => dispatch(addRequestedFreePeriodSlot({ day }))}
                     >
                       Add free period
-                    </TextButton>
+                    </Button>
                   </>
                 )
               }
@@ -146,13 +136,12 @@ function ConfigureFreePeriodsStep({ nextStep, previousStep }) {
                   title={`No free periods on ${dayLabel(day)}`}
                   text="Add a time range that should stay free of classes."
                   action={
-                    <button
-                      type="button"
-                      className="cw-btn cw-btn--outline"
+                    <Button
+                      variant="secondary"
                       onClick={() => dispatch(addRequestedFreePeriodSlot({ day }))}
                     >
                       Add free period
-                    </button>
+                    </Button>
                   }
                 />
               ) : (
@@ -167,15 +156,18 @@ function ConfigureFreePeriodsStep({ nextStep, previousStep }) {
                           emptyLabel="Time not set"
                         />
                       </span>
-                      <IconButton
+                      <Button
+                        variant="ghost"
+                        size="sm"
+                        danger
                         icon="lucide:x"
-                        label="Remove free period"
-                        tone="danger"
                         onClick={() =>
                           dispatch(
                             removeRequestedFreePeriodSlot({ day, slotId: slot.id }),
                           )
                         }
+                        aria-label="Remove free period"
+                        title="Remove free period"
                       />
                     </div>
                     <TimeField>

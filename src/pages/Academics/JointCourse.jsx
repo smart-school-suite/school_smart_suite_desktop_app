@@ -41,6 +41,7 @@ import { Drawer } from "../../components/drawer/Drawer";
 import DrawerTrigger from "../../components/drawer/DrawerTrigger";
 import { useGetJointCourses } from "../../hooks/jointCourse/useGetJointCourse";
 import jointCourseColDefs from "../../utils/table/colDefs/course/jointCourseColDefs";
+import Button from "../../components/Buttons/Button";
 function JointCourse() {
   const tableWrapperRef = useRef(null);
   const { data: courses, isLoading, error } = useGetJointCourses();
@@ -104,9 +105,9 @@ function JointCourse() {
                   placement="right"
                   drawerChildren={CreateJointCourse}
                 >
-                  <button className="border-none border rounded-3 font-size-sm px-3 py-2 primary-background text-white text-capitalize">
+                  <Button className="text-capitalize">
                     <span>Create Joint Course</span>
-                  </button>
+                  </Button>
                 </DrawerTrigger>
               </div>
             </div>
@@ -135,9 +136,9 @@ function JointCourse() {
                   placement="right"
                   drawerChildren={CreateJointCourse}
                 >
-                  <button className="border-none border rounded-3 font-size-sm px-3 py-2 primary-background text-white text-capitalize">
+                  <Button className="text-capitalize">
                     <span>Create Joint Course</span>
-                  </button>
+                  </Button>
                 </DrawerTrigger>
               </div>
             </div>

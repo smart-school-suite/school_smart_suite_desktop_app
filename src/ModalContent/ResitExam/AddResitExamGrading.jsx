@@ -1,7 +1,5 @@
 import { useRef, useState } from "react";
-import Pageloaderspinner, {
-  SingleSpinner,
-} from "../../components/Spinners/Spinners";
+import Pageloaderspinner from "../../components/Spinners/Spinners";
 import { Icon } from "@iconify/react";
 import { useAddResitExamGrading } from "../../hooks/resitExam/useAddResitExamGrading";
 import CustomDropdown from "../../components/Dropdowns/Dropdowns";
@@ -11,6 +9,7 @@ import RectangleSkeleton from "../../components/SkeletonPageLoader/RectangularSk
 import { NotFoundError } from "../../components/errors/Error";
 import FormErrorBanner from "../../components/errors/FormErrorBanner";
 import { useFormError } from "../../hooks/form/useFormError";
+import Button from "../../components/Buttons/Button";
 function ResitExamGrading({ handleClose, rowData }) {
   const { formError, errorBannerRef, setClientError, handleServerError, clearFormError } =
     useFormError();
@@ -96,13 +95,7 @@ function ResitExamGrading({ handleClose, rowData }) {
         onDismiss={clearFormError}
         className="mb-2"
       />
-      <button
-        className=" w-100 p-2 font-size-sm px-3 primary-background border-none rounded-3 text-white"
-        onClick={handleSaveChanges}
-        disabled={isPending}
-      >
-        {isPending ? <SingleSpinner /> : "Save Changes"}
-      </button>
+      <Button block onClick={handleSaveChanges} loading={isPending}>Save Changes</Button>
     </>
   );
 }

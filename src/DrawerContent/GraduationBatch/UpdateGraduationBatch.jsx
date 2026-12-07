@@ -13,13 +13,12 @@ import {
    TextInput
 } from "../../components/FormComponents/InputComponents";
 import RectangleSkeleton from "../../components/SkeletonPageLoader/RectangularSkeleton";
-import { SingleSpinner } from "../../components/Spinners/Spinners";
 import { useGetGraduationBatchDetails } from "../../hooks/graduationBatch/useGetGraduationBatchDetails";
 import { useUpdateGraduationBatch } from "../../hooks/graduationBatch/useUpdateGraduationBatch";
 import FormErrorBanner from "../../components/errors/FormErrorBanner";
 import { useFormError } from "../../hooks/form/useFormError";
 import { RichTextEditor } from "../../components/FormComponents/RichTextEditor/RichTextEditor";
-
+import Button from "../../components/Buttons/Button";
 function UpdateGraduationBatch({ drawerData = {}, handleClose = () => {} }) {
   const batchId = drawerData?.id;
   const {
@@ -229,22 +228,10 @@ function UpdateGraduationBatch({ drawerData = {}, handleClose = () => {} }) {
         <div className="d-flex flex-column w-100">
           <HorizontalDashedLine dashed={false} color="#ccc" thickness={0.5} />
           <div className="d-flex flex-row align-items-center justify-content-between p-2">
-            <button
-              type="button"
-              className="border-none bg-none cursor-pointer"
-              onClick={() => handleClose?.()}
-              disabled={isPending}
-            >
+            <Button variant="ghost" onClick={() => handleClose?.()} disabled={isPending}>
               Close
-            </button>
-            <button
-              type="button"
-              className="border-none rounded-3 primary-background text-white font-size-sm px-3 py-2 cursor-pointer"
-              onClick={handleUpdateBatch}
-              disabled={isPending || isLoading}
-            >
-              {isPending ? <SingleSpinner /> : "Update Graduation Batch"}
-            </button>
+            </Button>
+            <Button onClick={handleUpdateBatch} disabled={isLoading} loading={isPending}>Update Graduation Batch</Button>
           </div>
         </div>
       </div>

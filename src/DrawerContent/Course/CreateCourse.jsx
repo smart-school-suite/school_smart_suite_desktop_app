@@ -16,18 +16,18 @@ import {
   FlowTip,
   matchesQuery,
 } from "../../components/CreationFlow/CreationFlow";
-import EmptyState, { EmptyStateButton } from "../../components/errors/EmptyState";
+import EmptyState from "../../components/errors/EmptyState";
 import FormErrorBanner from "../../components/errors/FormErrorBanner";
 import QueryErrorState from "../../components/errors/QueryErrorState";
 import { NumberInput, TextInput } from "../../components/FormComponents/InputComponents";
 import { RichTextEditor } from "../../components/FormComponents/RichTextEditor/RichTextEditor";
-import SearchInput from "../../components/input/search";
+import SearchInput from "../../components/FormComponents/InputComponents/SearchInput";
 import { useDebounce } from "../../hooks/common/useDebounce";
 import { useCreateCourse } from "../../hooks/course/useCreateCourse";
 import { useGetCourseCreationOptions } from "../../hooks/course/useGetCourseCreationOptions";
 import { useGetCourseTypes } from "../../hooks/course/useGetCourseTypes";
 import { useFormError } from "../../hooks/form/useFormError";
-
+import Button from "../../components/Buttons/Button";
 const STEPS = ["Specialty & semester", "Course"];
 const EMPTY_COURSE = { course_title: "", course_code: "", credit: "", description: "", types: [] };
 
@@ -360,17 +360,17 @@ function CreateCourse({ handleClose }) {
                     description={`Nothing matches "${debouncedQuery}".`}
                     height="30dvh"
                     mascotHeight="6rem"
-                    actions={<EmptyStateButton variant="secondary" icon={SearchX} onClick={() => setQuery("")}>Clear search</EmptyStateButton>}
+                    actions={<Button variant="secondary" icon={SearchX} onClick={() => setQuery("")}>Clear search</Button>}
                   />
                 )}
-                <button
-                  type="button"
-                  className="step-back-btn d-inline-flex align-items-center gap-1 align-self-start border-0 bg-transparent p-0 font-size-xs"
+                <Button
+                  variant="link"
+                  className="align-self-start"
                   onClick={() => goTo("/specialties")}
                 >
                   <Plus size={13} strokeWidth={1.75} />
                   Can't find it? Create a specialty
-                </button>
+                </Button>
               </div>
             ) : (
               <EmptyState
@@ -379,7 +379,7 @@ function CreateCourse({ handleClose }) {
                 description="Courses belong to a specialty."
                 height="40dvh"
                 mascotHeight="7rem"
-                actions={<EmptyStateButton icon={Plus} onClick={() => goTo("/specialties")}>Create a specialty</EmptyStateButton>}
+                actions={<Button icon={Plus} onClick={() => goTo("/specialties")}>Create a specialty</Button>}
               />
             )}
           </FlowStep>

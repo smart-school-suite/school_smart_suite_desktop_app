@@ -1,7 +1,5 @@
-import { CircleX } from "lucide-react";
 import FormErrorBanner from "../errors/FormErrorBanner";
-import { SingleSpinner } from "../Spinners/Spinners";
-
+import Button, { CloseButton } from "../Buttons/Button";
 /**
  * Dialog body for confirmations rendered inside ModalButton / CustomModal.
  *
@@ -31,16 +29,11 @@ export function DialogHeader({ icon: HeaderIcon, title, description, tone = "pri
           {description && <span className="font-size-xs text-iron-500 fw-light">{description}</span>}
         </div>
       </div>
-      <button
-        type="button"
+      <CloseButton
+        className="flex-shrink-0"
         onClick={() => onClose?.()}
         disabled={closeDisabled}
-        className="border-none border rounded-circle bg-transparent p-0 d-grid flex-shrink-0"
-        style={{ width: "2rem", height: "2rem", placeItems: "center", opacity: closeDisabled ? 0.6 : 1 }}
-        aria-label="Close"
-      >
-        <CircleX size={16} />
-      </button>
+      />
     </div>
   );
 }
@@ -62,7 +55,6 @@ export default function ConfirmDialog({
   errorRef,
   onDismissError,
 }) {
-  const confirmClass = tone === "danger" ? "bg-red-500 text-white" : "primary-background text-white";
   return (
     <div className="w-100 d-flex flex-column">
       <DialogHeader icon={HeaderIcon} title={title} tone={tone} onClose={onCancel} closeDisabled={cancelDisabled} />
@@ -72,24 +64,23 @@ export default function ConfirmDialog({
         {children}
       </div>
       <div className="border-top px-3 py-2 mt-2 d-flex flex-row align-items-center justify-content-end gap-2">
-        <button
-          type="button"
-          className="border-none px-3 py-2 border rounded-3 font-size-sm w-50 bg-none"
+        <Button
+          variant="secondary"
+          className="w-50"
           onClick={() => onCancel?.()}
           disabled={cancelDisabled}
-          style={{ opacity: cancelDisabled ? 0.6 : 1 }}
         >
           {cancelLabel}
-        </button>
-        <button
-          type="button"
-          className={`border-none px-3 py-2 rounded-3 font-size-sm w-50 ${confirmClass}`}
+        </Button>
+        <Button
+          className="w-50"
+          danger={tone === "danger"}
           onClick={() => onConfirm?.()}
-          disabled={isPending || confirmDisabled}
-          style={{ opacity: confirmDisabled ? 0.6 : 1 }}
+          disabled={confirmDisabled}
+          loading={isPending}
         >
-          {isPending ? <SingleSpinner /> : confirmLabel}
-        </button>
+          {confirmLabel}
+        </Button>
       </div>
     </div>
   );

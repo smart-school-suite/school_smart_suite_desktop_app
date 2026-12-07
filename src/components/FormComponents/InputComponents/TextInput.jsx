@@ -1,0 +1,112 @@
+import { forwardRef, useEffect, useImperativeHandle, useState } from "react";
+import { useSelector } from "react-redux";
+
+export const TextInput = forwardRef(
+  (
+    {
+      onChange,
+      onValidationChange,
+      value,
+      placeholder,
+      validationSchema,
+      className,
+      type = "text",
+    },
+    ref,
+  ) => {
+    const darkMode = useSelector((state) => state.theme.darkMode);
+    const [inputValue, setInputValue] = useState(value || "");
+    const [inputError, setInputError] = useState("");
+    const [isInputTouched, setIsInputTouched] = useState(false);
+
+    useEffect(() => {
+      setInputValue(value || "");
+      if (value) {
+        setIsInputTouched(true);
+        validateInput(value);
+      }
+    }, [value]);
+
+    const validateInput = async (currentValue) => {
+      if (!validationSchema) {
+        onValidationChange(true);
+        return true;
+      }
+      try {
+        await validationSchema.validate(currentValue);
+        setInputError("");
+        onValidationChange(true);
+        return true;
+      } catch (err) {
+        setInputError(err.message);
+        onValidationChange(false);
+        return false;
+      }
+    };
+
+    const handleInputChange = (e) => {
+      const { value: newValue } = e.target;
+      setInputValue(newValue);
+      onChange(newValue);
+      if (isInputTouched) {
+        validateInput(newValue);
+      }
+    };
+
+    const handleInputFocus = () => {
+      setIsInputTouched(true);
+      validateInput(inputValue);
+    };
+
+    const handleInputBlur = () => {
+      validateInput(inputValue);
+    };
+
+    // Expose function to parent
+    useImperativeHandle(ref, () => ({
+      triggerValidation: () => {
+        setIsInputTouched(true);
+        return validateInput(inputValue);
+      },
+      getValue: () => inputValue,
+    }));
+
+    const feedbackContent =
+      isInputTouched && inputError
+        ? inputError
+        : isInputTouched && !inputError && inputValue
+          ? "Looks Good!"
+          : "";
+
+    const feedbackClasses = [
+      "transition-all font-size-sm",
+      isInputTouched && inputError
+        ? "invalid-feedback transition-all"
+        : isInputTouched && !inputError && inputValue
+          ? "valid-feedback transition-all"
+          : null,
+      isInputTouched && (inputError || (!inputError && inputValue))
+        ? "opacity-100 transition-all"
+        : "opacity-0 transition-all",
+    ]
+      .filter(Boolean)
+      .join(" ");
+
+    return (
+      <div className="input-container">
+        <input
+          type={type}
+          value={inputValue}
+          onChange={handleInputChange}
+          onFocus={handleInputFocus}
+          onBlur={handleInputBlur}
+          placeholder={placeholder}
+          className={`${className} form-control font-size-sm p-2 ${darkMode ? "dark-mode-input" : ""} ${
+            isInputTouched && inputError ? "is-invalid" : ""
+          } ${isInputTouched && !inputError && inputValue ? "is-valid" : ""}`}
+        />
+        <div className={`${feedbackClasses} mt-auto`}>{feedbackContent}</div>
+      </div>
+    );
+  },
+);

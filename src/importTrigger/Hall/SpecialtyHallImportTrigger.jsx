@@ -10,11 +10,10 @@ import {
 } from "../../Slices/administrator/hallSpecialtySlice";
 import { SPECIALTY_HALL_COLUMNS } from "../../utils/hall/specialtyHallColumns";
 import { specialtyHallImportColDefs } from "../../utils/table/colDefs/hall/specialtyHallImportColDefs";
-
+import Button from "../../components/Buttons/Button";
 function SpecialtyHallImportTrigger() {
   return (
     <ModalButton
-      classname="border-none border rounded-3 font-size-sm p-2 d-flex flex-row align-items-center gap-1 white-bg"
       action={{ modalContent: ImportWizzard }}
       closeOnOutsideClick={false}
       size={"xl"}
@@ -30,12 +29,10 @@ function SpecialtyHallImportTrigger() {
         module: { name: "Specialty Hall" },
         importModuleColDefs: specialtyHallImportColDefs,
       }}
-      style={{ height: 36 }}
     >
-      <span style={{ lineHeight: "16px" }}>Import</span>
-      <span>
-        <ArrowUpFromLine size={12} />
-      </span>
+      <Button variant="secondary" iconRight={ArrowUpFromLine}>
+        Import
+      </Button>
     </ModalButton>
   );
 }

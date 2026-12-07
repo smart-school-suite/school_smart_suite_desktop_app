@@ -1,4 +1,3 @@
-import { X } from "lucide-react";
 import { Fragment, useEffect, useMemo, useState } from "react";
 import { useSelector } from "react-redux";
 import { numberSchema } from "../../../utils/validation";
@@ -6,12 +5,11 @@ import HorizontalDashedLine from "../../../components/DashedLine/HorizonetalDash
 import { NotFoundError } from "../../../components/errors/Error";
 import { NumberInput } from "../../../components/FormComponents/InputComponents";
 import RectangleSkeleton from "../../../components/SkeletonPageLoader/RectangularSkeleton";
-import { SingleSpinner } from "../../../components/Spinners/Spinners";
 import { useGetLevels } from "../../../hooks/level/useGetLevels";
 import { useUpdateSetting } from "../../../hooks/schoolBranchSetting/useUpdateSetting";
 import FormErrorBanner from "../../../components/errors/FormErrorBanner";
 import { useFormError } from "../../../hooks/form/useFormError";
-
+import Button, { CloseButton } from "../../../components/Buttons/Button";
 function RegistrationFeeLevelSetting({ handleClose = () => {}, drawerData }) {
   const {
     data: levels,
@@ -141,21 +139,7 @@ function RegistrationFeeLevelSetting({ handleClose = () => {}, drawerData }) {
     <>
       <div className="d-flex flex-row align-items-center justify-content-between border-bottom pb-2 font-size-sm p-2">
         <span className="fw-medium">Registration Fee Settings</span>
-        <button
-          type="button"
-          className="bg-none border-none border rounded-circle"
-          aria-label="Close drawer"
-          onClick={handleClose}
-          style={{
-            width: "2rem",
-            height: "2rem",
-            display: "grid",
-            placeItems: "center",
-            cursor: "pointer",
-          }}
-        >
-          <X size={16} />
-        </button>
+        <CloseButton aria-label="Close drawer" onClick={handleClose} />
       </div>
 
       <div className="drawer-content pt-3 font-size-sm px-2">
@@ -226,21 +210,10 @@ function RegistrationFeeLevelSetting({ handleClose = () => {}, drawerData }) {
         <div className="d-flex flex-column w-100">
           <HorizontalDashedLine dashed={false} color="#ccc" thickness={0.5} />
           <div className="d-flex flex-row align-items-center justify-content-between p-2">
-            <button
-              type="button"
-              className="border-none bg-none p-2"
-              onClick={handleClose}
-            >
+            <Button variant="ghost" onClick={handleClose}>
               Cancel
-            </button>
-            <button
-              type="button"
-              className="border-none rounded-3 bg-primary-500 text-white font-size-sm px-3 py-2"
-              onClick={handleUpdate}
-              disabled={isPending}
-            >
-              {isPending ? <SingleSpinner /> : "Save Changes"}
-            </button>
+            </Button>
+            <Button onClick={handleUpdate} loading={isPending}>Save Changes</Button>
           </div>
         </div>
       </div>

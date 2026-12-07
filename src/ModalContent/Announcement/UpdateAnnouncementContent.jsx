@@ -1,5 +1,4 @@
 import { useUpdateAnnouncementContent } from "../../hooks/announcement/useUpdateAnnouncementContent";
-import { SingleSpinner } from "../../components/Spinners/Spinners";
 import {
   TextAreaInput,
   TextInput,
@@ -27,6 +26,7 @@ import { useSelector } from "react-redux";
 import toast from "react-hot-toast";
 import FormErrorBanner from "../../components/errors/FormErrorBanner";
 import { useFormError } from "../../hooks/form/useFormError";
+import Button from "../../components/Buttons/Button";
 function UpdateAnnouncementContent({ handleClose, rowData }) {
   const { id: announcementId, title, content } = rowData;
   const darkMode = useSelector((state) => state.theme.darkMode);
@@ -347,15 +347,14 @@ function UpdateAnnouncementContent({ handleClose, rowData }) {
          className="mb-2"
        />
        <div className="d-flex flex-row align-items-center justify-content-end w-100 mt-2">
-         <button
-              className="border-none rounded-3 px-4 py-2 primary-background text-white font-size-sm"
-              onClick={() => {
+         <Button
+           onClick={() => {
                 handleUpdateContent();
               }}
-              disabled={isPending}
-            >
-              {isPending ? <SingleSpinner /> : <span>Update Content</span>}
-            </button>
+           loading={isPending}
+         >
+           <span>Update Content</span>
+         </Button>
        </div>
     </>
   );

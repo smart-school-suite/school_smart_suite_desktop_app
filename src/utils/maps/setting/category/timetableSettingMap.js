@@ -1,4 +1,4 @@
-import Switch from "../../../../components/input/Switch";
+import Switch from "../../../../components/FormComponents/InputComponents/Switch";
 import PeriodDurationSetting from "../../../../ModalContent/Setting/Timetable/PeriodDurationSetting";
 import { SchoolDayEndSetting, SchoolDayStartSetting } from "../../../../ModalContent/Setting/Timetable/SchoolDayTimeSetting";
 

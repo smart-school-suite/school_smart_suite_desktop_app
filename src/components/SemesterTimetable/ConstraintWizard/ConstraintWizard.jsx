@@ -1,9 +1,8 @@
-import { Icon } from "@iconify/react";
 import { AnimatePresence, motion } from "framer-motion";
 import { useCallback, useState } from "react";
 import "../../../styles/constraintWizard.css";
 import ImportSteps from "../../Import/ImportSteps";
-
+import Button from "../../Buttons/Button";
 /**
  * Shared frame for every semester-timetable constraint drawer.
  *
@@ -85,14 +84,7 @@ function ConstraintWizard({
             <h2 className="cw-title font-size-sm fw-medium">{heading}</h2>
             {meta && <div className="cw-header__meta">{meta}</div>}
           </div>
-          <button
-            type="button"
-            className="cw-icon-btn"
-            onClick={handleClose}
-            aria-label="Close"
-          >
-            <Icon icon="lucide:x" width={18} height={18} />
-          </button>
+          <Button variant="ghost" size="sm" icon="lucide:x" onClick={handleClose} aria-label="Close" />
         </div>
 
       </header>

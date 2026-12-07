@@ -1,4 +1,4 @@
-import { Dot, X } from "lucide-react";
+import { Dot } from "lucide-react";
 import HorizontalDashedLine from "../../../components/DashedLine/HorizonetalDashedLine";
 import { Fragment, useRef } from "react";
 import { useDispatch, useSelector } from "react-redux";
@@ -10,12 +10,12 @@ import {
   setPublicationValue,
 } from "../../../Slices/announcement/announcementSlice";
 import { ModalButton } from "../../../components/DataTableComponents/ActionComponent";
-import { SingleSpinner } from "../../../components/Spinners/Spinners";
 import { Megaphone } from "lucide-react";
 import UpdateDraftDiscardWarning from "../../../ModalContent/Announcement/UpdateDraftDiscardWarning";
 import { useUpdateAnnouncementDraft } from "../../../hooks/announcement/useUpdateAnnouncementDraft";
 import FormErrorBanner from "../../../components/errors/FormErrorBanner";
 import { useFormError } from "../../../hooks/form/useFormError";
+import Button, { CloseButton } from "../../../components/Buttons/Button";
 function DraftAnnouncementReview({
   handleClose,
   currentStep,
@@ -97,38 +97,16 @@ function DraftAnnouncementReview({
             closeOnOutsideClick={false}
             closeOnEscape={false}
           >
-            <button
-              className="bg-none border-none border rounded-circle"
-              style={{
-                width: "2rem",
-                height: "2rem",
-                display: "grid",
-                placeItems: "center",
-                cursor: "pointer",
-              }}
-              disabled={isPending}
-            >
-              <X size={16} />
-            </button>
+            <CloseButton disabled={isPending} />
           </ModalButton>
         ) : (
-          <button
-            className="bg-none border-none border rounded-circle"
+          <CloseButton
             aria-label="Close drawer"
             onClick={() => {
               handleClose();
             }}
             disabled={isPending}
-            style={{
-              width: "2rem",
-              height: "2rem",
-              display: "grid",
-              placeItems: "center",
-              cursor: "pointer",
-            }}
-          >
-            <X size={16} />
-          </button>
+          />
         )}
       </div>
       <div className="d-flex flex-row justify-content-between px-2 pt-2 ">
@@ -230,12 +208,9 @@ function DraftAnnouncementReview({
                 thickness={0.2}
               />
               <div className="d-flex flex-row align-items-center justify-content-end">
-                <button
-                  className="rounded-3 py-2 px-3 bg-none border-none border"
-                  onClick={() => handleNavigate(0)}
-                >
+                <Button variant="secondary" onClick={() => handleNavigate(0)}>
                   Edit
-                </button>
+                </Button>
               </div>
             </div>
           </div>
@@ -347,23 +322,11 @@ function DraftAnnouncementReview({
         <div className="d-flex flex-column w-100">
           <HorizontalDashedLine dashed={false} color="#ccc" thickness={0.5} />
           <div className="d-flex flex-row align-items-center justify-content-between p-2">
-            <button
-              className="border-none bg-none cursor-pointer"
-              onClick={() => previousStep()}
-              disabled={isPending}
-            >
-              <div className="d-flex flex-row align-items-center gap-1">
-                <span>Back To Audience</span>
-              </div>
-            </button>
+            <Button variant="ghost" onClick={() => previousStep()} disabled={isPending}>
+              <span>Back To Audience</span>
+            </Button>
             {moduleState.isDirty && (
-              <button
-                className="border-none rounded-3 primary-background text-white font-size-sm px-3 py-2 cursor-pointer"
-                onClick={() => handleUpdate()}
-                disabled={isPending}
-              >
-                {isPending ? <SingleSpinner /> : <>Update Draft</>}
-              </button>
+              <Button onClick={() => handleUpdate()} loading={isPending}>Update Draft</Button>
             )}
           </div>
         </div>
