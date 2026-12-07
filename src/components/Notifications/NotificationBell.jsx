@@ -222,7 +222,7 @@ function NotificationContent({ items, filter, now, isPending, isError, error, is
       )}
 
       {items.length === 0 ? (
-        <PanelState mascot="empty" title="No notifications" description="Updates about exams, fees, events and announcements will appear here." />
+        <PanelState mascot="empty" title="No notifications" description="Updates about exams, fees, events, announcements and changes other admins make will appear here." />
       ) : visible.length === 0 ? (
         <PanelState
           mascot="empty"

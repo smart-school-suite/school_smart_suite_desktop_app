@@ -1,6 +1,6 @@
 import { memo } from "react";
 import { motion, useReducedMotion } from "framer-motion";
-import { Bell, CalendarClock, CalendarDays, Check, GraduationCap, Megaphone, Trash2, Users, Vote, Wallet } from "lucide-react";
+import { Bell, BookOpen, Building2, CalendarClock, CalendarDays, Check, DoorOpen, GraduationCap, Megaphone, Receipt, Trash2, Users, Vote, Wallet } from "lucide-react";
 import { formatFullTime, formatNotificationTime, parseEmphasis, plainText } from "../../utils/notification/notifications";
 
 const CATEGORY_ICON = {
@@ -11,6 +11,10 @@ const CATEGORY_ICON = {
   timetable: CalendarClock,
   people: Users,
   election: Vote,
+  structure: Building2,
+  course: BookOpen,
+  facility: DoorOpen,
+  expense: Receipt,
   general: Bell,
 };
 

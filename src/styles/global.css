@@ -4305,6 +4305,8 @@ textarea::-webkit-scrollbar-thumb:hover {
 .sss-notif {
   --sss-notif-violet: #8b5cf6;
   --sss-notif-teal: #14b8a6;
+  --sss-notif-indigo: #6366f1;
+  --sss-notif-pink: #db2777;
   flex: 1 1 auto;
   min-height: 0;
   display: flex;
@@ -4514,6 +4516,16 @@ textarea::-webkit-scrollbar-thumb:hover {
   background: color-mix(in srgb, var(--sss-notif-teal) 14%, transparent);
   color: #0f766e;
 }
+.sss-notif-item__icon--structure {
+  background: color-mix(in srgb, var(--sss-notif-indigo) 14%, transparent);
+  color: #4338ca;
+}
+.sss-notif-item__icon--course {
+  background: color-mix(in srgb, var(--sss-notif-pink) 12%, transparent);
+  color: #be185d;
+}
+.sss-notif-item__icon--expense { background: var(--red-100); color: var(--red-700); }
+/* Halls (facility) keep the neutral default colours; the door icon tells them apart. */
 .sss-notif-item__main {
   flex: 1 1 auto;
   min-width: 0;
@@ -4678,6 +4690,9 @@ textarea::-webkit-scrollbar-thumb:hover {
 .sss-notif--dark .sss-notif-item__icon--announcement,
 .sss-notif--dark .sss-notif-item__icon--election { background: color-mix(in srgb, var(--sss-notif-violet) 22%, transparent); color: #c4b5fd; }
 .sss-notif--dark .sss-notif-item__icon--timetable { background: color-mix(in srgb, var(--sss-notif-teal) 20%, transparent); color: #5eead4; }
+.sss-notif--dark .sss-notif-item__icon--structure { background: color-mix(in srgb, var(--sss-notif-indigo) 22%, transparent); color: #a5b4fc; }
+.sss-notif--dark .sss-notif-item__icon--course { background: color-mix(in srgb, var(--sss-notif-pink) 20%, transparent); color: #f9a8d4; }
+.sss-notif--dark .sss-notif-item__icon--expense { background: rgba(240, 68, 56, 0.14); color: var(--red-300); }
 .sss-notif--dark .sss-notif-item__title { color: #fff; }
 .sss-notif--dark .sss-notif-item__time { color: var(--iron-500); }
 .sss-notif--dark .sss-notif-item__message { color: var(--iron-400); }
