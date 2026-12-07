@@ -4872,7 +4872,13 @@ textarea::-webkit-scrollbar-thumb:hover {
   --sss-btn-fg-hover: var(--sss-btn-fg);
   --sss-btn-border-hover: var(--sss-btn-border);
   --sss-btn-bg-active: var(--sss-btn-bg-hover);
+  /* Elevation hooks. Flat by default; secondary, outline and ghost raise
+     themselves by setting these (see "Raised variants" below). */
+  --sss-btn-shadow: none;
+  --sss-btn-shadow-hover: var(--sss-btn-shadow);
   --sss-btn-shadow-active: none;
+  --sss-btn-transform-hover: none;
+  --sss-btn-transform-active: scale(0.98);
   position: relative;
   display: inline-flex;
   align-items: center;
@@ -4896,18 +4902,23 @@ textarea::-webkit-scrollbar-thumb:hover {
 }
 .sss-btn.sss-btn {
   border: 1px solid var(--sss-btn-border);
+  border-bottom-color: var(--sss-btn-border-bottom, var(--sss-btn-border));
   background: var(--sss-btn-bg);
   color: var(--sss-btn-fg);
+  box-shadow: var(--sss-btn-shadow);
 }
 .sss-btn.sss-btn:hover:not(:disabled) {
   border-color: var(--sss-btn-border-hover);
+  border-bottom-color: var(--sss-btn-border-bottom-hover, var(--sss-btn-border-hover));
   background: var(--sss-btn-bg-hover);
   color: var(--sss-btn-fg-hover);
+  box-shadow: var(--sss-btn-shadow-hover);
+  transform: var(--sss-btn-transform-hover);
 }
 .sss-btn.sss-btn:active:not(:disabled) {
   background: var(--sss-btn-bg-active);
   box-shadow: var(--sss-btn-shadow-active);
-  transform: scale(0.98);
+  transform: var(--sss-btn-transform-active);
 }
 .sss-btn:focus-visible {
   outline: 2px solid var(--primary-color-400);
@@ -4977,10 +4988,11 @@ textarea::-webkit-scrollbar-thumb:hover {
 .sss-btn--secondary {
   --sss-btn-bg: #fff;
   --sss-btn-border: var(--bs-border-color, #dee2e6);
+  --sss-btn-border-bottom: var(--iron-300);
   --sss-btn-bg-hover: var(--iron-50);
   --sss-btn-border-hover: var(--iron-300);
+  --sss-btn-border-bottom-hover: var(--iron-400);
   --sss-btn-bg-active: var(--iron-100);
-  --sss-btn-shadow-active: inset 0 1px 2px rgba(15, 23, 42, 0.12);
 }
 .sss-btn--soft {
   --sss-btn-bg: var(--primary-color-50);
@@ -4988,11 +5000,20 @@ textarea::-webkit-scrollbar-thumb:hover {
   --sss-btn-bg-hover: var(--primary-color-100);
   --sss-btn-bg-active: var(--primary-color-200);
 }
+.sss-btn--outline {
+  --sss-btn-bg: rgba(14, 167, 233, 0.03);
+  --sss-btn-fg: var(--primary-color-700);
+  --sss-btn-border: var(--primary-color-300);
+  --sss-btn-border-bottom: var(--primary-color-400);
+  --sss-btn-bg-hover: rgba(14, 167, 233, 0.08);
+  --sss-btn-border-hover: var(--primary-color-400);
+  --sss-btn-border-bottom-hover: var(--primary-color);
+  --sss-btn-bg-active: rgba(14, 167, 233, 0.14);
+}
 .sss-btn--ghost {
   --sss-btn-fg: currentColor;
   --sss-btn-bg-hover: rgba(0, 0, 0, 0.05);
   --sss-btn-bg-active: rgba(0, 0, 0, 0.08);
-  --sss-btn-shadow-active: inset 0 1px 2px rgba(15, 23, 42, 0.14);
 }
 /* Ghost tints follow the button's own text colour: neutral on grey text,
    brand on brand-coloured text. Older webviews keep the neutral tints above. */
@@ -5002,14 +5023,94 @@ textarea::-webkit-scrollbar-thumb:hover {
     --sss-btn-bg-active: color-mix(in srgb, currentColor 11%, transparent);
   }
 }
-/* Secondary and ghost press in rather than shrinking: no elevation, just a
-   darker fill and a soft inset shadow (--sss-btn-shadow-active). */
-.sss-btn.sss-btn:is(.sss-btn--secondary, .sss-btn--ghost):active:not(:disabled) {
-  transform: none;
+
+/* Raised variants. Secondary, outline and ghost sit slightly raised at rest,
+   lift 1px on hover and sink 1px with an inset shadow when pressed. They
+   share this behaviour and differ only in strength, below pressable:
+   secondary (moderate) > outline (subtle, brand-tinted) > ghost (lightest).
+   Every shadow list has the same five layers so states animate smoothly:
+   top highlight, bottom inner shade, press shade, ledge, soft drop. */
+.sss-btn--secondary,
+.sss-btn--outline,
+.sss-btn--ghost {
+  --sss-btn-transform-hover: translateY(-1px);
+  --sss-btn-transform-active: translateY(1px);
+}
+.sss-btn--secondary {
+  --sss-btn-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.9),
+    inset 0 -1px 0 rgba(15, 23, 42, 0.04),
+    inset 0 1px 3px rgba(15, 23, 42, 0),
+    0 1px 0 rgba(15, 23, 42, 0.05),
+    0 2px 4px -1px rgba(15, 23, 42, 0.1);
+  --sss-btn-shadow-hover:
+    inset 0 1px 0 rgba(255, 255, 255, 0.9),
+    inset 0 -1px 0 rgba(15, 23, 42, 0.04),
+    inset 0 1px 3px rgba(15, 23, 42, 0),
+    0 2px 0 rgba(15, 23, 42, 0.05),
+    0 4px 8px -2px rgba(15, 23, 42, 0.14);
+  --sss-btn-shadow-active:
+    inset 0 1px 0 rgba(255, 255, 255, 0),
+    inset 0 -1px 0 rgba(15, 23, 42, 0),
+    inset 0 1px 3px rgba(15, 23, 42, 0.14),
+    0 0 0 rgba(15, 23, 42, 0),
+    0 1px 1px -1px rgba(15, 23, 42, 0.06);
+}
+.sss-btn--outline {
+  --sss-btn-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.6),
+    inset 0 -1px 0 rgba(14, 167, 233, 0.08),
+    inset 0 1px 3px rgba(3, 106, 161, 0),
+    0 1px 0 rgba(3, 106, 161, 0.06),
+    0 1px 3px rgba(14, 167, 233, 0.12);
+  --sss-btn-shadow-hover:
+    inset 0 1px 0 rgba(255, 255, 255, 0.6),
+    inset 0 -1px 0 rgba(14, 167, 233, 0.1),
+    inset 0 1px 3px rgba(3, 106, 161, 0),
+    0 2px 0 rgba(3, 106, 161, 0.06),
+    0 3px 6px -1px rgba(14, 167, 233, 0.18);
+  --sss-btn-shadow-active:
+    inset 0 1px 0 rgba(255, 255, 255, 0),
+    inset 0 -1px 0 rgba(14, 167, 233, 0),
+    inset 0 1px 3px rgba(3, 106, 161, 0.18),
+    0 0 0 rgba(3, 106, 161, 0),
+    0 1px 1px -1px rgba(14, 167, 233, 0.08);
+}
+.sss-btn--ghost {
+  --sss-btn-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.5),
+    inset 0 -1px 0 rgba(15, 23, 42, 0.04),
+    inset 0 1px 2px rgba(15, 23, 42, 0),
+    0 1px 0 rgba(15, 23, 42, 0),
+    0 1px 2px rgba(15, 23, 42, 0.06);
+  --sss-btn-shadow-hover:
+    inset 0 1px 0 rgba(255, 255, 255, 0.5),
+    inset 0 -1px 0 rgba(15, 23, 42, 0.05),
+    inset 0 1px 2px rgba(15, 23, 42, 0),
+    0 1px 0 rgba(15, 23, 42, 0.03),
+    0 2px 5px -1px rgba(15, 23, 42, 0.1);
+  --sss-btn-shadow-active:
+    inset 0 1px 0 rgba(255, 255, 255, 0),
+    inset 0 -1px 0 rgba(15, 23, 42, 0),
+    inset 0 1px 2px rgba(15, 23, 42, 0.14),
+    0 0 0 rgba(15, 23, 42, 0),
+    0 0 0 rgba(15, 23, 42, 0);
+}
+.sss-btn.sss-btn:is(.sss-btn--secondary, .sss-btn--outline, .sss-btn--ghost) {
+  transition-duration: 0.15s;
+}
+.sss-btn.sss-btn:is(.sss-btn--secondary, .sss-btn--outline, .sss-btn--ghost):active:not(:disabled) {
   transition-duration: 0.06s;
 }
+/* Disabled: flat, no bevel, no hover or press (those rules skip :disabled) */
+.sss-btn.sss-btn:is(.sss-btn--secondary, .sss-btn--outline, .sss-btn--ghost):disabled:not(.sss-btn--loading) {
+  border-bottom-color: var(--sss-btn-border);
+  box-shadow: none;
+}
 @media (prefers-reduced-motion: reduce) {
-  .sss-btn.sss-btn:is(.sss-btn--secondary, .sss-btn--ghost) {
+  .sss-btn.sss-btn:is(.sss-btn--secondary, .sss-btn--outline, .sss-btn--ghost) {
+    --sss-btn-transform-hover: none;
+    --sss-btn-transform-active: none;
     transition: none;
   }
 }
@@ -5038,10 +5139,30 @@ textarea::-webkit-scrollbar-thumb:hover {
 .sss-btn--secondary.sss-btn--danger {
   --sss-btn-fg: var(--red-700);
   --sss-btn-border: var(--red-200);
+  --sss-btn-border-bottom: var(--red-300);
   --sss-btn-bg-hover: var(--red-50);
   --sss-btn-border-hover: var(--red-300);
+  --sss-btn-border-bottom-hover: var(--red-400);
   --sss-btn-bg-active: var(--red-100);
-  --sss-btn-shadow-active: inset 0 1px 2px rgba(146, 10, 10, 0.14);
+}
+.sss-btn--outline.sss-btn--danger {
+  --sss-btn-bg: rgba(255, 35, 35, 0.03);
+  --sss-btn-fg: var(--red-700);
+  --sss-btn-border: var(--red-300);
+  --sss-btn-border-bottom: var(--red-400);
+  --sss-btn-bg-hover: rgba(255, 35, 35, 0.07);
+  --sss-btn-border-hover: var(--red-400);
+  --sss-btn-border-bottom-hover: var(--red-500);
+  --sss-btn-bg-active: rgba(255, 35, 35, 0.12);
+}
+/* Danger presses in with a red-tinted shade */
+.sss-btn--danger:is(.sss-btn--secondary, .sss-btn--outline, .sss-btn--ghost) {
+  --sss-btn-shadow-active:
+    inset 0 1px 0 rgba(255, 255, 255, 0),
+    inset 0 -1px 0 rgba(146, 10, 10, 0),
+    inset 0 1px 3px rgba(146, 10, 10, 0.16),
+    0 0 0 rgba(146, 10, 10, 0),
+    0 1px 1px -1px rgba(146, 10, 10, 0.06);
 }
 .sss-btn--soft.sss-btn--danger {
   --sss-btn-bg: var(--red-50);
@@ -5050,7 +5171,6 @@ textarea::-webkit-scrollbar-thumb:hover {
   --sss-btn-bg-active: var(--red-200);
 }
 .sss-btn--ghost.sss-btn--danger {
-  --sss-btn-shadow-active: inset 0 1px 2px rgba(146, 10, 10, 0.16);
   --sss-btn-fg: var(--red-700);
   --sss-btn-bg-hover: var(--red-50);
   --sss-btn-bg-active: var(--red-100);
@@ -5171,18 +5291,69 @@ textarea::-webkit-scrollbar-thumb:hover {
 
 /* Buttons on dark surfaces (Settings → Display → dark mode) */
 :is(.dark-bg, .sss-notif--dark) .sss-btn--secondary {
-  --sss-btn-bg: transparent;
+  --sss-btn-bg: rgba(255, 255, 255, 0.03);
   --sss-btn-fg: var(--iron-100);
   --sss-btn-border: var(--iron-700);
-  --sss-btn-bg-hover: rgba(255, 255, 255, 0.06);
+  --sss-btn-border-bottom: var(--iron-800);
+  --sss-btn-bg-hover: rgba(255, 255, 255, 0.07);
   --sss-btn-border-hover: var(--iron-600);
+  --sss-btn-border-bottom-hover: var(--iron-700);
   --sss-btn-bg-active: rgba(255, 255, 255, 0.1);
-  --sss-btn-shadow-active: inset 0 1px 2px rgba(0, 0, 0, 0.45);
+}
+:is(.dark-bg, .sss-notif--dark) .sss-btn--outline {
+  --sss-btn-bg: rgba(14, 167, 233, 0.06);
+  --sss-btn-fg: var(--primary-color-300);
+  --sss-btn-border: rgba(56, 191, 248, 0.45);
+  --sss-btn-border-bottom: rgba(56, 191, 248, 0.6);
+  --sss-btn-bg-hover: rgba(14, 167, 233, 0.12);
+  --sss-btn-border-hover: rgba(56, 191, 248, 0.65);
+  --sss-btn-border-bottom-hover: var(--primary-color-400);
+  --sss-btn-bg-active: rgba(14, 167, 233, 0.18);
 }
 :is(.dark-bg, .sss-notif--dark) .sss-btn--ghost {
-  --sss-btn-shadow-active: inset 0 1px 2px rgba(0, 0, 0, 0.45);
   --sss-btn-bg-hover: rgba(255, 255, 255, 0.08);
   --sss-btn-bg-active: rgba(255, 255, 255, 0.12);
+}
+/* On dark surfaces the raised variants use black shadows and a faint light edge */
+:is(.dark-bg, .sss-notif--dark) :is(.sss-btn--secondary, .sss-btn--outline) {
+  --sss-btn-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.06),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.2),
+    inset 0 1px 3px rgba(0, 0, 0, 0),
+    0 1px 0 rgba(0, 0, 0, 0.35),
+    0 2px 4px -1px rgba(0, 0, 0, 0.4);
+  --sss-btn-shadow-hover:
+    inset 0 1px 0 rgba(255, 255, 255, 0.08),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.2),
+    inset 0 1px 3px rgba(0, 0, 0, 0),
+    0 2px 0 rgba(0, 0, 0, 0.35),
+    0 4px 8px -2px rgba(0, 0, 0, 0.5);
+  --sss-btn-shadow-active:
+    inset 0 1px 0 rgba(255, 255, 255, 0),
+    inset 0 -1px 0 rgba(0, 0, 0, 0),
+    inset 0 1px 3px rgba(0, 0, 0, 0.5),
+    0 0 0 rgba(0, 0, 0, 0),
+    0 1px 1px -1px rgba(0, 0, 0, 0.3);
+}
+:is(.dark-bg, .sss-notif--dark) .sss-btn--ghost {
+  --sss-btn-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.04),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.15),
+    inset 0 1px 2px rgba(0, 0, 0, 0),
+    0 1px 0 rgba(0, 0, 0, 0),
+    0 1px 2px rgba(0, 0, 0, 0.3);
+  --sss-btn-shadow-hover:
+    inset 0 1px 0 rgba(255, 255, 255, 0.06),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.15),
+    inset 0 1px 2px rgba(0, 0, 0, 0),
+    0 1px 0 rgba(0, 0, 0, 0.15),
+    0 2px 5px -1px rgba(0, 0, 0, 0.4);
+  --sss-btn-shadow-active:
+    inset 0 1px 0 rgba(255, 255, 255, 0),
+    inset 0 -1px 0 rgba(0, 0, 0, 0),
+    inset 0 1px 2px rgba(0, 0, 0, 0.5),
+    0 0 0 rgba(0, 0, 0, 0),
+    0 0 0 rgba(0, 0, 0, 0);
 }
 :is(.dark-bg, .sss-notif--dark) .sss-btn--soft {
   --sss-btn-bg: rgba(14, 167, 233, 0.12);
@@ -5194,11 +5365,18 @@ textarea::-webkit-scrollbar-thumb:hover {
   --sss-btn-fg: var(--primary-color-300);
   --sss-btn-fg-hover: var(--primary-color-200);
 }
-:is(.dark-bg, .sss-notif--dark) .sss-btn--danger:is(.sss-btn--secondary, .sss-btn--soft, .sss-btn--ghost, .sss-btn--link) {
+:is(.dark-bg, .sss-notif--dark) .sss-btn--danger:is(.sss-btn--secondary, .sss-btn--outline, .sss-btn--soft, .sss-btn--ghost, .sss-btn--link) {
   --sss-btn-fg: var(--red-300);
   --sss-btn-fg-hover: var(--red-300);
   --sss-btn-bg-hover: rgba(240, 68, 56, 0.14);
   --sss-btn-bg-active: rgba(240, 68, 56, 0.2);
+}
+:is(.dark-bg, .sss-notif--dark) .sss-btn--outline.sss-btn--danger {
+  --sss-btn-border: rgba(255, 87, 87, 0.45);
+  --sss-btn-border-bottom: rgba(255, 87, 87, 0.6);
+  --sss-btn-border-hover: rgba(255, 87, 87, 0.65);
+  --sss-btn-border-bottom-hover: var(--red-400);
+  --sss-btn-bg: rgba(240, 68, 56, 0.06);
 }
 :is(.dark-bg, .sss-notif--dark) .sss-btn--soft.sss-btn--danger {
   --sss-btn-bg: rgba(240, 68, 56, 0.14);

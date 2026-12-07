@@ -85,6 +85,7 @@ import Button, { CloseButton } from "../../components/Buttons/Button";
 
 <Button onClick={save} loading={isPending}>Save</Button>          // call to action
 <Button variant="secondary" onClick={handleClose}>Cancel</Button>  // white, bordered
+<Button variant="outline" icon={RefreshCw}>Try again</Button>      // brand border
 <Button variant="ghost" icon={ArrowLeft}>Back</Button>             // no surface until hovered or pressed
 <Button variant="link" size="sm">Show more</Button>                // inline text
 <Button variant="soft" icon={Plus}>Add day</Button>                // tinted
@@ -95,7 +96,7 @@ import Button, { CloseButton } from "../../components/Buttons/Button";
 
 | Prop | Values |
 | --- | --- |
-| `variant` | `pressable` (default), `primary`, `secondary`, `soft`, `ghost`, `link` |
+| `variant` | `pressable` (default), `primary`, `secondary`, `outline`, `soft`, `ghost`, `link` |
 | `danger` | red version of the variant, for destructive actions |
 | `size` | `sm` 32px (cards, compact rows, table toolbars), `md` 36px (default, page toolbars, footers), `lg` 44px (auth forms, landing CTAs) |
 | `shape` | `rounded` (default), `pill`, `circle` (icon-only) |
@@ -117,13 +118,17 @@ import Button, { CloseButton } from "../../components/Buttons/Button";
 - Every call to action uses the default `pressable` variant: a raised,
   tactile button in the brand colour. `primary` is the same colour without
   the 3D effect; it is kept as an opt-in and nothing uses it today.
-- `ghost` has no surface at rest. On hover it takes a faint tint of its own
-  text colour (neutral on grey text, brand on brand-coloured text, red with
-  `danger`) and when pressed it darkens with a soft inset shadow. Set the
-  text colour on the parent, not on the button, to change the tint.
-- `secondary` presses in the same way: a darker fill and a soft inset shadow
-  instead of shrinking. Toolbar triggers such as Jobs and Import get this for
-  free because they are `secondary` buttons.
+- Buttons are raised, in this order of strength: `pressable` (ledge and
+  drop shadow) > `secondary` > `outline` > `ghost` (barely there). The three
+  lighter ones share one behaviour: they lift 1px on hover and sink 1px
+  with an inset shadow when pressed. Disabled buttons are flat. `primary`,
+  `soft` and `link` stay flat.
+- `outline` is a brand-bordered alternative to the main call to action
+  ("Try again", "Generate again"); `secondary` is for neutral actions
+  (Cancel, Import, Jobs).
+- `ghost` hover and press tints follow its own text colour (neutral on grey
+  text, brand on brand-coloured text, red with `danger`). Set the text
+  colour on the parent to change the tint.
 - Dark surfaces (`.dark-bg`) restyle the variants automatically.
 
 Not every `<button>` is a `Button`: selectable cards, chips and toggles
