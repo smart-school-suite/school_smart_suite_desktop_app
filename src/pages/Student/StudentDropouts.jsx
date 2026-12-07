@@ -123,7 +123,7 @@ function StudentDropOuts() {
                     Manage DropOut Students
                   </span>
                 </div>
-                <div className="d-flex flex-row align-item-center gap-2">
+                <div className="d-flex flex-row align-items-center gap-2">
                   <JobPopOver category={"Student"} />
                   <ModalButton
                     action={{ modalContent: ImportWizzard }}

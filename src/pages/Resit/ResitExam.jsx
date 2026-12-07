@@ -1,5 +1,5 @@
 import { Icon } from "@iconify/react";
-import { ArrowDown, FilePen, FileSliders, ReceiptText, Trash2 } from "lucide-react";
+import { FilePen, FileSliders, ReceiptText, Trash2 } from "lucide-react";
 import HorizontalLine from "../../components/DashedLine/HorizontalLine";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { useDispatch, useSelector } from "react-redux";
@@ -107,12 +107,11 @@ function ResitExam() {
                   Manage Resit Exams
                 </span>
               </div>
-              <div className="d-flex flex-row align-item-center gap-2">
+              <div className="d-flex flex-row align-items-center gap-2">
                 <JobPopOver category={"Exam"} />
                 <ModalButton>
-                  <Button variant="secondary" size="lg">
-                    <span style={{ lineHeight: "16px" }}>Import</span>
-                    <ArrowDown size={16} />
+                  <Button variant="secondary" iconRight="tabler:arrow-down">
+                    Import
                   </Button>
                 </ModalButton>
               </div>

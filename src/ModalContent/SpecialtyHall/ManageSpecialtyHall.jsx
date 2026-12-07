@@ -238,7 +238,7 @@ function AssignableHall({ specialtyId }) {
                             ))}
                           </div>
                         </div>
-                        <div className="d-flex flex-row align-item-center gap-4">
+                        <div className="d-flex flex-row align-items-center gap-4">
                           <div className="d-flex flex-row gap-1 align-items-center">
                             <span style={{ lineHeight: 0 }}>
                               <Icon
@@ -479,7 +479,7 @@ function RemovableAssignedHall({ specialtyId }) {
                             ))}
                           </div>
                         </div>
-                        <div className="d-flex flex-row align-item-center gap-4">
+                        <div className="d-flex flex-row align-items-center gap-4">
                           <div className="d-flex flex-row gap-1 align-items-center">
                             <span style={{ lineHeight: 0 }}>
                               <Icon
@@ -654,7 +654,7 @@ function AssignedHall({ specialtyId }) {
                             ))}
                           </div>
                         </div>
-                        <div className="d-flex flex-row align-item-center gap-4">
+                        <div className="d-flex flex-row align-items-center gap-4">
                           <div className="d-flex flex-row gap-1 align-items-center">
                             <span style={{ lineHeight: 0 }}>
                               <Icon

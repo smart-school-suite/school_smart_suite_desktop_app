@@ -277,7 +277,7 @@ function AssignHall({ handleClose = () => {}, drawerData }) {
                         </div>
                       </div>
 
-                      <div className="d-flex flex-row align-item-center gap-2 text-iron-400">
+                      <div className="d-flex flex-row align-items-center gap-2 text-iron-400">
                         <div className="d-flex flex-row gap-1 align-items-center">
                           <span style={{ lineHeight: 0 }}>
                             <Icon
