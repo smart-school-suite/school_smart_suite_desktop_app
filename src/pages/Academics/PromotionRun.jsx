@@ -255,6 +255,7 @@ export function ActionComponent(props) {
           </div>
         </DropDownMenuItem>
         )}
+        <HorizontalLine />
         {allows("retry") && (
         <DropDownMenuItem
           className={

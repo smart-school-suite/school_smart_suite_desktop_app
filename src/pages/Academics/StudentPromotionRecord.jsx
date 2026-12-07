@@ -233,6 +233,7 @@ export function ActionComponent(props) {
           </div>
         </DropDownMenuItem>
         )}
+        <HorizontalLine />
         {allows("repeat") && (
         <DropDownMenuItem
           className={

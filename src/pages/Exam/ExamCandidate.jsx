@@ -434,6 +434,7 @@ export function ActionComponent(props) {
             </div>
           </div>
         </DropDownMenuItem>
+        <HorizontalLine />
         {rowData.exam_type === "ca" ? (
           <DropDownMenuItem
             className={
