@@ -1,4 +1,3 @@
-import { Icon } from "@iconify/react";
 import { motion } from "framer-motion";
 import { useSelector } from "react-redux";
 import { Outlet, useLocation, useNavigate } from "react-router-dom";
@@ -47,13 +46,10 @@ function SchoolEventLayout() {
               </div>
               <span className="font-size-sm fw-semibold">Manage School Events</span>
             </div>
-            <div className="d-flex flex-row align-item-center gap-2">
+            <div className="d-flex flex-row align-items-center gap-2">
               <JobPopOver category={"Hall"} />
-              <Button variant="secondary">
-                <span style={{ lineHeight: "16px" }}>Import</span>
-                <span>
-                  <Icon icon="tabler:arrow-down" width={14} height={14} />
-                </span>
+              <Button variant="secondary" iconRight="tabler:arrow-down">
+                Import
               </Button>
               <DrawerTrigger
                 title="Create School Event"

@@ -110,7 +110,7 @@ function ResitCandidates() {
                     Manage Resit Candidates
                   </span>
                 </div>
-                <div className="d-flex flex-row align-item-center gap-2">
+                <div className="d-flex flex-row align-items-center gap-2">
                   <JobPopOver />
                 </div>
               </div>

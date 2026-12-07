@@ -45,7 +45,7 @@ function TuitionFeeLayout() {
               </div>
               <span className="font-size-sm fw-semibold">Manage Tuition Fee</span>
             </div>
-            <div className="d-flex flex-row align-item-center gap-2">
+            <div className="d-flex flex-row align-items-center gap-2">
               <JobPopOver category={"Tuition Fee"} />
               <ModalButton
               >
