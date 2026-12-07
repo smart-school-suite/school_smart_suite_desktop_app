@@ -4,6 +4,7 @@ import { Fragment } from "react";
 import { format, parseISO } from "date-fns";
 import HorizontalDashedLine from "../../components/DashedLine/HorizonetalDashedLine";
 import Button from "../../components/Buttons/Button";
+import { NotFoundError } from "../../components/errors/Error";
 function HallDetails({ handleClose, drawerData }) {
   const {
     data: hallDetails,

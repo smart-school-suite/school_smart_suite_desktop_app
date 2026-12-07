@@ -21,6 +21,7 @@ import { resitColDefs } from "../../utils/table/colDefs/resit/resitColDefs";
 import TableToolbar from "../../components/TableFilters/TableToolbar";
 import { TableFilterLayout } from "../../components/TableFilters/TableFilterPanel";
 import { useTableFilters } from "../../components/TableFilters/useTableFilters";
+import BulkActionsToast from "../../components/Toast/BulkActionsToast";
 function StudentResit() {
   const { data: studentResits, isLoading, error } = useGetStudentResits();
   const darkMode = useSelector((state) => state.theme.darkMode);
@@ -137,18 +138,6 @@ function StudentResit() {
                         rowCount > 0 ? "Resit Selected" : "Resits Selected"
                       }
                       resetAll={handleResetSelections}
-                      dropDownItems={
-                        <DropdownItems
-                          selectedResits={selectedResits}
-                          resetAll={handleResetSelections}
-                        />
-                      }
-                      actionButton={
-                        <ActionButtons
-                          selectedResits={selectedResits}
-                          resetAll={handleResetSelections}
-                        />
-                      }
                     />
                   )}
                 </AnimatePresence>

@@ -85,7 +85,7 @@ import Button, { CloseButton } from "../../components/Buttons/Button";
 
 <Button onClick={save} loading={isPending}>Save</Button>          // call to action
 <Button variant="secondary" onClick={handleClose}>Cancel</Button>  // white, bordered
-<Button variant="ghost" icon={ArrowLeft}>Back</Button>             // no surface
+<Button variant="ghost" icon={ArrowLeft}>Back</Button>             // no surface until hovered or pressed
 <Button variant="link" size="sm">Show more</Button>                // inline text
 <Button variant="soft" icon={Plus}>Add day</Button>                // tinted
 <Button danger onClick={remove}>Delete</Button>                    // red, any variant
@@ -117,6 +117,10 @@ import Button, { CloseButton } from "../../components/Buttons/Button";
 - Every call to action uses the default `pressable` variant: a raised,
   tactile button in the brand colour. `primary` is the same colour without
   the 3D effect; it is kept as an opt-in and nothing uses it today.
+- `ghost` has no surface at rest. On hover it takes a faint tint of its own
+  text colour (neutral on grey text, brand on brand-coloured text, red with
+  `danger`) and when pressed it darkens with a soft inset shadow. Set the
+  text colour on the parent, not on the button, to change the tint.
 - Dark surfaces (`.dark-bg`) restyle the variants automatically.
 
 Not every `<button>` is a `Button`: selectable cards, chips and toggles

@@ -36,6 +36,7 @@ import { eventCategoryColDefs } from "../../utils/table/colDefs/schoolEvent/even
 import TableToolbar from "../../components/TableFilters/TableToolbar";
 import { TableFilterLayout } from "../../components/TableFilters/TableFilterPanel";
 import { useTableFilters } from "../../components/TableFilters/useTableFilters";
+import BulkActionsToast from "../../components/Toast/BulkActionsToast";
 function EventCategories() {
   const { data: eventCategories, isLoading, error } = useGetEventCategories();
   const dispatch = useDispatch();

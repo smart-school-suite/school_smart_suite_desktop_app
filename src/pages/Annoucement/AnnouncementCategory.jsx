@@ -30,7 +30,7 @@ import EmptyState from "../../components/errors/EmptyState";
 import CreateAnnouncementCategory from "../../DrawerContent/AnnouncementCategory/CreateAnnouncementCategory";
 import { isEmptyListError } from "../../utils/query/emptyList";
 import { useGetAnnouncementCategories } from "../../hooks/announcement/useGetAnnouncementCategories";
-import { DeleteIcon } from "../../icons/ActionIcons";
+import { DeleteIcon, ActivateIcon, SuspendIcon } from "../../icons/ActionIcons";
 import { announcementCategoryColDefs } from "../../utils/table/colDefs/announcement/announcementCategoryColDefs";
 import Button from "../../components/Buttons/Button";
 // Server titles sometimes end with an emoji ("No Categories Found 📂"); show text only.

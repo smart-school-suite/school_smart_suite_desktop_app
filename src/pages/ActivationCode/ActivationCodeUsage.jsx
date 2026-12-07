@@ -7,6 +7,7 @@ import { activationCodeUsageColDefs } from "../../utils/table/colDefs/activation
 import TableToolbar from "../../components/TableFilters/TableToolbar";
 import { TableFilterLayout } from "../../components/TableFilters/TableFilterPanel";
 import { useTableFilters } from "../../components/TableFilters/useTableFilters";
+import { NotFoundError } from "../../components/errors/Error";
 function ActivationCodeUsage() {
   const {
     data: activationCodeUsage,

@@ -7,6 +7,7 @@ import VerticalDashedLine from "../../../../../../components/DashedLine/Vertical
 import { daysOfWeek } from "../../../../../../data/data";
 import toast from "react-hot-toast";
 import Button from "../../../../../../components/Buttons/Button";
+import ToastSuccess from "../../../../../../components/Toast/ToastSuccess";
 function ReviewWeeklyScheduleStep({
   handleClose,
   nextStep,

@@ -32,6 +32,7 @@ import TableToolbar from "../../components/TableFilters/TableToolbar";
 import { TableFilterLayout } from "../../components/TableFilters/TableFilterPanel";
 import { useTableFilters } from "../../components/TableFilters/useTableFilters";
 import Button from "../../components/Buttons/Button";
+import BulkActionsToast from "../../components/Toast/BulkActionsToast";
 function ElectionCandidate() {
   const { data: candidates, isLoading, error } = useGetElectionCandidates();
   const dispatch = useDispatch();
