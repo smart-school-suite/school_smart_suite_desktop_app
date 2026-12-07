@@ -2,6 +2,8 @@ import { useSelector } from "react-redux";
 import { estimatePeriodsForDay } from "../../../../../utils/semesterTimetable/periodEstimates";
 import { resolveScheduleDays } from "../../../../../utils/semesterTimetable/timeUtils";
 
+const EMPTY_LIMITS = Object.freeze({ enabled: false, min_periods: null, max_periods: null, day_exceptions: [] });
+
 /** Both limits set and the fewest not above the most. */
 export const isValidLimit = (item) =>
   Number.isInteger(item?.min_periods) && Number.isInteger(item?.max_periods) && item.min_periods <= item.max_periods;
@@ -23,7 +25,9 @@ export const limitsForDay = (limits, day) => {
  */
 export function useSchoolDays() {
   const hard = useSelector((state) => state.semesterTimetable.hard_constraints);
-  const limits = useSelector((state) => state.semesterTimetable.soft_constraints.schedule_periods_per_day);
+  // Saved timetable state from before this constraint existed has no entry for it.
+  const limits =
+    useSelector((state) => state.semesterTimetable.soft_constraints?.schedule_periods_per_day) ?? EMPTY_LIMITS;
   const duration = hard.schedule_period_duration_minutes;
   const days = resolveScheduleDays(hard.operational_period.operational_days);
   const periods = Object.fromEntries(
