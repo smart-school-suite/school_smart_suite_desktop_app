@@ -1,18 +1,6 @@
 import toast from "react-hot-toast";
 import { useDispatch, useSelector } from "react-redux";
-import {
-  ChoiceCard,
-  DayList,
-  DayRow,
-  EmptyState,
-  IconButton,
-  Section,
-  Stats,
-  TextButton,
-  TimeSpan,
-  WizardFooter,
-  WizardStep,
-} from "../../../../../components/SemesterTimetable/ConstraintWizard/WizardPrimitives";
+import { ChoiceCard, DayList, DayRow, EmptyState, Section, Stats, TimeSpan, WizardFooter, WizardStep } from "../../../../../components/SemesterTimetable/ConstraintWizard/WizardPrimitives";
 import ToastSuccess from "../../../../../components/Toast/ToastSuccess";
 import { setOperationalPeriodField } from "../../../../../Slices/SemesterTimetable/semesterTimetableSlice";
 import {
@@ -22,6 +10,7 @@ import {
   toHours,
 } from "../../../../../utils/semesterTimetable/timeUtils";
 
+import Button from "../../../../../components/Buttons/Button";
 function ReviewScheduleStep({ handleClose, nextStep, previousStep, goToStep }) {
   const dispatch = useDispatch();
   const operationalPeriod = useSelector(
@@ -51,12 +40,13 @@ function ReviewScheduleStep({ handleClose, nextStep, previousStep, goToStep }) {
       <Section
         label="Operating days"
         action={
-          <TextButton
+          <Button
+            variant="link"
             icon="lucide:pencil"
             onClick={() => goToStep("DEFAULT_OPERATIONAL_PERIOD")}
           >
             Edit hours
-          </TextButton>
+          </Button>
         }
       >
         {opDays.length ? (
@@ -66,10 +56,11 @@ function ReviewScheduleStep({ handleClose, nextStep, previousStep, goToStep }) {
                 key={day}
                 day={day}
                 actions={
-                  <IconButton
+                  <Button
+                    variant="ghost"
+                    size="sm"
+                    danger
                     icon="lucide:x"
-                    label="Remove day"
-                    tone="danger"
                     onClick={() =>
                       dispatch(
                         setOperationalPeriodField({
@@ -78,6 +69,8 @@ function ReviewScheduleStep({ handleClose, nextStep, previousStep, goToStep }) {
                         }),
                       )
                     }
+                    aria-label="Remove day"
+                    title="Remove day"
                   />
                 }
               >

@@ -4,9 +4,8 @@ import { useState } from "react";
 import DrawerTrigger from "../../../components/drawer/DrawerTrigger";
 import ParticipantIdentity from "../../../components/Election/ParticipantIdentity";
 import SectionCard from "../../../components/Election/SectionCard";
-import EmptyState, { EmptyStateButton } from "../../../components/errors/EmptyState";
+import EmptyState from "../../../components/errors/EmptyState";
 import RectangleSkeleton from "../../../components/SkeletonPageLoader/RectangularSkeleton";
-import { SingleSpinner } from "../../../components/Spinners/Spinners";
 import ConfigureParticipants from "../../../DrawerContent/Election/ConfigureParticipants";
 import { useGetElectionParticipants } from "../../../hooks/election/useGetElectionParticipants";
 import { useRefreshElectionParticipants } from "../../../hooks/election/useRefreshElectionParticipants";
@@ -15,6 +14,7 @@ import {
   serverErrorCopy,
 } from "../../../utils/election/electionDisplay";
 
+import Button from "../../../components/Buttons/Button";
 const FILTERS = [
   { key: "all", label: "Everyone", params: {} },
   { key: "voters", label: "Voters", params: { can_vote: 1 } },
@@ -53,7 +53,7 @@ export default function ParticipantsTab({ election, locked }) {
         actions={
           !locked && (
             <ConfigureTrigger election={election}>
-              <EmptyStateButton icon={UsersRound}>Configure Participants</EmptyStateButton>
+              <Button icon={UsersRound}>Configure Participants</Button>
             </ConfigureTrigger>
           )
         }
@@ -102,19 +102,13 @@ export default function ParticipantsTab({ election, locked }) {
         actions={
           !locked && (
             <>
-              <button
-                type="button"
-                className="border rounded-3 bg-white font-size-xs px-2 py-1 d-flex flex-row align-items-center gap-1"
-                onClick={() => refresh(election.id)}
-                disabled={isRefreshing}
-              >
-                {isRefreshing ? <SingleSpinner classColor="text-primary" /> : <RefreshCw size={13} />}
-                <span>Refresh</span>
-              </button>
+              <Button variant="secondary" size="sm" icon={RefreshCw} onClick={() => refresh(election.id)} loading={isRefreshing}>
+                Refresh
+              </Button>
               <ConfigureTrigger election={election}>
-                <button type="button" className="border-none rounded-3 primary-background text-white font-size-xs px-2 py-1">
+                <Button size="sm">
                   Edit participants
-                </button>
+                </Button>
               </ConfigureTrigger>
             </>
           )
@@ -167,9 +161,9 @@ export default function ParticipantsTab({ election, locked }) {
             title="Nobody matches these filters"
             description="Try another participant type or show everyone."
             actions={
-              <EmptyStateButton variant="secondary" onClick={() => { setFilter("all"); setTypeFilter(""); setPage(1); }}>
+              <Button variant="secondary" onClick={() => { setFilter("all"); setTypeFilter(""); setPage(1); }}>
                 Clear filters
-              </EmptyStateButton>
+              </Button>
             }
           />
         ) : (
@@ -192,12 +186,24 @@ export default function ParticipantsTab({ election, locked }) {
             {lastPage > 1 && (
               <div className="d-flex flex-row align-items-center justify-content-end gap-2 mt-3 font-size-xs text-iron-500">
                 <span>Page {page} of {lastPage}</span>
-                <button type="button" className="border rounded-2 bg-white p-1 d-grid" disabled={page <= 1} onClick={() => setPage((p) => p - 1)} aria-label="Previous page">
+                <Button
+                  variant="secondary"
+                  size="sm"
+                  disabled={page <= 1}
+                  onClick={() => setPage((p) => p - 1)}
+                  aria-label="Previous page"
+                >
                   <ChevronLeft size={14} />
-                </button>
-                <button type="button" className="border rounded-2 bg-white p-1 d-grid" disabled={page >= lastPage} onClick={() => setPage((p) => p + 1)} aria-label="Next page">
+                </Button>
+                <Button
+                  variant="secondary"
+                  size="sm"
+                  disabled={page >= lastPage}
+                  onClick={() => setPage((p) => p + 1)}
+                  aria-label="Next page"
+                >
                   <ChevronRight size={14} />
-                </button>
+                </Button>
               </div>
             )}
           </>

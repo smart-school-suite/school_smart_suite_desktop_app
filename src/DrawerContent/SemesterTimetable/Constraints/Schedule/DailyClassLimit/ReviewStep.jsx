@@ -1,11 +1,11 @@
 import { Badge, BADGE_VARIANT } from "@/components/Renderer/badges";
 import toast from "react-hot-toast";
 import { useDispatch } from "react-redux";
-import { DayList, DayRow, Note, Section, Stats, TextButton, WizardFooter, WizardStep } from "../../../../../components/SemesterTimetable/ConstraintWizard/WizardPrimitives";
+import { DayList, DayRow, Note, Section, Stats, WizardFooter, WizardStep } from "../../../../../components/SemesterTimetable/ConstraintWizard/WizardPrimitives";
 import ToastSuccess from "../../../../../components/Toast/ToastSuccess";
 import { setDailyClassLimitsEnabled } from "../../../../../Slices/SemesterTimetable/semesterTimetableSlice";
 import { formatLimits, isValidLimit, limitsForDay, useSchoolDays } from "./dailyClassLimits";
-
+import Button from "../../../../../components/Buttons/Button";
 function ReviewStep({ handleClose, previousStep, goToStep }) {
   const dispatch = useDispatch();
   const { days, periods, limits } = useSchoolDays();
@@ -54,9 +54,13 @@ function ReviewStep({ handleClose, previousStep, goToStep }) {
       <Section
         label="Week"
         action={
-          <TextButton icon="lucide:pencil" onClick={() => goToStep("CUSTOM_CLASS_LIMIT_DAYS")}>
+          <Button
+            variant="link"
+            icon="lucide:pencil"
+            onClick={() => goToStep("CUSTOM_CLASS_LIMIT_DAYS")}
+          >
             Edit days
-          </TextButton>
+          </Button>
         }
       >
         <DayList>
@@ -102,9 +106,9 @@ function ReviewStep({ handleClose, previousStep, goToStep }) {
 
       {limits.enabled && (
         <Section>
-          <TextButton icon="lucide:power" tone="muted" onClick={turnOff}>
+          <Button variant="ghost" size="sm" icon="lucide:power" onClick={turnOff}>
             Stop limiting classes per day
-          </TextButton>
+          </Button>
         </Section>
       )}
     </WizardStep>

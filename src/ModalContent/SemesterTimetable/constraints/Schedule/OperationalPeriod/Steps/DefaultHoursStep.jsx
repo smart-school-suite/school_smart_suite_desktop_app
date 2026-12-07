@@ -6,6 +6,7 @@ import {
   setOperationalPeriodValidation,
 } from "../../../../../../Slices/SemesterTimetable/semesterTimetableSlice";
 import { timeRangeSchema } from "../../../../../../ComponentConfig/YupValidationSchema";
+import Button from "../../../../../../components/Buttons/Button";
 function DefaultHoursStep({ handleClose, nextStep, previousStep, fullStep, currentStep }) {
   const operationalPeriodState = useSelector(
     (state) => state.semesterTimetable.hard_constraints.operational_period,
@@ -107,24 +108,18 @@ function DefaultHoursStep({ handleClose, nextStep, previousStep, fullStep, curre
         </div>
         <div className="w-100 d-flex flex-row align-items-center justify-content-between">
           <div className="d-flex flex-column gap-1">
-            <button
-              className="font-size-sm d-flex flex-row border-none gap-2 bg-transparent px-0"
-              onClick={previousStep}
-            >
+            <Button variant="ghost" onClick={previousStep}>
               <span>
                 {" "}
                 <Icon icon="material-symbols:arrow-back-rounded" />{" "}
               </span>
               <span>Back</span>
-            </button>
+            </Button>
           </div>
           <div>
-            <button
-              className="font-size-sm p-2 rounded-2 border-none primary-background text-white px-3"
-              onClick={nextStep}
-            >
+            <Button onClick={nextStep}>
               Next Step
-            </button>
+            </Button>
           </div>
         </div>
       </div>

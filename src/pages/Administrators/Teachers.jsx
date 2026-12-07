@@ -39,6 +39,7 @@ import { Drawer } from "../../components/drawer/Drawer";
 import DrawerTrigger from "../../components/drawer/DrawerTrigger";
 import { useGetTeachers } from "../../hooks/teacher/useGetTeachers";
 import { teacherColDefs } from "../../utils/table/colDefs/teachers/teacherColDefs";
+import Button from "../../components/Buttons/Button";
 function Teachers() {
   const tableWrapperRef = useRef(null);
   const { data: teachers, isLoading, error } = useGetTeachers();
@@ -103,9 +104,9 @@ function Teachers() {
                   placement="right"
                   drawerChildren={CreateTeacher}
                 >
-                  <button className="border-none border rounded-3 font-size-sm px-3 py-2 primary-background text-white text-capitalize">
+                  <Button className="text-capitalize">
                     <span>Create Teacher</span>
-                  </button>
+                  </Button>
                 </DrawerTrigger>
               </div>
             </div>
@@ -134,9 +135,9 @@ function Teachers() {
                   placement="right"
                   drawerChildren={CreateTeacher}
                 >
-                  <button className="border-none border rounded-3 font-size-sm px-3 py-2 primary-background text-white text-capitalize">
+                  <Button className="text-capitalize">
                     <span>Create Teacher</span>
-                  </button>
+                  </Button>
                 </DrawerTrigger>
               </div>
             </div>

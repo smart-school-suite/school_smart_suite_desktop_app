@@ -1,13 +1,7 @@
 import { Icon } from "@iconify/react";
 import { useDispatch } from "react-redux";
 import { useNavigate } from "react-router-dom";
-import {
-  Note,
-  Section,
-  TextButton,
-  WizardFooter,
-  WizardStep,
-} from "../../../../components/SemesterTimetable/ConstraintWizard/WizardPrimitives";
+import { Note, Section, WizardFooter, WizardStep } from "../../../../components/SemesterTimetable/ConstraintWizard/WizardPrimitives";
 import { useJointCourseDraft } from "../../../../hooks/jointCourseTimetable/useJointCourseDraft";
 import {
   discardSlotDraft,
@@ -16,7 +10,7 @@ import {
 } from "../../../../Slices/jointCourse/jointCourseTimetableSlice";
 import { dayLabel, sortDays } from "../../../../utils/semesterTimetable/timeUtils";
 import TeachingDaySelector from "../components/TeachingDaySelector";
-
+import Button from "../../../../components/Buttons/Button";
 const COURSE_ASSIGNMENT_PATH = "/teacher-course";
 
 function SelectTeachingDays({ nextStep, handleClose, drawerData }) {
@@ -51,15 +45,12 @@ function SelectTeachingDays({ nextStep, handleClose, drawerData }) {
             <div className="d-flex flex-row align-items-center justify-content-between gap-2">
               <span>We kept the changes you hadn't saved last time.</span>
               <span className="d-flex flex-row gap-2">
-                <TextButton
-                  tone="muted"
-                  onClick={() => dispatch(discardSlotDraft({ course }))}
-                >
+                <Button variant="ghost" size="sm" onClick={() => dispatch(discardSlotDraft({ course }))}>
                   Start over
-                </TextButton>
-                <TextButton onClick={() => dispatch(dismissDraftNotice(courseId))}>
+                </Button>
+                <Button variant="link" onClick={() => dispatch(dismissDraftNotice(courseId))}>
                   Keep
-                </TextButton>
+                </Button>
               </span>
             </div>
           </Note>
@@ -102,9 +93,8 @@ function LecturerRequired({ title, onAssign }) {
           lecturer's other classes, so assign one through course assignment, then come back
           to set the times.
         </span>
-        <button
-          type="button"
-          className="cw-text-btn jcs-link"
+        <Button
+          variant="link"
           onClick={() => {
             onAssign();
             navigate(COURSE_ASSIGNMENT_PATH);
@@ -112,7 +102,7 @@ function LecturerRequired({ title, onAssign }) {
         >
           <span>Go to course assignment</span>
           <Icon icon="lucide:arrow-up-right" width={15} height={15} />
-        </button>
+        </Button>
       </div>
     </div>
   );

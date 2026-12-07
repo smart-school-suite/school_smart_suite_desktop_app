@@ -11,7 +11,6 @@ import {
   InputGroup,
   TextInput,
 } from "../../components/FormComponents/InputComponents";
-import { SingleSpinner } from "../../components/Spinners/Spinners";
 import { useGetDepartments } from "../../hooks/department/useGetDepartments";
 import { useGetLevels } from "../../hooks/level/useGetLevels";
 import { useGetSchoolBranchSetting } from "../../hooks/schoolBranchSetting/useGetSchoolBranchSetting";
@@ -20,7 +19,7 @@ import { allFieldsValid } from "../../utils/functions";
 import FormErrorBanner from "../../components/errors/FormErrorBanner";
 import { useFormError } from "../../hooks/form/useFormError";
 import { RichTextEditor } from "../../components/FormComponents/RichTextEditor/RichTextEditor";
-
+import Button from "../../components/Buttons/Button";
 function CreateSpecialty({ handleClose }) {
   const currency = useSelector(
     (state) => state.auth.user?.schoolDetails?.school?.country?.currency ?? "",
@@ -319,19 +318,10 @@ function CreateSpecialty({ handleClose }) {
         <div className="d-flex flex-column w-100">
           <HorizontalDashedLine dashed={false} color="#ccc" thickness={0.5} />
           <div className="d-flex flex-row align-items-center justify-content-between p-2">
-            <button
-              className="border-none bg-none"
-              onClick={() => handleClose()}
-            >
+            <Button variant="ghost" onClick={() => handleClose()}>
               Cancel
-            </button>
-            <button
-              className="border-none rounded-3 primary-background text-white font-size-sm px-3 py-2"
-              onClick={() => handleSubmit()}
-              disabled={isPending}
-            >
-              {isPending ? <SingleSpinner /> : "Create Specialty"}
-            </button>
+            </Button>
+            <Button onClick={() => handleSubmit()} loading={isPending}>Create Specialty</Button>
           </div>
         </div>
       </div>

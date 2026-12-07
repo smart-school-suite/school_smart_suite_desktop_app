@@ -15,7 +15,7 @@ import { useGetAnnouncementLabels } from "../../hooks/announcement/useGetAnnounc
 import { useGetAnnouncementTags } from "../../hooks/announcement/useGetAnnouncementTags";
 import { useSelector, useDispatch } from "react-redux";
 import { useEffect, useRef } from "react";
-import { ShieldAlert, Info, TriangleAlert, CircleCheck, X } from "lucide-react";
+import { ShieldAlert, Info, TriangleAlert, CircleCheck } from "lucide-react";
 import RectangleSkeleton from "../../components/SkeletonPageLoader/RectangularSkeleton";
 import { motion, AnimatePresence } from "framer-motion";
 import { ModalButton } from "../../components/DataTableComponents/ActionComponent";
@@ -31,9 +31,9 @@ import { useGetAnnouncementDetails } from "../../hooks/announcement/useGetAnnoun
 import UpdateContentDiscardWarning from "../../ModalContent/Announcement/UpdateContentDiscardWarning";
 import { NotFoundError } from "../../components/errors/Error";
 import { useUpdateAnnouncementContent } from "../../hooks/announcement/useUpdateAnnouncementContent";
-import { SingleSpinner } from "../../components/Spinners/Spinners";
 import FormErrorBanner from "../../components/errors/FormErrorBanner";
 import { useFormError } from "../../hooks/form/useFormError";
+import Button, { CloseButton } from "../../components/Buttons/Button";
 function UpdateAnnouncementContent({ drawerData, handleClose }) {
   const { id: announcementId } = drawerData;
   const dispatch = useDispatch();
@@ -166,37 +166,16 @@ function UpdateAnnouncementContent({ drawerData, handleClose }) {
                 closeOnOutsideClick={false}
                 closeOnEscape={false}
               >
-                <button
-                  className="bg-none border-none border rounded-circle"
-                  style={{
-                    width: "2rem",
-                    height: "2rem",
-                    display: "grid",
-                    placeItems: "center",
-                    cursor: "pointer",
-                  }}
-                >
-                  <X size={16} />
-                </button>
+                <CloseButton />
               </ModalButton>
             ) : (
-              <button
-                className="bg-none border-none border rounded-circle"
+              <CloseButton
                 aria-label="Close drawer"
                 onClick={() => {
                   handleClose();
                   dispatch(resetUpdateContent());
                 }}
-                style={{
-                  width: "2rem",
-                  height: "2rem",
-                  display: "grid",
-                  placeItems: "center",
-                  cursor: "pointer",
-                }}
-              >
-                <X size={16} />
-              </button>
+              />
             )}
           </div>
           <div className="d-flex flex-row align-items-center justify-content-between font-size-sm px-2 pt-2">
@@ -212,22 +191,12 @@ function UpdateAnnouncementContent({ drawerData, handleClose }) {
               <div className="bg-red-50 text-red-800 font-size-sm rounded-2 px-2 py-1">
                 <div className="d-flex flex-row align-items-center justify-content-between">
                   <span className="fw-semibold">{errors?.title}</span>
-                  <button
-                    className="bg-none border-none rounded-circle"
+                  <CloseButton
                     aria-label="Close drawer"
                     onClick={() => {
                       setErrors(null);
                     }}
-                    style={{
-                      width: "2rem",
-                      height: "2rem",
-                      display: "grid",
-                      placeItems: "center",
-                      cursor: "pointer",
-                    }}
-                  >
-                    <X size={16} />
-                  </button>
+                  />
                 </div>
                 <ul>
                   <li>
@@ -577,24 +546,15 @@ function UpdateAnnouncementContent({ drawerData, handleClose }) {
                     closeOnOutsideClick={false}
                     closeOnEscape={false}
                   >
-                    <button className="border-none bg-none">Cancel</button>
+                    <Button variant="ghost">Cancel</Button>
                   </ModalButton>
                 ) : (
-                  <button
-                    className="border-none bg-none"
-                    onClick={() => handleClose()}
-                  >
+                  <Button variant="ghost" onClick={() => handleClose()}>
                     Cancel
-                  </button>
+                  </Button>
                 )}
                 {isDirty && (
-                  <button
-                    className="border-none rounded-3 primary-background text-white font-size-sm px-3 py-2"
-                    onClick={() => handleUpdateContent()}
-                    disabled={isPending}
-                  >
-                    {isPending ? <SingleSpinner /> : "Update Content"}
-                  </button>
+                  <Button onClick={() => handleUpdateContent()} loading={isPending}>Update Content</Button>
                 )}
               </div>
             </div>

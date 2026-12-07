@@ -1,5 +1,4 @@
 import { useBulkPayStudentResit } from "../../hooks/studentResit/useBulkPayResit";
-import { SingleSpinner } from "../../components/Spinners/Spinners";
 import { useRef, useState } from "react";
 import { Icon } from "@iconify/react";
 import { useSelector } from "react-redux";
@@ -10,6 +9,7 @@ import { paymentMethods } from "../../data/data";
 import { allFieldsValid } from "../../utils/functions";
 import FormErrorBanner from "../../components/errors/FormErrorBanner";
 import { useFormError } from "../../hooks/form/useFormError";
+import Button from "../../components/Buttons/Button";
 function BulkPayResitFee({ handleClose, bulkData, resetAll }) {
   const amountRef = useRef();
   const methodRef = useRef();
@@ -128,13 +128,7 @@ function BulkPayResitFee({ handleClose, bulkData, resetAll }) {
             className="mt-3 mb-0"
           />
           <div className="mt-3 d-flex gap-2">
-            <button
-              className="border-none px-3 py-2 rounded-3 font-size-sm w-100 primary-background text-white"
-              onClick={handleSubmit}
-              disabled={isPending}
-            >
-              {isPending ? <SingleSpinner /> : "Make Payment"}
-            </button>
+            <Button block onClick={handleSubmit} loading={isPending}>Make Payment</Button>
           </div>
         </div>
       </span>

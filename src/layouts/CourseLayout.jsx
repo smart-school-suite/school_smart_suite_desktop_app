@@ -8,6 +8,7 @@ import CreateCourse from "../DrawerContent/Course/CreateCourse";
 import CreateJointCourse from "../DrawerContent/JointCourse/CreateJointCourse";
 import { CourseIcon } from "../icons/Icons";
 import { COURSE_IMPORT_TRIGGER_MAP } from "../utils/maps/course/courseImportTriggerMap";
+import Button from "../components/Buttons/Button";
 function CourseLayout() {
   const darkMode = useSelector((state) => state.theme.darkMode);
   const navigate = useNavigate();
@@ -59,9 +60,9 @@ function CourseLayout() {
                   drawerChildren={CreateCourse}
                   size="md"
                 >
-                  <button className="border-none border rounded-3 font-size-sm p-2 primary-background text-white text-capitalize" style={{ height: 36 }}>
+                  <Button className="text-capitalize">
                     <span>create course</span>
-                  </button>
+                  </Button>
                 </DrawerTrigger>
               ) : location.pathname === sideBarData[1].path ? (
                 <DrawerTrigger
@@ -69,9 +70,9 @@ function CourseLayout() {
                   placement="right"
                   drawerChildren={CreateJointCourse}
                 >
-                  <button className="border-none border rounded-3 font-size-sm p-2 primary-background text-white text-capitalize" style={{ height: 36 }}>
+                  <Button className="text-capitalize">
                     <span>Create Joint Course</span>
-                  </button>
+                  </Button>
                 </DrawerTrigger>
               ) : null}
             </div>

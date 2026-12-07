@@ -1,13 +1,13 @@
 import { Badge } from "@/components/Renderer/badges";
 import { useMemo, useState } from "react";
 import HorizontalDashedLine from "../../components/DashedLine/HorizonetalDashedLine";
-import EmptyState, { EmptyStateButton } from "../../components/errors/EmptyState";
+import EmptyState from "../../components/errors/EmptyState";
 import { NotFoundError } from "../../components/errors/Error";
 import SearchInput from "../../components/input/search";
 import RectangleSkeleton from "../../components/SkeletonPageLoader/RectangularSkeleton";
 import { useDebounce } from "../../hooks/common/useDebounce";
 import { useGetResitResultProgress } from "../../hooks/resitResult/useGetResitResultProgress";
-
+import Button from "../../components/Buttons/Button";
 const TABS = [
   { key: "not_evaluated_students", label: "Not evaluated" },
   { key: "evaluated_students", label: "Evaluated" },
@@ -107,7 +107,7 @@ function ResitEvaluationDetails({ drawerData, handleClose }) {
                 mascotHeight="5rem"
                 title="No matching candidates"
                 description="No candidate's name or username matches your search."
-                actions={<EmptyStateButton variant="secondary" onClick={() => setSearch("")}>Clear search</EmptyStateButton>}
+                actions={<Button variant="secondary" onClick={() => setSearch("")}>Clear search</Button>}
               />
             ) : (
               visible.map((student) => (
@@ -132,9 +132,9 @@ function ResitEvaluationDetails({ drawerData, handleClose }) {
         <div className="d-flex flex-column w-100">
           <HorizontalDashedLine dashed={false} color="#ccc" thickness={0.5} />
           <div className="d-flex flex-row align-items-center p-2">
-            <button type="button" className="border-none bg-none" onClick={() => handleClose?.()}>
+            <Button variant="ghost" onClick={() => handleClose?.()}>
               Close
-            </button>
+            </Button>
           </div>
         </div>
       </div>

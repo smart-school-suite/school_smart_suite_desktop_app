@@ -12,6 +12,7 @@ import { SCHEDULER_STATUS } from "../../utils/semesterTimetable/schedulerStatus"
 import { Drawer } from "../drawer/Drawer";
 import CustomModal from "../Modals/Modal";
 import ToastWarning from "../Toast/ToastWarning";
+import Button from "../Buttons/Button";
 import "../../styles/constraintWizard.css";
 
 const CATEGORY_ICONS = {
@@ -171,9 +172,9 @@ function CreateVersion({ semesterTimetable }) {
     });
   }
   return (
-    <button
-      type="button"
-      className="ctl-new"
+    <Button
+      variant="secondary"
+      block
       disabled={isPending}
       onClick={handleCreateVersion}
     >
@@ -185,7 +186,7 @@ function CreateVersion({ semesterTimetable }) {
       />
       <span>{isPending ? "Creating version…" : "New version"}</span>
       <Icon icon="lucide:plus" width={16} height={16} className="ctl-new__plus" />
-    </button>
+    </Button>
   );
 }
 

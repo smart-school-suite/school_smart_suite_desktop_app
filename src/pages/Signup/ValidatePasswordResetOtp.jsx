@@ -4,10 +4,9 @@ import { useDispatch, useSelector } from "react-redux";
 import { useNavigate } from "react-router-dom";
 import OtpInput from "../../components/FormComponents/StepInput";
 import AuthHero from "../../components/Hero/AuthHero";
-import { SingleSpinner } from "../../components/Spinners/Spinners";
 import { useAuth } from "../../context/authContext";
 import { useOtpTimer } from "../../hooks/auth/useOtpTimer";
-
+import Button from "../../components/Buttons/Button";
 function ValidatePasswordResetOtp() {
   const [otp, setOtp] = useState("");
   const [clientError, setClientError] = useState(null);
@@ -150,18 +149,16 @@ function ValidatePasswordResetOtp() {
               <OtpInput length={6} onComplete={handleOtpComplete} />
             </div>
 
-            <button
-              className="w-100 mt-4 border-none rounded-3 primary-background font-size-sm text-white"
-              style={{ padding: "0.75rem" }}
+            <Button
+              size="lg"
+              block
+              className="mt-4"
               type="submit"
-              disabled={
-                Boolean(loading?.passwordResetOtp) ||
-                otp.length !== 6 ||
-                Boolean(loading?.resendPasswordResetOtp)
-              }
+              disabled={Boolean(loading?.passwordResetOtp) || otp.length !== 6 || Boolean(loading?.resendPasswordResetOtp)}
+              loading={loading?.passwordResetOtp}
             >
-              {loading?.passwordResetOtp ? <SingleSpinner /> : "Submit"}
-            </button>
+              Submit
+            </Button>
 
             <div className="d-flex flex-row justify-content-center my-4">
               {isCoolingDown ? (

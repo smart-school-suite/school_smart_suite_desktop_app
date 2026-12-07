@@ -2,20 +2,10 @@ import { Badge, BADGE_VARIANT } from "@/components/Renderer/badges";
 import { Icon } from "@iconify/react";
 import { Circle, CircleCheck } from "lucide-react";
 import { useEffect, useState } from "react";
-import {
-  DayTabs,
-  EmptyState,
-  Note,
-  Section,
-  TabPanel,
-  TextButton,
-  TimeSpan,
-  WizardFooter,
-  WizardStep,
-} from "../../components/SemesterTimetable/ConstraintWizard/WizardPrimitives";
+import { DayTabs, EmptyState, Note, Section, TabPanel, TimeSpan, WizardFooter, WizardStep } from "../../components/SemesterTimetable/ConstraintWizard/WizardPrimitives";
 import { formatExamDate } from "../../examTimetable/constraints/fields";
 import { formatTime } from "../../utils/semesterTimetable/timeUtils";
-
+import Button from "../../components/Buttons/Button";
 /** Minutes until the proposal expires, refreshed every 15 seconds. */
 const useMinutesLeft = (expiresAt) => {
   const [now, setNow] = useState(() => Date.now());
@@ -172,9 +162,9 @@ function PickTimeStep({ nextStep, previousStep, drawerData }) {
           <div className="d-flex flex-column gap-1">
             <span className="fw-semibold">These times have expired</span>
             <span>Free times can change, so find them again before saving. Your pick will be cleared.</span>
-            <TextButton icon="lucide:refresh-cw" onClick={() => runGenerate()}>
+            <Button variant="link" icon="lucide:refresh-cw" onClick={() => runGenerate()}>
               {generate.isPending ? "Finding free times…" : "Find free times again"}
-            </TextButton>
+            </Button>
           </div>
         </div>
       )}
@@ -200,9 +190,9 @@ function PickTimeStep({ nextStep, previousStep, drawerData }) {
                 hint={date.message}
                 action={
                   !expired && (
-                    <TextButton icon="lucide:refresh-cw" tone="muted" onClick={() => runGenerate()}>
+                    <Button variant="ghost" size="sm" icon="lucide:refresh-cw" onClick={() => runGenerate()}>
                       {generate.isPending ? "Finding…" : "Find again"}
-                    </TextButton>
+                    </Button>
                   )
                 }
               >

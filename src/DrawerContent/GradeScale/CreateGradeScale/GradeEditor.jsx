@@ -24,6 +24,7 @@ import {
   RESULT_META,
   EXAM_TYPE,
 } from "@/constants";
+import Button from "../../../components/Buttons/Button";
 function GradeEditor({
   handleClose,
   nextStep,
@@ -367,13 +368,10 @@ function GradeEditor({
         <div className="d-flex flex-column w-100">
           <HorizontalDashedLine dashed={false} color="#ccc" thickness={0.5} />
           <div className="d-flex flex-row align-items-center justify-content-between p-2">
-            <button
-              className="border-none bg-none p-2 d-flex flex-row align-items-center gap-2"
-              onClick={() => previousStep()}
-            >
+            <Button variant="ghost" onClick={() => previousStep()}>
               <ArrowLeft size={16} />
               <span>Grade List</span>
-            </button>
+            </Button>
           </div>
         </div>
       </div>

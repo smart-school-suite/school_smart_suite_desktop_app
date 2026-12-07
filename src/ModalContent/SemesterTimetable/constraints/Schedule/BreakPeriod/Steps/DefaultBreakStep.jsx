@@ -9,7 +9,7 @@ import {
 import toast from "react-hot-toast";
 import ToastSuccess from "../../../../../../components/Toast/ToastSuccess";
 import { parse, format } from "date-fns";
-
+import Button from "../../../../../../components/Buttons/Button";
 function DefaultBreakStep({
   handleClose,
   nextStep,
@@ -141,23 +141,17 @@ function DefaultBreakStep({
         </div>
         <div className="w-100 d-flex flex-row align-items-center justify-content-between">
           <div className="d-flex flex-column gap-1">
-            <button
-              className="font-size-sm d-flex flex-row border-none gap-2 bg-transparent px-0"
-              onClick={previousStep}
-            >
+            <Button variant="ghost" onClick={previousStep}>
               <span>
                 <Icon icon="material-symbols:arrow-back-rounded" />
               </span>
               <span>Back</span>
-            </button>
+            </Button>
           </div>
           <div>
-            <button
-              className="font-size-sm p-2 rounded-2 border-none primary-background text-white px-3"
-              onClick={nextStep}
-            >
+            <Button onClick={nextStep}>
               Next Step
-            </button>
+            </Button>
           </div>
         </div>
       </div>

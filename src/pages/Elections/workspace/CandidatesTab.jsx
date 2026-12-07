@@ -15,6 +15,7 @@ import {
   serverErrorCopy,
 } from "../../../utils/election/electionDisplay";
 
+import Button from "../../../components/Buttons/Button";
 const CLOSED = ["completed", "cancelled"];
 
 function CandidateCard({ candidate, editable }) {
@@ -43,15 +44,15 @@ function CandidateCard({ candidate, editable }) {
           <div className="teacher-card__divider" />
           {candidate.status === "active" ? (
             <ModalButton action={{ modalContent: DisqualifyCandidateDialog }} rowData={candidate}>
-              <button type="button" className="teacher-card__details-btn d-flex flex-row align-items-center justify-content-center gap-1 text-red-500">
-                <ShieldOff size={13} /> Disqualify
-              </button>
+              <Button variant="secondary" size="sm" shape="pill" block danger icon={ShieldOff}>
+                Disqualify
+              </Button>
             </ModalButton>
           ) : (
             <ModalButton action={{ modalContent: ReinstateCandidateDialog }} rowData={candidate}>
-              <button type="button" className="teacher-card__details-btn d-flex flex-row align-items-center justify-content-center gap-1">
+              <Button variant="secondary" size="sm" shape="pill" block>
                 <Undo2 size={13} /> Reinstate
-              </button>
+              </Button>
             </ModalButton>
           )}
         </div>

@@ -2,7 +2,6 @@ import { ArrowLeft, ArrowRight, FileUp, UploadCloud } from "lucide-react";
 import { useMemo, useState } from "react";
 import FormErrorBanner from "../../components/errors/FormErrorBanner";
 import { DialogHeader } from "../../components/Modals/ConfirmDialog";
-import { SingleSpinner } from "../../components/Spinners/Spinners";
 import ImportSteps from "../../components/Import/ImportSteps";
 import { useFormError } from "../../hooks/form/useFormError";
 import { useImportModule } from "../../hooks/import/useImportModule";
@@ -12,7 +11,7 @@ import { IMPORT_CONFIG_MAP } from "../../utils/maps/import/importConfigMap";
 import ImportColumnMatch from "./ImportColumnMatch";
 import ImportFileUpload from "./ImportFileUpload";
 import ImportReview from "./ImportReview";
-
+import Button from "../../components/Buttons/Button";
 const STEPS = [
   { step: "upload", label: "Choose file" },
   { step: "match", label: "Match columns" },
@@ -117,35 +116,38 @@ function ImportWizzard({ rowData = {}, handleClose }) {
           <div className="d-flex flex-row align-items-center justify-content-between gap-2 w-100" role="alertdialog" aria-label="Discard this import?">
             <span className="text-iron-700">Close and lose the file and column matches?</span>
             <div className="d-flex flex-row gap-2">
-              <button type="button" className="border rounded-3 bg-white px-3 py-2 font-size-sm" onClick={() => setConfirmingClose(false)} autoFocus>
+              <Button
+                variant="secondary"
+                onClick={() => setConfirmingClose(false)}
+                autoFocus
+              >
                 Keep importing
-              </button>
-              <button type="button" className="border-0 rounded-3 bg-red-500 text-white px-3 py-2 font-size-sm" onClick={() => handleClose?.()}>
+              </Button>
+              <Button danger onClick={() => handleClose?.()}>
                 Discard
-              </button>
+              </Button>
             </div>
           </div>
         ) : (
           <>
-            <button
-              type="button"
-              className="border-0 bg-transparent d-flex flex-row align-items-center gap-1 px-2 py-2"
+            <Button
+              variant="ghost"
               onClick={() => (stepIndex === 0 ? requestClose() : goTo(stepIndex - 1))}
               disabled={busy}
             >
               {stepIndex === 0 ? "Cancel" : (<><ArrowLeft size={14} /> Back</>)}
-            </button>
+            </Button>
             <div className="d-flex flex-row align-items-center gap-3">
               {primary.hint && <span className="text-iron-500 font-size-xs">{primary.hint}</span>}
-              <button
-                type="button"
-                className="border-0 rounded-3 primary-background text-white px-3 py-2 d-flex flex-row align-items-center gap-2"
+              <Button
+                iconRight={primary.icon}
                 onClick={primary.action}
                 disabled={primary.disabled}
-                style={{ opacity: primary.disabled ? 0.5 : 1, cursor: primary.disabled ? "not-allowed" : "pointer", minWidth: "9rem", justifyContent: "center" }}
+                loading={busy}
+                style={{ minWidth: "9rem" }}
               >
-                {busy ? <SingleSpinner /> : (<>{primary.label} <primary.icon size={14} /></>)}
-              </button>
+                {primary.label}
+              </Button>
             </div>
           </>
         )}

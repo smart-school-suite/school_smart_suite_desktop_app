@@ -1,18 +1,7 @@
 import { useDispatch, useSelector } from "react-redux";
 import { timeRangeSchema } from "../../../../../ComponentConfig/YupValidationSchema";
 import { TimeRangeInput } from "../../../../../components/FormComponents/InputComponents";
-import {
-  DayPicker,
-  EmptyState,
-  IconButton,
-  Note,
-  Section,
-  TextButton,
-  TimeField,
-  TimeSpan,
-  WizardFooter,
-  WizardStep,
-} from "../../../../../components/SemesterTimetable/ConstraintWizard/WizardPrimitives";
+import { DayPicker, EmptyState, Note, Section, TimeField, TimeSpan, WizardFooter, WizardStep } from "../../../../../components/SemesterTimetable/ConstraintWizard/WizardPrimitives";
 import {
   addAdditionalBreak,
   removeAdditionalBreak,
@@ -30,6 +19,7 @@ import {
   toMinutes,
 } from "../../../../../utils/semesterTimetable/timeUtils";
 
+import Button from "../../../../../components/Buttons/Button";
 /**
  * More breaks the same day (a morning break, lunch, an afternoon break...).
  * Each break keeps its clock time; periods are laid out around every break,
@@ -89,11 +79,14 @@ function AdditionalBreaksStep({ nextStep, previousStep }) {
                   />
                   <TimeSpan start={item.start_time} end={item.end_time} emptyLabel="Time not set" />
                 </span>
-                <IconButton
+                <Button
+                  variant="ghost"
+                  size="sm"
+                  danger
                   icon="lucide:x"
-                  label={`Remove ${item.name || "this break"}`}
-                  tone="danger"
                   onClick={() => dispatch(removeAdditionalBreak({ id: item.id }))}
+                  aria-label={`Remove ${item.name || "this break"}`}
+                  title={`Remove ${item.name || "this break"}`}
                 />
               </div>
               <TimeField>
@@ -123,9 +116,13 @@ function AdditionalBreaksStep({ nextStep, previousStep }) {
           ))
         )}
         <div>
-          <TextButton icon="lucide:plus" onClick={() => dispatch(addAdditionalBreak({}))}>
+          <Button
+            variant="link"
+            icon="lucide:plus"
+            onClick={() => dispatch(addAdditionalBreak({}))}
+          >
             Add a break
-          </TextButton>
+          </Button>
         </div>
       </Section>
 

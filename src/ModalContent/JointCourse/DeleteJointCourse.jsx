@@ -1,8 +1,7 @@
-import { CircleX } from "lucide-react";
 import FormErrorBanner from "../../components/errors/FormErrorBanner";
-import { SingleSpinner } from "../../components/Spinners/Spinners";
 import { useFormError } from "../../hooks/form/useFormError";
 import { useDeleteJointCourse } from "../../hooks/jointCourse/useDeleteJointCourse";
+import Button, { CloseButton } from "../../components/Buttons/Button";
 function DeleteJointCourse({ handleClose, rowData }) {
   const courseId = rowData.id;
   const { mutate: deleteCourse, isPending } = useDeleteJointCourse(courseId);
@@ -25,19 +24,7 @@ function DeleteJointCourse({ handleClose, rowData }) {
                 Delete Join Course
               </span>
             </div>
-            <button
-              onClick={() => handleClose()}
-              className="border-none border rounded-circle bg-transparent p-0"
-              style={{
-                width: "2rem",
-                height: "2rem",
-                display: "grid",
-                placeItems: "center",
-                cursor: "pointer",
-              }}
-            >
-              <CircleX size={16} />
-            </button>
+            <CloseButton onClick={() => handleClose()} />
           </div>
         </div>
         <FormErrorBanner
@@ -55,20 +42,18 @@ function DeleteJointCourse({ handleClose, rowData }) {
         </div>
         <div className="mt-auto border-top p-2" style={{ height: "8dvh" }}>
           <div className="d-flex flex-row align-items-center justify-content-end gap-2 w-100">
-            <button
-              className="border-none px-3 py-2 border rounded-3 font-size-sm w-50 bg-none"
-              onClick={handleClose}
-            >
+            <Button variant="secondary" className="w-50" onClick={handleClose}>
               Cancel
-            </button>
-            <button
-              className="border-none px-3 py-2 rounded-3 font-size-sm primary-background text-white w-50"
+            </Button>
+            <Button
+              className="w-50"
               onClick={() => {
                 handleDeleteCourse();
               }}
+              loading={isPending}
             >
-              {isPending ? <SingleSpinner /> : <>Yes, Delete</>}
-            </button>
+              Yes, Delete
+            </Button>
           </div>
         </div>
       </div>

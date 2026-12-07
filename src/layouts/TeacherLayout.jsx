@@ -7,6 +7,7 @@ import JobPopOver from "../components/Popover/JobPopover";
 import CreateTeacher from "../DrawerContent/Teacher/CreateTeacher";
 import { TeacherIcon } from "../icons/Icons";
 import { TEACHER_IMPORT_TRIGGER_MAP } from "../utils/maps/teacher/teacherImportMap";
+import Button from "../components/Buttons/Button";
 export const sideBarData = [
   { title: "Teacher", path: "/teacher" },
   { title: "Teacher Course", path: "/teacher-course" },
@@ -58,9 +59,9 @@ function TeacherLayout() {
                   placement="right"
                   drawerChildren={CreateTeacher}
                 >
-                  <button className="border-none border rounded-3 font-size-sm p-2 primary-background text-white text-capitalize" style={{ height: 36 }}>
+                  <Button className="text-capitalize">
                     <span>create teacher</span>
-                  </button>
+                  </Button>
                 </DrawerTrigger>
               )}
             </div>

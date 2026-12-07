@@ -54,74 +54,6 @@
   font-variant-numeric: tabular-nums;
 }
 
-/* ---------- Buttons ---------- */
-
-.tf-btn {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.375rem;
-  height: 2rem;
-  padding: 0 0.7rem;
-  border: 1px solid var(--tf-line);
-  border-radius: var(--tf-radius);
-  background: var(--tf-bg);
-  color: var(--tf-ink-2) !important;
-  font-size: 0.8125rem;
-  font-weight: 500;
-  white-space: nowrap;
-  cursor: pointer;
-  transition:
-    background-color 0.12s ease,
-    border-color 0.12s ease,
-    color 0.12s ease;
-}
-
-.tf-btn:hover:not(:disabled) {
-  background: var(--tf-hover);
-  color: var(--tf-ink) !important;
-}
-
-.tf-btn:disabled {
-  opacity: 0.5;
-  cursor: not-allowed;
-}
-
-.tf-btn.is-active {
-  border-color: var(--tf-accent-line);
-  background: var(--tf-accent-weak);
-  color: var(--tf-accent-ink) !important;
-}
-
-.tf-btn--ghost {
-  border-color: transparent;
-  background: transparent;
-}
-
-.tf-btn--primary {
-  border-color: var(--tf-accent);
-  background: var(--tf-accent);
-  color: #fff !important;
-}
-
-.tf-btn--primary:hover:not(:disabled) {
-  background: var(--tf-accent-ink);
-  border-color: var(--tf-accent-ink);
-  color: #fff !important;
-}
-
-.tf-btn--icon {
-  width: 2rem;
-  padding: 0;
-  justify-content: center;
-}
-
-.tf-btn--dashed {
-  width: 100%;
-  justify-content: center;
-  border-style: dashed;
-  background: transparent;
-}
-
 .tf-count {
   min-width: 1.125rem;
   height: 1.125rem;
@@ -134,28 +66,6 @@
   line-height: 1.125rem;
   text-align: center;
   font-variant-numeric: tabular-nums;
-}
-
-.tf-icon-btn {
-  display: inline-grid;
-  place-items: center;
-  width: 1.875rem;
-  height: 1.875rem;
-  padding: 0;
-  border: 0;
-  border-radius: 6px;
-  background: transparent;
-  color: var(--tf-ink-3);
-}
-
-.tf-icon-btn:hover {
-  background: var(--tf-hover);
-  color: var(--tf-ink);
-}
-
-.tf-icon-btn--sm {
-  width: 1.5rem;
-  height: 1.5rem;
 }
 
 .tf-divider {

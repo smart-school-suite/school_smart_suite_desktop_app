@@ -10,7 +10,7 @@ import {
 } from "../../../Slices/schoolEvent/schoolEventSlice";
 import { formatISODate } from "../../../utils/functions";
 import { EventImagesField, eventImageUrl, FilePreview } from "./EventContent";
-
+import Button from "../../../components/Buttons/Button";
 // How the event card will look with the chosen cover image.
 function CoverPreview({ cover, content }) {
   const reduceMotion = useReducedMotion();
@@ -165,17 +165,10 @@ function EventImages({
         <div className="d-flex flex-column w-100">
           <HorizontalDashedLine dashed={false} color="#ccc" thickness={0.5} />
           <div className="d-flex flex-row align-items-center justify-content-between p-2">
-            <button
-              className="border-none bg-none cursor-pointer"
-              onClick={() => previousStep()}
-            >
+            <Button variant="ghost" onClick={() => previousStep()}>
               <span>Back To Content</span>
-            </button>
-            <motion.button
-              layout
-              className="border-none rounded-3 primary-background text-white font-size-sm px-3 py-2 cursor-pointer"
-              onClick={() => nextStep()}
-            >
+            </Button>
+            <Button onClick={() => nextStep()}>
               <AnimatePresence mode="wait" initial={false}>
                 <motion.span
                   key={hasImages ? "next" : "skip"}
@@ -188,7 +181,7 @@ function EventImages({
                   {hasImages ? "Next" : "Skip For Now"}
                 </motion.span>
               </AnimatePresence>
-            </motion.button>
+            </Button>
           </div>
         </div>
       </div>

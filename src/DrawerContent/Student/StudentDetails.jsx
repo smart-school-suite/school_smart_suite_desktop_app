@@ -4,6 +4,7 @@ import { NotFoundError } from "../../components/errors/Error";
 import RectangleSkeleton from "../../components/SkeletonPageLoader/RectangularSkeleton";
 import CircularSkeleton from "../../components/SkeletonPageLoader/CircularSkeleton";
 import { Fragment } from "react";
+import Button from "../../components/Buttons/Button";
 function StudentDetails({ handleClose, drawerData }) {
   const { id: studentId } = drawerData;
   const {
@@ -250,12 +251,9 @@ function StudentDetails({ handleClose, drawerData }) {
         <div className="d-flex flex-column w-100">
           <HorizontalDashedLine dashed={false} color="#ccc" thickness={0.5} />
           <div className="d-flex flex-row align-items-center justify-content-between py-3 px-2">
-            <button
-              className="border-none bg-none"
-              onClick={() => handleClose()}
-            >
+            <Button variant="ghost" onClick={() => handleClose()}>
               Cancel
-            </button>
+            </Button>
           </div>
         </div>
       </div>

@@ -1,8 +1,7 @@
-import { CircleX } from "lucide-react";
 import FormErrorBanner from "../../components/errors/FormErrorBanner";
-import { SingleSpinner } from "../../components/Spinners/Spinners";
 import { useFormError } from "../../hooks/form/useFormError";
 import { useBulkDeactivateSchoolAdmin } from "../../hooks/schoolAdmin/useBulkDeactivateSchoolAdmin";
+import Button, { CloseButton } from "../../components/Buttons/Button";
 function BulkDeactivateSchoolAdmin({ handleClose, resetAll, rowData }) {
   const { selectedAdmins } = rowData;
   const { mutate: deactivate, isPending } = useBulkDeactivateSchoolAdmin(
@@ -34,19 +33,7 @@ function BulkDeactivateSchoolAdmin({ handleClose, resetAll, rowData }) {
                 Deactivate School Admin
               </span>
             </div>
-            <button
-              onClick={() => handleClose()}
-              className="border-none border rounded-circle bg-transparent p-0"
-              style={{
-                width: "2rem",
-                height: "2rem",
-                display: "grid",
-                placeItems: "center",
-                cursor: "pointer",
-              }}
-            >
-              <CircleX size={16} />
-            </button>
+            <CloseButton onClick={() => handleClose()} />
           </div>
         </div>
         <FormErrorBanner
@@ -66,18 +53,10 @@ function BulkDeactivateSchoolAdmin({ handleClose, resetAll, rowData }) {
 
         <div className="mt-auto border-top p-2" style={{ height: "8dvh" }}>
           <div className="d-flex flex-row align-items-center justify-content-end gap-2 w-100">
-            <button
-              className="border-none px-3 py-2 border rounded-3 font-size-sm w-50 bg-none"
-              onClick={handleClose}
-            >
+            <Button variant="secondary" className="w-50" onClick={handleClose}>
               Cancel
-            </button>
-            <button
-              className="border-none px-3 py-2 rounded-3 font-size-sm primary-background text-white w-50"
-              onClick={handleDeactivate}
-            >
-              {isPending ? <SingleSpinner /> : "Yes, Deactivate All"}
-            </button>
+            </Button>
+            <Button className="w-50" onClick={handleDeactivate} loading={isPending}>Yes, Deactivate All</Button>
           </div>
         </div>
       </div>

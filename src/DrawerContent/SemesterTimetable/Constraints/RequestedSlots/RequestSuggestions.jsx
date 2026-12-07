@@ -5,7 +5,7 @@ import {
   OptionTile,
 } from "../../../../components/SemesterTimetable/ConstraintWizard/WizardPrimitives";
 import { formatTime } from "../../../../utils/semesterTimetable/timeUtils";
-
+import Button from "../../../../components/Buttons/Button";
 const apiMessage = (error) =>
   error?.response?.data?.errors?.description ??
   error?.response?.data?.message ??
@@ -95,9 +95,10 @@ function RequestSuggestions({ mode, query, waitingHint, selected, onPick }) {
 
       {unavailable.length > 0 && (
         <div className="d-flex flex-column gap-1">
-          <button
-            type="button"
-            className="cw-text-btn cw-text-btn--muted align-self-start px-0"
+          <Button
+            variant="ghost"
+            size="sm"
+            className="align-self-start"
             onClick={() => setShowUnavailable((value) => !value)}
             aria-expanded={showUnavailable}
           >
@@ -112,7 +113,7 @@ function RequestSuggestions({ mode, query, waitingHint, selected, onPick }) {
               {unavailable.length} busy{" "}
               {unavailable.length === 1 ? "time" : "times"}
             </span>
-          </button>
+          </Button>
           {showUnavailable && (
             <ul className="list-unstyled mb-0 d-flex flex-column gap-1 font-size-sm">
               {unavailable.map((slot) => (

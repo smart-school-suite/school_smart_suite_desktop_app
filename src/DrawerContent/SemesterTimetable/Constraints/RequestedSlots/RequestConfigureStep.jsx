@@ -3,19 +3,7 @@ import { useMemo, useState } from "react";
 import { useDispatch, useSelector } from "react-redux";
 import { timeRangeSchema } from "../../../../ComponentConfig/YupValidationSchema";
 import { TimeRangeInput } from "../../../../components/FormComponents/InputComponents";
-import {
-  EmptyState,
-  IconButton,
-  Section,
-  Stats,
-  TextButton,
-  TimeField,
-  TimeSpan,
-  WizardFooter,
-  WizardStep,
-  DayTabs,
-  TabPanel,
-} from "../../../../components/SemesterTimetable/ConstraintWizard/WizardPrimitives";
+import { EmptyState, Section, Stats, TimeField, TimeSpan, WizardFooter, WizardStep, DayTabs, TabPanel } from "../../../../components/SemesterTimetable/ConstraintWizard/WizardPrimitives";
 import { useGetSemesterTimetablePeriods as usePeriods } from "../../../../hooks/semesterTimetable/useSemesterTimetablePeriodDuration";
 import {
   useGeneratedSlots,
@@ -44,7 +32,7 @@ import {
 } from "../../../../utils/semesterTimetable/timeUtils";
 import RequestSuggestions from "./RequestSuggestions";
 import { useRequestOptions } from "./useRequestOptions";
-
+import Button from "../../../../components/Buttons/Button";
 const DEFAULT_WINDOW = { start_time: "08:00", end_time: "17:00" };
 
 function RequestConfigureStep({ config, nextStep, previousStep }) {
@@ -112,18 +100,19 @@ function RequestConfigureStep({ config, nextStep, previousStep }) {
               action={
                 requests.length > 0 && (
                   <>
-                    <TextButton
+                    <Button
+                      variant="ghost"
+                      size="sm"
                       icon="lucide:trash-2"
-                      tone="muted"
                       onClick={() =>
                         dispatch(clearRequestDay({ constraint: config.key, day }))
                       }
                     >
                       Clear day
-                    </TextButton>
-                    <TextButton icon="lucide:plus" onClick={add}>
+                    </Button>
+                    <Button variant="link" icon="lucide:plus" onClick={add}>
                       Add {config.noun.one}
-                    </TextButton>
+                    </Button>
                   </>
                 )
               }
@@ -134,13 +123,9 @@ function RequestConfigureStep({ config, nextStep, previousStep }) {
                   title={`No ${config.noun.many} on ${dayLabel(day)}`}
                   text={config.configureHint}
                   action={
-                    <button
-                      type="button"
-                      className="cw-btn cw-btn--outline"
-                      onClick={add}
-                    >
+                    <Button variant="secondary" onClick={add}>
                       Add {config.noun.one}
-                    </button>
+                    </Button>
                   }
                 />
               ) : (
@@ -287,10 +272,11 @@ function RequestCard({ config, day, index, request, options, hard }) {
         </span>
         <div className="d-flex flex-row align-items-center gap-2">
           {complete && <Badge status={APP_STATUS.READY} />}
-          <IconButton
+          <Button
+            variant="ghost"
+            size="sm"
+            danger
             icon="lucide:x"
-            label="Remove request"
-            tone="danger"
             onClick={() =>
               dispatch(
                 removeRequestSlot({
@@ -300,6 +286,8 @@ function RequestCard({ config, day, index, request, options, hard }) {
                 }),
               )
             }
+            aria-label="Remove request"
+            title="Remove request"
           />
         </div>
       </div>

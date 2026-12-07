@@ -1,6 +1,5 @@
 import { useRef, useState } from "react";
 import { usePayTuitionFee } from "../../hooks/FeePayment/usePayTuitionFee";
-import { SingleSpinner } from "../../components/Spinners/Spinners";
 import { Icon } from "@iconify/react";
 import { useSelector } from "react-redux";
 import CustomDropdown from "../../components/Dropdowns/Dropdowns";
@@ -10,6 +9,7 @@ import { numberSchema } from "../../ComponentConfig/YupValidationSchema";
 import { allFieldsValid, formatNumber } from "../../utils/functions";
 import FormErrorBanner from "../../components/errors/FormErrorBanner";
 import { useFormError } from "../../hooks/form/useFormError";
+import Button from "../../components/Buttons/Button";
 function PayStudentTuitionFee({ handleClose, rowData }) {
   const { id: feeId, amount_left: amountLeft } = rowData;
   const amountRef = useRef();
@@ -122,14 +122,15 @@ function PayStudentTuitionFee({ handleClose, rowData }) {
           className="mb-2"
         />
         <div className="d-flex flex-row align-items-center justify-content-end gap-2 w-100">
-          <button
-            className="border-none px-3 py-2 rounded-3 font-size-sm primary-background text-white w-100"
+          <Button
+            block
             onClick={() => {
               handleSubmit();
             }}
+            loading={isPending}
           >
-            {isPending ? <SingleSpinner /> : "Make Payment"}
-          </button>
+            Make Payment
+          </Button>
         </div>
       </div>
     </>

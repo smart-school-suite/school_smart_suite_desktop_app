@@ -6,6 +6,7 @@ import { useDispatch, useSelector } from "react-redux";
 import { parse, format, differenceInMinutes } from "date-fns";
 import { setOperationalPeriodField } from "../../../../../../Slices/SemesterTimetable/semesterTimetableSlice";
 import NumberFlow from "@number-flow/react";
+import Button from "../../../../../../components/Buttons/Button";
 function ReviewScheduleStep({
   handleClose,
   nextStep,
@@ -61,8 +62,11 @@ function ReviewScheduleStep({
               <div className="card font-size-sm rounded-4 p-2 d-flex flex-column gap-2 text-capitalize">
                 <div className="d-flex flex-row align-items-center justify-content-between">
                   <span className="fw-semibold">{items}</span>
-                  <button
-                    className="d-flex flex-row align-items-center gap-2 px-3 py-2 border-none rounded-3 transparent-bg"
+                  <Button
+                    variant="ghost"
+                    icon={<Icon icon="material-symbols:cancel-outline-rounded" width={20} height={20} />}
+                    aria-label="Remove"
+                    title="Remove"
                     onClick={() => {
                       dispatch(
                         setOperationalPeriodField({
@@ -71,15 +75,7 @@ function ReviewScheduleStep({
                         }),
                       );
                     }}
-                  >
-                    <span>
-                      <Icon
-                        icon="material-symbols:cancel-outline-rounded"
-                        width={20}
-                        height={20}
-                      />
-                    </span>
-                  </button>
+                  />
                 </div>
                 <div className="d-flex flex-row align-items-end justify-content-between">
                   <div className="d-flex flex-column gap-2 justify-content-center ">
@@ -96,16 +92,10 @@ function ReviewScheduleStep({
                     <span>{format(opEndTime, "h:mm a")}</span>
                   </div>
                   <div>
-                    <button className="d-flex flex-row align-items-center gap-2 px-3 py-2 border-none rounded-3">
-                      <span>
-                        <Icon
-                          icon="basil:edit-outline"
-                          width={16}
-                          height={16}
-                        />
-                      </span>
-                      <span>Edit</span>
-                    </button>
+                    <Button
+                      variant="secondary"
+                      icon="basil:edit-outline"
+                    >Edit</Button>
                   </div>
                 </div>
               </div>
@@ -184,15 +174,12 @@ function ReviewScheduleStep({
         </div>
         <div className="w-100 d-flex flex-row align-items-center justify-content-between">
           <div className="d-flex flex-column gap-1">
-            <button
-              className="font-size-sm d-flex flex-row border-none gap-2 bg-transparent px-0"
-              onClick={previousStep}
-            >
+            <Button variant="ghost" onClick={previousStep}>
               <span>
                 <Icon icon="material-symbols:arrow-back-rounded" />
               </span>
               <span>Back</span>
-            </button>
+            </Button>
           </div>
         </div>
       </div>

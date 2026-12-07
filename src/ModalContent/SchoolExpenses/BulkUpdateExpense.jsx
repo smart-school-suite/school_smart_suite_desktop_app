@@ -2,7 +2,6 @@ import { useState } from "react";
 import CustomDropdown from "../../components/Dropdowns/Dropdowns";
 import { Icon } from "@iconify/react";
 import { useBulkUpdateSchoolExpenses } from "../../hooks/schoolExpenses/useBulkUpdateSchoolExpenses";
-import { SingleSpinner } from "../../components/Spinners/Spinners";
 import { useGetExpensesCategories } from "../../hooks/expenseCategory/useGetExpensesCategories";
 import {
   DateInput,
@@ -21,6 +20,7 @@ import {
 import FormErrorBanner from "../../components/errors/FormErrorBanner";
 import { useFormError } from "../../hooks/form/useFormError";
 import { RichTextEditor } from "../../components/FormComponents/RichTextEditor/RichTextEditor";
+import Button from "../../components/Buttons/Button";
 function BulkUpdateExpense({ handleClose, resetAll, bulkData }) {
   const [formData, setFormData] = useState({
     date: "",
@@ -176,15 +176,16 @@ function BulkUpdateExpense({ handleClose, resetAll, bulkData }) {
           onDismiss={clearFormError}
           className="mb-2"
         />
-        <button
-          className="border-none px-3 mt-2 py-2 rounded-3 font-size-sm primary-background text-white w-100"
+        <Button
+          block
+          className="mt-2"
           onClick={() => {
             handleSubmit();
           }}
-          disabled={isPending}
+          loading={isPending}
         >
-          {isPending ? <SingleSpinner /> : "Update Expense"}
-        </button>
+          Update Expense
+        </Button>
       </div>
     </>
   );

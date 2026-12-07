@@ -10,7 +10,7 @@ import HorizontalDashedLine from "../../components/DashedLine/HorizonetalDashedL
 import RectangleSkeleton from "../../components/SkeletonPageLoader/RectangularSkeleton";
 import { NotFoundError } from "../../components/errors/Error";
 import { useGetGradeScaleCategoryId } from "../../hooks/gradeScale/useGetGradeScaleCategoryId";
-
+import Button from "../../components/Buttons/Button";
 function GradeScale({ drawerData, handleClose }) {
   const {
     data: gradeScales,
@@ -91,12 +91,9 @@ function GradeScale({ drawerData, handleClose }) {
         <div className="d-flex flex-column w-100">
           <HorizontalDashedLine dashed={false} color="#ccc" thickness={0.5} />
           <div className="d-flex flex-row align-items-center justify-content-between p-2">
-            <button
-              className="border-none bg-none p-2"
-              onClick={() => handleClose()}
-            >
+            <Button variant="ghost" onClick={() => handleClose()}>
               cancel
-            </button>
+            </Button>
           </div>
         </div>
       </div>

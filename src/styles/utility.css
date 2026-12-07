@@ -232,9 +232,6 @@
 .primary-background-dark {
   background-color: var(--primary-color-dark);
 }
-.search-btn-color {
-  background-color: var(--acent-color-nine);
-}
 
 .light-skyblue-bg {
   background-color: var(--acent-color-one);
@@ -660,9 +657,6 @@ body {
 .tracking-title {
   letter-spacing: var(--tracking-title);
 }
-.tracking-button {
-  letter-spacing: var(--tracking-button);
-}
 
 /* reset / force default */
 .tracking-reset {
@@ -836,7 +830,6 @@ body {
   background-color: var(--primary-color-950);
 }
 
-
 .text-primary-50 {
   color: var(--primary-color-50);
 }
@@ -904,7 +897,6 @@ body {
 .border-primary-950 {
   border-color: var(--primary-color-950);
 }
-
 
 .hover-neutral:hover {
   background-color: #f9f9f9 !important;

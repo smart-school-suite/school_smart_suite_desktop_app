@@ -14,6 +14,7 @@ import {
   setRequestedFreePeriodValidation,
 } from "../../../../../../Slices/SemesterTimetable/semesterTimetableSlice";
 
+import Button from "../../../../../../components/Buttons/Button";
 function ReviewStep({
   handleClose,
   nextStep,
@@ -140,8 +141,11 @@ function ReviewStep({
                     <div className="card font-size-sm rounded-4 p-2 d-flex flex-column gap-2 text-capitalize">
                       <div className="d-flex flex-row align-items-center justify-content-between">
                         <span>{`Requested Free Period #${index + 1}`}</span>
-                        <button
-                          className="d-flex flex-row align-items-center gap-2 border-none rounded-3 transparent-bg"
+                        <Button
+                          variant="ghost"
+                          icon={<Icon icon="material-symbols:cancel-outline-rounded" width={20} height={20} />}
+                          aria-label="Remove"
+                          title="Remove"
                           onClick={() => {
                             dispatch(
                               removeRequestedFreePeriodSlot({
@@ -150,15 +154,7 @@ function ReviewStep({
                               }),
                             );
                           }}
-                        >
-                          <span>
-                            <Icon
-                              icon="material-symbols:cancel-outline-rounded"
-                              width={20}
-                              height={20}
-                            />
-                          </span>
-                        </button>
+                        />
                       </div>
                       <div className="d-flex flex-row align-items-end justify-content-between">
                         <div className="d-flex flex-column gap-2 justify-content-center">
@@ -264,19 +260,15 @@ function ReviewStep({
 
         <div className="w-100 d-flex flex-row align-items-center justify-content-between">
           <div className="d-flex flex-column gap-1">
-            <button
-              className="font-size-sm d-flex flex-row border-none gap-2 bg-transparent px-0"
-              onClick={previousStep}
-            >
+            <Button variant="ghost" onClick={previousStep}>
               <span>
                 <Icon icon="material-symbols:arrow-back-rounded" />{" "}
               </span>
               <span>Back</span>
-            </button>
+            </Button>
           </div>
           <div>
-            <button
-              className="font-size-sm p-2 rounded-2 border-none primary-background text-white px-3"
+            <Button
               onClick={() => {
                 handleClose();
                 toast.custom(
@@ -290,7 +282,7 @@ function ReviewStep({
               }}
             >
               Finish
-            </button>
+            </Button>
           </div>
         </div>
       </div>

@@ -1,10 +1,10 @@
 import { useState } from "react";
 import { Icon } from "@iconify/react";
-import { SingleSpinner } from "../../components/Spinners/Spinners";
 import { useUpdateAnnouncementCategory } from "../../hooks/announcement/useUpdateAnnouncementCategory";
 import FormErrorBanner from "../../components/errors/FormErrorBanner";
 import { useFormError } from "../../hooks/form/useFormError";
 import { RichTextEditor } from "../../components/FormComponents/RichTextEditor/RichTextEditor";
+import Button from "../../components/Buttons/Button";
 function UpdateAnnouncementCategory({ handleClose, rowData }) {
   const { id:categoryId } = rowData;
   const [formData, setFormData] = useState({
@@ -69,15 +69,15 @@ function UpdateAnnouncementCategory({ handleClose, rowData }) {
           className="mb-2"
         />
         <div className="mt-2">
-          <button
-            className="border-none px-3 py-2 rounded-3 font-size-sm primary-background text-white w-100"
-            disabled={isPending}
+          <Button
+            block
             onClick={() => {
               handleUpdate();
             }}
+            loading={isPending}
           >
-            {isPending ? <SingleSpinner /> : "Update Category"}
-          </button>
+            Update Category
+          </Button>
         </div>
       </div>
     </>

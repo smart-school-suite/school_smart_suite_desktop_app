@@ -2,7 +2,7 @@ import { AnimatePresence, motion } from "framer-motion";
 import { CircleAlert, FileSpreadsheet, RefreshCw, Trash2, UploadCloud } from "lucide-react";
 import { useRef, useState } from "react";
 import { SingleSpinner } from "../Spinners/Spinners";
-
+import Button from "../Buttons/Button";
 /**
  * File picker for imports: the whole area is one large target (click, drop
  * or Enter/Space), and it always shows where things stand — waiting,
@@ -47,12 +47,10 @@ export default function ImportDropzone({ status, file, error, onFile, onClear })
             {file.size} · {file.rows.toLocaleString()} {file.rows === 1 ? "row" : "rows"} ready to check
           </span>
         </div>
-        <button type="button" onClick={open} className="border rounded-3 bg-white px-2 py-1 font-size-sm d-flex flex-row align-items-center gap-1">
+        <Button variant="secondary" size="sm" onClick={open}>
           <RefreshCw size={14} /> Replace
-        </button>
-        <button type="button" onClick={onClear} className="border rounded-3 bg-white p-1 d-grid text-red-600" style={{ width: "2rem", height: "2rem", placeItems: "center" }} aria-label="Remove file">
-          <Trash2 size={14} />
-        </button>
+        </Button>
+        <Button variant="secondary" size="sm" danger icon={Trash2} onClick={onClear} aria-label="Remove file" />
         <HiddenInput inputRef={inputRef} onFile={onFile} />
       </motion.div>
     );

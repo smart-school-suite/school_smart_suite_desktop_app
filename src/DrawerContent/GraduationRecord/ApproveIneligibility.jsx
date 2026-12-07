@@ -3,11 +3,10 @@ import { useState } from "react";
 import { textareaSchema } from "../../ComponentConfig/YupValidationSchema";
 import HorizontalDashedLine from "../../components/DashedLine/HorizonetalDashedLine";
 import { TextAreaInput } from "../../components/FormComponents/InputComponents";
-import { SingleSpinner } from "../../components/Spinners/Spinners";
 import { useApproveInEligility } from "../../hooks/graduationRecord/useApproveInEligibility";
 import FormErrorBanner from "../../components/errors/FormErrorBanner";
 import { useFormError } from "../../hooks/form/useFormError";
-
+import Button from "../../components/Buttons/Button";
 function ApproveIneligibility({ drawerData = {}, handleClose = () => {} }) {
   const { mutate: approveIneligibility, isPending = false } =
     useApproveInEligility(handleClose) || {};
@@ -182,22 +181,10 @@ function ApproveIneligibility({ drawerData = {}, handleClose = () => {} }) {
         <div className="d-flex flex-column w-100">
           <HorizontalDashedLine dashed={false} color="#ccc" thickness={0.5} />
           <div className="d-flex flex-row align-items-center justify-content-between py-2 px-2">
-            <button
-              type="button"
-              className="border-none bg-none cursor-pointer"
-              onClick={() => handleClose?.()}
-              disabled={isPending}
-            >
+            <Button variant="ghost" onClick={() => handleClose?.()} disabled={isPending}>
               Close
-            </button>
-            <button
-              type="button"
-              disabled={isPending}
-              className="border-none rounded-3 bg-red-600 text-white font-size-sm px-3 py-2 cursor-pointer"
-              onClick={handleApproveIneligibility}
-            >
-              {isPending ? <SingleSpinner /> : "Approve Ineligibility"}
-            </button>
+            </Button>
+            <Button danger onClick={handleApproveIneligibility} loading={isPending}>Approve Ineligibility</Button>
           </div>
         </div>
       </div>

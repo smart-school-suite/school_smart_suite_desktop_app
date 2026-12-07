@@ -12,12 +12,11 @@ import {
 } from "lucide-react";
 import FormErrorBanner from "../../components/errors/FormErrorBanner";
 import RectangleSkeleton from "../../components/SkeletonPageLoader/RectangularSkeleton";
-import { SingleSpinner } from "../../components/Spinners/Spinners";
 import { useFormError } from "../../hooks/form/useFormError";
 import { useActivateSemesterTimetable } from "../../hooks/semesterTimetable/useActivateVersion";
 import { useGetActivationCheck } from "../../hooks/semesterTimetable/useGetActivationCheck";
 import { parseServerError } from "../../utils/functions";
-
+import Button from "../../components/Buttons/Button";
 const CLASH = {
   teacher: { icon: User, label: "Teacher clash" },
   hall: { icon: Building2, label: "Hall clash" },
@@ -116,16 +115,12 @@ function ActivateTimetableVersion({ handleClose, rowData }) {
       </div>
 
       <div className="d-flex flex-row align-items-center justify-content-end gap-2 border-top px-3 py-2">
-        <button className="border rounded-3 bg-none px-3 py-1 font-size-sm" onClick={handleClose}>
+        <Button variant="secondary" size="sm" onClick={handleClose}>
           Cancel
-        </button>
-        <button
-          className={`border-none rounded-3 primary-background text-white px-3 py-1 font-size-sm ${canActivate ? "" : "opacity-50"}`}
-          disabled={!canActivate || activate.isPending}
-          onClick={handleActivate}
-        >
-          {activate.isPending ? <SingleSpinner /> : "Activate timetable"}
-        </button>
+        </Button>
+        <Button disabled={!canActivate} loading={activate.isPending} onClick={handleActivate}>
+          Activate timetable
+        </Button>
       </div>
     </div>
   );

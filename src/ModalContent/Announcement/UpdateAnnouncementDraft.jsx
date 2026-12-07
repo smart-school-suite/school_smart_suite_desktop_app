@@ -27,12 +27,12 @@ import { useGetSpecialties } from "../../hooks/specialty/useGetSpecialties";
 import { useGetTeachers } from "../../hooks/teacher/useGetTeachers";
 import { useGetSchoolAdmins } from "../../hooks/schoolAdmin/useGetSchoolAdmins";
 import { announcementStatus } from "../../data/data";
-import { SingleSpinner } from "../../components/Spinners/Spinners";
 import { useGetAnnouncementDetails } from "../../hooks/announcement/useGetAnnouncementDetails";
 import { useUpdateAnnouncementDraft } from "../../hooks/announcement/useUpdateAnnouncementDraft";
 import RectangleSkeleton from "../../components/SkeletonPageLoader/RectangularSkeleton";
 import FormErrorBanner from "../../components/errors/FormErrorBanner";
 import { useFormError } from "../../hooks/form/useFormError";
+import Button from "../../components/Buttons/Button";
 function UpdateAnnouncementDraft({ handleClose, rowData }) {
   const { id: announcementId } = rowData;
   const [tab, setTab] = useState("createContent");
@@ -464,14 +464,13 @@ function UpdateContent({
         className="mb-2"
       />
       <div className="d-flex flex-row align-items-center mt-2 justify-content-end">
-        <button
-          className="border-none rounded-3 px-4 py-2 primary-background text-white font-size-sm"
+        <Button
           onClick={() => {
             handleNext();
           }}
         >
           Next
-        </button>
+        </Button>
       </div>
     </>
   );
@@ -812,15 +811,14 @@ function CreateAnnouncement({
           </span>
           <span>Back</span>
         </div>
-        <button
-          className="border-none rounded-3 px-4 py-2 primary-background text-white font-size-sm"
+        <Button
           onClick={() => {
             handleCreateAnnouncement();
           }}
-          disabled={isPending}
+          loading={isPending}
         >
-          {isPending ? <SingleSpinner /> : <span>Update Announcement</span>}
-        </button>
+          <span>Update Announcement</span>
+        </Button>
       </div>
     </>
   );

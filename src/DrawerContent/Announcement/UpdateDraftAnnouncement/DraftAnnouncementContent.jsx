@@ -14,7 +14,7 @@ import { useGetAnnouncementCategories } from "../../../hooks/announcement/useGet
 import { useGetAnnouncementLabels } from "../../../hooks/announcement/useGetAnnouncementLabels";
 import { useGetAnnouncementTags } from "../../../hooks/announcement/useGetAnnouncementTags";
 import { useSelector, useDispatch } from "react-redux";
-import { ShieldAlert, Info, TriangleAlert, CircleCheck, X } from "lucide-react";
+import { ShieldAlert, Info, TriangleAlert, CircleCheck } from "lucide-react";
 import RectangleSkeleton from "../../../components/SkeletonPageLoader/RectangularSkeleton";
 import { motion, AnimatePresence } from "framer-motion";
 import { ModalButton } from "../../../components/DataTableComponents/ActionComponent";
@@ -30,6 +30,7 @@ import { useEffect, Fragment, useRef } from "react";
 import UpdateDraftDiscardWarning from "../../../ModalContent/Announcement/UpdateDraftDiscardWarning";
 import FormErrorBanner from "../../../components/errors/FormErrorBanner";
 import { useFormError } from "../../../hooks/form/useFormError";
+import Button, { CloseButton } from "../../../components/Buttons/Button";
 function DraftAnnouncementContent({
   handleClose,
   currentStep,
@@ -173,37 +174,16 @@ function DraftAnnouncementContent({
                 closeOnOutsideClick={false}
                 closeOnEscape={false}
               >
-                <button
-                  className="bg-none border-none border rounded-circle"
-                  style={{
-                    width: "2rem",
-                    height: "2rem",
-                    display: "grid",
-                    placeItems: "center",
-                    cursor: "pointer",
-                  }}
-                >
-                  <X size={16} />
-                </button>
+                <CloseButton />
               </ModalButton>
             ) : (
-              <button
-                className="bg-none border-none border rounded-circle"
+              <CloseButton
                 aria-label="Close drawer"
                 onClick={() => {
                   handleClose();
                   dispatch(resetUpdateDraftState());
                 }}
-                style={{
-                  width: "2rem",
-                  height: "2rem",
-                  display: "grid",
-                  placeItems: "center",
-                  cursor: "pointer",
-                }}
-              >
-                <X size={16} />
-              </button>
+              />
             )}
           </div>
           <div className="d-flex flex-row align-items-center justify-content-between font-size-sm px-2 pt-2">
@@ -226,22 +206,12 @@ function DraftAnnouncementContent({
               <div className="bg-red-50 text-red-800 font-size-sm rounded-2 px-2 py-1">
                 <div className="d-flex flex-row align-items-center justify-content-between">
                   <span className="fw-semibold">{errors?.title}</span>
-                  <button
-                    className="bg-none border-none rounded-circle"
+                  <CloseButton
                     aria-label="Close drawer"
                     onClick={() => {
                       setErrors(null);
                     }}
-                    style={{
-                      width: "2rem",
-                      height: "2rem",
-                      display: "grid",
-                      placeItems: "center",
-                      cursor: "pointer",
-                    }}
-                  >
-                    <X size={16} />
-                  </button>
+                  />
                 </div>
                 <ul>
                   <li>
@@ -584,22 +554,16 @@ function DraftAnnouncementContent({
                     closeOnOutsideClick={false}
                     closeOnEscape={false}
                   >
-                    <button className="border-none bg-none">Cancel</button>
+                    <Button variant="ghost">Cancel</Button>
                   </ModalButton>
                 ) : (
-                  <button
-                    className="border-none bg-none"
-                    onClick={() => handleClose()}
-                  >
+                  <Button variant="ghost" onClick={() => handleClose()}>
                     Cancel
-                  </button>
+                  </Button>
                 )}
-                <button
-                  className="border-none rounded-3 primary-background text-white font-size-sm px-3 py-2"
-                  onClick={() => handleNext()}
-                >
+                <Button onClick={() => handleNext()}>
                   Next
-                </button>
+                </Button>
               </div>
             </div>
           </div>

@@ -1,12 +1,11 @@
-import { CircleX } from "lucide-react";
 import { useState } from "react";
 import { useSelector } from "react-redux";
 import { numberSchema } from "../../../ComponentConfig/YupValidationSchema";
 import { NumberInput } from "../../../components/FormComponents/InputComponents";
-import { SingleSpinner } from "../../../components/Spinners/Spinners";
 import { useUpdateSetting } from "../../../hooks/schoolBranchSetting/useUpdateSetting";
 import FormErrorBanner from "../../../components/errors/FormErrorBanner";
 import { useFormError } from "../../../hooks/form/useFormError";
+import Button, { CloseButton } from "../../../components/Buttons/Button";
 function MaxTuitionFeeDebtSetting({ handleClose, rowData }) {
   const { mutate: updateSetting, isPending } = useUpdateSetting(handleClose);
   const { formError, errorBannerRef, handleServerError, clearFormError } =
@@ -52,20 +51,7 @@ function MaxTuitionFeeDebtSetting({ handleClose, rowData }) {
             <div>
               <span className="font-size-sm fw-semibold">Max Tuition Fee Debt</span>
             </div>
-            <button
-              onClick={handleClose}
-              disabled={isPending}
-              className="border-none border rounded-circle bg-transparent p-0"
-              style={{
-                width: "2rem",
-                height: "2rem",
-                display: "grid",
-                placeItems: "center",
-                cursor: "pointer",
-              }}
-            >
-              <CircleX size={16} />
-            </button>
+            <CloseButton onClick={handleClose} disabled={isPending} />
           </div>
         </div>
         <FormErrorBanner
@@ -111,26 +97,15 @@ function MaxTuitionFeeDebtSetting({ handleClose, rowData }) {
 
         <div className="mt-auto border-top p-2" style={{ height: "8dvh" }}>
           <div className="d-flex flex-row align-items-center justify-content-end gap-2 w-100">
-            <button
-              className="border-none px-3 py-2 border rounded-3 font-size-sm w-50 bg-none"
+            <Button
+              variant="secondary"
+              className="w-50"
               onClick={handleClose}
               disabled={isPending}
             >
               Cancel
-            </button>
-            <button
-              onClick={handleUpdate}
-              disabled={isPending}
-              className="border-none px-3 py-2 rounded-3 font-size-sm primary-background text-white w-50 d-flex align-items-center justify-content-center gap-2"
-            >
-              {isPending ? (
-                <>
-                  <SingleSpinner />
-                </>
-              ) : (
-                "Yes Update"
-              )}
-            </button>
+            </Button>
+            <Button className="w-50" onClick={handleUpdate} loading={isPending}>Yes Update</Button>
           </div>
         </div>
       </div>

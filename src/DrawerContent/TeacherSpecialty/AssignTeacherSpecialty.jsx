@@ -3,11 +3,9 @@ import { Dot, Plus } from "lucide-react";
 import { useMemo, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import HorizontalDashedLine from "../../components/DashedLine/HorizonetalDashedLine";
-import { EmptyStateButton } from "../../components/errors/EmptyState";
 import FormErrorBanner from "../../components/errors/FormErrorBanner";
 import SearchInput from "../../components/input/search";
 import RectangleSkeleton from "../../components/SkeletonPageLoader/RectangularSkeleton";
-import { SingleSpinner } from "../../components/Spinners/Spinners";
 import TeacherSelectList from "../../components/Teacher/TeacherSelectList";
 import { useDebounce } from "../../hooks/common/useDebounce";
 import { useFormError } from "../../hooks/form/useFormError";
@@ -19,6 +17,7 @@ import { SpecialtyIcon } from "../../icons/Icons";
 import { filterTeachers, isEmptyListError } from "../../utils/teacher/teacherFilters";
 
 
+import Button from "../../components/Buttons/Button";
 function SpecialtySummary({ specialtyId }) {
   const { data, isLoading, error } = useGetSpecialtyDetails(specialtyId);
   const specialty = data?.data;
@@ -163,9 +162,9 @@ export default function AssignTeacherSpecialty({ handleClose, drawerData }) {
         description:
           "Your school has no teachers yet. Create teachers first, then come back to assign them to this specialty.",
         actions: (
-          <EmptyStateButton icon={Plus} onClick={goToTeachers}>
+          <Button icon={Plus} onClick={goToTeachers}>
             Go to Teachers
-          </EmptyStateButton>
+          </Button>
         ),
       }
     : {
@@ -235,30 +234,26 @@ export default function AssignTeacherSpecialty({ handleClose, drawerData }) {
         <div className="d-flex flex-column w-100 font-size-sm">
           <HorizontalDashedLine dashed={false} color="#ccc" thickness={0.5} />
           <div className="d-flex flex-row align-items-center justify-content-between p-2">
-            <button type="button" className="border-none bg-none" onClick={() => handleClose?.()}>
+            <Button variant="ghost" onClick={() => handleClose?.()}>
               Cancel
-            </button>
+            </Button>
             <div className="d-flex flex-row align-items-center gap-3">
               {selectedIds.size > 0 && (
                 <span className="text-iron-500">
                   {selectedIds.size} selected
                 </span>
               )}
-              <button
-                type="button"
-                className="border-none rounded-3 primary-background text-white font-size-sm px-3 py-2"
+              <Button
                 onClick={handleAssignTeachers}
-                disabled={isAssigning || selectedIds.size === 0}
-                style={{ opacity: selectedIds.size === 0 ? 0.6 : 1 }}
+                disabled={selectedIds.size === 0}
+                loading={isAssigning}
               >
-                {isAssigning ? (
-                  <SingleSpinner />
-                ) : selectedIds.size > 1 ? (
+                {selectedIds.size > 1 ? (
                   `Assign ${selectedIds.size} Teachers`
                 ) : (
                   "Assign Teacher"
                 )}
-              </button>
+              </Button>
             </div>
           </div>
         </div>

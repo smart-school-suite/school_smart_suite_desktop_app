@@ -21,7 +21,7 @@ import RectangleSkeleton from "../../components/SkeletonPageLoader/RectangularSk
 import ChangePassword from "../../DrawerContent/Profile/ChangePassword";
 import EditProfile from "../../DrawerContent/Profile/EditProfile";
 import { useGetAuthSchoolAdmin } from "../../hooks/schoolAdmin/useGetAuthSchoolAdmin";
-
+import Button from "../../components/Buttons/Button";
 const SECTIONS = [
   {
     title: "Personal details",
@@ -96,14 +96,10 @@ function Profile() {
                 portal
               />
             </div>
-            <button
-              type="button"
-              className="btn btn-light border font-size-sm d-inline-flex align-items-center gap-2"
-              onClick={() => openEditor()}
-            >
+            <Button variant="secondary" onClick={() => openEditor()}>
               <UserRoundPen size={15} strokeWidth={1.75} />
               Edit profile
-            </button>
+            </Button>
           </div>
           <div className="d-flex flex-column gap-1">
             <span className="font-size-md fw-semibold text-capitalize">{schoolAdmin?.name}</span>
@@ -140,24 +136,26 @@ function Profile() {
               JPEG, PNG or WebP. You can crop it before it's saved.
             </span>
           </span>
-          <button
-            type="button"
-            className="btn btn-light border font-size-sm d-inline-flex align-items-center gap-2 flex-shrink-0"
+          <Button
+            variant="secondary"
+            className="flex-shrink-0"
             onClick={photo.openPicker}
           >
             <ImageUp size={15} strokeWidth={1.75} />
             {photo.hasPhoto ? "Change" : "Upload"}
-          </button>
+          </Button>
           {photo.hasPhoto && (
-            <button
-              type="button"
-              className="profile-icon-btn d-grid place-items-center border-0 rounded-circle text-red-600 hover-bg-red-50 flex-shrink-0"
+            <Button
+              variant="ghost"
+              shape="circle"
+              danger
+              className="flex-shrink-0"
               onClick={photo.requestRemove}
               aria-label="Remove profile photo"
               title="Remove profile photo"
             >
               <Trash2 size={16} strokeWidth={1.75} />
-            </button>
+            </Button>
           )}
         </div>
       </SettingsSection>

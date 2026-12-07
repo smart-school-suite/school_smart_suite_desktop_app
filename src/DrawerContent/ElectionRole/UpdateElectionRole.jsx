@@ -3,13 +3,12 @@ import HorizontalDashedLine from "../../components/DashedLine/HorizonetalDashedL
 import EmptyState from "../../components/errors/EmptyState";
 import FormErrorBanner from "../../components/errors/FormErrorBanner";
 import RectangleSkeleton from "../../components/SkeletonPageLoader/RectangularSkeleton";
-import { SingleSpinner } from "../../components/Spinners/Spinners";
 import { useGetElectionRoleDetails } from "../../hooks/electionRole/useGetElectionRoleDetails";
 import { useUpdateElectionRole } from "../../hooks/electionRole/useUpdateElectionRole";
 import { useFormError } from "../../hooks/form/useFormError";
 import { serverErrorCopy } from "../../utils/election/electionDisplay";
 import PositionForm, { positionFromRole, positionToPayload } from "./PositionForm";
-
+import Button from "../../components/Buttons/Button";
 function UpdateElectionRole({ drawerData, handleClose }) {
   const electionRoleId = drawerData?.id;
   const { data, isLoading, error } = useGetElectionRoleDetails(electionRoleId);
@@ -62,10 +61,8 @@ function UpdateElectionRole({ drawerData, handleClose }) {
         <div className="d-flex flex-column w-100">
           <HorizontalDashedLine dashed={false} color="#ccc" thickness={0.5} />
           <div className="d-flex flex-row align-items-center justify-content-between p-2">
-            <button type="button" className="border-none bg-none" onClick={() => handleClose?.()}>Cancel</button>
-            <button type="button" className="border-none rounded-3 primary-background text-white font-size-sm px-3 py-2" onClick={handleSubmit} disabled={isPending}>
-              {isPending ? <SingleSpinner /> : "Save Changes"}
-            </button>
+            <Button variant="ghost" onClick={() => handleClose?.()}>Cancel</Button>
+            <Button onClick={handleSubmit} loading={isPending}>Save Changes</Button>
           </div>
         </div>
       </div>

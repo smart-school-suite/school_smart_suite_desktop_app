@@ -1,12 +1,10 @@
-import { CircleX } from "lucide-react";
 import { useRef, useState } from "react";
 import { timeValidationSchema } from "../../../ComponentConfig/YupValidationSchema";
 import FormErrorBanner from "../../../components/errors/FormErrorBanner";
 import { TimeInput } from "../../../components/FormComponents/InputComponents";
-import { SingleSpinner } from "../../../components/Spinners/Spinners";
 import { useFormError } from "../../../hooks/form/useFormError";
 import { useUpdateSetting } from "../../../hooks/schoolBranchSetting/useUpdateSetting";
-
+import Button, { CloseButton } from "../../../components/Buttons/Button";
 // Edits a 24-hour HH:MM time setting. The API also checks that the school
 // day opens before it closes; that error is shown in the banner.
 function SchoolDayTimeSetting({ handleClose = () => {}, rowData, title, label }) {
@@ -46,15 +44,7 @@ function SchoolDayTimeSetting({ handleClose = () => {}, rowData, title, label })
       >
         <div className="d-flex flex-row align-items-center justify-content-between">
           <span className="font-size-sm fw-semibold">{title}</span>
-          <button
-            type="button"
-            onClick={handleClose}
-            disabled={isPending}
-            className="border-none border rounded-circle bg-transparent p-0"
-            style={{ width: "2rem", height: "2rem", display: "grid", placeItems: "center", cursor: "pointer" }}
-          >
-            <CircleX size={16} />
-          </button>
+          <CloseButton onClick={handleClose} disabled={isPending} />
         </div>
       </div>
       <FormErrorBanner
@@ -98,22 +88,15 @@ function SchoolDayTimeSetting({ handleClose = () => {}, rowData, title, label })
 
       <div className="mt-auto border-top p-2" style={{ height: "8dvh" }}>
         <div className="d-flex flex-row align-items-center justify-content-end gap-2 w-100 h-100">
-          <button
-            type="button"
-            className="border-none px-3 py-2 border rounded-3 font-size-sm w-50 bg-none"
+          <Button
+            variant="secondary"
+            className="w-50"
             onClick={handleClose}
             disabled={isPending}
           >
             Cancel
-          </button>
-          <button
-            type="button"
-            onClick={handleUpdate}
-            disabled={isPending}
-            className="border-none px-3 py-2 rounded-3 font-size-sm bg-primary-500 text-white w-50 d-flex align-items-center justify-content-center gap-2"
-          >
-            {isPending ? <SingleSpinner /> : "Save Changes"}
-          </button>
+          </Button>
+          <Button className="w-50" onClick={handleUpdate} loading={isPending}>Save Changes</Button>
         </div>
       </div>
     </div>

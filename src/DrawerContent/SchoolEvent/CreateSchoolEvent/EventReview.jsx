@@ -12,7 +12,6 @@ import { useDispatch, useSelector } from "react-redux";
 import { dateTimeValidationSchema } from "../../../ComponentConfig/YupValidationSchema";
 import HorizontalDashedLine from "../../../components/DashedLine/HorizonetalDashedLine";
 import { DateTimeInput } from "../../../components/FormComponents/InputComponents";
-import { SingleSpinner } from "../../../components/Spinners/Spinners";
 import FormErrorBanner from "../../../components/errors/FormErrorBanner";
 import { useFormError } from "../../../hooks/form/useFormError";
 import { useCreateSchoolEvent } from "../../../hooks/schoolEvent/useCreateSchoolEvent";
@@ -31,7 +30,7 @@ import { eventImageUrl } from "./EventContent";
 import ImageCarousel from "../../../components/image/ImageCarousel";
 import { orderImageItems } from "../../../components/FormComponents/MultiImageUploader";
 import { validateEventAudience } from "./EventAudience";
-
+import Button from "../../../components/Buttons/Button";
 // What an event still needs before it can be published, with the step to fix it.
 const CONTENT_STEP = 0;
 const INVITEES_STEP = 2;
@@ -356,27 +355,27 @@ function EventReview({
               </div>
               <HorizontalDashedLine dashed={false} color="#ccc" thickness={0.2} />
               <div className="d-flex flex-row align-items-center justify-content-end gap-2">
-                <button
-                  className="rounded-3 py-2 px-3 bg-none border-none border"
+                <Button
+                  variant="secondary"
                   onClick={() => handleNavigate(2)}
                   disabled={isPending}
                 >
                   Edit Invitees
-                </button>
-                <button
-                  className="rounded-3 py-2 px-3 bg-none border-none border"
+                </Button>
+                <Button
+                  variant="secondary"
                   onClick={() => handleNavigate(1)}
                   disabled={isPending}
                 >
                   Edit Images
-                </button>
-                <button
-                  className="rounded-3 py-2 px-3 bg-none border-none border"
+                </Button>
+                <Button
+                  variant="secondary"
                   onClick={() => handleNavigate(0)}
                   disabled={isPending}
                 >
                   Edit Content
-                </button>
+                </Button>
               </div>
             </div>
           </div>
@@ -446,28 +445,21 @@ function EventReview({
         <div className="d-flex flex-column w-100">
           <HorizontalDashedLine dashed={false} color="#ccc" thickness={0.5} />
           <div className="d-flex flex-row align-items-center justify-content-between p-2">
-            <button
-              className="border-none bg-none cursor-pointer"
-              onClick={() => previousStep()}
-              disabled={isPending}
-            >
+            <Button variant="ghost" onClick={() => previousStep()} disabled={isPending}>
               <span>Back To Invitees</span>
-            </button>
-            <button
-              className="border-none rounded-3 primary-background text-white font-size-sm px-3 py-2 cursor-pointer"
+            </Button>
+            <Button
               onClick={() => handleSubmit()}
-              disabled={isPending || !canPublish}
+              disabled={!canPublish}
               title={canPublish ? undefined : "Finish the missing details to publish"}
-              style={{ opacity: canPublish ? 1 : 0.5, transition: "opacity 150ms ease" }}
+              loading={isPending}
             >
-              {isPending ? (
-                <SingleSpinner />
-              ) : isDraftEdit ? (
+              {isDraftEdit ? (
                 "Publish Event"
               ) : (
                 "Create Event"
               )}
-            </button>
+            </Button>
           </div>
         </div>
       </div>

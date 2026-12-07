@@ -1,5 +1,4 @@
 import { useRef, useState } from "react";
-import { SingleSpinner } from "../../components/Spinners/Spinners";
 import { Icon } from "@iconify/react";
 import CustomDropdown from "../../components/Dropdowns/Dropdowns";
 import { useCreateCourse } from "../../hooks/course/useCreateCourse";
@@ -22,6 +21,7 @@ import { useGetCourseTypes } from "../../hooks/course/useGetCourseTypes";
 import FormErrorBanner from "../../components/errors/FormErrorBanner";
 import { useFormError } from "../../hooks/form/useFormError";
 import { RichTextEditor } from "../../components/FormComponents/RichTextEditor/RichTextEditor";
+import Button from "../../components/Buttons/Button";
 function CreateJointCourse({ handleClose }) {
   const courseCodeRef = useRef();
   const courseTitleRef = useRef();
@@ -305,14 +305,15 @@ function CreateJointCourse({ handleClose }) {
         />
         <div className="mt-4">
           <div className="d-flex flex-row align-items-center justify-content-end gap-2 w-100">
-            <button
-              className="border-none px-3 py-2 rounded-3 font-size-sm primary-background text-white w-100"
+            <Button
+              block
               onClick={() => {
                 handleSubmit();
               }}
+              loading={isPending}
             >
-              {isPending ? <SingleSpinner /> : "Create Course"}
-            </button>
+              Create Course
+            </Button>
           </div>
         </div>
       </div>

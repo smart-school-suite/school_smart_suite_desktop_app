@@ -3,13 +3,13 @@ import { useMemo, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import ParticipantIdentity from "../../components/Election/ParticipantIdentity";
 import SectionCard from "../../components/Election/SectionCard";
-import EmptyState, { EmptyStateButton } from "../../components/errors/EmptyState";
+import EmptyState from "../../components/errors/EmptyState";
 import SearchInput from "../../components/input/search";
 import RectangleSkeleton from "../../components/SkeletonPageLoader/RectangularSkeleton";
 import { useDebounce } from "../../hooks/common/useDebounce";
 import { useGetElectionHistory } from "../../hooks/election/useGetElectionHistory";
 import { formatElectionDate, matchesQuery, serverErrorCopy } from "../../utils/election/electionDisplay";
-
+import Button from "../../components/Buttons/Button";
 const MASCOT_HEIGHT = "7rem";
 
 /**
@@ -58,7 +58,7 @@ export default function ElectionHistory() {
           mascotHeight={MASCOT_HEIGHT}
           title="No completed elections yet"
           description="Once an election's results are published it appears here with its winners, turnout and candidates."
-          actions={<EmptyStateButton icon={Vote} onClick={() => navigate("/elections")}>Go to Elections</EmptyStateButton>}
+          actions={<Button icon={Vote} onClick={() => navigate("/elections")}>Go to Elections</Button>}
         />
       );
     }
@@ -70,7 +70,7 @@ export default function ElectionHistory() {
           mascotHeight={MASCOT_HEIGHT}
           title="No matching elections"
           description={`No past election or winner matches "${debouncedSearch}".`}
-          actions={<EmptyStateButton variant="secondary" onClick={() => setSearch("")}>Clear search</EmptyStateButton>}
+          actions={<Button variant="secondary" onClick={() => setSearch("")}>Clear search</Button>}
         />
       );
     }
@@ -82,13 +82,13 @@ export default function ElectionHistory() {
               title={item.election?.title ?? item.election_type?.election_title}
               description={`${item.election_type?.election_title ?? ""} · ${item.system_academic_year?.name ?? ""} · results published ${formatElectionDate(item.election?.results_published_at)} · ${item.candidates_count} candidates · ${item.votes_count} ballots`}
               actions={
-                <button
-                  type="button"
-                  className="border rounded-3 bg-white font-size-xs px-2 py-1 d-flex flex-row align-items-center gap-1"
+                <Button
+                  variant="secondary"
+                  size="sm"
                   onClick={() => navigate(`/elections/${item.election?.id}?tab=results`)}
                 >
                   Full results <ChevronRight size={13} />
-                </button>
+                </Button>
               }
             >
               {item.winners.length === 0 ? (

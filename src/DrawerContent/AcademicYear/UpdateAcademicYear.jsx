@@ -13,7 +13,6 @@ import LockedList from "../../components/UpdateRules/LockedList";
 import LockedValue from "../../components/UpdateRules/LockedValue";
 import ReadOnlyNotice from "../../components/UpdateRules/ReadOnlyNotice";
 import RuleDateField from "../../components/UpdateRules/RuleDateField";
-import { SingleSpinner } from "../../components/Spinners/Spinners";
 import { useGetSchoolAcademicYearUpdateRules } from "../../hooks/academicYear/useGetSchoolAcademicYearUpdateRules";
 import { useUpdateSchoolAcademicYear } from "../../hooks/academicYear/useUpdateSchoolAcademicYear";
 import { useFormError } from "../../hooks/form/useFormError";
@@ -22,6 +21,7 @@ import { boundsFor, dateError } from "../../utils/updateRules/dateRules";
 import { formatScheduleDate } from "../../utils/feeSchedule/scheduleRules";
 
 
+import Button from "../../components/Buttons/Button";
 const DEPENDENTS = [
   { key: "students", label: "Students", icon: GraduationCap },
   { key: "tuition_fees", label: "Tuition records", icon: Wallet, hintKey: "paid_tuition_fees", hint: (n) => `${n} with payments` },
@@ -212,9 +212,9 @@ function UpdateAcademicYearForm({ rules, handleClose }) {
         <div className="d-flex flex-column w-100 font-size-sm">
           <HorizontalDashedLine dashed={false} color="#ccc" thickness={0.5} />
           <div className="d-flex flex-row align-items-center justify-content-between gap-3 p-2">
-            <button type="button" className="border-none bg-none" onClick={() => handleClose?.()}>
+            <Button variant="ghost" onClick={() => handleClose?.()}>
               {anyEditable ? "Cancel" : "Close"}
-            </button>
+            </Button>
             {anyEditable && (
               <div className="d-flex flex-row align-items-center gap-3" style={{ minWidth: 0 }}>
                 <span
@@ -223,15 +223,14 @@ function UpdateAcademicYearForm({ rules, handleClose }) {
                 >
                   {problems.length ? problems[0] : isDirty ? "Ready to save" : "No changes yet"}
                 </span>
-                <button
-                  type="button"
-                  className="border-none rounded-3 primary-background text-white font-size-sm px-3 py-2 flex-shrink-0"
+                <Button
+                  className="flex-shrink-0"
                   onClick={handleSave}
                   disabled={!canSave}
-                  style={{ opacity: canSave ? 1 : 0.6 }}
+                  loading={isPending}
                 >
-                  {isPending ? <SingleSpinner /> : "Save Changes"}
-                </button>
+                  Save Changes
+                </Button>
               </div>
             )}
           </div>

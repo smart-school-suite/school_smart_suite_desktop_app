@@ -4,22 +4,12 @@ import RectangleSkeleton from "../../components/SkeletonPageLoader/RectangularSk
 import { useGetAssignableTeachers } from "../../hooks/teacherSpecialty/useGetAssignableTeacherSpecialtyId";
 import { Fragment, useState } from "react";
 import { useAssignTeachers } from "../../hooks/teacherSpecialty/useAssignTeachers";
-import { SingleSpinner } from "../../components/Spinners/Spinners";
 import { NotFoundError } from "../../components/errors/Error";
-import {
-  CircleX,
-  ChevronDown,
-  Plus,
-  Dot,
-  ArrowRight,
-  Trash2,
-  TriangleAlert,
-  Info,
-  CircleCheck,
-} from "lucide-react";
+import { Dot, ArrowRight, TriangleAlert, Info, CircleCheck } from "lucide-react";
 import FormErrorBanner from "../../components/errors/FormErrorBanner";
 import { useFormError } from "../../hooks/form/useFormError";
 import RichTextContent from "../../components/TextComponents/RichTextContent";
+import Button, { CloseButton } from "../../components/Buttons/Button";
 function AssignTeacherSpecialty({ handleClose, rowData }) {
   const {
     data: specialty,
@@ -62,19 +52,7 @@ function AssignTeacherSpecialty({ handleClose, rowData }) {
               </span>
               <small style={{ fontSize:"0.7rem"}}>Select one or more teachers to join this specialty.</small>
             </div>
-            <button
-              onClick={() => handleClose()}
-              className="border-none border rounded-circle bg-transparent p-0"
-              style={{
-                width: "2rem",
-                height: "2rem",
-                display: "grid",
-                placeItems: "center",
-                cursor: "pointer",
-              }}
-            >
-              <CircleX size={16} />
-            </button>
+            <CloseButton onClick={() => handleClose()} />
           </div>
         </div>
         <FormErrorBanner
@@ -278,22 +256,16 @@ function AssignTeacherSpecialty({ handleClose, rowData }) {
         </div>
         <div className="mt-auto border-top p-2" style={{ height: "8dvh" }}>
           <div className="d-flex flex-row align-items-center justify-content-between">
-            <button
-              className="border-none bg-transparent d-flex flex-row align-items-center font-size-sm gap-2"
-              onClick={() => handleClose()}
-            >
+            <Button variant="ghost" onClick={() => handleClose()}>
               <span>Cancel</span>
-            </button>
-            <button
-              className="primary-background text-white rounded-3 p-2 font-size-sm border-none border mt-auto"
+            </Button>
+            <Button
+              className="mt-auto"
               onClick={() => handleAssignTeachers()}
+              loading={isAssigning}
             >
-              {isAssigning ? (
-                <SingleSpinner />
-              ) : (
-                `Assign Teacher ${selectedTeachers.length}`
-              )}
-            </button>
+              {`Assign Teacher ${selectedTeachers.length}`}
+            </Button>
           </div>
         </div>
       </div>

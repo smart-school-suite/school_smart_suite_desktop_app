@@ -1,5 +1,4 @@
 import { Badge, BADGE_CONTEXT, getBadgeLabel } from "@/components/Renderer/badges";
-import { CircleX } from "lucide-react";
 import ParticipantIdentity from "../../components/Election/ParticipantIdentity";
 import EmptyState from "../../components/errors/EmptyState";
 import RectangleSkeleton from "../../components/SkeletonPageLoader/RectangularSkeleton";
@@ -9,6 +8,7 @@ import {
   serverErrorCopy,
 } from "../../utils/election/electionDisplay";
 
+import { CloseButton } from "../../components/Buttons/Button";
 function Section({ title, empty, children, count }) {
   return (
     <div className="d-flex flex-column gap-2">
@@ -40,9 +40,7 @@ export default function ParticipantHistoryDialog({ rowData, handleClose }) {
     <div className="w-100 d-flex flex-column">
       <div className="border-bottom rounded-top-4 px-3 py-2 d-flex flex-row align-items-center justify-content-between bg-iron-50">
         <span className="font-size-sm fw-semibold">Election history</span>
-        <button type="button" onClick={() => handleClose?.()} className="border-none border rounded-circle bg-transparent p-0 d-grid" style={{ width: "2rem", height: "2rem", placeItems: "center" }} aria-label="Close">
-          <CircleX size={16} />
-        </button>
+        <CloseButton onClick={() => handleClose?.()} />
       </div>
       <div className="p-3 d-flex flex-column gap-3">
         <ParticipantIdentity person={rowData?.person} name={rowData?.name ?? history?.name} type={rowData?.type} />

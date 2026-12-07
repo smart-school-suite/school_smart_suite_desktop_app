@@ -7,10 +7,10 @@ import { useMarkAllNotificationsAsRead } from "../../hooks/notification/useMarkA
 import { useDeleteAllNotifications, useDeleteNotification, useMarkNotificationAsRead } from "../../hooks/notification/useNotificationActions";
 import { badgeLabel, groupByDay, normalizeNotifications } from "../../utils/notification/notifications";
 import { Drawer } from "../drawer/Drawer";
-import EmptyState, { EmptyStateButton } from "../errors/EmptyState";
+import EmptyState from "../errors/EmptyState";
 import { HEAD_ACTION, HEAD_ACTION_SIZE, headActionTone } from "../NavBars/headAction";
 import NotificationItem, { NOTIF_MOTION } from "./NotificationItem";
-
+import Button from "../Buttons/Button";
 const CONFIRM_RESET_MS = 3000;
 
 /** Current time, refreshed every minute while `active`, so "5 min ago" stays right. */
@@ -136,22 +136,28 @@ export default function NotificationBell() {
               </div>
               <div className="sss-notif__actions">
                 {unreadCount > 0 && (
-                  <button type="button" className="sss-notif__link" onClick={() => markAllRead()} disabled={isMarking}>
+                  <Button
+                    variant="link"
+                    size="sm"
+                    onClick={() => markAllRead()}
+                    disabled={isMarking}
+                  >
                     <CheckCheck size={14} aria-hidden="true" />
                     Mark all read
-                  </button>
+                  </Button>
                 )}
-                <button
-                  type="button"
-                  className={`sss-notif__link sss-notif__link--danger ${confirmClear ? "sss-notif__link--confirm" : ""}`}
+                <Button
+                  variant={confirmClear ? "soft" : "ghost"}
+                  size="sm"
+                  danger
+                  icon={Trash2}
                   onClick={handleClear}
                   onBlur={() => setConfirmClear(false)}
                   disabled={isClearing}
                   aria-live="polite"
                 >
-                  <Trash2 size={14} aria-hidden="true" />
                   {confirmClear ? "Delete all?" : "Clear all"}
-                </button>
+                </Button>
               </div>
             </div>
           )}
@@ -160,16 +166,16 @@ export default function NotificationBell() {
             {(removeFailed || clearFailed) && (
               <div className="sss-notif__banner" role="alert">
                 <span>{clearFailed ? "Couldn't clear your notifications." : "Couldn't delete that notification."} It's back in the list.</span>
-                <button
-                  type="button"
-                  className="sss-notif__link"
+                <Button
+                  variant="link"
+                  size="sm"
                   onClick={() => {
                     resetRemove();
                     resetClear();
                   }}
                 >
                   Dismiss
-                </button>
+                </Button>
               </div>
             )}
             <NotificationContent
@@ -208,10 +214,10 @@ function NotificationContent({ items, filter, now, isPending, isError, error, is
       {isError && (
         <div className="sss-notif__banner" role="alert">
           <span>Couldn't refresh notifications.</span>
-          <button type="button" className="sss-notif__link" onClick={onRetry} disabled={isRefetching}>
+          <Button variant="link" size="sm" onClick={onRetry} disabled={isRefetching}>
             <RotateCcw size={13} aria-hidden="true" />
             Retry
-          </button>
+          </Button>
         </div>
       )}
 
@@ -223,9 +229,9 @@ function NotificationContent({ items, filter, now, isPending, isError, error, is
           title="You're all caught up"
           description="There are no unread notifications."
           action={
-            <button type="button" className="sss-notif__link" onClick={onShowAll}>
+            <Button variant="link" size="sm" onClick={onShowAll}>
               Show all notifications
-            </button>
+            </Button>
           }
         />
       ) : (
@@ -259,9 +265,9 @@ function PanelState({ mascot, title, description, onRetry, retrying = false, act
         mascotHeight="4.5rem"
         actions={
           onRetry ? (
-            <EmptyStateButton icon={RotateCcw} onClick={retrying ? undefined : onRetry}>
+            <Button icon={RotateCcw} onClick={retrying ? undefined : onRetry}>
               {retrying ? "Retrying…" : "Try again"}
-            </EmptyStateButton>
+            </Button>
           ) : (
             action
           )

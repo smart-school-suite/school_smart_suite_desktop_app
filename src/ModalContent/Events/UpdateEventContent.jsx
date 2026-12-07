@@ -17,7 +17,6 @@ import {
 import { ModalButton } from "../../components/DataTableComponents/ActionComponent";
 import RectangleSkeleton from "../../components/SkeletonPageLoader/RectangularSkeleton";
 import { NotFoundError } from "../../components/errors/Error";
-import { SingleSpinner } from "../../components/Spinners/Spinners";
 import FormErrorBanner from "../../components/errors/FormErrorBanner";
 import { useFormError } from "../../hooks/form/useFormError";
 import { useGetActiveEventCategories } from "../../hooks/eventCategory/useGetActiveEventCategories";
@@ -39,7 +38,7 @@ import {
   toImageOrderPayload,
 } from "../../components/FormComponents/MultiImageUploader";
 import { RichTextEditor } from "../../components/FormComponents/RichTextEditor/RichTextEditor";
-
+import Button from "../../components/Buttons/Button";
 /** Drawer for updating a school event's content and images. */
 function UpdateEventContent({ drawerData, handleClose }) {
   const { id: schoolEventId } = drawerData;
@@ -431,21 +430,15 @@ function UpdateEventContent({ drawerData, handleClose }) {
                 closeOnOutsideClick={false}
                 closeOnEscape={false}
               >
-                <button className="border-none bg-none">Cancel</button>
+                <Button variant="ghost">Cancel</Button>
               </ModalButton>
             ) : (
-              <button className="border-none bg-none" onClick={closeDrawer}>
+              <Button variant="ghost" onClick={closeDrawer}>
                 Cancel
-              </button>
+              </Button>
             )}
             {isDirty && (
-              <button
-                className="border-none rounded-3 primary-background text-white font-size-sm px-3 py-2"
-                onClick={() => handleUpdateContent()}
-                disabled={isPending}
-              >
-                {isPending ? <SingleSpinner /> : "Update Content"}
-              </button>
+              <Button onClick={() => handleUpdateContent()} loading={isPending}>Update Content</Button>
             )}
           </div>
         </div>

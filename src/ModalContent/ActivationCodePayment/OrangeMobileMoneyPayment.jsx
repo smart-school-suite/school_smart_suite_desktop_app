@@ -1,13 +1,12 @@
 import { useState, useRef } from "react";
-import { CircleX } from "lucide-react";
 import { useSelector } from "react-redux";
 import { phoneValidationSchema } from "../../ComponentConfig/YupValidationSchema";
 import { allFieldsValid, formatNumber } from "../../utils/functions";
-import { SingleSpinner } from "../../components/Spinners/Spinners";
 import { PhoneNumberInput } from "../../components/FormComponents/InputComponents";
 import { usePurchaseActivationCode } from "../../hooks/activationCode/usePurchaseActivationCode";
 import FormErrorBanner from "../../components/errors/FormErrorBanner";
 import { useFormError } from "../../hooks/form/useFormError";
+import Button, { CloseButton } from "../../components/Buttons/Button";
 function OrangeMobileMoneyPayment({ handleClose, rowData }) {
   const { method = {}, handleCloseDrawer } = rowData || {};
   const moduleState = useSelector(
@@ -101,20 +100,7 @@ function OrangeMobileMoneyPayment({ handleClose, rowData }) {
               {method?.name || "Payment Method"}
             </span>
           </div>
-          <button
-            type="button"
-            onClick={() => handleClose?.()}
-            className="border-none border rounded-circle bg-transparent p-0"
-            style={{
-              width: "2rem",
-              height: "2rem",
-              display: "grid",
-              placeItems: "center",
-              cursor: "pointer",
-            }}
-          >
-            <CircleX size={16} />
-          </button>
+          <CloseButton onClick={() => handleClose?.()} />
         </div>
       </div>
       <FormErrorBanner
@@ -156,22 +142,10 @@ function OrangeMobileMoneyPayment({ handleClose, rowData }) {
           We'll send a payment request to this number
         </p>
 
-        <button
-          type="button"
-          disabled={isPending}
-          className="border-none w-100 font-size-sm p-2 rounded-3 primary-background text-white"
-          onClick={handlePayment}
-          style={{ opacity: isPending ? 0.7 : 1 }}
-        >
-          {isPending ? (
-            <SingleSpinner />
-          ) : (
-            <>
-              Pay {formatNumber(safeGrandTotal.toFixed(2))}{" "}
+        <Button block onClick={handlePayment} loading={isPending}>
+          Pay {formatNumber(safeGrandTotal.toFixed(2))}{" "}
               {moduleState?.summary?.currencySymbol || ""}
-            </>
-          )}
-        </button>
+        </Button>
       </div>
     </>
   );

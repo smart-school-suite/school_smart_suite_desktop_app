@@ -10,9 +10,10 @@ import {
   updatedGradeContext,
   resetScaleState,
 } from "../../../Slices/academics/gradeScaleSlice";
-import { X, Scale, Dot, Sparkles, Cog, CircleCheck, Check } from "lucide-react";
+import { Scale, Dot, Sparkles, Cog, CircleCheck, Check } from "lucide-react";
 import FormErrorBanner from "../../../components/errors/FormErrorBanner";
 import { useFormError } from "../../../hooks/form/useFormError";
+import Button, { CloseButton } from "../../../components/Buttons/Button";
 function ScaleSetup({
   handleClose,
   nextStep,
@@ -68,8 +69,7 @@ function ScaleSetup({
     <>
       <div className="d-flex flex-row align-items-center justify-content-between border-bottom p-2 font-size-sm">
         <span className="fw-medium">Grade Scale Configuration</span>
-        <button
-          className="bg-none border-none border rounded-circle"
+        <CloseButton
           aria-label="Close drawer"
           onClick={() => {
             handleClose();
@@ -81,16 +81,7 @@ function ScaleSetup({
               ],
             });
           }}
-          style={{
-            width: "2rem",
-            height: "2rem",
-            display: "grid",
-            placeItems: "center",
-            cursor: "pointer",
-          }}
-        >
-          <X size={16} />
-        </button>
+        />
       </div>
       <div className="drawer-content px-2 font-size-sm pt-2">
         <FormErrorBanner
@@ -255,18 +246,12 @@ function ScaleSetup({
         <div className="d-flex flex-column w-100">
           <HorizontalDashedLine dashed={false} color="#ccc" thickness={0.5} />
           <div className="d-flex flex-row align-items-center justify-content-between p-2">
-            <button
-              className="border-none bg-none"
-              onClick={() => handleClose()}
-            >
+            <Button variant="ghost" onClick={() => handleClose()}>
               Cancel
-            </button>
-            <button
-              className="border-none rounded-3 primary-background text-white font-size-sm px-3 py-2"
-              onClick={() => handleNext()}
-            >
+            </Button>
+            <Button onClick={() => handleNext()}>
               next
-            </button>
+            </Button>
           </div>
         </div>
       </div>

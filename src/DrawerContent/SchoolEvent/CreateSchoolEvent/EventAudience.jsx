@@ -19,7 +19,7 @@ import {
 import FormErrorBanner from "../../../components/errors/FormErrorBanner";
 import { useFormError } from "../../../hooks/form/useFormError";
 import { EventWizardHeader } from "../../../ModalContent/Events/CreateEvent";
-
+import Button from "../../../components/Buttons/Button";
 const selectEventTargeting = (state) =>
   state.schoolEvent.createEvent.audience.targeting;
 
@@ -166,12 +166,9 @@ function EventAudience({
           <div className="d-flex flex-column w-100">
             <HorizontalDashedLine dashed={false} color="#ccc" thickness={0.5} />
             <div className="d-flex flex-row align-items-center justify-content-between p-3">
-              <button
-                className="border-none bg-none cursor-pointer"
-                onClick={() => dispatch(resetTargetingContext())}
-              >
+              <Button variant="ghost" onClick={() => dispatch(resetTargetingContext())}>
                 <span>Back To Invitees</span>
-              </button>
+              </Button>
             </div>
           </div>
         </div>
@@ -264,18 +261,12 @@ function EventAudience({
         <div className="d-flex flex-column w-100">
           <HorizontalDashedLine dashed={false} color="#ccc" thickness={0.5} />
           <div className="d-flex flex-row align-items-center justify-content-between p-2">
-            <button
-              className="border-none bg-none cursor-pointer"
-              onClick={() => previousStep()}
-            >
+            <Button variant="ghost" onClick={() => previousStep()}>
               <span>Back To Images</span>
-            </button>
-            <button
-              className="border-none rounded-3 primary-background text-white font-size-sm px-3 py-2 cursor-pointer"
-              onClick={() => handleNext()}
-            >
+            </Button>
+            <Button onClick={() => handleNext()}>
               Next
-            </button>
+            </Button>
           </div>
         </div>
       </div>

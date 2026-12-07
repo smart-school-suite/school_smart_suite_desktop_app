@@ -4,15 +4,15 @@ import { useGetGradeScaleCategoryId } from "../../../hooks/gradeScale/useGetGrad
 import { useCopyGradeScale } from "../../../hooks/gradeScale/useCopyGradeScale";
 import { useBulkCopyGradeScale } from "../../../hooks/gradeScale/useBulkCopyGradeScale";
 import { RESIT_LABEL, RESULT, RESULT_LABEL } from "@/constants";
-import { Dot, Scale, X  } from "lucide-react";
+import { Dot, Scale } from "lucide-react";
 import { Fragment } from "react";
 import { NotFoundError } from "../../../components/errors/Error";
 import RectangleSkeleton from "../../../components/SkeletonPageLoader/RectangularSkeleton";
-import { SingleSpinner } from "../../../components/Spinners/Spinners";
 import React from "react";
 import { resetCopyScaleState } from "../../../Slices/academics/gradeScaleSlice";
 import FormErrorBanner from "../../../components/errors/FormErrorBanner";
 import { useFormError } from "../../../hooks/form/useFormError";
+import Button, { CloseButton } from "../../../components/Buttons/Button";
 function ReviewScale({
   handleClose,
   previousStep,
@@ -59,23 +59,13 @@ function ReviewScale({
     <>
       <div className="d-flex flex-row align-items-center justify-content-between border-bottom p-2 font-size-sm">
         <span className="fw-medium">Copy Grade Scale</span>
-        <button
-          className="bg-none border-none border rounded-circle"
+        <CloseButton
           aria-label="Close drawer"
           onClick={() => {
             dispatch(resetCopyScaleState());
             handleClose();
           }}
-          style={{
-            width: "2rem",
-            height: "2rem",
-            display: "grid",
-            placeItems: "center",
-            cursor: "pointer",
-          }}
-        >
-          <X size={16} />
-        </button>
+        />
       </div>
       <div className="drawer-content px-2 font-size-sm pt-2">
         <div className="d-flex flex-column gap-4">
@@ -191,20 +181,19 @@ function ReviewScale({
         <div className="d-flex flex-column w-100">
           <HorizontalDashedLine dashed={false} color="#ccc" thickness={0.5} />
           <div className="d-flex flex-row align-items-center justify-content-between p-2">
-            <button
+            <Button
+              variant="ghost"
               disabled={isPending || isbulkCopyPending}
-              className="border-none bg-none p-2"
               onClick={() => previousStep()}
             >
               Back to selections
-            </button>
-            <button
-              disabled={isPending || isbulkCopyPending}
-              className="rouned primary-background text-white border-none px-3 py-2 rounded-3"
+            </Button>
+            <Button
               onClick={() => handleCopyScale()}
+              loading={isPending || isbulkCopyPending}
             >
-              {isPending || isbulkCopyPending ? <SingleSpinner /> : "Copy Scale"}
-            </button>
+              Copy Scale
+            </Button>
           </div>
         </div>
       </div>

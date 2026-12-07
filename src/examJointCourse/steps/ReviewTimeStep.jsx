@@ -12,7 +12,7 @@ import { formatExamDate } from "../../examTimetable/constraints/fields";
 import { useJointCourseKind } from "../jointCourseKinds";
 import { describeError } from "../../utils/jointCourseTimetable/recommendSlot";
 import { formatDuration } from "../../utils/semesterTimetable/timeUtils";
-
+import Button from "../../components/Buttons/Button";
 const PICK_STEP_INDEX = 1;
 
 function ReviewTimeStep({ previousStep, handleNavigate, handleClose, drawerData }) {
@@ -93,10 +93,13 @@ function ReviewTimeStep({ previousStep, handleNavigate, handleClose, drawerData 
                 : saveError.description}
             </span>
             {saveError.expired && (
-              <button type="button" className="cw-text-btn jcs-link" onClick={() => runGenerate(() => handleNavigate(PICK_STEP_INDEX))}>
+              <Button
+                variant="link"
+                onClick={() => runGenerate(() => handleNavigate(PICK_STEP_INDEX))}
+              >
                 <Icon icon="lucide:refresh-cw" width={14} height={14} />
                 <span>{generate.isPending ? "Finding free times…" : "Find free times again"}</span>
-              </button>
+              </Button>
             )}
           </div>
         </div>

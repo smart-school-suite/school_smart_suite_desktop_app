@@ -8,7 +8,6 @@ import HorizontalDashedLine from "../../components/DashedLine/HorizonetalDashedL
 import {
     TextInput
 } from "../../components/FormComponents/InputComponents";
-import { SingleSpinner } from "../../components/Spinners/Spinners";
 import { useUpdateElectionType } from "../../hooks/electionType/useUpdateElectionType";
 import {
     hasNonEmptyValue,
@@ -17,6 +16,7 @@ import {
 import FormErrorBanner from "../../components/errors/FormErrorBanner";
 import { useFormError } from "../../hooks/form/useFormError";
 import { RichTextEditor } from "../../components/FormComponents/RichTextEditor/RichTextEditor";
+import Button from "../../components/Buttons/Button";
 function UpdateElectionType({ drawerData, handleClose }) {
   const {
     id: electionTypeId,
@@ -128,21 +128,17 @@ function UpdateElectionType({ drawerData, handleClose }) {
         <div className="d-flex flex-column w-100">
           <HorizontalDashedLine dashed={false} color="#ccc" thickness={0.5} />
           <div className="d-flex flex-row align-items-center justify-content-between p-2">
-            <button
-              className="border-none bg-none"
-              onClick={() => handleClose()}
-            >
+            <Button variant="ghost" onClick={() => handleClose()}>
               Cancel
-            </button>
-            <button
-              className="border-none rounded-3 primary-background text-white font-size-sm px-3 py-2"
+            </Button>
+            <Button
               onClick={() => {
                 handleUpdate();
               }}
-              disabled={isPending}
+              loading={isPending}
             >
-              {isPending ? <SingleSpinner /> : "Update Election Type"}
-            </button>
+              Update Election Type
+            </Button>
           </div>
         </div>
       </div>

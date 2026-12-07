@@ -58,19 +58,6 @@
   text-decoration: underline;
 }
 
-.jcs-btn-sm {
-  height: 2rem;
-  padding: 0 0.75rem;
-  font-size: 0.75rem;
-}
-
-
-
-.cw-text-btn:disabled {
-  opacity: 0.5;
-  cursor: not-allowed;
-}
-
 .jcs-alert {
   display: flex;
   gap: 0.625rem;

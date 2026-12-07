@@ -11,7 +11,6 @@ import {
 } from "../../components/FormComponents/InputComponents";
 import { RichTextEditor } from "../../components/FormComponents/RichTextEditor/RichTextEditor";
 import RectangleSkeleton from "../../components/SkeletonPageLoader/RectangularSkeleton";
-import { SingleSpinner } from "../../components/Spinners/Spinners";
 import { useFormError } from "../../hooks/form/useFormError";
 import { useGetStudentBatchDetails } from "../../hooks/studentBatch/useGetBatchDetails";
 import { useUpdateBatch } from "../../hooks/studentBatch/useUpdateBatch";
@@ -19,6 +18,7 @@ import {
   hasNonEmptyValue,
   optionalValidateObject,
 } from "../../utils/functions";
+import Button from "../../components/Buttons/Button";
 function UpdateBatch({ handleClose, drawerData }) {
   const { id: batchId } = drawerData;
   const { mutate: updateBatch, isPending } = useUpdateBatch(handleClose);
@@ -143,19 +143,10 @@ function UpdateBatch({ handleClose, drawerData }) {
         <div className="d-flex flex-column w-100">
           <HorizontalDashedLine dashed={false} color="#ccc" thickness={0.5} />
           <div className="d-flex flex-row align-items-center justify-content-between p-2">
-            <button
-              className="border-none bg-none"
-              onClick={() => handleClose()}
-            >
+            <Button variant="ghost" onClick={() => handleClose()}>
               Cancel
-            </button>
-            <button
-              className="border-none rounded-3 primary-background text-white font-size-sm px-3 py-2"
-              onClick={() => handleUpdateStudentBatch()}
-              disabled={isPending}
-            >
-              {isPending ? <SingleSpinner /> : "Update Batch"}
-            </button>
+            </Button>
+            <Button onClick={() => handleUpdateStudentBatch()} loading={isPending}>Update Batch</Button>
           </div>
         </div>
       </div>

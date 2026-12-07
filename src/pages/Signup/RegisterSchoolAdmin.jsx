@@ -16,6 +16,7 @@ import {
   updateSignUpFormField,
 } from "../../Slices/Asynslices/AuthSlice";
 import { allFieldsValid } from "../../utils/functions";
+import Button from "../../components/Buttons/Button";
 function RegisterSchoolAdmin() {
   const nameRef = useRef();
   const emailRef = useRef();
@@ -365,13 +366,9 @@ function RegisterSchoolAdmin() {
               <span>Back</span>
             </button>
             <div>
-              <button
-                className="border-none p-2 rounded-2 font-size-sm px-4 primary-background text-white"
-                onClick={handleNext}
-                disabled={!isStepComplete}
-              >
+              <Button onClick={handleNext} disabled={!isStepComplete}>
                 Next
-              </button>
+              </Button>
             </div>
           </div>
         </div>

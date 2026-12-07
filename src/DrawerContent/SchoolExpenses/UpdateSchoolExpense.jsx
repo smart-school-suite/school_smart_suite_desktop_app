@@ -1,7 +1,6 @@
 import { useEffect, useState } from "react";
 import CustomDropdown from "../../components/Dropdowns/Dropdowns";
 import { useUpdateExpense } from "../../hooks/schoolExpenses/useUpdateSchoolExpense";
-import { SingleSpinner } from "../../components/Spinners/Spinners";
 import { useGetExpensesCategories } from "../../hooks/expenseCategory/useGetExpensesCategories";
 import {
   DateInput,
@@ -24,6 +23,7 @@ import HorizontalDashedLine from "../../components/DashedLine/HorizonetalDashedL
 import FormErrorBanner from "../../components/errors/FormErrorBanner";
 import { useFormError } from "../../hooks/form/useFormError";
 import { RichTextEditor } from "../../components/FormComponents/RichTextEditor/RichTextEditor";
+import Button from "../../components/Buttons/Button";
 function UpdateSchoolExpense({ handleClose, drawerData }) {
   const { id: expenseId } = drawerData;
   const currencyState = useSelector((state) => state.auth.user);
@@ -206,19 +206,10 @@ function UpdateSchoolExpense({ handleClose, drawerData }) {
         <div className="d-flex flex-column w-100">
           <HorizontalDashedLine dashed={false} color="#ccc" thickness={0.5} />
           <div className="d-flex flex-row align-items-center justify-content-between p-2">
-            <button
-              className="border-none bg-none"
-              onClick={() => handleClose()}
-            >
+            <Button variant="ghost" onClick={() => handleClose()}>
               Cancel
-            </button>
-            <button
-              className="border-none rounded-3 primary-background text-white font-size-sm px-3 py-2"
-              onClick={() => handleSubmit()}
-              disabled={isPending}
-            >
-              {isPending ? <SingleSpinner /> : "Update Expense"}
-            </button>
+            </Button>
+            <Button onClick={() => handleSubmit()} loading={isPending}>Update Expense</Button>
           </div>
         </div>
       </div>

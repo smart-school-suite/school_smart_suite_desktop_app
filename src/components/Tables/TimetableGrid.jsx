@@ -3,6 +3,7 @@ import { SchoolYearSelector } from "../FormComponents/YearPicker";
 import { useState, useEffect } from "react";
 import DatePicker from "../FormComponents/DatePicker";
 import { generateMonthlyWeeks, generateYearlyMonthData } from "../../utils/functions";
+import Button from "../Buttons/Button";
 function TimeTableGrid() {
   const [isSelected, setIselected] = useState("day");
   const [currentMonth, setCurrentMonth] = useState(new Date().getMonth()); // 0-11 (January = 0)
@@ -113,12 +114,7 @@ function TimeTableGrid() {
             >
               <Icon icon="material-symbols:download" />
             </button>
-            <button
-              className="border-none p-2 rounded-3 font-size-sm color-primary bg-white fill-hover"
-              style={{ outline: "1px solid #0285C6" }}
-            >
-              Update Calendar
-            </button>
+            <Button variant="secondary">Update Calendar</Button>
           </div>
         </div>
         <div className="table-container w-100">

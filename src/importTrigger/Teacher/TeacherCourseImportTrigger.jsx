@@ -10,6 +10,7 @@ import {
 } from "../../Slices/teacher/teacherCourseSlice";
 import { teacherCourseImportColDefs } from "../../utils/table/colDefs/teachers/teacherCourseImportColDefs";
 import { TEACHER_COURSE_COLUMNS } from "../../utils/teacher/teacherCourseColumns";
+import Button from "../../components/Buttons/Button";
 function TeacherCourseImportTrigger() {
   return (
     <>
@@ -29,13 +30,10 @@ function TeacherCourseImportTrigger() {
           module: { name: "Teacher Course" },
           importModuleColDefs: teacherCourseImportColDefs,
         }}
-        style={{padding: "0.6rem", height:36}}
-        classname={
-          "border-none border rounded-3 font-size-sm d-flex flex-row align-items-center gap-2 white-bg"
-        }
       >
-        <span style={{ lineHeight: "16px" }}>Import</span>
-        <ArrowUpFromLine size={16} />
+        <Button variant="secondary" iconRight={ArrowUpFromLine}>
+          Import
+        </Button>
       </ModalButton>
     </>
   );

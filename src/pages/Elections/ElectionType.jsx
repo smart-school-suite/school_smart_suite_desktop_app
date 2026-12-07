@@ -1,4 +1,4 @@
-import EmptyState, { EmptyStateButton } from "../../components/errors/EmptyState";
+import EmptyState from "../../components/errors/EmptyState";
 import { serverErrorCopy } from "../../utils/election/electionDisplay";
 import {
   CircleCheck,
@@ -37,6 +37,7 @@ import { electionTypeColDefs } from "../../utils/table/colDefs/election/election
 import TableToolbar from "../../components/TableFilters/TableToolbar";
 import { TableFilterLayout } from "../../components/TableFilters/TableFilterPanel";
 import { useTableFilters } from "../../components/TableFilters/useTableFilters";
+import Button from "../../components/Buttons/Button";
 function ElectionType() {
   const { data: electionTypes, isLoading, error } = useGetElectionTypes();
   const dispatch = useDispatch();
@@ -89,7 +90,7 @@ function ElectionType() {
               description="An election type, such as Student Union Government, groups the positions that are elected together. Create one to start running elections."
               actions={
                 <DrawerTrigger title="Create Election Type" placement="right" drawerChildren={CreateElectionType}>
-                  <EmptyStateButton icon={Plus}>Create Election Type</EmptyStateButton>
+                  <Button icon={Plus}>Create Election Type</Button>
                 </DrawerTrigger>
               }
             />
@@ -103,13 +104,9 @@ function ElectionType() {
                   onReset={handleResetSelections}
                   actions={
                     <DrawerTrigger title="Create Election Type" placement="right" drawerChildren={CreateElectionType}>
-                      <button
-                        type="button"
-                        className="border-none rounded-3 font-size-sm px-3 primary-background text-white text-nowrap"
-                        style={{ padding: "0.38rem" }}
-                      >
+                      <Button className="text-nowrap">
                         Create Type
-                      </button>
+                      </Button>
                     </DrawerTrigger>
                   }
                 />

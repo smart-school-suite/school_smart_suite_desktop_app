@@ -11,9 +11,9 @@ import EmptyState from "../../components/errors/EmptyState";
 import { useGetPlanInsights } from "../../hooks/subscription/useGetPlanInsights";
 import ChangePlanDrawer from "../../DrawerContent/Subscription/ChangePlanDrawer";
 import PlanLimitsDrawer from "../../DrawerContent/Subscription/PlanLimitsDrawer";
-import { IconBox, PANEL, StatusLabel, buttonProps, ironBorder, ironOutline } from "../../components/Subscription/BillingParts";
+import { IconBox, PANEL, StatusLabel, ironBorder, ironOutline } from "../../components/Subscription/BillingParts";
 import { PLAN_PROMISES, SALES_CONTACT_URL, formatDate, formatMoney } from "../../utils/subscription/planDisplay";
-
+import Button from "../../components/Buttons/Button";
 const TABS = [
   { id: "plans", label: "Plans" },
   { id: "usage", label: "Usage & limits" },
@@ -55,9 +55,7 @@ function Subscriptions() {
               title={error?.response?.data?.errors?.title ?? "We couldn't load your plans"}
               description={error?.response?.data?.errors?.description ?? "Check your connection and try again."}
               actions={
-                <button type="button" {...buttonProps("primary")} onClick={() => refetch()}>
-                  Try again
-                </button>
+                <Button onClick={() => refetch()}>Try again</Button>
               }
             />
           ) : !insights?.plans?.length ? (
@@ -195,9 +193,9 @@ function Content({ insights, tab, setTab, showTab, plansRef }) {
             <span className="font-size-xs text-iron-500">Our team builds plans for large institutions and school groups.</span>
           </div>
         </div>
-        <a href={SALES_CONTACT_URL} {...buttonProps("ghost")}>
+        <Button variant="secondary" href={SALES_CONTACT_URL}>
           Talk to sales
-        </a>
+        </Button>
       </div>
     </>
   );
@@ -267,9 +265,9 @@ function ChangePlanButton({ mode, plan, currentPlan, subscription, focusKeys, la
       drawerData={{ mode, plan, currentPlan, subscription, focusKeys }}
       closeOnOutsideClick={false}
     >
-      <button type="button" {...buttonProps(primary ? "primary" : "ghost", "w-100")} title={label}>
+      <Button variant={primary ? "primary" : "secondary"} block title={label}>
         <span className="text-truncate">{label}</span>
-      </button>
+      </Button>
     </DrawerTrigger>
   );
 }
@@ -278,9 +276,9 @@ function RecommendationActions({ recommendation, plan, currentPlan, subscription
   if (!recommendation) return null;
   const target = plan ?? recommendation.plan;
   const secondary = (label, id) => (
-    <button type="button" {...buttonProps("ghost", "w-100")} onClick={() => showTab(id)}>
+    <Button variant="secondary" block onClick={() => showTab(id)}>
       {label}
-    </button>
+    </Button>
   );
 
   switch (recommendation.type) {
@@ -301,18 +299,18 @@ function RecommendationActions({ recommendation, plan, currentPlan, subscription
     case "top_plan":
       return (
         <>
-          <a href={SALES_CONTACT_URL} {...buttonProps("primary", "w-100")}>
+          <Button block href={SALES_CONTACT_URL}>
             {recommendation.cta_text}
-          </a>
+          </Button>
           {secondary("See usage", "usage")}
         </>
       );
     default:
       return (
         <>
-          <button type="button" {...buttonProps("primary", "w-100")} onClick={() => showTab("plans")}>
+          <Button block onClick={() => showTab("plans")}>
             {recommendation.cta_text ?? "Compare plans"}
-          </button>
+          </Button>
           {subscription && secondary("See usage", "usage")}
         </>
       );
@@ -374,18 +372,18 @@ function PlanCta({ plan, currentPlan, subscription, renewalDue, focusKeys }) {
     return renewalDue ? (
       <ChangePlanButton mode="renew" label="Renew plan" {...props} />
     ) : (
-      <button type="button" {...buttonProps("disabled", "w-100")} disabled>
+      <Button variant="secondary" block disabled>
         Your current plan
-      </button>
+      </Button>
     );
   }
   if (plan.action === "upgrade") {
     return <ChangePlanButton mode="upgrade" label={`Upgrade to ${plan.name}`} primary={plan.is_recommended} {...props} />;
   }
   return (
-    <button type="button" {...buttonProps("disabled", "w-100")} disabled title="Downgrades are handled by our support team">
+    <Button variant="secondary" block disabled title="Downgrades are handled by our support team">
       {plan.action === "downgrade" ? "Below your current plan" : "Available at sign-up"}
-    </button>
+    </Button>
   );
 }
 

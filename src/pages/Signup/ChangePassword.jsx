@@ -5,10 +5,9 @@ import { useNavigate } from "react-router-dom";
 import { passwordSchema } from "../../ComponentConfig/YupValidationSchema";
 import { TextInput } from "../../components/FormComponents/InputComponents";
 import AuthHero from "../../components/Hero/AuthHero";
-import { SingleSpinner } from "../../components/Spinners/Spinners";
 import { useAuth } from "../../context/authContext";
 import { allFieldsValid } from "../../utils/functions";
-
+import Button from "../../components/Buttons/Button";
 function ChangePassword() {
   const { handleChangePassword, loading = {}, authError = {} } = useAuth() || {};
   const passwordRef = useRef();
@@ -172,14 +171,16 @@ function ChangePassword() {
               </div>
             </div>
 
-            <button
-              className="w-100 mt-4 border-none rounded-3 primary-background font-size-sm text-white"
-              style={{ padding: "0.75rem" }}
+            <Button
+              size="lg"
+              block
+              className="mt-4"
               type="submit"
               disabled={Boolean(loading?.changePassword)}
+              loading={loading?.changePassword}
             >
-              {loading?.changePassword ? <SingleSpinner /> : "Change Password"}
-            </button>
+              Change Password
+            </Button>
           </form>
         </div>
 

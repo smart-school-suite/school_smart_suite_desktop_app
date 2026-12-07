@@ -1,12 +1,12 @@
 import { useRef, useState } from "react";
 import { Icon } from "@iconify/react";
 import { useCreateExpenseCategory } from "../../hooks/expenseCategory/useCreateExpenseCategory";
-import { SingleSpinner } from "../../components/Spinners/Spinners";
 import { TextInput } from "../../components/FormComponents/InputComponents";
 import {  nameSchema } from "../../ComponentConfig/YupValidationSchema";
 import { allFieldsValid } from "../../utils/functions";
 import FormErrorBanner from "../../components/errors/FormErrorBanner";
 import { useFormError } from "../../hooks/form/useFormError";
+import Button from "../../components/Buttons/Button";
 function CreateCategory({ handleClose }) {
   const nameRef = useRef();
   const [formData, setFormData] = useState({
@@ -83,15 +83,16 @@ function CreateCategory({ handleClose }) {
           onDismiss={clearFormError}
           className="mb-2"
         />
-        <button
-          className="border-none px-3 mt-2 py-2 rounded-3 font-size-sm primary-background text-white w-100"
+        <Button
+          block
+          className="mt-2"
           onClick={() => {
             handleCreateCategory();
           }}
-          disabled={isPending}
+          loading={isPending}
         >
-          {isPending ? <SingleSpinner /> : "Create Category"}
-        </button>
+          Create Category
+        </Button>
       </div>
     </>
   );

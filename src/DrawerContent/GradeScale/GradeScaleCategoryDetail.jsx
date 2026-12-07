@@ -3,6 +3,7 @@ import { NotFoundError } from "../../components/errors/Error";
 import RectangleSkeleton from "../../components/SkeletonPageLoader/RectangularSkeleton";
 import { useGetGradeScaleDetails } from "../../hooks/gradeScale/useGetGradeScaleCategoryDetails";
 import { formatDate } from "../../utils/functions";
+import Button from "../../components/Buttons/Button";
 function GradeScaleCategoryDetail({ handleClose, drawerData }) {
   const {
     data: details,
@@ -117,12 +118,9 @@ function GradeScaleCategoryDetail({ handleClose, drawerData }) {
                   thickness={0.2}
                 />
                 <div className="d-flex flex-row align-items-center justify-content-between py-3 px-2">
-                  <button
-                    className="border-none bg-none"
-                    onClick={() => handleClose()}
-                  >
+                  <Button variant="ghost" onClick={() => handleClose()}>
                     Cancel
-                  </button>
+                  </Button>
                 </div>
               </div>
             </div>

@@ -14,12 +14,12 @@ import { allFieldsValid, convertToMySQLTimeHHMM } from "../../utils/functions";
 import { useAutoGenExamTimetable } from "../../hooks/examTimetable/useAutoGenExamTimetable";
 import { useCreateExamTimetable } from "../../hooks/examTimetable/useCreateExamTimetable";
 import { motion } from "framer-motion";
-import { SingleSpinner } from "../../components/Spinners/Spinners";
 import { useSelector } from "react-redux";
 import RectangleSkeleton from "../../components/SkeletonPageLoader/RectangularSkeleton";
 import { NotFoundError } from "../../components/errors/Error";
 import FormErrorBanner from "../../components/errors/FormErrorBanner";
 import { useFormError } from "../../hooks/form/useFormError";
+import Button from "../../components/Buttons/Button";
 function AutoGenerateTimetable({ handleClose, rowData }) {
   const [isActive, setIsActive] = useState("timetableConfig");
   const [formData, setFormData] = useState({
@@ -229,8 +229,9 @@ function TimetableConfig({
           onDismiss={clearFormError}
           className="mb-2"
         />
-        <button
-          className="p-2 font-size-sm border-none rounded-2 primary-background w-100"
+        <Button
+          block
+          iconRight={<GenerateIcon />}
           onClick={async () => {
             const prevalidation = await handlePrevalidation();
             if (!allFieldsValid(prevalidation)) {
@@ -240,11 +241,8 @@ function TimetableConfig({
             handleToggleActive("timetablePreview");
           }}
         >
-          <div className="d-flex gap-2 w-100 align-items-center justify-content-center text-white">
-            <span>Generate Timetable</span>
-            <GenerateIcon />
-          </div>
-        </button>
+          Generate Timetable
+        </Button>
       </div>
     </>
   );
@@ -312,19 +310,16 @@ function TimetablePreview({
             className="mb-2"
           />
           <div className="d-flex flex-row align-items-center justify-content-end my-2 gap-2">
-            <button
-              className="border-none rounded-3 px-3 py-2 font-size-sm d-flex gap-2 align-items-center"
+            <Button
+              variant="secondary"
+              icon={<GenerateIcon />}
               onClick={() => handleGenerateTimetable()}
               disabled={isGenerating || isCreating}
             >
-              <div className="d-flex flex-row align-items-center w-100 gap-2 justify-content-center">
-                <GenerateIcon />
-                <span> Regenerate</span>
-              </div>
-            </button>
-            <button
-              className="font-size-sm border-none rounded-2 px-3 py-2 primary-background text-white"
-              disabled={isCreating || isGenerating}
+              Regenerate
+            </Button>
+            <Button
+              disabled={isGenerating}
               onClick={() => {
                 const slots = flattenCourseData(genTimetable);
                 const payload = slots.map((items) => ({
@@ -344,9 +339,10 @@ function TimetablePreview({
                   timetableData: { entries: payload },
                 }, { onError: handleServerError });
               }}
+              loading={isCreating}
             >
-              {isCreating ? <SingleSpinner /> : <span>Create Timetable</span>}
-            </button>
+              <span>Create Timetable</span>
+            </Button>
           </div>
           <div
             className={`${
@@ -408,18 +404,14 @@ function TimetablePreview({
               </table>
           </div>
           <div className="d-flex flex-row justify-content-start mt-3">
-            <button
-              className="d-flex flex-row align-items-center gap-2 font-size-sm border-none transparent-bg color-primary"
-              onClick={() => {
-                handleToggleActive("timetableConfig");
-              }}
+            <Button
+              variant="link"
+              icon="ion:arrow-back"
+              onClick={() => handleToggleActive("timetableConfig")}
               disabled={isGenerating || isCreating}
             >
-              <span>
-                <Icon icon="ion:arrow-back" />
-              </span>
-              <span>Back</span>
-            </button>
+              Back
+            </Button>
           </div>
         </div>
       )}

@@ -6,7 +6,6 @@ import {
 import HorizontalDashedLine from "../../components/DashedLine/HorizonetalDashedLine";
 import CustomDropdown from "../../components/Dropdowns/Dropdowns";
 import { TextInput } from "../../components/FormComponents/InputComponents";
-import { SingleSpinner } from "../../components/Spinners/Spinners";
 import { useGetActiveGender } from "../../hooks/gender/useGetActiveGender";
 import { useGetAllParents } from "../../hooks/parent/useGetParents";
 import { useGetSpecialties } from "../../hooks/specialty/useGetSpecialties";
@@ -17,6 +16,7 @@ import { useGetBatches } from "../../hooks/studentBatch/useGetBatches";
 import { allFieldsValid } from "../../utils/functions";
 import FormErrorBanner from "../../components/errors/FormErrorBanner";
 import { useFormError } from "../../hooks/form/useFormError";
+import Button from "../../components/Buttons/Button";
 function CreateStudent({ handleClose }) {
   const nameRef = useRef();
   const firstNameRef = useRef();
@@ -372,19 +372,10 @@ function CreateStudent({ handleClose }) {
         <div className="d-flex flex-column w-100">
           <HorizontalDashedLine dashed={false} color="#ccc" thickness={0.5} />
           <div className="d-flex flex-row align-items-center justify-content-between p-2">
-            <button
-              className="border-none bg-none"
-              onClick={() => handleClose()}
-            >
+            <Button variant="ghost" onClick={() => handleClose()}>
               Cancel
-            </button>
-            <button
-              className="border-none rounded-3 primary-background text-white font-size-sm px-3 py-2"
-              onClick={() => handleCreateStudent()}
-              disabled={isPending}
-            >
-              {isPending ? <SingleSpinner /> : "Create Student"}
-            </button>
+            </Button>
+            <Button onClick={() => handleCreateStudent()} loading={isPending}>Create Student</Button>
           </div>
         </div>
       </div>

@@ -41,6 +41,7 @@ import {
   toApplyPayload,
 } from "./resolutionModel";
 
+import Button from "../../../components/Buttons/Button";
 const EASE = [0.32, 0.72, 0, 1];
 const fade = {
   initial: { opacity: 0, y: 4 },
@@ -181,9 +182,9 @@ export function TimetableResolution({ version, query, apply, onOpenVersion, hand
     const { title, description } = apiError(error);
     return (
       <EmptyState icon={CircleAlert} tone="danger" title={title} description={description}>
-        <button className="border rounded-3 bg-white font-size-sm px-3 py-1" onClick={() => refetch()}>
+        <Button variant="secondary" size="sm" onClick={() => refetch()}>
           Try again
-        </button>
+        </Button>
       </EmptyState>
     );
   }
@@ -392,15 +393,16 @@ function SetupProblems({ problems, onNavigate }) {
             ))}
           </div>
           {problem.fix_in && (
-            <button
-              className="d-inline-flex align-items-center gap-1 border rounded-3 bg-white font-size-xs px-2 py-1"
+            <Button
+              variant="secondary"
+              size="sm"
               onClick={() => {
                 onNavigate?.();
                 navigate(problem.fix_in);
               }}
             >
               Fix <ExternalLink size={11} />
-            </button>
+            </Button>
           )}
         </div>
       ))}
@@ -444,9 +446,9 @@ function Toolbar({ days, dayFilter, onDayFilter, canRecommend, onRecommend, allE
         })}
       </div>
       <div className="d-flex align-items-center gap-2 font-size-xs">
-        <button className="border-none bg-none text-iron-600" onClick={() => onToggleAll(!allExpanded)}>
+        <Button variant="ghost" onClick={() => onToggleAll(!allExpanded)}>
           {allExpanded ? "Collapse all" : "Expand all"}
-        </button>
+        </Button>
         <button
           className={`d-inline-flex align-items-center gap-1 border-none bg-none color-primary ${canRecommend ? "" : "opacity-50"}`}
           disabled={!canRecommend}
@@ -673,8 +675,10 @@ function OptionCard({ option, selected, conflict, onSelect }) {
               <Pill icon={ShieldQuestion} title="Could not be fully re-checked in advance">Not verified</Pill>
             )}
             {option.steps?.length > 0 && (
-              <button
-                className="ms-auto d-inline-flex align-items-center gap-1 border-none bg-none font-size-xs text-iron-600"
+              <Button
+                variant="ghost"
+                size="sm"
+                className="ms-auto"
                 onClick={(event) => {
                   event.stopPropagation();
                   setShowSteps((value) => !value);
@@ -686,7 +690,7 @@ function OptionCard({ option, selected, conflict, onSelect }) {
                 <motion.span animate={{ rotate: showSteps ? 180 : 0 }} transition={{ duration: 0.18 }} className="d-inline-flex">
                   <ChevronDown size={12} />
                 </motion.span>
-              </button>
+              </Button>
             )}
           </div>
         </div>
@@ -817,13 +821,15 @@ function ConfirmView({ version, problems, selection, apply, onBack, onApply }) {
     <>
       <div className="drawer-content font-size-sm">
         <div className="d-flex flex-column gap-1 px-3 py-3 border-bottom">
-          <button
-            className="d-inline-flex align-items-center gap-1 border-none bg-none font-size-xs text-iron-600 p-0 align-self-start"
+          <Button
+            variant="ghost"
+            size="sm"
+            className="align-self-start"
             onClick={onBack}
             disabled={apply.isPending}
           >
             <ArrowLeft size={12} /> Back to problems
-          </button>
+          </Button>
           <span className="fw-semibold">
             Apply {chosen.length} {chosen.length === 1 ? "solution" : "solutions"}
           </span>

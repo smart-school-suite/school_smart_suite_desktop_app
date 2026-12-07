@@ -7,6 +7,7 @@ import { useGetResitDetails } from "../../hooks/studentResit/useGetResitDetails"
 import { formatDate, formatNumber } from "../../utils/functions";
 
 
+import Button from "../../components/Buttons/Button";
 const when = (value, fallback = "-") => (value ? formatDate(value) : fallback);
 
 function detailRows(resit, currency) {
@@ -91,9 +92,9 @@ function ResitDetails({ drawerData, handleClose }) {
               <div className="d-flex flex-column w-100">
                 <HorizontalDashedLine dashed={false} color="#ccc" thickness={0.5} />
                 <div className="d-flex flex-row align-items-center justify-content-between py-3 px-2">
-                  <button type="button" className="border-none bg-none" onClick={() => handleClose?.()}>
+                  <Button variant="ghost" onClick={() => handleClose?.()}>
                     Close
-                  </button>
+                  </Button>
                 </div>
               </div>
             </div>

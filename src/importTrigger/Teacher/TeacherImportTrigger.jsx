@@ -14,6 +14,7 @@ import {
 import { teacherInstanceMap } from "../../utils/maps/teacher/teacherInstanceMap";
 import { teacherImportColDefs } from "../../utils/table/colDefs/teachers/teacherImportColdefs";
 import { TEACHER_COLUMNS } from "../../utils/teacher/teacherColumns";
+import Button from "../../components/Buttons/Button";
 function TeacherImportTrigger() {
   return (
     <>
@@ -36,15 +37,10 @@ function TeacherImportTrigger() {
           module: { name: "Teacher" },
           importModuleColDefs: teacherImportColDefs,
         }}
-        style={{padding: "0.5rem", height:36}}
-        classname={
-          "border-none border rounded-3 font-size-sm d-flex flex-row align-items-center gap-1 white-bg"
-        }
       >
-        <span style={{ lineHeight: "16px" }}>Import</span>
-        <span>
-          <ArrowUpFromLine size={12} />
-        </span>
+        <Button variant="secondary" iconRight={ArrowUpFromLine}>
+          Import
+        </Button>
       </ModalButton>
     </>
   );

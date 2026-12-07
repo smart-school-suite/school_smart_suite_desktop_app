@@ -192,20 +192,3 @@
   text-decoration: underline;
 }
 
-.invigilator-card__remove {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 0.375rem;
-  min-height: 1.875rem;
-}
-
-.invigilator-card__remove:hover:not(:disabled) {
-  border-color: #fca5a5;
-  color: #b91c1c;
-}
-
-.invigilator-card__remove:disabled {
-  opacity: 0.6;
-  cursor: progress;
-}

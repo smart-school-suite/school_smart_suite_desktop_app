@@ -2,7 +2,7 @@ import { CircleCheck, CircleX, Search } from "lucide-react";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { durationLabel, hallSummary } from "../../DrawerContent/JointCourseTimetable/GenerateSlots/components/slotLabels";
 import { formatTime } from "../../utils/semesterTimetable/timeUtils";
-
+import Button from "../../components/Buttons/Button";
 /**
  * "Select a hall" for one selected joint course teaching period. Opened in
  * CustomModal from the generate slots drawer.
@@ -140,21 +140,12 @@ function SelectHall({ handleClose, rowData, onConfirm }) {
 
       <div className="border-top p-2 mt-1">
         <div className="d-flex flex-row align-items-center justify-content-end gap-2 w-100">
-          <button
-            type="button"
-            className="border-none px-3 py-2 border rounded-3 font-size-sm w-50 bg-none"
-            onClick={handleClose}
-          >
+          <Button variant="secondary" className="w-50" onClick={handleClose}>
             Cancel
-          </button>
-          <button
-            type="button"
-            className={`border-none px-3 py-2 rounded-3 font-size-sm primary-background text-white w-50 ${chosenHall ? "" : "opacity-50"}`}
-            disabled={!chosenHall}
-            onClick={() => chosenHall && onConfirm(chosenHall)}
-          >
+          </Button>
+          <Button className="w-50" disabled={!chosenHall} onClick={() => onConfirm(chosenHall)}>
             Confirm hall
-          </button>
+          </Button>
         </div>
       </div>
     </div>

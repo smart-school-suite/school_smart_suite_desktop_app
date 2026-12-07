@@ -3,13 +3,12 @@ import { useDispatch, useSelector } from "react-redux";
 import HorizontalDashedLine from "../../components/DashedLine/HorizonetalDashedLine";
 import ParticipantAudiencePicker from "../../components/Election/ParticipantAudiencePicker";
 import FormErrorBanner from "../../components/errors/FormErrorBanner";
-import { SingleSpinner } from "../../components/Spinners/Spinners";
 import WizardStepBar from "../../components/Wizard/WizardStepBar";
 import { useConfigureElectionParticipants } from "../../hooks/election/useConfigureElectionParticipants";
 import { useFormError } from "../../hooks/form/useFormError";
 import { loadParticipants, resetParticipants } from "../../Slices/election/electionSlice";
 import { participantsToPayload, validateAudience } from "../../utils/election/participantAudience";
-
+import Button from "../../components/Buttons/Button";
 const GROUPS = [
   { step: "voters", label: "Voters" },
   { step: "candidates", label: "Candidates" },
@@ -76,24 +75,16 @@ function ConfigureParticipants({ handleClose, drawerData }) {
         <div className="d-flex flex-column w-100">
           <HorizontalDashedLine dashed={false} color="#ccc" thickness={0.5} />
           <div className="d-flex flex-row align-items-center justify-content-between p-2">
-            <button type="button" className="border-none bg-none" onClick={() => handleClose?.()}>
+            <Button variant="ghost" onClick={() => handleClose?.()}>
               Cancel
-            </button>
+            </Button>
             <div className="d-flex flex-row gap-2">
               {index === 0 && (
-                <button type="button" className="border rounded-3 bg-white font-size-sm px-3 py-2" onClick={() => setIndex(1)} disabled={inTargeting}>
+                <Button variant="secondary" onClick={() => setIndex(1)} disabled={inTargeting}>
                   Next: Candidates
-                </button>
+                </Button>
               )}
-              <button
-                type="button"
-                className="border-none rounded-3 primary-background text-white font-size-sm px-3 py-2"
-                onClick={handleSave}
-                disabled={isPending || inTargeting}
-                style={{ opacity: inTargeting ? 0.6 : 1 }}
-              >
-                {isPending ? <SingleSpinner /> : "Save Participants"}
-              </button>
+              <Button onClick={handleSave} disabled={inTargeting} loading={isPending}>Save Participants</Button>
             </div>
           </div>
         </div>

@@ -1,21 +1,7 @@
 import { Badge, BADGE_VARIANT } from "@/components/Renderer/badges";
 import toast from "react-hot-toast";
 import { useDispatch, useSelector } from "react-redux";
-import {
-  DayPicker,
-  EmptyState,
-  IconButton,
-  Note,
-  Outline,
-  Panel,
-  PointList,
-  Section,
-  Stats,
-  TextButton,
-  TimeSpan,
-  WizardFooter,
-  WizardStep,
-} from "../../../../components/SemesterTimetable/ConstraintWizard/WizardPrimitives";
+import { DayPicker, EmptyState, Note, Outline, Panel, PointList, Section, Stats, TimeSpan, WizardFooter, WizardStep } from "../../../../components/SemesterTimetable/ConstraintWizard/WizardPrimitives";
 import ToastSuccess from "../../../../components/Toast/ToastSuccess";
 import {
   addRequestDay,
@@ -36,7 +22,7 @@ import {
   toMinutes,
 } from "../../../../utils/semesterTimetable/timeUtils";
 import { useRequestOptions } from "./useRequestOptions";
-
+import Button from "../../../../components/Buttons/Button";
 const useEntry = (config) =>
   useSelector((state) =>
     requestEntryOf(state.semesterTimetable.soft_constraints, config.key),
@@ -213,12 +199,13 @@ export function RequestReviewStep({
       <Section
         label="By day"
         action={
-          <TextButton
+          <Button
+            variant="link"
             icon="lucide:pencil"
             onClick={() => goToStep(`${config.stepPrefix}_BUILDER_STEP`)}
           >
             Edit
-          </TextButton>
+          </Button>
         }
       >
         {days.length === 0 ? (
@@ -262,10 +249,11 @@ export function RequestReviewStep({
                                 .join(" · ")}
                             </span>
                           </span>
-                          <IconButton
+                          <Button
+                            variant="ghost"
+                            size="sm"
+                            danger
                             icon="lucide:x"
-                            label="Remove request"
-                            tone="danger"
                             onClick={() =>
                               dispatch(
                                 removeRequestSlot({
@@ -275,6 +263,8 @@ export function RequestReviewStep({
                                 }),
                               )
                             }
+                            aria-label="Remove request"
+                            title="Remove request"
                           />
                         </span>
                       ))

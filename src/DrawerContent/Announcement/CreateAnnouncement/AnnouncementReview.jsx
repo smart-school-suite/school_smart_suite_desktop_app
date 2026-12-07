@@ -1,12 +1,11 @@
 import { motion } from "framer-motion";
-import { Megaphone, X } from "lucide-react";
+import { Megaphone } from "lucide-react";
 import { Fragment, useRef } from "react";
 import { useDispatch, useSelector } from "react-redux";
 import { dateTimeValidationSchema } from "../../../ComponentConfig/YupValidationSchema";
 import HorizontalDashedLine from "../../../components/DashedLine/HorizonetalDashedLine";
 import { ModalButton } from "../../../components/DataTableComponents/ActionComponent";
 import { DateTimeInput } from "../../../components/FormComponents/InputComponents";
-import { SingleSpinner } from "../../../components/Spinners/Spinners";
 import { useCreateAnnouncement } from "../../../hooks/announcement/useCreateAnnouncement";
 import AnnouncementDiscardWarning from "../../../ModalContent/Announcement/AnnouncementDiscardWarning";
 import {
@@ -15,6 +14,7 @@ import {
 } from "../../../Slices/announcement/announcementSlice";
 import FormErrorBanner from "../../../components/errors/FormErrorBanner";
 import { useFormError } from "../../../hooks/form/useFormError";
+import Button, { CloseButton } from "../../../components/Buttons/Button";
 function AnnouncementReview({
   handleClose,
   currentStep,
@@ -105,38 +105,16 @@ function AnnouncementReview({
             closeOnOutsideClick={false}
             closeOnEscape={false}
           >
-            <button
-              className="bg-none border-none border rounded-circle"
-              style={{
-                width: "2rem",
-                height: "2rem",
-                display: "grid",
-                placeItems: "center",
-                cursor: "pointer",
-              }}
-              disabled={isPending}
-            >
-              <X size={16} />
-            </button>
+            <CloseButton disabled={isPending} />
           </ModalButton>
         ) : (
-          <button
-            className="bg-none border-none border rounded-circle"
+          <CloseButton
             aria-label="Close drawer"
             onClick={() => {
               handleClose();
             }}
             disabled={isPending}
-            style={{
-              width: "2rem",
-              height: "2rem",
-              display: "grid",
-              placeItems: "center",
-              cursor: "pointer",
-            }}
-          >
-            <X size={16} />
-          </button>
+          />
         )}
       </div>
       <div className="d-flex flex-row justify-content-between px-2 pt-2 ">
@@ -238,12 +216,9 @@ function AnnouncementReview({
                 thickness={0.2}
               />
               <div className="d-flex flex-row align-items-center justify-content-end">
-                <button
-                  className="rounded-3 py-2 px-3 bg-none border-none border"
-                  onClick={() => handleNavigate(0)}
-                >
+                <Button variant="secondary" onClick={() => handleNavigate(0)}>
                   Edit
-                </button>
+                </Button>
               </div>
             </div>
           </div>
@@ -355,22 +330,10 @@ function AnnouncementReview({
         <div className="d-flex flex-column w-100">
           <HorizontalDashedLine dashed={false} color="#ccc" thickness={0.5} />
           <div className="d-flex flex-row align-items-center justify-content-between p-2">
-            <button
-              className="border-none bg-none cursor-pointer"
-              onClick={() => previousStep()}
-              disabled={isPending}
-            >
-              <div className="d-flex flex-row align-items-center gap-1">
-                <span>Back To Audience</span>
-              </div>
-            </button>
-            <button
-              className="border-none rounded-3 primary-background text-white font-size-sm px-3 py-2 cursor-pointer"
-              onClick={() => handleCreate()}
-              disabled={isPending}
-            >
-              {isPending ? <SingleSpinner /> : <>Create Announcement</>}
-            </button>
+            <Button variant="ghost" onClick={() => previousStep()} disabled={isPending}>
+              <span>Back To Audience</span>
+            </Button>
+            <Button onClick={() => handleCreate()} loading={isPending}>Create Announcement</Button>
           </div>
         </div>
       </div>

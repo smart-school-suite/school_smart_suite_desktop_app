@@ -1,9 +1,9 @@
 import { useCreateAnnouncementTag } from "../../hooks/announcement/useCreateAnnouncementTag";
 import { Icon } from "@iconify/react";
 import { useState } from "react";
-import { SingleSpinner } from "../../components/Spinners/Spinners";
 import FormErrorBanner from "../../components/errors/FormErrorBanner";
 import { useFormError } from "../../hooks/form/useFormError";
+import Button from "../../components/Buttons/Button";
 function CreateAnnouncementTag({ handleClose, rowData }) {
   const [formData, setFormData] = useState({
     name: "",
@@ -57,15 +57,15 @@ function CreateAnnouncementTag({ handleClose, rowData }) {
           className="mb-2"
         />
         <div className="mt-2">
-          <button
-            className="border-none px-3 py-2 rounded-3 font-size-sm primary-background text-white w-100"
-            disabled={isPending}
+          <Button
+            block
             onClick={() => {
               handleSubmit();
             }}
+            loading={isPending}
           >
-            {isPending ? <SingleSpinner /> : "Create Tag"}
-          </button>
+            Create Tag
+          </Button>
         </div>
       </div>
     </>

@@ -43,6 +43,7 @@ import { parentColDefs } from "../../utils/table/colDefs/parent/parentColDefs";
 import TableToolbar from "../../components/TableFilters/TableToolbar";
 import { TableFilterLayout } from "../../components/TableFilters/TableFilterPanel";
 import { useTableFilters } from "../../components/TableFilters/useTableFilters";
+import Button from "../../components/Buttons/Button";
 function Parents() {
   const { data: guardians, isLoading, error } = useGetAllParents();
   const tableRef = useRef();
@@ -111,22 +112,19 @@ function Parents() {
                   module: { name: "Parent" },
                   importModuleColDefs: parentColDefs,
                 }}
-                classname={
-                  "border-none border rounded-3 font-size-sm d-flex flex-row align-items-center gap-2 white-bg"
-                }
-                style={{ height: 36, padding: "0.6rem" }}
               >
-                <span style={{ lineHeight: "16px" }}>Import</span>
-                <ArrowDown size={16} />
+                <Button variant="secondary" iconRight={ArrowDown}>
+                  Import
+                </Button>
               </ModalButton>
               <DrawerTrigger
                 title="Create Guardian"
                 placement="right"
                 drawerChildren={CreateGuardian}
               >
-                <button className="border-none border rounded-3 font-size-sm p-2 primary-background text-white text-capitalize" style={{ height: 36 }}>
+                <Button className="text-capitalize">
                   <span>Create Guardian</span>
-                </button>
+                </Button>
               </DrawerTrigger>
             </div>
           </div>
@@ -164,9 +162,9 @@ function Parents() {
                   placement="right"
                   drawerChildren={CreateGuardian}
                 >
-                  <button className="border-none border rounded-3 font-size-sm px-3 py-2 primary-background text-white text-capitalize">
+                  <Button className="text-capitalize">
                     <span>Create Guardian</span>
-                  </button>
+                  </Button>
                 </DrawerTrigger>
               </div>
             </div>

@@ -2,7 +2,6 @@ import { useState } from "react";
 import { Icon } from "@iconify/react";
 import { useUpdateGradeSettings } from "../../../hooks/schoolBranchSetting/useUpdateGradeSetting";
 import { numberSchema } from "../../../ComponentConfig/YupValidationSchema";
-import { SingleSpinner } from "../../../components/Spinners/Spinners";
 import { TextInput } from "../../../components/FormComponents/InputComponents";
 import {
   hasNonEmptyValue,
@@ -10,6 +9,7 @@ import {
 } from "../../../utils/functions";
 import FormErrorBanner from "../../../components/errors/FormErrorBanner";
 import { useFormError } from "../../../hooks/form/useFormError";
+import Button from "../../../components/Buttons/Button";
 function UpdatePassingGpa({ handleClose, rowData }) {
   const { formError, errorBannerRef, setClientError, handleServerError, clearFormError } =
     useFormError("Failed To Update Passing Gpa");
@@ -83,15 +83,16 @@ function UpdatePassingGpa({ handleClose, rowData }) {
         onDismiss={clearFormError}
         className="mb-2"
       />
-      <button
-        className="border-none px-3 mt-2 py-2 rounded-3 font-size-sm primary-background text-white w-100"
+      <Button
+        block
+        className="mt-2"
         onClick={() => {
           handleUpdate();
         }}
-        disabled={isPending}
+        loading={isPending}
       >
-        {isPending ? <SingleSpinner /> : "Update Passing GPA"}
-      </button>
+        Update Passing GPA
+      </Button>
     </>
   );
 }

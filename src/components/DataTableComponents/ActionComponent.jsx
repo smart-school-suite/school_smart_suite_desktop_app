@@ -124,7 +124,7 @@ export function ModalButton({
     <>
       <div>
         <div
-          className={`${classname} pointer-cursor`}
+          className={[classname, "pointer-cursor"].filter(Boolean).join(" ")}
           style={{...style}}
           onClick={(e) => {
             e.stopPropagation();

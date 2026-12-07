@@ -9,7 +9,6 @@ import StatTile from "../../components/Election/StatTile";
 import EmptyState from "../../components/errors/EmptyState";
 import FormErrorBanner from "../../components/errors/FormErrorBanner";
 import RectangleSkeleton from "../../components/SkeletonPageLoader/RectangularSkeleton";
-import { SingleSpinner } from "../../components/Spinners/Spinners";
 import LockedList from "../../components/UpdateRules/LockedList";
 import LockedValue from "../../components/UpdateRules/LockedValue";
 import ReadOnlyNotice from "../../components/UpdateRules/ReadOnlyNotice";
@@ -21,6 +20,7 @@ import { formatScheduleDate } from "../../utils/feeSchedule/scheduleRules";
 import { boundsFor, dateError } from "../../utils/updateRules/dateRules";
 
 
+import Button from "../../components/Buttons/Button";
 const FIELD_LABELS = {
   school_year_id: "Academic year",
   semester_id: "Semester",
@@ -213,9 +213,9 @@ function UpdateSemesterForm({ rules, handleClose }) {
         <div className="d-flex flex-column w-100 font-size-sm">
           <HorizontalDashedLine dashed={false} color="#ccc" thickness={0.5} />
           <div className="d-flex flex-row align-items-center justify-content-between gap-3 p-2">
-            <button type="button" className="border-none bg-none" onClick={() => handleClose?.()}>
+            <Button variant="ghost" onClick={() => handleClose?.()}>
               {anyEditable ? "Cancel" : "Close"}
-            </button>
+            </Button>
             {anyEditable && (
               <div className="d-flex flex-row align-items-center gap-3" style={{ minWidth: 0 }}>
                 <span
@@ -224,15 +224,14 @@ function UpdateSemesterForm({ rules, handleClose }) {
                 >
                   {problems.length ? problems[0] : isDirty ? "Ready to save" : "No changes yet"}
                 </span>
-                <button
-                  type="button"
-                  className="border-none rounded-3 primary-background text-white font-size-sm px-3 py-2 flex-shrink-0"
+                <Button
+                  className="flex-shrink-0"
                   onClick={handleSave}
                   disabled={!canSave}
-                  style={{ opacity: canSave ? 1 : 0.6 }}
+                  loading={isPending}
                 >
-                  {isPending ? <SingleSpinner /> : "Save Changes"}
-                </button>
+                  Save Changes
+                </Button>
               </div>
             )}
           </div>

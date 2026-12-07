@@ -1,4 +1,3 @@
-import { SingleSpinner } from "../../components/Spinners/Spinners";
 import { useUpdateResitExam } from "../../hooks/resitExam/useUpdateResitExam";
 import {
   DateRangeInput,
@@ -17,6 +16,7 @@ import {
 } from "../../utils/functions";
 import FormErrorBanner from "../../components/errors/FormErrorBanner";
 import { useFormError } from "../../hooks/form/useFormError";
+import Button from "../../components/Buttons/Button";
 function UpdateResitExam({ handleClose, rowData }) {
   const { id: examId } = rowData;
   const [isValid, setIsValid] = useState({
@@ -131,15 +131,15 @@ function UpdateResitExam({ handleClose, rowData }) {
         className="mb-2"
       />
       <div className="d-flex flex-row align-items-center justify-content-end gap-2 w-100 mt-2">
-        <button
-          disabled={isPending}
-          className="border-none px-3 py-2 rounded-3 font-size-sm primary-background text-white w-100"
+        <Button
+          block
           onClick={() => {
             handleExamUpdate();
           }}
+          loading={isPending}
         >
-          {isPending ? <SingleSpinner /> : "Update Exam"}
-        </button>
+          Update Exam
+        </Button>
       </div>
     </>
   );

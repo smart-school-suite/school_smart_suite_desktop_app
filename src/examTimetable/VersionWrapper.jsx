@@ -11,7 +11,7 @@ import { examTimetableConstraintMap } from "./constraints/constraintMap";
 import { useJointCourseReadiness } from "./constraints/fields";
 import "../styles/constraintWizard.css";
 import { useKindState, useTimetableKind } from "./TimetableKindContext";
-
+import Button from "../components/Buttons/Button";
 const CATEGORY_ICONS = {
   schedule_constraint: "lucide:calendar-clock",
   course_constraint: "lucide:book-open",
@@ -116,11 +116,11 @@ function CreateVersion() {
   };
 
   return (
-    <button type="button" className="ctl-new" disabled={isPending} onClick={create}>
+    <Button variant="secondary" block disabled={isPending} onClick={create}>
       <Icon icon={isPending ? "lucide:loader-circle" : "lucide:layers"} width={16} height={16} className={isPending ? "ctl-spin" : undefined} />
       <span>{isPending ? "Creating version…" : "New version"}</span>
       <Icon icon="lucide:plus" width={16} height={16} className="ctl-new__plus" />
-    </button>
+    </Button>
   );
 }
 

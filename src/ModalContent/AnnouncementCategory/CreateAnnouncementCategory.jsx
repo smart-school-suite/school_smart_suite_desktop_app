@@ -1,6 +1,5 @@
 import { Icon } from "@iconify/react";
 import { useRef, useState } from "react";
-import { SingleSpinner } from "../../components/Spinners/Spinners";
 import { useCreateAnnouncementCategory } from "../../hooks/announcement/useCreateAnnouncementCategory";
 import { TextInput } from "../../components/FormComponents/InputComponents";
 import { nameSchema, textareaSchema } from "../../ComponentConfig/YupValidationSchema";
@@ -8,6 +7,7 @@ import { allFieldsValid } from "../../utils/functions";
 import FormErrorBanner from "../../components/errors/FormErrorBanner";
 import { useFormError } from "../../hooks/form/useFormError";
 import { RichTextEditor } from "../../components/FormComponents/RichTextEditor/RichTextEditor";
+import Button from "../../components/Buttons/Button";
 function CreateAnnouncementCategory({ handleClose }) {
   const titleRef = useRef();
   const descriptionRef = useRef();
@@ -112,15 +112,15 @@ function CreateAnnouncementCategory({ handleClose }) {
           className="mb-2"
         />
         <div className="mt-4">
-          <button
-            className="border-none px-3 py-2 rounded-3 font-size-sm primary-background text-white w-100"
-            disabled={isPending}
+          <Button
+            block
             onClick={() => {
               handleSubmit();
             }}
+            loading={isPending}
           >
-            {isPending ? <SingleSpinner /> : "Create Category"}
-          </button>
+            Create Category
+          </Button>
         </div>
       </div>
     </>

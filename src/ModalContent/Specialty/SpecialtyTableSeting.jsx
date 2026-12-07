@@ -9,7 +9,7 @@ import {
   useSortable,
 } from "@dnd-kit/sortable";
 import { CSS } from "@dnd-kit/utilities";
-
+import Button from "../../components/Buttons/Button";
 function SortableItem({ id, label }) {
   const {
     attributes,
@@ -293,18 +293,12 @@ export default function SpecialtyTableColumnSettings({ handleClose, rowData }) {
           Reset to Default
         </button>
         <div className="d-flex flex-row align-items-center gap-2">
-          <button
-            className="border-none border bg-transparent px-3 py-2 font-size-sm rounded-3"
-            onClick={handleClose}
-          >
+          <Button variant="secondary" onClick={handleClose}>
             Cancel
-          </button>
-          <button
-            className="border-none primary-background text-white font-size-sm rounded-3 px-3 py-2"
-            onClick={handleSaveChanges}
-          >
+          </Button>
+          <Button onClick={handleSaveChanges}>
             Save Changes
-          </button>
+          </Button>
         </div>
       </div>
     </div>
