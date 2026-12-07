@@ -1,4 +1,5 @@
 import Button from "../../components/Buttons/Button";
+import Pageloaderspinner from "../../components/Spinners/Spinners";
 function UserPermissions({ handleClose }) {
   const schoolAdminId = useSelector((state) => state.auth.user.id);
   const {

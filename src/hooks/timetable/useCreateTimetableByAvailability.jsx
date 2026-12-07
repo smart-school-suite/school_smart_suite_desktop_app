@@ -3,6 +3,7 @@ import { createTimetableByAvailability } from "../../services/timetable";
 import toast from "react-hot-toast";
 import ToastWarning from "../../components/Toast/ToastWarning";
 import ToastSuccess from "../../components/Toast/ToastSuccess";
+import ToastDanger from "../../components/Toast/ToastDanger";
 export const useCreateTimetableByPreference = (handleClose) => {
   const queryClient = useQueryClient();
   return useMutation({

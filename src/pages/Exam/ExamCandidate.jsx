@@ -21,7 +21,7 @@ import CustomTooltip from "../../components/Tooltips/Tooltip";
 import CaScoreDetails from "../../DrawerContent/Evaluation/CaScoreDetails";
 import ExamScoreDetails from "../../DrawerContent/Evaluation/ExamScoreDetails";
 import { useGetExamCandidates } from "../../hooks/examCandidate/useGetExamCandidates";
-import { DeleteIcon } from "../../icons/ActionIcons";
+import { DeleteIcon, ActivateIcon, SuspendIcon } from "../../icons/ActionIcons";
 import { ExamCandidateIcon } from "../../icons/Icons";
 import AddCaScore from "../../ModalContent/ExamCandidate/AddCaScore";
 import AddExamScores from "../../ModalContent/ExamCandidate/AddExamScores";

@@ -24,6 +24,7 @@ import { additionalFeeCategoryColDefs } from "../../utils/table/colDefs/addition
 import TableToolbar from "../../components/TableFilters/TableToolbar";
 import { TableFilterLayout } from "../../components/TableFilters/TableFilterPanel";
 import { useTableFilters } from "../../components/TableFilters/useTableFilters";
+import { ActivateIcon, DeleteIcon, SuspendIcon } from "../../icons/ActionIcons";
 function AdditionalFeeCategory() {
   const { data: categories, isLoading, error, refetch, isFetching } = useGetAdditionalFeeCategory();
   const dispatch = useDispatch();

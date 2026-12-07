@@ -20,7 +20,7 @@ import CustomTooltip from "../../components/Tooltips/Tooltip";
 import ExpenseCategoryDetails from "../../DrawerContent/ExpenseCategory/ExpenseCategoryDetails";
 import UpdateExpenseCategory from "../../DrawerContent/ExpenseCategory/UpdateExpenseCategory";
 import { useGetExpensesCategories } from "../../hooks/expenseCategory/useGetExpensesCategories";
-import { DeleteIcon } from "../../icons/ActionIcons";
+import { DeleteIcon, ActivateIcon, SuspendIcon } from "../../icons/ActionIcons";
 import DeleteCategory from "../../ModalContent/ExpenseCategory/DeleteCategory";
 import { expenseCategoryColDefs } from "../../utils/table/colDefs/schoolExpense/expenseCategoryColDefs";
 import TableToolbar from "../../components/TableFilters/TableToolbar";

@@ -16,7 +16,7 @@ import RectangleSkeleton from "../../components/SkeletonPageLoader/RectangularSk
 import Table from "../../components/Tables/Tables";
 import ResitExamScoreDetails from "../../DrawerContent/ResitEvaluation/ResitExamScoreDetails";
 import { useGetResitCandidates } from "../../hooks/resitCandidate/useGetResitCandidates";
-import { DeleteIcon } from "../../icons/ActionIcons";
+import { DeleteIcon, ActivateIcon, SuspendIcon } from "../../icons/ActionIcons";
 import { ExamCandidateIcon } from "../../icons/Icons";
 import AddResitScores from "../../ModalContent/ResitCandidate/AddResitScores";
 import DeleteCandidate from "../../ModalContent/ResitCandidate/DeleteCandidate";
@@ -26,6 +26,8 @@ import { resitCandidateColDefs } from "../../utils/table/colDefs/resit/resitCand
 import TableToolbar from "../../components/TableFilters/TableToolbar";
 import { TableFilterLayout } from "../../components/TableFilters/TableFilterPanel";
 import { useTableFilters } from "../../components/TableFilters/useTableFilters";
+import BulkActionsToast from "../../components/Toast/BulkActionsToast";
+import CustomTooltip from "../../components/Tooltips/Tooltip";
 function ResitCandidates() {
   const { data: resitCandidates, isLoading, error } = useGetResitCandidates();
   const dispatch = useDispatch();

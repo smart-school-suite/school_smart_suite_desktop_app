@@ -4872,6 +4872,7 @@ textarea::-webkit-scrollbar-thumb:hover {
   --sss-btn-fg-hover: var(--sss-btn-fg);
   --sss-btn-border-hover: var(--sss-btn-border);
   --sss-btn-bg-active: var(--sss-btn-bg-hover);
+  --sss-btn-shadow-active: none;
   position: relative;
   display: inline-flex;
   align-items: center;
@@ -4890,6 +4891,7 @@ textarea::-webkit-scrollbar-thumb:hover {
     background-color 0.15s ease,
     border-color 0.15s ease,
     color 0.15s ease,
+    box-shadow 0.15s ease,
     transform 0.1s ease;
 }
 .sss-btn.sss-btn {
@@ -4904,6 +4906,7 @@ textarea::-webkit-scrollbar-thumb:hover {
 }
 .sss-btn.sss-btn:active:not(:disabled) {
   background: var(--sss-btn-bg-active);
+  box-shadow: var(--sss-btn-shadow-active);
   transform: scale(0.98);
 }
 .sss-btn:focus-visible {
@@ -4988,6 +4991,26 @@ textarea::-webkit-scrollbar-thumb:hover {
   --sss-btn-fg: currentColor;
   --sss-btn-bg-hover: rgba(0, 0, 0, 0.05);
   --sss-btn-bg-active: rgba(0, 0, 0, 0.08);
+  --sss-btn-shadow-active: inset 0 1px 2px rgba(15, 23, 42, 0.14);
+}
+/* Ghost tints follow the button's own text colour: neutral on grey text,
+   brand on brand-coloured text. Older webviews keep the neutral tints above. */
+@supports (background: color-mix(in srgb, red 50%, transparent)) {
+  .sss-btn--ghost {
+    --sss-btn-bg-hover: color-mix(in srgb, currentColor 7%, transparent);
+    --sss-btn-bg-active: color-mix(in srgb, currentColor 11%, transparent);
+  }
+}
+/* Ghost presses in rather than shrinking: no surface, no elevation, just a
+   darker tint and a soft inset shadow. */
+.sss-btn.sss-btn--ghost:active:not(:disabled) {
+  transform: none;
+  transition-duration: 0.06s;
+}
+@media (prefers-reduced-motion: reduce) {
+  .sss-btn.sss-btn--ghost {
+    transition: none;
+  }
 }
 .sss-btn.sss-btn--link {
   --sss-btn-fg: var(--primary-color-600);
@@ -5025,6 +5048,7 @@ textarea::-webkit-scrollbar-thumb:hover {
   --sss-btn-bg-active: var(--red-200);
 }
 .sss-btn--ghost.sss-btn--danger {
+  --sss-btn-shadow-active: inset 0 1px 2px rgba(146, 10, 10, 0.16);
   --sss-btn-fg: var(--red-700);
   --sss-btn-bg-hover: var(--red-50);
   --sss-btn-bg-active: var(--red-100);
@@ -5153,6 +5177,7 @@ textarea::-webkit-scrollbar-thumb:hover {
   --sss-btn-bg-active: rgba(255, 255, 255, 0.1);
 }
 :is(.dark-bg, .sss-notif--dark) .sss-btn--ghost {
+  --sss-btn-shadow-active: inset 0 1px 2px rgba(0, 0, 0, 0.45);
   --sss-btn-bg-hover: rgba(255, 255, 255, 0.08);
   --sss-btn-bg-active: rgba(255, 255, 255, 0.12);
 }

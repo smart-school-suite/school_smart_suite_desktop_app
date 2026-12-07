@@ -70,7 +70,7 @@ function BulkActionsToast({
       >
         <div className="position-relative w-100 bulk-actions-toast">
           <AnimatePresence>
-            {isToggled && (
+            {isToggled && dropDownItems && (
               <motion.div
                 className="position-absolute end-0 bottom-100 mb-3"
                 style={{
@@ -123,19 +123,21 @@ function BulkActionsToast({
             <div className="d-flex flex-row gap-1">
               {actionButton}
 
-              <button
-                type="button"
-                className={
-                  darkMode
-                    ? "text-iron-700 border-none transparent-bg"
-                    : "border-none transparent-bg text-color"
-                }
-                onClick={toggleDropdown}
-              >
-                <span className="pointer-cursor">
-                  <EllipsisVertical size={22} strokeWidth={1.75} />
-                </span>
-              </button>
+              {dropDownItems && (
+                <button
+                  type="button"
+                  className={
+                    darkMode
+                      ? "text-iron-700 border-none transparent-bg"
+                      : "border-none transparent-bg text-color"
+                  }
+                  onClick={toggleDropdown}
+                >
+                  <span className="pointer-cursor">
+                    <EllipsisVertical size={22} strokeWidth={1.75} />
+                  </span>
+                </button>
+              )}
 
               <button
                 type="button"
