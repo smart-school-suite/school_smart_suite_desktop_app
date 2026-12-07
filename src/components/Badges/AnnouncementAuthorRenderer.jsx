@@ -23,6 +23,7 @@ export const AnnouncementAuthorRenderer = (props) => {
               display: "grid",
               placeItems: "center",
               flexShrink: 0,
+              lineHeight: 1,
             }}
             className="rounded-circle primary-background-100 color-primary 
                          d-flex align-items-center justify-content-center fw-semibold
