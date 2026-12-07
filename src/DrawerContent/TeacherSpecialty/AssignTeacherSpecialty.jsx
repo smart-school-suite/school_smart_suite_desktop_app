@@ -88,7 +88,7 @@ export default function AssignTeacherSpecialty({ handleClose, drawerData }) {
     isLoading: isTeachersLoading,
     error: teachersError,
   } = useGetAssignableTeachers(specialtyId);
-  const { mutate: assignTeacher, isPending: isAssigning } = useAssignTeachers(specialtyId);
+  const { mutate: assignTeacher, isPending: isAssigning } = useAssignTeachers();
   const { formError, errorBannerRef, handleServerError, clearFormError } = useFormError(
     "Failed To Assign Teacher Specialty",
   );

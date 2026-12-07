@@ -1,24 +1,23 @@
-import toast from "react-hot-toast";
-import { removeSpecialtyPreferences } from "../../services/teacher";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
+import toast from "react-hot-toast";
 import ToastSuccess from "../../components/Toast/ToastSuccess";
+import { removeSpecialtyPreferences } from "../../services/teacher";
+import {
+  invalidateTeachingQueries,
+  TEACHER_SPECIALTY_QUERY_KEYS,
+} from "./teachingAssignmentQueries";
 
-export const useRemoveSpecialtyPreference = (teacherId) => {
+export const useRemoveSpecialtyPreference = () => {
   const queryClient = useQueryClient();
   return useMutation({
     mutationFn: removeSpecialtyPreferences,
     onSuccess: () => {
-      queryClient.removeQueries({
-        queryKey: ["availableTeacherSpecialtyPreference", teacherId],
-      });
-      queryClient.removeQueries({
-        queryKey: ["teacherSpecialtyPreference", teacherId],
-      });
+      invalidateTeachingQueries(queryClient, TEACHER_SPECIALTY_QUERY_KEYS);
       toast.custom(
         <ToastSuccess
           title={"Preferences Removed"}
           description={"Teacher Specialty Preferences Successfully removed"}
-        />
+        />,
       );
     },
   });

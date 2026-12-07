@@ -21,9 +21,7 @@ function AssignTeacherSpecialty({ handleClose, rowData }) {
     isLoading: isTeachersLoading,
     error: teachersError,
   } = useGetAssignableTeachers(rowData?.specialtyId);
-  const { mutate: assignTeacher, isPending: isAssigning } = useAssignTeachers(
-    rowData?.specialtyId,
-  );
+  const { mutate: assignTeacher, isPending: isAssigning } = useAssignTeachers();
   const { formError, errorBannerRef, setClientError, handleServerError, clearFormError } =
     useFormError("Failed To Assign Teacher Specialty");
   const [selectedTeachers, setSelectedTeachers] = useState([]);
