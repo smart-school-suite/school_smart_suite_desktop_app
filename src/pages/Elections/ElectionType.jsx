@@ -38,6 +38,7 @@ import TableToolbar from "../../components/TableFilters/TableToolbar";
 import { TableFilterLayout } from "../../components/TableFilters/TableFilterPanel";
 import { useTableFilters } from "../../components/TableFilters/useTableFilters";
 import Button from "../../components/Buttons/Button";
+import BulkActionsToast from "../../components/Toast/BulkActionsToast";
 function ElectionType() {
   const { data: electionTypes, isLoading, error } = useGetElectionTypes();
   const dispatch = useDispatch();
@@ -137,12 +138,6 @@ function ElectionType() {
                       resetAll={handleResetSelections}
                       dropDownItems={
                         <DropdownItems
-                          selectedTypes={selectedTypes}
-                          resetAll={handleResetSelections}
-                        />
-                      }
-                      actionButton={
-                        <ActionButtons
                           selectedTypes={selectedTypes}
                           resetAll={handleResetSelections}
                         />

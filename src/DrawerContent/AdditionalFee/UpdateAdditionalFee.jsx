@@ -18,6 +18,7 @@ import {
 import FormErrorBanner from "../../components/errors/FormErrorBanner";
 import { useFormError } from "../../hooks/form/useFormError";
 import Button from "../../components/Buttons/Button";
+import HorizontalDashedLine from "../../components/DashedLine/HorizonetalDashedLine";
 function UpdateAdditionalFee({ handleClose, drawerData }) {
   const currencyState = useSelector((state) => state.auth.user);
   const currency =
