@@ -42,7 +42,7 @@ export default function ProfileAvatar({
       className={`profile-avatar d-inline-grid place-items-center flex-shrink-0 overflow-hidden fw-semibold ${
         shape === "circle" ? "rounded-circle" : "profile-avatar--rounded"
       } ${showImage && fit === "contain" ? "white-bg" : "bg-primary-100 text-primary-600"} ${className}`}
-      style={{ width: size, height: size, fontSize: `calc(${size} * 0.36)` }}
+      style={{ width: size, height: size, fontSize: `calc(${size} * 0.36)`, lineHeight: 1 }}
     >
       {showImage ? (
         <img

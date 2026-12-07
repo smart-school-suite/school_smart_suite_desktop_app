@@ -2160,6 +2160,7 @@ textarea::-webkit-scrollbar-thumb:hover {
   background: var(--iron-100);
   color: var(--iron-700);
   font-weight: 600;
+  line-height: 1;
 }
 .teacher-card__divider {
   height: 1px;
