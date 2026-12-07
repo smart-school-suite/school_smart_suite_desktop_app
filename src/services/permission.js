@@ -22,6 +22,7 @@ export const givePermissionToSchoolAdmin = async (schoolAdminId, data) => {
 };
 
 export const revokePermission = async (schoolAdminId, data) => {
-  const response = await axiosInstance.delete(`permission/school-admin/${schoolAdminId}`, data);
+  // POST: axios sends no body with DELETE unless it is passed as { data }.
+  const response = await axiosInstance.post(`permission/school-admin/${schoolAdminId}/revoke`, data);
   return response.data;
 };

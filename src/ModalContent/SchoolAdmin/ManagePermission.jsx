@@ -251,7 +251,7 @@ function RemovePermissions({ schoolAdminId }) {
             });
             revokePermissions({
               schoolAdminId,
-              currentlySelectedNames
+              permissions: currentlySelectedNames,
             })
           }}
           loading={isPending}
