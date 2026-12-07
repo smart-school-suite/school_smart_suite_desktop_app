@@ -4,7 +4,7 @@ import { useDispatch, useSelector } from "react-redux";
 import InvigilatorCard from "../../components/Card/InvigilatorCard";
 import DrawerTrigger from "../../components/drawer/DrawerTrigger";
 import EmptyState, { EmptyStateButton } from "../../components/errors/EmptyState";
-import SearchInput from "../../components/input/search";
+import SearchInput from "../../components/FormComponents/InputComponents/SearchInput";
 import JobPopOver from "../../components/Popover/JobPopover";
 import ExamNavigator, { ExamStatusTag } from "../../components/SideBars/ExamNavigator";
 import RectangleSkeleton from "../../components/SkeletonPageLoader/RectangularSkeleton";

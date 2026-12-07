@@ -4,7 +4,7 @@ import { NotFoundError } from "../../components/errors/Error";
 import { useGetAnnouncementEngagementStats } from "../../hooks/announcement/useGetAnnouncementEngagementStats";
 import { Megaphone, Eye, EyeOff, Users, Dot, Clock, Check } from "lucide-react";
 import { ProgressBar } from "react-bootstrap";
-import SearchInput from "../../components/input/search";
+import SearchInput from "../../components/FormComponents/InputComponents/SearchInput";
 import { formatNumber, isLastElement } from "../../utils/functions";
 import { Fragment } from "react";
 function EngagementStats({ drawerData, handleClose }) {

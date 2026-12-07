@@ -1,5 +1,5 @@
 import { Dot, Scale, CircleCheck, X, BookOpenCheck } from "lucide-react";
-import SearchInput from "../../../components/input/search";
+import SearchInput from "../../../components/FormComponents/InputComponents/SearchInput";
 import HorizontalDashedLine from "../../../components/DashedLine/HorizonetalDashedLine";
 import { useGetGradeScaleCategories } from "../../../hooks/gradeScale/useGetGradeScaleCategories";
 import { Fragment } from "react";

@@ -1,4 +1,4 @@
-import Switch from "../../../../components/input/Switch";
+import Switch from "../../../../components/FormComponents/InputComponents/Switch";
 import MaxAdditionalFeeSetting from "../../../../ModalContent/Setting/Promotion/MaxAdditionalFeeSetting";
 import MaxCarryOverSetting from "../../../../ModalContent/Setting/Promotion/MaxCarryOverSetting";
 import MaxResitSetting from "../../../../ModalContent/Setting/Promotion/MaxResitSetting";

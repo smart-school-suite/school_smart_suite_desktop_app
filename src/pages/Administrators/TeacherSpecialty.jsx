@@ -4,7 +4,7 @@ import TeacherCard from "../../components/Card/TeacherCard";
 import TeacherStats from "../../components/Card/TeacherStats";
 import DrawerTrigger from "../../components/drawer/DrawerTrigger";
 import EmptyState, { EmptyStateButton } from "../../components/errors/EmptyState";
-import SearchInput from "../../components/input/search";
+import SearchInput from "../../components/FormComponents/InputComponents/SearchInput";
 import SpecialtyNavigator from "../../components/SideBars/SpecialtyNavigator";
 import RectangleSkeleton from "../../components/SkeletonPageLoader/RectangularSkeleton";
 import AssignTeacherSpecialty from "../../DrawerContent/TeacherSpecialty/AssignTeacherSpecialty";

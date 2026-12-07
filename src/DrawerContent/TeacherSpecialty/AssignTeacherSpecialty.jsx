@@ -5,7 +5,7 @@ import { useNavigate } from "react-router-dom";
 import HorizontalDashedLine from "../../components/DashedLine/HorizonetalDashedLine";
 import { EmptyStateButton } from "../../components/errors/EmptyState";
 import FormErrorBanner from "../../components/errors/FormErrorBanner";
-import SearchInput from "../../components/input/search";
+import SearchInput from "../../components/FormComponents/InputComponents/SearchInput";
 import RectangleSkeleton from "../../components/SkeletonPageLoader/RectangularSkeleton";
 import { SingleSpinner } from "../../components/Spinners/Spinners";
 import TeacherSelectList from "../../components/Teacher/TeacherSelectList";

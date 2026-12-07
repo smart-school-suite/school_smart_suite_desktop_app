@@ -4,7 +4,7 @@ import { useMemo, useState } from "react";
 import { ModalButton } from "../../../components/DataTableComponents/ActionComponent";
 import ParticipantIdentity from "../../../components/Election/ParticipantIdentity";
 import EmptyState, { EmptyStateButton } from "../../../components/errors/EmptyState";
-import SearchInput from "../../../components/input/search";
+import SearchInput from "../../../components/FormComponents/InputComponents/SearchInput";
 import RectangleSkeleton from "../../../components/SkeletonPageLoader/RectangularSkeleton";
 import { useDebounce } from "../../../hooks/common/useDebounce";
 import { useGetElectionApplications } from "../../../hooks/electionApplication/useGetElectionApplications";

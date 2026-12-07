@@ -21,7 +21,7 @@ import FormErrorBanner from "../../components/errors/FormErrorBanner";
 import QueryErrorState from "../../components/errors/QueryErrorState";
 import { NumberInput, TextInput } from "../../components/FormComponents/InputComponents";
 import { RichTextEditor } from "../../components/FormComponents/RichTextEditor/RichTextEditor";
-import SearchInput from "../../components/input/search";
+import SearchInput from "../../components/FormComponents/InputComponents/SearchInput";
 import { useDebounce } from "../../hooks/common/useDebounce";
 import { useCreateCourse } from "../../hooks/course/useCreateCourse";
 import { useGetCourseCreationOptions } from "../../hooks/course/useGetCourseCreationOptions";

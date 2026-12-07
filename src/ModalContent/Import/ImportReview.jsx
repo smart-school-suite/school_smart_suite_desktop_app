@@ -1,7 +1,7 @@
 import { CircleAlert, CircleCheck, Info, TriangleAlert } from "lucide-react";
 import { useMemo, useState } from "react";
 import EmptyState, { EmptyStateButton } from "../../components/errors/EmptyState";
-import SearchInput from "../../components/input/search";
+import SearchInput from "../../components/FormComponents/InputComponents/SearchInput";
 import Table from "../../components/Tables/Tables";
 import { useDebounce } from "../../hooks/common/useDebounce";
 import { reviewRows, rowMatches, splitColumns } from "../../utils/file/importSpreadsheet";

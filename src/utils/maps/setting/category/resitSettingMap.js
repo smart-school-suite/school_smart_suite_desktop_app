@@ -1,4 +1,4 @@
-import Switch from "../../../../components/input/Switch";
+import Switch from "../../../../components/FormComponents/InputComponents/Switch";
 import LevelResitBillingFeeSetting from "../../../../DrawerContent/Setting/Resit/LevelResitBillingFeeSetting";
 import GeneralResitFeeSetting from "../../../../ModalContent/Setting/Resit/GeneralResitFeeSetting";
 

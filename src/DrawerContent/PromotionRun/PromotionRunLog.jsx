@@ -3,7 +3,7 @@ import { CircleAlert, Dot, GraduationCap, TriangleAlert } from "lucide-react";
 import { useMemo, useState } from "react";
 import HorizontalDashedLine from "../../components/DashedLine/HorizonetalDashedLine";
 import EmptyState, { EmptyStateButton } from "../../components/errors/EmptyState";
-import SearchInput from "../../components/input/search";
+import SearchInput from "../../components/FormComponents/InputComponents/SearchInput";
 import RectangleSkeleton from "../../components/SkeletonPageLoader/RectangularSkeleton";
 import { useDebounce } from "../../hooks/common/useDebounce";
 import { useGetPromotionRunLog } from "../../hooks/promotionRun/useGetPromotionRunLog";

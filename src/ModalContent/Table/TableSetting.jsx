@@ -1,6 +1,5 @@
 import React, { useState, useEffect, useMemo, useCallback } from "react";
 import { Icon } from "@iconify/react";
-import { Form } from "react-bootstrap";
 import { DndContext, closestCenter } from "@dnd-kit/core";
 import {
   SortableContext,
@@ -10,6 +9,9 @@ import {
 } from "@dnd-kit/sortable";
 import { CSS } from "@dnd-kit/utilities";
 import { CircleX } from "lucide-react";
+import Check from "../../components/FormComponents/InputComponents/Check";
+import SearchInput from "../../components/FormComponents/InputComponents/SearchInput";
+import { useClientSearch } from "../../hooks/common/useClientSearch";
 
 const DEFAULT_EXCLUDED_FIELDS = [
   "action",
@@ -18,6 +20,8 @@ const DEFAULT_EXCLUDED_FIELDS = [
   "checkbox",
   "selection",
 ];
+
+const COLUMN_SEARCH_KEYS = ["headerName", "colId"];
 
 function SortableItem({ id, label }) {
   const {
@@ -104,8 +108,6 @@ export default function TableColumnSetting(props) {
   const onResetSuccess = props.onResetSuccess ?? rowData.onResetSuccess;
 
   const [columns, setColumns] = useState([]);
-  const [leftSearch, setLeftSearch] = useState("");
-  const [rightSearch, setRightSearch] = useState("");
 
   // Extract initial column state from the grid API
   useEffect(() => {
@@ -130,27 +132,14 @@ export default function TableColumnSetting(props) {
     [columns],
   );
 
-  // Filtered left (All Available) columns search
-  const filteredLeftColumns = useMemo(
-    () =>
-      columns.filter((col) =>
-        (col.headerName || col.colId)
-          .toLowerCase()
-          .includes(leftSearch.toLowerCase()),
-      ),
-    [columns, leftSearch],
-  );
-
-  // Filtered right (Selected Visible) columns search
-  const filteredRightColumns = useMemo(
-    () =>
-      visibleColumns.filter((col) =>
-        (col.headerName || col.colId)
-          .toLowerCase()
-          .includes(rightSearch.toLowerCase()),
-      ),
-    [visibleColumns, rightSearch],
-  );
+  // Client-side search over the left (all columns) and right (visible
+  // columns) lists, by column name or id.
+  const leftSearch = useClientSearch(columns, { keys: COLUMN_SEARCH_KEYS });
+  const rightSearch = useClientSearch(visibleColumns, {
+    keys: COLUMN_SEARCH_KEYS,
+  });
+  const filteredLeftColumns = leftSearch.results;
+  const filteredRightColumns = rightSearch.results;
 
   const handleToggleHide = useCallback((colId) => {
     setColumns((prev) =>
@@ -253,12 +242,12 @@ export default function TableColumnSetting(props) {
               <span>{columns.length} items</span>
             </div>
           </div>
-          <input
-            type="search"
-            placeholder="Search Columns"
-            className="font-size-sm form-control w-100"
-            value={leftSearch}
-            onChange={(e) => setLeftSearch(e.target.value)}
+          <SearchInput
+            placeholder="Search columns"
+            value={leftSearch.query}
+            onChange={leftSearch.setQuery}
+            enableShortcut={false}
+            autoFocus
           />
           <div
             className="scroll-bar-sm over-flow-x-hidden d-flex flex-column gap-3 over-flow-y-auto"
@@ -277,11 +266,15 @@ export default function TableColumnSetting(props) {
                     style={{ cursor: "pointer" }}
                     onClick={() => handleToggleHide(column.colId)}
                   >
-                    <Form.Check
-                      type="checkbox"
+                    <Check
                       id={`check-${column.colId}`}
                       checked={!column.hide}
-                      onChange={() => {}} // Empty handler - matches original behavior
+                      onChange={() => handleToggleHide(column.colId)}
+                      // The row's own click also toggles; stop it here so
+                      // a click on the box toggles only once.
+                      onClick={(e) => e.stopPropagation()}
+                      aria-label={`Show ${column.headerName || column.colId}`}
+                      size="1.1rem"
                     />
                     <span className="font-size-sm m-0 fw-medium">
                       {column.headerName || column.colId}
@@ -316,12 +309,11 @@ export default function TableColumnSetting(props) {
               <span>{visibleColumns.length} Selected</span>
             </div>
           </div>
-          <input
-            type="search"
-            placeholder="Search Selected Columns"
-            className="font-size-sm form-control w-100"
-            value={rightSearch}
-            onChange={(e) => setRightSearch(e.target.value)}
+          <SearchInput
+            placeholder="Search selected columns"
+            value={rightSearch.query}
+            onChange={rightSearch.setQuery}
+            enableShortcut={false}
           />
 
           <div
@@ -330,7 +322,9 @@ export default function TableColumnSetting(props) {
           >
             {filteredRightColumns.length === 0 ? (
               <span className="text-muted font-size-sm text-center d-block mt-3">
-                No columns selected
+                {rightSearch.isSearching
+                  ? "No matching columns"
+                  : "No columns selected"}
               </span>
             ) : (
               <DndContext

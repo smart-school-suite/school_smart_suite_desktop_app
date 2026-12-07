@@ -1,5 +1,5 @@
 import { createElement } from "react";
-import Switch from "../../../../components/input/Switch";
+import Switch from "../../../../components/FormComponents/InputComponents/Switch";
 import CaDefaultMaxScoreSetting from "../../../../ModalContent/Setting/Exam/CaDefaultMaxScoreSetting";
 import ExamDefaultMaxScoreSetting from "../../../../ModalContent/Setting/Exam/ExamDefaultMaxScoreSetting";
 import ResitExamDefaultMaxScoreSetting from "../../../../ModalContent/Setting/Exam/ResitExamDefaultMaxScoreSetting";

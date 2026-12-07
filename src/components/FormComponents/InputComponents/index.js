@@ -11,3 +11,6 @@ export { TimeRangeInput } from "./TimeRangeInput";
 export { DateTimeInput } from "./DateTimeInput";
 export { DateTimeRangeInput } from "./DateTimeRangeInput";
 export { ImageUploadComponent } from "./ImageUploadComponent";
+export { default as Check } from "./Check";
+export { default as SearchInput } from "./SearchInput";
+export { default as Switch } from "./Switch";

@@ -5,7 +5,7 @@ import { useNavigate } from "react-router-dom";
 import DrawerTrigger from "../../components/drawer/DrawerTrigger";
 import OfficeHolderCard from "../../components/Election/OfficeHolderCard";
 import EmptyState, { EmptyStateButton } from "../../components/errors/EmptyState";
-import SearchInput from "../../components/input/search";
+import SearchInput from "../../components/FormComponents/InputComponents/SearchInput";
 import RectangleSkeleton from "../../components/SkeletonPageLoader/RectangularSkeleton";
 import AppointOfficeHolder from "../../DrawerContent/ElectionOffice/AppointOfficeHolder";
 import { useDebounce } from "../../hooks/common/useDebounce";

@@ -1,4 +1,4 @@
-import Switch from "../../../../components/input/Switch";
+import Switch from "../../../../components/FormComponents/InputComponents/Switch";
 import GraduationFeeByLevelSetting from "../../../../DrawerContent/Setting/Graduation/GraduationFeeByLevelSetting";
 import GeneralGraduationFeeSetting from "../../../../ModalContent/Setting/Graduation/GeneralGraduationFeeSetting";
 

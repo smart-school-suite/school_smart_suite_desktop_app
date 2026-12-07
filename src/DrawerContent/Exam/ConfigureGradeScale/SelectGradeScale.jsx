@@ -1,6 +1,6 @@
 import { Dot, Scale, CircleCheck, X, BookOpenCheck, Lock } from "lucide-react";
 import { useGetExamDetails } from "../../../hooks/exam/useGetExamDetails";
-import SearchInput from "../../../components/input/search";
+import SearchInput from "../../../components/FormComponents/InputComponents/SearchInput";
 import HorizontalDashedLine from "../../../components/DashedLine/HorizonetalDashedLine";
 import { useGetGradeScaleCategories } from "../../../hooks/gradeScale/useGetGradeScaleCategories";
 import { Fragment, useState } from "react";

@@ -4,8 +4,8 @@ import HorizontalDashedLine from "../../../components/DashedLine/HorizonetalDash
 import RectangleSkeleton from "../../../components/SkeletonPageLoader/RectangularSkeleton";
 import { SingleSpinner } from "../../../components/Spinners/Spinners";
 import { NotFoundError } from "../../../components/errors/Error";
-import Check from "../../../components/input/Check";
-import SearchInput from "../../../components/input/search";
+import Check from "../../../components/FormComponents/InputComponents/Check";
+import SearchInput from "../../../components/FormComponents/InputComponents/SearchInput";
 import { useGetLetterGrades } from "../../../hooks/letterGrade/useGetLetterGrades";
 import { useUpdateSetting } from "../../../hooks/schoolBranchSetting/useUpdateSetting";
 import { isLastElement } from "../../../utils/functions";

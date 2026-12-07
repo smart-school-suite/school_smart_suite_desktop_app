@@ -5,7 +5,7 @@ import HorizontalDashedLine from "../../components/DashedLine/HorizonetalDashedL
 import RectangleSkeleton from "../../components/SkeletonPageLoader/RectangularSkeleton";
 import { SingleSpinner } from "../../components/Spinners/Spinners";
 import { NotFoundError } from "../../components/errors/Error";
-import SearchInput from "../../components/input/search";
+import SearchInput from "../../components/FormComponents/InputComponents/SearchInput";
 import { useAssignSpecialtyHall } from "../../hooks/specialtyHall/useAssignSpecialtyHall";
 import { useGetAssignableHalls } from "../../hooks/specialtyHall/useGetAssignableHalls";
 import { SpecialtyIcon } from "../../icons/Icons";
