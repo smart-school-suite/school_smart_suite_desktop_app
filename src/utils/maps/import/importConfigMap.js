@@ -14,6 +14,10 @@ import {
   importStudentBatch,
   importTeacherCourse,
 } from "../../../services/import";
+import {
+  TEACHER_COURSE_QUERY_KEYS,
+  TEACHER_SPECIALTY_QUERY_KEYS,
+} from "../../../hooks/teacher/teachingAssignmentQueries";
 
 /**
  * One entry per import, keyed by the module's redux state key (the
@@ -56,7 +60,7 @@ const IMPORT_CONFIG_MAP = {
   teacherSpecialty: {
     mutationFn: importTeacherSpecialty,
     queryKey: ["teachersBySpecialty"],
-    refreshKeys: [["teachers"]],
+    refreshKeys: TEACHER_SPECIALTY_QUERY_KEYS,
     title: "Teacher Specialty Import",
     template: {
       path: "/import/templates/teacher_specialty_import_template.csv",
@@ -66,7 +70,7 @@ const IMPORT_CONFIG_MAP = {
   teacherCourse: {
     mutationFn: importTeacherCourse,
     queryKey: ["course-specialty"],
-    refreshKeys: [["teachers"]],
+    refreshKeys: TEACHER_COURSE_QUERY_KEYS,
     title: "Teacher Course Import",
     template: {
       path: "/import/templates/teacher_course_import_template.csv",

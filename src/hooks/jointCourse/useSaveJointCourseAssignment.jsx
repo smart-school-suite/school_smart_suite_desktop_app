@@ -5,8 +5,10 @@ import {
   assignTeacherCourse,
   changeTeacherCourse,
 } from "../../services/teacherCourse";
-import { JOINT_COURSE_TERM_KEY } from "../jointCourseTimetable/useGetJointCourseTerm";
-import { JOINT_COURSE_ASSIGNMENT_KEY } from "./useGetJointCourseAssignment";
+import {
+  invalidateTeachingQueries,
+  TEACHER_COURSE_QUERY_KEYS,
+} from "../teacher/teachingAssignmentQueries";
 
 /**
  * Assigns a teacher to a joint course, or replaces the current one, through
@@ -28,10 +30,9 @@ export const useSaveJointCourseAssignment = (courseId) => {
             courseIds: [{ course_id: courseId }],
           }),
     onSuccess: (_, { replacingTeacherId, teacherName }) => {
-      queryClient.invalidateQueries({ queryKey: [JOINT_COURSE_ASSIGNMENT_KEY, courseId] });
-      // The joint course timetable checks times against the assigned lecturer.
-      queryClient.invalidateQueries({ queryKey: [JOINT_COURSE_TERM_KEY] });
-      queryClient.invalidateQueries({ queryKey: ["teachersBySpecialty"] });
+      // Same teacher-course change as the Teacher Course page: refresh every
+      // view of it, including this joint course's assignment and timetable.
+      invalidateTeachingQueries(queryClient, TEACHER_COURSE_QUERY_KEYS);
       toast.custom(
         <ToastSuccess
           title={replacingTeacherId ? "Teacher Changed" : "Teacher Assigned"}

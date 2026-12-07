@@ -114,7 +114,7 @@ function ChangeTeacher({ drawerData, handleClose }) {
   const specialtyId = drawerData?.specialtyId;
   const currentTeacher = drawerData?.teachers?.[0];
   const { data, isLoading, error } = useGetTeacherBySpecialty(specialtyId);
-  const { mutate: changeTeacher, isPending } = useChangeTeacherCourse(specialtyId, handleClose);
+  const { mutate: changeTeacher, isPending } = useChangeTeacherCourse(handleClose);
   const { formError, errorBannerRef, handleServerError, clearFormError } =
     useFormError("Failed To Change Teacher");
 
@@ -225,7 +225,6 @@ function ChangeTeacher({ drawerData, handleClose }) {
 function RemoveAssignment({ drawerData, handleClose, onBack }) {
   const currentTeacher = drawerData?.teachers?.[0];
   const { mutate: removeAssignedCourse, isPending } = useRemoveAssignedTeacherCourse(
-    drawerData?.specialtyId,
     handleClose,
   );
   const { formError, errorBannerRef, handleServerError, clearFormError } =

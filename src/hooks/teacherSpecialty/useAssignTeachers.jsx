@@ -1,14 +1,18 @@
-import { assignTeachers } from "../../services/teacherSpecialty";
-import { useQueryClient } from "@tanstack/react-query";
-import { useMutation } from "@tanstack/react-query";
+import { useMutation, useQueryClient } from "@tanstack/react-query";
 import toast from "react-hot-toast";
 import ToastSuccess from "../../components/Toast/ToastSuccess";
+import { assignTeachers } from "../../services/teacherSpecialty";
+import {
+  invalidateTeachingQueries,
+  TEACHER_SPECIALTY_QUERY_KEYS,
+} from "../teacher/teachingAssignmentQueries";
 
-export const useAssignTeachers = (specialtyId) => {
+export const useAssignTeachers = () => {
   const queryClient = useQueryClient();
   return useMutation({
     mutationFn: assignTeachers,
     onSuccess: () => {
+      invalidateTeachingQueries(queryClient, TEACHER_SPECIALTY_QUERY_KEYS);
       toast.custom(
         <ToastSuccess
           title={"Teachers Assigned"}
@@ -17,12 +21,6 @@ export const useAssignTeachers = (specialtyId) => {
           }
         />,
       );
-      queryClient.invalidateQueries({
-        queryKey: ["specialty-assignable-teachers", specialtyId],
-      });
-      queryClient.invalidateQueries({
-         queryKey:["teachersBySpecialty", specialtyId]
-      })
     },
   });
 };

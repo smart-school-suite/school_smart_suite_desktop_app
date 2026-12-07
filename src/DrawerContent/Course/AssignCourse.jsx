@@ -14,7 +14,6 @@ function AssignCourse({ handleClose, drawerData }) {
   const specialtyId = drawerData?.specialtyId;
   const { data, isLoading, error } = useGetTeacherBySpecialty(specialtyId);
   const { mutate: assignTeacherCourse, isPending } = useAssignTeacherCourse(
-    specialtyId,
     handleClose,
   );
   const { formError, errorBannerRef, handleServerError, clearFormError } =

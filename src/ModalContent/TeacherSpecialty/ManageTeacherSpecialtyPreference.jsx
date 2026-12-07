@@ -82,7 +82,7 @@ function AddablePreferences({ teacherId }) {
     error: specialtyError,
   } = useGetAvialableSpecialtyPreference(teacherId);
   const { mutate: addPreference, isPending } =
-    useAddTeacherSpecialtyPreference(teacherId);
+    useAddTeacherSpecialtyPreference();
   const { formError, errorBannerRef, handleServerError, clearFormError } =
     useFormError();
   const [selectedSpecialtyIds, setSelectedSpecialtyIds] = useState(new Set());
@@ -280,7 +280,7 @@ function RemovablePreferences({ teacherId }) {
   } = useGetTeacherSpecialtyPreference(teacherId);
   const darkMode = useSelector((state) => state.theme.darkMode);
   const { mutate: removePreference, isPending } =
-    useRemoveSpecialtyPreference(teacherId);
+    useRemoveSpecialtyPreference();
   const { formError, errorBannerRef, handleServerError, clearFormError } =
     useFormError();
   const [selectedSpecialtyIds, setSelectedSpecialtyIds] = useState(new Set());
