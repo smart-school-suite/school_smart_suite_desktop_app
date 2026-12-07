@@ -92,8 +92,30 @@ const initialState = {
     teacher_requested_time_windows: makeRequestConstraint(),
     hall_requested_time_windows: makeRequestConstraint(),
     course_requested_time_slots: makeRequestConstraint(),
+    // Fewest and most classes a day (soft). Sent only once saved (enabled).
+    schedule_periods_per_day: {
+      enabled: false,
+      min_periods: null,
+      max_periods: null,
+      day_exceptions: [],
+    },
   },
 };
+
+const dailyLimits = (state) => {
+  if (!state.soft_constraints.schedule_periods_per_day) {
+    state.soft_constraints.schedule_periods_per_day = {
+      enabled: false,
+      min_periods: null,
+      max_periods: null,
+      day_exceptions: [],
+    };
+  }
+  return state.soft_constraints.schedule_periods_per_day;
+};
+
+const toCount = (value) =>
+  value === null || value === undefined || value === "" ? null : Math.max(0, Math.round(Number(value)) || 0);
 
 const semesterTimetableSlice = createSlice({
   name: "semesterTimetable",
@@ -741,6 +763,35 @@ const semesterTimetableSlice = createSlice({
       const entry = requestEntry(state, constraint);
       entry.slots = entry.slots.filter((item) => item.day !== day);
     },
+
+    /* Classes per day (schedule_periods_per_day) ------------------------- */
+    setDailyClassLimits(state, action) {
+      const limits = dailyLimits(state);
+      const { min_periods, max_periods } = action.payload;
+      if (min_periods !== undefined) limits.min_periods = toCount(min_periods);
+      if (max_periods !== undefined) limits.max_periods = toCount(max_periods);
+    },
+    addDailyClassLimitDay(state, action) {
+      const limits = dailyLimits(state);
+      const { day } = action.payload;
+      if (limits.day_exceptions.some((item) => item.day === day)) return;
+      // Starts from the default so only what differs has to change.
+      limits.day_exceptions.push({ day, min_periods: limits.min_periods, max_periods: limits.max_periods });
+    },
+    removeDailyClassLimitDay(state, action) {
+      const limits = dailyLimits(state);
+      limits.day_exceptions = limits.day_exceptions.filter((item) => item.day !== action.payload.day);
+    },
+    setDailyClassLimitDay(state, action) {
+      const { day, min_periods, max_periods } = action.payload;
+      const exception = dailyLimits(state).day_exceptions.find((item) => item.day === day);
+      if (!exception) return;
+      if (min_periods !== undefined) exception.min_periods = toCount(min_periods);
+      if (max_periods !== undefined) exception.max_periods = toCount(max_periods);
+    },
+    setDailyClassLimitsEnabled(state, action) {
+      dailyLimits(state).enabled = Boolean(action.payload);
+    },
   },
 });
 
@@ -788,6 +839,11 @@ export const {
   setRequestedAssignmentSlot,
   setRequestedAssignmentValidation,
   removeAllRequestedAssignmentSlotsByDay,
+  setDailyClassLimits,
+  addDailyClassLimitDay,
+  removeDailyClassLimitDay,
+  setDailyClassLimitDay,
+  setDailyClassLimitsEnabled,
 } = semesterTimetableSlice.actions;
 
 export default semesterTimetableSlice.reducer;

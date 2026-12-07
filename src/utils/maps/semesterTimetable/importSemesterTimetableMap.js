@@ -4,6 +4,7 @@ import RequestedFreePeriodWizzard from "../../../DrawerContent/SemesterTimetable
 import HallRequestedSlotWizzard from "../../../DrawerContent/SemesterTimetable/Constraints/Hall/HallRequestedSlot/HallRequestedSlotWizzard";
 import BreakPeriodWizzard from "../../../DrawerContent/SemesterTimetable/Constraints/Schedule/BreakPeriod/BreakPeriodWizzard";
 import OperationalPeriodWizzard from "../../../DrawerContent/SemesterTimetable/Constraints/Schedule/OperationalPeriod/OperationalPeriodWizzard";
+import DailyClassLimitWizzard from "../../../DrawerContent/SemesterTimetable/Constraints/Schedule/DailyClassLimit/DailyClassLimitWizzard";
 import PeriodDurationWizzard from "../../../DrawerContent/SemesterTimetable/Constraints/Schedule/PeriodDuration/PeriodDurationWizzard";
 import RequestedAssignmentWizzard from "../../../DrawerContent/SemesterTimetable/Constraints/RequestedAssignment/RequestedAssignmentWizzard";
 import TeacherRequestedSlotWizzard from "../../../DrawerContent/SemesterTimetable/Constraints/Teacher/TeacherRequestedSlot/TeacherRequestedSlotWizzard";
@@ -47,6 +48,10 @@ export const semesterTimetableConstraintMap = {
   },
   course_requested_time_slots: {
     component: CourseRequestedSlotWizzard,
+    editor: "drawer",
+  },
+  schedule_periods_per_day: {
+    component: DailyClassLimitWizzard,
     editor: "drawer",
   },
   requested_assignments: {
