@@ -8,12 +8,14 @@ import { Icon } from "@iconify/react";
  *
  *   <Button onClick={save}>Save</Button>
  *   <Button variant="secondary" onClick={handleClose}>Cancel</Button>
+ *   <Button variant="pressable" icon={Sparkles}>Generate timetable</Button>
  *   <Button icon={Plus}>Add course</Button>
  *   <Button loading={isPending} onClick={submit}>Create</Button>
  *   <Button variant="ghost" danger icon={Trash2} aria-label="Delete" />
  *
- * variant  primary (filled) | secondary (white, bordered) | soft (tinted)
- *          | ghost (no surface) | link (inline text)
+ * variant  primary (filled) | pressable (raised, tactile primary for a
+ *          screen's main call to action) | secondary (white, bordered)
+ *          | soft (tinted) | ghost (no surface) | link (inline text)
  * danger   red version of any variant (destructive actions)
  * size     md (default, 36px) | sm (32px: compact rows, cards, table toolbars)
  *          | lg (44px: auth forms, landing CTAs)

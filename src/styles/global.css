@@ -5034,6 +5034,92 @@ textarea::-webkit-scrollbar-thumb:hover {
   --sss-btn-fg-hover: var(--red-800);
 }
 
+/* Pressable: a raised, tactile primary button. The surface sits on a 2px ledge
+   (the bottom box-shadow) in a darker shade; hover lifts it 1px, pressing
+   sinks it onto the ledge with an inset shadow. Every state keeps the same
+   shadow list shape so the browser can animate between them. */
+.sss-btn--pressable {
+  --sss-btn-bg: var(--primary-color);
+  --sss-btn-fg: #fff;
+  --sss-btn-border: var(--primary-color-600);
+  --sss-btn-bg-hover: #1fb1ef;
+  --sss-btn-bg-active: #0b9ad8;
+  --sss-btn-edge: var(--primary-color-700);
+  --sss-btn-drop: rgba(8, 48, 73, 0.22);
+}
+.sss-btn--pressable.sss-btn--danger {
+  --sss-btn-bg: var(--red-500);
+  --sss-btn-border: var(--red-600);
+  --sss-btn-bg-hover: #ff3838;
+  --sss-btn-bg-active: var(--red-600);
+  --sss-btn-edge: var(--red-800);
+  --sss-btn-drop: rgba(110, 10, 10, 0.22);
+}
+:is(.dark-bg, .sss-notif--dark) .sss-btn--pressable {
+  --sss-btn-drop: rgba(0, 0, 0, 0.45);
+}
+.sss-btn.sss-btn--pressable {
+  border-bottom-color: var(--sss-btn-edge);
+  background-image: linear-gradient(to bottom, rgba(255, 255, 255, 0.14), rgba(255, 255, 255, 0) 65%);
+  text-shadow: 0 1px 0 rgba(0, 0, 0, 0.1);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.35),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.08),
+    inset 0 2px 4px rgba(0, 0, 0, 0),
+    0 2px 0 var(--sss-btn-edge),
+    0 3px 6px -1px var(--sss-btn-drop);
+  transition:
+    background-color 0.15s ease,
+    border-color 0.15s ease,
+    color 0.15s ease,
+    box-shadow 0.15s ease,
+    transform 0.15s ease;
+}
+.sss-btn.sss-btn--pressable:hover:not(:disabled) {
+  border-bottom-color: var(--sss-btn-edge);
+  transform: translateY(-1px);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.4),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.08),
+    inset 0 2px 4px rgba(0, 0, 0, 0),
+    0 3px 0 var(--sss-btn-edge),
+    0 5px 10px -2px var(--sss-btn-drop);
+}
+.sss-btn.sss-btn--pressable:active:not(:disabled) {
+  transform: translateY(2px);
+  background-image: none;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0),
+    inset 0 -1px 0 rgba(0, 0, 0, 0),
+    inset 0 2px 4px rgba(3, 40, 64, 0.32),
+    0 0 0 var(--sss-btn-edge),
+    0 1px 2px -1px var(--sss-btn-drop);
+  transition-duration: 0.06s;
+}
+.sss-btn.sss-btn--pressable:focus-visible {
+  outline-offset: 3px;
+}
+/* Disabled sits lower and casts no drop shadow, so it doesn't invite a press */
+.sss-btn.sss-btn--pressable:disabled:not(.sss-btn--loading) {
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.2),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.05),
+    inset 0 2px 4px rgba(0, 0, 0, 0),
+    0 1px 0 var(--sss-btn-edge),
+    0 1px 2px -1px rgba(0, 0, 0, 0);
+}
+.sss-btn.sss-btn--pressable.sss-btn--loading {
+  text-shadow: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  .sss-btn.sss-btn--pressable,
+  .sss-btn.sss-btn--pressable:hover:not(:disabled),
+  .sss-btn.sss-btn--pressable:active:not(:disabled) {
+    transform: none;
+    transition-property: background-color, border-color, color, box-shadow;
+  }
+}
+
 /* Loading: hide the label (keeps the width), show a spinner in its colour */
 .sss-btn.sss-btn--loading,
 .sss-btn.sss-btn--loading:hover {
