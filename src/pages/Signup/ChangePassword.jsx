@@ -2,12 +2,12 @@ import { ArrowLeft } from "lucide-react";
 import { useRef, useState } from "react";
 import { useSelector } from "react-redux";
 import { useNavigate } from "react-router-dom";
-import { passwordSchema } from "../../utils/validation";
+import Button from "../../components/Buttons/Button";
 import { TextInput } from "../../components/FormComponents/InputComponents";
 import AuthHero from "../../components/Hero/AuthHero";
 import { useAuth } from "../../context/authContext";
 import { allFieldsValid } from "../../utils/functions";
-import Button from "../../components/Buttons/Button";
+import { passwordSchema } from "../../utils/validation";
 function ChangePassword() {
   const { handleChangePassword, loading = {}, authError = {} } = useAuth() || {};
   const passwordRef = useRef();
