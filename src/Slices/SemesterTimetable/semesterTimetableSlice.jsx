@@ -103,6 +103,7 @@ const initialState = {
 };
 
 const dailyLimits = (state) => {
+  state.soft_constraints ??= {};
   if (!state.soft_constraints.schedule_periods_per_day) {
     state.soft_constraints.schedule_periods_per_day = {
       enabled: false,
