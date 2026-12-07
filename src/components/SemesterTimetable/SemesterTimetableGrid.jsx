@@ -94,6 +94,7 @@ function TimetableGridWrapper({ progress = null }) {
               <GenerateButton label="Try Again" variant="outline" />
               <DrawerTrigger
                 title={"Problems & solutions"}
+                size="lg"
                 drawerChildren={SemesterTimetableError}
               >
                 <Button>
@@ -114,6 +115,7 @@ function TimetableGridWrapper({ progress = null }) {
               <GenerateButton label="Try Again" variant="outline" />
               <DrawerTrigger
                 title={"Problems & solutions"}
+                size="lg"
                 drawerChildren={SemesterTimetableError}
               >
                 <Button>
