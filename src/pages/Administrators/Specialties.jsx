@@ -93,7 +93,7 @@ function Specialties() {
                 Manage Specialties
               </span>
             </div>
-            <div className="d-flex flex-row align-item-center gap-2">
+            <div className="d-flex flex-row align-items-center gap-2">
               <JobPopOver category={"Specialty"} />
               <ModalButton
                 action={{ modalContent: ImportWizzard }}

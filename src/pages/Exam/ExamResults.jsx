@@ -1,4 +1,4 @@
-import { ArrowDown, Megaphone, Podium, ReceiptText } from "lucide-react";
+import { Megaphone, Podium, ReceiptText } from "lucide-react";
 import HorizontalLine from "../../components/DashedLine/HorizontalLine";
 import { useMemo, useRef, useState } from "react";
 import { useDispatch, useSelector } from "react-redux";
@@ -88,12 +88,11 @@ function ExamResults() {
                     Manage Exam Result
                   </span>
                 </div>
-                <div className="d-flex flex-row align-item-center gap-2">
+                <div className="d-flex flex-row align-items-center gap-2">
                   <JobPopOver category={"Exam"} />
                   <ModalButton>
-                    <Button variant="secondary" size="lg">
-                      <span style={{ lineHeight: "16px" }}>Import</span>
-                      <ArrowDown size={16} />
+                    <Button variant="secondary" iconRight="tabler:arrow-down">
+                      Import
                     </Button>
                   </ModalButton>
                 </div>

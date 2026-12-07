@@ -48,7 +48,7 @@ export function TimetablePageLayout({ heading, tabs }) {
                 {heading}
               </span>
             </div>
-            <div className="d-flex flex-row align-item-center gap-2">
+            <div className="d-flex flex-row align-items-center gap-2">
             </div>
           </div>
           <div className="page-head__tabs d-flex flex-row align-items-center gap-4 font-size-sm">

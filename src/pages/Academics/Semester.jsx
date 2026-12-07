@@ -84,7 +84,7 @@ function Semester() {
               </div>
               <span className="fw-semibold font-size-sm">Manage Semester</span>
             </div>
-            <div className="d-flex flex-row align-item-center gap-2">
+            <div className="d-flex flex-row align-items-center gap-2">
               <JobPopOver />
               <ModalButton
               >
