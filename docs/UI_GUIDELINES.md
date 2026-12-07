@@ -121,6 +121,9 @@ import Button, { CloseButton } from "../../components/Buttons/Button";
   text colour (neutral on grey text, brand on brand-coloured text, red with
   `danger`) and when pressed it darkens with a soft inset shadow. Set the
   text colour on the parent, not on the button, to change the tint.
+- `secondary` presses in the same way: a darker fill and a soft inset shadow
+  instead of shrinking. Toolbar triggers such as Jobs and Import get this for
+  free because they are `secondary` buttons.
 - Dark surfaces (`.dark-bg`) restyle the variants automatically.
 
 Not every `<button>` is a `Button`: selectable cards, chips and toggles

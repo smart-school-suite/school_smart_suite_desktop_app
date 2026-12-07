@@ -4980,6 +4980,7 @@ textarea::-webkit-scrollbar-thumb:hover {
   --sss-btn-bg-hover: var(--iron-50);
   --sss-btn-border-hover: var(--iron-300);
   --sss-btn-bg-active: var(--iron-100);
+  --sss-btn-shadow-active: inset 0 1px 2px rgba(15, 23, 42, 0.12);
 }
 .sss-btn--soft {
   --sss-btn-bg: var(--primary-color-50);
@@ -5001,14 +5002,14 @@ textarea::-webkit-scrollbar-thumb:hover {
     --sss-btn-bg-active: color-mix(in srgb, currentColor 11%, transparent);
   }
 }
-/* Ghost presses in rather than shrinking: no surface, no elevation, just a
-   darker tint and a soft inset shadow. */
-.sss-btn.sss-btn--ghost:active:not(:disabled) {
+/* Secondary and ghost press in rather than shrinking: no elevation, just a
+   darker fill and a soft inset shadow (--sss-btn-shadow-active). */
+.sss-btn.sss-btn:is(.sss-btn--secondary, .sss-btn--ghost):active:not(:disabled) {
   transform: none;
   transition-duration: 0.06s;
 }
 @media (prefers-reduced-motion: reduce) {
-  .sss-btn.sss-btn--ghost {
+  .sss-btn.sss-btn:is(.sss-btn--secondary, .sss-btn--ghost) {
     transition: none;
   }
 }
@@ -5040,6 +5041,7 @@ textarea::-webkit-scrollbar-thumb:hover {
   --sss-btn-bg-hover: var(--red-50);
   --sss-btn-border-hover: var(--red-300);
   --sss-btn-bg-active: var(--red-100);
+  --sss-btn-shadow-active: inset 0 1px 2px rgba(146, 10, 10, 0.14);
 }
 .sss-btn--soft.sss-btn--danger {
   --sss-btn-bg: var(--red-50);
@@ -5175,6 +5177,7 @@ textarea::-webkit-scrollbar-thumb:hover {
   --sss-btn-bg-hover: rgba(255, 255, 255, 0.06);
   --sss-btn-border-hover: var(--iron-600);
   --sss-btn-bg-active: rgba(255, 255, 255, 0.1);
+  --sss-btn-shadow-active: inset 0 1px 2px rgba(0, 0, 0, 0.45);
 }
 :is(.dark-bg, .sss-notif--dark) .sss-btn--ghost {
   --sss-btn-shadow-active: inset 0 1px 2px rgba(0, 0, 0, 0.45);
