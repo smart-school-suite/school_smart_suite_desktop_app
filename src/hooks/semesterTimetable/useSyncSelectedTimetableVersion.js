@@ -6,6 +6,7 @@ import {
   isGenerating,
   SCHEDULER_STATUS,
 } from "../../utils/semesterTimetable/schedulerStatus";
+import { SEMESTER_TIMETABLE_SOLUTIONS_KEY } from "./useGetSemesterTimetableSolutions";
 import { useGetSemesterTimetableVersions } from "./useGetSemesterTimetableVersion";
 
 const VERSION_FIELDS = [
@@ -28,6 +29,8 @@ export const invalidateVersionResults = (queryClient, versionId) => {
     "semester-timetable-diagnostics",
     "raw-diagnostics",
     "timetable-status",
+    // Problems & solutions drawer, including setup problems of a failed run.
+    SEMESTER_TIMETABLE_SOLUTIONS_KEY,
   ].forEach((key) =>
     queryClient.invalidateQueries({ queryKey: [key, versionId] }),
   );
