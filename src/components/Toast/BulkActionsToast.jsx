@@ -98,7 +98,7 @@ function BulkActionsToast({
               >
                 <div className="me-2">
                   <div
-                    className="w-100 d-flex flex-column rounded-3 white-bg border p-2 shadow-sm overflow-x-hidden overflow-y-auto scroll-bar-sm"
+                    className="bulk-actions-menu w-100 d-flex flex-column rounded-3 white-bg border p-2 shadow-sm overflow-x-hidden overflow-y-auto scroll-bar-sm"
                     style={{
                       maxHeight: "24dvh",
                     }}

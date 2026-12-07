@@ -2818,11 +2818,12 @@ textarea::-webkit-scrollbar-thumb:hover {
   grid-template-columns: repeat(5, minmax(0, 1fr));
 }
 
-/* Dividers between groups of items in a table actions dropdown. A divider
-   whose neighbouring items were not rendered must not show. */
-.action-dropdown-menu > .horizontal-line:first-child,
-.action-dropdown-menu > .horizontal-line:last-child,
-.action-dropdown-menu > .horizontal-line + .horizontal-line {
+/* Dividers between groups of items in a table actions dropdown and in the
+   bulk actions menu. A divider whose neighbouring items were not rendered
+   must not show. */
+:is(.action-dropdown-menu, .bulk-actions-menu) > .horizontal-line:first-child,
+:is(.action-dropdown-menu, .bulk-actions-menu) > .horizontal-line:last-child,
+:is(.action-dropdown-menu, .bulk-actions-menu) > .horizontal-line + .horizontal-line {
   display: none;
 }
 

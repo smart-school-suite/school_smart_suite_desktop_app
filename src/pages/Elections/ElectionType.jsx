@@ -395,6 +395,7 @@ function DropdownItems({ selectedCourses, resetAll, onModalStateChange }) {
           <DeleteIcon />
         </div>
       </DropDownMenuItem>
+      <HorizontalLine />
       <DropDownMenuItem
         className="remove-button-styles w-100 border-none transparent-bg p-0 rounded-2 pointer-cursor"
         // onClick={() => handleShowModal(BulkDeactivateCourse, "md")}
@@ -404,6 +405,7 @@ function DropdownItems({ selectedCourses, resetAll, onModalStateChange }) {
           <SuspendIcon />
         </div>
       </DropDownMenuItem>
+      <HorizontalLine />
       <DropDownMenuItem
         className="remove-button-styles w-100 border-none transparent-bg p-0 rounded-2 pointer-cursor"
         // onClick={() => handleShowModal(BulkActivateCourse, "md")}
