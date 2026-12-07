@@ -1,4 +1,4 @@
-import Switch from "../../../components/input/Switch";
+import Switch from "../../../components/FormComponents/InputComponents/Switch";
 import AutoCreateLevelsSetting from "../../../ModalContent/Setting/AutoCreation/AutoCreateLevelsSetting";
 
 export const AUTO_CREATE_SCOPES = [

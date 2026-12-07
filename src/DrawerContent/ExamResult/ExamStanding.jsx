@@ -2,7 +2,7 @@ import { Dot, FileText } from "lucide-react";
 import { Fragment, useEffect, useMemo, useState } from "react";
 import HorizontalDashedLine from "../../components/DashedLine/HorizonetalDashedLine";
 import { NotFoundError } from "../../components/errors/Error";
-import SearchInput from "../../components/input/search";
+import SearchInput from "../../components/FormComponents/InputComponents/SearchInput";
 import RectangleSkeleton from "../../components/SkeletonPageLoader/RectangularSkeleton";
 import { useGetExamStanding } from "../../hooks/examResult/useGetExamStanding";
 import Button from "../../components/Buttons/Button";

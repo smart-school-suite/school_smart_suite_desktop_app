@@ -4,7 +4,7 @@ import { useSelector } from "react-redux";
 import { SettingsDivider } from "../../components/Settings/SettingsSection";
 import { Drawer } from "../../components/drawer/Drawer";
 import { NotFoundError } from "../../components/errors/Error";
-import Switch from "../../components/input/Switch";
+import Switch from "../../components/FormComponents/InputComponents/Switch";
 import CustomModal from "../../components/Modals/Modal";
 import RectangleSkeleton from "../../components/SkeletonPageLoader/RectangularSkeleton";
 import { useGetSchoolBranchSetting } from "../../hooks/schoolBranchSetting/useGetSchoolBranchSetting";

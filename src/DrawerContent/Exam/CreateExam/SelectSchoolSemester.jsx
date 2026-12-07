@@ -8,7 +8,7 @@ import HorizontalDashedLine from "../../../components/DashedLine/HorizonetalDash
 import EmptyState from "../../../components/errors/EmptyState";
 import FormErrorBanner from "../../../components/errors/FormErrorBanner";
 import QueryErrorState from "../../../components/errors/QueryErrorState";
-import SearchInput from "../../../components/input/search";
+import SearchInput from "../../../components/FormComponents/InputComponents/SearchInput";
 import RectangleSkeleton from "../../../components/SkeletonPageLoader/RectangularSkeleton";
 import { useDebounce } from "../../../hooks/common/useDebounce";
 import { useGetExamCreationOptions } from "../../../hooks/exam/useGetExamCreationOptions";

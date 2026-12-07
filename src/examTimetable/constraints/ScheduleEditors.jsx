@@ -1,5 +1,5 @@
 import { useDispatch } from "react-redux";
-import Switch from "../../components/input/Switch";
+import Switch from "../../components/FormComponents/InputComponents/Switch";
 import { Note, OptionTile, Section, Stats } from "../../components/SemesterTimetable/ConstraintWizard/WizardPrimitives";
 import { isRange, toMinutes } from "../../utils/examTimetable/buildRequest";
 import { makeExamConstraintEditor } from "./ExamConstraintWizard";

@@ -1,7 +1,7 @@
 import { Icon } from "@iconify/react";
 import { AnimatePresence, motion } from "framer-motion";
 import { useMemo, useState } from "react";
-import SearchInput from "../../../components/input/search";
+import SearchInput from "../../../components/FormComponents/InputComponents/SearchInput";
 import { matchesTeacher } from "../../../utils/jointCourse/teacherAssignment";
 import TeacherOption from "./TeacherOption";
 

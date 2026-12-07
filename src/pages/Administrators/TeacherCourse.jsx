@@ -4,7 +4,7 @@ import { useNavigate } from "react-router-dom";
 import CourseCard from "../../components/Card/CourseCard";
 import DrawerTrigger from "../../components/drawer/DrawerTrigger";
 import EmptyState from "../../components/errors/EmptyState";
-import SearchInput from "../../components/input/search";
+import SearchInput from "../../components/FormComponents/InputComponents/SearchInput";
 import SpecialtyNavigator from "../../components/SideBars/SpecialtyNavigator";
 import RectangleSkeleton from "../../components/SkeletonPageLoader/RectangularSkeleton";
 import AssignCourse from "../../DrawerContent/Course/AssignCourse";

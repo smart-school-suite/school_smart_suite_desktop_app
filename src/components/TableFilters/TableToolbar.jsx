@@ -17,7 +17,8 @@ import {
   setColumnFilter,
 } from "../../Slices/tableFilters/tableFiltersSlice";
 import { ModalButton } from "../DataTableComponents/ActionComponent";
-import SearchInput from "../input/search";
+import { useClientSearch } from "../../hooks/common/useClientSearch";
+import SearchInput from "../FormComponents/InputComponents/SearchInput";
 import ConditionValueInput from "./ConditionValueInput";
 import {
   OPERATORS,
@@ -285,11 +286,11 @@ function ChipEditor({ filters, column, initial, close }) {
 
 function ChipPicker({ filters }) {
   const dispatch = useDispatch();
-  const [query, setQuery] = useState("");
   const selected = filters.chipFields;
-  const visible = filters.columns.filter((column) =>
-    column.headerName.toLowerCase().includes(query.trim().toLowerCase()),
-  );
+  const columnSearch = useClientSearch(filters.columns, {
+    keys: ["headerName", "field"],
+  });
+  const visible = columnSearch.results;
 
   const toggle = (field) => {
     const fields = selected.includes(field)
@@ -320,12 +321,14 @@ function ChipPicker({ filters }) {
         <div className="tf-picker">
           <span className="tf-picker__title">Quick filters</span>
           {filters.columns.length > 8 && (
-            <input
-              type="search"
-              className="form-control form-control-sm mb-1"
+            <SearchInput
+              className="mb-1"
+              size="sm"
               placeholder="Find a column"
-              value={query}
-              onChange={(event) => setQuery(event.target.value)}
+              value={columnSearch.query}
+              onChange={columnSearch.setQuery}
+              enableShortcut={false}
+              autoFocus
             />
           )}
           <ul className="tf-multi__list scrollbar-xs">

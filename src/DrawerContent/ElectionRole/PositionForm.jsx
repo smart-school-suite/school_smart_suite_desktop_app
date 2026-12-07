@@ -2,7 +2,7 @@ import { forwardRef, useImperativeHandle, useRef, useState } from "react";
 import { nameSchema, textareaSchema } from "../../utils/validation";
 import CustomDropdown from "../../components/Dropdowns/Dropdowns";
 import { NumberInput, TextInput } from "../../components/FormComponents/InputComponents";
-import Switch from "../../components/input/Switch";
+import Switch from "../../components/FormComponents/InputComponents/Switch";
 import { useGetElectionTypes } from "../../hooks/electionType/useGetElectionTypes";
 import { RichTextEditor } from "../../components/FormComponents/RichTextEditor/RichTextEditor";
 

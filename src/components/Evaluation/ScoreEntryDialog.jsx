@@ -6,7 +6,7 @@ import { RESIT_LABEL, RESULT, RESULT_LABEL } from "@/constants";
 import RectangleSkeleton from "../SkeletonPageLoader/RectangularSkeleton";
 import VerticalDashedLine from "../DashedLine/VerticalDashedLine";
 import HorizontalDashedLine from "../DashedLine/HorizonetalDashedLine";
-import SearchInput from "../input/search";
+import SearchInput from "../FormComponents/InputComponents/SearchInput";
 import EmptyState from "../errors/EmptyState";
 import FormErrorBanner from "../errors/FormErrorBanner";
 import QueryErrorState from "../errors/QueryErrorState";

@@ -1,7 +1,7 @@
 import { Check, ChevronDown, CircleSlash } from "lucide-react";
 import { useMemo, useState } from "react";
 import { useDebounce } from "../../hooks/common/useDebounce";
-import SearchInput from "../input/search";
+import SearchInput from "../FormComponents/InputComponents/SearchInput";
 import Popover from "../Popover/Popover";
 
 /**

@@ -5,7 +5,7 @@ import { CourseTeacher } from "../../components/Card/CourseCard";
 import HorizontalDashedLine from "../../components/DashedLine/HorizonetalDashedLine";
 import EmptyState from "../../components/errors/EmptyState";
 import FormErrorBanner from "../../components/errors/FormErrorBanner";
-import SearchInput from "../../components/input/search";
+import SearchInput from "../../components/FormComponents/InputComponents/SearchInput";
 import TeacherSelectList from "../../components/Teacher/TeacherSelectList";
 import { useDebounce } from "../../hooks/common/useDebounce";
 import { useFormError } from "../../hooks/form/useFormError";

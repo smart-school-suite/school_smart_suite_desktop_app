@@ -3,7 +3,7 @@ import { useMemo, useState } from "react";
 import HorizontalDashedLine from "../../components/DashedLine/HorizonetalDashedLine";
 import EmptyState from "../../components/errors/EmptyState";
 import { NotFoundError } from "../../components/errors/Error";
-import SearchInput from "../../components/input/search";
+import SearchInput from "../../components/FormComponents/InputComponents/SearchInput";
 import RectangleSkeleton from "../../components/SkeletonPageLoader/RectangularSkeleton";
 import { useDebounce } from "../../hooks/common/useDebounce";
 import { useGetResitResultProgress } from "../../hooks/resitResult/useGetResitResultProgress";

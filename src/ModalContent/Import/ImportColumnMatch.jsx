@@ -2,7 +2,7 @@ import { CircleAlert, CircleCheck, Plus, RotateCcw, Sparkles, Trash2, TriangleAl
 import { useMemo, useState } from "react";
 import EmptyState from "../../components/errors/EmptyState";
 import ColumnSelect from "../../components/Import/ColumnSelect";
-import SearchInput from "../../components/input/search";
+import SearchInput from "../../components/FormComponents/InputComponents/SearchInput";
 import { useDebounce } from "../../hooks/common/useDebounce";
 import {
   groupMax,

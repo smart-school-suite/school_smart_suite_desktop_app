@@ -2,7 +2,7 @@ import { ArrowLeft, GraduationCap, School, ShieldCheck, UserMinus, Users } from 
 import { useDispatch, useSelector } from "react-redux";
 import { MultiSelectAccordion } from "../Accordion/MultiSelectAccordion";
 import EmptyState from "../errors/EmptyState";
-import Switch from "../input/Switch";
+import Switch from "../FormComponents/InputComponents/Switch";
 import RectangleSkeleton from "../SkeletonPageLoader/RectangularSkeleton";
 import { AudienceCard } from "../../DrawerContent/Announcement/CreateAnnouncement/AnnouncementAudience";
 import { useGetAudienceSummary } from "../../hooks/Audience/useGetAudienceSummary";
