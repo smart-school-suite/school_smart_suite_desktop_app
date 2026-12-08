@@ -60,3 +60,11 @@ export const getRecommendedSlots = async (payload) => {
   );
   return response.data;
 };
+
+/** The specialty's halls for a school semester, with whether generation can use each. */
+export const getSemesterHalls = async (schoolSemesterId) => {
+  const response = await axiosInstance.get(
+    `semester-timetable-helpers/halls/school-semester/${schoolSemesterId}`,
+  );
+  return response.data;
+};

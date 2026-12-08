@@ -1,6 +1,7 @@
 import HallRequestedSlotBuilderStep from "../../../DrawerContent/SemesterTimetable/Constraints/Hall/HallRequestedSlot/HallRequestedSlotBuilderStep";
 import HallRequestedSlotDayStep from "../../../DrawerContent/SemesterTimetable/Constraints/Hall/HallRequestedSlot/HallRequestedSlotDayStep";
 import HallRequestedSlotIntroduction from "../../../DrawerContent/SemesterTimetable/Constraints/Hall/HallRequestedSlot/HallRequestedSlotIntroductionStep";
+import HallRequestedSlotHallsStep from "../../../DrawerContent/SemesterTimetable/Constraints/Hall/HallRequestedSlot/HallRequestedSlotHallsStep";
 import HallRequestedSlotReviewStep from "../../../DrawerContent/SemesterTimetable/Constraints/Hall/HallRequestedSlot/HallRequestedSlotReviewStep";
 
 export const HALL_REQUESTED_SLOT_STEP_FLOW = [
@@ -15,6 +16,12 @@ export const HALL_REQUESTED_SLOT_STEP_FLOW = [
     title: "Days",
     label: "Requested Assigment Days",
     component: HallRequestedSlotDayStep,
+  },
+  {
+    step: "HALL_REQUESTED_SLOT_HALLS",
+    title: "Halls",
+    label: "Hall Requested Slot Halls",
+    component: HallRequestedSlotHallsStep,
   },
   {
     step: "HALL_REQUESTED_SLOT_BUILDER_STEP",
