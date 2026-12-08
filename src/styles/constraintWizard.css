@@ -1395,9 +1395,6 @@
   display: grid;
   grid-template-columns: repeat(5, minmax(0, 1fr));
   gap: 4px;
-  padding: 0.625rem;
-  border: 1px solid var(--cw-line);
-  border-radius: var(--cw-radius);
 }
 
 .cw .fpp__day {
