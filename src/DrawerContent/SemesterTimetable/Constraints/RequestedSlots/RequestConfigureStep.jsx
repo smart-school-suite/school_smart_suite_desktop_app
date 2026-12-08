@@ -1,62 +1,66 @@
-import { Badge, APP_STATUS } from "@/components/Renderer/badges";
+import { Check } from "lucide-react";
 import { useMemo, useState } from "react";
 import { useDispatch, useSelector } from "react-redux";
-import { timeRangeSchema } from "../../../../utils/validation";
-import { TimeRangeInput } from "../../../../components/FormComponents/InputComponents";
-import { EmptyState, Section, Stats, TimeField, TimeSpan, WizardFooter, WizardStep, DayTabs, TabPanel } from "../../../../components/SemesterTimetable/ConstraintWizard/WizardPrimitives";
+import { EmptyState, Note, SegmentedTabs, Section, TabPanel, WizardFooter, WizardStep } from "../../../../components/SemesterTimetable/ConstraintWizard/WizardPrimitives";
 import { useGetSemesterTimetablePeriods as usePeriods } from "../../../../hooks/semesterTimetable/useSemesterTimetablePeriodDuration";
-import {
-  useGeneratedSlots,
-  useRecommendedSlots,
-} from "../../../../hooks/semesterTimetableHelper/useSlotSuggestions";
+import { useRecommendedSlots } from "../../../../hooks/semesterTimetableHelper/useSlotSuggestions";
 import {
   addRequestSlot,
   clearRequestDay,
   removeRequestSlot,
   updateRequestSlot,
 } from "../../../../Slices/SemesterTimetable/semesterTimetableSlice";
+import { dayLayoutFor } from "../../../../utils/semesterTimetable/periodEstimates";
+import { breaksForDay } from "../../../../utils/semesterTimetable/periodLayout";
 import {
   FIELD_LABELS,
   allRequests,
   isRequestComplete,
-  operatingWindowFor,
   periodMinutesFor,
   requestEntryOf,
   requestsForDay,
   timeOf,
 } from "../../../../utils/semesterTimetable/requestedSlots";
-import {
-  dayLabel,
-  sortDays,
-  dayShortLabel,
-} from "../../../../utils/semesterTimetable/timeUtils";
-import RequestSuggestions from "./RequestSuggestions";
+import { dayLabel, dayShortLabel, formatTime, fromMinutes, sortDays, toMinutes } from "../../../../utils/semesterTimetable/timeUtils";
 import { useRequestOptions } from "./useRequestOptions";
 import Button from "../../../../components/Buttons/Button";
-const DEFAULT_WINDOW = { start_time: "08:00", end_time: "17:00" };
+
+/**
+ * Requests never take typed times: each request picks one of the day's
+ * periods, laid out from the operating hours, that day's period length and
+ * its breaks exactly as generation lays them out. Once the teacher or course
+ * is known, periods where they are busy are marked and cannot be picked.
+ */
+
+/** 60 -> "1 hour", 45 -> "45 minutes", 90 -> "1 hour 30 minutes". */
+const spellDuration = (minutes) => {
+  const hours = Math.floor(minutes / 60);
+  const rest = minutes % 60;
+  return [hours && `${hours} ${hours === 1 ? "hour" : "hours"}`, rest && `${rest} ${rest === 1 ? "minute" : "minutes"}`]
+    .filter(Boolean)
+    .join(" ");
+};
+
+const rangeLabel = (start, end) => `${formatTime(start)} – ${formatTime(end)}`;
+const overlaps = (a, b) => a.start < b.end && b.start < a.end;
 
 function RequestConfigureStep({ config, nextStep, previousStep }) {
   const dispatch = useDispatch();
-  const { soft_constraints: soft, hard_constraints: hard } = useSelector(
-    (state) => state.semesterTimetable,
-  );
+  const { soft_constraints: soft, hard_constraints: hard } = useSelector((state) => state.semesterTimetable);
   const entry = requestEntryOf(soft, config.key);
   const days = sortDays(entry.days);
   const [activeDay, setActiveDay] = useState(days[0] ?? "");
   const day = days.includes(activeDay) ? activeDay : (days[0] ?? "");
   const requests = requestsForDay(entry, day);
   const everything = allRequests(entry);
-  const incomplete = everything.filter(
-    (request) => !isRequestComplete(request, config),
-  );
+  const incomplete = everything.filter((request) => !isRequestComplete(request, config));
   const options = useRequestOptions(config);
+  const layout = dayLayoutFor(hard, day);
 
   const add = () => dispatch(addRequestSlot({ constraint: config.key, day }));
 
   return (
     <WizardStep
-      title={`Set the ${config.noun.many}`}
-      description={config.configureHint}
       footer={
         <WizardFooter
           onBack={previousStep}
@@ -66,19 +70,16 @@ function RequestConfigureStep({ config, nextStep, previousStep }) {
           hint={
             everything.length === 0
               ? `Add at least one ${config.noun.one}`
-              : `${incomplete.length} ${incomplete.length === 1 ? "request is" : "requests are"} incomplete`
+              : `${incomplete.length} ${incomplete.length === 1 ? "request needs" : "requests need"} a ${config.fields.map((field) => FIELD_LABELS[field].toLowerCase()).join(", ")} and a period`
           }
         />
       }
     >
       {days.length === 0 ? (
-        <EmptyState
-          title="No days selected"
-          text="Go back and choose the days these requests apply to."
-        />
+        <EmptyState title="No days selected" text="Go back and choose the days these requests apply to." />
       ) : (
         <>
-          <DayTabs
+          <SegmentedTabs
             tabs={days.map((tabDay) => ({
               key: tabDay,
               label: dayShortLabel(tabDay),
@@ -90,46 +91,37 @@ function RequestConfigureStep({ config, nextStep, previousStep }) {
           />
 
           <TabPanel panelKey={day}>
-            <Section
-              label={`${dayLabel(day)}`}
-              hint={
-                requests.length
-                  ? `${requests.length} ${requests.length === 1 ? config.noun.one : config.noun.many}`
-                  : null
-              }
-              action={
-                requests.length > 0 && (
+            {!layout ? (
+              <EmptyState
+                icon="lucide:clock-alert"
+                title={`No periods on ${dayLabel(day)} yet`}
+                text="Set the operating hours and period length first."
+              />
+            ) : requests.length === 0 ? (
+              <EmptyState
+                icon="lucide:clock-plus"
+                title={`No ${config.noun.many} on ${dayLabel(day)}`}
+                action={
+                  <Button variant="secondary" onClick={add}>
+                    Add {config.noun.one}
+                  </Button>
+                }
+              />
+            ) : (
+              <Section
+                label={`${requests.length} ${requests.length === 1 ? config.noun.one : config.noun.many}`}
+                action={
                   <>
-                    <Button
-                      variant="ghost"
-                      size="sm"
-                      icon="lucide:trash-2"
-                      onClick={() =>
-                        dispatch(clearRequestDay({ constraint: config.key, day }))
-                      }
-                    >
+                    <Button variant="ghost" size="sm" icon="lucide:rotate-ccw" onClick={() => dispatch(clearRequestDay({ constraint: config.key, day }))}>
                       Clear day
                     </Button>
-                    <Button variant="link" icon="lucide:plus" onClick={add}>
+                    <Button variant="ghost" size="sm" icon="lucide:plus" onClick={add}>
                       Add {config.noun.one}
                     </Button>
                   </>
-                )
-              }
-            >
-              {requests.length === 0 ? (
-                <EmptyState
-                  icon="lucide:clock-plus"
-                  title={`No ${config.noun.many} on ${dayLabel(day)}`}
-                  text={config.configureHint}
-                  action={
-                    <Button variant="secondary" onClick={add}>
-                      Add {config.noun.one}
-                    </Button>
-                  }
-                />
-              ) : (
-                <div className="d-flex flex-column gap-2">
+                }
+              >
+                <div className="d-flex flex-column gap-3">
                   {requests.map((request, index) => (
                     <RequestCard
                       key={request.id}
@@ -139,30 +131,14 @@ function RequestConfigureStep({ config, nextStep, previousStep }) {
                       request={request}
                       options={options}
                       hard={hard}
+                      layout={layout}
+                      others={requests.filter((other) => other.id !== request.id)}
                     />
                   ))}
                 </div>
-              )}
-            </Section>
+              </Section>
+            )}
           </TabPanel>
-
-          <Section label="All days">
-            <Stats
-              items={[
-                { label: "Days", value: days.length },
-                {
-                  label:
-                    config.noun.many[0].toUpperCase() +
-                    config.noun.many.slice(1),
-                  value: everything.length,
-                },
-                {
-                  label: "Ready",
-                  value: everything.length - incomplete.length,
-                },
-              ]}
-            />
-          </Section>
         </>
       )}
     </WizardStep>
@@ -173,146 +149,98 @@ function RequestConfigureStep({ config, nextStep, previousStep }) {
 /* One request                                                                */
 /* -------------------------------------------------------------------------- */
 
-function RequestCard({ config, day, index, request, options, hard }) {
+function RequestCard({ config, day, index, request, options, hard, layout, others }) {
   const dispatch = useDispatch();
-  // Bumped when a suggestion is picked so the time inputs pick up the value.
-  const [pickCount, setPickCount] = useState(0);
   const update = (changes) =>
-    dispatch(
-      updateRequestSlot({
-        constraint: config.key,
-        day,
-        slotId: request.id,
-        changes,
-      }),
-    );
+    dispatch(updateRequestSlot({ constraint: config.key, day, slotId: request.id, changes }));
 
+  // Availability comes from the recommender, asked for exactly this day's
+  // periods (same hours, length and breaks), once a teacher or course is set.
   const periods = usePeriods();
   const minutes = periodMinutesFor(hard.schedule_period_duration_minutes, day);
   const periodId = useMemo(() => {
     const list = periods.data?.data ?? [];
-    return (
-      (list.find((period) => period.minutes === minutes) ?? list[0])?.id ?? null
-    );
+    return (list.find((period) => period.minutes === Number(minutes)) ?? list[0])?.id ?? null;
   }, [periods.data, minutes]);
-  const dayWindow = operatingWindowFor(hard.operational_period, day);
-  const semesterId = options.schoolSemester?.id;
 
-  const recommendedPayload =
-    config.suggest === "recommended" &&
-    (request.teacher_id || request.course_id)
-      ? {
-          day,
-          period_duration_id: periodId,
-          school_semester_id: semesterId,
-          ...(request.teacher_id ? { teacher_id: request.teacher_id } : {}),
-          ...(request.course_id ? { course_id: request.course_id } : {}),
-          ...(request.hall_id ? { hall_id: request.hall_id } : {}),
-          ...(dayWindow ?? {}),
-        }
-      : null;
-  const periodPayload =
-    config.suggest === "periods" && request.hall_id
-      ? { day, period_duration_id: periodId, ...(dayWindow ?? DEFAULT_WINDOW) }
-      : null;
-
-  const recommended = useRecommendedSlots(recommendedPayload, {
-    enabled: Boolean(recommendedPayload),
-  });
-  const generated = useGeneratedSlots(periodPayload, {
-    enabled: Boolean(periodPayload),
-  });
-  const query = recommendedPayload
-    ? recommended
-    : periodPayload
-      ? generated
-      : null;
+  const subjectKnown = config.suggest === "recommended" && (request.teacher_id || request.course_id);
+  const payload = subjectKnown
+    ? {
+        day,
+        period_duration_id: periodId,
+        school_semester_id: options.schoolSemester?.id,
+        // The day's span; with the same length and breaks the API lays out
+        // exactly these periods.
+        start_time: fromMinutes(Math.min(...[...layout.periods, ...layout.breaks].map((item) => item.start))),
+        end_time: fromMinutes(Math.max(...[...layout.periods, ...layout.breaks].map((item) => item.end))),
+        breaks: breaksForDay(hard.break_period, day).map((item) => ({ start_time: fromMinutes(item.start), end_time: fromMinutes(item.end) })),
+        ...(request.teacher_id ? { teacher_id: request.teacher_id } : {}),
+        ...(request.course_id ? { course_id: request.course_id } : {}),
+        ...(request.hall_id ? { hall_id: request.hall_id } : {}),
+      }
+    : null;
+  const availability = useRecommendedSlots(payload, { enabled: Boolean(payload) });
+  const data = availability.data?.data ?? {};
 
   // For assignments, a chosen course narrows the teacher list to its teachers.
-  const courseTeachers = recommended.data?.data?.teachers;
+  const courseTeachers = data.teachers;
   const optionsFor = (field) =>
     field === "teacher_id" && request.course_id && courseTeachers?.length
-      ? courseTeachers.map((teacher) => ({
-          value: teacher.id,
-          label: teacher.name,
-        }))
+      ? courseTeachers.map((teacher) => ({ value: teacher.id, label: teacher.name }))
       : options.options[field];
 
   const start = timeOf(request.start_time);
   const end = timeOf(request.end_time);
-  const complete = isRequestComplete(request, config);
 
-  const pick = (slot) => {
-    const changes = { start_time: slot.start_time, end_time: slot.end_time };
-    if (
-      config.fields.includes("teacher_id") &&
-      !request.teacher_id &&
-      slot.teachers?.length
-    ) {
-      changes.teacher_id = slot.teachers[0].id;
+  const busyReasons = (period) =>
+    (data.unavailable ?? [])
+      .filter((slot) => overlaps(period, { start: toMinutes(slot.start_time), end: toMinutes(slot.end_time) }))
+      .flatMap((slot) => slot.reasons ?? []);
+  const takenByOther = (period) =>
+    others.some((other) => timeOf(other.start_time) === fromMinutes(period.start) && timeOf(other.end_time) === fromMinutes(period.end));
+
+  const choices = layout.periods.map((period) => {
+    const startTime = fromMinutes(period.start);
+    const endTime = fromMinutes(period.end);
+    const reasons = busyReasons(period);
+    return {
+      ...period,
+      startTime,
+      endTime,
+      selected: start === startTime && end === endTime,
+      busy: reasons.length > 0,
+      reason: reasons[0] ?? null,
+      taken: takenByOther(period),
+    };
+  });
+  const matches = choices.some((choice) => choice.selected);
+
+  const pick = (choice) => {
+    const changes = { start_time: choice.startTime, end_time: choice.endTime };
+    // Assignments: picking a period fills in a teacher who is free then.
+    if (config.fields.includes("teacher_id") && !request.teacher_id) {
+      const free = (data.recommended ?? []).find((slot) => slot.start_time === choice.startTime && slot.end_time === choice.endTime);
+      if (free?.teachers?.length) changes.teacher_id = free.teachers[0].id;
     }
     update(changes);
-    setPickCount((value) => value + 1);
   };
 
-  const subjectSummary = config.fields
-    .map((field) => options.labels[field]?.[request[field]])
-    .filter(Boolean)
-    .join(" · ");
-
   return (
-    <div className="cw-slot pb-3">
-      <div className="cw-slot__head">
-        <span className="cw-slot__title">
-          <span className="cw-slot__index">#{index + 1}</span>
-          <span className="text-truncate">
-            {subjectSummary || "New request"}
-          </span>
-          {start && end && <TimeSpan start={start} end={end} />}
-        </span>
-        <div className="d-flex flex-row align-items-center gap-2">
-          {complete && <Badge status={APP_STATUS.READY} />}
-          <Button
-            variant="ghost"
-            size="sm"
-            danger
-            icon="lucide:x"
-            onClick={() =>
-              dispatch(
-                removeRequestSlot({
-                  constraint: config.key,
-                  day,
-                  slotId: request.id,
-                }),
-              )
-            }
-            aria-label="Remove request"
-            title="Remove request"
-          />
-        </div>
-      </div>
-
-      <div className="row g-2 mb-3">
-        {config.fields.map((field) => (
-          <div className={`col-${12 / config.fields.length}`} key={field}>
-            <label
-              className="form-label font-size-sm fw-medium mb-1"
-              htmlFor={`${request.id}-${field}`}
-            >
-              {FIELD_LABELS[field]}
-            </label>
+    <div className="cw-request">
+      <div className="cw-request__head">
+        <span className="cw-request__index">#{index + 1}</span>
+        <div className="cw-request__fields">
+          {config.fields.map((field) => (
             <select
-              id={`${request.id}-${field}`}
+              key={field}
+              aria-label={FIELD_LABELS[field]}
               className="form-select form-select-sm font-size-sm"
               value={request[field] ?? ""}
               disabled={options.loading[field]}
               onChange={(event) => {
                 const value = event.target.value || null;
                 // A different course may not be taught by the chosen teacher.
-                const reset =
-                  field === "course_id" && config.fields.includes("teacher_id")
-                    ? { teacher_id: null }
-                    : {};
+                const reset = field === "course_id" && config.fields.includes("teacher_id") ? { teacher_id: null } : {};
                 update({ [field]: value, ...reset });
               }}
             >
@@ -330,34 +258,59 @@ function RequestCard({ config, day, index, request, options, hard }) {
                 </option>
               ))}
             </select>
-          </div>
-        ))}
-      </div>
-
-      <div className="d-flex flex-column gap-2 mb-3">
-        <span className="font-size-sm fw-medium">
-          {config.suggest === "periods" ? "Periods" : "Suggested times"}
-        </span>
-        <RequestSuggestions
-          mode={config.suggest}
-          query={query}
-          waitingHint={config.configureHint}
-          selected={{ start_time: start, end_time: end }}
-          onPick={pick}
+          ))}
+        </div>
+        <Button
+          variant="ghost"
+          size="sm"
+          danger
+          icon="lucide:x"
+          onClick={() => dispatch(removeRequestSlot({ constraint: config.key, day, slotId: request.id }))}
+          aria-label="Remove request"
+          title="Remove request"
         />
       </div>
 
-      <span className="font-size-sm fw-medium">Or enter a time</span>
-      <TimeField>
-        <TimeRangeInput
-          key={`${request.id}-${pickCount}`}
-          startValue={start ?? ""}
-          endValue={end ?? ""}
-          onStartTimeChange={(value) => update({ start_time: value })}
-          onEndTimeChange={(value) => update({ end_time: value })}
-          validationSchema={timeRangeSchema({ optional: false })}
-        />
-      </TimeField>
+      {availability.error && (
+        <Note icon="lucide:circle-alert">Availability couldn't be checked. Every period is shown.</Note>
+      )}
+
+      <ul className="cw-periods cw-periods--grid" role="radiogroup" aria-label="Period" aria-busy={availability.isFetching || undefined}>
+        {choices.map((choice) => {
+          const blocked = (choice.busy || choice.taken) && !choice.selected;
+          return (
+            <li key={choice.start}>
+              <button
+                type="button"
+                role="radio"
+                aria-checked={choice.selected}
+                disabled={blocked}
+                className={`cw-period cw-period--pick ${choice.selected ? "is-free" : ""} ${blocked ? "is-busy" : ""}`}
+                onClick={() => pick(choice)}
+                title={choice.reason ?? undefined}
+              >
+                <span className="cw-period__text">
+                  <span className="cw-period__range">{rangeLabel(choice.startTime, choice.endTime)}</span>
+                  <span className="cw-period__length">
+                    {choice.busy ? "Busy" : choice.taken ? `In another ${config.noun.one}` : spellDuration(choice.end - choice.start)}
+                  </span>
+                </span>
+                {choice.selected && (
+                  <span className="cw-period__check" aria-hidden="true">
+                    <Check size={11} strokeWidth={3.5} />
+                  </span>
+                )}
+              </button>
+            </li>
+          );
+        })}
+      </ul>
+
+      {start && end && !matches && (
+        <Note icon="lucide:triangle-alert">
+          The saved time {rangeLabel(start, end)} isn't one of the day's periods. Pick a period above.
+        </Note>
+      )}
     </div>
   );
 }

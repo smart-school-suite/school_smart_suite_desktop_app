@@ -1790,3 +1790,58 @@
   background: var(--cw-warn-weak);
   color: var(--cw-warn-ink);
 }
+
+/* ---------- One request (subject pickers + its period) ---------- */
+
+.cw .cw-request {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.cw .cw-request + .cw-request {
+  padding-top: 1rem;
+  border-top: 1px solid var(--cw-line);
+}
+
+.cw .cw-request__head {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.cw .cw-request__index {
+  flex-shrink: 0;
+  font-size: 0.75rem;
+  color: var(--cw-ink-3);
+  font-variant-numeric: tabular-nums;
+}
+
+.cw .cw-request__fields {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(0, 1fr);
+  gap: 0.5rem;
+  flex: 1;
+  min-width: 0;
+}
+
+.cw .cw-periods--grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(11rem, 1fr));
+}
+
+.cw .cw-period--pick.is-busy {
+  cursor: not-allowed;
+  background: var(--cw-subtle);
+  border-style: dashed;
+}
+
+.cw .cw-period--pick.is-busy .cw-period__range {
+  color: var(--cw-ink-3);
+  font-weight: 500;
+}
+
+.cw .cw-period--pick.is-busy .cw-period__length {
+  color: var(--cw-warn-ink);
+}
