@@ -113,7 +113,7 @@ export default function TeacherCard({
                 rowData={teacher}
                 classname="w-100"
               >
-                <Button variant="secondary" size="sm" shape="pill" block>
+                <Button variant="secondary" size="lg" shape="pill" block>
                   View details
                 </Button>
               </ModalButton>
