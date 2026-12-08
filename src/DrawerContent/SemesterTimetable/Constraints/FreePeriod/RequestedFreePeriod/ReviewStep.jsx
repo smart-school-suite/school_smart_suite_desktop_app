@@ -52,7 +52,7 @@ function ReviewStep({ handleClose, previousStep, goToStep }) {
             : "No free periods yet"
         }
         action={
-          <Button variant="link" icon="lucide:pencil" onClick={() => goToStep("CONFIGURE_FREE_PERIOD")}>
+          <Button variant="ghost" size="sm" icon="lucide:pencil" onClick={() => goToStep("CONFIGURE_FREE_PERIOD")}>
             Change periods
           </Button>
         }
