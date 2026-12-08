@@ -1900,3 +1900,15 @@
     animation: none;
   }
 }
+
+.cw .cw-tl__cell.is-muted {
+  border-style: dashed;
+  background: var(--iron-50);
+}
+
+.cw .cw-tl__cell.is-on .cw-tl__label {
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
