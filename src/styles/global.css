@@ -1967,6 +1967,8 @@ textarea::-webkit-scrollbar-thumb:hover {
   box-shadow: 0 0 50px -12px rgba(0, 0, 0, 0.8);
   border-width: 0;
   will-change: transform;
+  /* Default text colour for every drawer. */
+  color: var(--iron-700);
 }
 
 .drawer-panel--right {
