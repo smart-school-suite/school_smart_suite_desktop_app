@@ -1912,3 +1912,18 @@
   text-overflow: ellipsis;
   white-space: nowrap;
 }
+
+.cw .cw-tw__title {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  line-height: 1.25;
+}
+
+.cw .cw-tw__caption {
+  font-size: 0.75rem;
+  color: var(--cw-ink-3);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
