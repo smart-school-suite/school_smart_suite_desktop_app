@@ -1,12 +1,20 @@
-import { RequestIntroStep } from "../../RequestedSlots/RequestSteps";
-import { REQUEST_CONSTRAINTS } from "../../../../../utils/semesterTimetable/requestedSlots";
+import { Section, WizardFooter, WizardStep } from "../../../../../components/SemesterTimetable/ConstraintWizard/WizardPrimitives";
+import TeacherWindowPlayground from "./TeacherWindowPlayground";
 
-function TeacherRequestedSlotIntroductionStep(props) {
+/**
+ * Overview: a week to play with, so what a teacher time window does (and
+ * when it can't apply) is seen rather than read.
+ */
+function TeacherRequestedSlotIntroductionStep({ nextStep }) {
   return (
-    <RequestIntroStep
-      config={REQUEST_CONSTRAINTS.teacher_requested_time_windows}
-      {...props}
-    />
+    <WizardStep
+      title="See what a time window does"
+      footer={<WizardFooter onNext={nextStep} nextLabel="Get started" />}
+    >
+      <Section>
+        <TeacherWindowPlayground />
+      </Section>
+    </WizardStep>
   );
 }
 

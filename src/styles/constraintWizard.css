@@ -1678,6 +1678,7 @@
 
 .cw .cw-seg {
   display: inline-flex;
+  align-self: flex-start;
   align-items: center;
   gap: 0.25rem;
   max-width: 100%;
@@ -1764,4 +1765,28 @@
 /* The tabs sit on their own line, apart from what they switch. */
 .cw .cw-seg + * {
   margin-top: 1rem;
+}
+
+/* Teacher time window playground: a period taken by a requested teacher. */
+.cw .fpp__cell.is-requested {
+  border-color: var(--cw-accent);
+  background: var(--cw-accent-weak);
+  color: var(--cw-accent-ink);
+  font-weight: 500;
+}
+
+.cw .fpp__cell.is-requested .fpp__range {
+  color: var(--cw-accent-ink);
+  opacity: 0.8;
+}
+
+/* Requested for a teacher other than the one being picked for. */
+.cw .fpp__cell.is-requested.is-other {
+  border-style: dashed;
+  opacity: 0.7;
+}
+
+.cw .fpp__tag--busy {
+  background: var(--cw-warn-weak);
+  color: var(--cw-warn-ink);
 }
