@@ -62,7 +62,7 @@ function ReviewStep({ handleClose, previousStep, goToStep }) {
             icon="lucide:pencil"
             onClick={() => goToStep("CONFIGURE_FREE_PERIOD")}
           >
-            Edit times
+            Change periods
           </Button>
         }
       >

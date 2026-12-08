@@ -570,6 +570,29 @@ const semesterTimetableSlice = createSlice({
         }
       }
     },
+    /** Make a generated period free on a day, or no longer free if it already is. */
+    toggleRequestedFreePeriod(state, action) {
+      const { day, start_time, end_time } = action.payload;
+      const rF = state.soft_constraints.requested_free_periods;
+      if (!rF.days.includes(day)) rF.days.push(day);
+      let entry = rF.slots.find((item) => item.day === day);
+      if (!entry) {
+        entry = { day, slots: [] };
+        rF.slots.push(entry);
+      }
+      const index = entry.slots.findIndex(
+        (slot) => slot.start_time?.value === start_time && slot.end_time?.value === end_time,
+      );
+      if (index !== -1) {
+        entry.slots.splice(index, 1);
+        return;
+      }
+      entry.slots.push({
+        id: `slot_${Date.now()}_${Math.random().toString(36).substr(2, 9)}`,
+        start_time: { value: start_time, isValid: true },
+        end_time: { value: end_time, isValid: true },
+      });
+    },
     removeAllRequestedFreePeriodSlotsByDay(state, action) {
       const { day } = action.payload;
       const rFSlots = state.soft_constraints.requested_free_periods.slots;
@@ -821,6 +844,7 @@ export const {
   setRequestedFreePeriodSlot,
   setRequestedFreePeriodValidation,
   removeAllRequestedFreePeriodSlotsByDay,
+  toggleRequestedFreePeriod,
   setDefaultBreakPeriodField,
   setDefaultBreakPeriodFieldValidation,
   removeNoBreakPeriodDays,
