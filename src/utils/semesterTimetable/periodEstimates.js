@@ -36,3 +36,23 @@ export const estimatePeriodsForDay = ({
   if (open === null || close === null || close <= open || !durationMinutes) return null;
   return layoutDay(open, close, Number(durationMinutes), breaksForDay(breakPeriod, day)).periods.length;
 };
+
+/**
+ * A day laid out the way generation will lay it out — its periods, breaks
+ * and leftover time, in minutes — from the operating hours, that day's period
+ * length and its breaks. Null while the hours or period length are not set.
+ */
+export const dayLayoutFor = (hardConstraints, day) => {
+  const { operational_period: operationalPeriod, break_period: breakPeriod, schedule_period_duration_minutes: duration } =
+    hardConstraints ?? {};
+  if (!operationalPeriod) return null;
+  const exception = (operationalPeriod.day_exceptions ?? []).find((item) => item.day === day);
+  const source = exception ?? operationalPeriod;
+  const open = toMinutes(source.start_time?.value);
+  const close = toMinutes(source.end_time?.value);
+  const minutes = Number(
+    (duration?.day_exceptions ?? []).find((item) => item.day === day)?.duration_minutes ?? duration?.duration_minutes,
+  );
+  if (open === null || close === null || close <= open || !(minutes > 0)) return null;
+  return layoutDay(open, close, minutes, breaksForDay(breakPeriod, day));
+};
