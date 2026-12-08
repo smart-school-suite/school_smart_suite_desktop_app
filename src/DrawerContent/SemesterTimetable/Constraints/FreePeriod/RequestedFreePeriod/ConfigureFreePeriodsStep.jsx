@@ -1,14 +1,15 @@
 import { useState } from "react";
 import { useDispatch, useSelector } from "react-redux";
 import { Check } from "lucide-react";
-import { DayTabs, EmptyState, Section, TabPanel, TimeSpan, WizardFooter, WizardStep } from "../../../../../components/SemesterTimetable/ConstraintWizard/WizardPrimitives";
+
+import { DayTabs, EmptyState, Section, TabPanel, WizardFooter, WizardStep } from "../../../../../components/SemesterTimetable/ConstraintWizard/WizardPrimitives";
 import {
   removeAllRequestedFreePeriodSlotsByDay,
   removeRequestedFreePeriodSlot,
   toggleRequestedFreePeriod,
 } from "../../../../../Slices/SemesterTimetable/semesterTimetableSlice";
 import { dayLayoutFor } from "../../../../../utils/semesterTimetable/periodEstimates";
-import { dayLabel, dayShortLabel, fromMinutes, sortDays } from "../../../../../utils/semesterTimetable/timeUtils";
+import { dayLabel, dayShortLabel, formatTime, fromMinutes, sortDays } from "../../../../../utils/semesterTimetable/timeUtils";
 import Button from "../../../../../components/Buttons/Button";
 
 /**
@@ -19,14 +20,23 @@ import Button from "../../../../../components/Buttons/Button";
 
 const sameTime = (slot, start, end) => slot.start_time?.value === start && slot.end_time?.value === end;
 
-/** The day's periods and breaks in time order, each with "HH:mm" times. */
-const rowsFor = (layout) =>
-  [
-    ...layout.periods.map((item, index) => ({ kind: "period", number: index + 1, ...item })),
-    ...layout.breaks.map((item) => ({ kind: "break", ...item })),
-  ]
+/** The day's periods in time order, so their order says which comes first. */
+const optionsFor = (layout) =>
+  [...layout.periods]
     .sort((a, b) => a.start - b.start)
     .map((item) => ({ ...item, startTime: fromMinutes(item.start), endTime: fromMinutes(item.end) }));
+
+/** 60 -> "1 hour", 45 -> "45 minutes", 90 -> "1 hour 30 minutes". */
+const spellDuration = (minutes) => {
+  const hours = Math.floor(minutes / 60);
+  const rest = minutes % 60;
+  const parts = [];
+  if (hours) parts.push(`${hours} ${hours === 1 ? "hour" : "hours"}`);
+  if (rest) parts.push(`${rest} ${rest === 1 ? "minute" : "minutes"}`);
+  return parts.join(" ");
+};
+
+const rangeLabel = (start, end) => `${formatTime(start)} – ${formatTime(end)}`;
 
 function ConfigureFreePeriodsStep({ nextStep, previousStep }) {
   const dispatch = useDispatch();
@@ -107,23 +117,16 @@ function ConfigureFreePeriodsStep({ nextStep, previousStep }) {
                 }
               >
                 <ul className="cw-periods" role="list">
-                  {rowsFor(layout).map((row) =>
-                    row.kind === "break" ? (
-                      <li key={`b-${row.start}`} className="cw-period cw-period--break">
-                        <span className="cw-period__name">{row.name}</span>
-                        <TimeSpan start={row.startTime} end={row.endTime} showDuration={false} />
-                      </li>
-                    ) : (
-                      <PeriodRow
-                        key={`p-${row.start}`}
-                        row={row}
-                        isFree={current.some((slot) => sameTime(slot, row.startTime, row.endTime))}
-                        onToggle={() =>
-                          dispatch(toggleRequestedFreePeriod({ day, start_time: row.startTime, end_time: row.endTime }))
-                        }
-                      />
-                    ),
-                  )}
+                  {optionsFor(layout).map((option) => (
+                    <PeriodOption
+                      key={option.start}
+                      option={option}
+                      isFree={current.some((slot) => sameTime(slot, option.startTime, option.endTime))}
+                      onToggle={() =>
+                        dispatch(toggleRequestedFreePeriod({ day, start_time: option.startTime, end_time: option.endTime }))
+                      }
+                    />
+                  ))}
                 </ul>
               </Section>
             )}
@@ -133,7 +136,11 @@ function ConfigureFreePeriodsStep({ nextStep, previousStep }) {
                 <ul className="cw-periods" role="list">
                   {stray.map((slot) => (
                     <li key={slot.id} className="cw-period cw-period--stray">
-                      <TimeSpan start={slot.start_time?.value} end={slot.end_time?.value} showDuration={false} emptyLabel="Time not set" />
+                      <span className="cw-period__range">
+                        {slot.start_time?.value && slot.end_time?.value
+                          ? rangeLabel(slot.start_time.value, slot.end_time.value)
+                          : "Time not set"}
+                      </span>
                       <Button
                         variant="ghost"
                         size="sm"
@@ -155,7 +162,8 @@ function ConfigureFreePeriodsStep({ nextStep, previousStep }) {
   );
 }
 
-function PeriodRow({ row, isFree, onToggle }) {
+/** One period: the whole card toggles it; a check marks it free. */
+function PeriodOption({ option, isFree, onToggle }) {
   return (
     <li>
       <button
@@ -164,12 +172,15 @@ function PeriodRow({ row, isFree, onToggle }) {
         aria-pressed={isFree}
         onClick={onToggle}
       >
-        <span className="cw-period__check" aria-hidden="true">
-          {isFree && <Check size={12} strokeWidth={3} />}
+        <span className="cw-period__text">
+          <span className="cw-period__range">{rangeLabel(option.startTime, option.endTime)}</span>
+          <span className="cw-period__length">{spellDuration(option.end - option.start)}</span>
         </span>
-        <span className="cw-period__name">Period {row.number}</span>
-        <TimeSpan start={row.startTime} end={row.endTime} showDuration={false} />
-        {isFree && <span className="cw-period__tag">Free</span>}
+        {isFree && (
+          <span className="cw-period__check" aria-hidden="true">
+            <Check size={11} strokeWidth={3.5} />
+          </span>
+        )}
       </button>
     </li>
   );
