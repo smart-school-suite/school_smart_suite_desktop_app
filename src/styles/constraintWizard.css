@@ -1673,3 +1673,90 @@
   font-weight: 600;
   color: var(--cw-ink);
 }
+
+/* ---------- Segmented tabs (like the dashboard switcher) ---------- */
+
+.cw .cw-seg {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  max-width: 100%;
+  padding: 0.25rem;
+  overflow-x: auto;
+  border: 1px solid var(--cw-line);
+  border-radius: 0.625rem;
+  background: var(--iron-50, #f7f8fa);
+  scrollbar-width: none;
+}
+
+.cw .cw-seg__tab {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+  padding: 0.3125rem 0.75rem;
+  border: 0;
+  border-radius: 0.5rem;
+  background: transparent;
+  color: var(--iron-500);
+  font-size: 0.8125rem;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: color 0.15s ease, background-color 0.15s ease;
+}
+
+.cw .cw-seg__tab:hover:not(.is-active) {
+  background: var(--cw-hover);
+  color: var(--iron-800);
+}
+
+.cw .cw-seg__tab.is-active {
+  color: var(--iron-800);
+  font-weight: 500;
+}
+
+.cw .cw-seg__tab:focus-visible {
+  outline: 2px solid var(--cw-accent);
+  outline-offset: 1px;
+}
+
+.cw .cw-seg__pill {
+  position: absolute;
+  inset: 0;
+  border: 1px solid var(--iron-200);
+  border-radius: 0.5rem;
+  background: #fff;
+}
+
+.cw .cw-seg__label,
+.cw .cw-seg__count {
+  position: relative;
+}
+
+.cw .cw-seg__count {
+  min-width: 1rem;
+  padding: 0 0.3rem;
+  border-radius: 999px;
+  background: var(--cw-accent-weak);
+  color: var(--cw-accent-ink);
+  font-size: 0.625rem;
+  font-weight: 600;
+  line-height: 1rem;
+  text-align: center;
+}
+
+.cw .cw-seg__divider {
+  width: 1px;
+  height: 1rem;
+  flex-shrink: 0;
+  background: var(--iron-200);
+}
+
+.cw .cw-seg__divider.is-hidden {
+  visibility: hidden;
+}
+
+/* The tabs sit on their own line, apart from what they switch. */
+.cw .cw-seg + * {
+  margin-top: 1rem;
+}

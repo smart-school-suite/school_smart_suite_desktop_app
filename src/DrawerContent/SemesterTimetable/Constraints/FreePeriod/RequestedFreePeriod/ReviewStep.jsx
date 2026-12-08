@@ -1,7 +1,7 @@
 import { useState } from "react";
 import toast from "react-hot-toast";
 import { useSelector } from "react-redux";
-import { DayTabs, EmptyState, Note, Section, TabPanel, WizardFooter, WizardStep } from "../../../../../components/SemesterTimetable/ConstraintWizard/WizardPrimitives";
+import { SegmentedTabs, EmptyState, Note, Section, TabPanel, WizardFooter, WizardStep } from "../../../../../components/SemesterTimetable/ConstraintWizard/WizardPrimitives";
 import DayTimeline from "../../../../../components/SemesterTimetable/ConstraintWizard/DayTimeline";
 import ToastSuccess from "../../../../../components/Toast/ToastSuccess";
 import { dayLayoutFor } from "../../../../../utils/semesterTimetable/periodEstimates";
@@ -60,7 +60,7 @@ function ReviewStep({ handleClose, previousStep, goToStep }) {
         />
       ) : (
         <>
-          <DayTabs
+          <SegmentedTabs
             tabs={[
               { key: ALL, label: "All", fullLabel: "All days", count: placed },
               ...days.map((day) => ({ key: day, label: dayShortLabel(day), fullLabel: dayLabel(day), count: freeCount(day) })),
