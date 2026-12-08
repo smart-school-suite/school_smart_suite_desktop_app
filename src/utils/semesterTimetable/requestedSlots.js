@@ -33,18 +33,19 @@ export const REQUEST_CONSTRAINTS = {
     key: "hall_requested_time_windows",
     stepPrefix: "HALL_REQUESTED_SLOT",
     fields: ["hall_id"],
-    suggest: "periods",
+    // A Halls step picks which halls get windows; requests offer only them.
+    pickHalls: true,
+    suggest: "recommended",
     noun: { one: "time window", many: "time windows" },
     title: "When should halls be used?",
     description:
       "Reserve halls for specific time windows, for example a laboratory that is only available in the afternoon.",
     points: [
-      "Each request names a hall, a day and a time window.",
-      "The generator prefers placing lessons in that hall inside the window.",
-      "Suggested times follow your period length, so they line up with the timetable grid.",
+      "Each request names a hall, a day and a period.",
+      "The lesson in that period is taught in the hall.",
+      "Only periods where the hall and a teacher of the class are free are offered.",
     ],
-    configureHint:
-      "Pick a hall, then choose one of the periods or enter a time.",
+    configureHint: "Pick a period for each hall.",
   },
   course_requested_time_slots: {
     key: "course_requested_time_slots",

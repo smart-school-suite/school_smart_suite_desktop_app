@@ -821,6 +821,23 @@ const semesterTimetableSlice = createSlice({
         .filter((dayEntry) => dayEntry.slots.length > 0);
     },
 
+    /**
+     * The halls a constraint's requests may name (hall time windows).
+     * Dropping a hall removes the windows saved for it.
+     */
+    setRequestHalls(state, action) {
+      const { constraint, hallIds } = action.payload;
+      const entry = requestEntry(state, constraint);
+      const keep = new Set(hallIds.map(String));
+      entry.hall_ids = [...keep];
+      entry.slots = entry.slots
+        .map((dayEntry) => ({
+          ...dayEntry,
+          slots: dayEntry.slots.filter((request) => !request.hall_id || keep.has(String(request.hall_id))),
+        }))
+        .filter((dayEntry) => dayEntry.slots.length > 0);
+    },
+
     /* Classes per day (schedule_periods_per_day) ------------------------- */
     setDailyClassLimits(state, action) {
       const limits = dailyLimits(state);
@@ -861,6 +878,7 @@ export const {
   clearRequestDay,
   setRequestTeachers,
   setRequestCourses,
+  setRequestHalls,
   setSchoolSemester,
   setTimetableVersion,
   setOperationalPeriodField,
