@@ -1,13 +1,13 @@
 import { Icon } from "@iconify/react";
 import { AnimatePresence, motion } from "framer-motion";
-import { useId } from "react";
+import { Fragment, useId } from "react";
 import { daysOfWeek } from "../../../data/data";
 import { dayLabel, dayShortLabel, formatDuration, formatTime, minutesBetween } from "../../../utils/semesterTimetable/timeUtils";
 import Button from "../../Buttons/Button";
 export function WizardStep({ title, description, children, footer }) {
   return (
     <div className="cw-step">
-      <div className="cw-body scroll-bar-sm px-2 pt-2" style={{ paddingBottom:"20rem"}}>
+      <div className="cw-body scroll-bar-sm px-2" style={{ paddingTop: "1.25rem", paddingBottom: "20rem" }}>
         {(title || description) && (
           <div className="cw-intro">
             {title && <span className="font-size-sm fw-semibold">{title}</span>}
@@ -369,6 +369,50 @@ export function DayTabs({ tabs, activeKey, onChange }) {
               />
             )}
           </button>
+        );
+      })}
+    </div>
+  );
+}
+
+/**
+ * Segmented tabs, styled like the dashboard switcher: a light track, the
+ * selected tab a white pill that slides between tabs, and thin dividers
+ * between the others (hidden beside the selected one).
+ *
+ *   <SegmentedTabs tabs={[{ key, label, fullLabel, count }]} activeKey onChange ariaLabel />
+ */
+export function SegmentedTabs({ tabs, activeKey, onChange, ariaLabel = "Days" }) {
+  const pillId = `cw-seg-pill-${useId()}`;
+  const activeIndex = tabs.findIndex((tab) => tab.key === activeKey);
+  return (
+    <div className="cw-seg" role="tablist" aria-label={ariaLabel}>
+      {tabs.map((tab, index) => {
+        const active = index === activeIndex;
+        const divider = index > 0 && index !== activeIndex && index - 1 !== activeIndex;
+        return (
+          <Fragment key={tab.key}>
+            {index > 0 && <span className={`cw-seg__divider ${divider ? "" : "is-hidden"}`} aria-hidden="true" />}
+            <button
+              type="button"
+              role="tab"
+              aria-selected={active}
+              aria-label={tab.fullLabel}
+              title={tab.fullLabel}
+              className={`cw-seg__tab ${active ? "is-active" : ""}`}
+              onClick={() => onChange(tab.key)}
+            >
+              {active && (
+                <motion.span
+                  layoutId={pillId}
+                  className="cw-seg__pill"
+                  transition={{ type: "spring", stiffness: 500, damping: 40 }}
+                />
+              )}
+              <span className="cw-seg__label">{tab.label}</span>
+              {tab.count !== undefined && tab.count > 0 && <span className="cw-seg__count">{tab.count}</span>}
+            </button>
+          </Fragment>
         );
       })}
     </div>

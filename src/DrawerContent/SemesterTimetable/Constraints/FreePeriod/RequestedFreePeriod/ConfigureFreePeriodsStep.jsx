@@ -2,7 +2,7 @@ import { useState } from "react";
 import { useDispatch, useSelector } from "react-redux";
 import { Check } from "lucide-react";
 
-import { DayTabs, EmptyState, Section, TabPanel, WizardFooter, WizardStep } from "../../../../../components/SemesterTimetable/ConstraintWizard/WizardPrimitives";
+import { SegmentedTabs, EmptyState, Section, TabPanel, WizardFooter, WizardStep } from "../../../../../components/SemesterTimetable/ConstraintWizard/WizardPrimitives";
 import {
   removeAllRequestedFreePeriodSlotsByDay,
   removeRequestedFreePeriodSlot,
@@ -82,7 +82,7 @@ function ConfigureFreePeriodsStep({ nextStep, previousStep }) {
         <EmptyState title="No days selected" text="Go back and choose the days that should include free periods." />
       ) : (
         <>
-          <DayTabs
+          <SegmentedTabs
             tabs={days.map((tabDay) => ({
               key: tabDay,
               label: dayShortLabel(tabDay),

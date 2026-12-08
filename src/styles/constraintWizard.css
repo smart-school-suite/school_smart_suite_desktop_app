@@ -1601,87 +1601,162 @@
   border-style: dashed;
 }
 
-/* ---------- Week preview (the full grid a constraint lands in) ---------- */
+/* ---------- Day timeline (one day as it will be generated) ---------- */
 
-.cw .cw-week {
+.cw .cw-tl {
   display: grid;
-  column-gap: 4px;
-  row-gap: 0.375rem;
+  grid-template-columns: repeat(auto-fill, minmax(7.5rem, 1fr));
+  gap: 4px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
 }
 
-.cw .cw-week__day {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 0.25rem;
-  font-size: 0.6875rem;
-  font-weight: 500;
-  color: var(--cw-ink-3);
-}
-
-.cw .cw-week__count {
-  min-width: 1rem;
-  padding: 0 0.25rem;
-  border-radius: 999px;
-  background: var(--cw-accent-weak);
-  color: var(--cw-accent-ink);
-  font-size: 0.625rem;
-  font-weight: 600;
-  text-align: center;
-}
-
-.cw .cw-week__col {
-  position: relative;
-}
-
-.cw .cw-week__cell {
-  position: absolute;
-  left: 0;
-  right: 0;
+.cw .cw-tl__cell {
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
   gap: 0.125rem;
-  padding: 0 0.25rem;
-  overflow: hidden;
+  min-height: 2.75rem;
+  padding: 0.375rem 0.5rem;
   border: 1px solid var(--cw-line);
   border-radius: var(--cw-radius-sm);
   background: var(--cw-surface);
   text-align: center;
 }
 
-.cw .cw-week__range {
-  font-size: 0.625rem;
+.cw .cw-tl__label {
+  font-size: 0.8125rem;
+  color: var(--cw-ink-2);
   line-height: 1.2;
-  color: var(--cw-ink-3);
-  font-variant-numeric: tabular-nums;
 }
 
-.cw .cw-week__cell.is-on {
+.cw .cw-tl__range {
+  font-size: 0.6875rem;
+  color: var(--cw-ink-3);
+  font-variant-numeric: tabular-nums;
+  line-height: 1.2;
+}
+
+.cw .cw-tl__cell.is-on {
   border-color: var(--cw-accent);
   background: var(--cw-accent-weak);
 }
 
-.cw .cw-week__cell.is-on .cw-week__range {
-  color: var(--cw-accent-ink);
-}
-
-.cw .cw-week__label {
-  font-size: 0.75rem;
+.cw .cw-tl__cell.is-on .cw-tl__label {
   font-weight: 600;
-  line-height: 1.2;
   color: var(--cw-accent-ink);
 }
 
-.cw .cw-week__label--base {
-  font-weight: 500;
-  color: var(--cw-ink-2);
+.cw .cw-tl__cell.is-on .cw-tl__range {
+  color: var(--cw-accent-ink);
 }
 
-.cw .cw-week__cell--break {
+.cw .cw-tl__cell--break {
   border-color: transparent;
   background: var(--cw-warn-weak);
+}
+
+.cw .cw-tl__cell--break .cw-tl__label,
+.cw .cw-tl__cell--break .cw-tl__range {
   color: var(--cw-warn-ink);
+}
+
+.cw .cw-tl-group + .cw-tl-group {
+  margin-top: 1.5rem;
+}
+
+.cw .cw-tl-group__title {
+  margin: 0 0 0.5rem;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: var(--cw-ink);
+}
+
+/* ---------- Segmented tabs (like the dashboard switcher) ---------- */
+
+.cw .cw-seg {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  max-width: 100%;
+  padding: 0.25rem;
+  overflow-x: auto;
+  border: 1px solid var(--cw-line);
+  border-radius: 0.625rem;
+  background: var(--iron-50, #f7f8fa);
+  scrollbar-width: none;
+}
+
+.cw .cw-seg__tab {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+  padding: 0.3125rem 0.75rem;
+  border: 0;
+  border-radius: 0.5rem;
+  background: transparent;
+  color: var(--iron-500);
+  font-size: 0.8125rem;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: color 0.15s ease, background-color 0.15s ease;
+}
+
+.cw .cw-seg__tab:hover:not(.is-active) {
+  background: var(--cw-hover);
+  color: var(--iron-800);
+}
+
+.cw .cw-seg__tab.is-active {
+  color: var(--iron-800);
+  font-weight: 500;
+}
+
+.cw .cw-seg__tab:focus-visible {
+  outline: 2px solid var(--cw-accent);
+  outline-offset: 1px;
+}
+
+.cw .cw-seg__pill {
+  position: absolute;
+  inset: 0;
+  border: 1px solid var(--iron-200);
+  border-radius: 0.5rem;
+  background: #fff;
+}
+
+.cw .cw-seg__label,
+.cw .cw-seg__count {
+  position: relative;
+}
+
+.cw .cw-seg__count {
+  min-width: 1rem;
+  padding: 0 0.3rem;
+  border-radius: 999px;
+  background: var(--cw-accent-weak);
+  color: var(--cw-accent-ink);
   font-size: 0.625rem;
+  font-weight: 600;
+  line-height: 1rem;
+  text-align: center;
+}
+
+.cw .cw-seg__divider {
+  width: 1px;
+  height: 1rem;
+  flex-shrink: 0;
+  background: var(--iron-200);
+}
+
+.cw .cw-seg__divider.is-hidden {
+  visibility: hidden;
+}
+
+/* The tabs sit on their own line, apart from what they switch. */
+.cw .cw-seg + * {
+  margin-top: 1rem;
 }
