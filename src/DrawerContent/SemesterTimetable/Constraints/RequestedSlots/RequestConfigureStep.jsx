@@ -1,8 +1,7 @@
 import { Check } from "lucide-react";
-import { useMemo, useState } from "react";
+import { useState } from "react";
 import { useDispatch, useSelector } from "react-redux";
 import { EmptyState, Note, SegmentedTabs, Section, TabPanel, WizardFooter, WizardStep } from "../../../../components/SemesterTimetable/ConstraintWizard/WizardPrimitives";
-import { useGetSemesterTimetablePeriods as usePeriods } from "../../../../hooks/semesterTimetable/useSemesterTimetablePeriodDuration";
 import { useRecommendedSlots } from "../../../../hooks/semesterTimetableHelper/useSlotSuggestions";
 import {
   addRequestSlot,
@@ -11,17 +10,16 @@ import {
   updateRequestSlot,
 } from "../../../../Slices/SemesterTimetable/semesterTimetableSlice";
 import { dayLayoutFor } from "../../../../utils/semesterTimetable/periodEstimates";
-import { breaksForDay } from "../../../../utils/semesterTimetable/periodLayout";
+import { availabilityPayload, busyReasons as busyReasonsIn, usePeriodDurationId } from "./availability";
 import {
   FIELD_LABELS,
   allRequests,
   isRequestComplete,
-  periodMinutesFor,
   requestEntryOf,
   requestsForDay,
   timeOf,
 } from "../../../../utils/semesterTimetable/requestedSlots";
-import { dayLabel, dayShortLabel, formatTime, fromMinutes, sortDays, toMinutes } from "../../../../utils/semesterTimetable/timeUtils";
+import { dayLabel, dayShortLabel, formatTime, fromMinutes, sortDays } from "../../../../utils/semesterTimetable/timeUtils";
 import { useRequestOptions } from "./useRequestOptions";
 import Button from "../../../../components/Buttons/Button";
 
@@ -42,7 +40,6 @@ const spellDuration = (minutes) => {
 };
 
 const rangeLabel = (start, end) => `${formatTime(start)} – ${formatTime(end)}`;
-const overlaps = (a, b) => a.start < b.end && b.start < a.end;
 
 function RequestConfigureStep({ config, nextStep, previousStep }) {
   const dispatch = useDispatch();
@@ -167,28 +164,20 @@ function RequestCard({ config, day, index, request, options, hard, layout, teach
 
   // Availability comes from the recommender, asked for exactly this day's
   // periods (same hours, length and breaks), once a teacher or course is set.
-  const periods = usePeriods();
-  const minutes = periodMinutesFor(hard.schedule_period_duration_minutes, day);
-  const periodId = useMemo(() => {
-    const list = periods.data?.data ?? [];
-    return (list.find((period) => period.minutes === Number(minutes)) ?? list[0])?.id ?? null;
-  }, [periods.data, minutes]);
+  const periodId = usePeriodDurationId(hard, day);
 
   const subjectKnown = config.suggest === "recommended" && (request.teacher_id || request.course_id);
   const payload = subjectKnown
-    ? {
+    ? availabilityPayload({
         day,
-        period_duration_id: periodId,
-        school_semester_id: options.schoolSemester?.id,
-        // The day's span; with the same length and breaks the API lays out
-        // exactly these periods.
-        start_time: fromMinutes(Math.min(...[...layout.periods, ...layout.breaks].map((item) => item.start))),
-        end_time: fromMinutes(Math.max(...[...layout.periods, ...layout.breaks].map((item) => item.end))),
-        breaks: breaksForDay(hard.break_period, day).map((item) => ({ start_time: fromMinutes(item.start), end_time: fromMinutes(item.end) })),
-        ...(request.teacher_id ? { teacher_id: request.teacher_id } : {}),
-        ...(request.course_id ? { course_id: request.course_id } : {}),
-        ...(request.hall_id ? { hall_id: request.hall_id } : {}),
-      }
+        layout,
+        hard,
+        periodId,
+        schoolSemesterId: options.schoolSemester?.id,
+        teacher_id: request.teacher_id,
+        course_id: request.course_id,
+        hall_id: request.hall_id,
+      })
     : null;
   const availability = useRecommendedSlots(payload, { enabled: Boolean(payload) });
   const data = availability.data?.data ?? {};
@@ -209,10 +198,7 @@ function RequestCard({ config, day, index, request, options, hard, layout, teach
   const start = timeOf(request.start_time);
   const end = timeOf(request.end_time);
 
-  const busyReasons = (period) =>
-    (data.unavailable ?? [])
-      .filter((slot) => overlaps(period, { start: toMinutes(slot.start_time), end: toMinutes(slot.end_time) }))
-      .flatMap((slot) => slot.reasons ?? []);
+  const busyReasons = (period) => busyReasonsIn(data, period);
   const takenByOther = (period) =>
     others.some((other) => timeOf(other.start_time) === fromMinutes(period.start) && timeOf(other.end_time) === fromMinutes(period.end));
 
