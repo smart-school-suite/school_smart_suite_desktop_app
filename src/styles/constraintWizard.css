@@ -1342,3 +1342,173 @@
   background: #fdf3e3;
   color: #9a5b0b;
 }
+
+/* ---------- Free period playground (Requested Free Period overview) ---------- */
+
+.cw .fpp {
+  display: flex;
+  flex-direction: column;
+  gap: 0.625rem;
+}
+
+.cw .fpp__bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.cw .fpp__hint {
+  font-size: 0.75rem;
+  color: var(--cw-ink-2);
+}
+
+.cw .fpp__count {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.35rem;
+  font-size: 0.75rem;
+  color: var(--cw-ink-3);
+}
+
+.cw .fpp__count-value {
+  display: inline-block;
+  min-width: 1.25rem;
+  text-align: right;
+  font-size: 0.9375rem;
+  font-weight: 600;
+  color: var(--cw-ink);
+  font-variant-numeric: tabular-nums;
+}
+
+.cw .fpp__reset {
+  border: 0;
+  background: none;
+  padding: 0 0 0 0.35rem;
+  font-size: 0.75rem;
+  color: var(--cw-accent-ink);
+  cursor: pointer;
+}
+
+.cw .fpp__grid {
+  display: grid;
+  grid-template-columns: 3rem repeat(5, minmax(0, 1fr));
+  gap: 4px;
+  padding: 0.625rem;
+  border: 1px solid var(--cw-line);
+  border-radius: var(--cw-radius);
+}
+
+.cw .fpp__day {
+  font-size: 0.6875rem;
+  font-weight: 500;
+  color: var(--cw-ink-3);
+  text-align: center;
+  padding-bottom: 0.125rem;
+}
+
+.cw .fpp__time {
+  font-size: 0.6875rem;
+  color: var(--cw-ink-3);
+  font-variant-numeric: tabular-nums;
+  align-self: center;
+}
+
+.cw .fpp__time.is-break {
+  align-self: center;
+}
+
+.cw .fpp__cell {
+  position: relative;
+  display: grid;
+  place-items: center;
+  height: 2.5rem;
+  padding: 0 0.25rem;
+  border: 1px solid var(--cw-line);
+  border-radius: var(--cw-radius-sm);
+  background: var(--cw-surface);
+  color: var(--cw-ink-2);
+  font-size: 0.75rem;
+  cursor: pointer;
+  overflow: hidden;
+  transition: background-color 0.18s ease, border-color 0.18s ease, color 0.18s ease;
+}
+
+.cw .fpp__cell:hover {
+  border-color: var(--cw-line-strong);
+  background: var(--cw-hover);
+}
+
+.cw .fpp__cell.is-free {
+  border: 1px dashed var(--cw-accent);
+  background: var(--cw-accent-weak);
+  color: var(--cw-accent-ink);
+  font-weight: 500;
+}
+
+.cw .fpp__cell.is-joint {
+  background: var(--cw-subtle);
+  cursor: not-allowed;
+}
+
+.cw .fpp__cell--break {
+  height: 1.5rem;
+  border-color: transparent;
+  background: var(--cw-warn-weak);
+  color: var(--cw-warn-ink);
+  font-size: 0.6875rem;
+  cursor: default;
+}
+
+.cw .fpp__cell--break:hover {
+  border-color: transparent;
+  background: var(--cw-warn-weak);
+}
+
+.cw .fpp__content {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  max-width: 100%;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.cw .fpp__tag {
+  font-size: 0.625rem;
+  padding: 0 0.25rem;
+  border-radius: 4px;
+  background: var(--cw-muted-weak);
+  color: var(--cw-ink-3);
+}
+
+.cw .fpp__message-slot {
+  min-height: 2.5rem;
+}
+
+.cw .fpp__message {
+  margin: 0;
+  padding: 0.5rem 0.75rem;
+  border-radius: var(--cw-radius-sm);
+  font-size: 0.75rem;
+  background: var(--cw-subtle);
+  color: var(--cw-ink-2);
+}
+
+.cw .fpp__message--accent {
+  background: var(--cw-accent-weak);
+  color: var(--cw-accent-ink);
+}
+
+.cw .fpp__message--warn {
+  background: var(--cw-warn-weak);
+  color: var(--cw-warn-ink);
+}
+
+.cw .fpp__foot {
+  margin: 0;
+  font-size: 0.6875rem;
+  color: var(--cw-ink-3);
+}
