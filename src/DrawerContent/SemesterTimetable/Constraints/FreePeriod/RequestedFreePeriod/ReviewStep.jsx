@@ -4,18 +4,19 @@ import { EmptyState, Note, Section, WizardFooter, WizardStep } from "../../../..
 import WeekPreview from "../../../../../components/SemesterTimetable/ConstraintWizard/WeekPreview";
 import ToastSuccess from "../../../../../components/Toast/ToastSuccess";
 import { dayLayoutFor } from "../../../../../utils/semesterTimetable/periodEstimates";
-import { fromMinutes, resolveScheduleDays } from "../../../../../utils/semesterTimetable/timeUtils";
+import { fromMinutes, sortDays } from "../../../../../utils/semesterTimetable/timeUtils";
 import Button from "../../../../../components/Buttons/Button";
 
 /**
- * The whole week as it will be generated, with the picked free periods in
- * place, so the user sees how they fit around every other period and break.
+ * Each picked day as it will be generated, classes and breaks included, with
+ * the free periods in place, so the user sees how they fit into the day.
  */
 function ReviewStep({ handleClose, previousStep, goToStep }) {
   const hard = useSelector((state) => state.semesterTimetable.hard_constraints);
   const rF = useSelector((state) => state.semesterTimetable.soft_constraints.requested_free_periods);
 
-  const weekDays = resolveScheduleDays(hard.operational_period?.operational_days);
+  // Only the days picked for free periods: that is all this constraint touches.
+  const weekDays = sortDays(rF.days);
   const layouts = Object.fromEntries(weekDays.map((day) => [day, dayLayoutFor(hard, day)]));
   const slotsFor = (day) => rF.slots.find((item) => item.day === day)?.slots ?? [];
 
@@ -57,7 +58,7 @@ function ReviewStep({ handleClose, previousStep, goToStep }) {
         }
       >
         {hasGrid ? (
-          <WeekPreview days={weekDays} layouts={layouts} highlight={isFree} highlightLabel="Free" />
+          <WeekPreview days={weekDays} layouts={layouts} highlight={isFree} highlightLabel="Free" baseLabel="Class" />
         ) : (
           <EmptyState icon="lucide:clock-alert" title="No timetable grid yet" text="Set the operating hours and period length first." />
         )}
