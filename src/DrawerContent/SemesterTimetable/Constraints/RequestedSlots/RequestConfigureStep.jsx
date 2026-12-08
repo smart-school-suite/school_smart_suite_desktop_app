@@ -57,7 +57,17 @@ function RequestConfigureStep({ config, nextStep, previousStep }) {
   const options = useRequestOptions(config);
   const layout = dayLayoutFor(hard, day);
 
-  const add = () => dispatch(addRequestSlot({ constraint: config.key, day }));
+  // Teacher windows: only the teachers picked in the Teachers step are offered,
+  // and with just one picked, a new request starts with that teacher.
+  const teacherIds = config.pickTeachers ? (entry.teacher_ids ?? []).map(String) : null;
+  const add = () =>
+    dispatch(
+      addRequestSlot({
+        constraint: config.key,
+        day,
+        preset: teacherIds?.length === 1 ? { teacher_id: teacherIds[0] } : {},
+      }),
+    );
 
   return (
     <WizardStep
@@ -132,6 +142,7 @@ function RequestConfigureStep({ config, nextStep, previousStep }) {
                       options={options}
                       hard={hard}
                       layout={layout}
+                      teacherIds={teacherIds}
                       others={requests.filter((other) => other.id !== request.id)}
                     />
                   ))}
@@ -149,7 +160,7 @@ function RequestConfigureStep({ config, nextStep, previousStep }) {
 /* One request                                                                */
 /* -------------------------------------------------------------------------- */
 
-function RequestCard({ config, day, index, request, options, hard, layout, others }) {
+function RequestCard({ config, day, index, request, options, hard, layout, teacherIds, others }) {
   const dispatch = useDispatch();
   const update = (changes) =>
     dispatch(updateRequestSlot({ constraint: config.key, day, slotId: request.id, changes }));
@@ -184,10 +195,16 @@ function RequestCard({ config, day, index, request, options, hard, layout, other
 
   // For assignments, a chosen course narrows the teacher list to its teachers.
   const courseTeachers = data.teachers;
-  const optionsFor = (field) =>
-    field === "teacher_id" && request.course_id && courseTeachers?.length
-      ? courseTeachers.map((teacher) => ({ value: teacher.id, label: teacher.name }))
-      : options.options[field];
+  const optionsFor = (field) => {
+    if (field !== "teacher_id") return options.options[field];
+    if (request.course_id && courseTeachers?.length) {
+      return courseTeachers.map((teacher) => ({ value: teacher.id, label: teacher.name }));
+    }
+    if (teacherIds?.length) {
+      return options.options.teacher_id.filter((option) => teacherIds.includes(String(option.value)));
+    }
+    return options.options.teacher_id;
+  };
 
   const start = timeOf(request.start_time);
   const end = timeOf(request.end_time);

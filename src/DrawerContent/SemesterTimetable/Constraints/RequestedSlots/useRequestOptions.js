@@ -12,6 +12,19 @@ const listOf = (response) =>
       : [];
 
 /**
+ * The semester's teachers in the shape TeacherCard reads (id, name, username,
+ * qualifications, levels, num_assigned_*). The endpoint also sends
+ * teacher_id / teacher_name, which older responses use instead.
+ */
+export const teacherCardsFrom = (response) =>
+  listOf(response).map((teacher) => ({
+    ...teacher,
+    id: teacher.teacher_id ?? teacher.id,
+    name: teacher.teacher_name ?? teacher.name,
+    num_assigned_courses: teacher.num_assigned_courses ?? teacher.courses_count,
+  }));
+
+/**
  * Teachers, halls and courses a request can use, as { value, label } options
  * plus id -> label lookups. Only the lists a constraint needs are fetched.
  */
