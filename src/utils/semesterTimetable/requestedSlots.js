@@ -15,6 +15,8 @@ export const REQUEST_CONSTRAINTS = {
     key: "teacher_requested_time_windows",
     stepPrefix: "TEACHER_REQUESTED_SLOT",
     fields: ["teacher_id"],
+    // A Teachers step picks who the windows are for; requests offer only them.
+    pickTeachers: true,
     suggest: "recommended",
     noun: { one: "time window", many: "time windows" },
     title: "When should teachers teach?",

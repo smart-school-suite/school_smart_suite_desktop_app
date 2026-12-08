@@ -1,6 +1,7 @@
 import TeacherRequestedSlotBuilderStep from "../../../DrawerContent/SemesterTimetable/Constraints/Teacher/TeacherRequestedSlot/TeacherRequestedSlotBuilderStep";
 import TeacherRequestedSlotDayStep from "../../../DrawerContent/SemesterTimetable/Constraints/Teacher/TeacherRequestedSlot/TeacherRequestedSlotDayStep";
 import TeacherRequestedSlotIntroductionStep from "../../../DrawerContent/SemesterTimetable/Constraints/Teacher/TeacherRequestedSlot/TeacherRequestedSlotIntroductionStep";
+import TeacherRequestedSlotTeachersStep from "../../../DrawerContent/SemesterTimetable/Constraints/Teacher/TeacherRequestedSlot/TeacherRequestedSlotTeachersStep";
 import TeacherRequestedSlotReviewStep from "../../../DrawerContent/SemesterTimetable/Constraints/Teacher/TeacherRequestedSlot/TeacherRequestedSlotReviewStep";
 export const TEACHER_REQUESTED_SLOT_STEP_FLOW = [
   {
@@ -14,6 +15,12 @@ export const TEACHER_REQUESTED_SLOT_STEP_FLOW = [
     title: "Days",
     label: "Teacher Requested Slot Days",
     component: TeacherRequestedSlotDayStep,
+  },
+  {
+    step: "TEACHER_REQUESTED_SLOT_TEACHERS",
+    title: "Teachers",
+    label: "Teacher Requested Slot Teachers",
+    component: TeacherRequestedSlotTeachersStep,
   },
   {
     step: "TEACHER_REQUESTED_SLOT_BUILDER_STEP",
