@@ -1,13 +1,7 @@
-import RequestConfigureStep from "../../RequestedSlots/RequestConfigureStep";
-import { REQUEST_CONSTRAINTS } from "../../../../../utils/semesterTimetable/requestedSlots";
+import TeacherWindowsStep from "./TeacherWindowsStep";
 
 function TeacherRequestedSlotBuilderStep(props) {
-  return (
-    <RequestConfigureStep
-      config={REQUEST_CONSTRAINTS.teacher_requested_time_windows}
-      {...props}
-    />
-  );
+  return <TeacherWindowsStep {...props} />;
 }
 
 export default TeacherRequestedSlotBuilderStep;

@@ -789,21 +789,19 @@ const semesterTimetableSlice = createSlice({
     },
     /**
      * The teachers a constraint's requests may name (teacher time windows).
-     * Dropping a teacher clears them from requests that named them, so no
-     * request keeps a teacher who is no longer in the list.
+     * Dropping a teacher removes the windows saved for them.
      */
     setRequestTeachers(state, action) {
       const { constraint, teacherIds } = action.payload;
       const entry = requestEntry(state, constraint);
       const keep = new Set(teacherIds.map(String));
       entry.teacher_ids = [...keep];
-      entry.slots.forEach((dayEntry) =>
-        dayEntry.slots.forEach((request) => {
-          if (request.teacher_id && !keep.has(String(request.teacher_id))) {
-            request.teacher_id = null;
-          }
-        }),
-      );
+      entry.slots = entry.slots
+        .map((dayEntry) => ({
+          ...dayEntry,
+          slots: dayEntry.slots.filter((request) => !request.teacher_id || keep.has(String(request.teacher_id))),
+        }))
+        .filter((dayEntry) => dayEntry.slots.length > 0);
     },
 
     /* Classes per day (schedule_periods_per_day) ------------------------- */

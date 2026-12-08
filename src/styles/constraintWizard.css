@@ -1845,3 +1845,58 @@
 .cw .cw-period--pick.is-busy .cw-period__length {
   color: var(--cw-warn-ink);
 }
+
+/* Teacher time windows: one group of safe periods per teacher -------------- */
+.cw .cw-tw__head {
+  display: flex;
+  align-items: center;
+  gap: 0.625rem;
+}
+
+.cw .cw-tw__avatar {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 2rem;
+  height: 2rem;
+  border-radius: 50%;
+  background: var(--iron-100);
+  color: var(--iron-700);
+  font-size: 0.75rem;
+  font-weight: 600;
+}
+
+.cw .cw-tw__name {
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+
+.cw .cw-tw__count {
+  margin-left: auto;
+  font-size: 0.75rem;
+  color: var(--cw-ink-3);
+}
+
+.cw .cw-tw__skeleton {
+  height: 3.25rem;
+  background: var(--iron-50);
+  border-style: dashed;
+  animation: cw-tw-pulse 1.1s ease-in-out infinite;
+}
+
+@keyframes cw-tw-pulse {
+  50% {
+    opacity: 0.5;
+  }
+}
+
+.cw .cw-period--pick.is-stale .cw-period__length {
+  color: var(--cw-warn-ink);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cw .cw-tw__skeleton {
+    animation: none;
+  }
+}
