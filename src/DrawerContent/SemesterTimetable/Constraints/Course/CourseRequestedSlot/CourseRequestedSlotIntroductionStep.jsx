@@ -1,12 +1,20 @@
-import { RequestIntroStep } from "../../RequestedSlots/RequestSteps";
-import { REQUEST_CONSTRAINTS } from "../../../../../utils/semesterTimetable/requestedSlots";
+import { Section, WizardFooter, WizardStep } from "../../../../../components/SemesterTimetable/ConstraintWizard/WizardPrimitives";
+import CourseSlotPlayground from "./CourseSlotPlayground";
 
-function CourseRequestedSlotIntroductionStep(props) {
+/**
+ * Overview: a week to play with, so what a course time slot does (and when
+ * it can't apply) is seen rather than read.
+ */
+function CourseRequestedSlotIntroductionStep({ nextStep }) {
   return (
-    <RequestIntroStep
-      config={REQUEST_CONSTRAINTS.course_requested_time_slots}
-      {...props}
-    />
+    <WizardStep
+      title="See what a time slot does"
+      footer={<WizardFooter onNext={nextStep} nextLabel="Get started" />}
+    >
+      <Section>
+        <CourseSlotPlayground />
+      </Section>
+    </WizardStep>
   );
 }
 
