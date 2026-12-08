@@ -1,38 +1,41 @@
+import { useState } from "react";
 import toast from "react-hot-toast";
 import { useSelector } from "react-redux";
-import { EmptyState, Note, Section, WizardFooter, WizardStep } from "../../../../../components/SemesterTimetable/ConstraintWizard/WizardPrimitives";
-import WeekPreview from "../../../../../components/SemesterTimetable/ConstraintWizard/WeekPreview";
+import { DayTabs, EmptyState, Note, Section, TabPanel, WizardFooter, WizardStep } from "../../../../../components/SemesterTimetable/ConstraintWizard/WizardPrimitives";
+import DayTimeline from "../../../../../components/SemesterTimetable/ConstraintWizard/DayTimeline";
 import ToastSuccess from "../../../../../components/Toast/ToastSuccess";
 import { dayLayoutFor } from "../../../../../utils/semesterTimetable/periodEstimates";
-import { fromMinutes, sortDays } from "../../../../../utils/semesterTimetable/timeUtils";
+import { dayLabel, dayShortLabel, fromMinutes, sortDays } from "../../../../../utils/semesterTimetable/timeUtils";
 import Button from "../../../../../components/Buttons/Button";
 
+const ALL = "all";
+
 /**
- * Each picked day as it will be generated, classes and breaks included, with
- * the free periods in place, so the user sees how they fit into the day.
+ * Each day with free periods, laid out in full as it will be generated:
+ * every other period is a class, breaks sit where they fall, and the free
+ * periods show in place. "All" lists every such day; a day tab shows one.
  */
 function ReviewStep({ handleClose, previousStep, goToStep }) {
   const hard = useSelector((state) => state.semesterTimetable.hard_constraints);
   const rF = useSelector((state) => state.semesterTimetable.soft_constraints.requested_free_periods);
+  const [tab, setTab] = useState(ALL);
 
-  // Only the days picked for free periods: that is all this constraint touches.
-  const weekDays = sortDays(rF.days);
-  const layouts = Object.fromEntries(weekDays.map((day) => [day, dayLayoutFor(hard, day)]));
   const slotsFor = (day) => rF.slots.find((item) => item.day === day)?.slots ?? [];
-
-  const isFree = (day, period) =>
+  const isFreeOn = (day) => (period) =>
     slotsFor(day).some(
       (slot) => slot.start_time?.value === fromMinutes(period.start) && slot.end_time?.value === fromMinutes(period.end),
     );
 
-  const placed = weekDays.reduce(
-    (sum, day) => sum + (layouts[day]?.periods.filter((period) => isFree(day, period)).length ?? 0),
-    0,
-  );
+  // Days that were selected and have at least one free period that fits.
+  const layouts = Object.fromEntries(rF.days.map((day) => [day, dayLayoutFor(hard, day)]));
+  const freeCount = (day) => layouts[day]?.periods.filter(isFreeOn(day)).length ?? 0;
+  const days = sortDays(rF.days).filter((day) => freeCount(day) > 0);
+
+  const placed = days.reduce((sum, day) => sum + freeCount(day), 0);
   const saved = rF.slots.reduce((sum, item) => sum + (item.slots?.length ?? 0), 0);
   const skipped = saved - placed;
-  const freeDays = weekDays.filter((day) => layouts[day]?.periods.some((period) => isFree(day, period))).length;
-  const hasGrid = weekDays.some((day) => layouts[day]);
+  const active = tab === ALL || days.includes(tab) ? tab : ALL;
+  const shown = active === ALL ? days : [active];
 
   const save = () => {
     handleClose();
@@ -45,24 +48,52 @@ function ReviewStep({ handleClose, previousStep, goToStep }) {
         <WizardFooter onBack={previousStep} onNext={save} nextLabel="Save free periods" nextIcon="lucide:check" />
       }
     >
-      <Section
-        label={
-          placed
-            ? `${placed} free ${placed === 1 ? "period" : "periods"} on ${freeDays} ${freeDays === 1 ? "day" : "days"}`
-            : "No free periods yet"
-        }
-        action={
-          <Button variant="ghost" size="sm" icon="lucide:pencil" onClick={() => goToStep("CONFIGURE_FREE_PERIOD")}>
-            Change periods
-          </Button>
-        }
-      >
-        {hasGrid ? (
-          <WeekPreview days={weekDays} layouts={layouts} highlight={isFree} highlightLabel="Free" baseLabel="Class" />
-        ) : (
-          <EmptyState icon="lucide:clock-alert" title="No timetable grid yet" text="Set the operating hours and period length first." />
-        )}
-      </Section>
+      {days.length === 0 ? (
+        <EmptyState
+          icon="lucide:calendar-x-2"
+          title="No free periods yet"
+          action={
+            <Button variant="secondary" onClick={() => goToStep("CONFIGURE_FREE_PERIOD")}>
+              Pick free periods
+            </Button>
+          }
+        />
+      ) : (
+        <>
+          <DayTabs
+            tabs={[
+              { key: ALL, label: "All", fullLabel: "All days", count: placed },
+              ...days.map((day) => ({ key: day, label: dayShortLabel(day), fullLabel: dayLabel(day), count: freeCount(day) })),
+            ]}
+            activeKey={active}
+            onChange={setTab}
+          />
+
+          <TabPanel panelKey={active}>
+            <Section
+              label={`${placed} free ${placed === 1 ? "period" : "periods"} on ${days.length} ${days.length === 1 ? "day" : "days"}`}
+              action={
+                <Button variant="ghost" size="sm" icon="lucide:pencil" onClick={() => goToStep("CONFIGURE_FREE_PERIOD")}>
+                  Change periods
+                </Button>
+              }
+            >
+              {shown.map((day) => (
+                <div key={day} className="cw-day-group">
+                  {active === ALL && <h3 className="cw-day-group__title">{dayLabel(day)}</h3>}
+                  <DayTimeline
+                    layout={layouts[day]}
+                    highlight={isFreeOn(day)}
+                    highlightLabel="Free"
+                    baseLabel="Class"
+                    label={dayLabel(day)}
+                  />
+                </div>
+              ))}
+            </Section>
+          </TabPanel>
+        </>
+      )}
 
       {skipped > 0 && (
         <Section>

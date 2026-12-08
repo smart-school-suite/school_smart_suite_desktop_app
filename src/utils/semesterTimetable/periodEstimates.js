@@ -48,10 +48,13 @@ export const dayLayoutFor = (hardConstraints, day) => {
   if (!operationalPeriod) return null;
   const exception = (operationalPeriod.day_exceptions ?? []).find((item) => item.day === day);
   const source = exception ?? operationalPeriod;
-  const open = toMinutes(source.start_time?.value);
-  const close = toMinutes(source.end_time?.value);
+  // Values are { value } fields, or plain values in some saved exceptions.
+  const plain = (field) => (field && typeof field === "object" ? field.value : field);
+  const open = toMinutes(plain(source.start_time));
+  const close = toMinutes(plain(source.end_time));
   const minutes = Number(
-    (duration?.day_exceptions ?? []).find((item) => item.day === day)?.duration_minutes ?? duration?.duration_minutes,
+    plain((duration?.day_exceptions ?? []).find((item) => item.day === day)?.duration_minutes) ??
+      plain(duration?.duration_minutes),
   );
   if (open === null || close === null || close <= open || !(minutes > 0)) return null;
   return layoutDay(open, close, minutes, breaksForDay(breakPeriod, day));
