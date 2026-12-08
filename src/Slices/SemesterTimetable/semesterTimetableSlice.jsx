@@ -804,6 +804,23 @@ const semesterTimetableSlice = createSlice({
         .filter((dayEntry) => dayEntry.slots.length > 0);
     },
 
+    /**
+     * The courses a constraint's requests may name (course time slots).
+     * Dropping a course removes the slots saved for it.
+     */
+    setRequestCourses(state, action) {
+      const { constraint, courseIds } = action.payload;
+      const entry = requestEntry(state, constraint);
+      const keep = new Set(courseIds.map(String));
+      entry.course_ids = [...keep];
+      entry.slots = entry.slots
+        .map((dayEntry) => ({
+          ...dayEntry,
+          slots: dayEntry.slots.filter((request) => !request.course_id || keep.has(String(request.course_id))),
+        }))
+        .filter((dayEntry) => dayEntry.slots.length > 0);
+    },
+
     /* Classes per day (schedule_periods_per_day) ------------------------- */
     setDailyClassLimits(state, action) {
       const limits = dailyLimits(state);
@@ -843,6 +860,7 @@ export const {
   removeRequestSlot,
   clearRequestDay,
   setRequestTeachers,
+  setRequestCourses,
   setSchoolSemester,
   setTimetableVersion,
   setOperationalPeriodField,

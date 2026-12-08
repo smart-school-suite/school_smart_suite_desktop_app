@@ -1,5 +1,5 @@
 import { Badge, APP_STATUS } from "@/components/Renderer/badges";
-import { Dot } from "lucide-react";
+import { CircleCheck, Dot } from "lucide-react";
 import { isCourseAssigned } from "../../utils/course/courseFilters";
 import ChipRow from "./ChipRow";
 import TeacherAvatar from "./TeacherAvatar";
@@ -46,16 +46,45 @@ export function CourseTeacher({ course }) {
  * Fixed-size course summary: title, status, credit and code, description,
  * types and the assigned teacher. Put actions in `children`; they sit at the
  * bottom so footers line up across a grid.
+ *
+ *   <CourseCard course={course} />                                 // read only
+ *   <CourseCard course={course} selected onSelect={fn} />          // selectable
+ *   <CourseCard course={course} onSelect={fn} disabled />          // can't be picked
  */
-export default function CourseCard({ course, children }) {
+export default function CourseCard({ course, selected = false, onSelect, disabled = false, children }) {
+  const selectable = typeof onSelect === "function";
+  const handleKeyDown = (event) => {
+    if (event.target !== event.currentTarget) return;
+    if (event.key === "Enter" || event.key === " ") {
+      event.preventDefault();
+      onSelect(course);
+    }
+  };
+
   return (
-    <div className="teacher-card course-card">
+    <div
+      className={`teacher-card course-card ${selectable && !disabled ? "teacher-card--selectable" : ""} ${
+        selected ? "teacher-card--selected" : ""
+      } ${disabled ? "course-card--disabled" : ""}`}
+      {...(selectable && {
+        role: "button",
+        tabIndex: disabled ? -1 : 0,
+        "aria-pressed": selected,
+        "aria-disabled": disabled || undefined,
+        onClick: disabled ? undefined : () => onSelect(course),
+        onKeyDown: disabled ? undefined : handleKeyDown,
+      })}
+    >
       <div className="d-flex flex-column gap-1">
         <div className="d-flex flex-row align-items-start justify-content-between gap-2">
           <span className="fw-semibold line-clamp-2" title={course?.course_title}>
             {course?.course_title ?? "Untitled course"}
           </span>
-          <Badge status={course?.assignment_status ?? APP_STATUS.UNASSIGNED} />
+          {selectable && selected ? (
+            <CircleCheck size={18} className="text-primary-500 flex-shrink-0" />
+          ) : (
+            <Badge status={course?.assignment_status ?? APP_STATUS.UNASSIGNED} />
+          )}
         </div>
         <div className="d-flex flex-row align-items-center font-size-xs text-iron-500">
           <span>{course?.course_credit ?? "-"} Credit</span>

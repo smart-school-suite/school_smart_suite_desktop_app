@@ -5400,3 +5400,7 @@ textarea::-webkit-scrollbar-thumb:hover {
 :is(.dark-bg, .sss-notif--dark) .sss-btn--soft.sss-btn--danger {
   --sss-btn-bg: rgba(240, 68, 56, 0.14);
 }
+.course-card--disabled {
+  cursor: not-allowed;
+  opacity: 0.6;
+}

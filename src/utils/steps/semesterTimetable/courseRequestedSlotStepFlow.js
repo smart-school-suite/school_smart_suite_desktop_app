@@ -1,6 +1,7 @@
 import CourseRequestedSlotBuilderStep from "../../../DrawerContent/SemesterTimetable/Constraints/Course/CourseRequestedSlot/CourseRequestedSlotBuilderStep";
 import CourseRequestedSlotDayStep from "../../../DrawerContent/SemesterTimetable/Constraints/Course/CourseRequestedSlot/CourseRequestedSlotDayStep";
 import CourseRequestedSlotIntroductionStep from "../../../DrawerContent/SemesterTimetable/Constraints/Course/CourseRequestedSlot/CourseRequestedSlotIntroductionStep";
+import CourseRequestedSlotCoursesStep from "../../../DrawerContent/SemesterTimetable/Constraints/Course/CourseRequestedSlot/CourseRequestedSlotCoursesStep";
 import CourseRequestedSlotReviewStep from "../../../DrawerContent/SemesterTimetable/Constraints/Course/CourseRequestedSlot/CourseRequestedSlotReviewStep";
 
 export const COURSE_REQUESTED_SLOT_STEP_FLOW = [
@@ -15,6 +16,12 @@ export const COURSE_REQUESTED_SLOT_STEP_FLOW = [
     title: "Days",
     label: "Requested Assigment Days",
     component: CourseRequestedSlotDayStep,
+  },
+  {
+    step: "COURSE_REQUESTED_SLOT_COURSES",
+    title: "Courses",
+    label: "Course Requested Slot Courses",
+    component: CourseRequestedSlotCoursesStep,
   },
   {
     step: "COURSE_REQUESTED_SLOT_BUILDER_STEP",
