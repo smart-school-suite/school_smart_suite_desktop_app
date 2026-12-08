@@ -6,7 +6,8 @@ import Button from "../../Buttons/Button";
 /**
  * Shared frame for every semester-timetable constraint drawer.
  *
- * The shell owns the header (constraint name, category) and the step bar,
+ * The shell owns the header (just the constraint name: people opened it from
+ * its category and know whether it is hard or soft) and the step bar,
  * the same compact one as the import dialog (ImportSteps). Each step renders
  * <WizardStep> for its own body and footer, and
  * keeps receiving the same props the steps used before:
@@ -18,8 +19,9 @@ import Button from "../../Buttons/Button";
 function ConstraintWizard({
   flow,
   title,
-  category,
-  type,
+  // Accepted for callers that still pass them; the header no longer shows them.
+  category: _category,
+  type: _type,
   handleClose,
   drawerData,
   constraint,
@@ -58,30 +60,13 @@ function ConstraintWizard({
   const currentEntry = flow[stepIndex];
   const CurrentComponent = currentEntry.component;
   const heading = constraint?.name ?? title;
-  const eyebrow = constraint?.category ?? category;
-  const typeLabel = normaliseType(constraint?.type ?? type);
 
   return (
     <div className="cw" role="document">
       <header className="cw-header font-size-sm p-2">
         <div className="cw-header__top">
           <div className="cw-header__titles">
-            {(eyebrow || typeLabel) && (
-              <div className="cw-eyebrow font-size-xs">
-                {eyebrow && <span>{eyebrow}</span>}
-                {eyebrow && typeLabel && (
-                  <span className="cw-eyebrow__sep" aria-hidden="true" />
-                )}
-                {typeLabel && (
-                  <span
-                    className={`cw-type cw-type--${typeLabel.toLowerCase()}`}
-                  >
-                    {typeLabel}
-                  </span>
-                )}
-              </div>
-            )}
-            <h2 className="cw-title font-size-sm fw-medium">{heading}</h2>
+            <h2 className="cw-title">{heading}</h2>
             {meta && <div className="cw-header__meta">{meta}</div>}
           </div>
           <Button variant="ghost" size="sm" icon="lucide:x" onClick={handleClose} aria-label="Close" />
@@ -126,13 +111,5 @@ function ConstraintWizard({
 }
 
 const stepTitle = (entry) => entry.title ?? entry.label ?? entry.lable ?? "";
-
-const normaliseType = (type) => {
-  if (!type) return null;
-  const value = String(type).toLowerCase();
-  if (value.includes("hard")) return "Hard";
-  if (value.includes("soft")) return "Soft";
-  return null;
-};
 
 export default ConstraintWizard;

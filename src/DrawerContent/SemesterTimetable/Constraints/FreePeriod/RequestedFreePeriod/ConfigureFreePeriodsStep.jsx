@@ -2,7 +2,7 @@ import { useState } from "react";
 import { useDispatch, useSelector } from "react-redux";
 import { timeRangeSchema } from "../../../../../utils/validation";
 import { TimeRangeInput } from "../../../../../components/FormComponents/InputComponents";
-import { EmptyState, Note, Section, Stats, TimeField, TimeSpan, WizardFooter, WizardStep, DayTabs, TabPanel } from "../../../../../components/SemesterTimetable/ConstraintWizard/WizardPrimitives";
+import { EmptyState, Note, Section, TimeField, TimeSpan, WizardFooter, WizardStep, DayTabs, TabPanel } from "../../../../../components/SemesterTimetable/ConstraintWizard/WizardPrimitives";
 import {
   addRequestedFreePeriodSlot,
   removeAllRequestedFreePeriodSlotsByDay,
@@ -64,8 +64,7 @@ function ConfigureFreePeriodsStep({ nextStep, previousStep }) {
 
   return (
     <WizardStep
-      title="Set the free periods"
-      description="For each day, add the time ranges students should keep free."
+      title="When should each day be free?"
       footer={
         <WizardFooter
           onBack={previousStep}
@@ -100,10 +99,9 @@ function ConfigureFreePeriodsStep({ nextStep, previousStep }) {
 
           <TabPanel panelKey={day}>
             <Section
-              label={`${dayLabel(day)} free periods`}
-              hint={
+              label={
                 currentSlots.length
-                  ? `${currentSlots.length} added · ${formatDuration(totalMinutes(currentSlots))} in total`
+                  ? `${currentSlots.length} free ${currentSlots.length === 1 ? "period" : "periods"}${totalMinutes(currentSlots) > 0 ? ` · ${formatDuration(totalMinutes(currentSlots))}` : ""}`
                   : null
               }
               action={
@@ -133,8 +131,7 @@ function ConfigureFreePeriodsStep({ nextStep, previousStep }) {
               {currentSlots.length === 0 ? (
                 <EmptyState
                   icon="lucide:clock-plus"
-                  title={`No free periods on ${dayLabel(day)}`}
-                  text="Add a time range that should stay free of classes."
+                  title={`No free periods on ${dayLabel(day)} yet`}
                   action={
                     <Button
                       variant="secondary"
@@ -198,24 +195,11 @@ function ConfigureFreePeriodsStep({ nextStep, previousStep }) {
           {overlapping && (
             <Section>
               <Note icon="lucide:triangle-alert">
-                Some free periods on {dayLabel(day)} overlap. Overlapping ranges
-                are allowed, but merging them keeps the setup easier to read.
+                Some free periods on {dayLabel(day)} overlap. Consider merging them.
               </Note>
             </Section>
           )}
 
-          <Section label="All days">
-            <Stats
-              items={[
-                {
-                  label: "Days with free periods",
-                  value: rFDays.filter((item) => slotsFor(item).length).length,
-                },
-                { label: "Free periods", value: allSlots.length },
-                { label: "Time kept free", value: formatDuration(totalMinutes(allSlots)) },
-              ]}
-            />
-          </Section>
         </>
       )}
     </WizardStep>
