@@ -79,8 +79,8 @@ function ReviewStep({ handleClose, previousStep, goToStep }) {
               }
             >
               {shown.map((day) => (
-                <div key={day} className="cw-day-group">
-                  {active === ALL && <h3 className="cw-day-group__title">{dayLabel(day)}</h3>}
+                <div key={day} className="cw-tl-group">
+                  {active === ALL && <h3 className="cw-tl-group__title">{dayLabel(day)}</h3>}
                   <DayTimeline
                     layout={layouts[day]}
                     highlight={isFreeOn(day)}

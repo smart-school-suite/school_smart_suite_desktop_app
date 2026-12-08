@@ -1,65 +1,42 @@
 import { motion, MotionConfig } from "framer-motion";
-import { formatTime, fromMinutes } from "../../../utils/semesterTimetable/timeUtils";
+import { fromMinutes } from "../../../utils/semesterTimetable/timeUtils";
 
 /**
- * One school day as generation will lay it out, top to bottom: every period
- * and break placed at its real time, so gaps and breaks read as they will on
- * the timetable. `highlight(period)` marks the periods a constraint affects,
- * named `highlightLabel` ("Free"); every other period is `baseLabel` ("Class").
+ * One school day as generation will lay it out: small cards in time order,
+ * one per period and break. `highlight(period)` marks the periods a
+ * constraint affects, named `highlightLabel` ("Free"); every other period is
+ * `baseLabel` ("Class").
  *
  *   <DayTimeline layout={layoutDay(...)} highlight highlightLabel baseLabel label />
  */
-const PX_PER_MINUTE = 1.1;
-
 export default function DayTimeline({ layout, highlight, highlightLabel, baseLabel, label }) {
-  const spans = [...layout.periods, ...layout.breaks];
-  if (!spans.length) return null;
-  const top = Math.min(...spans.map((item) => item.start));
-  const bottom = Math.max(...spans.map((item) => item.end));
+  const items = [
+    ...layout.periods.map((item) => ({ ...item, kind: "period", on: highlight(item) })),
+    ...layout.breaks.map((item) => ({ ...item, kind: "break" })),
+  ].sort((a, b) => a.start - b.start);
+  if (!items.length) return null;
 
   return (
     <MotionConfig reducedMotion="user">
-      <div className="cw-day" style={{ height: (bottom - top) * PX_PER_MINUTE }} role="list" aria-label={label}>
-        {layout.breaks.map((item) => (
-          <Block key={`b${item.start}`} item={item} top={top} className="cw-day__cell cw-day__cell--break">
-            {(item.end - item.start) * PX_PER_MINUTE >= 14 && <span>{item.name}</span>}
-          </Block>
-        ))}
-        {layout.periods.map((period, index) => {
-          const on = highlight(period);
-          const range = `${formatTime(fromMinutes(period.start))} – ${formatTime(fromMinutes(period.end))}`;
+      <ul className="cw-tl" aria-label={label}>
+        {items.map((item, index) => {
+          const range = `${fromMinutes(item.start)} – ${fromMinutes(item.end)}`;
+          const name = item.kind === "break" ? item.name : item.on ? highlightLabel : baseLabel;
           return (
-            <Block
-              key={`p${period.start}`}
-              item={period}
-              top={top}
-              className={`cw-day__cell ${on ? "is-on" : ""}`}
-              label={`${range}: ${on ? highlightLabel : baseLabel}`}
-              pop={on}
-              delay={on ? Math.min(0.03 * index, 0.3) : 0}
+            <motion.li
+              key={`${item.kind}${item.start}`}
+              className={`cw-tl__cell ${item.kind === "break" ? "cw-tl__cell--break" : ""} ${item.on ? "is-on" : ""}`}
+              aria-label={`${range}: ${name}`}
+              initial={item.on ? { opacity: 0, scale: 0.94 } : false}
+              animate={{ opacity: 1, scale: 1 }}
+              transition={{ duration: 0.2, ease: "easeOut", delay: item.on ? Math.min(0.03 * index, 0.3) : 0 }}
             >
-              <span className={`cw-day__label ${on ? "" : "cw-day__label--base"}`}>{on ? highlightLabel : baseLabel}</span>
-              <span className="cw-day__range">{range}</span>
-            </Block>
+              <span className="cw-tl__label">{name}</span>
+              <span className="cw-tl__range">{range}</span>
+            </motion.li>
           );
         })}
-      </div>
+      </ul>
     </MotionConfig>
-  );
-}
-
-function Block({ item, top, className, label, pop = false, delay = 0, children }) {
-  return (
-    <motion.div
-      role="listitem"
-      aria-label={label}
-      className={className}
-      style={{ top: (item.start - top) * PX_PER_MINUTE, height: (item.end - item.start) * PX_PER_MINUTE - 3 }}
-      initial={pop ? { opacity: 0, scale: 0.97 } : false}
-      animate={{ opacity: 1, scale: 1 }}
-      transition={{ duration: 0.2, ease: "easeOut", delay }}
-    >
-      {children}
-    </motion.div>
   );
 }
