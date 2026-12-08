@@ -1,13 +1,7 @@
-import RequestConfigureStep from "../../RequestedSlots/RequestConfigureStep";
-import { REQUEST_CONSTRAINTS } from "../../../../../utils/semesterTimetable/requestedSlots";
+import CourseSlotsStep from "./CourseSlotsStep";
 
 function CourseRequestedSlotBuilderStep(props) {
-  return (
-    <RequestConfigureStep
-      config={REQUEST_CONSTRAINTS.course_requested_time_slots}
-      {...props}
-    />
-  );
+  return <CourseSlotsStep {...props} />;
 }
 
 export default CourseRequestedSlotBuilderStep;
