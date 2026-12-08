@@ -58,7 +58,7 @@ export function Section({ label, hint, action, children, className = "" }) {
       {(label || action) && (
         <div className="cw-section__head">
           <div className="d-flex flex-column">
-            {label && <span className="fw-medium">{label}</span>}
+            {label && <span className="cw-section__label">{label}</span>}
             {hint && <span className="cw-section__hint">{hint}</span>}
           </div>
           {action && <div className="cw-section__action">{action}</div>}

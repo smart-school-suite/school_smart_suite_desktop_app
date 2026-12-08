@@ -10,11 +10,7 @@ import {
   addRequestedFreePeriodDays,
   removeRequestedFreePeriodDays,
 } from "../../../../../Slices/SemesterTimetable/semesterTimetableSlice";
-import {
-  dayLabel,
-  resolveScheduleDays,
-  sortDays,
-} from "../../../../../utils/semesterTimetable/timeUtils";
+import { resolveScheduleDays } from "../../../../../utils/semesterTimetable/timeUtils";
 
 function SelectDaysStep({ nextStep, previousStep }) {
   const dispatch = useDispatch();
@@ -44,7 +40,6 @@ function SelectDaysStep({ nextStep, previousStep }) {
   return (
     <WizardStep
       title="Which days need free periods?"
-      description="Select the days where students should have time without class."
       footer={
         <WizardFooter
           onBack={previousStep}
@@ -54,14 +49,7 @@ function SelectDaysStep({ nextStep, previousStep }) {
         />
       }
     >
-      <Section
-        label="Days"
-        hint={
-          rFDays.length
-            ? `${rFDays.length} selected · ${sortDays(rFDays).map(dayLabel).join(", ")}`
-            : "Only operating days can be selected"
-        }
-      >
+      <Section>
         <DayPicker
           selected={rFDays}
           available={resolveScheduleDays(opDays)}
@@ -69,17 +57,11 @@ function SelectDaysStep({ nextStep, previousStep }) {
         />
       </Section>
 
-      <Section>
-        <Note>
-          {daysWithSlots > 0 ? (
-            <>
-              Removing a day also removes the free periods already set for it.
-            </>
-          ) : (
-            <>Next you will set the exact times to keep free on each day.</>
-          )}
-        </Note>
-      </Section>
+      {daysWithSlots > 0 && (
+        <Section>
+          <Note>Removing a day also removes its free periods.</Note>
+        </Section>
+      )}
     </WizardStep>
   );
 }

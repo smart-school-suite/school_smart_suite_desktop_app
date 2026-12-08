@@ -123,9 +123,19 @@ export function planFit({ room, total, counter, labels, stepIndex }) {
   return { counter: false, hidden };
 }
 
+// Where we are stands out; what is done is quieter; what is to come is
+// lightest. Styled on the label itself so a surrounding `button { color:
+// inherit }` rule (the constraint drawers have one) cannot flatten it.
+const LABEL_STYLE = {
+  active: { color: "var(--iron-900)", fontWeight: 600 },
+  done: { color: "var(--iron-600)", fontWeight: 500 },
+  upcoming: { color: "var(--iron-400)", fontWeight: 400 },
+};
+
 function StepItem({ step, index, stepIndex, last, clickable = false, showLabel, onClick, measure = false }) {
   const active = index === stepIndex;
   const done = index < stepIndex;
+  const state = active ? "active" : done ? "done" : "upcoming";
   return (
     <li className="d-flex flex-row align-items-center gap-1 flex-shrink-0">
       <button
@@ -135,16 +145,18 @@ function StepItem({ step, index, stepIndex, last, clickable = false, showLabel, 
         disabled={!clickable}
         aria-current={active && !measure ? "step" : undefined}
         aria-label={`Step ${index + 1}: ${step.label}`}
-        className={`border-0 bg-transparent p-0 d-flex flex-row align-items-center gap-1 font-size-xs text-nowrap ${
-          active ? "text-primary-600" : done ? "text-iron-700" : "text-iron-400"
-        }`}
-        style={{ cursor: clickable ? "pointer" : "default", fontWeight: active ? 600 : 500 }}
+        className="border-0 bg-transparent p-0 d-flex flex-row align-items-center gap-1 text-nowrap"
+        style={{ cursor: clickable ? "pointer" : "default", fontSize: "0.75rem", lineHeight: 1.2 }}
         title={clickable ? `Back to ${step.label}` : showLabel ? undefined : step.label}
       >
         <StepDot index={index} active={active} done={done} />
-        {showLabel && <span data-label="">{step.label}</span>}
+        {showLabel && (
+          <span data-label="" style={LABEL_STYLE[state]}>
+            {step.label}
+          </span>
+        )}
       </button>
-      {!last && <ChevronRight size={12} className="text-iron-300 mx-1 flex-shrink-0" aria-hidden="true" />}
+      {!last && <ChevronRight size={12} className="mx-1 flex-shrink-0" style={{ color: "var(--iron-300)" }} aria-hidden="true" />}
     </li>
   );
 }
@@ -153,8 +165,8 @@ function Counter({ stepIndex, total, measure = false }) {
   return (
     <li
       data-counter={measure ? "" : undefined}
-      className="ms-auto ps-2 text-iron-400 font-size-xs text-nowrap flex-shrink-0"
-      style={{ fontWeight: 500 }}
+      className="ms-auto ps-2 text-nowrap flex-shrink-0"
+      style={{ fontSize: "0.75rem", fontWeight: 400, color: "var(--iron-400)" }}
       aria-hidden="true"
     >
       Step {stepIndex + 1} of {total}
@@ -169,7 +181,7 @@ function StepDot({ index, active = false, done = false }) {
   return (
     <span
       className={`d-grid rounded-circle flex-shrink-0 ${
-        active ? "bg-primary-500 text-white" : done ? "bg-primary-50 text-primary-600" : "bg-iron-100 text-iron-500"
+        active ? "bg-primary-500 text-white" : done ? "bg-primary-50 text-primary-600" : "bg-iron-100 text-iron-400"
       }`}
       style={{ width: "1.1rem", height: "1.1rem", placeItems: "center", fontSize: "0.62rem", fontWeight: 600 }}
     >

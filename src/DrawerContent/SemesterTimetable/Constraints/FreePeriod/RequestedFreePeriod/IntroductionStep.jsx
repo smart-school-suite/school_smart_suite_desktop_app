@@ -1,6 +1,4 @@
 import {
-  Outline,
-  Panel,
   PointList,
   SampleDay,
   Section,
@@ -22,47 +20,25 @@ const WITH_FREE = [
   { time: "11:00", label: "Biology" },
 ];
 
+/**
+ * Shows the effect in one picture and only what people would not guess.
+ * The steps themselves are in the step bar, so they are not listed again.
+ */
 function IntroductionStep({ nextStep }) {
   return (
-    <WizardStep
-      title="Leave intentional gaps for students"
-      description="Requested free periods are times when students should not have class, even though the institution is open."
-      footer={<WizardFooter onNext={nextStep} nextLabel="Get started" />}
-    >
-      <Section label="How it works">
-        <Panel>
-          <PointList
-            items={[
-              "The generator tries to keep these times empty in student timetables.",
-              "This is a soft constraint: it can be relaxed if no valid timetable exists otherwise.",
-              "Teachers and halls can still be scheduled for other groups at these times.",
-            ]}
-          />
-        </Panel>
-      </Section>
-
-      <Section label="Effect on a school day">
+    <WizardStep footer={<WizardFooter onNext={nextStep} nextLabel="Get started" />}>
+      <Section>
         <div className="cw-samples">
-          <SampleDay caption="Without free periods" rows={WITHOUT_FREE} />
-          <SampleDay caption="With a 10:00 free period" rows={WITH_FREE} />
+          <SampleDay caption="Before" rows={WITHOUT_FREE} />
+          <SampleDay caption="With a free period at 10:00" rows={WITH_FREE} />
         </div>
       </Section>
 
-      <Section label="What you will set up">
-        <Outline
+      <Section label="Good to know">
+        <PointList
           items={[
-            {
-              title: "Days",
-              text: "The days that should include free periods.",
-            },
-            {
-              title: "Free periods",
-              text: "The exact time ranges to keep free on each day.",
-            },
-            {
-              title: "Review",
-              text: "Check every free period before saving.",
-            },
+            "A free period has to match one of the day's periods, such as 10:00 – 11:00.",
+            "If it clashes with a break, a joint course or a requested lesson, it is skipped and shown in Problems & solutions.",
           ]}
         />
       </Section>

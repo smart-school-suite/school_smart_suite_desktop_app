@@ -1,7 +1,7 @@
 import { Badge, BADGE_VARIANT } from "@/components/Renderer/badges";
 import toast from "react-hot-toast";
 import { useDispatch, useSelector } from "react-redux";
-import { EmptyState, Section, Stats, TimeSpan, WizardFooter, WizardStep } from "../../../../../components/SemesterTimetable/ConstraintWizard/WizardPrimitives";
+import { EmptyState, Section, TimeSpan, WizardFooter, WizardStep } from "../../../../../components/SemesterTimetable/ConstraintWizard/WizardPrimitives";
 import ToastSuccess from "../../../../../components/Toast/ToastSuccess";
 import { removeRequestedFreePeriodSlot } from "../../../../../Slices/SemesterTimetable/semesterTimetableSlice";
 import {
@@ -36,16 +36,15 @@ function ReviewStep({ handleClose, previousStep, goToStep }) {
     handleClose();
     toast.custom(
       <ToastSuccess
-        title={"Configuration Successful"}
-        description={"Configuration has been successfully completed."}
+        title="Free periods saved"
+        description="They will be applied the next time you generate."
       />,
     );
   };
 
   return (
     <WizardStep
-      title="Review requested free periods"
-      description="These are the times the generator will try to keep free for students."
+      title="Review free periods"
       footer={
         <WizardFooter
           onBack={previousStep}
@@ -55,18 +54,8 @@ function ReviewStep({ handleClose, previousStep, goToStep }) {
         />
       }
     >
-      <Section label="Summary">
-        <Stats
-          items={[
-            { label: "Days", value: days.length },
-            { label: "Free periods", value: allSlots.length },
-            { label: "Time kept free", value: formatDuration(totalMinutes) },
-          ]}
-        />
-      </Section>
-
       <Section
-        label="By day"
+        label={`${allSlots.length} free ${allSlots.length === 1 ? "period" : "periods"} on ${days.length} ${days.length === 1 ? "day" : "days"} · ${formatDuration(totalMinutes)}`}
         action={
           <Button
             variant="link"
@@ -79,8 +68,7 @@ function ReviewStep({ handleClose, previousStep, goToStep }) {
       >
         {days.length === 0 ? (
           <EmptyState
-            title="Nothing to review"
-            text="No days with free periods have been selected."
+            title="No free periods yet"
           />
         ) : (
           <ul className="cw-daylist">
