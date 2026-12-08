@@ -1685,7 +1685,7 @@
   overflow-x: auto;
   border: 1px solid var(--cw-line);
   border-radius: 0.625rem;
-  background: var(--iron-50, #f7f8fa);
+  background: var(--iron-100);
   scrollbar-width: none;
 }
 
@@ -1706,7 +1706,7 @@
 }
 
 .cw .cw-seg__tab:hover:not(.is-active) {
-  background: var(--cw-hover);
+  background: var(--iron-200);
   color: var(--iron-800);
 }
 
@@ -1737,8 +1737,8 @@
   min-width: 1rem;
   padding: 0 0.3rem;
   border-radius: 999px;
-  background: var(--cw-accent-weak);
-  color: var(--cw-accent-ink);
+  background: transparent;
+  color: inherit;
   font-size: 0.625rem;
   font-weight: 600;
   line-height: 1rem;
@@ -1749,7 +1749,12 @@
   width: 1px;
   height: 1rem;
   flex-shrink: 0;
-  background: var(--iron-200);
+  background: var(--iron-300);
+}
+
+/* On the white pill the counter gets a light grey chip. */
+.cw .cw-seg__tab.is-active .cw-seg__count {
+  background: var(--iron-100);
 }
 
 .cw .cw-seg__divider.is-hidden {
