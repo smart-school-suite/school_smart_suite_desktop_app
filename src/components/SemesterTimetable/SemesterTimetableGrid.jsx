@@ -13,7 +13,7 @@ import { Icon } from "@iconify/react";
 import NumberFlow from "@number-flow/react";
 import { useQueryClient } from "@tanstack/react-query";
 import { AnimatePresence, motion } from "framer-motion";
-import { ChevronDown, GraduationCap, Users } from "lucide-react";
+import { ChevronDown, Coffee, GraduationCap, Users } from "lucide-react";
 import { Fragment, useEffect, useMemo, useState } from "react";
 import { useDispatch, useSelector } from "react-redux";
 import SemesterTimetableError from "../../DrawerContent/SemesterTimetable/Error/SemesterTimetableError";
@@ -41,6 +41,7 @@ import {
 } from "../../utils/semesterTimetable/schedulerStatus";
 import BreakPeriodCard from "../Card/BreakPeriodCard";
 import PeriodCard from "../Card/PeriodCard";
+import FreePeriodCard from "../Card/FreePeriodCard";
 import { Drawer } from "../drawer/Drawer";
 import DrawerTrigger from "../drawer/DrawerTrigger";
 import ConstraintSummary from "../Timetable/ConstraintSummary";
@@ -391,7 +392,7 @@ function TimetableGrid() {
         (sum, day) =>
           sum +
           mergeJointSessions(day.slots ?? []).filter(
-            (slot) => slot.slot_type !== "break",
+            (slot) => slot.slot_type !== "break" && slot.slot_type !== "free",
           ).length,
         0,
       ),
@@ -409,6 +410,7 @@ function TimetableGrid() {
           timetable?.data?.map((day, index) => {
             const daySlots = mergeJointSessions(day.slots ?? []);
             const jointCount = daySlots.filter(isJointSlot).length;
+            const freeCount = daySlots.filter((slot) => slot.slot_type === "free").length;
             return (
               <Fragment key={day.day ?? index}>
                 <div className="d-flex flex-column gap-2">
@@ -422,12 +424,22 @@ function TimetableGrid() {
                         {jointCount} joint {jointCount === 1 ? "course" : "courses"}
                       </span>
                     )}
+                    {freeCount > 0 && (
+                      <span className="d-inline-flex align-items-center gap-1 font-size-xs text-iron-500">
+                        <Coffee size={12} />
+                        {freeCount} free {freeCount === 1 ? "period" : "periods"}
+                      </span>
+                    )}
                   </div>
                   <div className="d-flex flex-row align-items-center gap-2 flex-wrap">
                     {daySlots.map((slot) =>
                       slot.slot_type === "break" ? (
                         <Fragment key={`${slot.start_time}-${slot.end_time}`}>
                           <BreakPeriodCard slot={slot} />
+                        </Fragment>
+                      ) : slot.slot_type === "free" ? (
+                        <Fragment key={`${slot.start_time}-${slot.end_time}`}>
+                          <FreePeriodCard slot={slot} />
                         </Fragment>
                       ) : (
                         <Fragment key={`${slot.start_time}-${slot.end_time}`}>
