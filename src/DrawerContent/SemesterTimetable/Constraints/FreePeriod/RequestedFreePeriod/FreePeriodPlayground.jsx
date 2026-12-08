@@ -12,12 +12,14 @@ import { useEffect, useState } from "react";
 const DAYS = ["Mon", "Tue", "Wed", "Thu", "Fri"];
 
 const ROWS = [
-  { id: "p1", time: "08:00" },
-  { id: "p2", time: "09:00" },
-  { id: "brk", time: "10:00", isBreak: true },
-  { id: "p3", time: "10:15" },
-  { id: "p4", time: "11:15" },
+  { id: "p1", start: "08:00", end: "09:00" },
+  { id: "p2", start: "09:00", end: "10:00" },
+  { id: "brk", start: "10:00", end: "10:15", isBreak: true },
+  { id: "p3", start: "10:15", end: "11:15" },
+  { id: "p4", start: "11:15", end: "12:15" },
 ];
+
+const rangeOf = (row) => `${row.start} – ${row.end}`;
 
 // day -> row -> lesson
 const LESSONS = {
@@ -41,7 +43,7 @@ function FreePeriodPlayground() {
   const [free, setFree] = useState(() => new Set(["Tue-p3"]));
   const [message, setMessage] = useState({
     tone: "accent",
-    text: "Tue 10:15 is free: French is removed there, so the class has one French lesson less that week.",
+    text: "Tue 10:15 – 11:15 is free: French is removed there, so the class has one French lesson less that week.",
     id: 0,
   });
   const [shake, setShake] = useState({ key: null, n: 0 });
@@ -65,10 +67,10 @@ function FreePeriodPlayground() {
       const next = new Set(current);
       if (next.has(key)) {
         next.delete(key);
-        say("info", `${lesson.name} is back on ${day} at ${row.time}.`);
+        say("info", `${lesson.name} is back on ${day}, ${rangeOf(row)}.`);
       } else {
         next.add(key);
-        say("accent", `${day} ${row.time} is now free. ${lesson.name} is removed there, so the class has one ${lesson.name} lesson less that week.`);
+        say("accent", `${day} ${rangeOf(row)} is now free. ${lesson.name} is removed there, so the class has one ${lesson.name} lesson less that week.`);
       }
       return next;
     });
@@ -109,7 +111,6 @@ function FreePeriodPlayground() {
         </div>
 
         <div className="fpp__grid" role="grid" aria-label="Example week">
-          <span />
           {DAYS.map((day) => (
             <span key={day} className="fpp__day" role="columnheader">
               {day}
@@ -139,9 +140,7 @@ function FreePeriodPlayground() {
           </AnimatePresence>
         </div>
 
-        <p className="fpp__foot">
-          A free period always covers a whole period of the day, such as 10:15 – 11:15.
-        </p>
+        <p className="fpp__foot">A free period always covers one whole period, from its start to its end time.</p>
       </div>
     </MotionConfig>
   );
@@ -150,13 +149,19 @@ function FreePeriodPlayground() {
 function Row({ row, free, shake, onToggle, onBreak }) {
   return (
     <>
-      <span className={`fpp__time ${row.isBreak ? "is-break" : ""}`}>{row.time}</span>
       {DAYS.map((day) => {
         const key = `${day}-${row.id}`;
         const signal = shake.key === key ? shake.n : 0;
         return row.isBreak ? (
-          <Cell key={key} className="fpp__cell fpp__cell--break" label={`${day} break`} onClick={() => onBreak(day)} shakeSignal={signal}>
-            Break
+          <Cell
+            key={key}
+            className="fpp__cell fpp__cell--break"
+            label={`${day} break, ${rangeOf(row)}`}
+            onClick={() => onBreak(day)}
+            shakeSignal={signal}
+          >
+            <span className="fpp__content">Break</span>
+            <span className="fpp__range">{rangeOf(row)}</span>
           </Cell>
         ) : (
           <LessonCell
@@ -178,7 +183,7 @@ function LessonCell({ day, row, isFree, shakeSignal, onClick }) {
   return (
     <Cell
       className={`fpp__cell ${isFree ? "is-free" : ""} ${lesson.joint ? "is-joint" : ""}`}
-      label={`${day} ${row.time}: ${isFree ? "free period" : lesson.name}${lesson.joint ? " (joint course)" : ""}`}
+      label={`${day} ${rangeOf(row)}: ${isFree ? "free period" : lesson.name}${lesson.joint ? " (joint course)" : ""}`}
       pressed={isFree}
       onClick={onClick}
       shakeSignal={shakeSignal}
@@ -209,6 +214,7 @@ function LessonCell({ day, row, isFree, shakeSignal, onClick }) {
           </motion.span>
         )}
       </AnimatePresence>
+      <span className="fpp__range">{rangeOf(row)}</span>
     </Cell>
   );
 }
