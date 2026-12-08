@@ -1,0 +1,42 @@
+import { Icon } from "@iconify/react";
+import { Coffee } from "lucide-react";
+
+/**
+ * A period left free on the generated timetable (a requested free period,
+ * or one freed to keep a day under its class limit). Same size as a lesson
+ * card, but dashed and empty, so the gap reads at a glance.
+ */
+function FreePeriodCard({ slot }) {
+  return (
+    <div
+      className="card font-size-sm p-2 d-flex flex-column gap-3"
+      style={{
+        width: "49%",
+        borderRadius: "0.85rem",
+        border: "1px dashed var(--iron-300)",
+        background: "var(--iron-50)",
+        boxShadow: "none",
+      }}
+      aria-label={`Free period, ${slot?.start_time} – ${slot?.end_time}`}
+    >
+      <div className="d-flex flex-column gap-1">
+        <div className="d-flex flex-row align-items-center gap-2">
+          <Coffee size={15} aria-hidden="true" />
+          <span className="fw-semibold">Free period</span>
+        </div>
+        <span className="text-iron-500">No class</span>
+      </div>
+      {/* Keeps the card as tall as a lesson card, which has a teacher row here. */}
+      <div aria-hidden="true" style={{ height: "1.75rem" }} />
+      <div className="d-flex flex-row align-items-center gap-1 text-iron-500">
+        <span style={{ lineHeight: 0 }}>
+          <Icon icon="formkit:time" width="16" height="16" />
+        </span>
+        <span className="fw-semibold tabular-nums">
+          {slot?.start_time} – {slot?.end_time}
+        </span>
+      </div>
+    </div>
+  );
+}
+export default FreePeriodCard;
