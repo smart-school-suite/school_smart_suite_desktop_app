@@ -1,133 +1,75 @@
-import { Badge, BADGE_VARIANT } from "@/components/Renderer/badges";
 import toast from "react-hot-toast";
-import { useDispatch, useSelector } from "react-redux";
-import { EmptyState, Section, TimeSpan, WizardFooter, WizardStep } from "../../../../../components/SemesterTimetable/ConstraintWizard/WizardPrimitives";
+import { useSelector } from "react-redux";
+import { EmptyState, Note, Section, WizardFooter, WizardStep } from "../../../../../components/SemesterTimetable/ConstraintWizard/WizardPrimitives";
+import WeekPreview from "../../../../../components/SemesterTimetable/ConstraintWizard/WeekPreview";
 import ToastSuccess from "../../../../../components/Toast/ToastSuccess";
-import { removeRequestedFreePeriodSlot } from "../../../../../Slices/SemesterTimetable/semesterTimetableSlice";
-import {
-  dayLabel,
-  formatDuration,
-  minutesBetween,
-  sortDays,
-  toMinutes,
-} from "../../../../../utils/semesterTimetable/timeUtils";
-
+import { dayLayoutFor } from "../../../../../utils/semesterTimetable/periodEstimates";
+import { fromMinutes, resolveScheduleDays } from "../../../../../utils/semesterTimetable/timeUtils";
 import Button from "../../../../../components/Buttons/Button";
+
+/**
+ * The whole week as it will be generated, with the picked free periods in
+ * place, so the user sees how they fit around every other period and break.
+ */
 function ReviewStep({ handleClose, previousStep, goToStep }) {
-  const dispatch = useDispatch();
-  const rF = useSelector(
-    (state) => state.semesterTimetable.soft_constraints.requested_free_periods,
-  );
-  const days = sortDays(rF.days);
-  const slotsFor = (day) =>
-    [...(rF.slots.find((item) => item.day === day)?.slots ?? [])].sort(
-      (a, b) =>
-        (toMinutes(a.start_time?.value) ?? 0) -
-        (toMinutes(b.start_time?.value) ?? 0),
+  const hard = useSelector((state) => state.semesterTimetable.hard_constraints);
+  const rF = useSelector((state) => state.semesterTimetable.soft_constraints.requested_free_periods);
+
+  const weekDays = resolveScheduleDays(hard.operational_period?.operational_days);
+  const layouts = Object.fromEntries(weekDays.map((day) => [day, dayLayoutFor(hard, day)]));
+  const slotsFor = (day) => rF.slots.find((item) => item.day === day)?.slots ?? [];
+
+  const isFree = (day, period) =>
+    slotsFor(day).some(
+      (slot) => slot.start_time?.value === fromMinutes(period.start) && slot.end_time?.value === fromMinutes(period.end),
     );
-  const allSlots = rF.slots.flatMap((item) => item.slots ?? []);
-  const totalMinutes = allSlots.reduce(
-    (sum, slot) =>
-      sum + (minutesBetween(slot.start_time?.value, slot.end_time?.value) ?? 0),
+
+  const placed = weekDays.reduce(
+    (sum, day) => sum + (layouts[day]?.periods.filter((period) => isFree(day, period)).length ?? 0),
     0,
   );
+  const saved = rF.slots.reduce((sum, item) => sum + (item.slots?.length ?? 0), 0);
+  const skipped = saved - placed;
+  const freeDays = weekDays.filter((day) => layouts[day]?.periods.some((period) => isFree(day, period))).length;
+  const hasGrid = weekDays.some((day) => layouts[day]);
 
   const save = () => {
     handleClose();
-    toast.custom(
-      <ToastSuccess
-        title="Free periods saved"
-        description="They will be applied the next time you generate."
-      />,
-    );
+    toast.custom(<ToastSuccess title="Free periods saved" description="They will be applied the next time you generate." />);
   };
 
   return (
     <WizardStep
-      title="Review free periods"
       footer={
-        <WizardFooter
-          onBack={previousStep}
-          onNext={save}
-          nextLabel="Save free periods"
-          nextIcon="lucide:check"
-        />
+        <WizardFooter onBack={previousStep} onNext={save} nextLabel="Save free periods" nextIcon="lucide:check" />
       }
     >
       <Section
-        label={`${allSlots.length} free ${allSlots.length === 1 ? "period" : "periods"} on ${days.length} ${days.length === 1 ? "day" : "days"} · ${formatDuration(totalMinutes)}`}
+        label={
+          placed
+            ? `${placed} free ${placed === 1 ? "period" : "periods"} on ${freeDays} ${freeDays === 1 ? "day" : "days"}`
+            : "No free periods yet"
+        }
         action={
-          <Button
-            variant="link"
-            icon="lucide:pencil"
-            onClick={() => goToStep("CONFIGURE_FREE_PERIOD")}
-          >
+          <Button variant="link" icon="lucide:pencil" onClick={() => goToStep("CONFIGURE_FREE_PERIOD")}>
             Change periods
           </Button>
         }
       >
-        {days.length === 0 ? (
-          <EmptyState
-            title="No free periods yet"
-          />
+        {hasGrid ? (
+          <WeekPreview days={weekDays} layouts={layouts} highlight={isFree} highlightLabel="Free" />
         ) : (
-          <ul className="cw-daylist">
-            {days.map((day) => {
-              const slots = slotsFor(day);
-              return (
-                <li
-                  key={day}
-                  className={`cw-dayrow align-items-start ${slots.length ? "" : "is-muted"}`}
-                >
-                  <span className="cw-dayrow__day pt-1">{dayLabel(day)}</span>
-                  <span className="cw-dayrow__value d-flex flex-column gap-1 py-1">
-                    {slots.length ? (
-                      slots.map((slot) => (
-                        <span
-                          key={slot.id}
-                          className="d-flex align-items-center justify-content-between gap-2"
-                        >
-                          <TimeSpan
-                            start={slot.start_time?.value}
-                            end={slot.end_time?.value}
-                          />
-                          <Button
-                            variant="ghost"
-                            size="sm"
-                            danger
-                            icon="lucide:x"
-                            onClick={() =>
-                              dispatch(
-                                removeRequestedFreePeriodSlot({
-                                  day,
-                                  slotId: slot.id,
-                                }),
-                              )
-                            }
-                            aria-label="Remove free period"
-                            title="Remove free period"
-                          />
-                        </span>
-                      ))
-                    ) : (
-                      <span>No free periods set</span>
-                    )}
-                  </span>
-                  <span className="cw-dayrow__meta pt-1">
-                    {slots.length ? (
-                      <Badge variant={BADGE_VARIANT.PRIMARY}>
-                        {slots.length} {slots.length === 1 ? "period" : "periods"}
-                      </Badge>
-                    ) : (
-                      <Badge variant={BADGE_VARIANT.NEUTRAL}>Empty</Badge>
-                    )}
-                  </span>
-                </li>
-              );
-            })}
-          </ul>
+          <EmptyState icon="lucide:clock-alert" title="No timetable grid yet" text="Set the operating hours and period length first." />
         )}
       </Section>
+
+      {skipped > 0 && (
+        <Section>
+          <Note icon="lucide:triangle-alert">
+            {skipped} saved {skipped === 1 ? "time doesn't" : "times don't"} match a period and will be skipped.
+          </Note>
+        </Section>
+      )}
     </WizardStep>
   );
 }
