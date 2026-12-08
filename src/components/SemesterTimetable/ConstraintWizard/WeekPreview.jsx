@@ -5,13 +5,14 @@ import { dayShortLabel, dayLabel, formatTime, fromMinutes } from "../../../utils
  * The whole week as generation will lay it out: one column per day, each
  * period and break placed at its real time, so columns with different hours
  * or period lengths still line up. `highlight(day, period)` marks the periods
- * a constraint affects; `highlightLabel` names them ("Free").
+ * a constraint affects; `highlightLabel` names them ("Free") and
+ * `baseLabel` names every other period ("Class").
  *
- *   <WeekPreview days layouts={{ monday: layoutDay(...) }} highlight highlightLabel />
+ *   <WeekPreview days layouts={{ monday: layoutDay(...) }} highlight highlightLabel baseLabel />
  */
 const PX_PER_MINUTE = 1.1;
 
-export default function WeekPreview({ days, layouts, highlight, highlightLabel }) {
+export default function WeekPreview({ days, layouts, highlight, highlightLabel, baseLabel }) {
   const laidOut = days.filter((day) => layouts[day]);
   if (!laidOut.length) return null;
 
@@ -19,6 +20,8 @@ export default function WeekPreview({ days, layouts, highlight, highlightLabel }
   const top = Math.min(...spans.map((item) => item.start));
   const bottom = Math.max(...spans.map((item) => item.end));
   const height = (bottom - top) * PX_PER_MINUTE;
+  // Few columns have room for the full day name.
+  const headerOf = laidOut.length <= 3 ? dayLabel : dayShortLabel;
 
   return (
     <MotionConfig reducedMotion="user">
@@ -27,7 +30,7 @@ export default function WeekPreview({ days, layouts, highlight, highlightLabel }
           const count = layouts[day].periods.filter((period) => highlight(day, period)).length;
           return (
             <span key={day} className="cw-week__day" title={dayLabel(day)}>
-              {dayShortLabel(day)}
+              {headerOf(day)}
               {count > 0 && <span className="cw-week__count">{count}</span>}
             </span>
           );
@@ -49,11 +52,15 @@ export default function WeekPreview({ days, layouts, highlight, highlightLabel }
                   item={period}
                   top={top}
                   className={`cw-week__cell ${on ? "is-on" : ""}`}
-                  label={`${dayLabel(day)}, ${range}${on ? `: ${highlightLabel}` : ""}`}
+                  label={`${dayLabel(day)}, ${range}: ${on ? highlightLabel : baseLabel ?? "period"}`}
                   delay={on ? Math.min(0.02 * (column + index), 0.3) : 0}
                   pop={on}
                 >
-                  {on && <span className="cw-week__label">{highlightLabel}</span>}
+                  {on ? (
+                    <span className="cw-week__label">{highlightLabel}</span>
+                  ) : (
+                    baseLabel && <span className="cw-week__label cw-week__label--base">{baseLabel}</span>
+                  )}
                   <span className="cw-week__range">{range}</span>
                 </Block>
               );

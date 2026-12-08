@@ -1674,6 +1674,11 @@
   color: var(--cw-accent-ink);
 }
 
+.cw .cw-week__label--base {
+  font-weight: 500;
+  color: var(--cw-ink-2);
+}
+
 .cw .cw-week__cell--break {
   border-color: transparent;
   background: var(--cw-warn-weak);
