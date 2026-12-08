@@ -50,6 +50,8 @@ export const REQUEST_CONSTRAINTS = {
     key: "course_requested_time_slots",
     stepPrefix: "COURSE_REQUESTED_SLOT",
     fields: ["course_id"],
+    // A Courses step picks which courses get slots; requests offer only them.
+    pickCourses: true,
     suggest: "recommended",
     noun: { one: "time slot", many: "time slots" },
     title: "When should courses run?",

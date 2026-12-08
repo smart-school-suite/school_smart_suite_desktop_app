@@ -56,13 +56,18 @@ function RequestConfigureStep({ config, nextStep, previousStep }) {
 
   // Teacher windows: only the teachers picked in the Teachers step are offered,
   // and with just one picked, a new request starts with that teacher.
+  // Course time slots: likewise for the courses picked in the Courses step.
   const teacherIds = config.pickTeachers ? (entry.teacher_ids ?? []).map(String) : null;
+  const courseIds = config.pickCourses ? (entry.course_ids ?? []).map(String) : null;
   const add = () =>
     dispatch(
       addRequestSlot({
         constraint: config.key,
         day,
-        preset: teacherIds?.length === 1 ? { teacher_id: teacherIds[0] } : {},
+        preset: {
+          ...(teacherIds?.length === 1 ? { teacher_id: teacherIds[0] } : {}),
+          ...(courseIds?.length === 1 ? { course_id: courseIds[0] } : {}),
+        },
       }),
     );
 
@@ -140,6 +145,7 @@ function RequestConfigureStep({ config, nextStep, previousStep }) {
                       hard={hard}
                       layout={layout}
                       teacherIds={teacherIds}
+                      courseIds={courseIds}
                       others={requests.filter((other) => other.id !== request.id)}
                     />
                   ))}
@@ -157,7 +163,7 @@ function RequestConfigureStep({ config, nextStep, previousStep }) {
 /* One request                                                                */
 /* -------------------------------------------------------------------------- */
 
-function RequestCard({ config, day, index, request, options, hard, layout, teacherIds, others }) {
+function RequestCard({ config, day, index, request, options, hard, layout, teacherIds, courseIds, others }) {
   const dispatch = useDispatch();
   const update = (changes) =>
     dispatch(updateRequestSlot({ constraint: config.key, day, slotId: request.id, changes }));
@@ -185,6 +191,9 @@ function RequestCard({ config, day, index, request, options, hard, layout, teach
   // For assignments, a chosen course narrows the teacher list to its teachers.
   const courseTeachers = data.teachers;
   const optionsFor = (field) => {
+    if (field === "course_id" && courseIds?.length) {
+      return options.options.course_id.filter((option) => courseIds.includes(String(option.value)));
+    }
     if (field !== "teacher_id") return options.options[field];
     if (request.course_id && courseTeachers?.length) {
       return courseTeachers.map((teacher) => ({ value: teacher.id, label: teacher.name }));
