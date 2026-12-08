@@ -7,7 +7,7 @@ import Button from "../../Buttons/Button";
 export function WizardStep({ title, description, children, footer }) {
   return (
     <div className="cw-step">
-      <div className="cw-body scroll-bar-sm px-2 pt-2" style={{ paddingBottom:"20rem"}}>
+      <div className="cw-body scroll-bar-sm px-2" style={{ paddingTop: "1.25rem", paddingBottom: "20rem" }}>
         {(title || description) && (
           <div className="cw-intro">
             {title && <span className="font-size-sm fw-semibold">{title}</span>}

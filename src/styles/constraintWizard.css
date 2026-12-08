@@ -173,7 +173,7 @@
   align-items: center;
   justify-content: space-between;
   gap: 1rem;
-  margin-bottom: 1rem;
+  margin-bottom: 0.625rem;
 }
 
 /* Quieter than what it labels, so the content leads. */
@@ -1606,7 +1606,7 @@
 .cw .cw-week {
   display: grid;
   column-gap: 4px;
-  row-gap: 0.5rem;
+  row-gap: 0.375rem;
 }
 
 .cw .cw-week__day {
