@@ -96,6 +96,7 @@ function Exam() {
                 drawerChildren={CreateExamWizzard}
                 showHeader={false}
                 closeOnOutsideClick={false}
+                size="lg"
               >
                 <Button className="text-capitalize">
                   <span>Create Exam</span>
@@ -150,7 +151,7 @@ function Exam() {
               <TableToolbar
                 filters={filters}
                 tableRef={tableRef}
-                searchPlaceholder="Search Exam"
+                searchPlaceholder="Search Exam, specialty, level....................."
                 onReset={handleResetSelections}
               />
               <TableFilterLayout
@@ -215,6 +216,7 @@ export function ActionComponent(props) {
     title: "",
     closeOnOutsideClick: true,
     showHeader: true,
+    size: "md",
   });
 
   // Modal handlers
@@ -250,6 +252,7 @@ export function ActionComponent(props) {
       placement = "right",
       closeOnOutsideClick = true,
       showHeader = true,
+      size = "md",
     } = options;
 
     setDrawerConfig({
@@ -258,6 +261,7 @@ export function ActionComponent(props) {
       placement,
       closeOnOutsideClick,
       showHeader,
+      size,
     });
     setShowDrawer(true);
   };
@@ -279,6 +283,7 @@ export function ActionComponent(props) {
               title: "Update Exam",
               closeOnOutsideClick: false,
               showHeader: true,
+              size: "lg",
             })
           }
         >
@@ -299,6 +304,7 @@ export function ActionComponent(props) {
               title: "Exam Details",
               closeOnOutsideClick: true,
               showHeader: true,
+              size: "md",
             })
           }
         >
@@ -319,6 +325,7 @@ export function ActionComponent(props) {
               title: "Configure Grade Scale",
               closeOnOutsideClick: false,
               showHeader: false,
+              size: "lg",
             })
           }
         >
@@ -357,6 +364,7 @@ export function ActionComponent(props) {
         title={drawerConfig.title}
         closeOnOutsideClick={drawerConfig.closeOnOutsideClick}
         showHeader={drawerConfig.showHeader}
+        size={drawerConfig.size}
       >
         {drawerConfig.component && (
           <drawerConfig.component
@@ -424,6 +432,7 @@ function DropdownItems({ selectedExams, resetAll, onModalStateChange }) {
     closeOnOutsideClick: true,
     showHeader: true,
     drawerData: {},
+    size: "md",
   });
 
   useEffect(() => {
@@ -467,6 +476,7 @@ function DropdownItems({ selectedExams, resetAll, onModalStateChange }) {
       closeOnOutsideClick = true,
       showHeader = true,
       drawerData = {},
+      size = "md",
     } = options;
 
     setDrawerConfig({
@@ -476,6 +486,7 @@ function DropdownItems({ selectedExams, resetAll, onModalStateChange }) {
       closeOnOutsideClick,
       showHeader,
       drawerData,
+      size,
     });
     setShowDrawer(true);
   };
@@ -488,6 +499,7 @@ function DropdownItems({ selectedExams, resetAll, onModalStateChange }) {
             title: "Configure Grade Scale",
             closeOnOutsideClick: false,
             showHeader: false,
+            size: "lg",
           })
         }
       >
@@ -519,6 +531,7 @@ function DropdownItems({ selectedExams, resetAll, onModalStateChange }) {
         title={drawerConfig.title}
         closeOnOutsideClick={drawerConfig.closeOnOutsideClick}
         showHeader={drawerConfig.showHeader}
+        size={drawerConfig.size}
       >
         {drawerConfig.component && (
           <drawerConfig.component

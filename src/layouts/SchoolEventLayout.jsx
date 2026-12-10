@@ -3,10 +3,9 @@ import { useSelector } from "react-redux";
 import { Outlet, useLocation, useNavigate } from "react-router-dom";
 import Button from "../components/Buttons/Button";
 import DrawerTrigger from "../components/drawer/DrawerTrigger";
-import JobPopOver from "../components/Popover/JobPopover";
-import { EventIcon } from "../icons/Icons";
 import CreateEventWizzard from "../DrawerContent/SchoolEvent/CreateSchoolEvent/CreateEventWizzard";
 import { useGetSchoolEventSummary } from "../hooks/schoolEvent/useGetSchoolEvents";
+import { EventIcon } from "../icons/Icons";
 function SchoolEventLayout() {
   const darkMode = useSelector((state) => state.theme.darkMode);
   const navigate = useNavigate();
@@ -48,10 +47,6 @@ function SchoolEventLayout() {
               <span className="font-size-sm fw-semibold">Manage School Events</span>
             </div>
             <div className="d-flex flex-row align-items-center gap-2">
-              <JobPopOver category={"Hall"} />
-              <Button variant="secondary" iconRight="tabler:arrow-down">
-                Import
-              </Button>
               <DrawerTrigger
                 title="Create School Event"
                 placement="right"

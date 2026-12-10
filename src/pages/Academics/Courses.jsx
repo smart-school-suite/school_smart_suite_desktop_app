@@ -6,7 +6,6 @@ import {
   Trash,
   Trash2
 } from "lucide-react";
-import HorizontalLine from "../../components/DashedLine/HorizontalLine";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import CourseDetails from "../../DrawerContent/Course/CourseDetails";
 import CreateCourse from "../../DrawerContent/Course/CreateCourse";
@@ -17,6 +16,8 @@ import BulkDeactivateCourse from "../../ModalContent/Course/BulkDeactivateCourse
 import BulkDeleteCourse from "../../ModalContent/Course/BulkDeleteCourse";
 import DeactivateCourse from "../../ModalContent/Course/DeactivateCourse";
 import DeleteCourse from "../../ModalContent/Course/DeleteCourse";
+import Button from "../../components/Buttons/Button";
+import HorizontalLine from "../../components/DashedLine/HorizontalLine";
 import ActionButtonDropdown, {
   DropDownMenuItem,
   ModalButton,
@@ -33,7 +34,6 @@ import { Drawer } from "../../components/drawer/Drawer";
 import DrawerTrigger from "../../components/drawer/DrawerTrigger";
 import { useGetCourses } from "../../hooks/course/useGetCourses";
 import { courseColDefs } from "../../utils/table/colDefs/course/courseColDefs";
-import Button from "../../components/Buttons/Button";
 function Courses() {
   const tableWrapperRef = useRef(null);
   const { data: courses, isLoading, error } = useGetCourses();
@@ -205,6 +205,7 @@ export function ActionComponent(props) {
     component: null,
     placement: "right",
     title: "",
+    size: "md",
     closeOnOutsideClick: true,
     showHeader: true,
   });
@@ -242,6 +243,7 @@ export function ActionComponent(props) {
       placement = "right",
       closeOnOutsideClick = true,
       showHeader = true,
+      size = "md",
     } = options;
 
     setDrawerConfig({
@@ -250,6 +252,7 @@ export function ActionComponent(props) {
       placement,
       closeOnOutsideClick,
       showHeader,
+      size,
     });
     setShowDrawer(true);
   };
@@ -270,6 +273,7 @@ export function ActionComponent(props) {
               title: "Update Course",
               closeOnOutsideClick: true,
               showHeader: true,
+              size: "lg",
             })
           }
         >
@@ -290,6 +294,7 @@ export function ActionComponent(props) {
               title: "Course Details",
               closeOnOutsideClick: true,
               showHeader: true,
+              size: "md",
             })
           }
         >
@@ -370,6 +375,7 @@ export function ActionComponent(props) {
         title={drawerConfig.title}
         closeOnOutsideClick={drawerConfig.closeOnOutsideClick}
         showHeader={drawerConfig.showHeader}
+        size={drawerConfig.size}
       >
         {drawerConfig.component && (
           <drawerConfig.component

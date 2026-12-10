@@ -6,7 +6,6 @@ import {
   Trash,
   Trash2
 } from "lucide-react";
-import HorizontalLine from "../../components/DashedLine/HorizontalLine";
 import {
   useCallback,
   useEffect,
@@ -23,6 +22,8 @@ import BulkDeactivateTeacher from "../../ModalContent/Teacher/BulkDeactivateTeac
 import BulkDeleteTeacher from "../../ModalContent/Teacher/BulkDeleteTeacher";
 import DeactivateTeacher from "../../ModalContent/Teacher/DeactivateTeacher";
 import DeleteTeacher from "../../ModalContent/Teacher/DeleteTeacher";
+import Button from "../../components/Buttons/Button";
+import HorizontalLine from "../../components/DashedLine/HorizontalLine";
 import ActionButtonDropdown, {
   DropDownMenuItem,
   ModalButton,
@@ -39,7 +40,6 @@ import { Drawer } from "../../components/drawer/Drawer";
 import DrawerTrigger from "../../components/drawer/DrawerTrigger";
 import { useGetTeachers } from "../../hooks/teacher/useGetTeachers";
 import { teacherColDefs } from "../../utils/table/colDefs/teachers/teacherColDefs";
-import Button from "../../components/Buttons/Button";
 function Teachers() {
   const tableWrapperRef = useRef(null);
   const { data: teachers, isLoading, error } = useGetTeachers();
@@ -103,6 +103,7 @@ function Teachers() {
                   title="Create Teacher"
                   placement="right"
                   drawerChildren={CreateTeacher}
+                  size="lg"
                 >
                   <Button className="text-capitalize">
                     <span>Create Teacher</span>
@@ -134,6 +135,7 @@ function Teachers() {
                   title="Create Teacher"
                   placement="right"
                   drawerChildren={CreateTeacher}
+                  size="lg"
                 >
                   <Button className="text-capitalize">
                     <span>Create Teacher</span>
@@ -211,6 +213,7 @@ export function ActionComponent(props) {
     title: "",
     closeOnOutsideClick: true,
     showHeader: true,
+    size: "md",
   });
 
   // Modal handlers
@@ -246,6 +249,7 @@ export function ActionComponent(props) {
       placement = "right",
       closeOnOutsideClick = true,
       showHeader = true,
+      size = "md",
     } = options;
 
     setDrawerConfig({
@@ -254,6 +258,7 @@ export function ActionComponent(props) {
       placement,
       closeOnOutsideClick,
       showHeader,
+      size
     });
     setShowDrawer(true);
   };
@@ -275,6 +280,7 @@ export function ActionComponent(props) {
               title: "Update Teacher",
               closeOnOutsideClick: true,
               showHeader: true,
+              size: "lg"
             })
           }
         >
@@ -295,6 +301,7 @@ export function ActionComponent(props) {
              title: "Teacher Details",
               closeOnOutsideClick: true,
               showHeader: true,
+              size: "md",
             })
           }
         >
@@ -375,6 +382,7 @@ export function ActionComponent(props) {
         title={drawerConfig.title}
         closeOnOutsideClick={drawerConfig.closeOnOutsideClick}
         showHeader={drawerConfig.showHeader}
+        size={drawerConfig.size}
       >
         {drawerConfig.component && (
           <drawerConfig.component
@@ -440,6 +448,7 @@ function DropdownItems({ selectedTeachers, resetAll, onModalStateChange }) {
     closeOnOutsideClick: true,
     showHeader: true,
     drawerData: {},
+    size: "md",
   });
 
   useEffect(() => {
@@ -483,6 +492,7 @@ function DropdownItems({ selectedTeachers, resetAll, onModalStateChange }) {
       closeOnOutsideClick = true,
       showHeader = true,
       drawerData = {},
+      size = "md"
     } = options;
 
     setDrawerConfig({
@@ -492,6 +502,7 @@ function DropdownItems({ selectedTeachers, resetAll, onModalStateChange }) {
       closeOnOutsideClick,
       showHeader,
       drawerData,
+      size
     });
     setShowDrawer(true);
   };
@@ -551,6 +562,7 @@ function DropdownItems({ selectedTeachers, resetAll, onModalStateChange }) {
         title={drawerConfig.title}
         closeOnOutsideClick={drawerConfig.closeOnOutsideClick}
         showHeader={drawerConfig.showHeader}
+        size={drawerConfig.size}
       >
         {drawerConfig.component && (
           <drawerConfig.component

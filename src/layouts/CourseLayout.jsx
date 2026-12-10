@@ -2,13 +2,13 @@ import { motion } from "framer-motion";
 import { useMemo } from "react";
 import { useSelector } from "react-redux";
 import { Outlet, useNavigate } from "react-router-dom";
+import Button from "../components/Buttons/Button";
 import DrawerTrigger from "../components/drawer/DrawerTrigger";
 import JobPopOver from "../components/Popover/JobPopover";
 import CreateCourse from "../DrawerContent/Course/CreateCourse";
 import CreateJointCourse from "../DrawerContent/JointCourse/CreateJointCourse";
 import { CourseIcon } from "../icons/Icons";
 import { COURSE_IMPORT_TRIGGER_MAP } from "../utils/maps/course/courseImportTriggerMap";
-import Button from "../components/Buttons/Button";
 function CourseLayout() {
   const darkMode = useSelector((state) => state.theme.darkMode);
   const navigate = useNavigate();
@@ -58,7 +58,7 @@ function CourseLayout() {
                   title="Create Course"
                   placement="right"
                   drawerChildren={CreateCourse}
-                  size="md"
+                  size="lg"
                 >
                   <Button className="text-capitalize">
                     <span>create course</span>
@@ -69,6 +69,7 @@ function CourseLayout() {
                   title="Create Joint Course"
                   placement="right"
                   drawerChildren={CreateJointCourse}
+                  size="lg"
                 >
                   <Button className="text-capitalize">
                     <span>Create Joint Course</span>

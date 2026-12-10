@@ -1,16 +1,12 @@
 import { useEffect, useState } from "react";
-import {
-  courseCodeSchema,
-  nameSchema,
-  numberSchema,
-  textareaSchema,
-} from "../../utils/validation";
+import Button from "../../components/Buttons/Button";
 import HorizontalDashedLine from "../../components/DashedLine/HorizonetalDashedLine";
 import CustomDropdown, { MultiSelectDropdown } from "../../components/Dropdowns/Dropdowns";
 import {
   NumberInput,
   TextInput,
 } from "../../components/FormComponents/InputComponents";
+import { RichTextEditor } from "../../components/FormComponents/RichTextEditor/RichTextEditor";
 import RectangleSkeleton from "../../components/SkeletonPageLoader/RectangularSkeleton";
 import { NotFoundError } from "../../components/errors/Error";
 import FormErrorBanner from "../../components/errors/FormErrorBanner";
@@ -24,8 +20,12 @@ import {
   hasNonEmptyValue,
   optionalValidateObject,
 } from "../../utils/functions";
-import { RichTextEditor } from "../../components/FormComponents/RichTextEditor/RichTextEditor";
-import Button from "../../components/Buttons/Button";
+import {
+  courseCodeSchema,
+  nameSchema,
+  numberSchema,
+  textareaSchema,
+} from "../../utils/validation";
 function UpdateJointCourse({ handleClose, drawerData }) {
   const { id: courseId } = drawerData;
   const {
@@ -84,7 +84,7 @@ function UpdateJointCourse({ handleClose, drawerData }) {
         course_code: courseDetails.data.course_code,
         course_title: courseDetails.data.course_title,
         credit: courseDetails.data.credit,
-        semester_id: courseDetails.data.semester_id,
+        semester_id: courseDetails.data.semester_id.id,
         description: courseDetails.data.description,
         type: courseDetails.data.types.map((type) => ({
           id: type.id,

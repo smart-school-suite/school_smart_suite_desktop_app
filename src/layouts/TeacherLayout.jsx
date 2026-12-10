@@ -2,12 +2,12 @@ import { motion } from "framer-motion";
 import { useMemo, useState } from "react";
 import { useSelector } from "react-redux";
 import { Outlet, useLocation, useNavigate } from "react-router-dom";
+import Button from "../components/Buttons/Button";
 import DrawerTrigger from "../components/drawer/DrawerTrigger";
 import JobPopOver from "../components/Popover/JobPopover";
 import CreateTeacher from "../DrawerContent/Teacher/CreateTeacher";
 import { TeacherIcon } from "../icons/Icons";
 import { TEACHER_IMPORT_TRIGGER_MAP } from "../utils/maps/teacher/teacherImportMap";
-import Button from "../components/Buttons/Button";
 export const sideBarData = [
   { title: "Teacher", path: "/teacher" },
   { title: "Teacher Course", path: "/teacher-course" },
@@ -31,9 +31,7 @@ function TeacherLayout() {
   return (
     <>
       <main className="main-container gap-2">
-        <div
-          className="page-head"
-        >
+        <div className="page-head">
           <div className="d-flex flex-row align-items-center justify-content-between">
             <div className="d-flex align-items-center gap-2">
               <div
@@ -58,6 +56,7 @@ function TeacherLayout() {
                   title="Create Teacher"
                   placement="right"
                   drawerChildren={CreateTeacher}
+                  size="lg"
                 >
                   <Button className="text-capitalize">
                     <span>create teacher</span>

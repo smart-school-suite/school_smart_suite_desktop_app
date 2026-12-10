@@ -2,7 +2,7 @@ import { motion } from "framer-motion";
 import { CalendarPlus, Check, CircleCheck, Dot, Layers, SearchX } from "lucide-react";
 import { useMemo, useRef, useState } from "react";
 import { useNavigate } from "react-router-dom";
-import { dateRangeValidationSchema } from "../../utils/validation";
+import Button from "../../components/Buttons/Button";
 import {
   CreationSummary,
   dateSpan,
@@ -28,7 +28,7 @@ import { useDebounce } from "../../hooks/common/useDebounce";
 import { useFormError } from "../../hooks/form/useFormError";
 import { useCreateSchoolSemester } from "../../hooks/schoolSemester/useCreateSchoolSemester";
 import { useGetSchoolSemesterCreationOptions } from "../../hooks/schoolSemester/useGetSchoolSemesterCreationOptions";
-import Button from "../../components/Buttons/Button";
+import { dateRangeValidationSchema } from "../../utils/validation";
 const STEPS = ["Level & semester", "Dates"];
 
 function SemesterChoice({ option, selected, recommended, onSelect }) {
@@ -332,9 +332,6 @@ function CreateSemester({ handleClose }) {
                       onChange={setQuery}
                     />
                   </div>
-                  <small className="text-iron-400 text-nowrap">
-                    {visibleYears.length} of {years.length}
-                  </small>
                 </div>
                 {visibleYears.length ? (
                   visibleYears.map((item) => (

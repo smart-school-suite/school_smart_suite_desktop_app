@@ -12,14 +12,7 @@ import { AnimatePresence, motion } from "framer-motion";
 import { Plus, Trash2, X } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { v4 as uuidv4 } from "uuid";
-import {
-  academicYearSchema,
-  addressSchema,
-  emailValidationSchema,
-  nameSchema,
-  phoneValidationSchema,
-  titleSchema,
-} from "../../utils/validation";
+import Button from "../../components/Buttons/Button";
 import HorizontalDashedLine from "../../components/DashedLine/HorizonetalDashedLine";
 import CustomDropdown from "../../components/Dropdowns/Dropdowns";
 import {
@@ -35,7 +28,14 @@ import { useGetQualifications } from "../../hooks/qualification/useGetQualificat
 import { useGetTeacherDetails } from "../../hooks/teacher/useGetTeacherDetails";
 import { useUpdateTeacher } from "../../hooks/teacher/useUpdateTeacher";
 import { isLastElement, parseServerError } from "../../utils/functions";
-import Button from "../../components/Buttons/Button";
+import {
+  academicYearSchema,
+  addressSchema,
+  emailValidationSchema,
+  nameSchema,
+  phoneValidationSchema,
+  titleSchema,
+} from "../../utils/validation";
 const qInstance = {
   qualification_id: "",
   field_of_study: "",
@@ -128,7 +128,7 @@ function UpdateTeacher({ drawerData, handleClose }) {
 
   if (isLoading) {
     return (
-      <div className="d-flex flex-column w-100 gap-3">
+      <div className="d-flex flex-column w-100 gap-3 px-2 pt-3">
         {[...Array(6)].map((_, index) => (
           <div className="d-flex flex-column gap-2 w-100" key={index}>
             <RectangleSkeleton width="25%" height="1dvh" />

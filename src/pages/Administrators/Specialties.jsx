@@ -1,5 +1,4 @@
 import { ArrowUpFromLine, CircleCheck, CircleOff, FilePen, ReceiptText, Trash, Trash2 } from "lucide-react";
-import HorizontalLine from "../../components/DashedLine/HorizontalLine";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { useSelector } from "react-redux";
 import CreateSpecialty from "../../DrawerContent/Specialty/CreateSpecialty";
@@ -19,6 +18,8 @@ import {
   setImportStatus,
   setStandardGroupValue,
 } from "../../Slices/administrator/specialtySlice";
+import Button from "../../components/Buttons/Button";
+import HorizontalLine from "../../components/DashedLine/HorizontalLine";
 import ActionButtonDropdown, {
   DropDownMenuItem,
   ModalButton,
@@ -39,7 +40,6 @@ import { SpecialtyIcon } from "../../icons/Icons";
 import { SPECIALTY_COLUMNS } from "../../utils/specialty/specialtyColumns";
 import { specialtyColDefs } from "../../utils/table/colDefs/specialty/specialtyColDefs";
 import { specialtyImportColDefs } from "../../utils/table/colDefs/specialty/specialtyImportColDefs";
-import Button from "../../components/Buttons/Button";
 function Specialties() {
   const { data: specialty, isLoading, error } = useGetSpecialties();
   const tableRef = useRef();
@@ -120,6 +120,7 @@ function Specialties() {
                 title="Create Specialty"
                 placement="right"
                 drawerChildren={CreateSpecialty}
+                size="lg"
               >
                 <Button className="text-capitalize">
                   <span>Create Specialty</span>
@@ -158,6 +159,7 @@ function Specialties() {
                   title="Create Specialty"
                   placement="right"
                   drawerChildren={CreateSpecialty}
+                  size="lg"
                 >
                   <Button className="text-capitalize">
                     <span>Create Specialty</span>
@@ -235,6 +237,7 @@ export function ActionComponent(props) {
     component: null,
     placement: "right",
     title: "",
+    size: "md",
     closeOnOutsideClick: true,
     showHeader: true,
   });
@@ -272,11 +275,13 @@ export function ActionComponent(props) {
       placement = "right",
       closeOnOutsideClick = true,
       showHeader = true,
+      size = "lg",
     } = options;
 
     setDrawerConfig({
       component: Component,
       title,
+      size,
       placement,
       closeOnOutsideClick,
       showHeader,
@@ -301,6 +306,7 @@ export function ActionComponent(props) {
               title: "Update Specialty",
               closeOnOutsideClick: true,
               showHeader: true,
+              size: "lg",
             })
           }
         >
@@ -321,6 +327,7 @@ export function ActionComponent(props) {
               title: "Specialty Details",
               closeOnOutsideClick: true,
               showHeader: true,
+              size: "md",
             })
           }
         >
@@ -401,6 +408,7 @@ export function ActionComponent(props) {
         title={drawerConfig.title}
         closeOnOutsideClick={drawerConfig.closeOnOutsideClick}
         showHeader={drawerConfig.showHeader}
+        size={drawerConfig.size}
       >
         {drawerConfig.component && (
           <drawerConfig.component
@@ -463,6 +471,7 @@ function DropdownItems({ selectedSpecialties, resetAll, onModalStateChange }) {
     component: null,
     placement: "right",
     title: "",
+    size: "md",
     closeOnOutsideClick: true,
     showHeader: true,
     drawerData: {},
@@ -577,6 +586,7 @@ function DropdownItems({ selectedSpecialties, resetAll, onModalStateChange }) {
         title={drawerConfig.title}
         closeOnOutsideClick={drawerConfig.closeOnOutsideClick}
         showHeader={drawerConfig.showHeader}
+        size={drawerConfig.size}
       >
         {drawerConfig.component && (
           <drawerConfig.component

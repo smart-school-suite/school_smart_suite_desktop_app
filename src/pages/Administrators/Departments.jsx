@@ -1,7 +1,8 @@
 import { ArrowUpFromLine, CircleCheck, CircleOff, FilePen, ReceiptText, Trash, Trash2 } from "lucide-react";
-import HorizontalLine from "../../components/DashedLine/HorizontalLine";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { useSelector } from "react-redux";
+import Button from "../../components/Buttons/Button";
+import HorizontalLine from "../../components/DashedLine/HorizontalLine";
 import ActionButtonDropdown, {
   DropDownMenuItem,
   ModalButton,
@@ -39,7 +40,6 @@ import {
 import { DEPARTMENT_COLUMNS } from "../../utils/department/departmentColumns";
 import { departmentColDefs } from "../../utils/table/colDefs/department/departmentColDefs";
 import { departmentImportColDefs } from "../../utils/table/colDefs/department/departmentImportColDefs";
-import Button from "../../components/Buttons/Button";
 function Departments() {
   const tableRef = useRef();
   const tableWrapperRef = useRef(null);
@@ -119,6 +119,7 @@ function Departments() {
                 title="Create Department"
                 placement="right"
                 drawerChildren={CreateDepartment}
+                size="lg"
               >
                 <Button className="text-capitalize">
                   <span>Create Department</span>
@@ -155,6 +156,7 @@ function Departments() {
                   title="Create Department"
                   placement="right"
                   drawerChildren={CreateDepartment}
+                  size="lg"
                 >
                   <Button className="text-capitalize">
                     <span>Create Department</span>
@@ -234,6 +236,7 @@ export function ActionComponent(props) {
     title: "",
     closeOnOutsideClick: true,
     showHeader: true,
+    size: "md",
   });
 
   // Modal handlers
@@ -269,6 +272,7 @@ export function ActionComponent(props) {
       placement = "right",
       closeOnOutsideClick = true,
       showHeader = true,
+      size =  "md",
     } = options;
 
     setDrawerConfig({
@@ -277,6 +281,7 @@ export function ActionComponent(props) {
       placement,
       closeOnOutsideClick,
       showHeader,
+      size
     });
     setShowDrawer(true);
   };
@@ -296,6 +301,7 @@ export function ActionComponent(props) {
               title: "Update Department",
               closeOnOutsideClick: true,
               showHeader: true,
+              size: "md",
             })
           }
         >
@@ -314,6 +320,7 @@ export function ActionComponent(props) {
               title: "Department Details",
               closeOnOutsideClick: true,
               showHeader: true,
+              size: "md",
             })
           }
         >
@@ -389,6 +396,7 @@ export function ActionComponent(props) {
         title={drawerConfig.title}
         closeOnOutsideClick={drawerConfig.closeOnOutsideClick}
         showHeader={drawerConfig.showHeader}
+        size={drawerConfig.size}
       >
         {drawerConfig.component && (
           <drawerConfig.component
@@ -455,6 +463,7 @@ function DropdownItems({ selectedDepartments, resetAll, onModalStateChange }) {
     closeOnOutsideClick: true,
     showHeader: true,
     drawerData: {},
+    size: "md",
   });
 
   useEffect(() => {
@@ -498,6 +507,7 @@ function DropdownItems({ selectedDepartments, resetAll, onModalStateChange }) {
       closeOnOutsideClick = true,
       showHeader = true,
       drawerData = {},
+      size = "md",
     } = options;
 
     setDrawerConfig({
@@ -507,6 +517,7 @@ function DropdownItems({ selectedDepartments, resetAll, onModalStateChange }) {
       closeOnOutsideClick,
       showHeader,
       drawerData,
+      size,
     });
     setShowDrawer(true);
   };
@@ -566,6 +577,7 @@ function DropdownItems({ selectedDepartments, resetAll, onModalStateChange }) {
         title={drawerConfig.title}
         closeOnOutsideClick={drawerConfig.closeOnOutsideClick}
         showHeader={drawerConfig.showHeader}
+        size={drawerConfig.size}
       >
         {drawerConfig.component && (
           <drawerConfig.component

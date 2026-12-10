@@ -1,10 +1,10 @@
 import { LayoutDashboard, Search } from "lucide-react";
 import { useSelector } from "react-redux";
-import NotificationBell from "../Notifications/NotificationBell";
-import { HEAD_ACTION, HEAD_ACTION_SIZE, headActionTone } from "./headAction";
-import { useGetSchoolBranchDetails } from "../../hooks/schoolBranch/useGetSchoolBranchDetail";
 import { useGetAuthSchoolAdmin } from "../../hooks/schoolAdmin/useGetAuthSchoolAdmin";
+import { useGetSchoolBranchDetails } from "../../hooks/schoolBranch/useGetSchoolBranchDetail";
+import NotificationBell from "../Notifications/NotificationBell";
 import ProfileAvatar, { getAvatarSources, getInitials } from "../Profile/ProfileAvatar";
+import { HEAD_ACTION, HEAD_ACTION_SIZE, headActionTone } from "./headAction";
 
 /**
  * Dashboard header: the app's page-head bar (flush with the sidebar) with
@@ -27,11 +27,6 @@ function Navbar() {
           <LayoutDashboard />
         </div>
         <span className="fw-semibold font-size-sm text-nowrap">Dashboard</span>
-        {branchLine && (
-          <span className="font-size-xs text-iron-500 text-truncate" title={branchLine}>
-            {branchLine}
-          </span>
-        )}
       </div>
 
       <div className="d-flex flex-row align-items-center gap-2">

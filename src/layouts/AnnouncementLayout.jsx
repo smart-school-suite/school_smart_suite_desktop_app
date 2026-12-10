@@ -2,13 +2,12 @@ import { motion } from "framer-motion";
 import { Megaphone } from "lucide-react";
 import { useSelector } from "react-redux";
 import { Outlet, useLocation, useNavigate } from "react-router-dom";
-import { ModalButton } from "../components/DataTableComponents/ActionComponent";
+import Button from "../components/Buttons/Button";
 import DrawerTrigger from "../components/drawer/DrawerTrigger";
 import JobPopOver from "../components/Popover/JobPopover";
 import CreateAnnouncementWizzard from "../DrawerContent/Announcement/CreateAnnouncement/CreateAnnouncementWizzard";
 import CreateAnnouncementCategory from "../DrawerContent/AnnouncementCategory/CreateAnnouncementCategory";
 import { useGetAnnouncementSummary } from "../hooks/announcement/useGetAnnouncementSummary";
-import Button from "../components/Buttons/Button";
 function AnnouncementLayout() {
   const darkMode = useSelector((state) => state.theme.darkMode);
   const { data: summary, isLoading } = useGetAnnouncementSummary();
@@ -70,12 +69,6 @@ function AnnouncementLayout() {
             </div>
             <div className="d-flex flex-row align-items-center gap-2">
               <JobPopOver category={"Hall"} />
-              <ModalButton
-              >
-                <Button variant="secondary" iconRight="tabler:arrow-down">
-                  Import
-                </Button>
-              </ModalButton>
               {onCategoryTab ? (
                 <DrawerTrigger
                   title="Create Announcement Category"

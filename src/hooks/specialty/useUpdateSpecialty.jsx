@@ -8,8 +8,6 @@ export const useUpdateSpecialty = (handleClose, specialtyId) => {
     mutationFn: ({ specialtyId, updateData }) =>
       updateSpecialty(specialtyId, updateData),
     onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: ["specialties"] });
-      queryClient.invalidateQueries({ queryKey: ["specialty", specialtyId] });
       if (handleClose) {
         toast.custom(
           <ToastSuccess
@@ -18,6 +16,8 @@ export const useUpdateSpecialty = (handleClose, specialtyId) => {
           />
         );
       }
+      queryClient.invalidateQueries({ queryKey: ["specialties"] });
+      queryClient.invalidateQueries({ queryKey: ["specialty", specialtyId] });
     },
   });
 };

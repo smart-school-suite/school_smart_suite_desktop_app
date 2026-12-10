@@ -5,16 +5,9 @@ import {
   ReceiptText,
   Trash,
   Trash2,
-  UserRoundCog
+  UserRoundCog,
 } from "lucide-react";
-import HorizontalLine from "../../components/DashedLine/HorizontalLine";
-import {
-  useCallback,
-  useEffect,
-  useMemo,
-  useRef,
-  useState,
-} from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import CreateJointCourse from "../../DrawerContent/JointCourse/CreateJointCourse";
 import JointCourseDetails from "../../DrawerContent/JointCourse/JointCourseDetails";
 import ManageJointCourseAssignment from "../../DrawerContent/JointCourse/ManageAssignment/ManageJointCourseAssignment";
@@ -25,6 +18,8 @@ import BulkDeactivateJointCourse from "../../ModalContent/JointCourse/BulkDeacti
 import BulkDeleteJointCourse from "../../ModalContent/JointCourse/BulkDeleteJointCourse";
 import DeactivateJointCourse from "../../ModalContent/JointCourse/DeactivateJointCourse";
 import DeleteJointCourse from "../../ModalContent/JointCourse/DeleteJointCourse";
+import Button from "../../components/Buttons/Button";
+import HorizontalLine from "../../components/DashedLine/HorizontalLine";
 import ActionButtonDropdown, {
   DropDownMenuItem,
   ModalButton,
@@ -41,7 +36,6 @@ import { Drawer } from "../../components/drawer/Drawer";
 import DrawerTrigger from "../../components/drawer/DrawerTrigger";
 import { useGetJointCourses } from "../../hooks/jointCourse/useGetJointCourse";
 import jointCourseColDefs from "../../utils/table/colDefs/course/jointCourseColDefs";
-import Button from "../../components/Buttons/Button";
 function JointCourse() {
   const tableWrapperRef = useRef(null);
   const { data: courses, isLoading, error } = useGetJointCourses();
@@ -104,6 +98,7 @@ function JointCourse() {
                   title="Create Joint Course"
                   placement="right"
                   drawerChildren={CreateJointCourse}
+                   size="lg"
                 >
                   <Button className="text-capitalize">
                     <span>Create Joint Course</span>
@@ -135,6 +130,7 @@ function JointCourse() {
                   title="Create Joint Course"
                   placement="right"
                   drawerChildren={CreateJointCourse}
+                   size="lg"
                 >
                   <Button className="text-capitalize">
                     <span>Create Joint Course</span>
@@ -248,6 +244,7 @@ export function ActionComponent(props) {
       placement = "right",
       closeOnOutsideClick = true,
       showHeader = true,
+      size = "md",
     } = options;
 
     setDrawerConfig({
@@ -256,6 +253,7 @@ export function ActionComponent(props) {
       placement,
       closeOnOutsideClick,
       showHeader,
+      size
     });
     setShowDrawer(true);
   };
@@ -276,6 +274,7 @@ export function ActionComponent(props) {
               title: "Update Joint Course",
               closeOnOutsideClick: true,
               showHeader: true,
+              size: "lg",
             })
           }
         >
@@ -316,6 +315,7 @@ export function ActionComponent(props) {
               title: "Manage Joint Course Assignment",
               closeOnOutsideClick: true,
               showHeader: true,
+              size: "lg",
             })
           }
         >
@@ -394,6 +394,7 @@ export function ActionComponent(props) {
         onClose={handleCloseDrawer}
         placement={drawerConfig.placement}
         title={drawerConfig.title}
+        size={drawerConfig.size}
         closeOnOutsideClick={drawerConfig.closeOnOutsideClick}
         showHeader={drawerConfig.showHeader}
       >

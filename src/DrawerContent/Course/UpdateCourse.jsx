@@ -1,10 +1,5 @@
 import { useEffect, useState } from "react";
-import {
-  courseCodeSchema,
-  numberSchema,
-  textareaSchema,
-  titleSchema
-} from "../../utils/validation";
+import Button from "../../components/Buttons/Button";
 import HorizontalDashedLine from "../../components/DashedLine/HorizonetalDashedLine";
 import CustomDropdown, {
   MultiSelectDropdown,
@@ -27,7 +22,12 @@ import {
   hasNonEmptyValue,
   optionalValidateObject,
 } from "../../utils/functions";
-import Button from "../../components/Buttons/Button";
+import {
+  courseCodeSchema,
+  numberSchema,
+  textareaSchema,
+  titleSchema
+} from "../../utils/validation";
 function UpdateCourse({ handleClose, drawerData }) {
   const { id: courseId } = drawerData;
   const {
@@ -122,6 +122,7 @@ function UpdateCourse({ handleClose, drawerData }) {
         updateData: {
           ...formData,
           semester_id: formData.semester_id.id,
+          specialty_id: formData.specialty_id.id,
           typeIds: formData.type.map((items) => ({
             type_id: items.id,
           })),

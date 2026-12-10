@@ -1,5 +1,15 @@
 import { AnimatePresence } from "framer-motion";
-import { ArrowUpFromLine, CircleCheck, CircleOff, FilePen, FileSliders, ListOrdered, ReceiptText, Trash, Trash2 } from "lucide-react";
+import {
+  ArrowUpFromLine,
+  CircleCheck,
+  CircleOff,
+  FilePen,
+  FileSliders,
+  ListOrdered,
+  ReceiptText,
+  Trash,
+  Trash2,
+} from "lucide-react";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { useDispatch, useSelector } from "react-redux";
 import Button from "../../components/Buttons/Button";
@@ -135,7 +145,7 @@ function Gradesconfiguration() {
               <TableToolbar
                 filters={filters}
                 tableRef={tableRef}
-                searchPlaceholder="Search Grade Scale"
+                searchPlaceholder="Search Grade Scale, exam type, score, title"
                 onReset={handleResetSelections}
               />
               <TableFilterLayout
@@ -188,8 +198,8 @@ function Gradesconfiguration() {
 export default Gradesconfiguration;
 
 function ActionComponent(props) {
-  const dispatch = useDispatch();
   const rowData = props.data;
+  const dispatch = useDispatch();
   const [showModal, setShowModal] = useState(false);
   const [showDrawer, setShowDrawer] = useState(false);
   const [modalConfig, setModalConfig] = useState({
@@ -239,6 +249,7 @@ function ActionComponent(props) {
       placement = "right",
       closeOnOutsideClick = true,
       showHeader = true,
+      size = "md",
     } = options;
 
     setDrawerConfig({
@@ -247,6 +258,7 @@ function ActionComponent(props) {
       placement,
       closeOnOutsideClick,
       showHeader,
+      size,
     });
     setShowDrawer(true);
   };
@@ -270,6 +282,7 @@ function ActionComponent(props) {
                 title: "Update Grade Scale",
                 closeOnOutsideClick: false,
                 showHeader: false,
+                size: "lg",
               });
             }}
           >
@@ -291,6 +304,7 @@ function ActionComponent(props) {
                 title: "Grade Scale Configuration",
                 closeOnOutsideClick: false,
                 showHeader: false,
+                size: "lg",
               });
             }}
           >
@@ -312,6 +326,7 @@ function ActionComponent(props) {
               title: "Grade Scale Details",
               closeOnOutsideClick: true,
               showHeader: true,
+              size: "md",
             })
           }
         >
@@ -332,6 +347,7 @@ function ActionComponent(props) {
               title: "Grade Scale",
               closeOnOutsideClick: true,
               showHeader: true,
+              size: "lg",
             })
           }
         >
@@ -351,7 +367,8 @@ function ActionComponent(props) {
             handleShowDrawer(CopyScaleWizzard, {
               title: "Copy Grade Scale",
               closeOnOutsideClick: true,
-              showHeader: true,
+              showHeader: false,
+              size: "lg",
             })
           }
         >
@@ -432,6 +449,7 @@ function ActionComponent(props) {
         title={drawerConfig.title}
         closeOnOutsideClick={drawerConfig.closeOnOutsideClick}
         showHeader={drawerConfig.showHeader}
+        size={drawerConfig.size}
       >
         {drawerConfig.component && (
           <drawerConfig.component
@@ -470,7 +488,7 @@ function ActionButtons({ selectedGradeScales, resetAll }) {
       >
         <CustomTooltip tooltipText={"Delete All Grade Scales"}>
           <span className="pointer-cursor">
-            <Trash  size={16} strokeWidth={1.5} />
+            <Trash size={16} strokeWidth={1.5} />
           </span>
         </CustomTooltip>
       </ModalButton>
@@ -497,6 +515,7 @@ function DropdownItems({ selectedGradeScales, resetAll, onModalStateChange }) {
     title: "",
     closeOnOutsideClick: true,
     showHeader: true,
+    size: "md",
     drawerData: {},
   });
 
@@ -541,6 +560,7 @@ function DropdownItems({ selectedGradeScales, resetAll, onModalStateChange }) {
       closeOnOutsideClick = true,
       showHeader = true,
       drawerData = {},
+      size = "md",
     } = options;
 
     setDrawerConfig({
@@ -550,6 +570,7 @@ function DropdownItems({ selectedGradeScales, resetAll, onModalStateChange }) {
       closeOnOutsideClick,
       showHeader,
       drawerData,
+      size,
     });
     setShowDrawer(true);
   };
@@ -612,6 +633,7 @@ function DropdownItems({ selectedGradeScales, resetAll, onModalStateChange }) {
             closeOnOutsideClick: true,
             showHeader: false,
             drawerData: { action: "bulkCopy" },
+            size: "lg",
           })
         }
       >
@@ -628,6 +650,7 @@ function DropdownItems({ selectedGradeScales, resetAll, onModalStateChange }) {
         title={drawerConfig.title}
         closeOnOutsideClick={drawerConfig.closeOnOutsideClick}
         showHeader={drawerConfig.showHeader}
+        size={drawerConfig.size}
       >
         {drawerConfig.component && (
           <drawerConfig.component

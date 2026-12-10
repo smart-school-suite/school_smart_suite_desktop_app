@@ -1,27 +1,27 @@
 import { LayerArrowUp, MessageSquareCode, RotateCcw } from "lucide-react";
-import HorizontalLine from "../../components/DashedLine/HorizontalLine";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import ApprovePromotion from "../../DrawerContent/PromotionRecord/ApprovePromotion";
 import ApproveRepeat from "../../DrawerContent/PromotionRecord/ApproveRepeat";
 import PromotionRecordLog from "../../DrawerContent/PromotionRecord/PromotionRecordLog";
 import BulkApprovePromotion from "../../ModalContent/PromotionRecord/BulkApprovePromotion";
 import BulkApproveRepeat from "../../ModalContent/PromotionRecord/BulkApproveRepeat";
+import HorizontalLine from "../../components/DashedLine/HorizontalLine";
 import ActionButtonDropdown, {
   DropDownMenuItem,
   ModalButton,
 } from "../../components/DataTableComponents/ActionComponent";
-import BulkActionsToast from "../../components/Toast/BulkActionsToast";
-import CustomTooltip from "../../components/Tooltips/Tooltip";
 import CustomModal from "../../components/Modals/Modal";
 import RectangleSkeleton from "../../components/SkeletonPageLoader/RectangularSkeleton";
+import { TableFilterLayout } from "../../components/TableFilters/TableFilterPanel";
+import TableToolbar from "../../components/TableFilters/TableToolbar";
+import { useTableFilters } from "../../components/TableFilters/useTableFilters";
 import Table from "../../components/Tables/Tables";
+import BulkActionsToast from "../../components/Toast/BulkActionsToast";
+import CustomTooltip from "../../components/Tooltips/Tooltip";
 import { Drawer } from "../../components/drawer/Drawer";
 import { NotFoundError } from "../../components/errors/Error";
 import { useGetPromotionRecords } from "../../hooks/promotionRecord/useGetPromotionRecords";
 import promotionRecordColDefs from "../../utils/table/colDefs/promotion/promotionRecordColDefs";
-import TableToolbar from "../../components/TableFilters/TableToolbar";
-import { TableFilterLayout } from "../../components/TableFilters/TableFilterPanel";
-import { useTableFilters } from "../../components/TableFilters/useTableFilters";
 function StudentPromotionRecord() {
   const { data: records, isLoading, error } = useGetPromotionRecords();
   const tableRef = useRef(null);
@@ -135,6 +135,7 @@ export function ActionComponent(props) {
     component: null,
     placement: "right",
     title: "",
+    size: "md",
     closeOnOutsideClick: true,
     showHeader: true,
   });
@@ -172,6 +173,7 @@ export function ActionComponent(props) {
       placement = "right",
       closeOnOutsideClick = true,
       showHeader = true,
+      size = "md",
     } = options;
 
     setDrawerConfig({
@@ -180,6 +182,7 @@ export function ActionComponent(props) {
       placement,
       closeOnOutsideClick,
       showHeader,
+       size,
     });
     setShowDrawer(true);
   };
@@ -201,6 +204,7 @@ export function ActionComponent(props) {
               title: "Promotion Record Log",
               closeOnOutsideClick: true,
               showHeader: true,
+              size: "md",
             })
           }
         >
@@ -222,6 +226,7 @@ export function ActionComponent(props) {
               title: "Approve And Review Student Promotion",
               closeOnOutsideClick: true,
               showHeader: true,
+              size: "md",
             })
           }
         >
@@ -244,6 +249,7 @@ export function ActionComponent(props) {
               title: "Approve And Review Student Repeat",
               closeOnOutsideClick: true,
               showHeader: true,
+              size: "md",
             })
           }
         >
@@ -264,6 +270,7 @@ export function ActionComponent(props) {
                       title: "Promotion Record Details",
                       closeOnOutsideClick: true,
                       showHeader: true,
+                      size: "md",
                     })
                   }
                 >
@@ -282,6 +289,7 @@ export function ActionComponent(props) {
         title={drawerConfig.title}
         closeOnOutsideClick={drawerConfig.closeOnOutsideClick}
         showHeader={drawerConfig.showHeader}
+        size={drawerConfig.size}
       >
         {drawerConfig.component && (
           <drawerConfig.component

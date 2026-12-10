@@ -6,7 +6,6 @@ import {
   Trash,
   Trash2
 } from "lucide-react";
-import HorizontalLine from "../../components/DashedLine/HorizontalLine";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import CreateHall from "../../DrawerContent/Hall/CreateHall";
 import HallDetails from "../../DrawerContent/Hall/HallDetail";
@@ -17,6 +16,8 @@ import BulkDeactivateHall from "../../ModalContent/Hall/BulkDeactivateHall";
 import BulkDeleteHall from "../../ModalContent/Hall/BulkDeleteHall";
 import DeactivateHall from "../../ModalContent/Hall/DeactivateHall";
 import DeleteHall from "../../ModalContent/Hall/DeleteHall";
+import Button from "../../components/Buttons/Button";
+import HorizontalLine from "../../components/DashedLine/HorizontalLine";
 import ActionButtonDropdown, {
   DropDownMenuItem,
   ModalButton,
@@ -33,7 +34,6 @@ import { Drawer } from "../../components/drawer/Drawer";
 import DrawerTrigger from "../../components/drawer/DrawerTrigger";
 import { useGetHalls } from "../../hooks/hall/useGetHalls";
 import { hallColDefs } from "../../utils/table/colDefs/hall/hallColDefs";
-import Button from "../../components/Buttons/Button";
 function Hall() {
   const { data: halls, isLoading, error } = useGetHalls();
   const tableRef = useRef();
@@ -94,6 +94,7 @@ function Hall() {
                   title="Create Hall"
                   placement="right"
                   drawerChildren={CreateHall}
+                  size="md"
                 >
                   <Button className="text-capitalize">
                     <span>Create Hall</span>
@@ -123,6 +124,7 @@ function Hall() {
                   title="Create Hall"
                   placement="right"
                   drawerChildren={CreateHall}
+                  size="md"
                 >
                   <Button className="text-capitalize">
                     <span>Create Hall</span>
@@ -199,6 +201,7 @@ export function ActionComponent(props) {
     component: null,
     placement: "right",
     title: "",
+    size: "md",
     closeOnOutsideClick: true,
     showHeader: true,
   });
@@ -236,6 +239,7 @@ export function ActionComponent(props) {
       placement = "right",
       closeOnOutsideClick = true,
       showHeader = true,
+      size = "md",
     } = options;
 
     setDrawerConfig({
@@ -244,6 +248,7 @@ export function ActionComponent(props) {
       placement,
       closeOnOutsideClick,
       showHeader,
+      size,
     });
     setShowDrawer(true);
   };
@@ -265,6 +270,7 @@ export function ActionComponent(props) {
               title: "Update Hall",
               closeOnOutsideClick: true,
               showHeader: true,
+              size: "md",
             })
           }
         >
@@ -285,6 +291,7 @@ export function ActionComponent(props) {
               title: "Update Hall",
               closeOnOutsideClick: true,
               showHeader: true,
+              size: "md",
             })
           }
         >
@@ -363,6 +370,7 @@ export function ActionComponent(props) {
         title={drawerConfig.title}
         closeOnOutsideClick={drawerConfig.closeOnOutsideClick}
         showHeader={drawerConfig.showHeader}
+        size={drawerConfig.size}
       >
         {drawerConfig.component && (
           <drawerConfig.component
@@ -429,6 +437,7 @@ function DropdownItems({ selectedHalls, resetAll, onModalStateChange }) {
     title: "",
     closeOnOutsideClick: true,
     showHeader: true,
+    size: "md",
     drawerData: {},
   });
 
@@ -473,6 +482,7 @@ function DropdownItems({ selectedHalls, resetAll, onModalStateChange }) {
       closeOnOutsideClick = true,
       showHeader = true,
       drawerData = {},
+      size = "md",
     } = options;
 
     setDrawerConfig({
@@ -482,6 +492,7 @@ function DropdownItems({ selectedHalls, resetAll, onModalStateChange }) {
       closeOnOutsideClick,
       showHeader,
       drawerData,
+      size,
     });
     setShowDrawer(true);
   };
@@ -541,6 +552,7 @@ function DropdownItems({ selectedHalls, resetAll, onModalStateChange }) {
         title={drawerConfig.title}
         closeOnOutsideClick={drawerConfig.closeOnOutsideClick}
         showHeader={drawerConfig.showHeader}
+        size={drawerConfig.size}
       >
         {drawerConfig.component && (
           <drawerConfig.component

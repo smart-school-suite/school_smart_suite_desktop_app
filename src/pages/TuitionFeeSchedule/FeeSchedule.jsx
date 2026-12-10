@@ -4,24 +4,23 @@ import {
   FilePen,
   Trash2
 } from "lucide-react";
+import { useMemo, useRef, useState } from "react";
 import HorizontalLine from "../../components/DashedLine/HorizontalLine";
-import Table from "../../components/Tables/Tables";
-import { useGetFeeSchedule } from "../../hooks/feeSchedule/useGetFeeSchedule";
-import { useState, useRef, useMemo } from "react";
+import ActionButtonDropdown, { DropDownMenuItem } from "../../components/DataTableComponents/ActionComponent";
+import { Drawer } from "../../components/drawer/Drawer";
+import { NotFoundError } from "../../components/errors/Error";
 import CustomModal from "../../components/Modals/Modal";
-import { DropDownMenuItem } from "../../components/DataTableComponents/ActionComponent";
-import ActionButtonDropdown from "../../components/DataTableComponents/ActionComponent";
-import DeleteFeeScheduleSlot from "../../ModalContent/FeeSchedule/DeleteFeeSchedule";
+import RectangleSkeleton from "../../components/SkeletonPageLoader/RectangularSkeleton";
+import { TableFilterLayout } from "../../components/TableFilters/TableFilterPanel";
+import TableToolbar from "../../components/TableFilters/TableToolbar";
+import { useTableFilters } from "../../components/TableFilters/useTableFilters";
+import Table from "../../components/Tables/Tables";
 import CreateFeeSchedule from "../../DrawerContent/FeeSchedule/CreateFeeSchedule";
 import UpdateFeeSchedule from "../../DrawerContent/FeeSchedule/UpdateFeeSchedule";
+import { useGetFeeSchedule } from "../../hooks/feeSchedule/useGetFeeSchedule";
+import DeleteFeeScheduleSlot from "../../ModalContent/FeeSchedule/DeleteFeeSchedule";
 import FeeScheduleSlots from "../../ModalContent/FeeSchedule/FeeScheduleSlots";
-import RectangleSkeleton from "../../components/SkeletonPageLoader/RectangularSkeleton";
 import { tuitionFeeScheduleColDefs } from "../../utils/table/colDefs/tuitionfee/tuitionFeeScheduleColDefs";
-import { NotFoundError } from "../../components/errors/Error";
-import { Drawer } from "../../components/drawer/Drawer";
-import TableToolbar from "../../components/TableFilters/TableToolbar";
-import { TableFilterLayout } from "../../components/TableFilters/TableFilterPanel";
-import { useTableFilters } from "../../components/TableFilters/useTableFilters";
 function FeeSchedule() {
   const { data: feeSchedule, isLoading, error } = useGetFeeSchedule();
   const tableRef = useRef();
@@ -97,6 +96,7 @@ export function ActionComponent(props) {
     title: "",
     closeOnOutsideClick: true,
     showHeader: true,
+    size: "md",
   });
 
   // Modal handlers
@@ -132,6 +132,7 @@ export function ActionComponent(props) {
       placement = "right",
       closeOnOutsideClick = true,
       showHeader = true,
+      size = "md"
     } = options;
 
     setDrawerConfig({
@@ -140,6 +141,7 @@ export function ActionComponent(props) {
       placement,
       closeOnOutsideClick,
       showHeader,
+      size
     });
     setShowDrawer(true);
   };
@@ -164,7 +166,7 @@ export function ActionComponent(props) {
             label="Configure Schedule"
             icon={<CalendarCog size={16} strokeWidth={1.5} />}
             onClick={() =>
-              handleShowDrawer(CreateFeeSchedule, { title: "Configure Payment Schedule" })
+              handleShowDrawer(CreateFeeSchedule, { title: "Configure Payment Schedule", size:"lg" })
             }
           />
         )}
@@ -189,6 +191,7 @@ export function ActionComponent(props) {
         title={drawerConfig.title}
         closeOnOutsideClick={drawerConfig.closeOnOutsideClick}
         showHeader={drawerConfig.showHeader}
+        size={drawerConfig.size}
       >
         {drawerConfig.component && (
           <drawerConfig.component

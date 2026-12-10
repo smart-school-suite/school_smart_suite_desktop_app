@@ -56,7 +56,7 @@ export function SettingsRow({ icon: Icon, label, value, emptyText, plain, onClic
 export function SettingsDivider({ inset = "0.5rem 0", tone: lineTone = "default" }) {
   const { darkMode } = useSettingsTone();
   const color = lineTone === "danger" ? "var(--red-100)" : darkMode ? "var(--iron-800)" : "var(--iron-200)";
-  return <HorizontalLine color={color} thickness={1} style={{ margin: inset }} />;
+  return <HorizontalLine color={color} thickness={0.4} style={{ margin: inset }} />;
 }
 
 /**

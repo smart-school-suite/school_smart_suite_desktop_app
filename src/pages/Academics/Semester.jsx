@@ -1,13 +1,5 @@
-import { Icon } from "@iconify/react";
 import { ArrowDown, FilePen, ReceiptText, Trash2 } from "lucide-react";
-import HorizontalLine from "../../components/DashedLine/HorizontalLine";
-import React, {
-  useCallback,
-  useEffect,
-  useMemo,
-  useRef,
-  useState,
-} from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { useSelector } from "react-redux";
 import CreateSemester from "../../DrawerContent/Semester/CreateSemester";
 import SemesterDetails from "../../DrawerContent/Semester/SemesterDetails";
@@ -15,6 +7,8 @@ import UpdateSemester from "../../DrawerContent/Semester/UpdateSemester";
 import BulkDeleteSemester from "../../ModalContent/Semesters/BulkDeleteSemester";
 import BulkUpdateSemester from "../../ModalContent/Semesters/BulkUpdateSemester";
 import DeleteSemester from "../../ModalContent/Semesters/DeleteSemester";
+import Button from "../../components/Buttons/Button";
+import HorizontalLine from "../../components/DashedLine/HorizontalLine";
 import ActionButtonDropdown, {
   DropDownMenuItem,
   ModalButton,
@@ -31,11 +25,10 @@ import CustomTooltip from "../../components/Tooltips/Tooltip";
 import { Drawer } from "../../components/drawer/Drawer";
 import DrawerTrigger from "../../components/drawer/DrawerTrigger";
 import { useGetSchoolSemesters } from "../../hooks/schoolSemester/useGetSchoolSemesters";
-import { DeleteIcon, UpdateIcon } from "../../icons/ActionIcons";
 import { SemesterIcon } from "../../icons/Icons";
 import { semesterColDefs } from "../../utils/table/colDefs/semester/semesterColDefs";
-import Button from "../../components/Buttons/Button";
 function Semester() {
+  const tableWrapperRef = useRef(null);
   const { data: schoolSemesters, isLoading, error } = useGetSchoolSemesters();
   const darkMode = useSelector((state) => state.theme.darkMode);
   const tableRef = useRef();
@@ -86,8 +79,7 @@ function Semester() {
             </div>
             <div className="d-flex flex-row align-items-center gap-2">
               <JobPopOver />
-              <ModalButton
-              >
+              <ModalButton>
                 <Button variant="secondary" iconRight={ArrowDown}>
                   Import
                 </Button>
@@ -96,7 +88,7 @@ function Semester() {
                 title="Create Semester"
                 placement="right"
                 drawerChildren={CreateSemester}
-                size="md"
+                size="lg"
               >
                 <Button className="text-capitalize">
                   <span>Create Semester</span>
@@ -134,7 +126,7 @@ function Semester() {
                   title="Create Semester"
                   placement="right"
                   drawerChildren={CreateSemester}
-                  size="md"
+                  size="lg"
                 >
                   <Button className="text-capitalize">
                     <span>Create Semester</span>
@@ -151,7 +143,10 @@ function Semester() {
                 onReset={handleResetSelections}
               />
 
-              <TableFilterLayout filters={filters}>
+              <TableFilterLayout
+                filters={filters}
+                tableWrapperRef={tableWrapperRef}
+              >
                 <Table
                   {...filters.gridProps}
                   colDefs={memoizedColDefs}
@@ -162,6 +157,8 @@ function Semester() {
                 />
                 {rowCount > 0 && (
                   <BulkActionsToast
+                    key="bulk-actions-toast"
+                    anchorRef={tableWrapperRef}
                     rowCount={rowCount}
                     label={`${
                       rowCount > 0 ? "Semester Selected" : "Semesters Selected"
@@ -194,31 +191,67 @@ export default Semester;
 function ActionComponent(props) {
   const rowData = props.data;
   const [showModal, setShowModal] = useState(false);
-  const [ModalComponent, setModalComponent] = useState(null);
-  const [modalSize, setModalSize] = useState("md");
   const [showDrawer, setShowDrawer] = useState(false);
-  const [DrawerComponent, setDrawerComponent] = useState(null);
-  const [drawerDetail, setDrawerDetail] = useState({
+  const [modalConfig, setModalConfig] = useState({
+    component: null,
+    size: "md",
+    closeOnOutsideClick: true,
+    closeOnEscape: true,
+  });
+  const [drawerConfig, setDrawerConfig] = useState({
+    component: null,
     placement: "right",
     title: "",
+    closeOnOutsideClick: true,
+    showHeader: true,
+    size: "md",
   });
+
+  // Modal handlers
   const handleCloseModal = () => {
     setShowModal(false);
-    setModalComponent(null);
+    setModalConfig((prev) => ({ ...prev, component: null }));
   };
-  const handleShowModal = (Component, size = "md") => {
-    setModalComponent(() => Component);
-    setModalSize(size);
+
+  const handleShowModal = (Component, options = {}) => {
+    const {
+      size = "md",
+      closeOnOutsideClick = true,
+      closeOnEscape = true,
+    } = options;
+
+    setModalConfig({
+      component: Component,
+      size,
+      closeOnOutsideClick,
+      closeOnEscape,
+    });
     setShowModal(true);
   };
-  const handleShowDrawer = (Component, title = "") => {
-    setDrawerDetail((prev) => ({ ...prev, title }));
-    setDrawerComponent(() => Component);
-    setShowDrawer(true);
-  };
+
   const handleCloseDrawer = () => {
     setShowDrawer(false);
-    setDrawerComponent(null);
+    setDrawerConfig((prev) => ({ ...prev, component: null }));
+  };
+
+  const handleShowDrawer = (Component, options = {}) => {
+    const {
+      title = "",
+      placement = "right",
+      closeOnOutsideClick = true,
+      showHeader = true,
+      size = "md",
+    } = options;
+
+    setDrawerConfig({
+      component: Component,
+      title,
+      placement,
+      closeOnOutsideClick,
+      showHeader,
+      size,
+    });
+    setShowDrawer(true);
   };
   return (
     <>
@@ -232,7 +265,14 @@ function ActionComponent(props) {
           className={
             "remove-button-styles w-100 dropdown-item-table p-0 rounded-2 pointer-cursor"
           }
-          onClick={() => handleShowDrawer(UpdateSemester, "Update Semester")}
+          onClick={() =>
+            handleShowDrawer(UpdateSemester, {
+              title: "Update Semester",
+              closeOnOutsideClick: true,
+              showHeader: true,
+              size: "lg",
+            })
+          }
         >
           <div>
             <div className="px-2 d-flex flex-row align-items-center w-100 font-size-sm  justify-content-between">
@@ -246,7 +286,14 @@ function ActionComponent(props) {
           className={
             "remove-button-styles w-100 dropdown-item-table p-0 rounded-2 pointer-cursor"
           }
-          onClick={() => handleShowDrawer(SemesterDetails, "Semester Details")}
+          onClick={() =>
+            handleShowDrawer(SemesterDetails, {
+              title: "Semester Details",
+              closeOnOutsideClick: true,
+              showHeader: true,
+              size: "md",
+            })
+          }
         >
           <div>
             <div className="px-2 d-flex flex-row align-items-center w-100 font-size-sm  justify-content-between">
@@ -260,7 +307,13 @@ function ActionComponent(props) {
           className={
             "remove-button-styles w-100 dropdown-item-table dropdown-item-danger p-0 rounded-2 pointer-cursor"
           }
-          onClick={() => handleShowModal(DeleteSemester, "md")}
+          onClick={() =>
+            handleShowModal(DeleteSemester, {
+              size: "md",
+              closeOnOutsideClick: true,
+              closeOnEscape: true,
+            })
+          }
         >
           <div>
             <div className="px-2 d-flex flex-row align-items-center w-100 font-size-sm  justify-content-between">
@@ -273,11 +326,14 @@ function ActionComponent(props) {
       <Drawer
         isOpen={showDrawer}
         onClose={handleCloseDrawer}
-        placement={drawerDetail?.placement}
-        title={drawerDetail?.title}
+        placement={drawerConfig.placement}
+        title={drawerConfig.title}
+        closeOnOutsideClick={drawerConfig.closeOnOutsideClick}
+        showHeader={drawerConfig.showHeader}
+        size={drawerConfig.size}
       >
-        {DrawerComponent && (
-          <DrawerComponent
+        {drawerConfig.component && (
+          <drawerConfig.component
             handleClose={handleCloseDrawer}
             drawerData={rowData}
           />
@@ -287,11 +343,16 @@ function ActionComponent(props) {
       <CustomModal
         show={showModal}
         handleClose={handleCloseModal}
-        size={modalSize}
+        size={modalConfig.size}
+        closeOnOutsideClick={modalConfig.closeOnOutsideClick}
+        closeOnEscape={modalConfig.closeOnEscape}
         centered
       >
-        {ModalComponent && (
-          <ModalComponent rowData={rowData} handleClose={handleCloseModal} />
+        {modalConfig.component && (
+          <modalConfig.component
+            rowData={rowData}
+            handleClose={handleCloseModal}
+          />
         )}
       </CustomModal>
     </>
@@ -301,14 +362,14 @@ function ActionButtons({ selectedSemesters, resetAll }) {
   return (
     <>
       <ModalButton
-        classname={"border-none transparent-bg w-100 p-0 dark-mode-text"}
+        classname={"border-none transparent-bg w-100 p-0"}
         action={{ modalContent: BulkDeleteSemester }}
         bulkData={selectedSemesters}
         resetAll={resetAll}
       >
         <CustomTooltip tooltipText={"Delete All"}>
           <span className="pointer-cursor">
-            <Icon icon="iconamoon:trash-thin" width="24" height="24" />
+            <Trash2 size={16} strokeWidth={1.5} />
           </span>
         </CustomTooltip>
       </ModalButton>
@@ -317,58 +378,154 @@ function ActionButtons({ selectedSemesters, resetAll }) {
 }
 function DropdownItems({ selectedSemesters, resetAll, onModalStateChange }) {
   const [showModal, setShowModal] = useState(false);
-  const [modalContent, setModalContent] = useState(null);
-  const [modalSize, setModalSize] = useState("lg");
+  const [showDrawer, setShowDrawer] = useState(false);
   const modalRef = useRef(null);
+
+  const [modalConfig, setModalConfig] = useState({
+    component: null,
+    size: "md",
+    closeOnOutsideClick: true,
+    closeOnEscape: true,
+    modalData: {},
+  });
+
+  const [drawerConfig, setDrawerConfig] = useState({
+    component: null,
+    placement: "right",
+    title: "",
+    closeOnOutsideClick: true,
+    showHeader: true,
+    drawerData: {},
+    size: "md",
+  });
+
   useEffect(() => {
-    onModalStateChange(showModal, modalRef);
+    if (typeof onModalStateChange === "function") {
+      onModalStateChange(showModal, modalRef);
+    }
   }, [showModal, onModalStateChange]);
 
   const handleCloseModal = () => {
     setShowModal(false);
-    setModalContent(null);
+    setModalConfig((prev) => ({ ...prev, component: null }));
   };
 
-  const handleShowModal = (ContentComponent, size = "lg") => {
-    setModalContent(
-      React.createElement(ContentComponent, {
-        handleClose: handleCloseModal,
-        resetAll,
-        bulkData: selectedSemesters,
-      }),
-    );
-    setModalSize(size);
+  const handleShowModal = (Component, options = {}) => {
+    const {
+      size = "md",
+      closeOnOutsideClick = true,
+      closeOnEscape = true,
+      modalData = {},
+    } = options;
+
+    setModalConfig({
+      component: Component,
+      size,
+      closeOnOutsideClick,
+      closeOnEscape,
+      modalData,
+    });
     setShowModal(true);
+  };
+
+  const handleCloseDrawer = () => {
+    setShowDrawer(false);
+    setDrawerConfig((prev) => ({ ...prev, component: null }));
+  };
+
+  const handleShowDrawer = (Component, options = {}) => {
+    const {
+      title = "",
+      placement = "right",
+      closeOnOutsideClick = true,
+      showHeader = true,
+      size = "md",
+      drawerData = {},
+    } = options;
+
+    setDrawerConfig({
+      component: Component,
+      title,
+      placement,
+      closeOnOutsideClick,
+      showHeader,
+      drawerData,
+    });
+    setShowDrawer(true);
   };
   return (
     <>
       <DropDownMenuItem
         className="remove-button-styles w-100 border-none transparent-bg p-0 rounded-2 pointer-cursor"
-        onClick={() => handleShowModal(BulkDeleteSemester, "md")}
+        onClick={() =>
+          handleShowModal(BulkDeleteSemester, {
+            size: "md",
+            closeOnOutsideClick: true,
+            closeOnEscape: true,
+          })
+        }
       >
-        <div className="py-2 px-1  rounded-1 d-flex flex-row justify-content-between dropdown-content-item dark-mode-text">
+        <div className="py-2 px-1 rounded-1 d-flex flex-row justify-content-between hover-text-primary-400 text-iron-700">
           <span className="font-size-sm">Delete All</span>
-          <DeleteIcon />
+          <Trash2 size={16} strokeWidth={1.5} />
         </div>
       </DropDownMenuItem>
       <HorizontalLine />
       <DropDownMenuItem
         className="remove-button-styles w-100 border-none transparent-bg p-0 rounded-2 pointer-cursor"
-        onClick={() => handleShowModal(BulkUpdateSemester, "lg")}
+        onClick={() =>
+          handleShowDrawer(BulkUpdateSemester, {
+            title: "Update Semesters",
+            closeOnOutsideClick: true,
+            showHeader: true,
+            size: "lg",
+          })
+        }
       >
-        <div className="py-2 px-1  rounded-1 d-flex flex-row justify-content-between dropdown-content-item dark-mode-text">
+        <div className="py-2 px-1 rounded-1 d-flex flex-row justify-content-between hover-text-primary-400 text-iron-700">
           <span className="font-size-sm">Update All</span>
-          <UpdateIcon />
+          <FilePen size={16} strokeWidth={1.5} />
         </div>
       </DropDownMenuItem>
+      <Drawer
+        isOpen={showDrawer}
+        onClose={handleCloseDrawer}
+        placement={drawerConfig.placement}
+        title={drawerConfig.title}
+        closeOnOutsideClick={drawerConfig.closeOnOutsideClick}
+        showHeader={drawerConfig.showHeader}
+        size={drawerConfig.size}
+      >
+        {drawerConfig.component && (
+          <drawerConfig.component
+            handleClose={handleCloseDrawer}
+            drawerData={{
+              selectedSemesters: selectedSemesters,
+              ...drawerConfig.drawerData,
+            }}
+          />
+        )}
+      </Drawer>
+
       <CustomModal
+        ref={modalRef}
         show={showModal}
         handleClose={handleCloseModal}
-        size={modalSize}
+        size={modalConfig.size}
+        closeOnOutsideClick={modalConfig.closeOnOutsideClick}
+        closeOnEscape={modalConfig.closeOnEscape}
         centered
-        ref={modalRef}
       >
-        {modalContent}
+        {modalConfig.component && (
+          <modalConfig.component
+            rowData={{
+              selectedSemesters: selectedSemesters,
+              ...modalConfig.modalData,
+            }}
+            resetAll={resetAll}
+            handleClose={handleCloseModal}
+          />
+        )}
       </CustomModal>
     </>
   );

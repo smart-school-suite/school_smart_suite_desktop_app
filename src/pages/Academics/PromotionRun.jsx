@@ -5,32 +5,32 @@ import {
   ReceiptText,
   RotateCcw
 } from "lucide-react";
-import HorizontalLine from "../../components/DashedLine/HorizontalLine";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import PromotionDetails from "../../DrawerContent/PromotionRun/PromotionDetails";
 import PromotionRunLog from "../../DrawerContent/PromotionRun/PromotionRunLog";
 import TriggerPromotionRun from "../../DrawerContent/PromotionRun/TriggerPromotionRun";
-import CancelPromotionRun from "../../ModalContent/PromotionRun/CancelPromotionRun";
-import RetryPromotionRun from "../../ModalContent/PromotionRun/RetryPromotionRun";
 import BulkCancelPromotionRuns from "../../ModalContent/PromotionRun/BulkCancelPromotionRuns";
 import BulkRetryPromotionRuns from "../../ModalContent/PromotionRun/BulkRetryPromotionRuns";
 import BulkTriggerPromotionRuns from "../../ModalContent/PromotionRun/BulkTriggerPromotionRuns";
+import CancelPromotionRun from "../../ModalContent/PromotionRun/CancelPromotionRun";
+import RetryPromotionRun from "../../ModalContent/PromotionRun/RetryPromotionRun";
+import HorizontalLine from "../../components/DashedLine/HorizontalLine";
 import ActionButtonDropdown, {
   DropDownMenuItem,
   ModalButton,
 } from "../../components/DataTableComponents/ActionComponent";
-import BulkActionsToast from "../../components/Toast/BulkActionsToast";
-import CustomTooltip from "../../components/Tooltips/Tooltip";
 import CustomModal from "../../components/Modals/Modal";
 import RectangleSkeleton from "../../components/SkeletonPageLoader/RectangularSkeleton";
+import { TableFilterLayout } from "../../components/TableFilters/TableFilterPanel";
+import TableToolbar from "../../components/TableFilters/TableToolbar";
+import { useTableFilters } from "../../components/TableFilters/useTableFilters";
 import Table from "../../components/Tables/Tables";
+import BulkActionsToast from "../../components/Toast/BulkActionsToast";
+import CustomTooltip from "../../components/Tooltips/Tooltip";
 import { Drawer } from "../../components/drawer/Drawer";
 import { NotFoundError } from "../../components/errors/Error";
 import { useGetPromotionRuns } from "../../hooks/promotionRun/useGetPromotionRuns";
 import promotionRunColDefs from "../../utils/table/colDefs/promotion/promotionRunColDefs";
-import TableToolbar from "../../components/TableFilters/TableToolbar";
-import { TableFilterLayout } from "../../components/TableFilters/TableFilterPanel";
-import { useTableFilters } from "../../components/TableFilters/useTableFilters";
 function PromotionRun() {
   const { data: promotionRuns, isLoading, error } = useGetPromotionRuns();
   const tableRef = useRef(null);
@@ -137,6 +137,7 @@ export function ActionComponent(props) {
     component: null,
     placement: "right",
     title: "",
+    size: "md",
     closeOnOutsideClick: true,
     showHeader: true,
   });
@@ -174,6 +175,7 @@ export function ActionComponent(props) {
       placement = "right",
       closeOnOutsideClick = true,
       showHeader = true,
+      size = "md",
     } = options;
 
     setDrawerConfig({
@@ -182,6 +184,7 @@ export function ActionComponent(props) {
       placement,
       closeOnOutsideClick,
       showHeader,
+      size,
     });
     setShowDrawer(true);
   };
@@ -203,6 +206,7 @@ export function ActionComponent(props) {
               title: "Promotion Run Details",
               closeOnOutsideClick: true,
               showHeader: true,
+              size: "md",
             })
           }
         >
@@ -223,6 +227,7 @@ export function ActionComponent(props) {
               title: "Promotion Run Log",
               closeOnOutsideClick: true,
               showHeader: true,
+              size: "md",
             })
           }
         >
@@ -244,6 +249,7 @@ export function ActionComponent(props) {
               title: "Trigger Promotion Run",
               closeOnOutsideClick: true,
               showHeader: true,
+              size: "md",
             })
           }
         >
@@ -307,6 +313,7 @@ export function ActionComponent(props) {
         title={drawerConfig.title}
         closeOnOutsideClick={drawerConfig.closeOnOutsideClick}
         showHeader={drawerConfig.showHeader}
+        size={drawerConfig.size}
       >
         {drawerConfig.component && (
           <drawerConfig.component

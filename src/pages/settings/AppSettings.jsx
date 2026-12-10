@@ -1,11 +1,11 @@
 import { ChevronRight, Info } from "lucide-react";
 import { useState } from "react";
 import { useSelector } from "react-redux";
-import { SettingsDivider } from "../../components/Settings/SettingsSection";
 import { Drawer } from "../../components/drawer/Drawer";
 import { NotFoundError } from "../../components/errors/Error";
 import Switch from "../../components/FormComponents/InputComponents/Switch";
 import CustomModal from "../../components/Modals/Modal";
+import { SettingsDivider } from "../../components/Settings/SettingsSection";
 import RectangleSkeleton from "../../components/SkeletonPageLoader/RectangularSkeleton";
 import { useGetSchoolBranchSetting } from "../../hooks/schoolBranchSetting/useGetSchoolBranchSetting";
 import { useUpdateSetting } from "../../hooks/schoolBranchSetting/useUpdateSetting";
@@ -219,7 +219,9 @@ function AppSettings() {
                         </div>
                       )}
                       {!isLastElement(index, ordered) && (
-                        <SettingsDivider inset="0.25rem 0" />
+                        <div className="pe-3 ps-2">
+                          <SettingsDivider inset="0.25rem 0" />
+                        </div>
                       )}
                     </div>
                   );

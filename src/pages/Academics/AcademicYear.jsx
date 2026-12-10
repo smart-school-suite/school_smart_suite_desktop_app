@@ -1,11 +1,12 @@
 import { ArrowDown, FilePen, ReceiptText, Trash2 } from "lucide-react";
-import HorizontalLine from "../../components/DashedLine/HorizontalLine";
 import { useCallback, useMemo, useRef, useState } from "react";
 import { useSelector } from "react-redux";
 import AcademicYearDetails from "../../DrawerContent/AcademicYear/AcademicYearDetails";
 import CreateAcademicYear from "../../DrawerContent/AcademicYear/CreateAcademicYear";
 import UpdateAcademicYear from "../../DrawerContent/AcademicYear/UpdateAcademicYear";
 import DeleteAcademicYear from "../../ModalContent/AcademicYear/DeleteAcademicYear";
+import Button from "../../components/Buttons/Button";
+import HorizontalLine from "../../components/DashedLine/HorizontalLine";
 import ActionButtonDropdown, {
   DropDownMenuItem,
   ModalButton,
@@ -22,7 +23,6 @@ import DrawerTrigger from "../../components/drawer/DrawerTrigger";
 import { useGetSchoolAcademicYears } from "../../hooks/academicYear/useGetSchoolAcademicYears";
 import { AcademicYearIcon } from "../../icons/Icons";
 import { academicYearColDefs } from "../../utils/table/colDefs/academicYear/academicYearColDefs";
-import Button from "../../components/Buttons/Button";
 function AcademicYear() {
   const {
     data: schoolAcademicYears,
@@ -80,8 +80,7 @@ function AcademicYear() {
             </div>
             <div className="d-flex flex-row align-items-center gap-2">
               <JobPopOver />
-              <ModalButton
-              >
+              <ModalButton>
                 <Button variant="secondary" iconRight={ArrowDown}>
                   Import
                 </Button>
@@ -128,7 +127,7 @@ function AcademicYear() {
                   title="Create Academic Year"
                   placement="right"
                   drawerChildren={CreateAcademicYear}
-                size="md"
+                  size="md"
                 >
                   <Button className="text-capitalize">
                     <span>Create Academic Year</span>
@@ -180,6 +179,7 @@ export function ActionComponent(props) {
     title: "",
     closeOnOutsideClick: true,
     showHeader: true,
+    size: "md",
   });
 
   // Modal handlers
@@ -215,6 +215,7 @@ export function ActionComponent(props) {
       placement = "right",
       closeOnOutsideClick = true,
       showHeader = true,
+      size = "md",
     } = options;
 
     setDrawerConfig({
@@ -223,6 +224,7 @@ export function ActionComponent(props) {
       placement,
       closeOnOutsideClick,
       showHeader,
+      size,
     });
     setShowDrawer(true);
   };
@@ -244,6 +246,7 @@ export function ActionComponent(props) {
               title: "Update Academic Year",
               closeOnOutsideClick: true,
               showHeader: true,
+              size: "lg",
             })
           }
         >
@@ -264,6 +267,7 @@ export function ActionComponent(props) {
               title: "Academic Year Details",
               closeOnOutsideClick: true,
               showHeader: true,
+              size: "md",
             })
           }
         >
@@ -300,6 +304,7 @@ export function ActionComponent(props) {
         onClose={handleCloseDrawer}
         placement={drawerConfig.placement}
         title={drawerConfig.title}
+        size={drawerConfig.size}
         closeOnOutsideClick={drawerConfig.closeOnOutsideClick}
         showHeader={drawerConfig.showHeader}
       >

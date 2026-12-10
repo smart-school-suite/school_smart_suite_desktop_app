@@ -1,12 +1,15 @@
-import { ArrowUpFromLine, CircleCheck, CircleOff, FilePen, ReceiptText, Trash, Trash2, UserRoundMinus, UserRoundPlus } from "lucide-react";
-import HorizontalLine from "../../components/DashedLine/HorizontalLine";
 import {
-  useCallback,
-  useEffect,
-  useMemo,
-  useRef,
-  useState,
-} from "react";
+  ArrowUpFromLine,
+  CircleCheck,
+  CircleOff,
+  FilePen,
+  ReceiptText,
+  Trash,
+  Trash2,
+  UserRoundMinus,
+  UserRoundPlus,
+} from "lucide-react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { useSelector } from "react-redux";
 import CreateSchoolAdmin from "../../DrawerContent/SchoolAdmin/CreateSchoolAdmin";
 import SchoolAdminDetails from "../../DrawerContent/SchoolAdmin/SchoolAdminDetails";
@@ -25,6 +28,8 @@ import {
   setImportStatus,
   setStandardGroupValue,
 } from "../../Slices/administrator/schoolAdminSlice";
+import Button from "../../components/Buttons/Button";
+import HorizontalLine from "../../components/DashedLine/HorizontalLine";
 import ActionButtonDropdown, {
   DropDownMenuItem,
   ModalButton,
@@ -45,7 +50,6 @@ import { useGetSchoolAdmins } from "../../hooks/schoolAdmin/useGetSchoolAdmins";
 import { SchoolAdminIcon } from "../../icons/Icons";
 import { SCHOOL_ADMIN_COLUMNS } from "../../utils/administrator/schoolAdminColumns";
 import { schoolAdminColDefs } from "../../utils/table/colDefs/schoolAdmin/schoolAdminColDefs";
-import Button from "../../components/Buttons/Button";
 function SchoolAdmins() {
   const tableRef = useRef();
   const tableWrapperRef = useRef(null);
@@ -135,6 +139,7 @@ function SchoolAdmins() {
                     title="Create Admin"
                     placement="right"
                     drawerChildren={CreateSchoolAdmin}
+                    size="md"
                   >
                     <Button className="text-capitalize">
                       <span>Create Admin</span>
@@ -233,6 +238,7 @@ function DropdownItems({ selectedAdmins, resetAll, onModalStateChange }) {
     closeOnOutsideClick: true,
     showHeader: true,
     drawerData: {},
+    size: "md",
   });
 
   useEffect(() => {
@@ -276,6 +282,7 @@ function DropdownItems({ selectedAdmins, resetAll, onModalStateChange }) {
       closeOnOutsideClick = true,
       showHeader = true,
       drawerData = {},
+      size = "md",
     } = options;
 
     setDrawerConfig({
@@ -285,6 +292,7 @@ function DropdownItems({ selectedAdmins, resetAll, onModalStateChange }) {
       closeOnOutsideClick,
       showHeader,
       drawerData,
+      size,
     });
     setShowDrawer(true);
   };
@@ -345,6 +353,7 @@ function DropdownItems({ selectedAdmins, resetAll, onModalStateChange }) {
         title={drawerConfig.title}
         closeOnOutsideClick={drawerConfig.closeOnOutsideClick}
         showHeader={drawerConfig.showHeader}
+        size={drawerConfig.size}
       >
         {drawerConfig.component && (
           <drawerConfig.component
@@ -430,6 +439,7 @@ function ActionComponent(props) {
       placement = "right",
       closeOnOutsideClick = true,
       showHeader = true,
+      size = "md"
     } = options;
 
     setDrawerConfig({
@@ -438,6 +448,7 @@ function ActionComponent(props) {
       placement,
       closeOnOutsideClick,
       showHeader,
+      size
     });
     setShowDrawer(true);
   };
@@ -459,6 +470,7 @@ function ActionComponent(props) {
               title: "Update School Admin",
               closeOnOutsideClick: true,
               showHeader: true,
+              size: "md",
             })
           }
         >
@@ -479,6 +491,7 @@ function ActionComponent(props) {
               title: "School Admin Details",
               closeOnOutsideClick: true,
               showHeader: true,
+              size: "md",
             })
           }
         >
@@ -586,6 +599,7 @@ function ActionComponent(props) {
         title={drawerConfig.title}
         closeOnOutsideClick={drawerConfig.closeOnOutsideClick}
         showHeader={drawerConfig.showHeader}
+        size={drawerConfig.size}
       >
         {drawerConfig.component && (
           <drawerConfig.component

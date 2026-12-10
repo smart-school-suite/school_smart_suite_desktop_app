@@ -1,14 +1,10 @@
-import { Outlet } from "react-router-dom";
-import { ActivationCodeIcon } from "../icons/Icons";
-import { useSelector } from "react-redux";
 import { motion } from "framer-motion";
-import JobPopOver from "../components/Popover/JobPopover";
-import { ModalButton } from "../components/DataTableComponents/ActionComponent";
-import { useNavigate } from "react-router-dom";
-import DrawerTrigger from "../components/drawer/DrawerTrigger";
-import PurchaseActivationCode from "../ModalContent/ActivationCode/PurchaseActivationCode";
-import ActivationCodePurchaseWizzard from "../DrawerContent/ActivationCode/ActivationCodePurchaseWizzard";
+import { useSelector } from "react-redux";
+import { Outlet, useNavigate } from "react-router-dom";
 import Button from "../components/Buttons/Button";
+import DrawerTrigger from "../components/drawer/DrawerTrigger";
+import ActivationCodePurchaseWizzard from "../DrawerContent/ActivationCode/ActivationCodePurchaseWizzard";
+import { ActivationCodeIcon } from "../icons/Icons";
 function ActivationCodeLayout() {
   const darkMode = useSelector((state) => state.theme.darkMode);
   const navigate = useNavigate();
@@ -58,13 +54,6 @@ function ActivationCodeLayout() {
               </span>
             </div>
             <div className="d-flex flex-row align-items-center gap-2">
-              <JobPopOver category={"Activation Code"} />
-              <ModalButton
-              >
-                <Button variant="secondary" iconRight="tabler:arrow-down">
-                  Import
-                </Button>
-              </ModalButton>
               <DrawerTrigger
                 title="Purchase Activation Code"
                 placement="right"

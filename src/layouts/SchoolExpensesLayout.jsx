@@ -1,13 +1,11 @@
-import { Outlet, useLocation, useNavigate } from "react-router-dom";
-import { MoneyIcon } from "../icons/Icons";
-import { useSelector } from "react-redux";
 import { motion } from "framer-motion";
-import JobPopOver from "../components/Popover/JobPopover";
-import { ModalButton } from "../components/DataTableComponents/ActionComponent";
-import DrawerTrigger from "../components/drawer/DrawerTrigger";
-import CreateSchoolExpense from "../DrawerContent/SchoolExpenses/CreateSchoolExpense";
-import CreateExpenseCategory from "../DrawerContent/ExpenseCategory/CreateExpenseCategory";
+import { useSelector } from "react-redux";
+import { Outlet, useLocation, useNavigate } from "react-router-dom";
 import Button from "../components/Buttons/Button";
+import DrawerTrigger from "../components/drawer/DrawerTrigger";
+import CreateExpenseCategory from "../DrawerContent/ExpenseCategory/CreateExpenseCategory";
+import CreateSchoolExpense from "../DrawerContent/SchoolExpenses/CreateSchoolExpense";
+import { MoneyIcon } from "../icons/Icons";
 const CATEGORY_PATH = "/school-expense-category";
 function SchoolExpensesLayout() {
   const darkMode = useSelector((state) => state.theme.darkMode);
@@ -50,13 +48,6 @@ function SchoolExpensesLayout() {
               </span>
             </div>
             <div className="d-flex flex-row align-items-center gap-2">
-              <JobPopOver category={"Hall"} />
-              <ModalButton
-              >
-                <Button variant="secondary" iconRight="tabler:arrow-down">
-                  Import
-                </Button>
-              </ModalButton>
               <DrawerTrigger
                 key={onCategories ? "category" : "expense"}
                 title={onCategories ? "Create Expense Category" : "Create School Expense"}

@@ -1,8 +1,9 @@
 import { Icon } from "@iconify/react";
 import { FilePen, FileSliders, ReceiptText, Trash2 } from "lucide-react";
-import HorizontalLine from "../../components/DashedLine/HorizontalLine";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { useDispatch, useSelector } from "react-redux";
+import Button from "../../components/Buttons/Button";
+import HorizontalLine from "../../components/DashedLine/HorizontalLine";
 import ActionButtonDropdown, {
   DropDownMenuItem,
   ModalButton,
@@ -12,6 +13,9 @@ import { NotFoundError } from "../../components/errors/Error";
 import CustomModal from "../../components/Modals/Modal";
 import JobPopOver from "../../components/Popover/JobPopover";
 import RectangleSkeleton from "../../components/SkeletonPageLoader/RectangularSkeleton";
+import { TableFilterLayout } from "../../components/TableFilters/TableFilterPanel";
+import TableToolbar from "../../components/TableFilters/TableToolbar";
+import { useTableFilters } from "../../components/TableFilters/useTableFilters";
 import Table from "../../components/Tables/Tables";
 import BulkActionsToast from "../../components/Toast/BulkActionsToast";
 import CustomTooltip from "../../components/Tooltips/Tooltip";
@@ -20,13 +24,9 @@ import ResitExamDetails from "../../DrawerContent/ResitExam/ResitExamDetails";
 import UpdateResitExam from "../../DrawerContent/ResitExam/UpdateResitExam";
 import { useGetAllResitExams } from "../../hooks/resitExam/useGetResitExams";
 import { CreateIcon, DeleteIcon } from "../../icons/ActionIcons";
-import { ExamIcon, GradeIcon } from "../../icons/Icons";
+import { ExamIcon } from "../../icons/Icons";
 import DeleteResitExam from "../../ModalContent/ResitExam/DeleteResitExam";
 import { resitExamColDefs } from "../../utils/table/colDefs/resit/resitExamColDefs";
-import TableToolbar from "../../components/TableFilters/TableToolbar";
-import { TableFilterLayout } from "../../components/TableFilters/TableFilterPanel";
-import { useTableFilters } from "../../components/TableFilters/useTableFilters";
-import Button from "../../components/Buttons/Button";
 function ResitExam() {
   const { data: resitExams, isLoading, error } = useGetAllResitExams();
   const darkMode = useSelector((state) => state.theme.darkMode);
@@ -181,6 +181,7 @@ export function ActionComponent(props) {
     title: "",
     closeOnOutsideClick: true,
     showHeader: true,
+    size: "md",
   });
 
   // Modal handlers
@@ -216,6 +217,7 @@ export function ActionComponent(props) {
       placement = "right",
       closeOnOutsideClick = true,
       showHeader = true,
+      size = "md",
     } = options;
 
     setDrawerConfig({
@@ -224,6 +226,7 @@ export function ActionComponent(props) {
       placement,
       closeOnOutsideClick,
       showHeader,
+      size,
     });
     setShowDrawer(true);
   };
@@ -245,6 +248,7 @@ export function ActionComponent(props) {
               title: "Update Resit Exam",
               closeOnOutsideClick: false,
               showHeader: true,
+              size: "md",
             })
           }
         >
@@ -265,6 +269,7 @@ export function ActionComponent(props) {
               title: "Resit Exam Details",
               closeOnOutsideClick: true,
               showHeader: true,
+              size: "md",
             })
           }
         >
@@ -285,6 +290,7 @@ export function ActionComponent(props) {
               title: "Configure Resit Exam Grade Scale",
               closeOnOutsideClick: false,
               showHeader: false,
+              size: "lg",
             })
           }
         >
@@ -323,6 +329,7 @@ export function ActionComponent(props) {
         title={drawerConfig.title}
         closeOnOutsideClick={drawerConfig.closeOnOutsideClick}
         showHeader={drawerConfig.showHeader}
+        size={drawerConfig.size}
       >
         {drawerConfig.component && (
           <drawerConfig.component
@@ -388,6 +395,7 @@ function DropdownItems({ selectedExams, resetAll, onModalStateChange }) {
     closeOnOutsideClick: true,
     showHeader: true,
     drawerData: {},
+    size: "md",
   });
 
   useEffect(() => {
@@ -431,6 +439,7 @@ function DropdownItems({ selectedExams, resetAll, onModalStateChange }) {
       closeOnOutsideClick = true,
       showHeader = true,
       drawerData = {},
+      size = "md",
     } = options;
 
     setDrawerConfig({
@@ -440,6 +449,7 @@ function DropdownItems({ selectedExams, resetAll, onModalStateChange }) {
       closeOnOutsideClick,
       showHeader,
       drawerData,
+      size,
     });
     setShowDrawer(true);
   };
@@ -483,6 +493,7 @@ function DropdownItems({ selectedExams, resetAll, onModalStateChange }) {
         title={drawerConfig.title}
         closeOnOutsideClick={drawerConfig.closeOnOutsideClick}
         showHeader={drawerConfig.showHeader}
+        size={drawerConfig.size}
       >
         {drawerConfig.component && (
           <drawerConfig.component
