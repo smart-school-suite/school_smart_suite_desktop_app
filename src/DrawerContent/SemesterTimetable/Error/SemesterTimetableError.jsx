@@ -194,7 +194,10 @@ export function TimetableResolution({ version, query, apply, onOpenVersion, hand
       {view === "review" && (
         <motion.div key="review" style={viewStyle} {...fade}>
           <div className="drawer-content font-size-sm">
-            <SummaryHeader insight={insight} problemCount={problems.length} isFetching={isFetching} />
+            {/* Validation (setup) problems are only listed, each with where to fix it. */}
+            {!(setupProblems.length > 0 && problems.length === 0) && (
+              <SummaryHeader insight={insight} problemCount={problems.length} isFetching={isFetching} />
+            )}
             {setupProblems.length > 0 && (
               <SetupProblems problems={setupProblems} onNavigate={handleClose} />
             )}

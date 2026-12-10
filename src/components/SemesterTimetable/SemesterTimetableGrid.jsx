@@ -133,15 +133,13 @@ function GenerationFailed({ version }) {
   const actions = (
     <div className="d-flex flex-row align-items-center gap-2">
       <GenerateButton label="Try Again" variant="outline" />
-      {(engineProblemCount > 0 || setupProblems.length === 0) && (
-        <DrawerTrigger
-          title={"Problems & solutions"}
-          size="lg"
-          drawerChildren={SemesterTimetableError}
-        >
-          <Button>View and Fix Errors</Button>
-        </DrawerTrigger>
-      )}
+      <DrawerTrigger
+        title={setupProblems.length > 0 && engineProblemCount === 0 ? "Problems" : "Problems & solutions"}
+        size="lg"
+        drawerChildren={SemesterTimetableError}
+      >
+        <Button>View and Fix Errors</Button>
+      </DrawerTrigger>
     </div>
   );
 
