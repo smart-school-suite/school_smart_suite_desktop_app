@@ -373,7 +373,7 @@ function SummaryHeader({ insight, problemCount, isFetching }) {
 /* Setup problems (version status "failed")                            */
 /* ------------------------------------------------------------------ */
 
-function SetupProblems({ problems, onNavigate }) {
+export function SetupProblems({ problems, onNavigate }) {
   const navigate = useNavigate();
   return (
     <div className="d-flex flex-column gap-2 px-3 py-2">
