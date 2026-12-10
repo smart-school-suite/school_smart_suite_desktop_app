@@ -16,6 +16,7 @@ import FormErrorBanner from "../../../components/errors/FormErrorBanner";
 import { useFormError } from "../../../hooks/form/useFormError";
 import Button, { CloseButton } from "../../../components/Buttons/Button";
 import { MODAL_SIZE } from "@/constants/ui";
+import { parseLabelColor } from "@/utils/announcement/labelColor";
 function AnnouncementReview({
   handleClose,
   currentStep,
@@ -178,12 +179,8 @@ function AnnouncementReview({
                 <div
                   className="d-flex flex-row align-items-center px-2 rounded-pill "
                   style={{
-                    background: content?.label?.value?.color
-                      ? JSON?.parse(content?.label?.value?.color).color_light
-                      : "",
-                    color: content?.label?.value?.color
-                      ? JSON?.parse(content?.label?.value?.color).color_thick
-                      : "",
+                    background: parseLabelColor(content?.label?.value?.color).color_light ?? "",
+                    color: parseLabelColor(content?.label?.value?.color).color_thick ?? "",
                   }}
                 >
                   <span>{content?.label?.value?.name}</span>
