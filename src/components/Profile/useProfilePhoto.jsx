@@ -7,6 +7,7 @@ import ToastDanger from "../Toast/ToastDanger";
 import { useFormError } from "../../hooks/form/useFormError";
 import PhotoCropper from "./PhotoCropper";
 import { PHOTO_KIND } from "./photoKinds";
+import { MODAL_SIZE } from "@/constants/ui";
 
 export const PHOTO_TYPES = ["image/jpeg", "image/png", "image/webp"];
 export const PHOTO_MAX_BYTES = 10 * 1024 * 1024;
@@ -242,7 +243,7 @@ export function usePhotoManager({ kind, sources = [], name, inline = false }) {
           <CustomModal show={dialog === "remove"} handleClose={close} centered>
             <RemoveDialog kind={kind} onCancel={close} onRemoved={close} />
           </CustomModal>
-          <CustomModal show={dialog === "view"} handleClose={close} size="lg" centered>
+          <CustomModal show={dialog === "view"} handleClose={close} size={MODAL_SIZE.LG} centered>
             {photoUrl && <ViewDialog kind={kind} sources={photoSources} name={name} onClose={close} />}
           </CustomModal>
         </>

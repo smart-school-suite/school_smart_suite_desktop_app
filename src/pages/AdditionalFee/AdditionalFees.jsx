@@ -32,6 +32,7 @@ import AdditionalFeeDetail from "../../ModalContent/AdditionalFees/AdditionalFee
 import BulkDeleteAdditionalFee from "../../ModalContent/AdditionalFees/BulkDeleteAdditionalFee";
 import DeleteAdditionalFees from "../../ModalContent/AdditionalFees/DeleteAdditionalFees";
 import { additionalFeeColDefs } from "../../utils/table/colDefs/finance/additionalFeeColDefs";
+import { MODAL_SIZE } from "@/constants/ui";
 function AdditionalFees() {
   const { data: additionalFee, isLoading, error } = useGetAdditionalFees();
   const tableRef = useRef();
@@ -139,7 +140,7 @@ function ActionComponent(props) {
   const [showDrawer, setShowDrawer] = useState(false);
   const [modalConfig, setModalConfig] = useState({
     component: null,
-    size: "md",
+    size: MODAL_SIZE.MD,
     closeOnOutsideClick: true,
     closeOnEscape: true,
   });
@@ -159,7 +160,7 @@ function ActionComponent(props) {
 
   const handleShowModal = (Component, options = {}) => {
     const {
-      size = "md",
+      size = MODAL_SIZE.MD,
       closeOnOutsideClick = true,
       closeOnEscape = true,
     } = options;
@@ -263,7 +264,7 @@ function ActionComponent(props) {
           }
           onClick={() =>
             handleShowModal(DeleteAdditionalFees, {
-              size: "md",
+              size: MODAL_SIZE.MD,
               closeOnOutsideClick: true,
               closeOnEscape: true,
             })
@@ -340,7 +341,7 @@ function DropdownItems({
 
   const [modalConfig, setModalConfig] = useState({
     component: null,
-    size: "lg",
+    size: MODAL_SIZE.LG,
     data: null,
     closeOnOutsideClick: true,
     closeOnEscape: true,
@@ -370,7 +371,7 @@ function DropdownItems({
     const configOptions =
       typeof options === "string" ? { size: options } : options;
     const {
-      size = "lg",
+      size = MODAL_SIZE.LG,
       data = null,
       closeOnOutsideClick = true,
       closeOnEscape = true,
@@ -448,7 +449,7 @@ function DropdownItems({
         className="remove-button-styles w-100 border-none transparent-bg p-0 rounded-2 pointer-cursor"
         onClick={() =>
           handleShowModal(BulkDeleteAdditionalFee, {
-            size: "md",
+            size: MODAL_SIZE.MD,
             closeOnOutsideClick: true,
             closeOnEscape: true,
           })

@@ -33,6 +33,7 @@ import { GRADE_SCALE_ERROR_MAP } from "../../../utils/maps/gradeScale/gradeScale
 import FormErrorBanner from "../../../components/errors/FormErrorBanner";
 import { useFormError } from "../../../hooks/form/useFormError";
 import Button, { CloseButton } from "../../../components/Buttons/Button";
+import { MODAL_SIZE } from "@/constants/ui";
 function GradeList({
   handleClose,
   nextStep,
@@ -156,7 +157,7 @@ function GradeList({
               modalContent: DiscardWarning,
               drawerData: { ...moduleState.configContext.category.drawerData },
             }}
-            size={"md"}
+            size={MODAL_SIZE.MD}
             rowData={{ handleCloseDrawer: handleClose }}
             closeOnOutsideClick={false}
             closeOnEscape={false}
@@ -313,7 +314,7 @@ function GradeList({
               {moduleState.isDirty ? (
                 <ModalButton
                   action={{ modalContent: DiscardWarning }}
-                  size={"md"}
+                  size={MODAL_SIZE.MD}
                   rowData={{
                     handleCloseDrawer: handleClose,
                     drawerData: {

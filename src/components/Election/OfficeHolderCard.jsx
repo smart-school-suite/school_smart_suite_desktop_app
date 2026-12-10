@@ -13,6 +13,7 @@ import { ModalButton } from "../DataTableComponents/ActionComponent";
 import DrawerTrigger from "../drawer/DrawerTrigger";
 import ParticipantIdentity from "./ParticipantIdentity";
 import Button from "../Buttons/Button";
+import { MODAL_SIZE } from "@/constants/ui";
 const tenureProgress = (holder) => {
   if (!holder?.started_at || !holder?.expected_end_at) return 0;
   const start = parseISO(holder.started_at);
@@ -71,7 +72,7 @@ export default function OfficeHolderCard({ holder, readOnly = false }) {
       <div className="teacher-card__footer">
         <div className="teacher-card__divider" />
         <div className="d-flex flex-row align-items-center gap-2">
-          <ModalButton action={{ modalContent: ParticipantHistoryDialog }} rowData={historyData} size="md" classname="flex-grow-1">
+          <ModalButton action={{ modalContent: ParticipantHistoryDialog }} rowData={historyData} size={MODAL_SIZE.MD} classname="flex-grow-1">
             <Button variant="secondary" size="sm" shape="pill" block icon={History}>
               History
             </Button>

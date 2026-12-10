@@ -22,6 +22,7 @@ import TableToolbar from "../../components/TableFilters/TableToolbar";
 import { TableFilterLayout } from "../../components/TableFilters/TableFilterPanel";
 import { useTableFilters } from "../../components/TableFilters/useTableFilters";
 import BulkActionsToast from "../../components/Toast/BulkActionsToast";
+import { MODAL_SIZE } from "@/constants/ui";
 function StudentResit() {
   const { data: studentResits, isLoading, error } = useGetStudentResits();
   const darkMode = useSelector((state) => state.theme.darkMode);
@@ -158,7 +159,7 @@ export function ActionComponent(props) {
   const [showDrawer, setShowDrawer] = useState(false);
   const [modalConfig, setModalConfig] = useState({
     component: null,
-    size: "md",
+    size: MODAL_SIZE.MD,
     closeOnOutsideClick: true,
     closeOnEscape: true,
   });
@@ -178,7 +179,7 @@ export function ActionComponent(props) {
 
   const handleShowModal = (Component, options = {}) => {
     const {
-      size = "md",
+      size = MODAL_SIZE.MD,
       closeOnOutsideClick = true,
       closeOnEscape = true,
     } = options;
@@ -248,7 +249,7 @@ export function ActionComponent(props) {
           }
           onClick={() =>
             handleShowModal(DeleteStudentResit, {
-              size: "md",
+              size: MODAL_SIZE.MD,
               closeOnOutsideClick: true,
               closeOnEscape: true,
             })

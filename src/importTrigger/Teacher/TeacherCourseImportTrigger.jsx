@@ -11,13 +11,14 @@ import {
 import { teacherCourseImportColDefs } from "../../utils/table/colDefs/teachers/teacherCourseImportColDefs";
 import { TEACHER_COURSE_COLUMNS } from "../../utils/teacher/teacherCourseColumns";
 import Button from "../../components/Buttons/Button";
+import { MODAL_SIZE } from "@/constants/ui";
 function TeacherCourseImportTrigger() {
   return (
     <>
       <ModalButton
         action={{ modalContent: ImportWizzard }}
         closeOnOutsideClick={false}
-        size={"xl"}
+        size={MODAL_SIZE.XL}
         rowData={{
           moduleState: "teacherCourse",
           setImportStatus: setImportStatus,

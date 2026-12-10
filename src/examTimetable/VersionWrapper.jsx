@@ -12,6 +12,7 @@ import { useJointCourseReadiness } from "./constraints/fields";
 import "../styles/constraintWizard.css";
 import { useKindState, useTimetableKind } from "./TimetableKindContext";
 import Button from "../components/Buttons/Button";
+import { DRAWER_SIZE } from "@/constants/ui";
 const CATEGORY_ICONS = {
   schedule_constraint: "lucide:calendar-clock",
   course_constraint: "lucide:book-open",
@@ -278,7 +279,7 @@ function ConstraintNavigator() {
         )}
       </div>
 
-      <Drawer isOpen={Boolean(Editor)} onClose={close} placement="right" size="lg" title={active?.name} closeOnOutsideClick={false} showHeader={false}>
+      <Drawer isOpen={Boolean(Editor)} onClose={close} placement="right" size={DRAWER_SIZE.LG} title={active?.name} closeOnOutsideClick={false} showHeader={false}>
         {Editor && <Editor handleClose={close} constraint={active} />}
       </Drawer>
     </section>

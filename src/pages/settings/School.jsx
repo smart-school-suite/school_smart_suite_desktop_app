@@ -31,6 +31,7 @@ import UpdateSchoolName from "../../ModalContent/School/UpdateSchoolName";
 import { assetUrl } from "../../utils/assets";
 import { schoolBranchColDefs } from "../../utils/table/colDefs/schoolBranch/schoolBranchColDefs";
 import Button from "../../components/Buttons/Button";
+import { DRAWER_SIZE } from "@/constants/ui";
 const schoolInitials = (name) =>
   String(name ?? "")
     .split(/\s+/)
@@ -209,7 +210,7 @@ function School() {
             drawerChildren={CreateSchoolBranch}
             title="Create Branch"
             placement="right"
-            size="md"
+            size={DRAWER_SIZE.MD}
             closeOnOutsideClick={false}
           >
             <Button icon={Plus}>Create branch</Button>

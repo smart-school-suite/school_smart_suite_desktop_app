@@ -43,6 +43,7 @@ import TableToolbar from "../../components/TableFilters/TableToolbar";
 import { TableFilterLayout } from "../../components/TableFilters/TableFilterPanel";
 import { useTableFilters } from "../../components/TableFilters/useTableFilters";
 import Button from "../../components/Buttons/Button";
+import { DRAWER_SIZE, MODAL_SIZE } from "@/constants/ui";
 function StudentDropOuts() {
   const { data: students, isLoading, error } = useGetDropdoutStudents();
   const tableRef = useRef();
@@ -128,7 +129,7 @@ function StudentDropOuts() {
                   <ModalButton
                     action={{ modalContent: ImportWizzard }}
                     closeOnOutsideClick={false}
-                    size={"xl"}
+                    size={MODAL_SIZE.XL}
                     rowData={{
                       moduleState: "student",
                       setImportStatus: setImportStatus,
@@ -200,7 +201,7 @@ export function ActionComponent(props) {
   const [showDrawer, setShowDrawer] = useState(false);
   const [modalConfig, setModalConfig] = useState({
     component: null,
-    size: "md",
+    size: MODAL_SIZE.MD,
     closeOnOutsideClick: true,
     closeOnEscape: true,
   });
@@ -220,7 +221,7 @@ export function ActionComponent(props) {
 
   const handleShowModal = (Component, options = {}) => {
     const {
-      size = "md",
+      size = MODAL_SIZE.MD,
       closeOnOutsideClick = true,
       closeOnEscape = true,
     } = options;
@@ -270,7 +271,7 @@ export function ActionComponent(props) {
           }
           onClick={() =>
             handleShowDrawer(StudentDetails, {
-              size: "md",
+              size: DRAWER_SIZE.MD,
               closeOnOutsideClick: true,
               closeOnEscape: true,
             })
@@ -290,7 +291,7 @@ export function ActionComponent(props) {
           }
           onClick={() =>
             handleShowModal(ReinistateStudent, {
-              size: "md",
+              size: MODAL_SIZE.MD,
               closeOnOutsideClick: true,
               closeOnEscape: true,
             })
@@ -310,7 +311,7 @@ export function ActionComponent(props) {
           }
           onClick={() =>
             handleShowModal(DeleteStudent, {
-              size: "md",
+              size: MODAL_SIZE.MD,
               closeOnOutsideClick: true,
               closeOnEscape: true,
             })
@@ -390,7 +391,7 @@ function DropdownItems({ selectedStudents, resetAll, onModalStateChange }) {
     setModalContent(null);
   };
 
-  const handleShowModal = (ContentComponent, size = "lg") => {
+  const handleShowModal = (ContentComponent, size = MODAL_SIZE.LG) => {
     setModalContent(
       React.createElement(ContentComponent, {
         handleClose: handleCloseModal,

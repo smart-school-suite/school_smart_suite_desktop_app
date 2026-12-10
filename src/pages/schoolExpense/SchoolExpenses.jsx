@@ -32,6 +32,7 @@ import BulkDeleteExpense from "../../ModalContent/SchoolExpenses/BulkDeleteExpen
 import BulkUpdateExpense from "../../ModalContent/SchoolExpenses/BulkUpdateExpense";
 import DeleteExpense from "../../ModalContent/SchoolExpenses/DeleteExpense";
 import { schoolExpenseColDefs } from "../../utils/table/colDefs/finance/schoolExpenseColDefs";
+import { MODAL_SIZE } from "@/constants/ui";
 function SchoolExpenses() {
   const { data: schoolExpenses, isLoading, error } = useGetExpenses();
   const tableRef = useRef();
@@ -138,7 +139,7 @@ export function ActionComponent(props) {
   const [showDrawer, setShowDrawer] = useState(false);
   const [modalConfig, setModalConfig] = useState({
     component: null,
-    size: "md",
+    size: MODAL_SIZE.MD,
     closeOnOutsideClick: true,
     closeOnEscape: true,
   });
@@ -158,7 +159,7 @@ export function ActionComponent(props) {
 
   const handleShowModal = (Component, options = {}) => {
     const {
-      size = "md",
+      size = MODAL_SIZE.MD,
       closeOnOutsideClick = true,
       closeOnEscape = true,
     } = options;
@@ -249,7 +250,7 @@ export function ActionComponent(props) {
           }
           onClick={() =>
             handleShowModal(DeleteExpense, {
-              size: "md",
+              size: MODAL_SIZE.MD,
               closeOnOutsideClick: true,
               closeOnEscape: true,
             })
@@ -329,7 +330,7 @@ function DropdownItems({ selectedExpenses, resetAll, onModalStateChange }) {
     setModalContent(null);
   };
 
-  const handleShowModal = (ContentComponent, size = "lg") => {
+  const handleShowModal = (ContentComponent, size = MODAL_SIZE.LG) => {
     setModalContent(
       React.createElement(ContentComponent, {
         handleClose: handleCloseModal,

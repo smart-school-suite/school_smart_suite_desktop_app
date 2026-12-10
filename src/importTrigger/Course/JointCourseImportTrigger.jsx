@@ -14,13 +14,14 @@ import {
   setStandardGroupValue,
 } from "../../Slices/academics/jointCourseSlice";
 import Button from "../../components/Buttons/Button";
+import { MODAL_SIZE } from "@/constants/ui";
 function JointCourseImportTrigger() {
   return (
     <>
       <ModalButton
         action={{ modalContent: ImportWizzard }}
         closeOnOutsideClick={false}
-        size={"xl"}
+        size={MODAL_SIZE.XL}
         rowData={{
           moduleState: "jointCourse",
           setImportStatus: setImportStatus,

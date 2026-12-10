@@ -27,6 +27,7 @@ import AnnouncementDiscardWarning from "../../../ModalContent/Announcement/Annou
 import FormErrorBanner from "../../../components/errors/FormErrorBanner";
 import { useFormError } from "../../../hooks/form/useFormError";
 import Button, { CloseButton } from "../../../components/Buttons/Button";
+import { MODAL_SIZE } from "@/constants/ui";
 function AnnouncementContent({ handleClose, currentStep, nextStep, fullStep }) {
   const { formError, errorBannerRef, setClientError, clearFormError } =
     useFormError();
@@ -87,7 +88,7 @@ function AnnouncementContent({ handleClose, currentStep, nextStep, fullStep }) {
             action={{
               modalContent: AnnouncementDiscardWarning,
             }}
-            size={"md"}
+            size={MODAL_SIZE.MD}
             rowData={{ handleCloseDrawer: handleClose }}
             closeOnOutsideClick={false}
             closeOnEscape={false}
@@ -472,7 +473,7 @@ function AnnouncementContent({ handleClose, currentStep, nextStep, fullStep }) {
                 action={{
                   modalContent: AnnouncementDiscardWarning,
                 }}
-                size={"md"}
+                size={MODAL_SIZE.MD}
                 rowData={{ handleCloseDrawer: handleClose }}
                 closeOnOutsideClick={false}
                 closeOnEscape={false}

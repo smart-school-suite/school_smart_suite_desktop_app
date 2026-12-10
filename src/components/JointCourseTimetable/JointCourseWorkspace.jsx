@@ -8,6 +8,7 @@ import DrawerTrigger from "../drawer/DrawerTrigger";
 import TermDropdown from "./TermDropdown";
 import Button from "../Buttons/Button";
 import "../../styles/jointCourseSlots.css";
+import { DRAWER_SIZE } from "@/constants/ui";
 
 function JointCourseWorkspace() {
   const dispatch = useDispatch();
@@ -50,7 +51,7 @@ function GenerateButton({ course, label, outline = false }) {
     <DrawerTrigger
       drawerChildren={GenerateSlotsDrawer}
       drawerData={{ course }}
-      size="lg"
+      size={DRAWER_SIZE.LG}
       showHeader={false}
       closeOnOutsideClick={false}
     >

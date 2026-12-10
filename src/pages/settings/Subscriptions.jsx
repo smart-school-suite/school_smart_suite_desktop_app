@@ -14,6 +14,7 @@ import PlanLimitsDrawer from "../../DrawerContent/Subscription/PlanLimitsDrawer"
 import { IconBox, PANEL, StatusLabel, ironBorder, ironOutline } from "../../components/Subscription/BillingParts";
 import { PLAN_PROMISES, SALES_CONTACT_URL, formatDate, formatMoney } from "../../utils/subscription/planDisplay";
 import Button from "../../components/Buttons/Button";
+import { DRAWER_SIZE } from "@/constants/ui";
 const TABS = [
   { id: "plans", label: "Plans" },
   { id: "usage", label: "Usage & limits" },
@@ -260,7 +261,7 @@ function ChangePlanButton({ mode, plan, currentPlan, subscription, focusKeys, la
       className="w-100"
       title={mode === "renew" ? `Renew ${plan?.name}` : `Upgrade to ${plan?.name}`}
       placement="right"
-      size="md"
+      size={DRAWER_SIZE.MD}
       drawerChildren={ChangePlanDrawer}
       drawerData={{ mode, plan, currentPlan, subscription, focusKeys }}
       closeOnOutsideClick={false}
@@ -335,7 +336,7 @@ function PlansPanel({ plans, currentPlan, subscription, renewalDue, focusKeys })
                   className=""
                   title={`${plan.name} limits`}
                   placement="right"
-                  size="md"
+                  size={DRAWER_SIZE.MD}
                   drawerChildren={PlanLimitsDrawer}
                   drawerData={{ plan, monochrome: true }}
                 >

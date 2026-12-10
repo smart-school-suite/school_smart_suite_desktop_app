@@ -31,6 +31,7 @@ import promotionRunColDefs from "../../utils/table/colDefs/promotion/promotionRu
 import TableToolbar from "../../components/TableFilters/TableToolbar";
 import { TableFilterLayout } from "../../components/TableFilters/TableFilterPanel";
 import { useTableFilters } from "../../components/TableFilters/useTableFilters";
+import { MODAL_SIZE } from "@/constants/ui";
 function PromotionRun() {
   const { data: promotionRuns, isLoading, error } = useGetPromotionRuns();
   const tableRef = useRef(null);
@@ -129,7 +130,7 @@ export function ActionComponent(props) {
   const [showDrawer, setShowDrawer] = useState(false);
   const [modalConfig, setModalConfig] = useState({
     component: null,
-    size: "md",
+    size: MODAL_SIZE.MD,
     closeOnOutsideClick: true,
     closeOnEscape: true,
   });
@@ -149,7 +150,7 @@ export function ActionComponent(props) {
 
   const handleShowModal = (Component, options = {}) => {
     const {
-      size = "md",
+      size = MODAL_SIZE.MD,
       closeOnOutsideClick = true,
       closeOnEscape = true,
     } = options;
@@ -263,7 +264,7 @@ export function ActionComponent(props) {
           }
           onClick={() =>
             handleShowModal(RetryPromotionRun, {
-              size: "md",
+              size: MODAL_SIZE.MD,
               closeOnOutsideClick: true,
               closeOnEscape: true,
             })
@@ -285,7 +286,7 @@ export function ActionComponent(props) {
           }
           onClick={() =>
             handleShowModal(CancelPromotionRun, {
-              size: "md",
+              size: MODAL_SIZE.MD,
               closeOnOutsideClick: true,
               closeOnEscape: true,
             })
@@ -404,7 +405,7 @@ function DropdownItems({ selectedRuns, resetAll, onModalStateChange }) {
         ref={modalRef}
         show={showModal}
         handleClose={handleCloseModal}
-        size="md"
+        size={MODAL_SIZE.MD}
         closeOnOutsideClick
         closeOnEscape
         centered

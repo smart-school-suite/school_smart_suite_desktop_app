@@ -35,6 +35,7 @@ import { DeleteIcon, UpdateIcon } from "../../icons/ActionIcons";
 import { SemesterIcon } from "../../icons/Icons";
 import { semesterColDefs } from "../../utils/table/colDefs/semester/semesterColDefs";
 import Button from "../../components/Buttons/Button";
+import { DRAWER_SIZE, MODAL_SIZE } from "@/constants/ui";
 function Semester() {
   const { data: schoolSemesters, isLoading, error } = useGetSchoolSemesters();
   const darkMode = useSelector((state) => state.theme.darkMode);
@@ -96,7 +97,7 @@ function Semester() {
                 title="Create Semester"
                 placement="right"
                 drawerChildren={CreateSemester}
-                size="md"
+                size={DRAWER_SIZE.MD}
               >
                 <Button className="text-capitalize">
                   <span>Create Semester</span>
@@ -134,7 +135,7 @@ function Semester() {
                   title="Create Semester"
                   placement="right"
                   drawerChildren={CreateSemester}
-                  size="md"
+                  size={DRAWER_SIZE.MD}
                 >
                   <Button className="text-capitalize">
                     <span>Create Semester</span>
@@ -206,7 +207,7 @@ function ActionComponent(props) {
     setShowModal(false);
     setModalComponent(null);
   };
-  const handleShowModal = (Component, size = "md") => {
+  const handleShowModal = (Component, size = MODAL_SIZE.MD) => {
     setModalComponent(() => Component);
     setModalSize(size);
     setShowModal(true);
@@ -329,7 +330,7 @@ function DropdownItems({ selectedSemesters, resetAll, onModalStateChange }) {
     setModalContent(null);
   };
 
-  const handleShowModal = (ContentComponent, size = "lg") => {
+  const handleShowModal = (ContentComponent, size = MODAL_SIZE.LG) => {
     setModalContent(
       React.createElement(ContentComponent, {
         handleClose: handleCloseModal,

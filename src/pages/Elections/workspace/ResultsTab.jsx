@@ -15,6 +15,7 @@ import {
 } from "../../../utils/election/electionDisplay";
 
 import Button from "../../../components/Buttons/Button";
+import { MODAL_SIZE } from "@/constants/ui";
 const STARTED = ["voting_open", "voting_closed", "completed"];
 const LIVE_REFRESH_MS = 5000;
 
@@ -90,7 +91,7 @@ export default function ResultsTab({ election }) {
           )}
         </div>
         {election?.status === "voting_closed" && (
-          <ModalButton action={{ modalContent: PublishElectionResults }} rowData={{ election, results }} size="md">
+          <ModalButton action={{ modalContent: PublishElectionResults }} rowData={{ election, results }} size={MODAL_SIZE.MD}>
             <Button>
               <Crown size={14} /> Publish results
             </Button>

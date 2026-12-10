@@ -15,6 +15,7 @@ import RectangleSkeleton from "../../../components/SkeletonPageLoader/Rectangula
 import { ModalButton } from "../../../components/DataTableComponents/ActionComponent";
 import AnnouncementDiscardWarning from "../../../ModalContent/Announcement/AnnouncementDiscardWarning";
 import Button, { CloseButton } from "../../../components/Buttons/Button";
+import { MODAL_SIZE } from "@/constants/ui";
 export const tokens = {
   blue: "#0EA7E9",
   blueTint: "#EAF7FD",
@@ -380,7 +381,7 @@ function AnnouncementAudience({
                 action={{
                   modalContent: AnnouncementDiscardWarning,
                 }}
-                size={"md"}
+                size={MODAL_SIZE.MD}
                 rowData={{ handleCloseDrawer: handleClose }}
                 closeOnOutsideClick={false}
                 closeOnEscape={false}
@@ -437,7 +438,7 @@ function AnnouncementAudience({
                 action={{
                   modalContent: AnnouncementDiscardWarning,
                 }}
-                size={"md"}
+                size={MODAL_SIZE.MD}
                 rowData={{ handleCloseDrawer: handleClose }}
                 closeOnOutsideClick={false}
                 closeOnEscape={false}

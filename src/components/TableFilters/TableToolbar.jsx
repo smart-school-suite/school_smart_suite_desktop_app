@@ -30,6 +30,7 @@ import {
 import Popover from "./Popover";
 import Button from "../Buttons/Button";
 import "./tableFilters.css";
+import { MODAL_SIZE } from "@/constants/ui";
 
 function TableToolbar({
   filters,
@@ -87,7 +88,7 @@ function TableToolbar({
           <span className="tf-divider" aria-hidden="true" />
           <ModalButton
             action={{ modalContent: Export }}
-            size="xl"
+            size={MODAL_SIZE.XL}
             rowData={{ tableRef, columns }}
           >
             <Button variant="secondary" size="sm" icon={ArrowDownFromLine}>
@@ -96,7 +97,7 @@ function TableToolbar({
           </ModalButton>
           <ModalButton
             action={{ modalContent: TableColumnSetting }}
-            size="xl"
+            size={MODAL_SIZE.XL}
             rowData={{
               tableRef,
               onSaveSuccess: filters.saveColumnLayout,

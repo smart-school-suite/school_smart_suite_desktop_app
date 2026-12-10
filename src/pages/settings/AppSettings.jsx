@@ -11,6 +11,7 @@ import { useGetSchoolBranchSetting } from "../../hooks/schoolBranchSetting/useGe
 import { useUpdateSetting } from "../../hooks/schoolBranchSetting/useUpdateSetting";
 import { isLastElement } from "../../utils/functions";
 import { settingMap } from "../../utils/maps/setting/settingMap";
+import { MODAL_SIZE } from "@/constants/ui";
 
 function AppSettings() {
   const {
@@ -34,7 +35,7 @@ function AppSettings() {
 
   const [modalConfig, setModalConfig] = useState({
     component: null,
-    size: "md",
+    size: MODAL_SIZE.MD,
     closeOnOutsideClick: true,
     closeOnEscape: true,
     payload: null,
@@ -57,7 +58,7 @@ function AppSettings() {
 
   const handleShowModal = (Component, options = {}) => {
     const {
-      size = "md",
+      size = MODAL_SIZE.MD,
       closeOnOutsideClick = true,
       closeOnEscape = true,
       payload = null,
@@ -273,7 +274,7 @@ function resolveSetting(key) {
 
 function resolveConfig(editor) {
   const modalConfig = {
-    size: "md",
+    size: MODAL_SIZE.MD,
     closeOnOutsideClick: true,
     closeOnEscape: true,
   };

@@ -14,6 +14,7 @@ import CustomModal from "../Modals/Modal";
 import ToastWarning from "../Toast/ToastWarning";
 import Button from "../Buttons/Button";
 import "../../styles/constraintWizard.css";
+import { DRAWER_SIZE, MODAL_SIZE } from "@/constants/ui";
 
 const CATEGORY_ICONS = {
   schedule_constraint: "lucide:calendar-clock",
@@ -228,7 +229,7 @@ function ConstraintNavigator() {
   const [modalConfig, setModalConfig] = useState({
     component: null,
     constraint: null,
-    size: "md",
+    size: MODAL_SIZE.MD,
     closeOnOutsideClick: true,
     closeOnEscape: true,
   });
@@ -291,7 +292,7 @@ function ConstraintNavigator() {
       setModalConfig({
         component: entry.component,
         constraint: details,
-        size: "md",
+        size: MODAL_SIZE.MD,
         closeOnOutsideClick: true,
         closeOnEscape: true,
       });
@@ -461,7 +462,7 @@ function ConstraintNavigator() {
         isOpen={showDrawer}
         onClose={handleCloseDrawer}
         placement={drawerConfig.placement}
-        size="lg"
+        size={DRAWER_SIZE.LG}
         title={drawerConfig.title}
         closeOnOutsideClick={drawerConfig.closeOnOutsideClick}
         showHeader={drawerConfig.showHeader}

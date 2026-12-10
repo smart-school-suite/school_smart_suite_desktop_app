@@ -39,6 +39,7 @@ import { TableFilterLayout } from "../../components/TableFilters/TableFilterPane
 import { useTableFilters } from "../../components/TableFilters/useTableFilters";
 import Button from "../../components/Buttons/Button";
 import BulkActionsToast from "../../components/Toast/BulkActionsToast";
+import { MODAL_SIZE } from "@/constants/ui";
 function ElectionType() {
   const { data: electionTypes, isLoading, error } = useGetElectionTypes();
   const dispatch = useDispatch();
@@ -161,7 +162,7 @@ export function ActionComponent(props) {
   const [showDrawer, setShowDrawer] = useState(false);
   const [modalConfig, setModalConfig] = useState({
     component: null,
-    size: "md",
+    size: MODAL_SIZE.MD,
     closeOnOutsideClick: true,
     closeOnEscape: true,
   });
@@ -181,7 +182,7 @@ export function ActionComponent(props) {
 
   const handleShowModal = (Component, options = {}) => {
     const {
-      size = "md",
+      size = MODAL_SIZE.MD,
       closeOnOutsideClick = true,
       closeOnEscape = true,
     } = options;
@@ -272,7 +273,7 @@ export function ActionComponent(props) {
           }
           onClick={() =>
             handleShowModal(DeactivateElectionType, {
-              size: "md",
+              size: MODAL_SIZE.MD,
               closeOnOutsideClick: true,
               closeOnEscape: true,
             })
@@ -292,7 +293,7 @@ export function ActionComponent(props) {
           }
           onClick={() =>
             handleShowModal(ActivateElectionType, {
-              size: "md",
+              size: MODAL_SIZE.MD,
               closeOnOutsideClick: true,
               closeOnEscape: true,
             })
@@ -374,7 +375,7 @@ function DropdownItems({ selectedCourses, resetAll, onModalStateChange }) {
     setModalContent(null);
   };
 
-  const handleShowModal = (ContentComponent, size = "lg") => {
+  const handleShowModal = (ContentComponent, size = MODAL_SIZE.LG) => {
     setModalContent(
       React.createElement(ContentComponent, {
         handleClose: handleCloseModal,

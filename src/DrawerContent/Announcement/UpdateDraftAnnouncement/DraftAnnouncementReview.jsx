@@ -16,6 +16,7 @@ import { useUpdateAnnouncementDraft } from "../../../hooks/announcement/useUpdat
 import FormErrorBanner from "../../../components/errors/FormErrorBanner";
 import { useFormError } from "../../../hooks/form/useFormError";
 import Button, { CloseButton } from "../../../components/Buttons/Button";
+import { MODAL_SIZE } from "@/constants/ui";
 function DraftAnnouncementReview({
   handleClose,
   currentStep,
@@ -89,7 +90,7 @@ function DraftAnnouncementReview({
             action={{
               modalContent: UpdateDraftDiscardWarning,
             }}
-            size={"md"}
+            size={MODAL_SIZE.MD}
             rowData={{
               handleCloseDrawer: handleClose,
               announcement: drawerData,

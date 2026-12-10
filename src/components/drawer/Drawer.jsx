@@ -11,6 +11,7 @@ import {
 import { motion, AnimatePresence } from "framer-motion";
 import ErrorBoundary from "../errors/ErrorBoundary";
 import { CloseButton } from "../Buttons/Button";
+import { DRAWER_SIZES, DEFAULT_DRAWER_SIZE } from "@/constants/ui";
 const slideVariants = {
   right: {
     initial: { x: "100%" },
@@ -60,8 +61,7 @@ const variantsFor = (placement, duration) => {
   };
 };
 
-export const DRAWER_SIZES = ["sm", "md", "lg", "xl"];
-export const DEFAULT_DRAWER_SIZE = "md";
+export { DRAWER_SIZES, DEFAULT_DRAWER_SIZE };
 
 function useScrollLock(isLocked) {
   React.useLayoutEffect(() => {

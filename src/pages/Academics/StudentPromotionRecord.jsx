@@ -22,6 +22,7 @@ import promotionRecordColDefs from "../../utils/table/colDefs/promotion/promotio
 import TableToolbar from "../../components/TableFilters/TableToolbar";
 import { TableFilterLayout } from "../../components/TableFilters/TableFilterPanel";
 import { useTableFilters } from "../../components/TableFilters/useTableFilters";
+import { MODAL_SIZE } from "@/constants/ui";
 function StudentPromotionRecord() {
   const { data: records, isLoading, error } = useGetPromotionRecords();
   const tableRef = useRef(null);
@@ -127,7 +128,7 @@ export function ActionComponent(props) {
   const [showDrawer, setShowDrawer] = useState(false);
   const [modalConfig, setModalConfig] = useState({
     component: null,
-    size: "md",
+    size: MODAL_SIZE.MD,
     closeOnOutsideClick: true,
     closeOnEscape: true,
   });
@@ -147,7 +148,7 @@ export function ActionComponent(props) {
 
   const handleShowModal = (Component, options = {}) => {
     const {
-      size = "md",
+      size = MODAL_SIZE.MD,
       closeOnOutsideClick = true,
       closeOnEscape = true,
     } = options;
@@ -378,7 +379,7 @@ function DropdownItems({ selectedRecords, resetAll, onModalStateChange }) {
         ref={modalRef}
         show={showModal}
         handleClose={handleCloseModal}
-        size="md"
+        size={MODAL_SIZE.MD}
         closeOnOutsideClick
         closeOnEscape
         centered
