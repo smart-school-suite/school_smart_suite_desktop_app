@@ -34,6 +34,7 @@ import { useUpdateAnnouncementContent } from "../../hooks/announcement/useUpdate
 import FormErrorBanner from "../../components/errors/FormErrorBanner";
 import { useFormError } from "../../hooks/form/useFormError";
 import Button, { CloseButton } from "../../components/Buttons/Button";
+import { MODAL_SIZE } from "@/constants/ui";
 function UpdateAnnouncementContent({ drawerData, handleClose }) {
   const { id: announcementId } = drawerData;
   const dispatch = useDispatch();
@@ -161,7 +162,7 @@ function UpdateAnnouncementContent({ drawerData, handleClose }) {
                 action={{
                   modalContent: UpdateContentDiscardWarning,
                 }}
-                size={"md"}
+                size={MODAL_SIZE.MD}
                 rowData={{ handleCloseDrawer: handleClose }}
                 closeOnOutsideClick={false}
                 closeOnEscape={false}
@@ -541,7 +542,7 @@ function UpdateAnnouncementContent({ drawerData, handleClose }) {
                     action={{
                       modalContent: AnnouncementDiscardWarning,
                     }}
-                    size={"md"}
+                    size={MODAL_SIZE.MD}
                     rowData={{ handleCloseDrawer: handleClose }}
                     closeOnOutsideClick={false}
                     closeOnEscape={false}

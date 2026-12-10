@@ -50,6 +50,7 @@ import { semesterTimetableConstraintMap } from "../../utils/maps/semesterTimetab
 import RectangleSkeleton from "../SkeletonPageLoader/RectangularSkeleton";
 import { SingleSpinner } from "../Spinners/Spinners";
 import Button from "../Buttons/Button";
+import { DRAWER_SIZE } from "@/constants/ui";
 // `progress` is the latest realtime event for the selected version (or null).
 // What is rendered is decided by the version's scheduler_status alone, so a
 // missing or late event can never leave the page in the wrong state.
@@ -95,7 +96,7 @@ function TimetableGridWrapper({ progress = null }) {
               <GenerateButton label="Try Again" variant="outline" />
               <DrawerTrigger
                 title={"Problems & solutions"}
-                size="lg"
+                size={DRAWER_SIZE.LG}
                 drawerChildren={SemesterTimetableError}
               >
                 <Button>
@@ -116,7 +117,7 @@ function TimetableGridWrapper({ progress = null }) {
               <GenerateButton label="Try Again" variant="outline" />
               <DrawerTrigger
                 title={"Problems & solutions"}
-                size="lg"
+                size={DRAWER_SIZE.LG}
                 drawerChildren={SemesterTimetableError}
               >
                 <Button>
@@ -364,7 +365,7 @@ function TimetableGridPlaceholder() {
         isOpen={Boolean(Editor)}
         onClose={() => setActive(null)}
         placement="right"
-        size="lg"
+        size={DRAWER_SIZE.LG}
         title={active?.name}
         closeOnOutsideClick={false}
         showHeader={false}

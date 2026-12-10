@@ -1,3 +1,4 @@
+import { MODAL_SIZE } from "@/constants/ui";
 import {
   Ban,
   MessageSquareCode,
@@ -129,7 +130,7 @@ export function ActionComponent(props) {
   const [showDrawer, setShowDrawer] = useState(false);
   const [modalConfig, setModalConfig] = useState({
     component: null,
-    size: "md",
+    size: MODAL_SIZE.MD,
     closeOnOutsideClick: true,
     closeOnEscape: true,
   });
@@ -150,7 +151,7 @@ export function ActionComponent(props) {
 
   const handleShowModal = (Component, options = {}) => {
     const {
-      size = "md",
+      size = MODAL_SIZE.MD,
       closeOnOutsideClick = true,
       closeOnEscape = true,
     } = options;
@@ -269,7 +270,7 @@ export function ActionComponent(props) {
           }
           onClick={() =>
             handleShowModal(RetryPromotionRun, {
-              size: "md",
+              size: MODAL_SIZE.MD,
               closeOnOutsideClick: true,
               closeOnEscape: true,
             })
@@ -291,7 +292,7 @@ export function ActionComponent(props) {
           }
           onClick={() =>
             handleShowModal(CancelPromotionRun, {
-              size: "md",
+              size: MODAL_SIZE.MD,
               closeOnOutsideClick: true,
               closeOnEscape: true,
             })
@@ -411,7 +412,7 @@ function DropdownItems({ selectedRuns, resetAll, onModalStateChange }) {
         ref={modalRef}
         show={showModal}
         handleClose={handleCloseModal}
-        size="md"
+        size={MODAL_SIZE.MD}
         closeOnOutsideClick
         closeOnEscape
         centered

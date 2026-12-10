@@ -21,6 +21,7 @@ import { resitFeeColDefs } from "../../utils/table/colDefs/resitFee/resitFeeColD
 import TableToolbar from "../../components/TableFilters/TableToolbar";
 import { TableFilterLayout } from "../../components/TableFilters/TableFilterPanel";
 import { useTableFilters } from "../../components/TableFilters/useTableFilters";
+import { MODAL_SIZE } from "@/constants/ui";
 function ResitFee() {
   const dispatch = useDispatch();
   const tableRef = useRef(null);
@@ -128,7 +129,7 @@ export function ActionComponent(props) {
   const [showDrawer, setShowDrawer] = useState(false);
   const [modalConfig, setModalConfig] = useState({
     component: null,
-    size: "md",
+    size: MODAL_SIZE.MD,
     closeOnOutsideClick: true,
     closeOnEscape: true,
   });
@@ -147,7 +148,7 @@ export function ActionComponent(props) {
 
   const handleShowModal = (Component, options = {}) => {
     const {
-      size = "md",
+      size = MODAL_SIZE.MD,
       closeOnOutsideClick = true,
       closeOnEscape = true,
     } = options;
@@ -290,7 +291,7 @@ function DropdownItems({ selectedResits, resetAll, onModalStateChange }) {
 
   const [modalConfig, setModalConfig] = useState({
     component: null,
-    size: "lg",
+    size: MODAL_SIZE.LG,
     data: null,
     closeOnOutsideClick: true,
     closeOnEscape: true,
@@ -320,7 +321,7 @@ function DropdownItems({ selectedResits, resetAll, onModalStateChange }) {
     const configOptions =
       typeof options === "string" ? { size: options } : options;
     const {
-      size = "lg",
+      size = MODAL_SIZE.LG,
       data = null,
       closeOnOutsideClick = true,
       closeOnEscape = true,

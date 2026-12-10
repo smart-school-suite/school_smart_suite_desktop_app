@@ -34,6 +34,7 @@ import TableToolbar from "../../components/TableFilters/TableToolbar";
 import { TableFilterLayout } from "../../components/TableFilters/TableFilterPanel";
 import { useTableFilters } from "../../components/TableFilters/useTableFilters";
 import Button from "../../components/Buttons/Button";
+import { MODAL_SIZE } from "@/constants/ui";
 function RegistrationFees() {
   const { data: registrationFees, isLoading, error, refetch, isFetching } = useGetRegistrationFees();
   const navigate = useNavigate();
@@ -154,7 +155,7 @@ export function ActionComponent(props) {
   const [showDrawer, setShowDrawer] = useState(false);
   const [modalConfig, setModalConfig] = useState({
     component: null,
-    size: "md",
+    size: MODAL_SIZE.MD,
     closeOnOutsideClick: true,
     closeOnEscape: true,
   });
@@ -174,7 +175,7 @@ export function ActionComponent(props) {
 
   const handleShowModal = (Component, options = {}) => {
     const {
-      size = "md",
+      size = MODAL_SIZE.MD,
       closeOnOutsideClick = true,
       closeOnEscape = true,
     } = options;
@@ -258,7 +259,7 @@ export function ActionComponent(props) {
           }
           onClick={() =>
             handleShowModal(DeleteRegistrationFee, {
-              size: "md",
+              size: MODAL_SIZE.MD,
               closeOnOutsideClick: true,
               closeOnEscape: true,
             })
@@ -336,7 +337,7 @@ function DropdownItems({
 
   const [modalConfig, setModalConfig] = useState({
     component: null,
-    size: "lg",
+    size: MODAL_SIZE.LG,
     data: null,
     closeOnOutsideClick: true,
     closeOnEscape: true,
@@ -366,7 +367,7 @@ function DropdownItems({
     const configOptions =
       typeof options === "string" ? { size: options } : options;
     const {
-      size = "lg",
+      size = MODAL_SIZE.LG,
       data = null,
       closeOnOutsideClick = true,
       closeOnEscape = true,
@@ -428,7 +429,7 @@ function DropdownItems({
         className="remove-button-styles w-100 border-none transparent-bg p-0 rounded-2 pointer-cursor"
         onClick={() =>
           handleShowModal(BulkDeleteRegistrationFee, {
-            size: "md",
+            size: MODAL_SIZE.MD,
             closeOnOutsideClick: true,
             closeOnEscape: true,
           })

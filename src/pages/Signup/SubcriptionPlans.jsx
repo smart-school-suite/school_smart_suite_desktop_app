@@ -10,6 +10,7 @@ import { NotFoundError } from "../../components/errors/Error";
 import { useGetSubscriptionPlans } from "../../hooks/subscription/useGetSubscriptionPlans";
 import PlanLimitsDrawer from "../../DrawerContent/Subscription/PlanLimitsDrawer";
 import { SALES_CONTACT_URL, SIGNUP_PROMISES, toSignupPlans } from "../../utils/subscription/planDisplay";
+import { DRAWER_SIZE } from "@/constants/ui";
 
 const PROMISE_ICONS = { lock: Lock, zap: Zap, headset: Headset };
 
@@ -74,7 +75,7 @@ function SubcriptionPlan() {
                         className=""
                         title={`${plan.name} limits`}
                         placement="right"
-                        size="md"
+                        size={DRAWER_SIZE.MD}
                         drawerChildren={PlanLimitsDrawer}
                         drawerData={{ plan, baseline: plan.below_name ?? "the plan below" }}
                       >
@@ -134,7 +135,7 @@ function PickPlan({ plan, countryId }) {
         currency: plan.currency,
         price: plan.raw?.price,
       }}
-      size={"xl"}
+      size={DRAWER_SIZE.XL}
     >
       <button type="button" className={`plan-card__cta plan-card__cta--arrow ${plan.is_featured ? "plan-card__cta--primary" : ""}`}>
         <span className="plan-card__cta-label">Choose {plan.name}</span>

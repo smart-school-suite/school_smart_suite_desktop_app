@@ -1,3 +1,4 @@
+import { MODAL_SIZE } from "@/constants/ui";
 import { ArrowUpFromLine, CircleCheck, CircleOff, FilePen, ReceiptText, Trash, Trash2 } from "lucide-react";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { useSelector } from "react-redux";
@@ -98,7 +99,7 @@ function Specialties() {
               <ModalButton
                 action={{ modalContent: ImportWizzard }}
                 closeOnOutsideClick={false}
-                size={"xl"}
+                size={MODAL_SIZE.XL}
                 rowData={{
                   moduleState: "specialty",
                   setImportStatus: setImportStatus,
@@ -229,7 +230,7 @@ export function ActionComponent(props) {
   const [showDrawer, setShowDrawer] = useState(false);
   const [modalConfig, setModalConfig] = useState({
     component: null,
-    size: "md",
+    size: MODAL_SIZE.MD,
     closeOnOutsideClick: true,
     closeOnEscape: true,
   });
@@ -250,7 +251,7 @@ export function ActionComponent(props) {
 
   const handleShowModal = (Component, options = {}) => {
     const {
-      size = "md",
+      size = MODAL_SIZE.MD,
       closeOnOutsideClick = true,
       closeOnEscape = true,
     } = options;
@@ -346,7 +347,7 @@ export function ActionComponent(props) {
             }
             onClick={() =>
               handleShowModal(DeactivateSpecialty, {
-                size: "md",
+                size: MODAL_SIZE.MD,
                 closeOnOutsideClick: true,
                 closeOnEscape: true,
               })
@@ -366,7 +367,7 @@ export function ActionComponent(props) {
             }
             onClick={() =>
               handleShowModal(ActivateSpecialty, {
-                size: "md",
+                size: MODAL_SIZE.MD,
                 closeOnOutsideClick: true,
                 closeOnEscape: true,
               })
@@ -387,7 +388,7 @@ export function ActionComponent(props) {
           }
           onClick={() =>
             handleShowModal(DeleteSpecialty, {
-              size: "md",
+              size: MODAL_SIZE.MD,
               closeOnOutsideClick: true,
               closeOnEscape: true,
             })
@@ -461,7 +462,7 @@ function DropdownItems({ selectedSpecialties, resetAll, onModalStateChange }) {
 
   const [modalConfig, setModalConfig] = useState({
     component: null,
-    size: "md",
+    size: MODAL_SIZE.MD,
     closeOnOutsideClick: true,
     closeOnEscape: true,
     modalData: {},
@@ -490,7 +491,7 @@ function DropdownItems({ selectedSpecialties, resetAll, onModalStateChange }) {
 
   const handleShowModal = (Component, options = {}) => {
     const {
-      size = "md",
+      size = MODAL_SIZE.MD,
       closeOnOutsideClick = true,
       closeOnEscape = true,
       modalData = {},
@@ -536,7 +537,7 @@ function DropdownItems({ selectedSpecialties, resetAll, onModalStateChange }) {
         className="remove-button-styles w-100 border-none transparent-bg p-0 rounded-2 pointer-cursor"
         onClick={() =>
           handleShowModal(BulkDeleteSpecialty, {
-            size: "md",
+            size: MODAL_SIZE.MD,
             closeOnOutsideClick: true,
             closeOnEscape: true,
           })
@@ -552,7 +553,7 @@ function DropdownItems({ selectedSpecialties, resetAll, onModalStateChange }) {
         className="remove-button-styles w-100 border-none transparent-bg p-0 rounded-2 pointer-cursor"
         onClick={() =>
           handleShowModal(BulkDeactivateSpecialty, {
-            size: "md",
+            size: MODAL_SIZE.MD,
             closeOnOutsideClick: true,
             closeOnEscape: true,
           })
@@ -568,7 +569,7 @@ function DropdownItems({ selectedSpecialties, resetAll, onModalStateChange }) {
         className="remove-button-styles w-100 border-none transparent-bg p-0 rounded-2 pointer-cursor"
         onClick={() =>
           handleShowModal(BulkActivateSpecialty, {
-            size: "md",
+            size: MODAL_SIZE.MD,
             closeOnOutsideClick: true,
             closeOnEscape: true,
           })

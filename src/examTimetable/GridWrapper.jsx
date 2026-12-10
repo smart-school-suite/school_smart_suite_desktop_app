@@ -21,6 +21,7 @@ import ExamTimetableStatusBar from "./ExamTimetableStatusBar";
 import { examTimetableConstraintMap } from "./constraints/constraintMap";
 import { useKindState, useTimetableKind } from "./TimetableKindContext";
 import Button from "../components/Buttons/Button";
+import { DRAWER_SIZE } from "@/constants/ui";
 // `progress` is the latest realtime event for the selected version (or null).
 // What is shown is decided by the version's scheduler_status alone.
 function GridWrapper({ progress = null }) {
@@ -311,7 +312,7 @@ function ConfigurationSummary() {
         </span>
         <GenerateButton />
       </div>
-      <Drawer isOpen={Boolean(Editor)} onClose={() => setActive(null)} placement="right" size="lg" title={active?.name} closeOnOutsideClick={false} showHeader={false}>
+      <Drawer isOpen={Boolean(Editor)} onClose={() => setActive(null)} placement="right" size={DRAWER_SIZE.LG} title={active?.name} closeOnOutsideClick={false} showHeader={false}>
         {Editor && <Editor handleClose={() => setActive(null)} constraint={active} />}
       </Drawer>
     </div>

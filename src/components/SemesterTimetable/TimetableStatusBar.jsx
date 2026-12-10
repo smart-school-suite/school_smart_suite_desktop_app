@@ -14,6 +14,7 @@ import { SCHEDULER_STATUS } from "../../utils/semesterTimetable/schedulerStatus"
 import DrawerTrigger from "../drawer/DrawerTrigger";
 import CustomModal from "../Modals/Modal";
 import Button from "../Buttons/Button";
+import { DRAWER_SIZE } from "@/constants/ui";
 /**
  * Pinned under a generated timetable: what state the version is in, whether
  * it is the active timetable for the semester, and how to activate it.
@@ -85,7 +86,7 @@ function TimetableStatusBar({ slotCount }) {
 
       <div className="d-flex align-items-center gap-2 flex-shrink-0">
         {isPartial && (
-          <DrawerTrigger title="Problems & solutions" size="lg" drawerChildren={SemesterTimetableError}>
+          <DrawerTrigger title="Problems & solutions" size={DRAWER_SIZE.LG} drawerChildren={SemesterTimetableError}>
             <Button variant="secondary" size="sm" className="text-nowrap">
               Review requests
             </Button>

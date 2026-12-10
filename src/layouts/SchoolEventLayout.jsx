@@ -1,3 +1,4 @@
+import { DRAWER_SIZE } from "@/constants/ui";
 import { motion } from "framer-motion";
 import { useSelector } from "react-redux";
 import { Outlet, useLocation, useNavigate } from "react-router-dom";
@@ -5,7 +6,6 @@ import Button from "../components/Buttons/Button";
 import DrawerTrigger from "../components/drawer/DrawerTrigger";
 import CreateEventWizzard from "../DrawerContent/SchoolEvent/CreateSchoolEvent/CreateEventWizzard";
 import { useGetSchoolEventSummary } from "../hooks/schoolEvent/useGetSchoolEvents";
-import { EventIcon } from "../icons/Icons";
 function SchoolEventLayout() {
   const darkMode = useSelector((state) => state.theme.darkMode);
   const navigate = useNavigate();
@@ -54,7 +54,7 @@ function SchoolEventLayout() {
                 closeOnOutsideClick={false}
                 closeOnEscape={false}
                 showHeader={false}
-                size={"lg"}
+                size={DRAWER_SIZE.LG}
               >
                 <Button className="text-capitalize">
                   <span>Create Event</span>

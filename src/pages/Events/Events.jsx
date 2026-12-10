@@ -29,6 +29,7 @@ import DeleteEvent from "../../ModalContent/Events/DeleteEvent";
 import UpdateEventContent from "../../ModalContent/Events/UpdateEventContent";
 import { schoolEventColDefs } from "../../utils/table/colDefs/schoolEvent/eventCategoryColDefs";
 import Button from "../../components/Buttons/Button";
+import { MODAL_SIZE } from "@/constants/ui";
 // What each tab says when it has no events, and what to do next.
 const EMPTY_COPY = {
   all: {
@@ -220,7 +221,7 @@ export function ActionComponent(props) {
   const [showDrawer, setShowDrawer] = useState(false);
   const [modalConfig, setModalConfig] = useState({
     component: null,
-    size: "md",
+    size: MODAL_SIZE.MD,
     closeOnOutsideClick: true,
     closeOnEscape: true,
   });
@@ -239,7 +240,7 @@ export function ActionComponent(props) {
 
   const handleShowModal = (Component, options = {}) => {
     const {
-      size = "md",
+      size = MODAL_SIZE.MD,
       closeOnOutsideClick = true,
       closeOnEscape = true,
     } = options;

@@ -15,6 +15,7 @@ import {
 } from "../../components/FormComponents/MultiImageUploader";
 
 import Button, { CloseButton } from "../../components/Buttons/Button";
+import { MODAL_SIZE } from "@/constants/ui";
 /**
  * Shared pieces of the create / edit-draft school event drawer
  * (DrawerContent/SchoolEvent/CreateSchoolEvent).
@@ -254,7 +255,7 @@ export function EventWizardHeader({
               action={{
                 modalContent: EventDiscardWarning,
               }}
-              size={"md"}
+              size={MODAL_SIZE.MD}
               rowData={{ handleCloseDrawer: handleClose, images, imageOrder }}
               closeOnOutsideClick={false}
               closeOnEscape={false}
@@ -321,7 +322,7 @@ export function EventWizardCancel({
       action={{
         modalContent: EventDiscardWarning,
       }}
-      size={"md"}
+      size={MODAL_SIZE.MD}
       rowData={{ handleCloseDrawer: handleClose, images, imageOrder }}
       closeOnOutsideClick={false}
       closeOnEscape={false}

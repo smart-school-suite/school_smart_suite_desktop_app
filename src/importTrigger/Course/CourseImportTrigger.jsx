@@ -14,13 +14,14 @@ import {
 } from "../../Slices/administrator/courseSlice";
 import { courseInstanceMap } from "../../utils/maps/course/courseInstanceMap";
 import Button from "../../components/Buttons/Button";
+import { MODAL_SIZE } from "@/constants/ui";
 function CourseImportTrigger() {
   return (
     <>
       <ModalButton
         action={{ modalContent: ImportWizzard }}
         closeOnOutsideClick={false}
-        size={"xl"}
+        size={MODAL_SIZE.XL}
         rowData={{
           moduleState: "course",
           setImportStatus: setImportStatus,

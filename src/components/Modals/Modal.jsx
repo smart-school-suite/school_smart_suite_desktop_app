@@ -1,12 +1,13 @@
 import { Modal } from "react-bootstrap";
 import { useSelector } from "react-redux";
 import ErrorBoundary from "../errors/ErrorBoundary";
+import { DEFAULT_MODAL_SIZE } from "@/constants/ui";
 
 function CustomModal({
   show,
   handleClose,
   children,
-  size,
+  size = DEFAULT_MODAL_SIZE,
   centered = true,
   scrollable = false,
   fullscreen = false,

@@ -48,6 +48,7 @@ import {
 import { STUDENT_COLUMNS } from "../../utils/student/studentColumns";
 import { studentColDefs } from "../../utils/table/colDefs/student/studentColDefs";
 import Button from "../../components/Buttons/Button";
+import { MODAL_SIZE } from "@/constants/ui";
 function Students() {
   const { data: students, isLoading, error } = useGetStudents();
   const tableWrapperRef = useRef(null);
@@ -104,7 +105,7 @@ function Students() {
               <ModalButton
                 action={{ modalContent: ImportWizzard }}
                 closeOnOutsideClick={false}
-                size={"xl"}
+                size={MODAL_SIZE.XL}
                 rowData={{
                   moduleState: "student",
                   setImportStatus: setImportStatus,
@@ -233,7 +234,7 @@ export function ActionComponent(props) {
   const [showDrawer, setShowDrawer] = useState(false);
   const [modalConfig, setModalConfig] = useState({
     component: null,
-    size: "md",
+    size: MODAL_SIZE.MD,
     closeOnOutsideClick: true,
     closeOnEscape: true,
   });
@@ -253,7 +254,7 @@ export function ActionComponent(props) {
 
   const handleShowModal = (Component, options = {}) => {
     const {
-      size = "md",
+      size = MODAL_SIZE.MD,
       closeOnOutsideClick = true,
       closeOnEscape = true,
     } = options;
@@ -343,7 +344,7 @@ export function ActionComponent(props) {
           }
           onClick={() =>
             handleShowModal(MarkAsDropout, {
-              size: "md",
+              size: MODAL_SIZE.MD,
               closeOnOutsideClick: true,
               closeOnEscape: true,
             })
@@ -364,7 +365,7 @@ export function ActionComponent(props) {
             }
             onClick={() =>
               handleShowModal(DeactivateStudent, {
-                size: "md",
+                size: MODAL_SIZE.MD,
                 closeOnOutsideClick: true,
                 closeOnEscape: true,
               })
@@ -384,7 +385,7 @@ export function ActionComponent(props) {
             }
             onClick={() =>
               handleShowModal(ActivateStudent, {
-                size: "md",
+                size: MODAL_SIZE.MD,
                 closeOnOutsideClick: true,
                 closeOnEscape: true,
               })
@@ -405,7 +406,7 @@ export function ActionComponent(props) {
           }
           onClick={() =>
             handleShowModal(DeleteStudent, {
-              size: "md",
+              size: MODAL_SIZE.MD,
               closeOnOutsideClick: true,
               closeOnEscape: true,
             })
@@ -478,7 +479,7 @@ function DropdownItems({ selectedStudents, resetAll, onModalStateChange }) {
 
   const [modalConfig, setModalConfig] = useState({
     component: null,
-    size: "md",
+    size: MODAL_SIZE.MD,
     closeOnOutsideClick: true,
     closeOnEscape: true,
     modalData: {},
@@ -506,7 +507,7 @@ function DropdownItems({ selectedStudents, resetAll, onModalStateChange }) {
 
   const handleShowModal = (Component, options = {}) => {
     const {
-      size = "md",
+      size = MODAL_SIZE.MD,
       closeOnOutsideClick = true,
       closeOnEscape = true,
       modalData = {},
@@ -552,7 +553,7 @@ function DropdownItems({ selectedStudents, resetAll, onModalStateChange }) {
         className="remove-button-styles w-100 border-none transparent-bg p-0 rounded-2 pointer-cursor"
         onClick={() =>
           handleShowModal(BulkActivateStudent, {
-            size: "md",
+            size: MODAL_SIZE.MD,
             closeOnOutsideClick: true,
             closeOnEscape: true,
           })
@@ -568,7 +569,7 @@ function DropdownItems({ selectedStudents, resetAll, onModalStateChange }) {
         className="remove-button-styles w-100 border-none transparent-bg p-0 rounded-2 pointer-cursor"
         onClick={() =>
           handleShowModal(BulkDeactivateStudent, {
-            size: "md",
+            size: MODAL_SIZE.MD,
             closeOnOutsideClick: true,
             closeOnEscape: true,
           })
@@ -584,7 +585,7 @@ function DropdownItems({ selectedStudents, resetAll, onModalStateChange }) {
         className="remove-button-styles w-100 border-none transparent-bg p-0 rounded-2 pointer-cursor"
         onClick={() =>
           handleShowModal(BulkMarkStudentAsDropout, {
-            size: "md",
+            size: MODAL_SIZE.MD,
             closeOnOutsideClick: true,
             closeOnEscape: true,
           })
@@ -600,7 +601,7 @@ function DropdownItems({ selectedStudents, resetAll, onModalStateChange }) {
         className="remove-button-styles w-100 border-none transparent-bg p-0 rounded-2 pointer-cursor"
         onClick={() =>
           handleShowModal(BulkDeleteStudent, {
-            size: "md",
+            size: MODAL_SIZE.MD,
             closeOnOutsideClick: true,
             closeOnEscape: true,
           })

@@ -1,3 +1,4 @@
+import { DRAWER_SIZE } from "@/constants/ui";
 import { motion } from "framer-motion";
 import { useMemo } from "react";
 import { useSelector } from "react-redux";
@@ -58,7 +59,7 @@ function CourseLayout() {
                   title="Create Course"
                   placement="right"
                   drawerChildren={CreateCourse}
-                  size="lg"
+                  size={DRAWER_SIZE.MD}
                 >
                   <Button className="text-capitalize">
                     <span>create course</span>

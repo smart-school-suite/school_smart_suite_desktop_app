@@ -22,6 +22,7 @@ import ChangePassword from "../../DrawerContent/Profile/ChangePassword";
 import EditProfile from "../../DrawerContent/Profile/EditProfile";
 import { useGetAuthSchoolAdmin } from "../../hooks/schoolAdmin/useGetAuthSchoolAdmin";
 import Button from "../../components/Buttons/Button";
+import { DRAWER_SIZE } from "@/constants/ui";
 const SECTIONS = [
   {
     title: "Personal details",
@@ -195,13 +196,13 @@ function Profile() {
         isOpen={passwordOpen}
         onClose={() => setPasswordOpen(false)}
         title="Change password"
-        size="md"
+        size={DRAWER_SIZE.MD}
         closeOnOutsideClick={false}
       >
         <ChangePassword handleClose={() => setPasswordOpen(false)} />
       </Drawer>
 
-      <Drawer isOpen={drawer.open} onClose={closeEditor} title="Edit profile" size="md" className="profile-drawer">
+      <Drawer isOpen={drawer.open} onClose={closeEditor} title="Edit profile" size={DRAWER_SIZE.MD} className="profile-drawer">
         <EditProfile handleClose={closeEditor} drawerData={{ schoolAdmin, focusField: drawer.focusField }} />
       </Drawer>
     </div>

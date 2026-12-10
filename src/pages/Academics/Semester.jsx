@@ -1,3 +1,4 @@
+import { DRAWER_SIZE, MODAL_SIZE } from "@/constants/ui";
 import { ArrowDown, FilePen, ReceiptText, Trash2 } from "lucide-react";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { useSelector } from "react-redux";
@@ -88,7 +89,7 @@ function Semester() {
                 title="Create Semester"
                 placement="right"
                 drawerChildren={CreateSemester}
-                size="lg"
+                size={DRAWER_SIZE.MD}
               >
                 <Button className="text-capitalize">
                   <span>Create Semester</span>
@@ -126,7 +127,7 @@ function Semester() {
                   title="Create Semester"
                   placement="right"
                   drawerChildren={CreateSemester}
-                  size="lg"
+                  size={DRAWER_SIZE.MD}
                 >
                   <Button className="text-capitalize">
                     <span>Create Semester</span>
@@ -212,20 +213,9 @@ function ActionComponent(props) {
     setShowModal(false);
     setModalConfig((prev) => ({ ...prev, component: null }));
   };
-
-  const handleShowModal = (Component, options = {}) => {
-    const {
-      size = "md",
-      closeOnOutsideClick = true,
-      closeOnEscape = true,
-    } = options;
-
-    setModalConfig({
-      component: Component,
-      size,
-      closeOnOutsideClick,
-      closeOnEscape,
-    });
+  const handleShowModal = (Component, size = MODAL_SIZE.MD) => {
+    setModalComponent(() => Component);
+    setModalSize(size);
     setShowModal(true);
   };
 
@@ -410,21 +400,15 @@ function DropdownItems({ selectedSemesters, resetAll, onModalStateChange }) {
     setModalConfig((prev) => ({ ...prev, component: null }));
   };
 
-  const handleShowModal = (Component, options = {}) => {
-    const {
-      size = "md",
-      closeOnOutsideClick = true,
-      closeOnEscape = true,
-      modalData = {},
-    } = options;
-
-    setModalConfig({
-      component: Component,
-      size,
-      closeOnOutsideClick,
-      closeOnEscape,
-      modalData,
-    });
+  const handleShowModal = (ContentComponent, size = MODAL_SIZE.LG) => {
+    setModalContent(
+      React.createElement(ContentComponent, {
+        handleClose: handleCloseModal,
+        resetAll,
+        bulkData: selectedSemesters,
+      }),
+    );
+    setModalSize(size);
     setShowModal(true);
   };
 

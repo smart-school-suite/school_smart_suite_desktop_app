@@ -32,6 +32,7 @@ import FormErrorBanner from "../../../components/errors/FormErrorBanner";
 import { useFormError } from "../../../hooks/form/useFormError";
 import Button, { CloseButton } from "../../../components/Buttons/Button";
 import { NotFoundError } from "../../../components/errors/Error";
+import { MODAL_SIZE } from "@/constants/ui";
 function DraftAnnouncementContent({
   handleClose,
   currentStep,
@@ -167,7 +168,7 @@ function DraftAnnouncementContent({
                 action={{
                   modalContent: UpdateDraftDiscardWarning,
                 }}
-                size={"md"}
+                size={MODAL_SIZE.MD}
                 rowData={{
                   handleCloseDrawer: handleClose,
                   announcement: drawerData,
@@ -547,7 +548,7 @@ function DraftAnnouncementContent({
                     action={{
                       modalContent: UpdateDraftDiscardWarning,
                     }}
-                    size={"md"}
+                    size={MODAL_SIZE.MD}
                     rowData={{
                       handleCloseDrawer: handleClose,
                       announcement: drawerData,

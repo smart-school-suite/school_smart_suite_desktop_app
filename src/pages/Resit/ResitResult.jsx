@@ -19,6 +19,7 @@ import { useGetResitResultExams } from "../../hooks/resitResult/useGetResitResul
 import { ExamIcon } from "../../icons/Icons";
 import PublishResitResult from "../../ModalContent/ResitResults/PublishResitResult";
 import resitResultColDefs from "../../utils/table/colDefs/resit/resitResultColDefs";
+import { MODAL_SIZE } from "@/constants/ui";
 
 /**
  * Resit result management, like Manage Exam Result without standings:
@@ -134,7 +135,7 @@ export function ActionComponent(props) {
       >
         {drawer && <drawer.component handleClose={() => setDrawer(null)} drawerData={rowData} />}
       </Drawer>
-      <CustomModal show={Boolean(modal)} handleClose={() => setModal(null)} size="md" closeOnOutsideClick closeOnEscape centered>
+      <CustomModal show={Boolean(modal)} handleClose={() => setModal(null)} size={MODAL_SIZE.MD} closeOnOutsideClick closeOnEscape centered>
         {modal && (() => {
           const ModalComponent = modal;
           return <ModalComponent rowData={rowData} handleClose={() => setModal(null)} />;

@@ -1,3 +1,4 @@
+import { DRAWER_SIZE } from "@/constants/ui";
 import { motion } from "framer-motion";
 import { Megaphone } from "lucide-react";
 import { useSelector } from "react-redux";
@@ -87,7 +88,7 @@ function AnnouncementLayout() {
                   closeOnOutsideClick={false}
                   closeOnEscape={false}
                   showHeader={false}
-                  size={"lg"}
+                  size={DRAWER_SIZE.LG}
                 >
                   <Button className="text-capitalize">
                     <span>Create Announcement</span>

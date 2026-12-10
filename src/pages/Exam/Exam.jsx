@@ -31,6 +31,7 @@ import BulkAddExamGrading from "../../ModalContent/Exams/BulkAddExamGrading";
 import BulkDeleteExam from "../../ModalContent/Exams/BulkDeleteExam";
 import DeleteExam from "../../ModalContent/Exams/DeleteExam";
 import { examColDefs } from "../../utils/table/colDefs/exam/examColDefs";
+import { MODAL_SIZE } from "@/constants/ui";
 function Exam() {
   const { data: exams, isLoading, error } = useGetExams();
   const tableWrapperRef = useRef(null);
@@ -206,7 +207,7 @@ export function ActionComponent(props) {
   const [showDrawer, setShowDrawer] = useState(false);
   const [modalConfig, setModalConfig] = useState({
     component: null,
-    size: "md",
+    size: MODAL_SIZE.MD,
     closeOnOutsideClick: true,
     closeOnEscape: true,
   });
@@ -227,7 +228,7 @@ export function ActionComponent(props) {
 
   const handleShowModal = (Component, options = {}) => {
     const {
-      size = "md",
+      size = MODAL_SIZE.MD,
       closeOnOutsideClick = true,
       closeOnEscape = true,
     } = options;
@@ -343,7 +344,7 @@ export function ActionComponent(props) {
           }
           onClick={() =>
             handleShowModal(DeleteExam, {
-              size: "md",
+              size: MODAL_SIZE.MD,
               closeOnOutsideClick: true,
               closeOnEscape: true,
             })
@@ -419,7 +420,7 @@ function DropdownItems({ selectedExams, resetAll, onModalStateChange }) {
 
   const [modalConfig, setModalConfig] = useState({
     component: null,
-    size: "md",
+    size: MODAL_SIZE.MD,
     closeOnOutsideClick: true,
     closeOnEscape: true,
     modalData: {},
@@ -448,7 +449,7 @@ function DropdownItems({ selectedExams, resetAll, onModalStateChange }) {
 
   const handleShowModal = (Component, options = {}) => {
     const {
-      size = "md",
+      size = MODAL_SIZE.MD,
       closeOnOutsideClick = true,
       closeOnEscape = true,
       modalData = {},
@@ -513,7 +514,7 @@ function DropdownItems({ selectedExams, resetAll, onModalStateChange }) {
         className="remove-button-styles w-100 border-none transparent-bg p-0 rounded-2 pointer-cursor"
         onClick={() =>
           handleShowModal(BulkDeleteExam, {
-            size: "md",
+            size: MODAL_SIZE.MD,
             closeOnOutsideClick: false,
             closeOnEscape: false,
           })
