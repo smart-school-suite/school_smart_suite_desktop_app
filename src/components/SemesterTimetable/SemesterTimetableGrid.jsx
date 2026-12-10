@@ -16,10 +16,7 @@ import { AnimatePresence, motion } from "framer-motion";
 import { ChevronDown, Coffee, GraduationCap, Users } from "lucide-react";
 import { Fragment, useEffect, useMemo, useState } from "react";
 import { useDispatch, useSelector } from "react-redux";
-import SemesterTimetableError, {
-  SetupProblems,
-} from "../../DrawerContent/SemesterTimetable/Error/SemesterTimetableError";
-import { useGetSemesterTimetableSolutions } from "../../hooks/semesterTimetable/useGetSemesterTimetableSolutions";
+import SemesterTimetableError from "../../DrawerContent/SemesterTimetable/Error/SemesterTimetableError";
 import TimetableStatusBar from "./TimetableStatusBar";
 import {
   isJointSlot,
@@ -88,8 +85,47 @@ function TimetableGridWrapper({ progress = null }) {
           <GenerationProgress version={timetableVersion} progress={progress} />
         );
       case SCHEDULER_STATUS.FAILED:
+        return (
+          <StatusMessage
+            image="./sss-maskot/error.png"
+            title="Timetable Generation Failed"
+            description="Please click on the button below to view the list of errors"
+          >
+            <div className="d-flex flex-row align-items-center gap-2">
+              <GenerateButton label="Try Again" variant="outline" />
+              <DrawerTrigger
+                title={"Problems & solutions"}
+                size="lg"
+                drawerChildren={SemesterTimetableError}
+              >
+                <Button>
+                  View and Fix Errors
+                </Button>
+              </DrawerTrigger>
+            </div>
+          </StatusMessage>
+        );
       case SCHEDULER_STATUS.ERROR:
-        return <GenerationFailed version={timetableVersion} />;
+        return (
+          <StatusMessage
+            image="./sss-maskot/error.png"
+            title="Timetable Generation Failed"
+            description="Something went wrong while generating the timetable. Consider the diagnostic report to identify and resolve constraint conflicts, then try again."
+          >
+            <div className="d-flex flex-row align-items-center gap-2">
+              <GenerateButton label="Try Again" variant="outline" />
+              <DrawerTrigger
+                title={"Problems & solutions"}
+                size="lg"
+                drawerChildren={SemesterTimetableError}
+              >
+                <Button>
+                  View and Fix Errors
+                </Button>
+              </DrawerTrigger>
+            </div>
+          </StatusMessage>
+        );
       default:
         // "pending", or no version yet: generating creates one.
         return <TimetableGridPlaceholder />;
@@ -114,80 +150,6 @@ function TimetableGridWrapper({ progress = null }) {
   );
 }
 export default TimetableGridWrapper;
-
-/**
- * A version that failed to generate. Setup problems found before the engine
- * ran (a course with no teacher, no halls...) are listed right here, each
- * with a link to where it is fixed. Problems the engine reported keep their
- * own explanations and solutions in the Problems & solutions drawer.
- */
-function GenerationFailed({ version }) {
-  const { data, isLoading } = useGetSemesterTimetableSolutions(version?.id);
-  const insight = data?.data;
-  const setupProblems = insight?.setup_problems ?? [];
-  const engineProblemCount = (insight?.days ?? []).reduce(
-    (total, day) => total + (day.problems?.length ?? 0),
-    0,
-  );
-
-  const actions = (
-    <div className="d-flex flex-row align-items-center gap-2">
-      <GenerateButton label="Try Again" variant="outline" />
-      <DrawerTrigger
-        title={setupProblems.length > 0 && engineProblemCount === 0 ? "Problems" : "Problems & solutions"}
-        size="lg"
-        drawerChildren={SemesterTimetableError}
-      >
-        <Button>View and Fix Errors</Button>
-      </DrawerTrigger>
-    </div>
-  );
-
-  if (isLoading) {
-    return <GridSkeleton sections={1} />;
-  }
-
-  if (setupProblems.length > 0) {
-    return (
-      <div className="d-flex flex-column w-100 gap-2 py-2 over-flow-y-auto">
-        <div className="d-flex flex-row align-items-center gap-3 px-3">
-          <img
-            src="./sss-maskot/error.png"
-            alt="sss-timetable-maskot"
-            style={{ height: "64px", width: "64px", objectFit: "contain" }}
-          />
-          <div className="d-flex flex-column flex-grow-1">
-            <span className="fw-semibold font-size-sm">
-              Timetable Generation Failed
-            </span>
-            <span className="text-muted font-size-sm">
-              {setupProblems.length === 1
-                ? "1 problem stopped the timetable from being generated."
-                : `${setupProblems.length} problems stopped the timetable from being generated.`}{" "}
-              Fix them, then try again.
-            </span>
-          </div>
-          {actions}
-        </div>
-        <SetupProblems problems={setupProblems} />
-      </div>
-    );
-  }
-
-  return (
-    <StatusMessage
-      image="./sss-maskot/error.png"
-      title="Timetable Generation Failed"
-      description={
-        engineProblemCount > 0
-          ? "Some required rules could not be met. Open the problems to see why and how to fix them, then try again."
-          : "Something went wrong while generating the timetable. Please try again, and contact support if it keeps happening."
-      }
-    >
-      {actions}
-    </StatusMessage>
-  );
-}
 
 function StatusMessage({ image, title, description, children }) {
   return (
