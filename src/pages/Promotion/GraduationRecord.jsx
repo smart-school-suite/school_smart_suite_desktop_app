@@ -30,6 +30,7 @@ import graduationRecordColDefs from "../../utils/table/colDefs/graduation/gradua
 import TableToolbar from "../../components/TableFilters/TableToolbar";
 import { TableFilterLayout } from "../../components/TableFilters/TableFilterPanel";
 import { useTableFilters } from "../../components/TableFilters/useTableFilters";
+import { MODAL_SIZE } from "@/constants/ui";
 function GraduationRecord() {
   const { data: records, isLoading, error } = useGetGraduationRecords();
   const dispatch = useDispatch();
@@ -91,7 +92,7 @@ export function ActionComponent(props) {
   const [showDrawer, setShowDrawer] = useState(false);
   const [modalConfig, setModalConfig] = useState({
     component: null,
-    size: "md",
+    size: MODAL_SIZE.MD,
     closeOnOutsideClick: true,
     closeOnEscape: true,
   });
@@ -111,7 +112,7 @@ export function ActionComponent(props) {
 
   const handleShowModal = (Component, options = {}) => {
     const {
-      size = "md",
+      size = MODAL_SIZE.MD,
       closeOnOutsideClick = true,
       closeOnEscape = true,
     } = options;

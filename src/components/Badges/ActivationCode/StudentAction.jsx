@@ -2,13 +2,14 @@ import { Icon } from "@iconify/react";
 import CustomTooltip from "../../Tooltips/Tooltip";
 import { ModalButton } from "../../DataTableComponents/ActionComponent";
 import ActivateStudentAccount from "../../../ModalContent/ActivationCode/ActivateStudentAccount";
+import { MODAL_SIZE } from "@/constants/ui";
 function StudentAction(props) {
   return (
     <>
       <div className="d-flex flex-row gap-2 align-items-center justify-content-center h-100">
         <ModalButton
           action={{ modalContent: ActivateStudentAccount }}
-          size={"md"}
+          size={MODAL_SIZE.MD}
           rowData={props.data}
           classname={"border-none bg-transparent p-0 m-0"}
         >

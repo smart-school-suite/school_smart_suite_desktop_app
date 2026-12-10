@@ -33,6 +33,7 @@ import { TableFilterLayout } from "../../components/TableFilters/TableFilterPane
 import { useTableFilters } from "../../components/TableFilters/useTableFilters";
 import Button from "../../components/Buttons/Button";
 import BulkActionsToast from "../../components/Toast/BulkActionsToast";
+import { MODAL_SIZE } from "@/constants/ui";
 function ElectionCandidate() {
   const { data: candidates, isLoading, error } = useGetElectionCandidates();
   const dispatch = useDispatch();
@@ -158,7 +159,7 @@ export function ActionComponent(props) {
   const [showDrawer, setShowDrawer] = useState(false);
   const [modalConfig, setModalConfig] = useState({
     component: null,
-    size: "md",
+    size: MODAL_SIZE.MD,
     closeOnOutsideClick: true,
     closeOnEscape: true,
   });
@@ -178,7 +179,7 @@ export function ActionComponent(props) {
 
   const handleShowModal = (Component, options = {}) => {
     const {
-      size = "md",
+      size = MODAL_SIZE.MD,
       closeOnOutsideClick = true,
       closeOnEscape = true,
     } = options;
@@ -248,7 +249,7 @@ export function ActionComponent(props) {
           }
           onClick={() =>
             handleShowModal(DisqualifyCandidate, {
-              size: "md",
+              size: MODAL_SIZE.MD,
               closeOnOutsideClick: true,
               closeOnEscape: true,
             })
@@ -268,7 +269,7 @@ export function ActionComponent(props) {
           }
           onClick={() =>
             handleShowModal(ReinstateCandidate, {
-              size: "md",
+              size: MODAL_SIZE.MD,
               closeOnOutsideClick: true,
               closeOnEscape: true,
             })
@@ -341,7 +342,7 @@ function DropdownItems({ selectedCandidates, resetAll, onModalStateChange }) {
 
   const [modalConfig, setModalConfig] = useState({
     component: null,
-    size: "md",
+    size: MODAL_SIZE.MD,
     closeOnOutsideClick: true,
     closeOnEscape: true,
     modalData: {},
@@ -369,7 +370,7 @@ function DropdownItems({ selectedCandidates, resetAll, onModalStateChange }) {
 
   const handleShowModal = (Component, options = {}) => {
     const {
-      size = "md",
+      size = MODAL_SIZE.MD,
       closeOnOutsideClick = true,
       closeOnEscape = true,
       modalData = {},
@@ -415,7 +416,7 @@ function DropdownItems({ selectedCandidates, resetAll, onModalStateChange }) {
         className="remove-button-styles w-100 border-none transparent-bg p-0 rounded-2 pointer-cursor"
         onClick={() =>
           handleShowModal(BulkReinstateCandidate, {
-            size: "md",
+            size: MODAL_SIZE.MD,
             closeOnOutsideClick: true,
             closeOnEscape: true,
           })
@@ -431,7 +432,7 @@ function DropdownItems({ selectedCandidates, resetAll, onModalStateChange }) {
         className="remove-button-styles w-100 border-none transparent-bg p-0 rounded-2 pointer-cursor"
         onClick={() =>
           handleShowModal(BulkDisqualifyCandidate, {
-            size: "md",
+            size: MODAL_SIZE.MD,
             closeOnOutsideClick: true,
             closeOnEscape: true,
           })

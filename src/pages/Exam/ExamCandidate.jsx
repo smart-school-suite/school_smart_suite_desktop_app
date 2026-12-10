@@ -34,6 +34,7 @@ import { examCandidateColDefs } from "../../utils/table/colDefs/exam/examCandida
 import TableToolbar from "../../components/TableFilters/TableToolbar";
 import { TableFilterLayout } from "../../components/TableFilters/TableFilterPanel";
 import { useTableFilters } from "../../components/TableFilters/useTableFilters";
+import { MODAL_SIZE } from "@/constants/ui";
 function ExamCandidates() {
   const { data: examCandidates, isLoading, error } = useGetExamCandidates();
   const dispatch = useDispatch();
@@ -181,7 +182,7 @@ export function ActionComponent(props) {
   const [showDrawer, setShowDrawer] = useState(false);
   const [modalConfig, setModalConfig] = useState({
     component: null,
-    size: "md",
+    size: MODAL_SIZE.MD,
     closeOnOutsideClick: true,
     closeOnEscape: true,
   });
@@ -201,7 +202,7 @@ export function ActionComponent(props) {
 
   const handleShowModal = (Component, options = {}) => {
     const {
-      size = "md",
+      size = MODAL_SIZE.MD,
       closeOnOutsideClick = true,
       closeOnEscape = true,
     } = options;
@@ -265,7 +266,7 @@ export function ActionComponent(props) {
                     return;
                   }
                   handleShowModal(UpdateCaScores, {
-                    size: "xl",
+                    size: MODAL_SIZE.XL,
                     closeOnOutsideClick: false,
                     closeOnEscape: false,
                   });
@@ -296,7 +297,7 @@ export function ActionComponent(props) {
                     return;
                   }
                   handleShowModal(AddCaScore, {
-                    size: "xl",
+                    size: MODAL_SIZE.XL,
                     closeOnOutsideClick: false,
                     closeOnEscape: false,
                   });
@@ -331,7 +332,7 @@ export function ActionComponent(props) {
                     return;
                   }
                   handleShowModal(UpdateExamScores, {
-                    size: "xl",
+                    size: MODAL_SIZE.XL,
                     closeOnOutsideClick: false,
                     closeOnEscape: false,
                   });
@@ -362,7 +363,7 @@ export function ActionComponent(props) {
                     return;
                   }
                   handleShowModal(AddExamScores, {
-                    size: "xl",
+                    size: MODAL_SIZE.XL,
                     closeOnOutsideClick: false,
                     closeOnEscape: false,
                   });
@@ -442,7 +443,7 @@ export function ActionComponent(props) {
             }
             onClick={() =>
               handleShowModal(DeleteCaScores, {
-                size: "md",
+                size: MODAL_SIZE.MD,
                 closeOnOutsideClick: true,
                 closeOnEscape: true,
               })
@@ -462,7 +463,7 @@ export function ActionComponent(props) {
             }
             onClick={() =>
               handleShowModal(DeleteExamScores, {
-                size: "md",
+                size: MODAL_SIZE.MD,
                 closeOnOutsideClick: true,
                 closeOnEscape: true,
               })

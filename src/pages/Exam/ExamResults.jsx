@@ -21,6 +21,7 @@ import TableToolbar from "../../components/TableFilters/TableToolbar";
 import { TableFilterLayout } from "../../components/TableFilters/TableFilterPanel";
 import { useTableFilters } from "../../components/TableFilters/useTableFilters";
 import Button from "../../components/Buttons/Button";
+import { DRAWER_SIZE, MODAL_SIZE } from "@/constants/ui";
 function ExamResults() {
   const { data: exams, isLoading, error } = useGetExams();
   const tableWrapperRef = useRef(null);
@@ -130,7 +131,7 @@ export function ActionComponent(props) {
   const [showDrawer, setShowDrawer] = useState(false);
   const [modalConfig, setModalConfig] = useState({
     component: null,
-    size: "md",
+    size: MODAL_SIZE.MD,
     closeOnOutsideClick: true,
     closeOnEscape: true,
   });
@@ -150,7 +151,7 @@ export function ActionComponent(props) {
 
   const handleShowModal = (Component, options = {}) => {
     const {
-      size = "md",
+      size = MODAL_SIZE.MD,
       closeOnOutsideClick = true,
       closeOnEscape = true,
     } = options;
@@ -223,7 +224,7 @@ export function ActionComponent(props) {
           }
           onClick={() =>
             handleShowModal(PublishExamResult, {
-              size: "md",
+              size: MODAL_SIZE.MD,
               closeOnOutsideClick: true,
               closeOnEscape: true,
             })
@@ -264,7 +265,7 @@ export function ActionComponent(props) {
           onClick={() =>
             handleShowDrawer(ExamStanding, {
               title: "Exam Result Standings",
-              size: "lg",
+              size: DRAWER_SIZE.LG,
               closeOnOutsideClick: true,
               showHeader: true,
             })

@@ -39,6 +39,7 @@ import {
 } from "../../components/FormComponents/MultiImageUploader";
 import { RichTextEditor } from "../../components/FormComponents/RichTextEditor/RichTextEditor";
 import Button from "../../components/Buttons/Button";
+import { MODAL_SIZE } from "@/constants/ui";
 /** Drawer for updating a school event's content and images. */
 function UpdateEventContent({ drawerData, handleClose }) {
   const { id: schoolEventId } = drawerData;
@@ -184,7 +185,7 @@ function UpdateEventContent({ drawerData, handleClose }) {
         {isDirty ? (
           <ModalButton
             action={{ modalContent: UpdateEventDiscardWarning }}
-            size={"md"}
+            size={MODAL_SIZE.MD}
             rowData={{ handleCloseDrawer: handleClose }}
             closeOnOutsideClick={false}
             closeOnEscape={false}
@@ -425,7 +426,7 @@ function UpdateEventContent({ drawerData, handleClose }) {
             {isDirty ? (
               <ModalButton
                 action={{ modalContent: UpdateEventDiscardWarning }}
-                size={"md"}
+                size={MODAL_SIZE.MD}
                 rowData={{ handleCloseDrawer: handleClose }}
                 closeOnOutsideClick={false}
                 closeOnEscape={false}

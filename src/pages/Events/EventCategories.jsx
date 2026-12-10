@@ -37,6 +37,7 @@ import TableToolbar from "../../components/TableFilters/TableToolbar";
 import { TableFilterLayout } from "../../components/TableFilters/TableFilterPanel";
 import { useTableFilters } from "../../components/TableFilters/useTableFilters";
 import BulkActionsToast from "../../components/Toast/BulkActionsToast";
+import { MODAL_SIZE } from "@/constants/ui";
 function EventCategories() {
   const { data: eventCategories, isLoading, error } = useGetEventCategories();
   const dispatch = useDispatch();
@@ -143,7 +144,7 @@ export function ActionComponent(props) {
   const [showDrawer, setShowDrawer] = useState(false);
   const [modalConfig, setModalConfig] = useState({
     component: null,
-    size: "md",
+    size: MODAL_SIZE.MD,
     closeOnOutsideClick: true,
     closeOnEscape: true,
   });
@@ -163,7 +164,7 @@ export function ActionComponent(props) {
 
   const handleShowModal = (Component, options = {}) => {
     const {
-      size = "md",
+      size = MODAL_SIZE.MD,
       closeOnOutsideClick = true,
       closeOnEscape = true,
     } = options;
@@ -254,7 +255,7 @@ export function ActionComponent(props) {
           }
           onClick={() =>
             handleShowModal(DeactivateEventCategory, {
-              size: "md",
+              size: MODAL_SIZE.MD,
               closeOnOutsideClick: true,
               closeOnEscape: true,
             })
@@ -274,7 +275,7 @@ export function ActionComponent(props) {
           }
           onClick={() =>
             handleShowModal(ActivateEventCategory, {
-              size: "md",
+              size: MODAL_SIZE.MD,
               closeOnOutsideClick: true,
               closeOnEscape: true,
             })
@@ -294,7 +295,7 @@ export function ActionComponent(props) {
           }
           onClick={() =>
             handleShowModal(DeleteCategory, {
-              size: "md",
+              size: MODAL_SIZE.MD,
               closeOnOutsideClick: true,
               closeOnEscape: true,
             })
@@ -374,7 +375,7 @@ function DropdownItems({ selectedCourses, resetAll, onModalStateChange }) {
     setModalContent(null);
   };
 
-  const handleShowModal = (ContentComponent, size = "lg") => {
+  const handleShowModal = (ContentComponent, size = MODAL_SIZE.LG) => {
     setModalContent(
       React.createElement(ContentComponent, {
         handleClose: handleCloseModal,

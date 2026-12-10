@@ -15,13 +15,14 @@ import { teacherInstanceMap } from "../../utils/maps/teacher/teacherInstanceMap"
 import { teacherImportColDefs } from "../../utils/table/colDefs/teachers/teacherImportColdefs";
 import { TEACHER_COLUMNS } from "../../utils/teacher/teacherColumns";
 import Button from "../../components/Buttons/Button";
+import { MODAL_SIZE } from "@/constants/ui";
 function TeacherImportTrigger() {
   return (
     <>
       <ModalButton
         action={{ modalContent: ImportWizzard }}
         closeOnOutsideClick={false}
-        size={"xl"}
+        size={MODAL_SIZE.XL}
         rowData={{
           moduleState: "teachers",
           setImportStatus: setImportStatus,

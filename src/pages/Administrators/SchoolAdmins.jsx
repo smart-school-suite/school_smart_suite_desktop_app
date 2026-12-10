@@ -46,6 +46,7 @@ import { SchoolAdminIcon } from "../../icons/Icons";
 import { SCHOOL_ADMIN_COLUMNS } from "../../utils/administrator/schoolAdminColumns";
 import { schoolAdminColDefs } from "../../utils/table/colDefs/schoolAdmin/schoolAdminColDefs";
 import Button from "../../components/Buttons/Button";
+import { MODAL_SIZE } from "@/constants/ui";
 function SchoolAdmins() {
   const tableRef = useRef();
   const tableWrapperRef = useRef(null);
@@ -113,7 +114,7 @@ function SchoolAdmins() {
                   <ModalButton
                     action={{ modalContent: ImportWizzard }}
                     closeOnOutsideClick={false}
-                    size={"xl"}
+                    size={MODAL_SIZE.XL}
                     rowData={{
                       moduleState: "schoolAdmin",
                       setImportStatus: setImportStatus,
@@ -220,7 +221,7 @@ function DropdownItems({ selectedAdmins, resetAll, onModalStateChange }) {
 
   const [modalConfig, setModalConfig] = useState({
     component: null,
-    size: "md",
+    size: MODAL_SIZE.MD,
     closeOnOutsideClick: true,
     closeOnEscape: true,
     modalData: {},
@@ -248,7 +249,7 @@ function DropdownItems({ selectedAdmins, resetAll, onModalStateChange }) {
 
   const handleShowModal = (Component, options = {}) => {
     const {
-      size = "md",
+      size = MODAL_SIZE.MD,
       closeOnOutsideClick = true,
       closeOnEscape = true,
       modalData = {},
@@ -295,7 +296,7 @@ function DropdownItems({ selectedAdmins, resetAll, onModalStateChange }) {
         className="remove-button-styles w-100 border-none transparent-bg p-0 rounded-2 pointer-cursor"
         onClick={() =>
           handleShowModal(BulkDelete, {
-            size: "md",
+            size: MODAL_SIZE.MD,
             closeOnOutsideClick: true,
             closeOnEscape: true,
           })
@@ -311,7 +312,7 @@ function DropdownItems({ selectedAdmins, resetAll, onModalStateChange }) {
         className="remove-button-styles w-100 border-none transparent-bg p-0 rounded-2 pointer-cursor"
         onClick={() =>
           handleShowModal(BulkDeactivateSchoolAdmin, {
-            size: "md",
+            size: MODAL_SIZE.MD,
             closeOnOutsideClick: true,
             closeOnEscape: true,
           })
@@ -327,7 +328,7 @@ function DropdownItems({ selectedAdmins, resetAll, onModalStateChange }) {
         className="remove-button-styles w-100 border-none transparent-bg p-0 rounded-2 pointer-cursor"
         onClick={() =>
           handleShowModal(BulkActivateSchoolAdmin, {
-            size: "md",
+            size: MODAL_SIZE.MD,
             closeOnOutsideClick: true,
             closeOnEscape: true,
           })
@@ -385,7 +386,7 @@ function ActionComponent(props) {
   const [showDrawer, setShowDrawer] = useState(false);
   const [modalConfig, setModalConfig] = useState({
     component: null,
-    size: "md",
+    size: MODAL_SIZE.MD,
     closeOnOutsideClick: true,
     closeOnEscape: true,
   });
@@ -405,7 +406,7 @@ function ActionComponent(props) {
 
   const handleShowModal = (Component, options = {}) => {
     const {
-      size = "md",
+      size = MODAL_SIZE.MD,
       closeOnOutsideClick = true,
       closeOnEscape = true,
     } = options;
@@ -523,7 +524,7 @@ function ActionComponent(props) {
             }
             onClick={() =>
               handleShowModal(DeactivateSchoolAdmin, {
-                size: "md",
+                size: MODAL_SIZE.MD,
                 closeOnOutsideClick: true,
                 closeOnEscape: true,
               })
@@ -543,7 +544,7 @@ function ActionComponent(props) {
             }
             onClick={() =>
               handleShowModal(ActivateSchoolAdmin, {
-                size: "md",
+                size: MODAL_SIZE.MD,
                 closeOnOutsideClick: true,
                 closeOnEscape: true,
               })
@@ -565,7 +566,7 @@ function ActionComponent(props) {
           size={"lg"}
           onClick={() =>
             handleShowModal(DeleteSchoolAdmin, {
-              size: "md",
+              size: MODAL_SIZE.MD,
               closeOnOutsideClick: true,
               closeOnEscape: true,
             })

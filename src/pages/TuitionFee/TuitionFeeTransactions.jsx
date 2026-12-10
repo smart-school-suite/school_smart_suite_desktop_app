@@ -25,6 +25,7 @@ import { tuitionFeeTransacColDefs } from "../../utils/table/colDefs/finance/tuit
 import TableToolbar from "../../components/TableFilters/TableToolbar";
 import { TableFilterLayout } from "../../components/TableFilters/TableFilterPanel";
 import { useTableFilters } from "../../components/TableFilters/useTableFilters";
+import { MODAL_SIZE } from "@/constants/ui";
 function TuitionFeeTransactions() {
   const {
     data: transactions,
@@ -139,7 +140,7 @@ export function ActionComponent(props) {
   const [showDrawer, setShowDrawer] = useState(false);
   const [modalConfig, setModalConfig] = useState({
     component: null,
-    size: "md",
+    size: MODAL_SIZE.MD,
     closeOnOutsideClick: true,
     closeOnEscape: true,
   });
@@ -159,7 +160,7 @@ export function ActionComponent(props) {
 
   const handleShowModal = (Component, options = {}) => {
     const {
-      size = "md",
+      size = MODAL_SIZE.MD,
       closeOnOutsideClick = true,
       closeOnEscape = true,
     } = options;
@@ -223,7 +224,7 @@ export function ActionComponent(props) {
           }
           onClick={() =>
             handleShowModal(ReverseTransaction, {
-              size: "md",
+              size: MODAL_SIZE.MD,
               closeOnOutsideClick: true,
               closeOnEscape: true,
             })
@@ -243,7 +244,7 @@ export function ActionComponent(props) {
           }
           onClick={() =>
             handleShowModal(DeleteTransaction, {
-              size: "md",
+              size: MODAL_SIZE.MD,
               closeOnOutsideClick: true,
               closeOnEscape: true,
             })
@@ -315,7 +316,7 @@ function DropdownItems({ selectedTransactions, resetAll, onModalStateChange }) {
 
   const [modalConfig, setModalConfig] = useState({
     component: null,
-    size: "lg",
+    size: MODAL_SIZE.LG,
     data: null,
     closeOnOutsideClick: true,
     closeOnEscape: true,
@@ -345,7 +346,7 @@ function DropdownItems({ selectedTransactions, resetAll, onModalStateChange }) {
     const configOptions =
       typeof options === "string" ? { size: options } : options;
     const {
-      size = "lg",
+      size = MODAL_SIZE.LG,
       data = null,
       closeOnOutsideClick = true,
       closeOnEscape = true,
@@ -391,7 +392,7 @@ function DropdownItems({ selectedTransactions, resetAll, onModalStateChange }) {
         className="remove-button-styles w-100 border-none transparent-bg p-0 rounded-2 pointer-cursor"
         onClick={() =>
           handleShowModal(BulkReverseTuitionFeeTransaction, {
-            size: "md",
+            size: MODAL_SIZE.MD,
             closeOnOutsideClick: true,
             closeOnEscape: true,
           })
@@ -407,7 +408,7 @@ function DropdownItems({ selectedTransactions, resetAll, onModalStateChange }) {
         className="remove-button-styles w-100 border-none transparent-bg p-0 rounded-2 pointer-cursor"
         onClick={() =>
           handleShowModal(BulkDeleteTuitionFeeTransaction, {
-            size: "md",
+            size: MODAL_SIZE.MD,
             closeOnOutsideClick: true,
             closeOnEscape: true,
           })

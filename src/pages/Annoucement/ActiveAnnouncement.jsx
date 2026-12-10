@@ -29,6 +29,7 @@ import TableToolbar from "../../components/TableFilters/TableToolbar";
 import { TableFilterLayout } from "../../components/TableFilters/TableFilterPanel";
 import { useTableFilters } from "../../components/TableFilters/useTableFilters";
 import BulkActionsToast from "../../components/Toast/BulkActionsToast";
+import { MODAL_SIZE } from "@/constants/ui";
 function ActiveAnnouncement() {
   const {
     data: announcement,
@@ -140,7 +141,7 @@ export function ActionComponent(props) {
   const [showDrawer, setShowDrawer] = useState(false);
   const [modalConfig, setModalConfig] = useState({
     component: null,
-    size: "md",
+    size: MODAL_SIZE.MD,
     closeOnOutsideClick: true,
     closeOnEscape: true,
   });
@@ -160,7 +161,7 @@ export function ActionComponent(props) {
 
   const handleShowModal = (Component, options = {}) => {
     const {
-      size = "md",
+      size = MODAL_SIZE.MD,
       closeOnOutsideClick = true,
       closeOnEscape = true,
     } = options;
@@ -271,7 +272,7 @@ export function ActionComponent(props) {
           }
           onClick={() =>
             handleShowModal(DeleteAnnouncement, {
-              size: "md",
+              size: MODAL_SIZE.MD,
               closeOnOutsideClick: true,
               closeOnEscape: true,
             })
@@ -350,7 +351,7 @@ function DropdownItems({
 
   const [modalConfig, setModalConfig] = useState({
     component: null,
-    size: "md",
+    size: MODAL_SIZE.MD,
     closeOnOutsideClick: true,
     closeOnEscape: true,
     modalData: {},
@@ -378,7 +379,7 @@ function DropdownItems({
 
   const handleShowModal = (Component, options = {}) => {
     const {
-      size = "md",
+      size = MODAL_SIZE.MD,
       closeOnOutsideClick = true,
       closeOnEscape = true,
       modalData = {},
@@ -440,7 +441,7 @@ function DropdownItems({
         className="remove-button-styles w-100 border-none transparent-bg p-0 rounded-2 pointer-cursor"
         // onClick={() =>
         //   handleShowModal(BulkDeleteExam, {
-        //     size: "md",
+        //     size: MODAL_SIZE.MD,
         //     closeOnOutsideClick: false,
         //     closeOnEscape: false,
         //   })

@@ -27,6 +27,7 @@ import { Drawer } from "../drawer/Drawer";
 import CustomModal from "../Modals/Modal";
 import Popover from "../Popover/Popover";
 import Button from "../Buttons/Button";
+import { MODAL_SIZE } from "@/constants/ui";
 const LOCKED = ["voting_open", "voting_closed", "completed", "cancelled"];
 
 // Dialogs and drawers render inside the card's React tree; keep their
@@ -153,7 +154,7 @@ export default function ElectionActions({ election }) {
       >
         {active?.kind === "drawer" && <ActiveComponent handleClose={close} drawerData={{ election }} />}
       </Drawer>
-      <CustomModal show={active?.kind === "modal"} handleClose={close} size="md" centered>
+      <CustomModal show={active?.kind === "modal"} handleClose={close} size={MODAL_SIZE.MD} centered>
         {active?.kind === "modal" && (
           <ActiveComponent
             rowData={election}

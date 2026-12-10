@@ -28,6 +28,7 @@ import { TableFilterLayout } from "../../components/TableFilters/TableFilterPane
 import { useTableFilters } from "../../components/TableFilters/useTableFilters";
 import BulkActionsToast from "../../components/Toast/BulkActionsToast";
 import CustomTooltip from "../../components/Tooltips/Tooltip";
+import { MODAL_SIZE } from "@/constants/ui";
 function ResitCandidates() {
   const { data: resitCandidates, isLoading, error } = useGetResitCandidates();
   const dispatch = useDispatch();
@@ -177,7 +178,7 @@ function ActionComponent(props) {
   const [showDrawer, setShowDrawer] = useState(false);
   const [modalConfig, setModalConfig] = useState({
     component: null,
-    size: "md",
+    size: MODAL_SIZE.MD,
     closeOnOutsideClick: true,
     closeOnEscape: true,
   });
@@ -197,7 +198,7 @@ function ActionComponent(props) {
 
   const handleShowModal = (Component, options = {}) => {
     const {
-      size = "md",
+      size = MODAL_SIZE.MD,
       closeOnOutsideClick = true,
       closeOnEscape = true,
     } = options;
@@ -248,7 +249,7 @@ function ActionComponent(props) {
             }
             onClick={() => {
               handleShowModal(UpdateResitScore, {
-                size: "xl",
+                size: MODAL_SIZE.XL,
                 closeOnOutsideClick: true,
                 closeOnEscape: true,
               });
@@ -268,7 +269,7 @@ function ActionComponent(props) {
             }
             onClick={() => {
               handleShowModal(AddResitScores, {
-                size: "xl",
+                size: MODAL_SIZE.XL,
                 closeOnOutsideClick: true,
                 closeOnEscape: true,
               });
@@ -323,7 +324,7 @@ function ActionComponent(props) {
           }
           onClick={() =>
             handleShowModal(DeleteResitScores, {
-              size: "md",
+              size: MODAL_SIZE.MD,
               closeOnOutsideClick: true,
               closeOnEscape: true,
             })

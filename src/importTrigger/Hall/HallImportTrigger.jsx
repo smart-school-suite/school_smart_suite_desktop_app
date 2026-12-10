@@ -14,12 +14,13 @@ import {
 import { HALL_COLUMNS } from "../../utils/hall/hallColumns";
 import { hallImportColDefs } from "../../utils/table/colDefs/hall/hallImportColDefs";
 import Button from "../../components/Buttons/Button";
+import { MODAL_SIZE } from "@/constants/ui";
 function HallImportTrigger() {
   return (
     <ModalButton
       action={{ modalContent: ImportWizzard }}
       closeOnOutsideClick={false}
-      size={"xl"}
+      size={MODAL_SIZE.XL}
       rowData={{
         moduleState: "hall",
         setImportStatus,

@@ -39,6 +39,7 @@ import TableToolbar from "../../components/TableFilters/TableToolbar";
 import { TableFilterLayout } from "../../components/TableFilters/TableFilterPanel";
 import { useTableFilters } from "../../components/TableFilters/useTableFilters";
 import Button from "../../components/Buttons/Button";
+import { MODAL_SIZE } from "@/constants/ui";
 function StudentBatches() {
   const { data: studentBatches, isLoading, error } = useGetBatches();
   const tableRef = useRef();
@@ -94,7 +95,7 @@ function StudentBatches() {
               <ModalButton
                 action={{ modalContent: ImportWizzard }}
                 closeOnOutsideClick={false}
-                size={"xl"}
+                size={MODAL_SIZE.XL}
                 rowData={{
                   moduleState: "studentBatch",
                   setImportStatus: setImportStatus,
@@ -221,7 +222,7 @@ export function ActionComponent(props) {
   const [showDrawer, setShowDrawer] = useState(false);
   const [modalConfig, setModalConfig] = useState({
     component: null,
-    size: "md",
+    size: MODAL_SIZE.MD,
     closeOnOutsideClick: true,
     closeOnEscape: true,
   });
@@ -241,7 +242,7 @@ export function ActionComponent(props) {
 
   const handleShowModal = (Component, options = {}) => {
     const {
-      size = "md",
+      size = MODAL_SIZE.MD,
       closeOnOutsideClick = true,
       closeOnEscape = true,
     } = options;
@@ -332,7 +333,7 @@ export function ActionComponent(props) {
             }
             onClick={() =>
               handleShowModal(DeactivateBatch, {
-                size: "md",
+                size: MODAL_SIZE.MD,
                 closeOnOutsideClick: true,
                 closeOnEscape: true,
               })
@@ -352,7 +353,7 @@ export function ActionComponent(props) {
             }
             onClick={() =>
               handleShowModal(ActivateBatch, {
-                size: "md",
+                size: MODAL_SIZE.MD,
                 closeOnOutsideClick: true,
                 closeOnEscape: true,
               })
@@ -373,7 +374,7 @@ export function ActionComponent(props) {
           }
           onClick={() =>
             handleShowModal(DeleteStudentBatch, {
-              size: "md",
+              size: MODAL_SIZE.MD,
               closeOnOutsideClick: true,
               closeOnEscape: true,
             })

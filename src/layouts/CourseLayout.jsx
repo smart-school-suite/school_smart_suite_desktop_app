@@ -9,6 +9,7 @@ import CreateJointCourse from "../DrawerContent/JointCourse/CreateJointCourse";
 import { CourseIcon } from "../icons/Icons";
 import { COURSE_IMPORT_TRIGGER_MAP } from "../utils/maps/course/courseImportTriggerMap";
 import Button from "../components/Buttons/Button";
+import { DRAWER_SIZE } from "@/constants/ui";
 function CourseLayout() {
   const darkMode = useSelector((state) => state.theme.darkMode);
   const navigate = useNavigate();
@@ -58,7 +59,7 @@ function CourseLayout() {
                   title="Create Course"
                   placement="right"
                   drawerChildren={CreateCourse}
-                  size="md"
+                  size={DRAWER_SIZE.MD}
                 >
                   <Button className="text-capitalize">
                     <span>create course</span>

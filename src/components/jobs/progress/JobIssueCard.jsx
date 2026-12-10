@@ -4,6 +4,7 @@ import dayjs from "dayjs";
 import relativeTime from "dayjs/plugin/relativeTime";
 import { ModalButton } from "../../DataTableComponents/ActionComponent";
 import JobError from "../../../ModalContent/Job/JobError";
+import { MODAL_SIZE } from "@/constants/ui";
 
 dayjs.extend(relativeTime);
 
@@ -105,7 +106,7 @@ function JobIssueCard({
         <ModalButton
           action={{ modalContent: JobError }}
           rowData={{ jobId, title }}
-          size={"lg"}
+          size={MODAL_SIZE.LG}
           classname={
             "border-none bg-transparent p-0 m-0 d-flex flex-row align-items-center gap-2 border-bottom"
           }

@@ -23,6 +23,7 @@ import { useGetSchoolAcademicYears } from "../../hooks/academicYear/useGetSchool
 import { AcademicYearIcon } from "../../icons/Icons";
 import { academicYearColDefs } from "../../utils/table/colDefs/academicYear/academicYearColDefs";
 import Button from "../../components/Buttons/Button";
+import { DRAWER_SIZE, MODAL_SIZE } from "@/constants/ui";
 function AcademicYear() {
   const {
     data: schoolAcademicYears,
@@ -90,7 +91,7 @@ function AcademicYear() {
                 title="Create Academic Year"
                 placement="right"
                 drawerChildren={CreateAcademicYear}
-                size="md"
+                size={DRAWER_SIZE.MD}
               >
                 <Button className="text-capitalize">
                   <span>Create Academic Year</span>
@@ -128,7 +129,7 @@ function AcademicYear() {
                   title="Create Academic Year"
                   placement="right"
                   drawerChildren={CreateAcademicYear}
-                size="md"
+                size={DRAWER_SIZE.MD}
                 >
                   <Button className="text-capitalize">
                     <span>Create Academic Year</span>
@@ -170,7 +171,7 @@ export function ActionComponent(props) {
   const [showDrawer, setShowDrawer] = useState(false);
   const [modalConfig, setModalConfig] = useState({
     component: null,
-    size: "md",
+    size: MODAL_SIZE.MD,
     closeOnOutsideClick: true,
     closeOnEscape: true,
   });
@@ -190,7 +191,7 @@ export function ActionComponent(props) {
 
   const handleShowModal = (Component, options = {}) => {
     const {
-      size = "md",
+      size = MODAL_SIZE.MD,
       closeOnOutsideClick = true,
       closeOnEscape = true,
     } = options;
@@ -281,7 +282,7 @@ export function ActionComponent(props) {
           }
           onClick={() =>
             handleShowModal(DeleteAcademicYear, {
-              size: "md",
+              size: MODAL_SIZE.MD,
               closeOnOutsideClick: true,
               closeOnEscape: true,
             })

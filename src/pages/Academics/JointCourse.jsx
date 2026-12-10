@@ -42,6 +42,7 @@ import DrawerTrigger from "../../components/drawer/DrawerTrigger";
 import { useGetJointCourses } from "../../hooks/jointCourse/useGetJointCourse";
 import jointCourseColDefs from "../../utils/table/colDefs/course/jointCourseColDefs";
 import Button from "../../components/Buttons/Button";
+import { MODAL_SIZE } from "@/constants/ui";
 function JointCourse() {
   const tableWrapperRef = useRef(null);
   const { data: courses, isLoading, error } = useGetJointCourses();
@@ -203,7 +204,7 @@ export function ActionComponent(props) {
   const [showDrawer, setShowDrawer] = useState(false);
   const [modalConfig, setModalConfig] = useState({
     component: null,
-    size: "md",
+    size: MODAL_SIZE.MD,
     closeOnOutsideClick: true,
     closeOnEscape: true,
   });
@@ -223,7 +224,7 @@ export function ActionComponent(props) {
 
   const handleShowModal = (Component, options = {}) => {
     const {
-      size = "md",
+      size = MODAL_SIZE.MD,
       closeOnOutsideClick = true,
       closeOnEscape = true,
     } = options;
@@ -334,7 +335,7 @@ export function ActionComponent(props) {
             }
             onClick={() =>
               handleShowModal(DeactivateJointCourse, {
-                size: "md",
+                size: MODAL_SIZE.MD,
                 closeOnOutsideClick: true,
                 closeOnEscape: true,
               })
@@ -354,7 +355,7 @@ export function ActionComponent(props) {
             }
             onClick={() =>
               handleShowModal(ActivateJointCourse, {
-                size: "md",
+                size: MODAL_SIZE.MD,
                 closeOnOutsideClick: true,
                 closeOnEscape: true,
               })
@@ -375,7 +376,7 @@ export function ActionComponent(props) {
           }
           onClick={() =>
             handleShowModal(DeleteJointCourse, {
-              size: "md",
+              size: MODAL_SIZE.MD,
               closeOnOutsideClick: true,
               closeOnEscape: true,
             })
@@ -448,7 +449,7 @@ function DropdownItems({ selectedCourses, resetAll, onModalStateChange }) {
 
   const [modalConfig, setModalConfig] = useState({
     component: null,
-    size: "md",
+    size: MODAL_SIZE.MD,
     closeOnOutsideClick: true,
     closeOnEscape: true,
     modalData: {},
@@ -476,7 +477,7 @@ function DropdownItems({ selectedCourses, resetAll, onModalStateChange }) {
 
   const handleShowModal = (Component, options = {}) => {
     const {
-      size = "md",
+      size = MODAL_SIZE.MD,
       closeOnOutsideClick = true,
       closeOnEscape = true,
       modalData = {},
@@ -522,7 +523,7 @@ function DropdownItems({ selectedCourses, resetAll, onModalStateChange }) {
         className="remove-button-styles w-100 border-none transparent-bg p-0 rounded-2 pointer-cursor"
         onClick={() =>
           handleShowModal(BulkDeleteJointCourse, {
-            size: "md",
+            size: MODAL_SIZE.MD,
             closeOnOutsideClick: true,
             closeOnEscape: true,
           })
@@ -538,7 +539,7 @@ function DropdownItems({ selectedCourses, resetAll, onModalStateChange }) {
         className="remove-button-styles w-100 border-none transparent-bg p-0 rounded-2 pointer-cursor"
         onClick={() =>
           handleShowModal(BulkDeactivateJointCourse, {
-            size: "md",
+            size: MODAL_SIZE.MD,
             closeOnOutsideClick: true,
             closeOnEscape: true,
           })
@@ -554,7 +555,7 @@ function DropdownItems({ selectedCourses, resetAll, onModalStateChange }) {
         className="remove-button-styles w-100 border-none transparent-bg p-0 rounded-2 pointer-cursor"
         onClick={() =>
           handleShowModal(BulkActivateJointCourse, {
-            size: "md",
+            size: MODAL_SIZE.MD,
             closeOnOutsideClick: true,
             closeOnEscape: true,
           })

@@ -9,6 +9,7 @@ import CreateAnnouncementWizzard from "../DrawerContent/Announcement/CreateAnnou
 import CreateAnnouncementCategory from "../DrawerContent/AnnouncementCategory/CreateAnnouncementCategory";
 import { useGetAnnouncementSummary } from "../hooks/announcement/useGetAnnouncementSummary";
 import Button from "../components/Buttons/Button";
+import { DRAWER_SIZE } from "@/constants/ui";
 function AnnouncementLayout() {
   const darkMode = useSelector((state) => state.theme.darkMode);
   const { data: summary, isLoading } = useGetAnnouncementSummary();
@@ -94,7 +95,7 @@ function AnnouncementLayout() {
                   closeOnOutsideClick={false}
                   closeOnEscape={false}
                   showHeader={false}
-                  size={"lg"}
+                  size={DRAWER_SIZE.LG}
                 >
                   <Button className="text-capitalize">
                     <span>Create Announcement</span>

@@ -11,6 +11,7 @@ import EmptyState from "../errors/EmptyState";
 import { HEAD_ACTION, HEAD_ACTION_SIZE, headActionTone } from "../NavBars/headAction";
 import NotificationItem, { NOTIF_MOTION } from "./NotificationItem";
 import Button from "../Buttons/Button";
+import { DRAWER_SIZE } from "@/constants/ui";
 const CONFIRM_RESET_MS = 3000;
 
 /** Current time, refreshed every minute while `active`, so "5 min ago" stays right. */
@@ -100,7 +101,7 @@ export default function NotificationBell() {
         )}
       </button>
 
-      <Drawer isOpen={open} onClose={close} placement="right" size="md" showHeader={false} duration={NOTIF_MOTION.duration}>
+      <Drawer isOpen={open} onClose={close} placement="right" size={DRAWER_SIZE.MD} showHeader={false} duration={NOTIF_MOTION.duration}>
         <div className={`sss-notif ${dark ? "sss-notif--dark" : ""}`} aria-labelledby="sss-notif-title">
           <header className="sss-notif__head">
             <div className="d-flex align-items-center gap-2" style={{ minWidth: 0 }}>

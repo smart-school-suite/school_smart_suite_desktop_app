@@ -21,6 +21,7 @@ import {
 } from "../../../utils/election/electionDisplay";
 
 import Button from "../../../components/Buttons/Button";
+import { MODAL_SIZE } from "@/constants/ui";
 const REVIEWABLE = ["upcoming", "application_open", "application_closed"];
 const FILTERS = ["pending", "approved", "rejected", "withdrawn"];
 
@@ -68,7 +69,7 @@ function ApplicationCard({ application, canReview, selected, onToggle }) {
       <div className="teacher-card__footer" onClick={stop} onKeyDown={stop}>
         <div className="teacher-card__divider" />
         <div className="d-flex flex-row align-items-center justify-content-between gap-2">
-          <ModalButton action={{ modalContent: ApplicationDetailsDialog }} rowData={application} size="lg">
+          <ModalButton action={{ modalContent: ApplicationDetailsDialog }} rowData={application} size={MODAL_SIZE.LG}>
             <Button
               variant="secondary"
               size="sm"

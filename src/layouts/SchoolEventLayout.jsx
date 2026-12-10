@@ -7,6 +7,7 @@ import JobPopOver from "../components/Popover/JobPopover";
 import { EventIcon } from "../icons/Icons";
 import CreateEventWizzard from "../DrawerContent/SchoolEvent/CreateSchoolEvent/CreateEventWizzard";
 import { useGetSchoolEventSummary } from "../hooks/schoolEvent/useGetSchoolEvents";
+import { DRAWER_SIZE } from "@/constants/ui";
 function SchoolEventLayout() {
   const darkMode = useSelector((state) => state.theme.darkMode);
   const navigate = useNavigate();
@@ -59,7 +60,7 @@ function SchoolEventLayout() {
                 closeOnOutsideClick={false}
                 closeOnEscape={false}
                 showHeader={false}
-                size={"lg"}
+                size={DRAWER_SIZE.LG}
               >
                 <Button className="text-capitalize">
                   <span>Create Event</span>

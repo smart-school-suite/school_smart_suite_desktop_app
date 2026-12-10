@@ -9,6 +9,7 @@ import { NotFoundError } from "../../../components/errors/Error";
 import { useGetPaymentMethod } from "../../../hooks/paymentMethod/useGetPaymentMethod";
 import { formatNumber } from "../../../utils/functions";
 import { PAYMENT_MAP } from "../../../utils/maps/paymentMethod/paymentMethodMap";
+import { MODAL_SIZE } from "@/constants/ui";
 function SubscriptionPayment({
   handleClose,
   nextStep,
@@ -126,7 +127,7 @@ function MethodCard({
   const [showModal, setShowModal] = useState(false);
   const [modalConfig, setModalConfig] = useState({
     component: null,
-    size: "md",
+    size: MODAL_SIZE.MD,
     closeOnOutsideClick: true,
     closeOnEscape: true,
   });
@@ -136,7 +137,7 @@ function MethodCard({
   };
   const handleShowModal = (Component, options = {}) => {
     const {
-      size = "md",
+      size = MODAL_SIZE.MD,
       closeOnOutsideClick = true,
       closeOnEscape = true,
     } = options;

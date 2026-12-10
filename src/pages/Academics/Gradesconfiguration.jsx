@@ -45,6 +45,7 @@ import {
 import { GRADE_SCALE_COLUMNS } from "../../utils/gradeScale/gradeScaleColumns";
 import { gradeScaleColDefs } from "../../utils/table/colDefs/gradeScale/gradeScaleColDefs";
 import { gradeScaleImportColDefs } from "../../utils/table/colDefs/gradeScale/gradeScaleImportColDefs";
+import { MODAL_SIZE } from "@/constants/ui";
 function Gradesconfiguration() {
   const { data: gradeScales, isLoading, error } = useGetGradeScaleCategories();
   const tableWrapperRef = useRef(null);
@@ -112,7 +113,7 @@ function Gradesconfiguration() {
                   <ModalButton
                     action={{ modalContent: ImportWizzard }}
                     closeOnOutsideClick={false}
-                    size={"xl"}
+                    size={MODAL_SIZE.XL}
                     rowData={{
                       moduleState: "gradeScale",
                       setImportStatus: setImportStatus,
@@ -194,7 +195,7 @@ function ActionComponent(props) {
   const [showDrawer, setShowDrawer] = useState(false);
   const [modalConfig, setModalConfig] = useState({
     component: null,
-    size: "md",
+    size: MODAL_SIZE.MD,
     closeOnOutsideClick: true,
     closeOnEscape: true,
   });
@@ -214,7 +215,7 @@ function ActionComponent(props) {
 
   const handleShowModal = (Component, options = {}) => {
     const {
-      size = "md",
+      size = MODAL_SIZE.MD,
       closeOnOutsideClick = true,
       closeOnEscape = true,
     } = options;
@@ -370,7 +371,7 @@ function ActionComponent(props) {
             }
             onClick={() =>
               handleShowModal(DeactivateGradeScaleCategory, {
-                size: "md",
+                size: MODAL_SIZE.MD,
                 closeOnOutsideClick: true,
                 closeOnEscape: true,
               })
@@ -390,7 +391,7 @@ function ActionComponent(props) {
             }
             onClick={() =>
               handleShowModal(ActivateGradeScaleCategory, {
-                size: "md",
+                size: MODAL_SIZE.MD,
                 closeOnOutsideClick: true,
                 closeOnEscape: true,
               })
@@ -411,7 +412,7 @@ function ActionComponent(props) {
           }
           onClick={() =>
             handleShowModal(DeleteGradeScale, {
-              size: "md",
+              size: MODAL_SIZE.MD,
               closeOnOutsideClick: false,
               closeOnEscape: false,
             })
@@ -485,7 +486,7 @@ function DropdownItems({ selectedGradeScales, resetAll, onModalStateChange }) {
 
   const [modalConfig, setModalConfig] = useState({
     component: null,
-    size: "md",
+    size: MODAL_SIZE.MD,
     closeOnOutsideClick: true,
     closeOnEscape: true,
     modalData: {},
@@ -513,7 +514,7 @@ function DropdownItems({ selectedGradeScales, resetAll, onModalStateChange }) {
 
   const handleShowModal = (Component, options = {}) => {
     const {
-      size = "md",
+      size = MODAL_SIZE.MD,
       closeOnOutsideClick = true,
       closeOnEscape = true,
       modalData = {},
@@ -560,7 +561,7 @@ function DropdownItems({ selectedGradeScales, resetAll, onModalStateChange }) {
         className="remove-button-styles w-100 border-none transparent-bg p-0 rounded-2 pointer-cursor"
         onClick={() =>
           handleShowModal(BulkDeleteGradeScale, {
-            size: "md",
+            size: MODAL_SIZE.MD,
             closeOnOutsideClick: false,
             closeOnEscape: false,
           })
@@ -576,7 +577,7 @@ function DropdownItems({ selectedGradeScales, resetAll, onModalStateChange }) {
         className="remove-button-styles w-100 border-none transparent-bg p-0 rounded-2 pointer-cursor"
         onClick={() =>
           handleShowModal(BulkActivateGradeScaleCategory, {
-            size: "md",
+            size: MODAL_SIZE.MD,
             closeOnOutsideClick: false,
             closeOnEscape: false,
           })
@@ -592,7 +593,7 @@ function DropdownItems({ selectedGradeScales, resetAll, onModalStateChange }) {
         className="remove-button-styles w-100 border-none transparent-bg p-0 rounded-2 pointer-cursor"
         onClick={() => {
           handleShowModal(BulkDeactivateGradeScaleCategory, {
-            size: "md",
+            size: MODAL_SIZE.MD,
             closeOnOutsideClick: true,
             closeOnEscape: true,
           });

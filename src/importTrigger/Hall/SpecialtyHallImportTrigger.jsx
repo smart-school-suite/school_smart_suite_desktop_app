@@ -11,12 +11,13 @@ import {
 import { SPECIALTY_HALL_COLUMNS } from "../../utils/hall/specialtyHallColumns";
 import { specialtyHallImportColDefs } from "../../utils/table/colDefs/hall/specialtyHallImportColDefs";
 import Button from "../../components/Buttons/Button";
+import { MODAL_SIZE } from "@/constants/ui";
 function SpecialtyHallImportTrigger() {
   return (
     <ModalButton
       action={{ modalContent: ImportWizzard }}
       closeOnOutsideClick={false}
-      size={"xl"}
+      size={MODAL_SIZE.XL}
       rowData={{
         moduleState: "hallSpecialty",
         setImportStatus,

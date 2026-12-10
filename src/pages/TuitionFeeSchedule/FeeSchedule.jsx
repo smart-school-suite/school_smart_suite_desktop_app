@@ -22,6 +22,7 @@ import { Drawer } from "../../components/drawer/Drawer";
 import TableToolbar from "../../components/TableFilters/TableToolbar";
 import { TableFilterLayout } from "../../components/TableFilters/TableFilterPanel";
 import { useTableFilters } from "../../components/TableFilters/useTableFilters";
+import { MODAL_SIZE } from "@/constants/ui";
 function FeeSchedule() {
   const { data: feeSchedule, isLoading, error } = useGetFeeSchedule();
   const tableRef = useRef();
@@ -87,7 +88,7 @@ export function ActionComponent(props) {
   const [showDrawer, setShowDrawer] = useState(false);
   const [modalConfig, setModalConfig] = useState({
     component: null,
-    size: "md",
+    size: MODAL_SIZE.MD,
     closeOnOutsideClick: true,
     closeOnEscape: true,
   });
@@ -107,7 +108,7 @@ export function ActionComponent(props) {
 
   const handleShowModal = (Component, options = {}) => {
     const {
-      size = "md",
+      size = MODAL_SIZE.MD,
       closeOnOutsideClick = true,
       closeOnEscape = true,
     } = options;
@@ -172,14 +173,14 @@ export function ActionComponent(props) {
         <MenuItem
           label="View Schedule"
           icon={<CalendarDays size={16} strokeWidth={1.5} />}
-          onClick={() => handleShowModal(FeeScheduleSlots, { size: "md" })}
+          onClick={() => handleShowModal(FeeScheduleSlots, { size: MODAL_SIZE.MD })}
         />
         <HorizontalLine />
         <MenuItem
           label="Delete Schedule"
           danger
           icon={<Trash2 size={16} strokeWidth={1.5} />}
-          onClick={() => handleShowModal(DeleteFeeScheduleSlot, { size: "md" })}
+          onClick={() => handleShowModal(DeleteFeeScheduleSlot, { size: MODAL_SIZE.MD })}
         />
       </ActionButtonDropdown>
       <Drawer
