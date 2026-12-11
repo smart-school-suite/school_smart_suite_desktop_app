@@ -177,10 +177,7 @@ export const DateTimeRangeInput = forwardRef(
           : "";
 
     return (
-      <div
-        className="d-flex flex-row align-items-center gap-2 w-100"
-        style={{ height: "11dvh" }}
-      >
+      <div className="datetime-range-input d-flex flex-row align-items-center gap-2 w-100">
         {/* Start DateTime */}
         <div className="input-container w-50">
           <label htmlFor="startDateTime" className="font-size-sm">

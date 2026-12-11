@@ -10,6 +10,7 @@ import Switch from "../../components/FormComponents/InputComponents/Switch";
 import { useGetAllSystemAcademicYear } from "../../hooks/academicYear/useGetAllSystemAcademicYear";
 import { useGetActiveElectionTypes } from "../../hooks/electionType/useGetActiveElectionTypes";
 import { RichTextEditor } from "../../components/FormComponents/RichTextEditor/RichTextEditor";
+import "../../styles/formLayout.css";
 
 export const emptyElectionDetails = {
   title: "",
@@ -129,9 +130,9 @@ const ElectionDetailsForm = forwardRef(function ElectionDetailsForm(
     });
 
   return (
-    <div className="d-flex flex-column gap-4">
-      <div className="d-flex flex-column gap-3">
-        <span className="text-iron-500 font-size-xs fw-semibold text-uppercase" style={{ letterSpacing: "0.04em" }}>
+    <div className="form-layout">
+      <div className="form-layout__section">
+        <span className="form-layout__heading">
           Election
         </span>
         <Field label="Election type" hint="Positions on the ballot come from the election type.">
@@ -193,8 +194,8 @@ const ElectionDetailsForm = forwardRef(function ElectionDetailsForm(
         </Field>
       </div>
 
-      <div className="d-flex flex-column gap-3">
-        <span className="text-iron-500 font-size-xs fw-semibold text-uppercase" style={{ letterSpacing: "0.04em" }}>
+      <div className="form-layout__section">
+        <span className="form-layout__heading">
           Schedule
         </span>
         <DateTimeRangeInput
@@ -223,8 +224,8 @@ const ElectionDetailsForm = forwardRef(function ElectionDetailsForm(
         />
       </div>
 
-      <div className="d-flex flex-column gap-3">
-        <span className="text-iron-500 font-size-xs fw-semibold text-uppercase" style={{ letterSpacing: "0.04em" }}>
+      <div className="form-layout__section">
+        <span className="form-layout__heading">
           Settings
         </span>
         <Field label="Positions per applicant" hint="How many positions one person may apply for in this election.">

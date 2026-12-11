@@ -1,0 +1,81 @@
+/*
+ * Shared layout for drawer forms (create / edit election, create event, ...).
+ *
+ *   <div className="form-layout">
+ *     <div className="form-layout__section">
+ *       <span className="form-layout__heading">Schedule</span>
+ *       ...fields...
+ *     </div>
+ *   </div>
+ *
+ * The shared inputs size themselves to the window (7dvh, 11dvh, 18dvh), so
+ * spacing changed with screen height and tall inputs such as the rich-text
+ * editor spilled into the next section. Inside .form-layout every field sizes
+ * to its content and keeps one fixed slot under the control for its message,
+ * so the gaps are the same between every field and a message never shifts
+ * the layout.
+ */
+.form-layout {
+  --form-layout-gap: 0.25rem;
+  --form-layout-message: 1.25rem;
+  display: flex;
+  flex-direction: column;
+  gap: 2rem; /* between sections */
+}
+
+.form-layout__section {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem; /* between fields */
+}
+
+.form-layout__heading {
+  margin-bottom: 0.25rem;
+  color: var(--iron-500);
+  font-size: var(--font-size-xs);
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.form-layout .input-container,
+.form-layout .text-input-container,
+.form-layout .datetime-range-input {
+  height: auto;
+}
+
+.form-layout .input-container,
+.form-layout .text-input-container {
+  display: flex;
+  flex-direction: column;
+  gap: var(--form-layout-gap);
+}
+
+.form-layout .datetime-range-input {
+  align-items: flex-start !important;
+}
+
+/* The message under text, number, date and rich-text inputs. */
+.form-layout .input-container > .mt-auto,
+.form-layout .text-input-container > .mt-auto {
+  margin-top: 0 !important;
+  min-height: var(--form-layout-message);
+  line-height: var(--form-layout-message);
+}
+
+/* Dropdowns render their message under the box, only when there is one. */
+.form-layout .selected-box {
+  display: flex;
+  flex-direction: column;
+  gap: var(--form-layout-gap);
+  padding-bottom: calc(var(--form-layout-gap) + var(--form-layout-message));
+}
+
+.form-layout .selected-box:has(> span) {
+  padding-bottom: 0;
+}
+
+.form-layout .selected-box > span {
+  min-height: var(--form-layout-message);
+  line-height: var(--form-layout-message);
+}
