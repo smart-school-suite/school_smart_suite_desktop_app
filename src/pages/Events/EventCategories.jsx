@@ -29,7 +29,10 @@ import RectangleSkeleton from "../../components/SkeletonPageLoader/RectangularSk
 import Table from "../../components/Tables/Tables";
 import CustomTooltip from "../../components/Tooltips/Tooltip";
 import { Drawer } from "../../components/drawer/Drawer";
-import { NotFoundError } from "../../components/errors/Error";
+import CreateFirstState from "../../components/errors/CreateFirstState";
+import QueryErrorState from "../../components/errors/QueryErrorState";
+import CreateCategory from "../../DrawerContent/EventCategory/CreateCategory";
+import { isEmptyListError } from "../../utils/query/emptyList";
 import { useGetEventCategories } from "../../hooks/eventCategory/useGetEventCategories";
 import { ActivateIcon, DeleteIcon, SuspendIcon } from "../../icons/ActionIcons";
 import { eventCategoryColDefs } from "../../utils/table/colDefs/schoolEvent/eventCategoryColDefs";
@@ -39,7 +42,8 @@ import { useTableFilters } from "../../components/TableFilters/useTableFilters";
 import BulkActionsToast from "../../components/Toast/BulkActionsToast";
 import { MODAL_SIZE } from "@/constants/ui";
 function EventCategories() {
-  const { data: eventCategories, isLoading, error } = useGetEventCategories();
+  const { data: eventCategories, isLoading, isFetching, error, refetch } =
+    useGetEventCategories();
   const dispatch = useDispatch();
   const tableRef = useRef(null);
   const filters = useTableFilters("events/event-categories", tableRef);
@@ -74,11 +78,23 @@ function EventCategories() {
         <div className="h-100">
           {isLoading ? (
             <RectangleSkeleton width="100%" height="100%" />
-          ) : error ? (
-            <NotFoundError
-              title={error?.response?.data?.errors?.title}
-              description={error?.response?.data?.errors?.description}
-            ></NotFoundError>
+          ) : error && !isEmptyListError(error) ? (
+            <QueryErrorState
+              error={error}
+              fallbackTitle="Couldn't load the event categories"
+              onRetry={refetch}
+              isRetrying={isFetching}
+              mascotHeight="6rem"
+            />
+          ) : memoizedRowData.length === 0 ? (
+            // The API answers "no categories yet" with a 404; that is this state too.
+            <CreateFirstState
+              title="No event categories yet"
+              description="Categories group your school's events, such as Sports or Academic. Create one before creating an event."
+              createLabel="Create category"
+              drawerTitle="Create Event Category"
+              createDrawer={CreateCategory}
+            />
           ) : (
             <>
               <div className="d-flex flex-column gap-2 h-100">
