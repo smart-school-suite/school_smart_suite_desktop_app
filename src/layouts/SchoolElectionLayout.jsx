@@ -2,10 +2,10 @@ import { motion } from "framer-motion";
 import { Plus } from "lucide-react";
 import { useSelector } from "react-redux";
 import { Outlet, useLocation, useNavigate } from "react-router-dom";
+import Button from "../components/Buttons/Button";
 import DrawerTrigger from "../components/drawer/DrawerTrigger";
 import CreateElection from "../DrawerContent/Election/CreateElection";
 import { ElectionIcon } from "../icons/Icons";
-import Button from "../components/Buttons/Button";
 const TABS = [
   { title: "Elections", path: "/elections" },
   { title: "Types", path: "/election-type" },
@@ -37,7 +37,12 @@ function SchoolElectionLayout() {
               </div>
               <span className="font-size-sm fw-semibold">Manage Elections</span>
             </div>
-            <DrawerTrigger title="Create Election" placement="right" drawerChildren={CreateElection}>
+            <DrawerTrigger 
+             title="Create Election" 
+             placement="right" 
+             drawerChildren={CreateElection}
+             size="lg"
+             >
               <Button>
                 <Plus size={15} />
                 <span>Create Election</span>

@@ -1,8 +1,5 @@
 import { useEffect, useState } from "react";
-import {
-  nameSchema,
-  textareaSchema,
-} from "../../utils/validation";
+import Button from "../../components/Buttons/Button";
 import HorizontalDashedLine from "../../components/DashedLine/HorizonetalDashedLine";
 import { NotFoundError } from "../../components/errors/Error";
 import FormErrorBanner from "../../components/errors/FormErrorBanner";
@@ -18,7 +15,10 @@ import {
   hasNonEmptyValue,
   optionalValidateObject,
 } from "../../utils/functions";
-import Button from "../../components/Buttons/Button";
+import {
+  nameSchema,
+  textareaSchema,
+} from "../../utils/validation";
 function UpdateBatch({ handleClose, drawerData }) {
   const { id: batchId } = drawerData;
   const { mutate: updateBatch, isPending } = useUpdateBatch(handleClose);
@@ -89,7 +89,7 @@ function UpdateBatch({ handleClose, drawerData }) {
             description={error?.response?.data?.errors?.description}
           ></NotFoundError>
         ) : (
-          <div>
+          <div className="d-flex flex-column gap-3">
             <div>
               <label htmlFor="batchTitle" className="font-size-sm">
                 Batch Title

@@ -1,33 +1,31 @@
-import {
-  TextAreaInput,
-  TextInput,
-} from "../../../components/FormComponents/InputComponents";
+import { MODAL_SIZE } from "@/constants/ui";
+import { AnimatePresence, motion } from "framer-motion";
+import { CircleCheck, Info, ShieldAlert, TriangleAlert } from "lucide-react";
+import { useRef, useState } from "react";
+import { useDispatch, useSelector } from "react-redux";
+import AnnouncementDiscardWarning from "../../../ModalContent/Announcement/AnnouncementDiscardWarning";
+import { resetCreateAnnouncement, setAnnouncementContent } from "../../../Slices/announcement/announcementSlice";
+import Button, { CloseButton } from "../../../components/Buttons/Button";
 import HorizontalDashedLine from "../../../components/DashedLine/HorizonetalDashedLine";
+import { ModalButton } from "../../../components/DataTableComponents/ActionComponent";
 import CustomDropdown, {
   MultiSelectDropdown,
 } from "../../../components/Dropdowns/Dropdowns";
 import {
-  nameSchema,
-  textareaSchema,
-} from "../../../utils/validation";
+  TextAreaInput,
+  TextInput,
+} from "../../../components/FormComponents/InputComponents";
+import RectangleSkeleton from "../../../components/SkeletonPageLoader/RectangularSkeleton";
+import FormErrorBanner from "../../../components/errors/FormErrorBanner";
 import { useGetAnnouncementCategories } from "../../../hooks/announcement/useGetAnnouncementCategories";
 import { useGetAnnouncementLabels } from "../../../hooks/announcement/useGetAnnouncementLabels";
 import { useGetAnnouncementTags } from "../../../hooks/announcement/useGetAnnouncementTags";
-import { useSelector, useDispatch } from "react-redux";
-import { setAnnouncementContent } from "../../../Slices/announcement/announcementSlice";
-import { useRef } from "react";
-import { ShieldAlert, Info, TriangleAlert, CircleCheck } from "lucide-react";
-import RectangleSkeleton from "../../../components/SkeletonPageLoader/RectangularSkeleton";
-import { motion, AnimatePresence } from "framer-motion";
-import { ModalButton } from "../../../components/DataTableComponents/ActionComponent";
-import { allFieldsValid } from "../../../utils/functions";
-import { useState } from "react";
-import { resetCreateAnnouncement } from "../../../Slices/announcement/announcementSlice";
-import AnnouncementDiscardWarning from "../../../ModalContent/Announcement/AnnouncementDiscardWarning";
-import FormErrorBanner from "../../../components/errors/FormErrorBanner";
 import { useFormError } from "../../../hooks/form/useFormError";
-import Button, { CloseButton } from "../../../components/Buttons/Button";
-import { MODAL_SIZE } from "@/constants/ui";
+import { allFieldsValid } from "../../../utils/functions";
+import {
+  textareaSchema,
+  titleSchema
+} from "../../../utils/validation";
 function AnnouncementContent({ handleClose, currentStep, nextStep, fullStep }) {
   const { formError, errorBannerRef, setClientError, clearFormError } =
     useFormError();
@@ -411,7 +409,7 @@ function AnnouncementContent({ handleClose, currentStep, nextStep, fullStep }) {
                   }),
                 )
               }
-              validationSchema={nameSchema({
+              validationSchema={titleSchema({
                 min: 3,
                 max: 200,
                 required: true,

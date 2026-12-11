@@ -5,7 +5,6 @@ import { useSelector } from "react-redux";
 import { Outlet, useLocation, useNavigate } from "react-router-dom";
 import Button from "../components/Buttons/Button";
 import DrawerTrigger from "../components/drawer/DrawerTrigger";
-import JobPopOver from "../components/Popover/JobPopover";
 import CreateAnnouncementWizzard from "../DrawerContent/Announcement/CreateAnnouncement/CreateAnnouncementWizzard";
 import CreateAnnouncementCategory from "../DrawerContent/AnnouncementCategory/CreateAnnouncementCategory";
 import { useGetAnnouncementSummary } from "../hooks/announcement/useGetAnnouncementSummary";
@@ -69,7 +68,7 @@ function AnnouncementLayout() {
               </span>
             </div>
             <div className="d-flex flex-row align-items-center gap-2">
-              <JobPopOver category={"Hall"} />
+  
               {onCategoryTab ? (
                 <DrawerTrigger
                   title="Create Announcement Category"

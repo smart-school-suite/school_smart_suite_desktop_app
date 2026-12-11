@@ -1,5 +1,6 @@
 import { DRAWER_SIZE } from "@/constants/ui";
 import { motion } from "framer-motion";
+import { CalendarHeart } from "lucide-react";
 import { useSelector } from "react-redux";
 import { Outlet, useLocation, useNavigate } from "react-router-dom";
 import Button from "../components/Buttons/Button";
@@ -42,7 +43,7 @@ function SchoolEventLayout() {
                   borderRadius: "0.5rem",
                 }}
               >
-                <EventIcon size={16} />
+                <CalendarHeart size={16} strokeWidth={1}/>
               </div>
               <span className="font-size-sm fw-semibold">Manage School Events</span>
             </div>
