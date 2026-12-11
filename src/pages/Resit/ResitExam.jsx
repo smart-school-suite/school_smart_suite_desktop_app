@@ -27,14 +27,7 @@ import { CreateIcon, DeleteIcon } from "../../icons/ActionIcons";
 import { ExamIcon } from "../../icons/Icons";
 import DeleteResitExam from "../../ModalContent/ResitExam/DeleteResitExam";
 import { resitExamColDefs } from "../../utils/table/colDefs/resit/resitExamColDefs";
-<<<<<<< HEAD
-=======
-import TableToolbar from "../../components/TableFilters/TableToolbar";
-import { TableFilterLayout } from "../../components/TableFilters/TableFilterPanel";
-import { useTableFilters } from "../../components/TableFilters/useTableFilters";
-import Button from "../../components/Buttons/Button";
 import { MODAL_SIZE } from "@/constants/ui";
->>>>>>> 597ffed18315a6fd1b9658b54b1b874bf05dcce1
 function ResitExam() {
   const { data: resitExams, isLoading, error } = useGetAllResitExams();
   const darkMode = useSelector((state) => state.theme.darkMode);
