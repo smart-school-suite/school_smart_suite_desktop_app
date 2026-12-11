@@ -1603,6 +1603,10 @@ textarea::-webkit-scrollbar-thumb:hover {
   height: 18dvh;
 }
 
+.datetime-range-input {
+  height: 11dvh;
+}
+
 .date-input-field {
   font-variant-numeric: tabular-nums;
   font-feature-settings: '"tnum"';
