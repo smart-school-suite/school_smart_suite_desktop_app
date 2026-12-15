@@ -1,4 +1,4 @@
-import { useState, useRef } from "react";
+import { useMemo, useState, useRef } from "react";
 import { format, isValid as isValidDate, parseISO } from "date-fns";
 import { usePayAdditionalFee } from "../../hooks/additionalFee/usePayAdditionalFee";
 import { InputGroup } from "../../components/FormComponents/InputComponents";
@@ -14,6 +14,34 @@ import Button from "../../components/Buttons/Button";
 import ProfileAvatar, { getInitials } from "../../components/Profile/ProfileAvatar";
 import { Badge } from "../../components/Renderer/badges";
 import { assetUrl } from "../../utils/assets";
+
+const LAST_METHOD_KEY = "sss:additional-fee:last-payment-method";
+const FALLBACK_METHODS = ["cash", "bank_transfer"];
+
+const readLastMethod = () => {
+  try {
+    return localStorage.getItem(LAST_METHOD_KEY);
+  } catch {
+    return null;
+  }
+};
+
+const rememberMethod = (method) => {
+  try {
+    if (method) localStorage.setItem(LAST_METHOD_KEY, method);
+  } catch {
+    // Storage unavailable: suggestions fall back to the defaults.
+  }
+};
+
+/** Up to three one-tap options: the last method used here first, then common ones. */
+const buildSuggestions = (lastMethod) =>
+  [lastMethod, ...FALLBACK_METHODS, ...paymentMethods.map((m) => m.value)]
+    .filter((value, index, all) => value && all.indexOf(value) === index)
+    .map((value) => paymentMethods.find((m) => m.value === value))
+    .filter(Boolean)
+    .slice(0, 3)
+    .map((method) => ({ ...method, isLastUsed: method.value === lastMethod }));
 
 const formatDueDate = (value) => {
   if (!value) return "—";
@@ -54,6 +82,7 @@ function PayAdditionalFee({ handleClose, drawerData }) {
   const userCurrencySymbol =
     currencyState?.schoolDetails?.school?.country?.currency || "";
   const amountDueLabel = `${formatNumber(amountDue)} ${userCurrencySymbol}`.trim();
+  const suggestions = useMemo(() => buildSuggestions(readLastMethod()), []);
   const [formData, setFormData] = useState({
     amount: amountDue ? String(amountDue) : "",
     payment_method: "",
@@ -83,6 +112,19 @@ function PayAdditionalFee({ handleClose, drawerData }) {
     if (stateFn === setFormData) clearFormError();
     stateFn((prev) => ({ ...prev, [field]: value }));
   };
+  const handleSuggestion = (method) => {
+    clearFormError();
+    setFormData((prev) => ({
+      ...prev,
+      amount: String(amountDue),
+      payment_method: { value: method.value },
+    }));
+    setIsValid((prev) => ({ ...prev, amount: true }));
+    setErrors((prev) => ({ ...prev, payment_method: "" }));
+  };
+  const isSuggestionActive = (method) =>
+    Number(formData.amount) === amountDue &&
+    formData.payment_method?.value === method.value;
   const handleSubmit = async () => {
     if (isPaid) {
       setClientError("Fee Already Paid", "This additional fee has already been paid in full.");
@@ -109,6 +151,7 @@ function PayAdditionalFee({ handleClose, drawerData }) {
       return;
     }
     clearFormError();
+    rememberMethod(formData.payment_method.value);
     payAdditionalFee({
       ...formData,
       amount: enteredAmount,
@@ -158,6 +201,36 @@ function PayAdditionalFee({ handleClose, drawerData }) {
           </div>
           <div className="form-layout__section">
             <span className="form-layout__heading">Payment</span>
+            {!isPaid && amountDue > 0 && (
+              <div className="d-flex flex-column gap-1">
+                <span className="font-size-sm text-iron-500">Quick pay</span>
+                <div className="d-flex flex-row flex-wrap gap-2">
+                  {suggestions.map((method) => {
+                    const active = isSuggestionActive(method);
+                    return (
+                      <button
+                        key={method.value}
+                        type="button"
+                        aria-pressed={active}
+                        onClick={() => handleSuggestion(method)}
+                        className={`rounded-pill d-inline-flex align-items-center gap-1 border-0 fw-normal px-2 py-1 font-size-sm pointer-cursor ${
+                          active
+                            ? "primary-background-100 color-primary"
+                            : "bg-iron-100 text-iron-500"
+                        }`}
+                      >
+                        <span>
+                          {amountDueLabel} · {method.label}
+                        </span>
+                        {method.isLastUsed && (
+                          <span className="font-size-xs opacity-75">(last used)</span>
+                        )}
+                      </button>
+                    );
+                  })}
+                </div>
+              </div>
+            )}
             <div>
               <label htmlFor="amount" className="font-size-sm">
                 Amount{" "}
