@@ -1,24 +1,61 @@
 import { useState, useRef } from "react";
+import { format, isValid as isValidDate, parseISO } from "date-fns";
 import { usePayAdditionalFee } from "../../hooks/additionalFee/usePayAdditionalFee";
 import { InputGroup } from "../../components/FormComponents/InputComponents";
 import { numberSchema } from "../../utils/validation";
 import { useSelector } from "react-redux";
 import CustomDropdown from "../../components/Dropdowns/Dropdowns";
 import { paymentMethods } from "../../data/data";
-import { allFieldsValid } from "../../utils/functions";
+import { allFieldsValid, formatNumber } from "../../utils/functions";
 import HorizontalDashedLine from "../../components/DashedLine/HorizonetalDashedLine";
 import FormErrorBanner from "../../components/errors/FormErrorBanner";
 import { useFormError } from "../../hooks/form/useFormError";
 import Button from "../../components/Buttons/Button";
+import ProfileAvatar, { getInitials } from "../../components/Profile/ProfileAvatar";
+import { Badge } from "../../components/Renderer/badges";
+import { assetUrl } from "../../utils/assets";
+
+const formatDueDate = (value) => {
+  if (!value) return "—";
+  const date = parseISO(value);
+  return isValidDate(date) ? format(date, "dd MMM yyyy") : value;
+};
+
+function SummaryRow({ label, children }) {
+  return (
+    <div className="d-flex flex-row align-items-start justify-content-between gap-2 font-size-sm">
+      <span className="text-iron-500 flex-shrink-0">{label}</span>
+      <span className="text-end text-break">{children}</span>
+    </div>
+  );
+}
+
 function PayAdditionalFee({ handleClose, drawerData }) {
   const amountRef = useRef();
   const methodRef = useRef();
-  const { id: additionalFeeId, amount } = drawerData;
+  const {
+    id: additionalFeeId,
+    amount,
+    status,
+    student_name: studentName,
+    first_name: firstName,
+    last_name: lastName,
+    specialty_name: specialtyName,
+    level_name: levelName,
+    category,
+    reason,
+    due_date: dueDate,
+    profile_picture: profilePicture,
+    profile_picture_url: profilePictureUrl,
+  } = drawerData;
+  const amountDue = Number(amount) || 0;
+  const isPaid = status === "paid";
   const currencyState = useSelector((state) => state.auth.user);
   const userCurrencySymbol =
     currencyState?.schoolDetails?.school?.country?.currency || "";
+  const amountDueLabel = `${formatNumber(amountDue)} ${userCurrencySymbol}`.trim();
   const [formData, setFormData] = useState({
-    amount: "",
+    amount: amountDue ? String(amountDue) : "",
     payment_method: "",
     fee_id: additionalFeeId,
   });
@@ -26,7 +63,7 @@ function PayAdditionalFee({ handleClose, drawerData }) {
     payment_method: "",
   });
   const [isValid, setIsValid] = useState({
-    amount: "",
+    amount: true,
   });
   const { mutate: payAdditionalFee, isPending } = usePayAdditionalFee(
     handleClose,
@@ -35,10 +72,10 @@ function PayAdditionalFee({ handleClose, drawerData }) {
   const { formError, errorBannerRef, setClientError, handleServerError, clearFormError } =
     useFormError("Failed To Pay Additional Fee");
   const handlePrevalidation = async () => {
-    const amount = await amountRef.current.triggerValidation();
+    const amountValid = await amountRef.current.triggerValidation();
     const paymentMethod = await methodRef.current.triggerValidation();
     return {
-      amount,
+      amount: amountValid,
       payment_method: paymentMethod,
     };
   };
@@ -47,80 +84,134 @@ function PayAdditionalFee({ handleClose, drawerData }) {
     stateFn((prev) => ({ ...prev, [field]: value }));
   };
   const handleSubmit = async () => {
+    if (isPaid) {
+      setClientError("Fee Already Paid", "This additional fee has already been paid in full.");
+      return;
+    }
     const prevalidation = await handlePrevalidation();
-    if (!allFieldsValid(prevalidation)) {
+    if (!allFieldsValid(prevalidation) || !allFieldsValid(isValid)) {
       setClientError("Invalid Fields", "Please Ensure All Fields Are Valid Before Submitting");
       return;
     }
-    if (!allFieldsValid(isValid)) {
-      setClientError("Invalid Fields", "Please Ensure All Fields Are Valid Before Submitting");
+    const enteredAmount = Number(formData.amount);
+    if (!Number.isFinite(enteredAmount) || enteredAmount > amountDue) {
+      setClientError(
+        "Amount Too High",
+        `The amount paid cannot be more than the amount due (${amountDueLabel}).`,
+      );
+      return;
+    }
+    if (enteredAmount !== amountDue) {
+      setClientError(
+        "Incomplete Payment",
+        `Additional fees are paid in full. Enter exactly ${amountDueLabel}.`,
+      );
       return;
     }
     clearFormError();
     payAdditionalFee({
       ...formData,
+      amount: enteredAmount,
       payment_method: formData.payment_method.value,
     }, { onError: handleServerError });
   };
   return (
     <>
-      <div className="drawer-content px-2 pt-3">
+      <div className="drawer-content px-2 pt-2">
         <FormErrorBanner
           ref={errorBannerRef}
           error={formError}
           onDismiss={clearFormError}
           className="mb-2"
         />
-        <div className="d-flex flex-column gap-3">
-          <div>
-            <label htmlFor="amount" className="font-size-sm">
-              Amount
-            </label>
-            <InputGroup
-              onChange={(value) =>
-                handleStateChange("amount", value, setFormData)
-              }
-              onValidationChange={(value) =>
-                handleStateChange("amount", value, setIsValid)
-              }
-              value={formData.amount}
-              validationSchema={numberSchema({
-                min: amount,
-                max: amount,
-                required: true,
-                integerOnly: false,
-                messages: {
-                  required: "Amount is required",
-                  min: `Minimum amount is ${amount} ${userCurrencySymbol}`,
-                  max: `Maximum amount is ${amount} ${userCurrencySymbol}`,
-                },
-              })}
-              placeholder={"Enter Amount Paid"}
-              InputGroupText={userCurrencySymbol}
-              ref={amountRef}
-            />
+        <div className="form-layout">
+          <div className="form-layout__section">
+            <span className="form-layout__heading">Paying for</span>
+            <div className="border rounded-3 d-flex flex-column">
+              <div className="d-flex flex-row align-items-center gap-2 p-2 border-bottom">
+                <ProfileAvatar
+                  src={[assetUrl(profilePicture), profilePictureUrl]}
+                  initials={getInitials(firstName, lastName, studentName)}
+                  size="2.25rem"
+                  alt={studentName || ""}
+                />
+                <div className="d-flex flex-column overflow-hidden flex-grow-1">
+                  <span className="font-size-sm fw-semibold text-truncate">
+                    {studentName || "—"}
+                  </span>
+                  <span className="font-size-xs text-iron-500 text-truncate">
+                    {[specialtyName, levelName].filter(Boolean).join(" · ") || "—"}
+                  </span>
+                </div>
+                {status && <Badge status={status} />}
+              </div>
+              <div className="d-flex flex-column gap-2 p-2">
+                <SummaryRow label="Category">{category || "—"}</SummaryRow>
+                {reason && <SummaryRow label="Reason">{reason}</SummaryRow>}
+                <SummaryRow label="Due date">{formatDueDate(dueDate)}</SummaryRow>
+              </div>
+              <div className="d-flex flex-row align-items-center justify-content-between p-2 border-top">
+                <span className="font-size-sm">Amount due</span>
+                <span className="fw-semibold">{amountDueLabel}</span>
+              </div>
+            </div>
           </div>
-          <div>
-            <label htmlFor="paymentMethod" className="font-size-sm">
-              Payment Method
-            </label>
-            <CustomDropdown
-              data={paymentMethods}
-              valueKey={["value"]}
-              displayKey={["label"]}
-              direction="down"
-              onError={(value) =>
-                handleStateChange("payment_method", value, setErrors)
-              }
-              onSelect={(value) =>
-                handleStateChange("payment_method", value, setFormData)
-              }
-              error={errors.payment_method}
-              errorMessage="Payment Method Required"
-              placeholder="Select Payment Method"
-              ref={methodRef}
-              value={formData.payment_method}
-            />
+          <div className="form-layout__section">
+            <span className="form-layout__heading">Payment</span>
+            <div>
+              <label htmlFor="amount" className="font-size-sm">
+                Amount{" "}
+                <span className="text-iron-400">
+                  (exactly {amountDueLabel})
+                </span>
+              </label>
+              <InputGroup
+                onChange={(value) =>
+                  handleStateChange("amount", value, setFormData)
+                }
+                onValidationChange={(value) =>
+                  handleStateChange("amount", value, setIsValid)
+                }
+                value={formData.amount}
+                step="0.01"
+                validationSchema={numberSchema({
+                  min: amountDue,
+                  max: amountDue,
+                  required: true,
+                  integerOnly: false,
+                  messages: {
+                    required: "Amount is required",
+                    min: `Additional fees are paid in full: enter ${amountDueLabel}`,
+                    max: `Amount cannot be more than ${amountDueLabel}`,
+                  },
+                })}
+                placeholder={"Enter Amount Paid"}
+                InputGroupText={userCurrencySymbol}
+                ref={amountRef}
+              />
+            </div>
+            <div>
+              <label htmlFor="paymentMethod" className="font-size-sm">
+                Payment Method
+              </label>
+              <CustomDropdown
+                data={paymentMethods}
+                valueKey={["value"]}
+                displayKey={["label"]}
+                direction="down"
+                onError={(value) =>
+                  handleStateChange("payment_method", value, setErrors)
+                }
+                onSelect={(value) =>
+                  handleStateChange("payment_method", value, setFormData)
+                }
+                error={errors.payment_method}
+                errorMessage="Payment Method Required"
+                placeholder="Select Payment Method"
+                ref={methodRef}
+                value={formData.payment_method}
+              />
+            </div>
           </div>
         </div>
       </div>
@@ -131,7 +222,13 @@ function PayAdditionalFee({ handleClose, drawerData }) {
             <Button variant="ghost" onClick={() => handleClose()}>
               Cancel
             </Button>
-            <Button onClick={() => handleSubmit()} loading={isPending}>Pay Additional Fee</Button>
+            <Button
+              onClick={() => handleSubmit()}
+              loading={isPending}
+              disabled={isPaid}
+            >
+              {isPaid ? "Already Paid" : `Pay ${amountDueLabel}`}
+            </Button>
           </div>
         </div>
       </div>

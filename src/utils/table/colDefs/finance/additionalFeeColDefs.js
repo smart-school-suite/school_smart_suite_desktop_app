@@ -6,15 +6,15 @@ import {
   textColumn,
 } from "@/utils/table/columns";
 import CurrencyComponent from "../../../../components/DataTableComponents/CurrencyComponent";
-import { TeacherAvatarComponent } from "../../../../components/DataTableComponents/TeacherTableAvatar";
 import TextComponent from "../../../../components/DataTableComponents/TextComponent";
+import { AvatarRenderer } from "../../../../components/Renderer/AvatarRenderer";
 
 export function additionalFeeColDefs({ ActionComponent }) {
   return [
     textColumn({
       field: "profile_picture",
       headerName: "Avatar",
-      cellRenderer: TeacherAvatarComponent,
+      cellRenderer: AvatarRenderer,
     }),
     textColumn({
       field: "student_name",
