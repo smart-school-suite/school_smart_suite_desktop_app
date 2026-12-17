@@ -56,10 +56,9 @@ function JobIssueCard({
             style={{
               width: "2rem",
               height: "2rem",
-              background: "#fff2c5",
               flexShrink: 0,
             }}
-            className="primary-background-100 rounded-2 d-flex flex-row align-items-center justify-content-center"
+            className="bg-old-lace-100 rounded-2 d-flex flex-row align-items-center justify-content-center"
           >
             {icon ?? <TriangleAlert size={16} color="#ff9800" />}
           </div>
