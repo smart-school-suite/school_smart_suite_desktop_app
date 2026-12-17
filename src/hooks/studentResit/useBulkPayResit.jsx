@@ -7,8 +7,8 @@ export const useBulkPayStudentResit = (handleClose, resetAll) => {
   const queryClient = useQueryClient();
   return useMutation({
     mutationFn: bulkPayStudentResit,
-    onSuccess: () => {
-      invalidateResitPayments(queryClient);
+    onSuccess: (_data, variables) => {
+      invalidateResitPayments(queryClient, { resitIds: (variables?.paymentData ?? []).map((row) => row.resit_id) });
 
       if (handleClose) {
         handleClose();

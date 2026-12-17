@@ -1,3 +1,4 @@
+import { invalidateRegistrationFeePayments } from "./registrationFeeKeys";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { payRegistrationFees } from "../../services/registrationFee";
 import toast from "react-hot-toast";
@@ -6,11 +7,8 @@ export const usePayRegistrationFee = (handleClose) => {
   const queryClient = useQueryClient();
   return useMutation({
     mutationFn: payRegistrationFees,
-    onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: ["registrationFees"] });
-      queryClient.invalidateQueries({
-        queryKey: ["registrationFeeTransactions"],
-      });
+    onSuccess: (_data, variables) => {
+      invalidateRegistrationFeePayments(queryClient, { feeIds: [variables?.registration_fee_id] });
 
       if (handleClose) {
         handleClose();

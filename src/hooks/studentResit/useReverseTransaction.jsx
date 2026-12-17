@@ -7,8 +7,8 @@ export const useReverseTransaction = (handleClose) => {
   const queryClient = useQueryClient();
   return useMutation({
     mutationFn: reverseTransaction,
-    onSuccess: () => {
-      invalidateResitPayments(queryClient);
+    onSuccess: (_data, variables) => {
+      invalidateResitPayments(queryClient, { removedTransactionIds: [variables] });
 
       if (handleClose) {
         handleClose();

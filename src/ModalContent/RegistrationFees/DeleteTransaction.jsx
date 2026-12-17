@@ -3,7 +3,7 @@ import FeeTransactionModal from "../Finance/FeeTransactionModal";
 import { describeRegistrationTransaction } from "./registrationTransactionRow";
 
 function DeleteTransaction({ handleClose, rowData }) {
-  const { mutate, isPending } = useDeleteRegistrationFeeTransaction(handleClose, rowData?.id);
+  const { mutate, isPending } = useDeleteRegistrationFeeTransaction(handleClose);
   return (
     <FeeTransactionModal
       action="delete"

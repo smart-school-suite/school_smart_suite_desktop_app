@@ -1,9 +1,10 @@
+import { registrationFeeKeys } from "./registrationFeeKeys";
 import { useQuery } from "@tanstack/react-query";
 import { getRegistrationFeeTransactionDetails } from "../../services/registrationFee";
 
 export const useGetRegistrationFeeTransactionDetails = (transactionId) => {
      return useQuery({
-         queryKey:["registrationFeeTransaction", transactionId],
+         queryKey: registrationFeeKeys.transaction(transactionId),
          queryFn:() => getRegistrationFeeTransactionDetails(transactionId)
      })
 }

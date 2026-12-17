@@ -1,3 +1,4 @@
+import { invalidateRegistrationFeePayments, bulkTransactionIds } from "./registrationFeeKeys";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { bulkReverseRegistrationFeeTransaction } from "../../services/registrationFee";
 import ToastSuccess from "../../components/Toast/ToastSuccess";
@@ -9,11 +10,8 @@ export const useBulkReverseRegistrationFeeTransactions = (
   const queryClient = useQueryClient();
   return useMutation({
     mutationFn: bulkReverseRegistrationFeeTransaction,
-    onSuccess: () => {
-      queryClient.invalidateQueries({
-        queryKey: ["registrationFeeTransactions"],
-      });
-      queryClient.invalidateQueries({ queryKey: ["registrationFees"] });
+    onSuccess: (_data, variables) => {
+      invalidateRegistrationFeePayments(queryClient, { removedTransactionIds: bulkTransactionIds(variables) });
       if (handleClose) {
         handleClose();
       }
