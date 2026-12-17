@@ -1,4 +1,5 @@
 import { useMutation, useQueryClient } from "@tanstack/react-query";
+import { invalidateTuitionFeeQueries } from "../tuitionFee/tuitionFeeKeys";
 import { bulkReverseTuitionFeeTransaction } from "../../services/feePayment";
 import toast from "react-hot-toast";
 import ToastSuccess from "../../components/Toast/ToastSuccess";
@@ -7,9 +8,7 @@ export const useBulkReverseTuitionFeeTransactions = (handleClose, resetAll) => {
   return useMutation({
     mutationFn: bulkReverseTuitionFeeTransaction,
     onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: ["tuitionFeesTransactions"] });
-      queryClient.invalidateQueries({ queryKey: ["feesPaid"] });
-      queryClient.invalidateQueries({ queryKey: ["tuitionFees"] });
+      invalidateTuitionFeeQueries(queryClient);
       if (handleClose) {
         handleClose();
       }

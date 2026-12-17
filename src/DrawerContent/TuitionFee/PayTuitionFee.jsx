@@ -1,41 +1,119 @@
-import { useRef, useState } from "react";
-import { usePayTuitionFee } from "../../hooks/FeePayment/usePayTuitionFee";
+import { useMemo, useRef, useState } from "react";
 import { useSelector } from "react-redux";
-import CustomDropdown from "../../components/Dropdowns/Dropdowns";
-import { paymentMethods } from "../../data/data";
-import { InputGroup } from "../../components/FormComponents/InputComponents";
-import { numberSchema } from "../../utils/validation";
-import { allFieldsValid, formatNumber } from "../../utils/functions";
 import HorizontalDashedLine from "../../components/DashedLine/HorizonetalDashedLine";
+import CustomDropdown from "../../components/Dropdowns/Dropdowns";
 import FormErrorBanner from "../../components/errors/FormErrorBanner";
+import { InputGroup } from "../../components/FormComponents/InputComponents";
+import ProfileAvatar, { getInitials } from "../../components/Profile/ProfileAvatar";
+import { Badge } from "../../components/Renderer/badges";
+import { paymentMethods } from "../../data/data";
+import { usePayTuitionFee } from "../../hooks/FeePayment/usePayTuitionFee";
 import { useFormError } from "../../hooks/form/useFormError";
+import { assetUrl } from "../../utils/assets";
+import {
+  SECTION_HEADING_CLASS,
+  buildAmountSuggestions,
+  chipClassName,
+  feeBalance,
+  formatMoney,
+  quickPayMethods,
+  readLastMethod,
+  rememberMethod,
+  toCents,
+} from "../../utils/finance/additionalFeePayment";
+import { allFieldsValid } from "../../utils/functions";
+import { numberSchema } from "../../utils/validation";
 import Button from "../../components/Buttons/Button";
+
+/*
+ * Spacing: three steps only, so related things sit together and groups
+ * read as groups.
+ *   gap-3  between sections (Paying for / Payment)
+ *   gap-2  between the items of a section (heading, card, fields)
+ *   gap-1  inside a field (label, control, suggestions)
+ */
+
+// "completed" is what the API calls a tuition fee with nothing left to pay.
+const isTuitionFeeSettled = (fee) => fee?.status === "completed";
+
+// The API stores the format as "one time"; accept the other spellings too.
+const isOneTimePayer = (fee) =>
+  String(fee?.payment_format ?? "")
+    .toLowerCase()
+    .replace(/[\s_]+/g, "-") === "one-time";
+
+// The fee shape the shared helpers expect.
+const tuitionAsFee = (fee) => ({
+  amount: fee?.tuition_fee_total,
+  amount_paid: fee?.amount_paid,
+  balance: fee?.amount_left,
+});
+
+function SummaryRow({ label, children, strong = false }) {
+  return (
+    <div className="d-flex flex-row align-items-start justify-content-between gap-2 font-size-sm">
+      <span className="text-iron-500 flex-shrink-0">{label}</span>
+      <span className={`text-end text-break ${strong ? "fw-semibold" : ""}`}>{children}</span>
+    </div>
+  );
+}
+
 function PayTuitionFee({ handleClose, drawerData }) {
-  const { id: feeId, amount_left: amountLeft } = drawerData;
   const amountRef = useRef();
   const methodRef = useRef();
+  const {
+    id: tuitionId,
+    tuition_fee_total: feeTotal,
+    amount_paid: amountPaidRaw,
+    status,
+    name: studentName,
+    first_name: firstName,
+    last_name: lastName,
+    specialty_name: specialtyName,
+    level_name: levelName,
+    department,
+    school_year: schoolYear,
+    profile_picture: profilePicture,
+    profile_picture_url: profilePictureUrl,
+  } = drawerData;
+  const feeAmount = Number(feeTotal) || 0;
+  const amountPaid = Number(amountPaidRaw) || 0;
+  const balance = feeBalance(tuitionAsFee(drawerData));
+  const isPaid = isTuitionFeeSettled(drawerData) || balance <= 0;
+  const oneTime = isOneTimePayer(drawerData);
   const currencyState = useSelector((state) => state.auth.user);
   const userCurrencySymbol =
     currencyState?.schoolDetails?.school?.country?.currency || "";
-  const { mutate: payTuitionFee, isPending } = usePayTuitionFee(handleClose);
-  const { formError, errorBannerRef, setClientError, handleServerError, clearFormError } =
-    useFormError("Failed To Pay Tuition Fee");
+  const money = (value) => formatMoney(value, userCurrencySymbol);
+  // One-time payers settle the whole balance at once, so there is nothing to suggest.
+  const amountSuggestions = useMemo(
+    () => (oneTime ? [] : buildAmountSuggestions(balance)),
+    [balance, oneTime],
+  );
+  const lastMethod = useMemo(readLastMethod, []);
+  const quickPay = useMemo(() => quickPayMethods(lastMethod), [lastMethod]);
   const [formData, setFormData] = useState({
-    tuition_id: feeId,
-    payment_method: "",
-    amount: "",
-  });
-  const [isValid, setIsValid] = useState({
-    amount: "",
+    amount: oneTime && balance > 0 ? String(balance) : "",
+    payment_method: lastMethod ? { value: lastMethod } : "",
+    tuition_id: tuitionId,
   });
   const [errors, setErrors] = useState({
     payment_method: "",
   });
+  const [isValid, setIsValid] = useState({
+    amount: oneTime ? true : "",
+  });
+  const { mutate: payTuitionFee, isPending } = usePayTuitionFee(handleClose);
+  const { formError, errorBannerRef, setClientError, handleServerError, clearFormError } =
+    useFormError("Failed To Pay Tuition Fee");
+  const enteredAmount = Number(formData.amount);
+  const hasEnteredAmount =
+    formData.amount !== "" && Number.isFinite(enteredAmount) && enteredAmount > 0;
   const handlePrevalidation = async () => {
-    const amount = await amountRef.current.triggerValidation();
+    const amountValid = oneTime ? true : await amountRef.current.triggerValidation();
     const paymentMethod = await methodRef.current.triggerValidation();
     return {
-      amount,
+      amount: amountValid,
       payment_method: paymentMethod,
     };
   };
@@ -43,88 +121,227 @@ function PayTuitionFee({ handleClose, drawerData }) {
     if (stateFn === setFormData) clearFormError();
     stateFn((prev) => ({ ...prev, [field]: value }));
   };
+  const handlePickAmount = (value) => {
+    clearFormError();
+    setFormData((prev) => ({ ...prev, amount: String(value) }));
+    setIsValid((prev) => ({ ...prev, amount: true }));
+  };
+  const handleQuickPay = (method) => {
+    clearFormError();
+    setFormData((prev) => ({
+      ...prev,
+      amount: String(balance),
+      payment_method: { value: method.value },
+    }));
+    setIsValid((prev) => ({ ...prev, amount: true }));
+    setErrors((prev) => ({ ...prev, payment_method: "" }));
+  };
+  const isQuickPayActive = (method) =>
+    hasEnteredAmount &&
+    toCents(enteredAmount) === toCents(balance) &&
+    formData.payment_method?.value === method.value;
   const handleSubmit = async () => {
+    if (isPaid) {
+      setClientError("Fee Already Paid", "This tuition fee has already been paid in full.");
+      return;
+    }
     const prevalidation = await handlePrevalidation();
-    if (!allFieldsValid(prevalidation)) {
+    if (!allFieldsValid(prevalidation) || !allFieldsValid(isValid)) {
       setClientError("Invalid Fields", "Please Ensure All Fields Are Valid Before Submitting");
       return;
     }
-    if (!allFieldsValid(isValid)) {
-      setClientError("Invalid Fields", "Please Ensure All Fields Are Valid Before Submitting");
+    if (!hasEnteredAmount) {
+      setClientError("Invalid Amount", "Enter an amount greater than zero.");
+      return;
+    }
+    if (toCents(enteredAmount) > toCents(balance)) {
+      setClientError(
+        "Amount Too High",
+        `The amount paid cannot be more than the balance of ${money(balance)}.`,
+      );
+      return;
+    }
+    if (oneTime && toCents(enteredAmount) !== toCents(balance)) {
+      setClientError(
+        "Full Payment Required",
+        `This student pays in one time, so the full balance of ${money(balance)} is due.`,
+      );
       return;
     }
     clearFormError();
+    rememberMethod(formData.payment_method.value);
     payTuitionFee({
       ...formData,
+      amount: enteredAmount,
       payment_method: formData.payment_method.value,
     }, { onError: handleServerError });
   };
   return (
     <>
-      <div className="drawer-content pt-3 px-2">
+      <div className="drawer-content ps-2 pt-2">
         <FormErrorBanner
           ref={errorBannerRef}
           error={formError}
           onDismiss={clearFormError}
           className="mb-2"
         />
-        <div className="d-flex flex-column gap-2">
-          <div className="d-flex flex-column gap-2">
-            <label htmlFor="amount" className="font-size-sm">
-              Amount{" "}
-              <span className="text-iron-400">
-                {" "}
-                Hint(amount left: {formatNumber(amountLeft)}{" "}
-                {userCurrencySymbol})
-              </span>
-            </label>
-            <InputGroup
-              onChange={(value) =>
-                handleStateChange("amount", value, setFormData)
-              }
-              value={formData.amount}
-              step="0.01"
-              validationSchema={numberSchema({
-                min: 1,
-                max: amountLeft,
-                required: true,
-                integerOnly: false,
-                messages: {
-                  required: "Amount is required",
-                  min: `Amount must be atleast 1 ${userCurrencySymbol}`,
-                  max: `Amount must not exceed ${amountLeft} ${userCurrencySymbol}`,
-                },
-              })}
-              onValidationChange={(value) =>
-                handleStateChange("amount", value, setIsValid)
-              }
-              InputGroupText={userCurrencySymbol}
-              placeholder={"Enter Amount Paid"}
-              ref={amountRef}
-            />
-          </div>
-          <div className="d-flex flex-column gap-2">
-            <label htmlFor="paymentMethod" className="font-size-sm">
-              Payment Method
-            </label>
-            <CustomDropdown
-              data={paymentMethods}
-              valueKey={["value"]}
-              displayKey={["label"]}
-              direction="down"
-              onError={(value) =>
-                handleStateChange("payment_method", value, setErrors)
-              }
-              onSelect={(value) =>
-                handleStateChange("payment_method", value, setFormData)
-              }
-              error={errors.payment_method}
-              errorMessage="Payment Method Required"
-              placeholder="Select Payment Method"
-              ref={methodRef}
-              value={formData.payment_method}
-            />
-          </div>
+        <div className="d-flex flex-column gap-3">
+          <section className="d-flex flex-column gap-2">
+            <span className={SECTION_HEADING_CLASS}>Paying for</span>
+            <div className="border rounded-3 d-flex flex-column">
+              <div className="d-flex flex-row align-items-center gap-2 p-2 border-bottom">
+                <ProfileAvatar
+                  src={[assetUrl(profilePicture), profilePictureUrl]}
+                  initials={getInitials(firstName, lastName, studentName)}
+                  size="2.25rem"
+                  alt={studentName || ""}
+                />
+                <div className="d-flex flex-column overflow-hidden flex-grow-1">
+                  <span className="font-size-sm fw-semibold text-truncate">
+                    {studentName || "—"}
+                  </span>
+                  <span className="font-size-xs text-iron-500 text-truncate">
+                    {[specialtyName, levelName].filter(Boolean).join(" · ") || "—"}
+                  </span>
+                </div>
+                {status && <Badge status={status} />}
+              </div>
+              <div className="d-flex flex-column gap-2 p-2">
+                {department && <SummaryRow label="Department">{department}</SummaryRow>}
+                <SummaryRow label="Academic year">{schoolYear || "—"}</SummaryRow>
+                <SummaryRow label="Payment format">
+                  {oneTime ? "One time" : "Installments"}
+                </SummaryRow>
+              </div>
+              <div className="d-flex flex-column gap-2 p-2 border-top">
+                <SummaryRow label="Tuition fee">{money(feeAmount)}</SummaryRow>
+                {amountPaid > 0 && (
+                  <SummaryRow label="Already paid">{money(amountPaid)}</SummaryRow>
+                )}
+                <SummaryRow label="Balance" strong>{money(balance)}</SummaryRow>
+              </div>
+            </div>
+          </section>
+          <section className="d-flex flex-column gap-2">
+            <span className={SECTION_HEADING_CLASS}>Payment</span>
+            {!isPaid && (
+              <div className="d-flex flex-column gap-1">
+                <span className="font-size-sm">
+                  {oneTime ? "Pay with" : "Quick pay"} <span className="text-iron-400">(full {money(balance)})</span>
+                </span>
+                <div className="d-flex flex-row flex-wrap gap-1" role="group" aria-label="Quick pay">
+                  {quickPay.map((method) => {
+                    const active = isQuickPayActive(method);
+                    return (
+                      <button
+                        key={method.value}
+                        type="button"
+                        aria-pressed={active}
+                        onClick={() => handleQuickPay(method)}
+                        className={chipClassName(active)}
+                      >
+                        {method.label}
+                        {method.isLastUsed && (
+                          <span className="font-size-xs opacity-75">(last used)</span>
+                        )}
+                      </button>
+                    );
+                  })}
+                </div>
+              </div>
+            )}
+            {oneTime ? (
+              !isPaid && (
+                <div className="d-flex flex-column gap-1">
+                  <span className="font-size-sm">Amount</span>
+                  <div className="border rounded-3 p-2 d-flex flex-row align-items-center justify-content-between">
+                    <span className="font-size-sm fw-semibold">{money(balance)}</span>
+                    <span className="font-size-xs text-iron-500">Full balance</span>
+                  </div>
+                  <span className="font-size-xs text-iron-500">
+                    This student pays in one time, so the full balance is paid at once.
+                  </span>
+                </div>
+              )
+            ) : (
+              <div className="d-flex flex-column gap-1">
+                <label htmlFor="amount" className="font-size-sm">
+                  Amount <span className="text-iron-400">(up to {money(balance)})</span>
+                </label>
+                <InputGroup
+                  className="h-auto"
+                  onChange={(value) =>
+                    handleStateChange("amount", value, setFormData)
+                  }
+                  onValidationChange={(value) =>
+                    handleStateChange("amount", value, setIsValid)
+                  }
+                  value={formData.amount}
+                  step="0.01"
+                  validationSchema={numberSchema({
+                    min: 0.01,
+                    max: balance,
+                    required: true,
+                    integerOnly: false,
+                    messages: {
+                      required: "Amount is required",
+                      min: "Amount must be greater than zero",
+                      max: `Amount cannot be more than the balance of ${money(balance)}`,
+                    },
+                  })}
+                  placeholder={"Enter Amount Paid"}
+                  InputGroupText={userCurrencySymbol}
+                  ref={amountRef}
+                />
+                {!isPaid && amountSuggestions.length > 0 && (
+                  <div
+                    className="d-flex flex-row flex-wrap gap-1"
+                    role="group"
+                    aria-label="Suggested amounts"
+                  >
+                    {amountSuggestions.map(({ key, value, isFull }) => {
+                      const active = hasEnteredAmount && toCents(enteredAmount) === toCents(value);
+                      return (
+                        <button
+                          key={key}
+                          type="button"
+                          aria-pressed={active}
+                          onClick={() => handlePickAmount(value)}
+                          className={chipClassName(active)}
+                        >
+                          {money(value)}
+                          {isFull && <span className="font-size-xs opacity-75">· full</span>}
+                        </button>
+                      );
+                    })}
+                  </div>
+                )}
+              </div>
+            )}
+            <div className="d-flex flex-column gap-1">
+              <label htmlFor="paymentMethod" className="font-size-sm">
+                Payment Method
+              </label>
+              <CustomDropdown
+                data={paymentMethods}
+                valueKey={["value"]}
+                displayKey={["label"]}
+                direction="down"
+                onError={(value) =>
+                  handleStateChange("payment_method", value, setErrors)
+                }
+                onSelect={(value) =>
+                  handleStateChange("payment_method", value, setFormData)
+                }
+                error={errors.payment_method}
+                errorMessage="Payment Method Required"
+                className="h-auto"
+                placeholder="Select Payment Method"
+                ref={methodRef}
+                value={formData.payment_method}
+              />
+            </div>
+          </section>
         </div>
       </div>
       <div className="drawer-footer font-size-sm">
@@ -134,7 +351,17 @@ function PayTuitionFee({ handleClose, drawerData }) {
             <Button variant="ghost" onClick={() => handleClose()}>
               Cancel
             </Button>
-            <Button onClick={() => handleSubmit()} loading={isPending}>Pay Tuition Fee</Button>
+            <Button
+              onClick={() => handleSubmit()}
+              loading={isPending}
+              disabled={isPaid}
+            >
+              {isPaid
+                ? "Already Paid"
+                : hasEnteredAmount && toCents(enteredAmount) <= toCents(balance)
+                  ? `Pay ${money(enteredAmount)}`
+                  : "Pay Tuition Fee"}
+            </Button>
           </div>
         </div>
       </div>
