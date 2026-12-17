@@ -4,6 +4,7 @@ import {
   actionsColumn,
   dateColumn
 } from "@/utils/table/columns";
+import { htmlToPlainText } from "../../../richText/richText";
 import TextComponent from "../../../../components/DataTableComponents/TextComponent";
 export function expenseCategoryColDefs({ ActionComponent }) {
   return [
@@ -15,9 +16,13 @@ export function expenseCategoryColDefs({ ActionComponent }) {
     }),
     textColumn({
       field: "description",
+      // Saved by the rich text editor as HTML; show its plain text.
+      valueGetter: (params) => htmlToPlainText(params.data?.description),
       headerName: "Description",
       hide: false,
       cellRenderer: TextComponent,
+      cellRendererParams: { preserveCase: true },
+      tooltipValueGetter: (params) => htmlToPlainText(params.data?.description),
     }),
      textColumn({
       field: "status",

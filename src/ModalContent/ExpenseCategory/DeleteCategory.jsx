@@ -4,6 +4,7 @@ import { useFormError } from "../../hooks/form/useFormError";
 import Button, { CloseButton } from "../../components/Buttons/Button";
 import { Badge } from "../../components/Renderer/badges";
 import { Notice } from "../AdditionalFees/DeleteFeeParts";
+import { htmlToPlainText } from "../../utils/richText/richText";
 
 /**
  * Expenses keep a link to their category, so the API refuses to delete a
@@ -44,7 +45,7 @@ function DeleteCategory({ handleClose, rowData }) {
           <div className="d-flex flex-column overflow-hidden flex-grow-1">
             <span className="font-size-sm fw-semibold text-truncate">{name || "—"}</span>
             <span className="font-size-xs text-iron-500 text-truncate">
-              {hasCount ? `${expenses(expenseCount)} filed under it` : description || "Expense category"}
+              {hasCount ? `${expenses(expenseCount)} filed under it` : htmlToPlainText(description) || "Expense category"}
             </span>
           </div>
           {status && <Badge status={status} />}
