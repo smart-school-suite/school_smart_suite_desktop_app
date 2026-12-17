@@ -2,7 +2,8 @@ import { BadgeRenderer } from "@/components/Renderer/badges";
 import {
   textColumn,
   actionsColumn,
-  dateColumn
+  dateColumn,
+  numberColumn,
 } from "@/utils/table/columns";
 import TextComponent from "../../../../components/DataTableComponents/TextComponent";
 export function additionalFeeCategoryColDefs({ ActionComponent }) {
@@ -18,6 +19,11 @@ export function additionalFeeCategoryColDefs({ ActionComponent }) {
       headerName: "Description",
       hide: false,
       cellRenderer: TextComponent,
+    }),
+    numberColumn({
+      field: "fees_count",
+      headerName: "Fees Billed",
+      hide: false,
     }),
      textColumn({
       field: "status",
