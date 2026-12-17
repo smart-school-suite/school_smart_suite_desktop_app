@@ -2,8 +2,21 @@ import { useDeleteAdditionalFeeCategory } from "../../hooks/additionalFee/useDel
 import FormErrorBanner from "../../components/errors/FormErrorBanner";
 import { useFormError } from "../../hooks/form/useFormError";
 import Button, { CloseButton } from "../../components/Buttons/Button";
+import { Badge } from "../../components/Renderer/badges";
+import { Notice } from "./DeleteFeeParts";
+
+/**
+ * Students billed under a category keep a link to it, so the API refuses to
+ * delete a category that still has fees. The modal says so up front (using
+ * fees_count from the list) instead of letting the delete fail.
+ */
 function DeleteCategory({ handleClose, rowData }) {
-  const categoryId = rowData.id;
+  const category = rowData ?? {};
+  const { id: categoryId, title, description, status } = category;
+  const hasCount = category.fees_count !== undefined && category.fees_count !== null;
+  const feeCount = Number(category.fees_count) || 0;
+  const unpaidCount = Number(category.unpaid_fees_count) || 0;
+  const inUse = hasCount && feeCount > 0;
   const { mutate: deleteCategory, isPending } =
     useDeleteAdditionalFeeCategory(handleClose);
   const { formError, errorBannerRef, handleServerError, clearFormError } =
@@ -12,53 +25,70 @@ function DeleteCategory({ handleClose, rowData }) {
     clearFormError();
     deleteCategory(categoryId, { onError: handleServerError });
   };
+  const fees = (n) => `${n} ${n === 1 ? "fee" : "fees"}`;
   return (
-    <>
-      <div className="w-100">
-        <div
-          className="border-bottom rounded-top-4 p-2 d-flex flex-column justify-content-center"
-          style={{ height: "6dvh", background: "#f9f9f9" }}
-        >
-          <div className="d-flex flex-row align-items-center justify-content-between">
-            <div>
-              <span className="font-size-sm fw-semibold">
-                Delete Category
-              </span>
-            </div>
-            <CloseButton onClick={() => handleClose()} />
-          </div>
-        </div>
+    <div className="w-100 d-flex flex-column">
+      <div
+        className="border-bottom rounded-top-4 p-2 d-flex flex-row align-items-center justify-content-between"
+        style={{ background: "#f9f9f9" }}
+      >
+        <span className="font-size-sm fw-semibold">Delete Fee Category</span>
+        <CloseButton onClick={() => handleClose()} />
+      </div>
+      <div className="d-flex flex-column gap-2 p-2">
         <FormErrorBanner
           ref={errorBannerRef}
           error={formError}
           onDismiss={clearFormError}
-          className="mx-2 mt-2 mb-0"
+          className="mb-0"
         />
-        <div className="px-1 d-flex flex-column gap-2 font-size-sm pt-3">
-          <span className="fw-semibold">Are you Absolutely sure ?</span>
-          <p>
-            This action cannot be undone. This will Permanently delete This
-            account and remove this account data from our servers
-          </p>
-        </div>
-        <div className="mt-auto border-top p-2" style={{ height: "8dvh" }}>
-          <div className="d-flex flex-row align-items-center justify-content-end gap-2 w-100">
-            <Button variant="secondary" className="w-50" onClick={handleClose}>
-              Cancel
-            </Button>
-            <Button
-              className="w-50"
-              onClick={() => {
-                handleDelete();
-              }}
-              loading={isPending}
-            >
-              Yes, Delete
-            </Button>
+        <div className="border rounded-3 d-flex flex-row align-items-center gap-2 p-2">
+          <div className="d-flex flex-column overflow-hidden flex-grow-1">
+            <span className="font-size-sm fw-semibold text-truncate">{title || "—"}</span>
+            <span className="font-size-xs text-iron-500 text-truncate">
+              {hasCount ? `${fees(feeCount)} billed` : description || "Additional fee category"}
+            </span>
           </div>
+          {status && <Badge status={status} />}
         </div>
+        {inUse ? (
+          <Notice>
+            {fees(feeCount)} {feeCount === 1 ? "was" : "were"} billed under this category
+            {unpaidCount > 0 ? ` (${unpaidCount} not fully paid)` : ""}, so it can&apos;t be
+            deleted without wiping students&apos; charges and payment history. Delete its fees first
+            if you really need it gone.
+          </Notice>
+        ) : (
+          <>
+            <span className="font-size-sm fw-semibold">What happens when you delete it</span>
+            <ul className="d-flex flex-column gap-1 font-size-sm m-0 ps-3">
+              <li>The category disappears from the category list and from the billing drawers.</li>
+              <li>Fee imports that name this category will be rejected.</li>
+              <li>
+                This can&apos;t be undone. To use it again, create the category again.
+              </li>
+              {!hasCount && (
+                <li>If students were billed under it, the delete will be refused.</li>
+              )}
+            </ul>
+          </>
+        )}
       </div>
-    </>
+      <div className="border-top p-2 d-flex flex-row align-items-center gap-2">
+        <Button variant="secondary" className="w-50" onClick={handleClose}>
+          Cancel
+        </Button>
+        <Button
+          danger
+          className="w-50"
+          onClick={handleDelete}
+          loading={isPending}
+          disabled={inUse}
+        >
+          {inUse ? "Can't Delete" : "Delete Category"}
+        </Button>
+      </div>
+    </div>
   );
 }
 export default DeleteCategory;
