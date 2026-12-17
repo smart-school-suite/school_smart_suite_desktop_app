@@ -12,6 +12,14 @@ export const getJointCourseTerm = async (schoolYearId, semesterId) => {
   return response.data;
 };
 
+/** The joint courses a specialty's semester timetable takes in when generated. */
+export const getSchoolSemesterJointCourses = async (schoolSemesterId) => {
+  const response = await axiosInstance.get(
+    `joint-course-timetable/school-semester/${schoolSemesterId}`,
+  );
+  return response.data;
+};
+
 // slots: [{ day, start_time, end_time, hall_id, teacher_id }]. An empty list clears the times.
 export const saveJointCourseSlots = async (semesterJointCourseId, slots) => {
   const response = await axiosInstance.put(

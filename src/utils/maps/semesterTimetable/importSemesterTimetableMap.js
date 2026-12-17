@@ -41,8 +41,8 @@ export const semesterTimetableConstraintMap = {
     component: HallRequestedSlotWizzard,
     editor: "drawer",
   },
+  // Read only: the joint courses generation places in this timetable.
   required_joint_course_periods: {
-    ready: false,
     component: RequiredJointCourse,
     editor: "drawer",
   },

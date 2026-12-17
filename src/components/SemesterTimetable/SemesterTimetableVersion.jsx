@@ -3,6 +3,7 @@ import { AnimatePresence, motion } from "framer-motion";
 import { useEffect, useMemo, useState } from "react";
 import toast from "react-hot-toast";
 import { useDispatch, useSelector } from "react-redux";
+import { useSemesterJointCourses } from "../../hooks/semesterTimetable/useSemesterJointCourses";
 import { useVersionSettingsStatus } from "../../hooks/semesterTimetable/useVersionConstraints";
 import { useGetSemesterTimetableConstraints } from "../../hooks/semesterTimetable/useGetSemesterTimetableConstraint";
 import { useGetSemesterTimetableVersions } from "../../hooks/semesterTimetable/useGetSemesterTimetableVersion";
@@ -253,6 +254,30 @@ function CreateVersion({ semesterTimetable }) {
 /* Constraints                                                                */
 /* -------------------------------------------------------------------------- */
 
+const JOINT_COURSES_KEY = "required_joint_course_periods";
+
+/** Read-only joint courses: how many, and whether any still need a time. */
+function JointCoursesTag({ summary }) {
+  if (!summary.course_count) {
+    return <span className="ctl-tag ctl-tag--readonly" title="No joint courses this semester">None</span>;
+  }
+  if (summary.not_configured_count) {
+    return (
+      <span
+        className="ctl-tag ctl-tag--warn"
+        title="Set their times on the joint course timetable before generating"
+      >
+        {summary.not_configured_count} need a time
+      </span>
+    );
+  }
+  return (
+    <span className="ctl-tag ctl-tag--readonly" title="Placed in the timetable as they are">
+      {summary.course_count} fixed
+    </span>
+  );
+}
+
 // Hard constraints a school may leave out entirely (no break periods).
 const OPTIONAL_CONSTRAINTS = new Set(["break_period"]);
 
@@ -376,6 +401,8 @@ function ConstraintNavigator() {
   const disabled = !schoolSemester;
   const settings = useVersionSettingsStatus();
   const configured = new Set(settings.configured);
+  const { data: jointCourses } = useSemesterJointCourses(schoolSemester?.id);
+  const jointSummary = jointCourses?.data?.summary;
 
   return (
     <section className="ctl-group ctl-group--constraints">
@@ -538,6 +565,9 @@ function ConstraintNavigator() {
                                     <span className="ctl-tag ctl-tag--soon">Soon</span>
                                   ) : (
                                     <>
+                                      {constraint.key === JOINT_COURSES_KEY && jointSummary && (
+                                        <JointCoursesTag summary={jointSummary} />
+                                      )}
                                       {OPTIONAL_CONSTRAINTS.has(constraint.key) && (
                                         <span className="ctl-tag ctl-tag--optional">Optional</span>
                                       )}
