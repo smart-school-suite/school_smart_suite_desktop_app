@@ -113,6 +113,7 @@ function BillStudentAdditionalFees({ handleClose, drawerData }) {
               onValidationChange={(value) =>
                 handleStateChange("date", value, setIsValid)
               }
+              optional
               ref={dateRef}
               value={formData.date}
             />
