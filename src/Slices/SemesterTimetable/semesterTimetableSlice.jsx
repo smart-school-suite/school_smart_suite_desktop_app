@@ -1,6 +1,7 @@
 import { createSlice } from "@reduxjs/toolkit";
 import toast from "react-hot-toast";
 import ToastWarning from "../../components/Toast/ToastWarning";
+import { CONSTRAINT_STATE } from "../../utils/semesterTimetable/constraintConfig";
 
 const makeTimeField = () => ({ value: null, isValid: null });
 const makeRequestConstraint = () => ({ days: [], slots: [] });
@@ -55,54 +56,59 @@ const updatePeriodDurationExceptions = (exceptions, patch) =>
       : exception,
   );
 
+// Fresh settings; a new object every call so state never shares them.
+const makeHardConstraints = () => ({
+  break_period: {
+    // "breaks" or "none" once the school has chosen; null until then.
+    // Breaks are optional: without one, classes run back to back.
+    mode: null,
+    start_time: makeTimeField(),
+    end_time: makeTimeField(),
+    day_exceptions: [],
+    no_break_exceptions: [],
+    // More breaks the same day: [{ id, name, start_time, end_time, days }].
+    // Empty `days` means every school day. Older saved state may lack it.
+    additional_breaks: [],
+  },
+  operational_period: {
+    operational_days: [],
+    start_time: makeTimeField(),
+    end_time: makeTimeField(),
+    day_exceptions: [],
+  },
+  schedule_period_duration_minutes: {
+    duration_minutes: null,
+    day_exceptions: [],
+  },
+});
+
+const makeSoftConstraints = () => ({
+  requested_free_periods: {
+    days: [],
+    slots: [],
+  },
+  // Request-based constraints share one shape and one set of reducers
+  // (see "requested time slots" below): days picked, then per-day requests.
+  requested_assignments: makeRequestConstraint(),
+  teacher_requested_time_windows: makeRequestConstraint(),
+  hall_requested_time_windows: makeRequestConstraint(),
+  course_requested_time_slots: makeRequestConstraint(),
+  // Fewest and most classes a day (soft). Sent only once saved (enabled).
+  schedule_periods_per_day: {
+    enabled: false,
+    min_periods: null,
+    max_periods: null,
+    day_exceptions: [],
+  },
+});
+
 const initialState = {
   schoolSemester: null,
   // The selected version as last returned by the API. Its scheduler_status
   // decides what the timetable page shows.
   timetableVersion: null,
-  hard_constraints: {
-    break_period: {
-      // "breaks" or "none" once the school has chosen; null until then.
-      // Breaks are optional: without one, classes run back to back.
-      mode: null,
-      start_time: makeTimeField(),
-      end_time: makeTimeField(),
-      day_exceptions: [],
-      no_break_exceptions: [],
-      // More breaks the same day: [{ id, name, start_time, end_time, days }].
-      // Empty `days` means every school day. Older saved state may lack it.
-      additional_breaks: [],
-    },
-    operational_period: {
-      operational_days: [],
-      start_time: makeTimeField(),
-      end_time: makeTimeField(),
-      day_exceptions: [],
-    },
-    schedule_period_duration_minutes: {
-      duration_minutes: null,
-      day_exceptions: [],
-    },
-  },
-  soft_constraints: {
-    requested_free_periods: {
-      days: [],
-      slots: [],
-    },
-    // Request-based constraints share one shape and one set of reducers
-    // (see "requested time slots" below): days picked, then per-day requests.
-    requested_assignments: makeRequestConstraint(),
-    teacher_requested_time_windows: makeRequestConstraint(),
-    hall_requested_time_windows: makeRequestConstraint(),
-    course_requested_time_slots: makeRequestConstraint(),
-    // Fewest and most classes a day (soft). Sent only once saved (enabled).
-    schedule_periods_per_day: {
-      enabled: false,
-      min_periods: null,
-      max_periods: null,
-      day_exceptions: [],
-    },
-  },
+  hard_constraints: makeHardConstraints(),
+  soft_constraints: makeSoftConstraints(),
 };
 
 const dailyLimits = (state) => {
@@ -121,6 +127,21 @@ const dailyLimits = (state) => {
 const toCount = (value) =>
   value === null || value === undefined || value === "" ? null : Math.max(0, Math.round(Number(value)) || 0);
 
+/** Saved settings over fresh defaults, so missing or newer fields still exist. */
+const withDefaults = (defaults, saved) =>
+  Object.fromEntries(
+    Object.entries(defaults).map(([key, value]) => [
+      key,
+      saved?.[key] && typeof saved[key] === "object" ? { ...value, ...saved[key] } : value,
+    ]),
+  );
+
+/** A saved snapshot in the store's current shape, for loading and comparing. */
+export const normalizeConstraintSettings = (snapshot) => ({
+  hard_constraints: withDefaults(makeHardConstraints(), snapshot?.hard_constraints),
+  soft_constraints: withDefaults(makeSoftConstraints(), snapshot?.soft_constraints),
+});
+
 const semesterTimetableSlice = createSlice({
   name: "semesterTimetable",
   initialState,
@@ -134,6 +155,26 @@ const semesterTimetableSlice = createSlice({
 
     setTimetableVersion(state, action) {
       state.timetableVersion = action.payload ?? null;
+    },
+
+    // Settings are kept per version: loaded when a version is selected.
+    // null (a version saved before settings were kept) leaves them as they are.
+    loadConstraints(state, action) {
+      const snapshot = action.payload;
+      if (!snapshot) return;
+      const settings = normalizeConstraintSettings(snapshot);
+      state.hard_constraints = settings.hard_constraints;
+      state.soft_constraints = settings.soft_constraints;
+    },
+    clearConstraint(state, action) {
+      const entry = CONSTRAINT_STATE[action.payload];
+      if (!entry) return;
+      const defaults = entry.group === "hard_constraints" ? makeHardConstraints() : makeSoftConstraints();
+      state[entry.group][entry.field] = defaults[entry.field];
+    },
+    clearAllConstraints(state) {
+      state.hard_constraints = makeHardConstraints();
+      state.soft_constraints = makeSoftConstraints();
     },
 
     //hard constraint reducers
@@ -889,6 +930,9 @@ const semesterTimetableSlice = createSlice({
 });
 
 export const {
+  loadConstraints,
+  clearConstraint,
+  clearAllConstraints,
   addRequestDay,
   removeRequestDay,
   addRequestSlot,

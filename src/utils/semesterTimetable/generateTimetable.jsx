@@ -1,6 +1,7 @@
 import toast from "react-hot-toast";
 import ToastWarning from "../../components/Toast/ToastWarning";
 import { breaksIncomplete, usesBreaks } from "./breakMode";
+import { constraintSnapshot } from "./constraintConfig";
 import { buildRequestPayload, REQUEST_CONSTRAINTS } from "./requestedSlots";
 export function handleGenerateTimetable(
   hardConstraints,
@@ -188,6 +189,8 @@ const buildRequestBody = (
     }),
   },
   ...buildSoftConstraints(softConstraints),
+  // Saved on the version as the settings this timetable is generated with.
+  constraint_snapshot: constraintSnapshot(hardConstraints, softConstraints),
 });
 
 export function checkConfiguration(hardConstraints) {

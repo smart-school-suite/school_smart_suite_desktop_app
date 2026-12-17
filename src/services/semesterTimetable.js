@@ -19,6 +19,20 @@ export const createSemesterTimetableVersion = async (data) => {
   );
   return response.data;
 };
+/** The settings a version is configured with and the ones it was generated with. */
+export const getSemesterTimetableVersionConstraints = async (versionId) => {
+  const response = await axiosInstance.get(
+    `semester-timetable/version/${versionId}/constraints`,
+  );
+  return response.data;
+};
+export const saveSemesterTimetableVersionConstraints = async ({ versionId, constraints }) => {
+  const response = await axiosInstance.put(
+    `semester-timetable/version/${versionId}/constraints`,
+    { constraints },
+  );
+  return response.data;
+};
 export const deleteSemesterTimetableVersion = async ($versionId) => {
   const response = await axiosInstance.delete(
     `semester-timetable/version/delete/${$versionId}`,

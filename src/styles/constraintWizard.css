@@ -1299,6 +1299,112 @@
   color: var(--ctl-ink-3);
 }
 
+/* Which constraints the version has set, and a quick way to remove one. */
+.ctl-row {
+  position: relative;
+}
+
+.ctl-dot {
+  width: 6px;
+  height: 6px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  border: 1px solid var(--ctl-ink-3);
+  opacity: 0.6;
+}
+
+.ctl-dot.is-set {
+  border-color: var(--ctl-accent);
+  background: var(--ctl-accent);
+  opacity: 1;
+}
+
+.ctl-row.is-set .ctl-item {
+  color: var(--ctl-ink) !important;
+}
+
+.ctl-item__hint {
+  font-size: 0.6875rem;
+  color: var(--ctl-ink-3);
+  font-variant-numeric: tabular-nums;
+}
+
+.ctl-remove {
+  position: absolute;
+  top: 50%;
+  right: 0.25rem;
+  transform: translateY(-50%);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  min-width: 1.375rem;
+  height: 1.375rem;
+  padding: 0 0.25rem;
+  border: 1px solid var(--ctl-line);
+  border-radius: 5px;
+  background: var(--ctl-surface, #fff);
+  color: var(--ctl-ink-3) !important;
+  font-size: 0.6875rem;
+  font-weight: 600;
+}
+
+.ctl-row:hover .ctl-remove,
+.ctl-remove:focus-visible,
+.ctl-remove.is-armed {
+  display: inline-flex;
+}
+
+/* The remove button takes the tags' place while it shows. */
+.ctl-row.is-set:hover .ctl-item__meta,
+.ctl-row.is-set:focus-within .ctl-item__meta {
+  visibility: hidden;
+}
+
+.ctl-remove:hover,
+.ctl-remove.is-armed {
+  border-color: #fda29b;
+  color: #b42318 !important;
+}
+
+.ctl-remove.is-armed {
+  background: #fef3f2;
+}
+
+.ctl-head-action {
+  margin-left: auto;
+  padding: 0 0.25rem;
+  border: 0;
+  border-radius: 4px;
+  background: transparent;
+  color: var(--ctl-ink-3) !important;
+  font-size: 0.6875rem !important;
+}
+
+.ctl-head-action:hover,
+.ctl-head-action.is-armed {
+  color: #b42318 !important;
+}
+
+.ctl-notice--warn {
+  background: #fdf3e3;
+  color: #7a4a0a;
+}
+
+.ctl-notice--warn svg {
+  color: #9a5b0b;
+}
+
+.ctl-link {
+  align-self: flex-start;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--ctl-accent-ink) !important;
+  font-weight: 500;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
 .ctl-empty {
   padding: 1rem 0.75rem;
   color: var(--ctl-ink-3);
@@ -1966,6 +2072,7 @@
 }
 
 [data-bs-theme="dark"] .ctl {
+  --ctl-surface: var(--surface-raised);
   --ctl-ink: var(--text-primary);
   --ctl-ink-2: var(--text-secondary);
   --ctl-ink-3: var(--text-muted);
@@ -2065,4 +2172,25 @@
 [data-bs-theme="dark"] .ctl-skeleton {
   background: linear-gradient(90deg, var(--surface-raised) 0%, var(--surface-hover) 50%, var(--surface-raised) 100%);
   background-size: 200% 100%;
+}
+
+/* Configured constraints, quick remove and version settings */
+[data-bs-theme="dark"] .ctl-remove:hover,
+[data-bs-theme="dark"] .ctl-remove.is-armed {
+  border-color: rgba(248, 113, 113, 0.45);
+  color: #fca5a5 !important;
+}
+[data-bs-theme="dark"] .ctl-remove.is-armed {
+  background: rgba(248, 113, 113, 0.12);
+}
+[data-bs-theme="dark"] .ctl-head-action:hover,
+[data-bs-theme="dark"] .ctl-head-action.is-armed {
+  color: #fca5a5 !important;
+}
+[data-bs-theme="dark"] .ctl-notice--warn {
+  background: rgba(245, 158, 11, 0.1);
+  color: #fcd34d;
+}
+[data-bs-theme="dark"] .ctl-notice--warn svg {
+  color: #fbbf24;
 }
