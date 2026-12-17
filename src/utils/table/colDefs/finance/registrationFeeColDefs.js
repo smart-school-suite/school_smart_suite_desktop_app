@@ -7,12 +7,18 @@ import {
 } from "@/utils/table/columns";
 import TextComponent from "../../../../components/DataTableComponents/TextComponent";
 import CurrencyComponent from "../../../../components/DataTableComponents/CurrencyComponent";
+import { AvatarRenderer } from "../../../../components/Renderer/AvatarRenderer";
 export function registrationFeeColDefs({ ActionComponent }) {
   return [
     textColumn({
+      field: "profile_picture",
+      headerName: "Avatar",
+      cellRenderer: AvatarRenderer,
+    }),
+    textColumn({
       field: "title",
       headerName: "Title",
-      hide: false,
+      hide: true,
       cellRenderer: TextComponent,
     }),
     textColumn({
@@ -23,7 +29,7 @@ export function registrationFeeColDefs({ ActionComponent }) {
     }),
      textColumn({
       field: "specialty_name",
-      headerName: "specialty",
+      headerName: "Specialty",
       hide: false,
       cellRenderer: TextComponent,
     }),
@@ -39,9 +45,27 @@ export function registrationFeeColDefs({ ActionComponent }) {
       hide: true,
       cellRenderer: TextComponent,
     }),
+    textColumn({
+      field: "school_year",
+      headerName: "Academic Year",
+      hide: false,
+      cellRenderer: TextComponent,
+    }),
     numberColumn({
       field: "amount",
       headerName: "Amount",
+      hide: false,
+      cellRenderer: CurrencyComponent,
+    }),
+    numberColumn({
+      field: "amount_paid",
+      headerName: "Paid",
+      hide: false,
+      cellRenderer: CurrencyComponent,
+    }),
+    numberColumn({
+      field: "balance",
+      headerName: "Balance",
       hide: false,
       cellRenderer: CurrencyComponent,
     }),

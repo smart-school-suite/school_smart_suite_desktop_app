@@ -1,125 +1,307 @@
-import { useRef, useState } from "react";
-import { InputGroup } from "../../components/FormComponents/InputComponents";
+import { useMemo, useRef, useState } from "react";
 import { useSelector } from "react-redux";
-import { numberSchema } from "../../utils/validation";
-import CustomDropdown from "../../components/Dropdowns/Dropdowns";
-import { paymentMethods } from "../../data/data";
-import { allFieldsValid } from "../../utils/functions";
-import { useBulkPayRegistrationFees } from "../../hooks/registrationFee/useBulkPayRegistrationFee";
-import HorizontalDashedLine from "../../components/DashedLine/HorizonetalDashedLine";
-import FormErrorBanner from "../../components/errors/FormErrorBanner";
-import { useFormError } from "../../hooks/form/useFormError";
 import Button from "../../components/Buttons/Button";
-function BulkPayRegistrationFees({ handleClose, resetAll, bulkData }) {
-  const amountRef = useRef();
+import HorizontalDashedLine from "../../components/DashedLine/HorizonetalDashedLine";
+import CustomDropdown from "../../components/Dropdowns/Dropdowns";
+import FormErrorBanner from "../../components/errors/FormErrorBanner";
+import ProfileAvatar, { getInitials } from "../../components/Profile/ProfileAvatar";
+import { Badge } from "../../components/Renderer/badges";
+import { paymentMethods } from "../../data/data";
+import { useBulkPayRegistrationFees } from "../../hooks/registrationFee/useBulkPayRegistrationFee";
+import { isRegistrationFeeSettled } from "./PayRegistrationFees";
+import { useFormError } from "../../hooks/form/useFormError";
+import { assetUrl } from "../../utils/assets";
+import {
+  SECTION_HEADING_CLASS,
+  SHARES,
+  chipClassName,
+  feeBalance,
+  formatMoney,
+  quickPayMethods,
+  readLastMethod,
+  rememberMethod,
+  shareOf,
+  toCents,
+} from "../../utils/finance/additionalFeePayment";
+
+/*
+ * Same layout and spacing as the single Pay drawer:
+ *   gap-3  between sections, gap-2 between items, gap-1 inside a field.
+ * Every selected fee gets its own amount; a share (full, half, quarter) or
+ * a quick pay fills them all at once, each from its own balance. A fee left
+ * empty is not paid this time.
+ */
+
+const amountError = (raw, balance) => {
+  if (raw === "" || raw === null || raw === undefined) return "";
+  const value = Number(raw);
+  if (!Number.isFinite(value) || value <= 0) return "Enter an amount above zero";
+  if (toCents(value) > toCents(balance)) return `More than the balance`;
+  return "";
+};
+
+function BulkPayRegistrationFees({ drawerData, handleClose }) {
+  const { selectedRegistrationFee, resetAll } = drawerData ?? {};
   const methodRef = useRef();
+  const darkMode = useSelector((state) => state.theme.darkMode);
   const currencyState = useSelector((state) => state.auth.user);
-  const { mutate: payRegistrationFee, isPending } = useBulkPayRegistrationFees(
+  const userCurrencySymbol =
+    currencyState?.schoolDetails?.school?.country?.currency || "";
+  const money = (value) => formatMoney(value, userCurrencySymbol);
+
+  const fees = useMemo(
+    () => (selectedRegistrationFee ?? []).map((fee) => ({ ...fee, owed: feeBalance(fee) })),
+    [selectedRegistrationFee],
+  );
+  const payable = useMemo(
+    () => fees.filter((fee) => !isRegistrationFeeSettled(fee) && fee.owed > 0),
+    [fees],
+  );
+  const totalBalance = payable.reduce((sum, fee) => sum + fee.owed, 0);
+  const studentCount = new Set(fees.map((fee) => fee.student_name)).size;
+
+  const lastMethod = useMemo(readLastMethod, []);
+  const quickPay = useMemo(() => quickPayMethods(lastMethod), [lastMethod]);
+  const [amounts, setAmounts] = useState({});
+  const [paymentMethod, setPaymentMethod] = useState(
+    lastMethod ? { value: lastMethod } : "",
+  );
+  const [methodError, setMethodError] = useState("");
+
+  const { mutate: payRegistrationFees, isPending } = useBulkPayRegistrationFees(
     handleClose,
     resetAll,
   );
   const { formError, errorBannerRef, setClientError, handleServerError, clearFormError } =
     useFormError("Failed To Bulk Pay Registration Fees");
-  const userCurrencySymbol =
-    currencyState?.schoolDetails?.school?.country?.currency || "";
-  const [formData, setFormData] = useState({
-    amount: "",
-    payment_method: "",
-  });
-  const [errors, setErrors] = useState({
-    payment_method: "",
-  });
-  const [isValid, setValid] = useState({
-    amount: "",
-  });
-  const handlePrevalidation = async () => {
-    const amount = await amountRef.current.triggerValidation();
-    const paymentMethod = await methodRef.current.triggerValidation();
-    return {
-      amount,
-      payment_method: paymentMethod,
-    };
-  };
-  const handleStateChange = (field, value, stateFn) => {
-    if (stateFn === setFormData) clearFormError();
-    stateFn((prev) => ({ ...prev, [field]: value }));
-  };
-  const handleSubmit = async () => {
-    const prevalidation = await handlePrevalidation();
-    if (!allFieldsValid(prevalidation)) {
-      setClientError("Invalid Fields", "Please Ensure All Fields Are Valid Before Submitting");
-      return;
-    }
-    if (!allFieldsValid(isValid)) {
-      setClientError("Invalid Fields", "Please Ensure All Fields Are Valid Before Submitting");
-      return;
-    }
-    const formattedData = bulkData.map((items) => ({
-      registration_fee_id: items.id,
-      amount: formData.amount,
-      payment_method: formData.payment_method,
-    }));
+
+  const rowErrors = Object.fromEntries(
+    payable.map((fee) => [fee.id, amountError(amounts[fee.id], fee.owed)]),
+  );
+  const filled = payable.filter(
+    (fee) => amounts[fee.id] !== undefined && amounts[fee.id] !== "" && !rowErrors[fee.id],
+  );
+  const totalToPay = filled.reduce((sum, fee) => sum + Number(amounts[fee.id]), 0);
+
+  const shareAmounts = (fraction) =>
+    Object.fromEntries(
+      payable.map((fee) => {
+        const value = shareOf(fee.owed, fraction);
+        return [fee.id, value > 0 ? String(value) : ""];
+      }),
+    );
+  const matchesAmounts = (target) =>
+    payable.length > 0 &&
+    payable.every((fee) => (amounts[fee.id] ?? "") === (target[fee.id] ?? ""));
+
+  const handleAmountChange = (feeId, value) => {
     clearFormError();
-    payRegistrationFee({ registration_fee: formattedData }, { onError: handleServerError });
+    setAmounts((prev) => ({ ...prev, [feeId]: value }));
   };
+  const handleShare = (fraction) => {
+    clearFormError();
+    setAmounts(shareAmounts(fraction));
+  };
+  const handleQuickPay = (method) => {
+    handleShare(1);
+    setPaymentMethod({ value: method.value });
+    setMethodError("");
+  };
+
+  const handleSubmit = async () => {
+    const methodValid = await methodRef.current.triggerValidation();
+    if (payable.length === 0) {
+      setClientError("Nothing To Pay", "Every selected registration fee is already paid.");
+      return;
+    }
+    if (Object.values(rowErrors).some(Boolean)) {
+      setClientError(
+        "Invalid Amounts",
+        "Each amount must be above zero and no more than that fee's balance.",
+      );
+      return;
+    }
+    if (filled.length === 0) {
+      setClientError("No Amounts", "Enter an amount for at least one fee, or pick a suggestion.");
+      return;
+    }
+    if (!methodValid || !paymentMethod?.value) {
+      setClientError("Invalid Fields", "Please select a payment method.");
+      return;
+    }
+    clearFormError();
+    rememberMethod(paymentMethod.value);
+    payRegistrationFees(
+      {
+        registration_fee: filled.map((fee) => ({
+          registration_fee_id: fee.id,
+          amount: Number(amounts[fee.id]),
+          payment_method: paymentMethod.value,
+        })),
+      },
+      { onError: handleServerError },
+    );
+  };
+
   return (
     <>
-      <div className="drawer-content px-2 pt-3">
+      <div className="drawer-content ps-2 pt-2">
         <FormErrorBanner
           ref={errorBannerRef}
           error={formError}
           onDismiss={clearFormError}
           className="mb-2"
         />
-        <div className="d-flex flex-column gap-2">
-          <div>
-            <label htmlFor="amount" className="font-size-sm">
-              Amount
-            </label>
-            <InputGroup
-              onChange={(value) =>
-                handleStateChange("amount", value, setFormData)
-              }
-              InputGroupText={userCurrencySymbol}
-              onValidationChange={(value) =>
-                handleStateChange("amount", value, setValid)
-              }
-              validationSchema={numberSchema({
-                min: 1,
-                max: 500000,
-                required: true,
-                integerOnly: false,
-                messages: {
-                  required: "Amount is required",
-                  min: `Minimum amount is 1 ${userCurrencySymbol}`,
-                  max: `Maximum amount is 500000 ${userCurrencySymbol}`,
-                },
+        <div className="d-flex flex-column gap-3">
+          <section className="d-flex flex-column gap-2">
+            <span className={SECTION_HEADING_CLASS}>Paying for</span>
+            <div className="border rounded-3 d-flex flex-column">
+              <div className="d-flex flex-row align-items-center justify-content-between gap-2 p-2 border-bottom font-size-sm">
+                <span>
+                  {fees.length} {fees.length === 1 ? "fee" : "fees"} · {studentCount}{" "}
+                  {studentCount === 1 ? "student" : "students"}
+                </span>
+                <span className="text-iron-500">
+                  Balance <span className="fw-semibold text-body">{money(totalBalance)}</span>
+                </span>
+              </div>
+              {fees.length === 0 && (
+                <span className="p-2 font-size-sm text-iron-500">No registration fees selected.</span>
+              )}
+              {fees.map((fee, index) => {
+                const isPayable = payable.includes(fee);
+                const error = isPayable ? rowErrors[fee.id] : "";
+                return (
+                  <div
+                    key={fee.id}
+                    className={`d-flex flex-column gap-1 p-2 ${index < fees.length - 1 ? "border-bottom" : ""}`}
+                  >
+                    <div className="d-flex flex-row align-items-center gap-2">
+                      <ProfileAvatar
+                        src={[assetUrl(fee.profile_picture), fee.profile_picture_url]}
+                        initials={getInitials(fee.first_name, fee.last_name, fee.student_name)}
+                        size="2rem"
+                        alt={fee.student_name || ""}
+                      />
+                      <div className="d-flex flex-column overflow-hidden flex-grow-1">
+                        <span className="font-size-sm fw-semibold text-truncate">
+                          {fee.student_name || "—"}
+                        </span>
+                        <span className="font-size-xs text-iron-500 text-truncate">
+                          {fee.school_year || fee.level_name || "—"} ·{" "}
+                          {isPayable ? `balance ${money(fee.owed)}` : "paid in full"}
+                        </span>
+                      </div>
+                      {isPayable ? (
+                        <input
+                          type="number"
+                          step="0.01"
+                          min="0"
+                          inputMode="decimal"
+                          aria-label={`Amount for ${fee.student_name || "this fee"}`}
+                          placeholder={userCurrencySymbol || "0"}
+                          value={amounts[fee.id] ?? ""}
+                          onChange={(e) => handleAmountChange(fee.id, e.target.value)}
+                          className={`form-control font-size-sm px-2 py-1 text-end flex-shrink-0 ${
+                            darkMode ? "dark-mode-input" : ""
+                          } ${error ? "is-invalid" : ""}`}
+                          style={{ width: "7.5rem" }}
+                        />
+                      ) : (
+                        <Badge status="paid" />
+                      )}
+                    </div>
+                    {error && <span className="font-size-xs text-danger text-end">{error}</span>}
+                  </div>
+                );
               })}
-              placeholder={"Enter Amount Paid"}
-              ref={amountRef}
-            />
-          </div>
-          <div>
-            <label htmlFor="paymentMethod" className="font-size-sm">
-              Payment Method
-            </label>
-            <CustomDropdown
-              data={paymentMethods}
-              valueKey={["value"]}
-              displayKey={["label"]}
-              direction="down"
-              onError={(value) =>
-                handleStateChange("payment_method", value, setErrors)
-              }
-              onSelect={(value) =>
-                handleStateChange("payment_method", value.value, setFormData)
-              }
-              error={errors.payment_method}
-              errorMessage="Payment Method Required"
-              placeholder="Select Payment Method"
-              ref={methodRef}
-            />
-          </div>
+            </div>
+          </section>
+
+          {payable.length > 0 && (
+            <section className="d-flex flex-column gap-2">
+              <span className={SECTION_HEADING_CLASS}>Payment</span>
+              <div className="d-flex flex-column gap-1">
+                <span className="font-size-sm">
+                  Quick pay <span className="text-iron-400">(full balances, {money(totalBalance)})</span>
+                </span>
+                <div className="d-flex flex-row flex-wrap gap-1" role="group" aria-label="Quick pay">
+                  {quickPay.map((method) => {
+                    const active =
+                      matchesAmounts(shareAmounts(1)) && paymentMethod?.value === method.value;
+                    return (
+                      <button
+                        key={method.value}
+                        type="button"
+                        aria-pressed={active}
+                        onClick={() => handleQuickPay(method)}
+                        className={chipClassName(active)}
+                      >
+                        {method.label}
+                        {method.isLastUsed && (
+                          <span className="font-size-xs opacity-75">(last used)</span>
+                        )}
+                      </button>
+                    );
+                  })}
+                </div>
+              </div>
+              <div className="d-flex flex-column gap-1">
+                <span className="font-size-sm">
+                  Amount for every fee{" "}
+                  <span className="text-iron-400">(each from its own balance)</span>
+                </span>
+                <div className="d-flex flex-row flex-wrap gap-1" role="group" aria-label="Suggested amounts">
+                  {SHARES.map(({ key, label, fraction }) => {
+                    const target = shareAmounts(fraction);
+                    const total = Object.values(target).reduce((sum, v) => sum + (Number(v) || 0), 0);
+                    const active = matchesAmounts(target);
+                    return (
+                      <button
+                        key={key}
+                        type="button"
+                        aria-pressed={active}
+                        onClick={() => handleShare(fraction)}
+                        className={chipClassName(active)}
+                      >
+                        {label}
+                        <span className="font-size-xs opacity-75">· {money(total)}</span>
+                      </button>
+                    );
+                  })}
+                </div>
+              </div>
+              <div className="d-flex flex-column gap-1">
+                <label htmlFor="paymentMethod" className="font-size-sm">
+                  Payment Method
+                </label>
+                <CustomDropdown
+                  data={paymentMethods}
+                  valueKey={["value"]}
+                  displayKey={["label"]}
+                  direction="down"
+                  onError={(value) => setMethodError(value)}
+                  onSelect={(value) => {
+                    clearFormError();
+                    setPaymentMethod(value);
+                  }}
+                  error={methodError}
+                  errorMessage="Payment Method Required"
+                  className="h-auto"
+                  placeholder="Select Payment Method"
+                  ref={methodRef}
+                  value={paymentMethod}
+                />
+              </div>
+              <div className="d-flex flex-row align-items-center justify-content-between border-top pt-2 font-size-sm">
+                <span className="text-iron-500">
+                  Total · {filled.length} of {payable.length}{" "}
+                  {payable.length === 1 ? "fee" : "fees"}
+                </span>
+                <span className="fw-semibold">{money(totalToPay)}</span>
+              </div>
+            </section>
+          )}
         </div>
       </div>
       <div className="drawer-footer font-size-sm">
@@ -129,7 +311,17 @@ function BulkPayRegistrationFees({ handleClose, resetAll, bulkData }) {
             <Button variant="ghost" onClick={() => handleClose()}>
               Cancel
             </Button>
-            <Button onClick={() => handleSubmit()} loading={isPending}>Pay Registration Fee</Button>
+            <Button
+              onClick={() => handleSubmit()}
+              loading={isPending}
+              disabled={payable.length === 0}
+            >
+              {payable.length === 0
+                ? "Already Paid"
+                : totalToPay > 0
+                  ? `Pay ${money(totalToPay)}`
+                  : "Pay Registration Fees"}
+            </Button>
           </div>
         </div>
       </div>

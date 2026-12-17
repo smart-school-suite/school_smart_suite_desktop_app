@@ -88,7 +88,11 @@ export function useBillingFeeForm({ students, clearFormError }) {
   const { data: category, isFetching } = useGetAdditionalFeeCategory();
   const { data: billed } = useGetAdditionalFees();
   const defaultDue = useDefaultDueDate();
-  const categories = useMemo(() => category?.data ?? [], [category]);
+  // Inactive categories cannot be billed (the API refuses them).
+  const categories = useMemo(
+    () => (category?.data ?? []).filter((item) => item.status !== "inactive"),
+    [category],
+  );
   const history = useMemo(() => {
     const rows = Array.isArray(billed?.data) ? billed.data : [];
     // Newest first, so ties and "recent reasons" favour what was billed last.
