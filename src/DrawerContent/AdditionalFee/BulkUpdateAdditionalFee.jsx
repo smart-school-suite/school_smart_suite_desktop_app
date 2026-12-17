@@ -340,7 +340,7 @@ function BulkUpdateAdditionalFee({ drawerData, handleClose }) {
               </label>
               <CustomDropdown
                 className="h-auto"
-                data={category?.data ?? []}
+                data={(category?.data ?? []).filter((item) => item.status !== "inactive")}
                 displayKey={["title"]}
                 valueKey={["id"]}
                 isLoading={isFetching}

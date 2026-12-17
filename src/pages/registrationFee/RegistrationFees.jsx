@@ -1,4 +1,4 @@
-import { Icon } from "@iconify/react";
+import DrawerTrigger from "../../components/drawer/DrawerTrigger";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { useDispatch, useSelector } from "react-redux";
 import ActionButtonDropdown, {
@@ -8,6 +8,7 @@ import ActionButtonDropdown, {
 import { Drawer } from "../../components/drawer/Drawer";
 import {
   Banknote,
+  CreditCard,
   ReceiptText,
   Trash2,
   Users
@@ -311,6 +312,20 @@ export function ActionComponent(props) {
 function ActionButtons({ selectedRegistrationFee, resetAll }) {
   return (
     <>
+      <DrawerTrigger
+        title="Pay Registration Fees"
+        placement="right"
+        drawerChildren={BulkPayRegistrationFees}
+        showHeader={true}
+        closeOnOutsideClick={true}
+        drawerData={{ selectedRegistrationFee, resetAll }}
+      >
+        <CustomTooltip tooltipText={"Pay All"}>
+          <span className="pointer-cursor hover-text-primary-400">
+            <CreditCard size={20} strokeWidth={1.5} />
+          </span>
+        </CustomTooltip>
+      </DrawerTrigger>
       <ModalButton
         classname={"border-none transparent-bg w-100 p-0"}
         action={{ modalContent: BulkDeleteRegistrationFee }}
@@ -319,7 +334,7 @@ function ActionButtons({ selectedRegistrationFee, resetAll }) {
       >
         <CustomTooltip tooltipText={"Delete All"}>
           <span className="pointer-cursor hover-text-red-400">
-            <Icon icon="iconamoon:trash-thin" width="24" height="24" />
+            <Trash2 size={20} strokeWidth={1.5} />
           </span>
         </CustomTooltip>
       </ModalButton>
