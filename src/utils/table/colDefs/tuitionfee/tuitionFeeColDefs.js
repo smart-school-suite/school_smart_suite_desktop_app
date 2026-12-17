@@ -52,6 +52,12 @@ export function tuitionFeeColDefs({ ActionComponent }) {
       cellRenderer: TextComponent,
     }),
     textColumn({
+      field: "school_year",
+      headerName: "Academic Year",
+      hide: false,
+      cellRenderer: TextComponent,
+    }),
+    textColumn({
       field: "status",
       headerName: "Status",
       hide: false,
