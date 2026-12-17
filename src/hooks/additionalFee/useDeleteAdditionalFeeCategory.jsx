@@ -1,4 +1,5 @@
 import { useMutation, useQueryClient } from "@tanstack/react-query";
+import { invalidateAdditionalFeeCategories } from "./additionalFeeKeys";
 import { deleteAdditionalFeeCategory } from "../../services/additionalFee";
 import toast from "react-hot-toast";
 import ToastSuccess from "../../components/Toast/ToastSuccess";
@@ -7,8 +8,7 @@ export const useDeleteAdditionalFeeCategory = (handleClose) => {
      return useMutation({
         mutationFn:deleteAdditionalFeeCategory,
         onSuccess: () => {
-             queryClient.invalidateQueries({ queryKey:["additionalFeeCategories"]})
-
+             invalidateAdditionalFeeCategories(queryClient);
              if(handleClose){
                handleClose();
              }
