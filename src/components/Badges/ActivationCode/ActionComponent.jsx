@@ -2,6 +2,8 @@ import { Icon } from "@iconify/react";
 import { toast } from "react-hot-toast";
 import ToastSuccess from "../../Toast/ToastSuccess";
 import ToastWarning from "../../Toast/ToastWarning";
+import DrawerAction from "./DrawerAction";
+import ActivationCodeDetails from "../../../DrawerContent/ActivationCode/ActivationCodeDetails";
 function ActionComponent(props) {
   const handleCopy = async () => {
     const codeToCopy = props.data?.code;
@@ -35,6 +37,13 @@ function ActionComponent(props) {
       >
         <Icon icon="solar:copy-linear" width="20" height="20" />
       </span>
+      <DrawerAction
+        component={ActivationCodeDetails}
+        title="Activation Code Details"
+        rowData={props.data}
+      >
+        <Icon icon="solar:eye-linear" width="20" height="20" />
+      </DrawerAction>
     </div>
   );
 }

@@ -1,103 +1,136 @@
-import { Icon } from "@iconify/react";
-import { TextInput } from "../../components/FormComponents/InputComponents";
 import { useRef, useState } from "react";
-import { allFieldsValid } from "../../utils/functions";
-import { activationCodeSchema } from "../../utils/validation";
+import { TextInput } from "../../components/FormComponents/InputComponents";
 import { useActivateTeacherAccount } from "../../hooks/activationCode/useActivateTeacherAccount";
+import { useGetTeacherActivationPreview } from "../../hooks/activationCode/useGetTeacherActivationPreview";
+import { activationCodeSchema } from "../../utils/validation";
 import FormErrorBanner from "../../components/errors/FormErrorBanner";
 import { useFormError } from "../../hooks/form/useFormError";
-import Button from "../../components/Buttons/Button";
+import Button, { CloseButton } from "../../components/Buttons/Button";
+import RectangleSkeleton from "../../components/SkeletonPageLoader/RectangularSkeleton";
+import { SECTION_HEADING_CLASS } from "../../utils/finance/additionalFeePayment";
+import { Row, formatDate } from "../../DrawerContent/Finance/FeeTransactionDetails";
+import { Notice } from "../AdditionalFees/DeleteFeeParts";
+import { ActivationHistory, DAY, PersonCard } from "./ActivationParts";
+
+/*
+ * Activates a teacher account. Unlike students, teachers are not tied to an
+ * academic year: access lasts 365 days from the day the code is redeemed.
+ */
 function ActivateTeacherAccount({ rowData, handleClose }) {
   const codeRef = useRef();
-  const { mutate: activateAccount, isPending } =
-    useActivateTeacherAccount(handleClose);
+  const teacherId = rowData?.id;
+  const { data, isLoading, error } = useGetTeacherActivationPreview(teacherId);
+  const preview = data?.data;
+  const { mutate: activateAccount, isPending } = useActivateTeacherAccount(handleClose);
   const { formError, errorBannerRef, setClientError, handleServerError, clearFormError } =
     useFormError("Failed To Activate Teacher Account");
-  const [formData, setFormData] = useState({
-    activation_code: "",
-    teacher_id: rowData?.id || "",
-  });
-  const [isValid, setIsValid] = useState({
-    activation_code: null,
-  });
-  const handlePrevalidation = async () => {
-    const activationCode = await codeRef.current.triggerValidation();
-    return {
-      activationCode,
-    };
-  };
+  const [code, setCode] = useState("");
+  const [codeValid, setCodeValid] = useState(null);
 
-  const handleStateChange = (field, value, stateFn) => {
-    if (stateFn === setFormData) clearFormError();
-    stateFn((prev) => ({ ...prev, [field]: value }));
-  };
+  const canActivate = Boolean(preview?.can_activate);
+  const days = preview?.duration_days ?? 365;
 
   const handleActivateAccount = async () => {
-    const prevalidation = await handlePrevalidation();
-    if (!allFieldsValid(prevalidation)) {
-      setClientError("Invalid Code", "Your Code Seems to be Invalid, please check and try again");
-      return;
-    }
-
-    if (!allFieldsValid(isValid)) {
-      setClientError("Invalid Code", "Your Code Seems to be Invalid, please check and try again");
+    const valid = await codeRef.current?.triggerValidation();
+    if (!valid || codeValid === false) {
+      setClientError("Invalid Code", "The code should look like XXX-XXXXXXXX. Check it and try again.");
       return;
     }
     clearFormError();
-    activateAccount(formData, { onError: handleServerError });
+    activateAccount(
+      { activation_code: code.trim().toUpperCase(), teacher_id: teacherId },
+      { onError: handleServerError },
+    );
   };
+
   return (
-    <>
-      <div className="d-flex flex-row align-items-center justify-content-between">
-        <span className="m-0">Activate Teacher Account</span>
-        <span
-          className="m-0"
-          onClick={() => {
-            handleClose();
-          }}
-        >
-          <Icon icon="charm:cross" width="22" height="22" />
-        </span>
+    <div className="w-100 d-flex flex-column">
+      <div
+        className="border-bottom rounded-top-4 p-2 d-flex flex-row align-items-center justify-content-between"
+        style={{ background: "#f9f9f9" }}
+      >
+        <span className="font-size-sm fw-semibold">Activate Teacher Account</span>
+        <CloseButton onClick={() => handleClose()} />
       </div>
-      <div className="d-flex flex-column gap-2">
-        <div>
-          <span className="font-size-sm">Activation Code</span>
-          <TextInput
-            placeholder={"XXX-XXXXXXXX"}
-            onChange={(value) =>
-              handleStateChange("activation_code", value, setFormData)
-            }
-            onValidationChange={(value) =>
-              handleStateChange("activation_code", value, setIsValid)
-            }
-            validationSchema={activationCodeSchema({
-              required: true,
-            })}
-            ref={codeRef}
-            value={formData.activation_code}
-          />
-        </div>
+      <div className="d-flex flex-column gap-3 p-2">
         <FormErrorBanner
           ref={errorBannerRef}
           error={formError}
           onDismiss={clearFormError}
-          className="mb-2"
+          className="mb-0"
         />
-        <div>
-          <div className="d-flex flex-row align-items-center justify-content-end gap-2 w-100">
-            <Button
-              block
-              onClick={() => {
-                handleActivateAccount();
-              }}
-              loading={isPending}
-            >
-              Activate Account
-            </Button>
+        <PersonCard person={preview?.teacher ?? rowData} details={[preview?.teacher?.email ?? rowData?.email]} />
+
+        {isLoading ? (
+          <div className="d-flex flex-column gap-2">
+            <RectangleSkeleton width="100%" height="2rem" />
+            <RectangleSkeleton width="100%" height="5rem" />
           </div>
-        </div>
+        ) : error ? (
+          <Notice>
+            {error?.response?.data?.errors?.description ||
+              "Could not check this teacher's subscription. Close and try again."}
+          </Notice>
+        ) : (
+          <>
+            {canActivate ? (
+              <>
+                <section className="d-flex flex-column gap-2">
+                  <span className={SECTION_HEADING_CLASS}>Subscription</span>
+                  <div className="border rounded-3 d-flex flex-column">
+                    <div className="d-flex flex-row align-items-center justify-content-between gap-2 p-2 border-bottom">
+                      <span className="font-size-sm fw-semibold">{days} days</span>
+                      <span className="font-size-xs text-iron-500">from today</span>
+                    </div>
+                    <div className="d-flex flex-column gap-2 p-2">
+                      <Row label="Starts">{formatDate(preview?.starts_at, DAY)}</Row>
+                      <Row label="Access until" strong>
+                        {formatDate(preview?.expires_at, DAY)}
+                      </Row>
+                    </div>
+                  </div>
+                  <span className="font-size-xs text-iron-500">
+                    Teacher access always lasts {days} days from the day the code is used, whatever
+                    the academic year.
+                  </span>
+                </section>
+                <section className="d-flex flex-column gap-2">
+                  <span className={SECTION_HEADING_CLASS}>Activation code</span>
+                  <TextInput
+                    placeholder={"XXX-XXXXXXXX"}
+                    onChange={(value) => {
+                      clearFormError();
+                      setCode(value);
+                    }}
+                    onValidationChange={setCodeValid}
+                    validationSchema={activationCodeSchema({ required: true })}
+                    ref={codeRef}
+                    value={code}
+                  />
+                </section>
+              </>
+            ) : (
+              <Notice>{preview?.reason || "This account cannot be activated right now."}</Notice>
+            )}
+
+            <ActivationHistory items={preview?.history} />
+          </>
+        )}
       </div>
-    </>
+      <div className="border-top p-2 d-flex flex-row align-items-center gap-2">
+        <Button variant="secondary" className="w-50" onClick={handleClose}>
+          Cancel
+        </Button>
+        <Button
+          className="w-50"
+          onClick={handleActivateAccount}
+          loading={isPending}
+          disabled={!canActivate}
+        >
+          Activate Account
+        </Button>
+      </div>
+    </div>
   );
 }
 export default ActivateTeacherAccount;

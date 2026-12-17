@@ -6,13 +6,12 @@ import { activationCodeSchema } from "../../utils/validation";
 import FormErrorBanner from "../../components/errors/FormErrorBanner";
 import { useFormError } from "../../hooks/form/useFormError";
 import Button, { CloseButton } from "../../components/Buttons/Button";
-import ProfileAvatar, { getInitials } from "../../components/Profile/ProfileAvatar";
 import { Badge } from "../../components/Renderer/badges";
 import RectangleSkeleton from "../../components/SkeletonPageLoader/RectangularSkeleton";
-import { assetUrl } from "../../utils/assets";
 import { SECTION_HEADING_CLASS } from "../../utils/finance/additionalFeePayment";
 import { Row, formatDate } from "../../DrawerContent/Finance/FeeTransactionDetails";
 import { Notice } from "../AdditionalFees/DeleteFeeParts";
+import { ActivationHistory, DAY, PersonCard } from "./ActivationParts";
 
 /*
  * Activates a student account for the student's school academic year.
@@ -20,30 +19,6 @@ import { Notice } from "../AdditionalFees/DeleteFeeParts";
  * access ends (the year's end date), and why activation is refused when it
  * is (no year yet, already activated for this year, already subscribed).
  */
-
-const DAY = "dd MMM yyyy";
-
-function StudentCard({ student, fallback }) {
-  const s = student ?? fallback ?? {};
-  const name = s.name || [s.first_name, s.last_name].filter(Boolean).join(" ");
-  const place = [s.specialty_name ?? s.specialty, s.level_name].filter(Boolean).join(" · ");
-  return (
-    <div className="border rounded-3 d-flex flex-row align-items-center gap-2 p-2">
-      <ProfileAvatar
-        src={[assetUrl(s.profile_picture), s.profile_picture_url]}
-        initials={getInitials(s.first_name, s.last_name, name)}
-        size="2.25rem"
-        alt={name || ""}
-      />
-      <div className="d-flex flex-column overflow-hidden flex-grow-1">
-        <span className="font-size-sm fw-semibold text-truncate">{name || "—"}</span>
-        <span className="font-size-xs text-iron-500 text-truncate">
-          {[s.username && `@${s.username}`, place].filter(Boolean).join(" · ") || "—"}
-        </span>
-      </div>
-    </div>
-  );
-}
 
 function YearCard({ year, expiresAt }) {
   if (!year) return null;
@@ -63,37 +38,6 @@ function YearCard({ year, expiresAt }) {
         )}
       </div>
     </div>
-  );
-}
-
-function History({ items }) {
-  if (!items?.length) return null;
-  return (
-    <section className="d-flex flex-column gap-2">
-      <span className={SECTION_HEADING_CLASS}>Activations</span>
-      <div className="border rounded-3 d-flex flex-column">
-        {items.map((item, index) => (
-          <div
-            key={`${item.code}-${item.activated_at}`}
-            className={`d-flex flex-row align-items-center gap-2 p-2 ${
-              index < items.length - 1 ? "border-bottom" : ""
-            }`}
-          >
-            <div className="d-flex flex-column overflow-hidden flex-grow-1">
-              <span className="font-size-sm fw-semibold text-truncate">
-                {item.school_year || "—"}
-              </span>
-              <span className="font-size-xs text-iron-500 text-truncate">
-                {[item.code, `${formatDate(item.activated_at, DAY)} → ${formatDate(item.expires_at, DAY)}`]
-                  .filter(Boolean)
-                  .join(" · ")}
-              </span>
-            </div>
-            <Badge status={item.status} />
-          </div>
-        ))}
-      </div>
-    </section>
   );
 }
 
@@ -139,7 +83,13 @@ function ActivateStudentAccount({ rowData, handleClose }) {
           onDismiss={clearFormError}
           className="mb-0"
         />
-        <StudentCard student={preview?.student} fallback={rowData} />
+        <PersonCard
+          person={preview?.student ?? rowData}
+          details={[
+            preview?.student?.specialty_name ?? rowData?.specialty,
+            preview?.student?.level_name ?? rowData?.level_name,
+          ]}
+        />
 
         {isLoading ? (
           <div className="d-flex flex-column gap-2">
@@ -185,7 +135,7 @@ function ActivateStudentAccount({ rowData, handleClose }) {
               <Notice>{preview?.reason || "This account cannot be activated right now."}</Notice>
             )}
 
-            <History items={preview?.history} />
+            <ActivationHistory items={preview?.history} />
           </>
         )}
       </div>

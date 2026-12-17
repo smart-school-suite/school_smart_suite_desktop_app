@@ -29,6 +29,13 @@ export function activationCodeColDefs() {
       cellRenderer: BadgeRenderer,
     }),
     textColumn({
+      field: "used_by",
+      headerName: "Used By",
+      hide: false,
+      valueGetter: (params) => params.data?.usage?.name ?? null,
+      cellRenderer: TextComponent,
+    }),
+    textColumn({
       field: "expires_in",
       headerName: "Expires In",
       hide: true,
