@@ -1,385 +1,610 @@
-import { useRef, useState } from "react";
+import { motion } from "framer-motion";
+import { Check, ChevronDown, CircleCheck, Dot, GraduationCap, Plus, SearchX, Users } from "lucide-react";
+import { useMemo, useRef, useState } from "react";
+import { useNavigate } from "react-router-dom";
+import * as Yup from "yup";
+import { emailValidationSchema, nameSchema } from "../../utils/validation";
 import {
-  emailValidationSchema,
-  nameSchema,
-} from "../../utils/validation";
-import HorizontalDashedLine from "../../components/DashedLine/HorizonetalDashedLine";
+  FlowFooter,
+  FlowNote,
+  FlowSkeleton,
+  FlowStep,
+  matchesQuery,
+} from "../../components/CreationFlow/CreationFlow";
 import CustomDropdown from "../../components/Dropdowns/Dropdowns";
-import { TextInput } from "../../components/FormComponents/InputComponents";
-import { useGetActiveGender } from "../../hooks/gender/useGetActiveGender";
-import { useGetAllParents } from "../../hooks/parent/useGetParents";
-import { useGetSpecialties } from "../../hooks/specialty/useGetSpecialties";
-import { useCreateStudent } from "../../hooks/student/useCreateStudent";
-import { useGetStudentParentRelationship } from "../../hooks/student/useGetStudentParentRelationship";
-import { useGetStudentSource } from "../../hooks/student/useGetStudentSource";
-import { useGetBatches } from "../../hooks/studentBatch/useGetBatches";
-import { allFieldsValid } from "../../utils/functions";
+import EmptyState from "../../components/errors/EmptyState";
 import FormErrorBanner from "../../components/errors/FormErrorBanner";
+import QueryErrorState from "../../components/errors/QueryErrorState";
+import { TextInput } from "../../components/FormComponents/InputComponents";
+import SearchInput from "../../components/FormComponents/InputComponents/SearchInput";
+import EmailSuggestions from "../../components/FormComponents/EmailSuggestions";
+import { useDebounce } from "../../hooks/common/useDebounce";
 import { useFormError } from "../../hooks/form/useFormError";
+import { useCreateStudent } from "../../hooks/student/useCreateStudent";
+import { useGetStudentCreationOptions } from "../../hooks/student/useGetStudentCreationOptions";
 import Button from "../../components/Buttons/Button";
+import "../../styles/formLayout.css";
+
+/*
+ * Add students in two steps: pick the specialty they are admitted into,
+ * then add them one after another ("Save & add another"). The batch, the
+ * source and the gender stay selected between students; the guardian is
+ * cleared because it is rarely shared.
+ */
+
+const STEPS = ["Specialty", "Student"];
+const DEFAULT_DOMAINS = ["gmail.com", "yahoo.com", "icloud.com", "outlook.com"];
+const EMPTY_STUDENT = {
+  first_name: "",
+  last_name: "",
+  name: "",
+  email: "",
+  matricule: "",
+  guardian: null,
+  relationship_id: null,
+};
+
+const ignore = () => {};
+const studentsLabel = (count) => `${count} ${count === 1 ? "student" : "students"}`;
+const fullNameOf = (student) => [student.first_name.trim(), student.last_name.trim()].filter(Boolean).join(" ");
+const matches = (specialty, query) =>
+  matchesQuery([specialty.specialty_name, specialty.level_name, specialty.department_name], query);
+
+function SpecialtyCard({ specialty, selected, onSelect }) {
+  return (
+    <motion.div
+      role="button"
+      tabIndex={0}
+      aria-pressed={selected}
+      whileTap={selected ? undefined : { scale: 0.99 }}
+      onClick={() => onSelect(specialty.id)}
+      onKeyDown={(event) => {
+        if (event.key === "Enter" || event.key === " ") {
+          event.preventDefault();
+          onSelect(specialty.id);
+        }
+      }}
+      className={`card p-2 d-flex flex-row align-items-center justify-content-between gap-2 ${
+        selected ? "shadow-fern-100-lg border-fern-300" : "border-none border shadow-sm pointer-cursor"
+      }`}
+      style={{ borderRadius: "0.85rem" }}
+    >
+      <div className="d-flex align-items-center gap-2 overflow-hidden">
+        <div
+          className="d-grid place-items-center rounded-3 primary-background-50 color-primary flex-shrink-0"
+          style={{ height: "2.5rem", width: "2.5rem" }}
+        >
+          <GraduationCap size={16} />
+        </div>
+        <div className="d-flex flex-column overflow-hidden">
+          <span className="fw-semibold text-truncate">{specialty.specialty_name}</span>
+          <div className="d-flex align-items-center text-iron-400 font-size-xs overflow-hidden">
+            <span className="text-nowrap">{specialty.level_name ?? "-"}</span>
+            {specialty.department_name && (
+              <>
+                <Dot size={14} className="flex-shrink-0" />
+                <span className="text-truncate" title={specialty.department_name}>
+                  {specialty.department_name}
+                </span>
+              </>
+            )}
+          </div>
+        </div>
+      </div>
+      {selected ? (
+        <CircleCheck size={16} className="green-color flex-shrink-0" />
+      ) : (
+        <span className="font-size-xs text-iron-400 text-nowrap">{studentsLabel(specialty.students_count ?? 0)}</span>
+      )}
+    </motion.div>
+  );
+}
+
+/** Single-choice pills for short lists (gender, relationship, batch). */
+function ChoiceChips({ items, value, onChange, disabled, allowClear = false }) {
+  return (
+    <div className="d-flex flex-wrap gap-2">
+      {items.map((item) => {
+        const active = item.id === value;
+        return (
+          <button
+            key={item.id}
+            type="button"
+            disabled={disabled}
+            aria-pressed={active}
+            title={item.description ?? ""}
+            onClick={() => onChange(active && allowClear ? null : item.id)}
+            className={`semester-choice d-inline-flex align-items-center gap-1 rounded-pill border px-3 py-1 font-size-xs text-capitalize ${
+              active ? "semester-choice--selected text-primary-600" : ""
+            }`}
+          >
+            {active && <Check size={12} strokeWidth={2} />}
+            {item.name}
+          </button>
+        );
+      })}
+    </div>
+  );
+}
+
+function AddedList({ students, open, onToggle }) {
+  if (!students.length) return null;
+  return (
+    <div className="d-flex flex-column gap-1 rounded-3 bg-iron-50 px-2 py-2 font-size-xs">
+      <button
+        type="button"
+        className="d-flex align-items-center justify-content-between gap-2 border-0 bg-transparent p-0 text-iron-600"
+        onClick={onToggle}
+        aria-expanded={open}
+      >
+        <span className="d-flex align-items-center gap-1">
+          <Check size={13} strokeWidth={1.75} className="text-fern-600" />
+          Added now <span className="fw-semibold text-iron-700">{studentsLabel(students.length)}</span>
+        </span>
+        <ChevronDown size={14} className={open ? "rotate-180" : ""} />
+      </button>
+      {open && (
+        <ul className="m-0 ps-4 text-iron-500 d-flex flex-column gap-1">
+          {students.map((student) => (
+            <li key={student.email}>
+              <span className="fw-medium text-iron-700">{student.name}</span> · {student.email}
+              {student.matricule ? ` · ${student.matricule}` : ""}
+            </li>
+          ))}
+        </ul>
+      )}
+    </div>
+  );
+}
+
+function Field({ label, optional, children }) {
+  return (
+    <div className="d-flex flex-column gap-1">
+      <label className="font-size-sm">
+        {label} {optional && <span className="text-iron-400">(optional)</span>}
+      </label>
+      {children}
+    </div>
+  );
+}
+
 function CreateStudent({ handleClose }) {
-  const nameRef = useRef();
+  const navigate = useNavigate();
   const firstNameRef = useRef();
   const lastNameRef = useRef();
-  const specialtyRef = useRef();
-  const studentBatchRef = useRef();
-  const guardianRef = useRef();
-  const genderRef = useRef();
+  const nameRef = useRef();
   const emailRef = useRef();
-  const relationshipRef = useRef();
-  const studentSourceRef = useRef();
-  const [formData, setFormData] = useState({
-    name: "",
-    first_name: "",
-    last_name: "",
-    specialty_id: "",
-    student_batch_id: "",
-    guardian_id: "",
-    gender: "",
-    email: "",
-    relationship: "",
-    student_source: "",
-  });
-  const [isValid, setIsValid] = useState({
-    name: "",
-    first_name: "",
-    last_name: "",
-    email: "",
-  });
-  const [errors, setErrors] = useState({
-    specialty_id: "",
-    student_batch_id: "",
-    guardian_id: "",
-    gender: "",
-    relationship: "",
-    student_source: "",
-  });
-  const { mutate: createStudent, isPending } = useCreateStudent(handleClose);
+  const matriculeRef = useRef();
+  const guardianRef = useRef();
+  const [query, setQuery] = useState("");
+  const debouncedQuery = useDebounce(query, 200);
+
+  const { data, isLoading, error, refetch } = useGetStudentCreationOptions();
   const { formError, errorBannerRef, setClientError, handleServerError, clearFormError } =
-    useFormError("Failed To Create Student");
-  const handlePrevalidation = async () => {
-    const email = await emailRef.current.triggerValidation();
-    const firstName = await firstNameRef.current.triggerValidation();
-    const lastName = await lastNameRef.current.triggerValidation();
-    const fullName = await nameRef.current.triggerValidation();
-    const specialty = await specialtyRef.current.triggerValidation();
-    const studentBatch = await studentBatchRef.current.triggerValidation();
-    const gender = await genderRef.current.triggerValidation();
-    const guardian = await guardianRef.current.triggerValidation();
-    const relationship = await relationshipRef.current.triggerValidation();
-    const studentSource = await studentSourceRef.current.triggerValidation();
-    return {
-      email,
-      firstName,
-      lastName,
-      fullName,
-      specialty,
-      studentBatch,
-      gender,
-      guardian,
-      relationship,
-      studentSource,
-    };
+    useFormError("Couldn't add the student");
+
+  const [step, setStep] = useState(1);
+  const [specialtyId, setSpecialtyId] = useState(null);
+  const [student, setStudent] = useState(EMPTY_STUDENT);
+  // Kept between students of the same intake.
+  const [shared, setShared] = useState({ batch_id: undefined, gender_id: null, source_id: null });
+  const [formKey, setFormKey] = useState(0);
+  const [added, setAdded] = useState([]);
+  const [openList, setOpenList] = useState(false);
+  const [guardianError, setGuardianError] = useState("");
+
+  const { mutate: createStudent, isPending } = useCreateStudent(null);
+
+  const options = data?.data;
+  const specialties = useMemo(() => options?.specialties ?? [], [options]);
+  const batches = options?.batches ?? [];
+  const guardians = options?.guardians ?? [];
+  const genders = options?.genders ?? [];
+  const relationships = options?.relationships ?? [];
+  const sources = options?.sources ?? [];
+  const domains = options?.email_domains?.length ? options.email_domains : DEFAULT_DOMAINS;
+  const visibleSpecialties = useMemo(
+    () => specialties.filter((item) => matches(item, debouncedQuery)),
+    [specialties, debouncedQuery],
+  );
+
+  const specialty = specialties.find((item) => item.id === specialtyId) ?? null;
+  const batchId = shared.batch_id === undefined ? batches[0]?.id ?? null : shared.batch_id;
+  const batch = batches.find((item) => item.id === batchId) ?? null;
+  const addedHere = added.filter((item) => item.specialty_id === specialtyId);
+
+  // What is already used, at the school or in this session.
+  const takenEmails = useMemo(
+    () => new Set([...(options?.taken?.emails ?? []), ...added.map((item) => item.email)]),
+    [options, added],
+  );
+  const takenMatricules = useMemo(
+    () => new Set([...(options?.taken?.matricules ?? []), ...added.map((item) => item.matricule).filter(Boolean)]),
+    [options, added],
+  );
+  const takenNames = useMemo(
+    () => new Set([...(options?.taken?.names ?? []), ...added.map((item) => item.name.toLowerCase())]),
+    [options, added],
+  );
+
+  const schemas = useMemo(
+    () => ({
+      first: nameSchema({ min: 2, max: 50, required: true, messages: { required: "First name required" } }),
+      last: nameSchema({ min: 2, max: 50, required: true, messages: { required: "Last name required" } }),
+      name: nameSchema({ min: 2, max: 150, required: false }),
+      email: emailValidationSchema({ required: true }).test(
+        "free",
+        "Another student already uses this email",
+        (value) => !value || !takenEmails.has(String(value).trim().toLowerCase()),
+      ),
+      matricule: Yup.string()
+        .trim()
+        .max(50, "At most 50 characters")
+        .matches(/^[A-Za-z0-9/_-]*$/, "Letters, numbers, - / and _ only")
+        .test(
+          "free",
+          "Another student already has this matricule",
+          (value) => !value || !takenMatricules.has(String(value).trim().toUpperCase()),
+        ),
+    }),
+    [takenEmails, takenMatricules],
+  );
+
+  const autoName = fullNameOf(student);
+  const finalName = student.name.trim() || autoName;
+  const email = student.email.trim().toLowerCase();
+  const matricule = student.matricule.trim().toUpperCase();
+  const emailTaken = Boolean(email) && takenEmails.has(email);
+  const matriculeTaken = Boolean(matricule) && takenMatricules.has(matricule);
+  const nameTaken = Boolean(finalName) && takenNames.has(finalName.toLowerCase());
+
+  const fieldsOk =
+    schemas.first.isValidSync(student.first_name) &&
+    schemas.last.isValidSync(student.last_name) &&
+    (!student.name.trim() || schemas.name.isValidSync(student.name)) &&
+    schemas.email.isValidSync(student.email) &&
+    schemas.matricule.isValidSync(student.matricule) &&
+    Boolean(shared.gender_id && batchId && student.guardian && student.relationship_id) &&
+    !emailTaken &&
+    !matriculeTaken &&
+    !nameTaken;
+
+  const formEmpty = !student.first_name && !student.last_name && !student.email && !student.matricule && !student.guardian;
+  const canFinish = step === 2 && addedHere.length > 0 && formEmpty;
+  const canContinue = step === 1 ? Boolean(specialty) : canFinish || (Boolean(specialty) && fieldsOk && !isPending);
+
+  const update = (field, value) => {
+    clearFormError();
+    setStudent((current) => ({ ...current, [field]: value }));
   };
-  const handleStateChange = (field, value, stateFn) => {
-    if (stateFn === setFormData) clearFormError();
-    stateFn((prev) => ({ ...prev, [field]: value }));
+  const updateShared = (field, value) => {
+    clearFormError();
+    setShared((current) => ({ ...current, [field]: value }));
   };
-  const { data: specialties, isFetching: isSpecialtiesLoading } =
-    useGetSpecialties();
-  const { data: studentBatch, isFetching: isStudentBatchLoading } =
-    useGetBatches();
-  const { data: parents, isFetching: isParentsLoading } = useGetAllParents();
-  const { data: gender, isLoading: isGenderLoading } = useGetActiveGender();
-  const { data: relationships, isLoading: isRelationshipLoading } =
-    useGetStudentParentRelationship();
-  const { data: studentSource, isLoading: isStudentSourceLoading } =
-    useGetStudentSource();
-  const handleCreateStudent = async () => {
-    const prevalidation = await handlePrevalidation();
-    if (!allFieldsValid(prevalidation)) {
-      setClientError("Invalid Fields", "Some Fields Seem To Be Invalid Please Go Through the form and try again");
+
+  const goTo = (path) => {
+    handleClose?.();
+    navigate(path);
+  };
+
+  const missingChoice = () => {
+    if (!shared.gender_id) return "Pick the student's gender.";
+    if (!batchId) return "Pick the student batch.";
+    if (!student.guardian) return "Pick the guardian.";
+    if (!student.relationship_id) return "Pick how the guardian is related to the student.";
+    return null;
+  };
+
+  const submit = async (addAnother) => {
+    const checks = await Promise.all([
+      firstNameRef.current?.triggerValidation(),
+      lastNameRef.current?.triggerValidation(),
+      nameRef.current?.triggerValidation(),
+      emailRef.current?.triggerValidation(),
+      matriculeRef.current?.triggerValidation(),
+      guardianRef.current?.triggerValidation(),
+    ]);
+    const missing = missingChoice();
+    if (!specialty || checks.some((ok) => ok === false) || missing) {
+      setClientError("Almost there", missing ?? "Check the highlighted fields.");
       return;
     }
-    if (!allFieldsValid(isValid)) {
-      setClientError("Invalid Fields", "Some Fields Seem To Be Invalid Please Go Through the form and try again");
+    if (emailTaken || matriculeTaken || nameTaken) {
+      setClientError(
+        "Already used",
+        emailTaken
+          ? "Another student already uses this email."
+          : matriculeTaken
+            ? "Another student already has this matricule."
+            : "A student with this exact name already exists. Add a middle name to tell them apart.",
+      );
       return;
     }
     clearFormError();
-    createStudent({
-      ...formData,
-      specialty_id: formData.specialty_id.id,
-      student_batch_id: formData.student_batch_id.id,
-      gender_id: formData.gender.id,
-      relationship_id: formData.relationship.id,
-      guardian_id: formData.guardian_id.id,
-      student_source_id: formData.student_source.id,
-    }, { onError: handleServerError });
+    const payload = {
+      first_name: student.first_name.trim(),
+      last_name: student.last_name.trim(),
+      name: finalName,
+      email,
+      matricule: matricule || null,
+      specialty_id: specialty.id,
+      student_batch_id: batchId,
+      gender_id: shared.gender_id,
+      guardian_id: student.guardian.id,
+      relationship_id: student.relationship_id,
+      student_source_id: shared.source_id,
+    };
+    createStudent(payload, {
+      onError: handleServerError,
+      onSuccess: () => {
+        if (!addAnother) {
+          handleClose?.();
+          return;
+        }
+        setAdded((list) => [
+          ...list,
+          { specialty_id: specialty.id, name: payload.name, email: payload.email, matricule: payload.matricule },
+        ]);
+        setStudent(EMPTY_STUDENT);
+        setFormKey((key) => key + 1);
+        setOpenList(true);
+      },
+    });
   };
+
+  const goBack = () => {
+    clearFormError();
+    if (step === 1) handleClose?.();
+    else setStep(step - 1);
+  };
+
+  const goNext = () => {
+    if (!canContinue) return;
+    clearFormError();
+    if (step < STEPS.length) setStep(step + 1);
+    else if (canFinish) handleClose?.();
+    else submit(false);
+  };
+
+  if (isLoading) return <FlowSkeleton />;
+  if (error) {
+    return (
+      <div className="p-2">
+        <QueryErrorState error={error} fallbackTitle="Couldn't load the student options" onRetry={refetch} />
+      </div>
+    );
+  }
+
   return (
     <>
-      <div className="drawer-content px-2 pt-4">
-        <FormErrorBanner
-          ref={errorBannerRef}
-          error={formError}
-          onDismiss={clearFormError}
-          className="mb-2"
-        />
-        <div className="d-flex flex-column gap-3">
-          <div className="d-flex flex-row align-items-center gap-2">
-            <div className="w-50">
-              <label htmlFor="firstName" className="font-size-sm fw-medium">
-                First Name
-              </label>
-              <TextInput
-                onChange={(value) =>
-                  handleStateChange("first_name", value, setFormData)
-                }
-                onValidationChange={(value) =>
-                  handleStateChange("first_name", value, setIsValid)
-                }
-                value={formData.first_name}
-                validationSchema={nameSchema({
-                  min: 3,
-                  max: 50,
-                  required: true,
-                  messages: {
-                    required: "First Name Required",
-                    min: "First Name Must Be Atleast 3 characters Long",
-                    max: "First Name Must Not Exceed 50 Characters",
-                  },
-                })}
-                placeholder={"Enter Student First Name"}
-                ref={firstNameRef}
+      <div className="drawer-content scrollbar-xs ps-2 pe-1 pt-2 pb-2 d-flex flex-column gap-3 font-size-sm">
+        <FormErrorBanner ref={errorBannerRef} error={formError} onDismiss={clearFormError} />
+
+        {step === 1 && (
+          <FlowStep
+            number={1}
+            total={STEPS.length}
+            title="Which specialty are they joining?"
+            tip="Add several students to one specialty in a row."
+          >
+            {specialties.length ? (
+              <div className="d-flex flex-column gap-2">
+                <SearchInput placeholder="Search specialty, level or department..." value={query} onChange={setQuery} />
+                {visibleSpecialties.length ? (
+                  visibleSpecialties.map((item) => (
+                    <SpecialtyCard
+                      key={item.id}
+                      specialty={item}
+                      selected={item.id === specialtyId}
+                      onSelect={(id) => {
+                        clearFormError();
+                        setSpecialtyId(id);
+                      }}
+                    />
+                  ))
+                ) : (
+                  <EmptyState
+                    mascot="notFound"
+                    title="No matching specialties"
+                    description={`Nothing matches "${debouncedQuery}".`}
+                    height="30dvh"
+                    mascotHeight="6rem"
+                    actions={<Button variant="secondary" icon={SearchX} onClick={() => setQuery("")}>Clear search</Button>}
+                  />
+                )}
+                <Button variant="link" className="align-self-start" onClick={() => goTo("/specialties")}>
+                  <Plus size={13} strokeWidth={1.75} />
+                  Can't find it? Create a specialty
+                </Button>
+              </div>
+            ) : (
+              <EmptyState
+                mascot="empty"
+                title="No active specialties"
+                description="Students are admitted into a specialty."
+                height="40dvh"
+                mascotHeight="7rem"
+                actions={<Button icon={Plus} onClick={() => goTo("/specialties")}>Create a specialty</Button>}
               />
+            )}
+          </FlowStep>
+        )}
+
+        {step === 2 && specialty && (
+          <FlowStep
+            number={2}
+            total={STEPS.length}
+            title={addedHere.length ? "Next student" : "Student"}
+            context={[specialty.specialty_name, specialty.level_name].filter(Boolean).join(" · ")}
+          >
+            <div className="d-flex flex-column gap-3">
+              <AddedList students={addedHere} open={openList} onToggle={() => setOpenList(!openList)} />
+
+              <div key={formKey} className="form-layout gap-3">
+                <div className="form-layout__section gap-2">
+                  <span className="form-layout__heading mb-0">Student</span>
+                  <div className="d-flex gap-2">
+                    <div className="w-50">
+                      <Field label="First name">
+                        <TextInput
+                          ref={firstNameRef}
+                          placeholder="e.g. Jane"
+                          value={student.first_name}
+                          onChange={(value) => update("first_name", value)}
+                          validationSchema={schemas.first}
+                          onValidationChange={ignore}
+                        />
+                      </Field>
+                    </div>
+                    <div className="w-50">
+                      <Field label="Last name">
+                        <TextInput
+                          ref={lastNameRef}
+                          placeholder="e.g. Doe"
+                          value={student.last_name}
+                          onChange={(value) => update("last_name", value)}
+                          validationSchema={schemas.last}
+                          onValidationChange={ignore}
+                        />
+                      </Field>
+                    </div>
+                  </div>
+                  <Field label="Full name" optional>
+                    <TextInput
+                      ref={nameRef}
+                      placeholder={autoName || "First and last name"}
+                      value={student.name}
+                      onChange={(value) => update("name", value)}
+                      validationSchema={schemas.name}
+                      onValidationChange={ignore}
+                    />
+                    {nameTaken ? (
+                      <FlowNote>A student named {finalName} already exists. Add a middle name to tell them apart.</FlowNote>
+                    ) : (
+                      autoName && !student.name && <FlowNote>Saved as "{autoName}". Type here to add a middle name.</FlowNote>
+                    )}
+                  </Field>
+                </div>
+
+                <div className="form-layout__section gap-2">
+                  <span className="form-layout__heading mb-0">Contact</span>
+                  <Field label="Email">
+                    <TextInput
+                      ref={emailRef}
+                      type="email"
+                      placeholder="e.g. jane.doe@gmail.com"
+                      value={student.email}
+                      onChange={(value) => update("email", value)}
+                      validationSchema={schemas.email}
+                      onValidationChange={ignore}
+                    />
+                    <EmailSuggestions
+                      value={student.email}
+                      domains={domains}
+                      firstName={student.first_name}
+                      lastName={student.last_name}
+                      onPick={(value) => update("email", value)}
+                    />
+                  </Field>
+                  <Field label="Matricule" optional>
+                    <TextInput
+                      ref={matriculeRef}
+                      placeholder="e.g. UB26S001"
+                      value={student.matricule}
+                      onChange={(value) => update("matricule", value)}
+                      validationSchema={schemas.matricule}
+                      onValidationChange={ignore}
+                    />
+                  </Field>
+                </div>
+
+                <div className="form-layout__section gap-2">
+                  <span className="form-layout__heading mb-0">Admission</span>
+                  <Field label="Gender">
+                    <ChoiceChips items={genders} value={shared.gender_id} onChange={(id) => updateShared("gender_id", id)} disabled={isPending} />
+                  </Field>
+                  <Field label="Student batch">
+                    {batches.length ? (
+                      <ChoiceChips items={batches} value={batchId} onChange={(id) => updateShared("batch_id", id)} disabled={isPending} />
+                    ) : (
+                      <Button variant="link" className="align-self-start" onClick={() => goTo("/student-batches")}>
+                        <Plus size={13} strokeWidth={1.75} />
+                        No batches yet. Create one
+                      </Button>
+                    )}
+                  </Field>
+                  {sources.length > 0 && (
+                    <Field label="How did they hear about the school?" optional>
+                      <ChoiceChips
+                        items={sources}
+                        value={shared.source_id}
+                        onChange={(id) => updateShared("source_id", id)}
+                        disabled={isPending}
+                        allowClear
+                      />
+                    </Field>
+                  )}
+                </div>
+
+                <div className="form-layout__section gap-2">
+                  <span className="form-layout__heading mb-0 d-flex align-items-center gap-1">
+                    <Users size={13} strokeWidth={1.75} />
+                    Guardian
+                  </span>
+                  <CustomDropdown
+                    ref={guardianRef}
+                    data={guardians}
+                    displayKey={["name", "phone"]}
+                    valueKey={["id"]}
+                    direction="up"
+                    dropdownWidth="100%"
+                    className="h-auto"
+                    onSelect={(value) => {
+                      setGuardianError("");
+                      update("guardian", value);
+                    }}
+                    onError={setGuardianError}
+                    error={guardianError}
+                    errorMessage="Guardian required"
+                    placeholder="Search guardian by name"
+                    value={student.guardian}
+                  />
+                  <Field label="Relationship to the student">
+                    <ChoiceChips
+                      items={relationships}
+                      value={student.relationship_id}
+                      onChange={(id) => update("relationship_id", id)}
+                      disabled={isPending}
+                    />
+                  </Field>
+                  <Button variant="link" className="align-self-start" onClick={() => goTo("/parents")}>
+                    <Plus size={13} strokeWidth={1.75} />
+                    New guardian
+                  </Button>
+                </div>
+
+                {batch && (
+                  <FlowNote>Gender, batch ({batch.name}) and source stay selected for the next student.</FlowNote>
+                )}
+              </div>
             </div>
-            <div className="w-50">
-              <label htmlFor="lastName" className="font-size-sm fw-medium">
-                Last Name
-              </label>
-              <TextInput
-                onChange={(value) =>
-                  handleStateChange("last_name", value, setFormData)
-                }
-                onValidationChange={(value) =>
-                  handleStateChange("last_name", value, setIsValid)
-                }
-                validationSchema={nameSchema({
-                  min: 3,
-                  max: 50,
-                  required: true,
-                  messages: {
-                    required: "Last Name Required",
-                    min: "Last Name Must Be Atleast 3 Characters Long",
-                    max: "Last Name Must Not Exceed 50 Characters",
-                  },
-                })}
-                placeholder={"Enter Student Last Name"}
-                ref={lastNameRef}
-              />
-            </div>
-          </div>
-          <div>
-            <label htmlFor="fullNames" className="font-size-sm fw-medium">
-              Full Names
-            </label>
-            <TextInput
-              onChange={(value) =>
-                handleStateChange("name", value, setFormData)
-              }
-              onValidationChange={(value) =>
-                handleStateChange("name", value, setIsValid)
-              }
-              validationSchema={nameSchema({
-                min: 3,
-                max: 150,
-                messages: {
-                  required: "Full Name Required",
-                  min: "Full Names Must Be Atleast 3 Characters Long",
-                  max: "Full Name Must Not Exceed 150 Characters",
-                },
-              })}
-              placeholder={"Enter Full Names"}
-              ref={nameRef}
-            />
-          </div>
-          <div>
-            <label htmlFor="email" className="font-size-sm fw-medium">
-              Email
-            </label>
-            <TextInput
-              onChange={(value) =>
-                handleStateChange("email", value, setFormData)
-              }
-              onValidationChange={(value) =>
-                handleStateChange("email", value, setIsValid)
-              }
-              validationSchema={emailValidationSchema({
-                required: true,
-              })}
-              value={formData.email}
-              placeholder={"e.g example@gmail.com"}
-              ref={emailRef}
-            />
-          </div>
-          <div className="d-flex flex-row align-items-center gap-2 w-100">
-            <div className="w-50">
-              <label htmlFor="gender" className="font-size-sm fw-medium">
-                Gender
-              </label>
-              <CustomDropdown
-                data={gender?.data || []}
-                displayKey={["name"]}
-                valueKey={["id"]}
-                direction="up"
-                onSelect={(value) =>
-                  handleStateChange("gender", value, setFormData)
-                }
-                onError={(value) =>
-                  handleStateChange("gender", value, setErrors)
-                }
-                isLoading={isGenderLoading}
-                errorMessage="Gender Required"
-                error={errors.gender}
-                placeholder="Select Gender"
-                ref={genderRef}
-                value={formData.gender}
-              />
-            </div>
-            <div className="w-50">
-              <label htmlFor="studentSource" className="font-size-sm fw-medium">
-                Student Source
-              </label>
-              <CustomDropdown
-                data={studentSource?.data || []}
-                displayKey={["name", "description"]}
-                valueKey={["id"]}
-                direction="up"
-                onSelect={(value) =>
-                  handleStateChange("student_source", value, setFormData)
-                }
-                onError={(value) =>
-                  handleStateChange("student_source", value, setErrors)
-                }
-                isLoading={isStudentSourceLoading}
-                errorMessage="Student Source Required"
-                error={errors.student_source}
-                placeholder="Select Student Source"
-                ref={studentSourceRef}
-                value={formData.student_source}
-              />
-            </div>
-          </div>
-          <div className="d-flex flex-row align-items-center gap-2">
-            <div className="w-50">
-              <label htmlFor="studentBatch" className="font-size-sm fw-medium">
-                Student Batch
-              </label>
-              <CustomDropdown
-                data={studentBatch?.data || []}
-                displayKey={["name"]}
-                valueKey={["id"]}
-                direction="up"
-                onSelect={(value) =>
-                  handleStateChange("student_batch_id", value, setFormData)
-                }
-                isLoading={isStudentBatchLoading}
-                onError={(value) =>
-                  handleStateChange("student_batch_id", value, setErrors)
-                }
-                errorMessage="Student Batch Required"
-                error={errors.student_batch_id}
-                placeholder="Select Student Batch"
-                ref={studentBatchRef}
-                value={formData.student_batch_id}
-              />
-            </div>
-            <div className="w-50">
-              <label htmlFor="specialty" className="font-size-sm fw-medium">
-                Specialty
-              </label>
-              <CustomDropdown
-                data={specialties?.data || []}
-                displayKey={["specialty_name", "level_name"]}
-                valueKey={["id"]}
-                direction="up"
-                onSelect={(value) =>
-                  handleStateChange("specialty_id", value, setFormData)
-                }
-                placeholder="Select Specialty"
-                isLoading={isSpecialtiesLoading}
-                error={errors.specialty_id}
-                onError={(value) =>
-                  handleStateChange("specialty_id", value, setErrors)
-                }
-                errorMessage="Specialty Required"
-                ref={specialtyRef}
-                value={formData.specialty_id}
-              />
-            </div>
-          </div>
-          <div className="d-flex flex-row align-items-center gap-2 w-100">
-            <div className="my-1 w-50">
-              <label htmlFor="guardian" className="font-size-sm fw-medium">
-                Select Guardian
-              </label>
-              <CustomDropdown
-                data={parents?.data || []}
-                displayKey={["guardian_name"]}
-                valueKey={["id"]}
-                direction="up"
-                onSelect={(value) =>
-                  handleStateChange("guardian_id", value, setFormData)
-                }
-                isLoading={isParentsLoading}
-                error={errors.guardian_id}
-                onError={(value) =>
-                  handleStateChange("guardian_id", value, setErrors)
-                }
-                errorMessage="Guardian Required"
-                placeholder="Select Guardian"
-                ref={guardianRef}
-                value={formData.guardian_id}
-              />
-            </div>
-            <div className="my-1 w-50">
-              <label htmlFor="guardian" className="font-size-sm fw-medium">
-                Select Relationship
-              </label>
-              <CustomDropdown
-                data={relationships?.data || []}
-                displayKey={["name"]}
-                valueKey={["id"]}
-                direction="up"
-                onSelect={(value) =>
-                  handleStateChange("relationship", value, setFormData)
-                }
-                isLoading={isRelationshipLoading}
-                error={errors.relationship}
-                onError={(value) =>
-                  handleStateChange("relationship", value, setErrors)
-                }
-                errorMessage="Relationship Required"
-                placeholder="Select Relationship"
-                ref={relationshipRef}
-                value={formData.relationship}
-              />
-            </div>
-          </div>
-        </div>
+          </FlowStep>
+        )}
       </div>
-      <div className="drawer-footer font-size-sm">
-        <div className="d-flex flex-column w-100">
-          <HorizontalDashedLine dashed={false} color="#ccc" thickness={0.5} />
-          <div className="d-flex flex-row align-items-center justify-content-between p-2">
-            <Button variant="ghost" onClick={() => handleClose()}>
-              Cancel
-            </Button>
-            <Button onClick={() => handleCreateStudent()} loading={isPending}>Create Student</Button>
-          </div>
-        </div>
-      </div>
+
+      <FlowFooter
+        backLabel={step === 1 ? "Students" : STEPS[0]}
+        onBack={goBack}
+        secondaryLabel={step === 2 ? "Save & add another" : null}
+        onSecondary={() => submit(true)}
+        primaryLabel={step === 1 ? "Next" : canFinish ? "Done" : addedHere.length ? "Save & finish" : "Add student"}
+        onPrimary={goNext}
+        canContinue={canContinue}
+        canSecondary={step === 2 && Boolean(specialty) && fieldsOk && !isPending}
+        isPending={isPending}
+      />
     </>
   );
 }
+
 export default CreateStudent;
