@@ -1,260 +1,207 @@
-import { useGetStudentDetails } from "../../hooks/student/useGetStudentDetails";
-import HorizontalDashedLine from "../../components/DashedLine/HorizonetalDashedLine";
-import { NotFoundError } from "../../components/errors/Error";
-import RectangleSkeleton from "../../components/SkeletonPageLoader/RectangularSkeleton";
-import CircularSkeleton from "../../components/SkeletonPageLoader/CircularSkeleton";
+import { differenceInYears, isValid, parseISO } from "date-fns";
 import { Fragment } from "react";
 import Button from "../../components/Buttons/Button";
+import { NotFoundError } from "../../components/errors/Error";
+import ProfileAvatar, { getInitials } from "../../components/Profile/ProfileAvatar";
+import { Badge, BADGE_VARIANT } from "../../components/Renderer/badges";
+import RectangleSkeleton from "../../components/SkeletonPageLoader/RectangularSkeleton";
+import { useGetStudentDetails } from "../../hooks/student/useGetStudentDetails";
+import { DAY } from "../../ModalContent/ActivationCode/ActivationParts";
+import { assetUrl } from "../../utils/assets";
+import { SECTION_HEADING_CLASS } from "../../utils/finance/additionalFeePayment";
+import { Row, formatDate } from "../Finance/FeeTransactionDetails";
+
+// Activation (sub_status) in the words the activation code pages use.
+const ACTIVATION_LABEL = {
+  subscribed: "Activated",
+  renewed: "Activated",
+  expired: "Activation expired",
+  pending: "Not activated",
+};
+
+const PAYMENT_FORMAT_LABEL = {
+  "one time": "One time",
+  installmental: "Installments",
+};
+
+const show = (value) => (value === null || value === undefined || value === "" ? "—" : value);
+const capitalize = (value) =>
+  value ? String(value).charAt(0).toUpperCase() + String(value).slice(1) : value;
+
+function birthday(dob) {
+  if (!dob) return "—";
+  const date = parseISO(String(dob));
+  if (!isValid(date)) return dob;
+  return `${formatDate(dob, DAY)} · ${differenceInYears(new Date(), date)} yrs`;
+}
+
+/** One figure in the strip under the student's name. */
+function Fact({ label, value, last = false }) {
+  return (
+    <div
+      className={`d-flex flex-column gap-1 p-2 flex-grow-1 overflow-hidden ${last ? "" : "border-end"}`}
+      style={{ flexBasis: 0 }}
+    >
+      <span className="font-size-xs text-iron-500">{label}</span>
+      <span className="font-size-sm fw-semibold text-truncate">{show(value)}</span>
+    </div>
+  );
+}
+
+function Section({ title, children }) {
+  return (
+    <section className="d-flex flex-column gap-2">
+      <span className={SECTION_HEADING_CLASS}>{title}</span>
+      {children}
+    </section>
+  );
+}
+
+function DetailsSkeleton() {
+  return (
+    <div className="d-flex flex-column gap-3">
+      <div className="border rounded-3 d-flex flex-column gap-2 p-2">
+        <div className="d-flex flex-row align-items-center gap-2">
+          <RectangleSkeleton width="3.25rem" height="3.25rem" />
+          <div className="d-flex flex-column gap-2 flex-grow-1">
+            <RectangleSkeleton width="40%" height="0.9rem" />
+            <RectangleSkeleton width="25%" height="0.7rem" />
+          </div>
+        </div>
+        <RectangleSkeleton width="100%" height="2.5rem" />
+      </div>
+      {[4, 4, 4].map((rows, section) => (
+        <div key={section} className="d-flex flex-column gap-2">
+          <RectangleSkeleton width="20%" height="0.7rem" />
+          <div className="border rounded-3 d-flex flex-column gap-2 p-2">
+            {[...Array(rows)].map((_, index) => (
+              <RectangleSkeleton key={index} width="100%" height="0.9rem" />
+            ))}
+          </div>
+        </div>
+      ))}
+    </div>
+  );
+}
+
+/*
+ * A student's profile: who they are, where they study and who to contact.
+ * The badges come from the record (account status, activation, drop-out).
+ */
 function StudentDetails({ handleClose, drawerData }) {
-  const { id: studentId } = drawerData;
-  const {
-    data: studentDetails,
-    isLoading,
-    error,
-  } = useGetStudentDetails(studentId);
+  const { id: studentId } = drawerData ?? {};
+  const { data, isLoading, error } = useGetStudentDetails(studentId);
+  const s = data?.data ?? {};
+  const name = s.name || [s.first_name, s.last_name].filter(Boolean).join(" ");
+  const guardian = s.guardian;
+  const specialty = s.specialty;
+  const level = specialty?.level?.name;
+
   return (
     <>
-      <div className="drawer-content ">
+      <div className="drawer-content ps-2 pt-2 font-size-sm">
         {isLoading ? (
-          <div className="d-flex flex-column gap-5 px-2 pt-3">
-            <div className="d-flex flex-row align-items-center justify-content-center">
-              <div className="d-flex flex-column gap-4 align-items-center">
-                <CircularSkeleton size={100} />
-                <div className="d-flex flex-column gap-3 align-items-center">
-                  <div className="d-flex flex-column gap-2 align-items-center">
-                    <RectangleSkeleton width={"12rem"} height={"1.4dvh"} />
-                    <RectangleSkeleton width={"8rem"} height={"1.4dvh"} />
-                  </div>
-                  <div className="d-flex flex-row gap-2 align-items-center">
-                    <RectangleSkeleton width={"6rem"} height={"2.2dvh"} />
-                    <RectangleSkeleton width={"6rem"} height={"2.2dvh"} />
-                  </div>
-                  <div className="d-flex flex-row gap-2 align-items-center">
-                    <RectangleSkeleton width={"8rem"} height={"2.2dvh"} />
-                    <RectangleSkeleton width={"8rem"} height={"2.2dvh"} />
-                    <RectangleSkeleton width={"8rem"} height={"2.2dvh"} />
-                  </div>
-                </div>
-              </div>
-            </div>
-            <div className="d-flex flex-column gap-3">
-              <RectangleSkeleton width={"15%"} height={"1.2dvh"} />
-              {[...Array(4)].map((_, index) => (
-                <Fragment key={index}>
-                  <div className="d-flex flex-column gap-2">
-                    <RectangleSkeleton width={"20%"} height={"1.4dvh"} />
-                    <RectangleSkeleton width={"100%"} height={"1.4dvh"} />
-                  </div>
-                </Fragment>
-              ))}
-            </div>
-            <div className="d-flex flex-column gap-3">
-              <RectangleSkeleton width={"15%"} height={"1.2dvh"} />
-              {[...Array(4)].map((_, index) => (
-                <Fragment key={index}>
-                  <div className="d-flex flex-column gap-2">
-                    <RectangleSkeleton width={"20%"} height={"1.4dvh"} />
-                    <RectangleSkeleton width={"100%"} height={"1.4dvh"} />
-                  </div>
-                </Fragment>
-              ))}
-            </div>
-          </div>
+          <DetailsSkeleton />
         ) : error ? (
           <NotFoundError
             title={error?.response?.data?.errors?.title}
             description={error?.response?.data?.errors?.description}
-          ></NotFoundError>
+          />
         ) : (
-          <div className="pt-3">
-            <div className="d-flex flex-column align-items-center justify-content-center gap-2 mb-3">
-              <img
-                src="./images/user.png"
-                alt=""
-                style={{ width: "5rem", height: "5rem" }}
-                className="rounded-circle"
-              />
-              <div className="d-flex flex-column align-items-center">
-                <span className="fw-semibold">
-                  {studentDetails?.data?.name}
-                </span>
-                <span className="text-iron-400 fw-light font-size-sm">
-                  @{studentDetails?.data?.username}
-                </span>
-              </div>
-              <div className="d-flex flex-column align-items-center gap-2">
-                <div className="d-flex flex-row align-items-center gap-2">
-                  <span
-                    className="rounded-pill d-inline-flex align-items-center gap-1 border-0 fw-normal px-2 pointer-cursor primary-background-100 color-primary"
-                    style={{
-                      fontSize: "0.75rem",
-                      height: "1.4rem",
-                    }}
-                  >
-                    <span>Subscribed</span>
+          <div className="d-flex flex-column gap-3">
+            <section className="border rounded-3 d-flex flex-column">
+              <div className="d-flex flex-row align-items-center gap-2 p-2">
+                <ProfileAvatar
+                  src={[assetUrl(s.current_avatar?.object_key), s.current_avatar?.url]}
+                  initials={getInitials(s.first_name, s.last_name, name)}
+                  size="3.25rem"
+                  alt={name || ""}
+                />
+                <div className="d-flex flex-column gap-1 overflow-hidden flex-grow-1">
+                  <span className="fs-6 fw-semibold text-truncate">{show(name)}</span>
+                  <span className="font-size-xs text-iron-500 text-truncate">
+                    {s.username ? `@${s.username}` : "—"}
                   </span>
-                  <span
-                    className="rounded-pill d-inline-flex align-items-center gap-1 border-0 fw-normal px-2 pointer-cursor bg-fern-100 text-fern-400"
-                    style={{
-                      fontSize: "0.75rem",
-                      height: "1.4rem",
-                    }}
-                  >
-                    <span>Active</span>
-                  </span>
-                </div>
-                <div className="d-flex flex-row align-items-center gap-2">
-                  <span
-                    className="rounded-pill d-inline-flex align-items-center gap-1 border-0 fw-normal px-2 pointer-cursor bg-iron-100 text-iron-500 color-primary"
-                    style={{
-                      fontSize: "0.75rem",
-                      height: "1.4rem",
-                    }}
-                  >
-                    <span>
-                      {studentDetails?.data?.specialty?.specialty_name}
-                    </span>
-                  </span>
-                  <span
-                    className="rounded-pill d-inline-flex align-items-center gap-1 border-0 fw-normal px-2 pointer-cursor bg-iron-100 text-iron-500 color-primary"
-                    style={{
-                      fontSize: "0.75rem",
-                      height: "1.4rem",
-                    }}
-                  >
-                    <span>{studentDetails?.data?.specialty?.level?.name}</span>
-                  </span>
-                </div>
-              </div>
-            </div>
-            <HorizontalDashedLine dashed={false} color="#ccc" thickness={0.2} />
-            <div className="d-flex flex-column pt-2 font-size-sm gap-3">
-              <div className="d-flex flex-column gap-3 px-2">
-                <span className="font-size-sm text-iron-400">
-                  Personal Info
-                </span>
-                <div className="d-flex flex-column gap-2">
-                  <div className="d-flex flex-column gap-1">
-                    <span className="fw-normal text-iron-500">First Name</span>
-                    <span className="fw-semibold">
-                      {studentDetails?.data?.first_name}
-                    </span>
-                  </div>
-                  <HorizontalDashedLine
-                    dashed={false}
-                    color="#ccc"
-                    thickness={0.2}
-                  />
-                  <div className="d-flex flex-column gap-1">
-                    <span className="fw-normal text-iron-500">Last Name</span>
-                    <span className="fw-semibold">
-                      {studentDetails?.data?.last_name}
-                    </span>
-                  </div>
-                  <HorizontalDashedLine
-                    dashed={false}
-                    color="#ccc"
-                    thickness={0.2}
-                  />
-                  <div className="d-flex flex-column gap-1">
-                    <span className="fw-normal text-iron-500">E-mail</span>
-                    <span className="fw-semibold">
-                      {studentDetails?.data?.email}
-                    </span>
-                  </div>
-                  <HorizontalDashedLine
-                    dashed={false}
-                    color="#ccc"
-                    thickness={0.2}
-                  />
-                  <div className="d-flex flex-column gap-1">
-                    <span className="fw-normal text-iron-500">Phone</span>
-                    <span className="fw-semibold">
-                      {studentDetails?.data?.phone}
-                    </span>
-                  </div>
-                  <HorizontalDashedLine
-                    dashed={false}
-                    color="#ccc"
-                    thickness={0.2}
-                  />
-                  <div className="d-flex flex-column gap-1">
-                    <span className="fw-normal text-iron-500">DOB</span>
-                    <span className="fw-semibold">
-                      {studentDetails?.data?.DOB}
-                    </span>
+                  <div className="d-flex flex-row flex-wrap align-items-center gap-1">
+                    {s.status && <Badge status={s.status} />}
+                    {s.sub_status && (
+                      <Badge status={s.sub_status} label={ACTIVATION_LABEL[s.sub_status]} />
+                    )}
+                    {Boolean(s.dropout_status) && (
+                      <Badge status="dropout" label="Drop-out" variant={BADGE_VARIANT.DANGER} />
+                    )}
                   </div>
                 </div>
               </div>
-              <div className="d-flex flex-column gap-3 px-2">
-                <span className="font-size-sm text-iron-400">
-                  Guardian Info
-                </span>
-                <div className="d-flex flex-column gap-2">
-                  <div className="d-flex flex-column gap-1">
-                    <span className="fw-normal text-iron-500">Guardian Name</span>
-                    <span className="fw-semibold">
-                      {studentDetails?.data?.guardian?.name}
-                    </span>
+              <div className="d-flex flex-row border-top">
+                <Fact label="Matricule" value={s.matricule} />
+                <Fact label="Level" value={level} />
+                <Fact label="Batch" value={s.student_batch?.name} last />
+              </div>
+            </section>
+
+            <Section title="Academic">
+              <div className="border rounded-3 d-flex flex-column gap-2 p-2">
+                <Row label="Specialty">{show(specialty?.specialty_name)}</Row>
+                <Row label="Department">{show(specialty?.department?.department_name)}</Row>
+                <Row label="Fee payment">
+                  {show(PAYMENT_FORMAT_LABEL[s.payment_format] ?? s.payment_format)}
+                </Row>
+                <Row label="Admitted">{formatDate(s.created_at, DAY)}</Row>
+                <Row label="Heard about us">{show(s.student_source?.name)}</Row>
+              </div>
+            </Section>
+
+            <Section title="Personal">
+              <div className="border rounded-3 d-flex flex-column gap-2 p-2">
+                <Row label="Email">{show(s.email)}</Row>
+                <Row label="Phone">{show(s.phone)}</Row>
+                <Row label="Gender">{show(s.gender?.name)}</Row>
+                <Row label="Date of birth">{birthday(s.DOB)}</Row>
+              </div>
+            </Section>
+
+            <Section title="Guardian">
+              {guardian ? (
+                <div className="border rounded-3 d-flex flex-column">
+                  <div className="d-flex flex-row align-items-center gap-2 p-2 border-bottom">
+                    <ProfileAvatar initials={getInitials(null, null, guardian.name)} size="2.25rem" />
+                    <div className="d-flex flex-column overflow-hidden flex-grow-1">
+                      <span className="font-size-sm fw-semibold text-truncate">
+                        {show(guardian.name)}
+                      </span>
+                      <span className="font-size-xs text-iron-500 text-truncate">
+                        {s.relationship?.name ? `${s.relationship.name} of ${s.first_name || name}` : "Guardian"}
+                      </span>
+                    </div>
                   </div>
-                  <HorizontalDashedLine
-                    dashed={false}
-                    color="#ccc"
-                    thickness={0.2}
-                  />
-                  <div className="d-flex flex-column gap-1">
-                    <span className="fw-normal text-iron-500">Guardian Address</span>
-                    <span className="fw-semibold">
-                      {studentDetails?.data?.guardian?.address}
-                    </span>
-                  </div>
-                  <HorizontalDashedLine
-                    dashed={false}
-                    color="#ccc"
-                    thickness={0.2}
-                  />
-                  <div className="d-flex flex-column gap-1">
-                    <span className="fw-normal text-iron-500">Guardian Phone</span>
-                    <span className="fw-semibold">
-                      {studentDetails?.data?.guardian?.phone}
-                    </span>
-                  </div>
-                  <HorizontalDashedLine
-                    dashed={false}
-                    color="#ccc"
-                    thickness={0.2}
-                  />
-                  <div className="d-flex flex-column gap-1">
-                    <span className="fw-normal text-iron-500">Relationship</span>
-                    <span className="fw-semibold">
-                      {studentDetails?.data?.relationship?.name}
-                    </span>
-                  </div>
-                  <HorizontalDashedLine
-                    dashed={false}
-                    color="#ccc"
-                    thickness={0.2}
-                  />
-                  <div className="d-flex flex-column gap-1">
-                    <span className="fw-normal text-iron-500">Preferred Language</span>
-                    <span className="fw-semibold">
-                      {studentDetails?.data?.guardian?.preferred_language}
-                    </span>
+                  <div className="d-flex flex-column gap-2 p-2">
+                    {[
+                      ["Phone", guardian.phone],
+                      ["Email", guardian.email],
+                      ["Address", guardian.address],
+                      ["Language", capitalize(guardian.preferred_language)],
+                    ].map(([label, value]) => (
+                      <Fragment key={label}>
+                        <Row label={label}>{show(value)}</Row>
+                      </Fragment>
+                    ))}
                   </div>
                 </div>
-              </div>
-            </div>
+              ) : (
+                <span className="border rounded-3 p-2 text-iron-500">
+                  No guardian linked to this student.
+                </span>
+              )}
+            </Section>
           </div>
         )}
       </div>
       <div className="drawer-footer font-size-sm">
-        <div className="d-flex flex-column w-100">
-          <HorizontalDashedLine dashed={false} color="#ccc" thickness={0.5} />
-          <div className="d-flex flex-row align-items-center justify-content-between py-3 px-2">
-            <Button variant="ghost" onClick={() => handleClose()}>
-              Cancel
-            </Button>
-          </div>
+        <div className="d-flex flex-row align-items-center justify-content-end w-100 p-2 border-top">
+          <Button variant="ghost" onClick={() => handleClose?.()}>
+            Close
+          </Button>
         </div>
       </div>
     </>
