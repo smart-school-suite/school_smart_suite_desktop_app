@@ -20,7 +20,6 @@ import { useGetJobs } from "../../hooks/job/useGetJobs";
 import { isLastElement } from "../../utils/functions";
 import { subscribeToJobs } from "../../utils/jobs/jobTracker";
 import { jobProgressMap } from "../../utils/maps/jobProgressMap";
-import HorizontalDashedLine from "../DashedLine/HorizonetalDashedLine";
 import RectangleSkeleton from "../SkeletonPageLoader/RectangularSkeleton";
 import Button from "../Buttons/Button";
 /** While a job of this list is running, refresh the list this often, live event or not. */
@@ -247,17 +246,14 @@ export default function JobPopOver({ category }) {
                 exit="exit"
                 variants={popoverVariants}
                 transition={{ duration: 0.15, ease: "easeInOut" }}
-                className="card shadow-sm white-bg"
+                className="card shadow-sm white-bg jobs-popover"
                 style={{
                   width: "42vw",
                   minWidth: "220px",
                   borderRadius: "0.7rem",
                 }}
               >
-                <div
-                  className="font-size-sm rounded-top-4 border-bottom p-2"
-                  style={{ background: "#f9f9f9" }}
-                >
+                <div className="jobs-popover__head font-size-sm rounded-top-4 border-bottom p-2">
                   <div className="d-flex flex-column">
                     <span className="fw-semibold">Jobs</span>
                     <span className="text-muted">
@@ -444,11 +440,7 @@ export default function JobPopOver({ category }) {
                                       jobItemIndex,
                                       job?.jobs,
                                     ) && (
-                                      <HorizontalDashedLine
-                                        dashed={false}
-                                        color="#ddd"
-                                        thickness={0.5}
-                                      />
+                                      <div className="border-top" />
                                     )}
                                   </Fragment>
                                 );
@@ -556,11 +548,9 @@ function StatusTabs({ activeTab, onTabChange, jobs }) {
           <button
             key={tab.id}
             onClick={() => onTabChange(tab.id)}
-            className="border-none bg-transparent text-decoration-none p-0 pb-2 position-relative border-0 rounded-0 font-size-sm"
-            style={{
-              color: isActive ? "#0ea7e9" : "#000",
-              transition: "color 0.2s ease",
-            }}
+            className={`jobs-popover__tab border-none bg-transparent text-decoration-none p-0 pb-2 position-relative border-0 rounded-0 font-size-sm ${
+              isActive ? "is-active" : ""
+            }`}
           >
             <span>
               {tab.label} <span className="opacity-75">{tab.count}</span>

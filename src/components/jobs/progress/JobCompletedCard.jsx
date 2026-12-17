@@ -42,10 +42,9 @@ function JobCompletedCard({
             style={{
               width: "2rem",
               height: "2rem",
-              backgroundColor: "#e3f5e3",
               flexShrink: 0,
             }}
-            className="primary-background-100 rounded-2 d-flex flex-row align-items-center justify-content-center"
+            className="bg-fern-100 rounded-2 d-flex flex-row align-items-center justify-content-center"
           >
             {icon ?? <CopyCheck size={16} color="#5cb85c" />}
           </div>

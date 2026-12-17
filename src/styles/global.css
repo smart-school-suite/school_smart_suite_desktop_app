@@ -5606,3 +5606,51 @@ textarea::-webkit-scrollbar-thumb:hover {
 [data-bs-theme="dark"] :is(.bg-primary-100, .primary-background-100) {
   background-color: rgba(14, 167, 233, 0.14) !important;
 }
+
+/* Jobs popover (JobPopover.jsx) */
+.jobs-popover__head {
+  background-color: #f9f9f9;
+}
+.jobs-popover__tab {
+  color: var(--iron-900);
+  transition: color 0.2s ease;
+}
+.jobs-popover__tab:hover {
+  color: var(--primary-color-600);
+}
+.jobs-popover__tab.is-active {
+  color: var(--primary-color);
+}
+[data-bs-theme="dark"] .jobs-popover {
+  border-color: var(--line);
+  box-shadow: 0 12px 32px -8px rgba(0, 0, 0, 0.7) !important;
+}
+[data-bs-theme="dark"] .jobs-popover__head {
+  background-color: var(--surface-card);
+}
+[data-bs-theme="dark"] .jobs-popover__tab {
+  color: var(--text-tertiary);
+}
+[data-bs-theme="dark"] .jobs-popover__tab:hover {
+  color: var(--text-primary);
+}
+[data-bs-theme="dark"] .jobs-popover__tab.is-active {
+  color: var(--primary-color-300);
+}
+[data-bs-theme="dark"] .jobs-popover .form-control {
+  background-color: var(--surface-card);
+  border-color: var(--line);
+  color: var(--text-primary);
+}
+[data-bs-theme="dark"] .jobs-popover .form-control::placeholder {
+  color: var(--text-muted);
+}
+[data-bs-theme="dark"] .bg-fern-100 {
+  background-color: rgba(34, 197, 94, 0.12) !important;
+}
+[data-bs-theme="dark"] .bg-old-lace-100 {
+  background-color: rgba(234, 129, 37, 0.14) !important;
+}
+[data-bs-theme="dark"] .custom-progress-track {
+  background-color: var(--surface-hover);
+}
