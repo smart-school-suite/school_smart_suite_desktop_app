@@ -25,6 +25,7 @@ import Table from "../../components/Tables/Tables";
 import BulkActionsToast from "../../components/Toast/BulkActionsToast";
 import CustomTooltip from "../../components/Tooltips/Tooltip";
 import CreateStudent from "../../DrawerContent/Student/CreateStudent";
+import { DRAWER_SIZE } from "@/constants/ui";
 import StudentDetails from "../../DrawerContent/Student/StudentDetails";
 import UpdateStudent from "../../DrawerContent/Student/UpdateStudent";
 import { useGetStudents } from "../../hooks/student/useGetStudent";
@@ -126,6 +127,7 @@ function Students() {
               <DrawerTrigger
                 title="Create Student"
                 placement="right"
+                size={DRAWER_SIZE.LG}
                 drawerChildren={CreateStudent}
               >
                 <Button className="text-capitalize">
@@ -166,6 +168,7 @@ function Students() {
                 <DrawerTrigger
                   title="Create Student"
                   placement="right"
+                  size={DRAWER_SIZE.LG}
                   drawerChildren={CreateStudent}
                 >
                   <Button className="text-capitalize">
