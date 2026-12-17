@@ -5654,3 +5654,138 @@ textarea::-webkit-scrollbar-thumb:hover {
 [data-bs-theme="dark"] .custom-progress-track {
   background-color: var(--surface-hover);
 }
+
+/* Dialogs: backdrop, header band and popovers */
+[data-bs-theme="dark"] .modal-backdrop {
+  background-color: rgba(9, 9, 11, 0.85);
+}
+[data-bs-theme="dark"] .dialog-header.bg-iron-50 {
+  background-color: var(--surface-card) !important;
+}
+[data-bs-theme="dark"] .app-popover {
+  background: var(--surface-raised);
+  border-color: var(--line);
+  box-shadow: 0 12px 32px -8px rgba(0, 0, 0, 0.7);
+}
+
+/* Status colours: the light theme's deep greens, ambers and reds are too dark
+   on dark surfaces, so they use the light end of each scale. */
+[data-bs-theme="dark"] :is(.text-fern-600, .text-fern-700, .text-fern-800) {
+  color: #4ade80 !important;
+}
+[data-bs-theme="dark"] :is(.text-old-lace-600, .text-old-lace-700, .text-old-lace-800) {
+  color: var(--old-lace-300) !important;
+}
+[data-bs-theme="dark"] :is(.text-red-600, .text-red-700, .text-red-800) {
+  color: var(--red-300) !important;
+}
+[data-bs-theme="dark"] :is(.text-primary-600, .text-primary-700, .text-primary-800) {
+  color: var(--primary-color-300) !important;
+}
+[data-bs-theme="dark"] .bg-fern-50 {
+  background-color: rgba(34, 197, 94, 0.12) !important;
+}
+[data-bs-theme="dark"] .bg-old-lace-50 {
+  background-color: rgba(234, 129, 37, 0.12) !important;
+}
+[data-bs-theme="dark"] .bg-red-50 {
+  background-color: rgba(255, 35, 35, 0.1) !important;
+}
+[data-bs-theme="dark"] .border-danger-subtle {
+  border-color: rgba(255, 87, 87, 0.4) !important;
+}
+
+/* Import wizard (components/Import, ModalContent/Import) */
+[data-bs-theme="dark"] .import-dropzone {
+  border-color: var(--surface-hover);
+  background: var(--surface-card);
+}
+[data-bs-theme="dark"] .import-dropzone:hover,
+[data-bs-theme="dark"] .import-dropzone:focus-visible,
+[data-bs-theme="dark"] .import-dropzone--dragging {
+  border-color: var(--primary-color-500);
+  background: rgba(14, 167, 233, 0.08);
+}
+[data-bs-theme="dark"] .import-dropzone:focus-visible {
+  box-shadow: 0 0 0 0.2rem rgba(14, 167, 233, 0.2);
+}
+[data-bs-theme="dark"] .import-dropzone--error {
+  border-color: rgba(255, 87, 87, 0.5);
+  background: rgba(255, 35, 35, 0.08);
+}
+[data-bs-theme="dark"] .import-field {
+  border-color: var(--line);
+  background: var(--surface-card);
+}
+[data-bs-theme="dark"] .import-field--missing {
+  border-color: rgba(255, 87, 87, 0.45);
+  background: rgba(255, 35, 35, 0.08);
+}
+[data-bs-theme="dark"] .import-select__trigger {
+  border-color: var(--line);
+  background: var(--surface-page);
+  color: var(--text-primary);
+}
+[data-bs-theme="dark"] .import-select__trigger--empty {
+  color: var(--text-muted);
+}
+[data-bs-theme="dark"] .import-select__option {
+  color: var(--text-secondary);
+}
+[data-bs-theme="dark"] .import-select__option:hover,
+[data-bs-theme="dark"] .import-select__option:focus-visible {
+  background: var(--surface-hover);
+}
+[data-bs-theme="dark"] .import-select__option--selected {
+  background: rgba(14, 167, 233, 0.14);
+  color: var(--primary-color-300);
+}
+[data-bs-theme="dark"] .import-filter {
+  border-color: var(--line);
+  background: transparent;
+  color: var(--text-secondary);
+}
+[data-bs-theme="dark"] .import-filter:hover {
+  border-color: var(--text-muted);
+}
+[data-bs-theme="dark"] .import-filter--active {
+  border-color: var(--primary-color-500);
+  background: rgba(14, 167, 233, 0.12);
+  color: var(--primary-color-300);
+}
+
+/* Export modal preview (ModalContent/Export) */
+.export-preview-table {
+  --bs-table-bg: transparent;
+}
+.export-preview-table thead,
+.export-preview-table th {
+  background-color: transparent !important;
+  color: inherit;
+  font-size: inherit;
+  font-weight: 600;
+  padding: 0.25rem 0.5rem;
+}
+.export-preview-table__letters th,
+.export-preview-table__index {
+  background-color: var(--iron-50) !important;
+  color: var(--iron-500) !important;
+  font-weight: 400 !important;
+  width: 2rem;
+  text-align: center;
+}
+.export-csv-preview {
+  background: var(--iron-50);
+  color: var(--iron-700);
+  white-space: pre;
+  overflow: auto;
+}
+[data-bs-theme="dark"] .export-preview-table__letters th,
+[data-bs-theme="dark"] .export-preview-table__index {
+  background-color: var(--surface-card) !important;
+  color: var(--text-muted) !important;
+}
+[data-bs-theme="dark"] .export-csv-preview {
+  background: var(--surface-page);
+  color: var(--text-secondary);
+}
