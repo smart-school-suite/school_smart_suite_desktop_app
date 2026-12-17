@@ -7,20 +7,24 @@ import { assetUrl } from "../../utils/assets";
 import { formatMoney } from "../../utils/finance/additionalFeePayment";
 
 /**
- * One layout for the reverse and delete modals of resit fee transactions,
- * single and bulk: the payments involved, then in plain words what will happen.
+ * One layout for the reverse and delete modals of fee transactions (resit
+ * and registration fees), single and bulk: the payments involved, then in
+ * plain words what will happen.
  *
- * Both actions take the money off the resit and recompute its status from
+ * Both actions take the money off the fee and recompute its status from
  * what is left (paid, partially paid or unpaid). Reversing also tells the
  * student their payment was reversed; deleting removes the record quietly,
  * for payments entered by mistake.
+ *
+ * feeNoun names the fee in the copy ("resit", "registration fee"); describe
+ * gives each row's second line.
  */
 
 const MAX_ROWS = 6;
 const methodLabel = (value) =>
   value ? String(value).replace(/_/g, " ").replace(/\b\w/g, (c) => c.toUpperCase()) : "—";
 
-function TransactionRow({ transaction, money, bordered }) {
+function TransactionRow({ transaction, money, bordered, describe }) {
   return (
     <div className={`d-flex flex-row align-items-center gap-2 p-2 ${bordered ? "border-bottom" : ""}`}>
       <ProfileAvatar
@@ -34,7 +38,7 @@ function TransactionRow({ transaction, money, bordered }) {
           {transaction.student_name || "—"}
         </span>
         <span className="font-size-xs text-iron-500 text-truncate">
-          {[transaction.course_code || transaction.course_title, methodLabel(transaction.payment_method)]
+          {[describe(transaction), methodLabel(transaction.payment_method)]
             .filter(Boolean)
             .join(" · ")}
         </span>
@@ -50,9 +54,11 @@ const COPY = {
   reverse: {
     title: (single) => (single ? "Reverse Payment" : "Reverse Payments"),
     confirm: (single) => (single ? "Reverse Payment" : "Reverse Payments"),
-    error: "Failed To Reverse Resit Fee Payment",
-    consequences: (single) => [
-      `${single ? "The amount is" : "The amounts are"} taken off the resit fee, and the resit goes back to unpaid or partially paid.`,
+    error: "Failed To Reverse Payment",
+    consequences: (single, fee) => [
+      single
+        ? `The amount is taken off the ${fee}, which goes back to unpaid or partially paid.`
+        : `The amounts are taken off their ${fee}s, which go back to unpaid or partially paid.`,
       `${single ? "The student is" : "Each student is"} notified that the payment was reversed.`,
       "The transaction is removed and can't be restored. To take the money again, record a new payment.",
     ],
@@ -60,16 +66,29 @@ const COPY = {
   delete: {
     title: (single) => (single ? "Delete Transaction" : "Delete Transactions"),
     confirm: (single) => (single ? "Delete Transaction" : "Delete Transactions"),
-    error: "Failed To Delete Resit Fee Transaction",
-    consequences: (single) => [
-      `${single ? "The record is" : "The records are"} removed and the resit's balance and status are recalculated from the payments left.`,
+    error: "Failed To Delete Transaction",
+    consequences: (single, fee) => [
+      single
+        ? `The record is removed and the ${fee}'s balance and status are recalculated from the payments left.`
+        : `The records are removed and each ${fee}'s balance and status are recalculated from the payments left.`,
       "No notification is sent. Use this for payments entered by mistake; to undo a real payment, reverse it.",
       "This can't be undone.",
     ],
   },
 };
 
-export default function ResitTransactionModal({ action, transactions, onConfirm, isPending, handleClose }) {
+const defaultDescribe = (transaction) =>
+  transaction.course_code || transaction.course_title || transaction.school_year || transaction.level_name;
+
+export default function FeeTransactionModal({
+  action,
+  transactions,
+  onConfirm,
+  isPending,
+  handleClose,
+  feeNoun = "fee",
+  describe = defaultDescribe,
+}) {
   const copy = COPY[action];
   const list = (transactions ?? []).filter(Boolean);
   const single = list.length === 1;
@@ -122,6 +141,7 @@ export default function ResitTransactionModal({ action, transactions, onConfirm,
               key={transaction.id}
               transaction={transaction}
               money={money}
+              describe={describe}
               bordered={index < shown.length - 1 || list.length > MAX_ROWS}
             />
           ))}
@@ -133,7 +153,7 @@ export default function ResitTransactionModal({ action, transactions, onConfirm,
         </div>
         <span className="font-size-sm fw-semibold">What happens</span>
         <ul className="d-flex flex-column gap-1 font-size-sm m-0 ps-3">
-          {copy.consequences(single).map((line) => (
+          {copy.consequences(single, feeNoun).map((line) => (
             <li key={line}>{line}</li>
           ))}
         </ul>

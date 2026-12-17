@@ -1,5 +1,5 @@
 import { useBulkDeleteResitTransactions } from "../../hooks/studentResit/useBulkDeleteTransactions";
-import ResitTransactionModal from "./ResitTransactionModal";
+import FeeTransactionModal from "../Finance/FeeTransactionModal";
 
 function BulkDeleteResitFeeTransaction({ handleClose, resetAll, bulkData }) {
   const transactions = bulkData?.selectedTransactions ?? [];
@@ -8,7 +8,8 @@ function BulkDeleteResitFeeTransaction({ handleClose, resetAll, bulkData }) {
     resetAll ?? bulkData?.resetAll,
   );
   return (
-    <ResitTransactionModal
+    <FeeTransactionModal
+      feeNoun="resit fee"
       action="delete"
       transactions={transactions}
       isPending={isPending}

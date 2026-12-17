@@ -1,5 +1,5 @@
 import { useBulkReverserResitTransactions } from "../../hooks/studentResit/useBulkReverseTransactions";
-import ResitTransactionModal from "./ResitTransactionModal";
+import FeeTransactionModal from "../Finance/FeeTransactionModal";
 
 function BulkReverseResitFeeTransaction({ handleClose, resetAll, bulkData }) {
   const transactions = bulkData?.selectedTransactions ?? [];
@@ -8,7 +8,8 @@ function BulkReverseResitFeeTransaction({ handleClose, resetAll, bulkData }) {
     resetAll ?? bulkData?.resetAll,
   );
   return (
-    <ResitTransactionModal
+    <FeeTransactionModal
+      feeNoun="resit fee"
       action="reverse"
       transactions={transactions}
       isPending={isPending}

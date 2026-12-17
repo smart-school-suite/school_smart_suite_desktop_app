@@ -1,10 +1,11 @@
 import { useReverseTransaction } from "../../hooks/studentResit/useReverseTransaction";
-import ResitTransactionModal from "./ResitTransactionModal";
+import FeeTransactionModal from "../Finance/FeeTransactionModal";
 
 function ReverseResitFeeTransaction({ handleClose, rowData }) {
   const { mutate: reverseTransaction, isPending } = useReverseTransaction(handleClose);
   return (
-    <ResitTransactionModal
+    <FeeTransactionModal
+      feeNoun="resit fee"
       action="reverse"
       transactions={[rowData]}
       isPending={isPending}
