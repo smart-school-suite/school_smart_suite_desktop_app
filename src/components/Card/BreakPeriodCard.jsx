@@ -3,7 +3,7 @@ function BreakPeriodCard({ slot }) {
   return (
     <>
       <div
-        className="card font-size-sm p-2 d-flex flex-column gap-3 border-none shadow-sm"
+        className="card period-card--break font-size-sm p-2 d-flex flex-column gap-3 border-none shadow-sm"
         style={{
           width: "49%",
           borderRadius: "0.85rem",

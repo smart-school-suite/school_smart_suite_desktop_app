@@ -5832,3 +5832,50 @@ textarea::-webkit-scrollbar-thumb:hover {
   border-color: var(--line);
   color: var(--text-tertiary);
 }
+
+/* Semester timetable grid (components/SemesterTimetable, components/Card) */
+.semester-picker {
+  --semester-picker-border: var(--iron-200);
+  --semester-picker-border-hover: var(--iron-300);
+}
+.period-card--free {
+  border: 1px dashed var(--iron-300) !important;
+  background: var(--iron-50) !important;
+}
+[data-bs-theme="dark"] .semester-picker {
+  --semester-picker-border: var(--line);
+  --semester-picker-border-hover: #3f3f46;
+  background-color: var(--surface-card) !important;
+}
+[data-bs-theme="dark"] .semester-picker__menu {
+  background-color: var(--surface-raised) !important;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.5) !important;
+}
+[data-bs-theme="dark"] .semester-picker__menu .hover-bg-iron-50:hover {
+  background-color: var(--surface-hover) !important;
+}
+[data-bs-theme="dark"] .period-card--free {
+  border-color: #3f3f46 !important;
+  background: transparent !important;
+}
+[data-bs-theme="dark"] .period-card--break {
+  background: var(--surface-raised) !important;
+  border: 1px solid var(--line) !important;
+  box-shadow: none !important;
+}
+
+/* Toned borders of the timetable resolution drawer (DrawerContent/SemesterTimetable/Error) */
+:root {
+  --tone-border-danger: var(--red-100);
+  --tone-border-warn: var(--old-lace-200);
+  --tone-border-success: var(--fern-200);
+  --tone-border-info: var(--primary-color-200);
+  --tone-border-muted: var(--iron-200);
+}
+[data-bs-theme="dark"] {
+  --tone-border-danger: rgba(248, 113, 113, 0.3);
+  --tone-border-warn: rgba(251, 191, 36, 0.3);
+  --tone-border-success: rgba(74, 222, 128, 0.3);
+  --tone-border-info: rgba(14, 167, 233, 0.4);
+  --tone-border-muted: var(--line);
+}
