@@ -17,8 +17,8 @@ function TeacherAction(props) {
             <span style={{ lineHeight: 0, cursor: "pointer" }}>
               <Icon
                 icon="material-symbols-light:rocket-outline-rounded"
-                width="24"
-                height="24"
+                width="16"
+                height="16"
               />
             </span>
           </CustomTooltip>

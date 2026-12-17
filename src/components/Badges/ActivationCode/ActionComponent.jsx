@@ -35,14 +35,14 @@ function ActionComponent(props) {
         onClick={handleCopy}
         title="Copy to clipboard"
       >
-        <Icon icon="solar:copy-linear" width="20" height="20" />
+        <Icon icon="solar:copy-linear" width="16" height="16" />
       </span>
       <DrawerAction
         component={ActivationCodeDetails}
         title="Activation Code Details"
         rowData={props.data}
       >
-        <Icon icon="solar:eye-linear" width="20" height="20" />
+        <Icon icon="solar:eye-linear" width="16" height="16" />
       </DrawerAction>
     </div>
   );

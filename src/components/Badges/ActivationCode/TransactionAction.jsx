@@ -10,7 +10,7 @@ function TransactionAction(props) {
         title="Transaction Details"
         rowData={props.data}
       >
-        <Icon icon="solar:eye-linear" width="20" height="20" />
+        <Icon icon="solar:eye-linear" width="16" height="16" />
       </DrawerAction>
     </div>
   );
