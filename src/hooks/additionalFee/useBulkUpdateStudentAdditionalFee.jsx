@@ -1,4 +1,5 @@
 import { useMutation, useQueryClient } from "@tanstack/react-query";
+import { invalidateAdditionalFees } from "./additionalFeeKeys";
 import { bulkUpdateAdditionalFee } from "../../services/additionalFee";
 import toast from "react-hot-toast";
 import ToastSuccess from "../../components/Toast/ToastSuccess";
@@ -6,9 +7,8 @@ export const useBulkUpdateAdditionalFees = (handleClose, resetAll) => {
      const queryClient = useQueryClient();
      return useMutation({
           mutationFn:bulkUpdateAdditionalFee,
-          onSuccess:() => {
-            queryClient.invalidateQueries({ queryKey:["additionalFees"] })
-
+          onSuccess: (_data, variables) => {
+             invalidateAdditionalFees(queryClient, (variables?.additional_fee ?? []).map((fee) => fee.fee_id));
              if(handleClose){
                 handleClose();
              }

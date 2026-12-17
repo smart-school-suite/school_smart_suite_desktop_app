@@ -29,14 +29,14 @@ function UpdateAdditionalFee({ handleClose, drawerData }) {
     additionalfee_category_id: "",
   });
   const [isValid, setIsValid] = useState({
-    title: "",
+    amount: "",
     reason: "",
   });
   const [errors, setErrors] = useState({
     additionalfee_category_id: "",
   });
   const { data: category, isFetching } = useGetAdditionalFeeCategory();
-  const { id: additionalFeeId, amount, reason } = rowData;
+  const { id: additionalFeeId, amount, reason } = drawerData ?? {};
   const { mutate: updateAdditionalFee, isPending } = useUpdateAdditionalFee(
     handleClose,
     additionalFeeId,
@@ -99,18 +99,18 @@ function UpdateAdditionalFee({ handleClose, drawerData }) {
               Additional Fee Category
             </label>
             <CustomDropdown
-              data={category.data}
+              data={category?.data ?? []}
               displayKey={["title"]}
               valueKey={["id"]}
               isLoading={isFetching}
               direction="up"
               onSelect={(value) =>
-                handleStateChange("additionalfee_category_id", value)
+                handleStateChange("additionalfee_category_id", value?.id ?? "", setFormData)
               }
               errorMessage="Category Required"
               error={errors.additionalfee_category_id}
               onError={(value) =>
-                handleFieldError("additionalfee_category_id", value)
+                handleStateChange("additionalfee_category_id", value, setErrors)
               }
               optional={true}
               placeholder="Select Additional Fee Category"
@@ -121,8 +121,8 @@ function UpdateAdditionalFee({ handleClose, drawerData }) {
               Reason
             </label>
             <TextAreaInput
-              onChange={(value) => handleStateChange("reason", value)}
-              onValidationChange={(value) => handleStateChange("reason", value)}
+              onChange={(value) => handleStateChange("reason", value, setFormData)}
+              onValidationChange={(value) => handleStateChange("reason", value, setIsValid)}
               validationSchema={textareaSchema({
                 min: 10,
                 max: 1000,

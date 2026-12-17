@@ -23,6 +23,8 @@ import {
   toCents,
 } from "../../utils/finance/additionalFeePayment";
 import { allFieldsValid } from "../../utils/functions";
+import { numberSchema } from "../../utils/validation";
+import Button from "../../components/Buttons/Button";
 
 /*
  * Spacing: three steps only, so related things sit together and groups
