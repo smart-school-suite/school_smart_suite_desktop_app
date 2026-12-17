@@ -117,3 +117,8 @@ export const getStudentSource = async () => {
 };
 
 export const importStudent = (payload) => uploadImport("student/import", payload);
+
+export const getStudentCreationOptions = async () => {
+  const response = await axiosInstance.get("student/creation-options");
+  return response.data;
+};

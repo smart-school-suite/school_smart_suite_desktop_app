@@ -8,6 +8,8 @@ export const useCreateStudent = (handleClose) => {
     mutationFn: createStudent,
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ["students"] });
+      queryClient.invalidateQueries({ queryKey: ["studentCreationOptions"] });
+      queryClient.invalidateQueries({ queryKey: ["studentActivationCodeStatus"] });
       queryClient.invalidateQueries({ queryKey: ["registrationFees"] });
       queryClient.invalidateQueries({ queryKey: ["tuitionFees"] });
       if (handleClose) {

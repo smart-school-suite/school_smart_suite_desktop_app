@@ -61,6 +61,7 @@ function UpdateStudent({ drawerData, handleClose }) {
     email: "",
     relationship: "",
     student_source: "",
+    matricule: "",
   });
   const [isValid, setIsValid] = useState({
     name: "",
@@ -102,6 +103,7 @@ function UpdateStudent({ drawerData, handleClose }) {
         relationship: { id: studentDetails.data.relationship_id },
         student_source: { id: studentDetails.data.student_source_id },
         email: studentDetails.data.email,
+        matricule: studentDetails.data.matricule ?? "",
       }));
     }
   }, [isStudentDetailsLoading, setFormData]);
@@ -125,7 +127,8 @@ function UpdateStudent({ drawerData, handleClose }) {
         gender_id: formData.gender.id,
         relationship_id: formData.relationship.id,
         guardian_id: formData.guardian_id.id,
-        student_source_id: formData.student_source.id,
+        student_source_id: formData.student_source?.id ?? null,
+        matricule: formData.matricule.trim().toUpperCase() || null,
       },
     }, { onError: handleServerError });
   };
@@ -247,6 +250,19 @@ function UpdateStudent({ drawerData, handleClose }) {
                   type="email"
                 />
               </div>
+              <div>
+                <label htmlFor="matricule" className="font-size-sm fw-medium">
+                  Matricule <span className="text-iron-400 fw-normal">(optional)</span>
+                </label>
+                <TextInput
+                  onChange={(value) =>
+                    handleStateChange("matricule", value, setFormData)
+                  }
+                  onValidationChange={() => {}}
+                  value={formData.matricule}
+                  placeholder="e.g. UB26S001"
+                />
+              </div>
               <div className="d-flex flex-row align-items-center gap-2 w-100">
                 <div className="w-50">
                   <label htmlFor="gender" className="font-size-sm fw-medium">
@@ -276,7 +292,7 @@ function UpdateStudent({ drawerData, handleClose }) {
                     htmlFor="studentSource"
                     className="font-size-sm fw-medium"
                   >
-                    Student Source
+                    Student Source <span className="text-iron-400 fw-normal">(optional)</span>
                   </label>
                   <CustomDropdown
                     data={studentSource?.data || []}
