@@ -1,5 +1,5 @@
 import { motion } from "framer-motion";
-import { Check, ChevronDown, CircleCheck, Dot, GraduationCap, Plus, SearchX, Users } from "lucide-react";
+import { Check, ChevronDown, CircleCheck, Dot, GraduationCap, Layers, Mars, Plus, SearchX, UserRound, Users, Venus } from "lucide-react";
 import { useMemo, useRef, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import * as Yup from "yup";
@@ -127,6 +127,79 @@ function ChoiceChips({ items, value, onChange, disabled, allowClear = false }) {
   );
 }
 
+const genderIcon = (name) => {
+  const value = String(name ?? "").toLowerCase();
+  if (value.startsWith("f")) return Venus;
+  if (value.startsWith("m")) return Mars;
+  return UserRound;
+};
+
+/** Two (or more) big tiles with the sex symbol; one is always selected. */
+function GenderTiles({ items, value, onChange, disabled }) {
+  return (
+    <div className="d-flex gap-2">
+      {items.map((item) => {
+        const active = item.id === value;
+        const Icon = genderIcon(item.name);
+        return (
+          <button
+            key={item.id}
+            type="button"
+            disabled={disabled}
+            aria-pressed={active}
+            onClick={() => onChange(item.id)}
+            style={{ flex: "1 1 0", minWidth: 0 }}
+            className={`semester-choice d-flex align-items-center gap-2 rounded-3 border p-2 text-start ${
+              active ? "semester-choice--selected" : ""
+            }`}
+          >
+            <span
+              className={`d-grid place-items-center rounded-circle flex-shrink-0 ${
+                active ? "primary-background text-white" : "bg-iron-50 text-iron-500"
+              }`}
+              style={{ height: "1.75rem", width: "1.75rem" }}
+            >
+              <Icon size={15} strokeWidth={2} />
+            </span>
+            <span className={`fw-medium text-capitalize ${active ? "text-primary-600" : ""}`}>{item.name}</span>
+            {active && <Check size={14} strokeWidth={2} className="text-primary-600 ms-auto" />}
+          </button>
+        );
+      })}
+    </div>
+  );
+}
+
+/** Intake batches as tiles; the newest (first) is tagged. */
+function BatchTiles({ items, value, onChange, disabled }) {
+  return (
+    <div className="semester-choices d-grid gap-2">
+      {items.map((item, index) => {
+        const active = item.id === value;
+        return (
+          <button
+            key={item.id}
+            type="button"
+            disabled={disabled}
+            aria-pressed={active}
+            onClick={() => onChange(item.id)}
+            className={`semester-choice d-flex align-items-center gap-2 rounded-3 border p-2 text-start overflow-hidden ${
+              active ? "semester-choice--selected" : ""
+            }`}
+          >
+            <Layers size={15} strokeWidth={1.75} className={`flex-shrink-0 ${active ? "text-primary-600" : "text-iron-400"}`} />
+            <span className="d-flex flex-column overflow-hidden">
+              <span className={`fw-medium text-truncate ${active ? "text-primary-600" : ""}`}>{item.name}</span>
+              {index === 0 && <span className="font-size-xs text-iron-400">Newest</span>}
+            </span>
+            {active && <Check size={14} strokeWidth={2} className="text-primary-600 ms-auto flex-shrink-0" />}
+          </button>
+        );
+      })}
+    </div>
+  );
+}
+
 function AddedList({ students, open, onToggle }) {
   if (!students.length) return null;
   return (
@@ -211,6 +284,8 @@ function CreateStudent({ handleClose }) {
   const specialty = specialties.find((item) => item.id === specialtyId) ?? null;
   const batchId = shared.batch_id === undefined ? batches[0]?.id ?? null : shared.batch_id;
   const batch = batches.find((item) => item.id === batchId) ?? null;
+  // The first gender is selected until another is picked.
+  const genderId = shared.gender_id ?? genders[0]?.id ?? null;
   const addedHere = added.filter((item) => item.specialty_id === specialtyId);
 
   // What is already used, at the school or in this session.
@@ -264,7 +339,7 @@ function CreateStudent({ handleClose }) {
     (!student.name.trim() || schemas.name.isValidSync(student.name)) &&
     schemas.email.isValidSync(student.email) &&
     schemas.matricule.isValidSync(student.matricule) &&
-    Boolean(shared.gender_id && batchId && student.guardian && student.relationship_id) &&
+    Boolean(genderId && batchId && student.guardian && student.relationship_id) &&
     !emailTaken &&
     !matriculeTaken &&
     !nameTaken;
@@ -288,7 +363,7 @@ function CreateStudent({ handleClose }) {
   };
 
   const missingChoice = () => {
-    if (!shared.gender_id) return "Pick the student's gender.";
+    if (!genderId) return "Pick the student's gender.";
     if (!batchId) return "Pick the student batch.";
     if (!student.guardian) return "Pick the guardian.";
     if (!student.relationship_id) return "Pick how the guardian is related to the student.";
@@ -329,7 +404,7 @@ function CreateStudent({ handleClose }) {
       matricule: matricule || null,
       specialty_id: specialty.id,
       student_batch_id: batchId,
-      gender_id: shared.gender_id,
+      gender_id: genderId,
       guardian_id: student.guardian.id,
       relationship_id: student.relationship_id,
       student_source_id: shared.source_id,
@@ -520,30 +595,59 @@ function CreateStudent({ handleClose }) {
 
                 <div className="form-layout__section gap-2">
                   <span className="form-layout__heading mb-0">Admission</span>
-                  <Field label="Gender">
-                    <ChoiceChips items={genders} value={shared.gender_id} onChange={(id) => updateShared("gender_id", id)} disabled={isPending} />
-                  </Field>
-                  <Field label="Student batch">
-                    {batches.length ? (
-                      <ChoiceChips items={batches} value={batchId} onChange={(id) => updateShared("batch_id", id)} disabled={isPending} />
-                    ) : (
-                      <Button variant="link" className="align-self-start" onClick={() => goTo("/student-batches")}>
-                        <Plus size={13} strokeWidth={1.75} />
-                        No batches yet. Create one
+                  <div className="border rounded-3 d-flex flex-column">
+                    <div className="d-flex align-items-center gap-2 p-2 border-bottom bg-primary-50 rounded-top-3">
+                      <div
+                        className="d-grid place-items-center rounded-3 primary-background text-white flex-shrink-0"
+                        style={{ height: "2.25rem", width: "2.25rem" }}
+                      >
+                        <GraduationCap size={16} />
+                      </div>
+                      <div className="d-flex flex-column overflow-hidden flex-grow-1">
+                        <span className="font-size-xs text-iron-500">Admitting into</span>
+                        <span className="fw-semibold text-truncate">
+                          {[specialty.specialty_name, specialty.level_name].filter(Boolean).join(" · ")}
+                        </span>
+                        <span className="font-size-xs text-iron-500 text-truncate">
+                          {[
+                            batch?.name,
+                            studentsLabel((specialty.students_count ?? 0) + addedHere.length) + " in this specialty",
+                          ]
+                            .filter(Boolean)
+                            .join(" · ")}
+                        </span>
+                      </div>
+                      <Button variant="link" className="flex-shrink-0" onClick={() => setStep(1)} disabled={isPending}>
+                        Change
                       </Button>
-                    )}
-                  </Field>
-                  {sources.length > 0 && (
-                    <Field label="How did they hear about the school?" optional>
-                      <ChoiceChips
-                        items={sources}
-                        value={shared.source_id}
-                        onChange={(id) => updateShared("source_id", id)}
-                        disabled={isPending}
-                        allowClear
-                      />
-                    </Field>
-                  )}
+                    </div>
+                    <div className="d-flex flex-column gap-3 p-2">
+                      <Field label="Gender">
+                        <GenderTiles items={genders} value={genderId} onChange={(id) => updateShared("gender_id", id)} disabled={isPending} />
+                      </Field>
+                      <Field label="Intake batch">
+                        {batches.length ? (
+                          <BatchTiles items={batches} value={batchId} onChange={(id) => updateShared("batch_id", id)} disabled={isPending} />
+                        ) : (
+                          <Button variant="link" className="align-self-start" onClick={() => goTo("/student-batches")}>
+                            <Plus size={13} strokeWidth={1.75} />
+                            No batches yet. Create one
+                          </Button>
+                        )}
+                      </Field>
+                      {sources.length > 0 && (
+                        <Field label="How did they hear about the school?" optional>
+                          <ChoiceChips
+                            items={sources}
+                            value={shared.source_id}
+                            onChange={(id) => updateShared("source_id", id)}
+                            disabled={isPending}
+                            allowClear
+                          />
+                        </Field>
+                      )}
+                    </div>
+                  </div>
                 </div>
 
                 <div className="form-layout__section gap-2">
