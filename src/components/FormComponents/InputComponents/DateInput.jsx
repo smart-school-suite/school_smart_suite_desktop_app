@@ -2,6 +2,9 @@ import React, { forwardRef, useCallback, useEffect, useImperativeHandle, useStat
 import InputMask from "react-input-mask";
 import { useSelector } from "react-redux";
 
+/** Empty, or only the mask's placeholders ("____-__-__"). */
+const isBlankDate = (value) => !value || !String(value).replace(/[_-]/g, "");
+
 function DateInputComponent(
   {
     value,
@@ -12,6 +15,8 @@ function DateInputComponent(
     id,
     name,
     className = "",
+    // true: an empty date is valid (e.g. "leave blank for the default").
+    optional = false,
   },
   ref,
 ) {
@@ -23,7 +28,7 @@ function DateInputComponent(
   // 🔹 Validate input
   const validateInput = useCallback(
     async (currentValue) => {
-      if (!currentValue) {
+      if (isBlankDate(currentValue)) {
         setInputError("");
         onValidationChange?.(true);
         return true;
@@ -92,7 +97,12 @@ function DateInputComponent(
     ref,
     () => ({
       triggerValidation: async () => {
-        if (!displayValue) {
+        if (isBlankDate(displayValue)) {
+          if (optional) {
+            setInputError("");
+            onValidationChange?.(true);
+            return true;
+          }
           setIsInputTouched(true);
           setInputError("Date is required");
           onValidationChange?.(false);
@@ -101,7 +111,7 @@ function DateInputComponent(
         return validateInput(displayValue);
       },
     }),
-    [displayValue, validateInput, onValidationChange],
+    [displayValue, validateInput, onValidationChange, optional],
   );
 
   // 🔹 Feedback helpers
