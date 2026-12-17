@@ -19,7 +19,7 @@ import Button, { CloseButton } from "../Buttons/Button";
  */
 export function DialogHeader({ icon: HeaderIcon, title, description, tone = "primary", onClose, closeDisabled = false }) {
   return (
-    <div className="border-bottom rounded-top-4 px-3 py-2 d-flex flex-row align-items-center justify-content-between gap-2 bg-iron-50">
+    <div className="dialog-header border-bottom rounded-top-4 px-3 py-2 d-flex flex-row align-items-center justify-content-between gap-2 bg-iron-50">
       <div className="d-flex flex-row align-items-center gap-2 overflow-hidden">
         {HeaderIcon && (
           <HeaderIcon size={16} className={`flex-shrink-0 ${tone === "danger" ? "text-red-500" : "text-primary-500"}`} />

@@ -1,474 +1,421 @@
-import React, { Fragment, useState, useMemo } from "react";
-import { Icon } from "@iconify/react";
-import { Form } from "react-bootstrap";
-import { DndContext, closestCenter } from "@dnd-kit/core";
-import {
-  SortableContext,
-  verticalListSortingStrategy,
-  arrayMove,
-  useSortable,
-} from "@dnd-kit/sortable";
+import { closestCenter, DndContext, PointerSensor, useSensor, useSensors } from "@dnd-kit/core";
+import { arrayMove, SortableContext, useSortable, verticalListSortingStrategy } from "@dnd-kit/sortable";
 import { CSS } from "@dnd-kit/utilities";
+import { Icon } from "@iconify/react";
+import { ArrowDownFromLine, GripVertical } from "lucide-react";
+import { useMemo, useState } from "react";
+import { Form } from "react-bootstrap";
 import toast from "react-hot-toast";
-import ExportGenerationService from "../../services/export/ExportGenerationService";
-import ToastSuccess from "../../components/Toast/ToastSuccess";
-import { EXPORT_FORMAT, EXPORT_LABEL } from "@/constants";
+import { EXPORT_FORMAT } from "@/constants";
+import Button from "../../components/Buttons/Button";
 import FormErrorBanner from "../../components/errors/FormErrorBanner";
+import SearchInput from "../../components/FormComponents/InputComponents/SearchInput";
+import { DialogHeader } from "../../components/Modals/ConfirmDialog";
+import ToastSuccess from "../../components/Toast/ToastSuccess";
 import { useFormError } from "../../hooks/form/useFormError";
-import Button, { CloseButton } from "../../components/Buttons/Button";
-function SortableColumnItem({ column }) {
-  const {
-    attributes,
-    listeners,
-    setNodeRef,
-    transform,
-    transition,
-    isDragging,
-  } = useSortable({ id: column.field });
+import ExportGenerationService from "../../services/export/ExportGenerationService";
+import { SECTION_HEADING_CLASS } from "../../utils/finance/additionalFeePayment";
 
-  const style = {
-    transform: CSS.Transform.toString(transform),
-    transition,
-    zIndex: isDragging ? 10 : 1,
-    opacity: isDragging ? 0.6 : 1,
-  };
+const PREVIEW_ROWS = 8;
+
+const plural = (count, word) => `${count.toLocaleString()} ${word}${count === 1 ? "" : "s"}`;
+
+const FORMATS = [
+  { id: EXPORT_FORMAT.PDF, label: "PDF", hint: "Print-ready", icon: "teenyicons:pdf-outline" },
+  { id: EXPORT_FORMAT.EXCEL, label: "Excel", hint: "Workbook .xlsx", icon: "teenyicons:ms-excel-outline" },
+  { id: EXPORT_FORMAT.CSV, label: "CSV", hint: "Plain data", icon: "teenyicons:csv-outline" },
+];
+
+const SCOPES = [
+  { id: "all", label: "All rows", hint: "Everything in the table" },
+  { id: "filtered", label: "Filtered", hint: "Rows your filters and search show" },
+  { id: "current", label: "This page", hint: "Rows on the page you see" },
+  { id: "selected", label: "Selected", hint: "Rows you ticked" },
+];
+
+const cellText = (value) => {
+  if (value === null || value === undefined || value === "") return "";
+  if (typeof value === "object") return JSON.stringify(value);
+  return String(value);
+};
+
+const csvCell = (value) => {
+  const text = cellText(value);
+  return /[",\n]/.test(text) ? `"${text.replace(/"/g, '""')}"` : text;
+};
+
+// A, B, ... Z, AA, AB ... like a spreadsheet's column letters.
+const columnLetter = (index) => {
+  let n = index + 1;
+  let letters = "";
+  while (n > 0) {
+    const r = (n - 1) % 26;
+    letters = String.fromCharCode(65 + r) + letters;
+    n = Math.floor((n - 1) / 26);
+  }
+  return letters;
+};
+
+function ChoiceTile({ selected, disabled, onClick, children, className = "" }) {
+  return (
+    <button
+      type="button"
+      disabled={disabled}
+      onClick={onClick}
+      aria-pressed={selected}
+      className={`semester-choice border rounded-3 p-2 text-start d-flex ${
+        selected ? "semester-choice--selected" : ""
+      } ${disabled ? "semester-choice--taken" : ""} ${className}`}
+    >
+      {children}
+    </button>
+  );
+}
+
+function ColumnItem({ column, checked, onToggle, sortable }) {
+  const { attributes, listeners, setNodeRef, transform, transition, isDragging } = useSortable({
+    id: column.field,
+    disabled: !sortable,
+  });
 
   return (
     <div
       ref={setNodeRef}
-      style={style}
-      className={`card rounded-2 p-2 w-100 cursor-grab ${
-        isDragging ? "border-primary" : ""
+      style={{
+        transform: CSS.Transform.toString(transform),
+        transition,
+        zIndex: isDragging ? 10 : undefined,
+        position: "relative",
+      }}
+      className={`d-flex flex-row align-items-center gap-2 border rounded-2 px-2 py-1 ${
+        isDragging ? "border-primary shadow-sm white-bg" : ""
       }`}
-      {...attributes}
-      {...listeners}
     >
-      <div className="d-flex flex-row align-items-center gap-1">
-        <Icon icon="codex:menu" width={20} height={20} className="text-muted" />
-        <span className="ms-1">{column.headerName}</span>
-      </div>
+      <span
+        className={`d-flex text-iron-400 ${sortable ? "cursor-grab" : "opacity-25"}`}
+        aria-label={sortable ? `Drag to move ${column.headerName}` : undefined}
+        {...(sortable ? { ...attributes, ...listeners } : {})}
+      >
+        <GripVertical size={14} />
+      </span>
+      <Form.Check
+        type="checkbox"
+        id={`export-column-${column.field}`}
+        checked={checked}
+        onChange={onToggle}
+        label={column.headerName}
+        className={`m-0 flex-grow-1 font-size-sm ${checked ? "text-iron-900" : "text-iron-400"}`}
+      />
     </div>
   );
 }
 
-function Export({ handleClose, rowData }) {
-  const {
-    tableRef,
-    columns = [],
-    title = "Export Data",
-    subtitle = "Data Export",
-    fileName = "export_data",
-  } = rowData;
-  const tableInstance = tableRef?.current;
-  const selectedRows = tableInstance?.getSelectedRows?.() || [];
-  const currentPageRows = tableInstance?.getCurrentPageRows?.() || [];
-  const allTableData = tableInstance?.getAllTableData?.() || [];
-  const filteredTableData = tableInstance?.getAllFilteredData?.() || [];
+function EmptyPreview({ title, description }) {
+  return (
+    <div className="border rounded-3 d-flex flex-column align-items-center justify-content-center text-center gap-1 p-2 flex-grow-1">
+      <span className="fw-semibold">{title}</span>
+      <span className="text-iron-500 font-size-xs">{description}</span>
+    </div>
+  );
+}
 
-  const [selectedColumns, setSelectedColumns] = useState(columns);
-  const { formError, errorBannerRef, setClientError, clearFormError } =
-    useFormError("Failed To Generate Export");
-  const [scope, setScope] = useState("all");
-  const [format, setFormat] = useState(EXPORT_FORMAT.PDF);
-  const [searchQuery, setSearchQuery] = useState("");
+function Preview({ format, title, columns, rows, total }) {
+  if (columns.length === 0) {
+    return <EmptyPreview title="No columns chosen" description="Tick at least one column to export." />;
+  }
+  if (total === 0) {
+    return <EmptyPreview title="No rows to export" description="Choose another set of rows." />;
+  }
 
-  const filteredColumns = useMemo(() => {
-    return columns.filter((col) =>
-      col.headerName.toLowerCase().includes(searchQuery.toLowerCase()),
+  if (format === EXPORT_FORMAT.CSV) {
+    const lines = [
+      columns.map((c) => csvCell(c.headerName)).join(","),
+      ...rows.map((row) => columns.map((c) => csvCell(row[c.field])).join(",")),
+    ];
+    return (
+      <pre className="export-csv-preview border rounded-3 p-2 m-0 font-size-xs flex-grow-1">
+        <code>
+          {lines.join("\n")}
+          {total > rows.length ? `\n… ${total - rows.length} more` : ""}
+        </code>
+      </pre>
     );
-  }, [columns, searchQuery]);
+  }
 
-  const handleDragEnd = (event) => {
-    const { active, over } = event;
-    if (over && active.id !== over.id) {
-      setSelectedColumns((items) => {
-        const oldIndex = items.findIndex((item) => item.field === active.id);
-        const newIndex = items.findIndex((item) => item.field === over.id);
-        return arrayMove(items, oldIndex, newIndex);
-      });
-    }
-  };
+  const table = (
+    <table className="table table-sm mb-0 font-size-xs export-preview-table">
+      <thead>
+        {format === EXPORT_FORMAT.EXCEL && (
+          <tr className="export-preview-table__letters">
+            <th />
+            {columns.map((col, i) => (
+              <th key={col.field} className="text-center fw-normal">
+                {columnLetter(i)}
+              </th>
+            ))}
+          </tr>
+        )}
+        <tr>
+          {format === EXPORT_FORMAT.EXCEL && <th className="export-preview-table__index">1</th>}
+          {columns.map((col) => (
+            <th key={col.field} className="fw-semibold text-nowrap">
+              {col.headerName}
+            </th>
+          ))}
+        </tr>
+      </thead>
+      <tbody>
+        {rows.map((row, i) => (
+          <tr key={i}>
+            {format === EXPORT_FORMAT.EXCEL && <td className="export-preview-table__index">{i + 2}</td>}
+            {columns.map((col) => (
+              <td key={col.field} className="text-nowrap">
+                {cellText(row[col.field]) || (format === EXPORT_FORMAT.PDF ? "—" : "")}
+              </td>
+            ))}
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  );
 
-  const getPreviewRows = () => {
-    if (scope === "selected") return selectedRows;
-    if (scope === "current") return currentPageRows;
-    if (scope === "filtered") return filteredTableData;
-    return allTableData;
+  if (format === EXPORT_FORMAT.EXCEL) {
+    return <div className="border rounded-3 overflow-auto">{table}</div>;
+  }
+
+  return (
+    <div className="border rounded-3 d-flex flex-column gap-2 p-2 overflow-hidden">
+      <div className="d-flex flex-row align-items-start justify-content-between gap-2 border-bottom pb-2">
+        <div className="d-flex flex-column">
+          <span className="fw-semibold">{title}</span>
+          <span className="text-iron-500 font-size-xs">Generated {new Date().toLocaleDateString()}</span>
+        </div>
+        <span className="text-iron-500 font-size-xs">{plural(total, "row")}</span>
+      </div>
+      <div className="overflow-auto">{table}</div>
+      <span className="text-iron-500 font-size-xs text-end">
+        Page 1 of {Math.ceil(total / 50) || 1}
+      </span>
+    </div>
+  );
+}
+
+/*
+ * Export the table: pick the rows, the format and the columns (tick and
+ * drag to order them) and see the file take shape on the right.
+ */
+function Export({ handleClose, rowData }) {
+  const { tableRef, columns = [], title = "Export Data", subtitle = "Data Export", fileName = "export_data" } = rowData;
+  const table = tableRef?.current;
+  const rowsByScope = useMemo(
+    () => ({
+      all: table?.getAllTableData?.() || [],
+      filtered: table?.getAllFilteredData?.() || [],
+      current: table?.getCurrentPageRows?.() || [],
+      selected: table?.getSelectedRows?.() || [],
+    }),
+    [table],
+  );
+
+  // Start with what the user most likely means: their selection, else what
+  // their filters show, else everything.
+  const [scope, setScope] = useState(() => {
+    if (rowsByScope.selected.length > 0) return "selected";
+    if (rowsByScope.filtered.length > 0 && rowsByScope.filtered.length < rowsByScope.all.length) return "filtered";
+    return "all";
+  });
+  const [format, setFormat] = useState(EXPORT_FORMAT.PDF);
+  const [order, setOrder] = useState(() => columns.map((c) => c.field));
+  const [checked, setChecked] = useState(() => new Set(columns.map((c) => c.field)));
+  const [query, setQuery] = useState("");
+  const [generating, setGenerating] = useState(false);
+  const { formError, errorBannerRef, setClientError, clearFormError } = useFormError("Failed To Generate Export");
+  const sensors = useSensors(useSensor(PointerSensor, { activationConstraint: { distance: 4 } }));
+
+  const byField = useMemo(() => new Map(columns.map((c) => [c.field, c])), [columns]);
+  const ordered = order.map((field) => byField.get(field)).filter(Boolean);
+  const exportColumns = ordered.filter((c) => checked.has(c.field));
+  const needle = query.trim().toLowerCase();
+  const visible = needle ? ordered.filter((c) => c.headerName?.toLowerCase().includes(needle)) : ordered;
+  const rows = rowsByScope[scope];
+  const formatLabel = FORMATS.find((f) => f.id === format)?.label;
+  const canExport = exportColumns.length > 0 && rows.length > 0 && !generating;
+
+  const toggle = (field) =>
+    setChecked((prev) => {
+      const next = new Set(prev);
+      if (next.has(field)) next.delete(field);
+      else next.add(field);
+      return next;
+    });
+
+  const handleDragEnd = ({ active, over }) => {
+    if (!over || active.id === over.id) return;
+    setOrder((items) => arrayMove(items, items.indexOf(active.id), items.indexOf(over.id)));
   };
 
   const handleGenerate = async () => {
-    const payload = {
+    clearFormError();
+    setGenerating(true);
+    const result = await ExportGenerationService.generate({
       format,
       title,
       subtitle,
       fileName,
-      columns: selectedColumns.map((column) => ({
-        field: column.field,
-        header: column.headerName,
-      })),
-      rows: getPreviewRows(),
-    };
-
-    const result = await ExportGenerationService.generate(payload);
+      columns: exportColumns.map((column) => ({ field: column.field, header: column.headerName })),
+      rows,
+    });
+    setGenerating(false);
 
     if (result?.success) {
       toast.custom(
         <ToastSuccess
-          title={"Generation Successful"}
-          description={"Export generated and saved successfully."}
+          title="Export Saved"
+          description={`${plural(rows.length, "row")} saved as ${formatLabel}.`}
         />,
       );
       handleClose();
     } else if (!result?.cancelled) {
-      setClientError("Generation Failed", "An error occurred while generating the export.");
+      setClientError("Export Failed", result?.error || "The file could not be generated. Try again.");
     }
   };
 
   return (
-    <div className="d-flex flex-column font-size-sm">
-      {/* Header */}
-      <div
-        className="d-flex flex-row align-items-center justify-content-between mb-2 rounded-top-4 px-2 border-bottom"
-        style={{ height: "6dvh", background: "#f9f9f9" }}
-      >
-        <span className="fw-bold">{title}</span>
-        <CloseButton onClick={handleClose} />
-      </div>
-
-      {/* Main Body Grid */}
-      <div className="d-flex flex-row align-items-start w-100 gap-2 px-2 ">
-        {/* Left Column Controls */}
-        <div
-          style={{ width: "50%", maxHeight: "70dvh" }}
-          className="scroll-bar-sm over-flow-x-hidden d-flex flex-column gap-3 over-flow-y-auto height-auto px-1"
-        >
-          {/* Scope Selector */}
-          <div>
-            <div>
-              <span className="fw-bold">Export Scope</span>
-              <p className="text-muted">
-                Select which records should be included in this export.
-              </p>
-            </div>
-            <div className="d-flex flex-column gap-2">
-              <div
-                className={`card p-2 d-flex flex-column gap-4 rounded-4 pointer-cursor ${
-                  scope === "all" ? "border-primary" : ""
-                }`}
-                onClick={() => setScope("all")}
-              >
-                <div className="d-flex flex-row align-items-center justify-content-between">
-                  <span className="fw-semibold">All Records</span>
-                  <span>{allTableData.length} rows</span>
-                </div>
-                <p className="m-0 text-muted">
-                  Export every record matching current dataset.
-                </p>
-              </div>
-
-              <div
-                className={`card p-2 d-flex flex-column gap-4 rounded-4 pointer-cursor ${
-                  scope === "current" ? "border-primary" : ""
-                }`}
-                onClick={() => setScope("current")}
-              >
-                <div className="d-flex flex-row align-items-center justify-content-between">
-                  <span className="fw-semibold">Current Page</span>
-                  <span>{currentPageRows.length} rows</span>
-                </div>
-                <p className="m-0 text-muted">
-                  Export only records visible on current page.
-                </p>
-              </div>
-
-              <div
-                className={`card p-2 d-flex flex-column gap-4 rounded-4 pointer-cursor ${
-                  scope === "selected" ? "border-primary" : ""
-                }`}
-                onClick={() => setScope("selected")}
-              >
-                <div className="d-flex flex-row align-items-center justify-content-between">
-                  <span className="fw-semibold">Selected Rows</span>
-                  <span>{selectedRows.length} selected</span>
-                </div>
-                <p className="m-0 text-muted">
-                  Export only rows selected in the table.
-                </p>
-              </div>
-
-              <div
-                className={`card p-2 d-flex flex-column gap-4 rounded-4 pointer-cursor ${
-                  scope === "filtered" ? "border-primary" : ""
-                }`}
-                onClick={() => setScope("filtered")}
-              >
-                <div className="d-flex flex-row align-items-center justify-content-between">
-                  <span className="fw-semibold">Filtered Rows</span>
-                  <span>{filteredTableData.length} rows</span>
-                </div>
-                <p className="m-0 text-muted">
-                  Export only rows currently filtered.
-                </p>
-              </div>
-            </div>
-          </div>
-
-          {/* Format Options */}
-          <div className="d-flex flex-column gap-2">
-            <span className="fw-bold">Format</span>
-            <div className="d-flex flex-row align-items-center flex-wrap gap-2">
-              {/* PDF */}
-              <div
-                className={`card p-2 rounded-4 d-flex flex-column gap-2 pointer-cursor ${
-                  format === EXPORT_FORMAT.PDF ? "border-primary" : ""
-                }`}
-                style={{ width: "32%" }}
-                onClick={() => setFormat(EXPORT_FORMAT.PDF)}
-              >
-                <div className="d-flex gap-2 flex-column justify-content-center align-items-center">
-                  <Icon icon="teenyicons:pdf-outline" width={20} height={20} />
-                  <span>{EXPORT_LABEL.PDF}</span>
-                </div>
-                <p className="text-center m-0 text-muted">Print-ready (.pdf)</p>
-              </div>
-
-              {/* Excel */}
-              <div
-                className={`card p-2 rounded-4 d-flex flex-column gap-2 pointer-cursor ${
-                  format === EXPORT_FORMAT.EXCEL ? "border-primary" : ""
-                }`}
-                style={{ width: "32%" }}
-                onClick={() => setFormat(EXPORT_FORMAT.EXCEL)}
-              >
-                <div className="d-flex gap-2 flex-column justify-content-center align-items-center">
-                  <Icon
-                    icon="teenyicons:ms-excel-outline"
-                    width={20}
-                    height={20}
-                  />
-                  <span>Excel</span>
-                </div>
-                <p className="text-center m-0 text-muted">Workbook (.xlsx)</p>
-              </div>
-
-              {/* CSV */}
-              <div
-                className={`card p-2 rounded-4 d-flex flex-column gap-2 pointer-cursor ${
-                  format === EXPORT_FORMAT.CSV ? "border-primary" : ""
-                }`}
-                style={{ width: "32%" }}
-                onClick={() => setFormat(EXPORT_FORMAT.CSV)}
-              >
-                <div className="d-flex gap-2 flex-column justify-content-center align-items-center">
-                  <Icon icon="teenyicons:csv-outline" width={20} height={20} />
-                  <span className="fw-bold">{EXPORT_LABEL.CSV}</span>
-                </div>
-                <p className="text-center m-0 text-muted">Raw data (.csv)</p>
-              </div>
-            </div>
-          </div>
-
-          {/* Column Selection */}
-          <div className="d-flex flex-column gap-2">
-            <span className="fw-bold">Columns</span>
-            <div className="d-flex flex-column gap-3">
-              <input
-                type="search"
-                className="font-size-sm form-control"
-                placeholder="Search columns..."
-                value={searchQuery}
-                onChange={(e) => setSearchQuery(e.target.value)}
-              />
-              <div className="d-flex flex-column gap-2">
-                {filteredColumns.map((column) => {
-                  const isChecked = selectedColumns.some(
-                    (col) => col.field === column.field,
-                  );
-                  return (
-                    <div
-                      key={column.field}
-                      className="d-flex flex-row align-items-center gap-2 border rounded-2 p-2 pointer-cursor"
-                      onClick={() =>
-                        setSelectedColumns((prev) =>
-                          isChecked
-                            ? prev.filter((col) => col.field !== column.field)
-                            : [...prev, column],
-                        )
-                      }
-                    >
-                      <Form.Check
-                        type="checkbox"
-                        id={`checkbox-${column.field}`}
-                        checked={isChecked}
-                        onChange={() => {}}
-                        onClick={(e) => e.stopPropagation()}
-                      />
-                      <span>{column.headerName}</span>
-                    </div>
-                  );
-                })}
-              </div>
-            </div>
-          </div>
-
-          {/* Drag and Drop Column Reordering */}
-          <div className="d-flex flex-column gap-2">
-            <span className="fw-bold">Reorder Columns</span>
-            <div className="d-flex flex-column gap-2">
-              <DndContext
-                collisionDetection={closestCenter}
-                onDragEnd={handleDragEnd}
-              >
-                <SortableContext
-                  items={selectedColumns.map((col) => col.field)}
-                  strategy={verticalListSortingStrategy}
-                >
-                  {selectedColumns.map((column) => (
-                    <SortableColumnItem key={column.field} column={column} />
-                  ))}
-                </SortableContext>
-              </DndContext>
-            </div>
-          </div>
-        </div>
-
-        {/* Separator */}
-        <div
-          style={{ width: "0.05rem", height: "75dvh", background: "#dadada" }}
-        />
-
-        {/* Right Column Preview */}
-        <div
-          style={{ width: "50%", maxHeight: "70dvh", height: "auto" }}
-          className="d-flex flex-column justify-content-start"
-        >
-          <span className="text-center fw-bold mb-2">Live Preview</span>
-
-          {/* PDF Preview */}
-          {format === EXPORT_FORMAT.PDF && (
-            <div className="pdf-preview-doc p-2">
-              <div className="d-flex justify-content-between align-items-start border-bottom pb-2 mb-3">
-                <div>
-                  <div className="fw-semibold">{title}</div>
-                  <small className="text-muted">
-                    Generated · {new Date().toLocaleDateString()}
-                  </small>
-                </div>
-                <span className="badge primary-background">PDF</span>
-              </div>
-              <div
-                className="border rounded font-size-sm overflow-auto width-auto"
-                style={{ width: "99%" }}
-              >
-                <table
-                  className="table table-sm table-striped font-size-sm mb-0"
-                  style={{
-                    fontFamily: "monospace",
-                    width: "100%",
-                    whiteSpace: "nowrap",
-                  }}
-                >
-                  <thead className="table-light" style={{ height: "2rem" }}>
-                    <tr>
-                      {selectedColumns.map((col) => (
-                        <th key={col.field} className="font-size-sm">
-                          {col.headerName}
-                        </th>
-                      ))}
-                    </tr>
-                  </thead>
-                  <tbody>
-                    {getPreviewRows()
-                      .slice(0, 10)
-                      .map((row, i) => (
-                        <tr key={i}>
-                          {selectedColumns.map((col) => (
-                            <td key={col.field}>{row[col.field] ?? "—"}</td>
-                          ))}
-                        </tr>
-                      ))}
-                  </tbody>
-                </table>
-              </div>
-              <div className="d-flex justify-content-between mt-2">
-                <small className="text-muted">
-                  Confidential — Internal Use
-                </small>
-                <small className="text-muted">
-                  Page 1 of {Math.ceil(getPreviewRows().length / 50) || 1}
-                </small>
-              </div>
-            </div>
-          )}
-
-          {/* Excel Preview */}
-          {format === EXPORT_FORMAT.EXCEL && (
-            <div
-              className="border rounded font-size-sm overflow-auto width-auto"
-              style={{ width: "99%" }}
-            >
-              <table
-                className="table table-bordered table-sm mb-0"
-                style={{ fontFamily: "monospace" }}
-              >
-                <thead>
-                  <tr className="table-success">
-                    {selectedColumns.map((col) => (
-                      <th key={col.field} className="fw-semibold font-size-sm">
-                        {col.headerName}
-                      </th>
-                    ))}
-                  </tr>
-                </thead>
-                <tbody>
-                  {getPreviewRows()
-                    .slice(0, 3)
-                    .map((row, i) => (
-                      <tr key={i}>
-                        {selectedColumns.map((col) => (
-                          <td key={col.field}>{row[col.field] ?? ""}</td>
-                        ))}
-                      </tr>
-                    ))}
-                </tbody>
-              </table>
-            </div>
-          )}
-
-          {/* CSV Preview */}
-          {format === EXPORT_FORMAT.CSV && (
-            <pre
-              className="rounded p-3 font-size-sm"
-              style={{ background: "#1e1e1e", color: "#d4d4d4" }}
-            >
-              <code>
-                {selectedColumns.map((c) => c.field).join(",") + "\n"}
-                {getPreviewRows()
-                  .slice(0, 3)
-                  .map((row) =>
-                    selectedColumns.map((c) => row[c.field] ?? "").join(","),
-                  )
-                  .join("\n")}
-                {"\n..."}
-              </code>
-            </pre>
-          )}
-        </div>
-      </div>
-
-      <FormErrorBanner
-        ref={errorBannerRef}
-        error={formError}
-        onDismiss={clearFormError}
-        className="mx-2 mt-2"
+    <div className="d-flex flex-column font-size-sm" style={{ height: "min(86vh, 48rem)" }}>
+      <DialogHeader
+        icon={ArrowDownFromLine}
+        title={title}
+        description="Choose the rows, format and columns to save"
+        onClose={handleClose}
+        closeDisabled={generating}
       />
-      <div
-        className="d-flex flex-row align-items-center justify-content-end gap-2 mt-3 border-top px-2"
-        style={{ height: "8dvh" }}
-      >
-        <div className="d-flex flex-row align-items-end w-50 justify-content-end gap-2">
-          <Button onClick={handleGenerate}>
-            Generate
+
+      <div className="d-flex flex-row flex-grow-1" style={{ minHeight: 0 }}>
+        <div
+          className="d-flex flex-column gap-3 p-2 border-end scroll-bar-sm over-flow-y-auto"
+          style={{ width: "42%", flexShrink: 0 }}
+        >
+          <section className="d-flex flex-column gap-2">
+            <span className={SECTION_HEADING_CLASS}>Rows</span>
+            <div className="d-grid gap-2" style={{ gridTemplateColumns: "repeat(2, minmax(0, 1fr))" }}>
+              {SCOPES.map((s) => {
+                const count = rowsByScope[s.id].length;
+                return (
+                  <ChoiceTile
+                    key={s.id}
+                    selected={scope === s.id}
+                    disabled={count === 0 && scope !== s.id}
+                    onClick={() => setScope(s.id)}
+                    className="flex-column gap-1"
+                  >
+                    <span className="d-flex flex-row align-items-center justify-content-between gap-2 w-100">
+                      <span className="fw-semibold">{s.label}</span>
+                      <span className="font-size-xs text-iron-500 tabular-numbers">{count.toLocaleString()}</span>
+                    </span>
+                    <span className="font-size-xs text-iron-500">{s.hint}</span>
+                  </ChoiceTile>
+                );
+              })}
+            </div>
+          </section>
+
+          <section className="d-flex flex-column gap-2">
+            <span className={SECTION_HEADING_CLASS}>Format</span>
+            <div className="d-grid gap-2" style={{ gridTemplateColumns: "repeat(3, minmax(0, 1fr))" }}>
+              {FORMATS.map((f) => (
+                <ChoiceTile
+                  key={f.id}
+                  selected={format === f.id}
+                  onClick={() => setFormat(f.id)}
+                  className="flex-row align-items-center gap-2"
+                >
+                  <Icon icon={f.icon} width={18} height={18} className="flex-shrink-0" />
+                  <span className="d-flex flex-column overflow-hidden">
+                    <span className="fw-semibold">{f.label}</span>
+                    <span className="font-size-xs text-iron-500 text-truncate">{f.hint}</span>
+                  </span>
+                </ChoiceTile>
+              ))}
+            </div>
+          </section>
+
+          <section className="d-flex flex-column gap-2">
+            <div className="d-flex flex-row align-items-center justify-content-between gap-2">
+              <span className={SECTION_HEADING_CLASS}>
+                Columns · {exportColumns.length} of {columns.length}
+              </span>
+              <div className="d-flex flex-row align-items-center gap-1">
+                <Button variant="link" size="sm" onClick={() => setChecked(new Set(columns.map((c) => c.field)))}>
+                  All
+                </Button>
+                <Button variant="link" size="sm" onClick={() => setChecked(new Set())}>
+                  None
+                </Button>
+              </div>
+            </div>
+            <SearchInput
+              value={query}
+              onChange={setQuery}
+              placeholder={`Search ${columns.length} columns`}
+              enableShortcut={false}
+              size="sm"
+            />
+            <span className="text-iron-500 font-size-xs">
+              {needle ? "Clear the search to reorder." : "Drag the handles to set the column order."}
+            </span>
+            <DndContext sensors={sensors} collisionDetection={closestCenter} onDragEnd={handleDragEnd}>
+              <SortableContext items={visible.map((c) => c.field)} strategy={verticalListSortingStrategy}>
+                <div className="d-flex flex-column gap-1">
+                  {visible.map((column) => (
+                    <ColumnItem
+                      key={column.field}
+                      column={column}
+                      checked={checked.has(column.field)}
+                      onToggle={() => toggle(column.field)}
+                      sortable={!needle}
+                    />
+                  ))}
+                  {visible.length === 0 && (
+                    <span className="text-iron-500 font-size-xs p-2">No column matches “{query}”.</span>
+                  )}
+                </div>
+              </SortableContext>
+            </DndContext>
+          </section>
+        </div>
+
+        <div className="d-flex flex-column gap-2 p-2 flex-grow-1 overflow-hidden">
+          <div className="d-flex flex-row align-items-center justify-content-between gap-2">
+            <span className={SECTION_HEADING_CLASS}>Preview</span>
+            {rows.length > 0 && exportColumns.length > 0 && (
+              <span className="text-iron-500 font-size-xs">
+                First {Math.min(PREVIEW_ROWS, rows.length)} of {plural(rows.length, "row")}
+              </span>
+            )}
+          </div>
+          <div className="d-flex flex-column flex-grow-1 overflow-auto scroll-bar-sm">
+            <Preview
+              format={format}
+              title={title}
+              columns={exportColumns}
+              rows={rows.slice(0, PREVIEW_ROWS)}
+              total={rows.length}
+            />
+          </div>
+        </div>
+      </div>
+
+      <FormErrorBanner ref={errorBannerRef} error={formError} onDismiss={clearFormError} className="mx-2 mb-2" />
+      <div className="d-flex flex-row align-items-center justify-content-between gap-2 border-top p-2 flex-shrink-0">
+        <span className="text-iron-500 font-size-xs">
+          {plural(rows.length, "row")} · {plural(exportColumns.length, "column")} · {formatLabel}
+        </span>
+        <div className="d-flex flex-row align-items-center gap-2">
+          <Button variant="ghost" onClick={handleClose} disabled={generating}>
+            Cancel
+          </Button>
+          <Button onClick={handleGenerate} disabled={!canExport} loading={generating}>
+            Export {plural(rows.length, "row")}
           </Button>
         </div>
       </div>

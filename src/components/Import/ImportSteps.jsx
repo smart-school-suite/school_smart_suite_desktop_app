@@ -127,9 +127,9 @@ export function planFit({ room, total, counter, labels, stepIndex }) {
 // lightest. Styled on the label itself so a surrounding `button { color:
 // inherit }` rule (the constraint drawers have one) cannot flatten it.
 const LABEL_STYLE = {
-  active: { color: "var(--iron-900)", fontWeight: 600 },
-  done: { color: "var(--iron-600)", fontWeight: 500 },
-  upcoming: { color: "var(--iron-400)", fontWeight: 400 },
+  active: { color: "var(--text-primary, var(--iron-900))", fontWeight: 600 },
+  done: { color: "var(--text-secondary, var(--iron-600))", fontWeight: 500 },
+  upcoming: { color: "var(--text-muted, var(--iron-400))", fontWeight: 400 },
 };
 
 function StepItem({ step, index, stepIndex, last, clickable = false, showLabel, onClick, measure = false }) {
@@ -156,7 +156,7 @@ function StepItem({ step, index, stepIndex, last, clickable = false, showLabel, 
           </span>
         )}
       </button>
-      {!last && <ChevronRight size={12} className="mx-1 flex-shrink-0" style={{ color: "var(--iron-300)" }} aria-hidden="true" />}
+      {!last && <ChevronRight size={12} className="mx-1 flex-shrink-0" style={{ color: "var(--text-muted, var(--iron-300))" }} aria-hidden="true" />}
     </li>
   );
 }
@@ -166,7 +166,7 @@ function Counter({ stepIndex, total, measure = false }) {
     <li
       data-counter={measure ? "" : undefined}
       className="ms-auto ps-2 text-nowrap flex-shrink-0"
-      style={{ fontSize: "0.75rem", fontWeight: 400, color: "var(--iron-400)" }}
+      style={{ fontSize: "0.75rem", fontWeight: 400, color: "var(--text-muted, var(--iron-400))" }}
       aria-hidden="true"
     >
       Step {stepIndex + 1} of {total}
