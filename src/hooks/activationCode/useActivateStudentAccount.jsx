@@ -23,6 +23,8 @@ export const useActivateStudentAccount = (handleClose) => {
       });
       queryClient.invalidateQueries({ queryKey: ["studentActivationPreview"] });
       queryClient.invalidateQueries({ queryKey: ["studentSubscriptionDetail"] });
+      queryClient.invalidateQueries({ queryKey: ["activationCodeTransaction"] });
+      queryClient.invalidateQueries({ queryKey: ["activationCodeTransactions"] });
     },
   });
 };

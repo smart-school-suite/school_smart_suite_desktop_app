@@ -3,7 +3,9 @@ import {
   textColumn,
   dateColumn,
   numberColumn,
+  actionsColumn,
 } from "@/utils/table/columns";
+import TransactionAction from "../../../../components/Badges/ActivationCode/TransactionAction";
 import TextComponent from "../../../../components/DataTableComponents/TextComponent";
 import CurrencyComponent from "../../../../components/DataTableComponents/CurrencyComponent";
 export function activationCodeTransactionColDefs() {
@@ -25,6 +27,16 @@ export function activationCodeTransactionColDefs() {
       headerName: "Payment Method",
       hide: false,
       cellRenderer: TextComponent,
+    }),
+    numberColumn({
+      field: "codes_count",
+      headerName: "Codes",
+      hide: false,
+    }),
+    numberColumn({
+      field: "used_codes",
+      headerName: "Used Codes",
+      hide: true,
     }),
     numberColumn({
       field: "amount",
@@ -54,7 +66,10 @@ export function activationCodeTransactionColDefs() {
       field: "updated_at",
       headerName: "Updated At",
       format: "dd/MM/yyyy",
-      hide: false,
-    })
+      hide: true,
+    }),
+    actionsColumn({
+      cellRenderer: TransactionAction,
+    }),
   ];
 }

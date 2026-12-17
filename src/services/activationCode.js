@@ -67,3 +67,13 @@ export const getStudentActivationPreview = async (studentId) => {
    const response = await axiosInstance.get(`activation-code/student/${studentId}/activation-preview`);
    return response.data;
 }
+
+export const getTeacherActivationPreview = async (teacherId) => {
+   const response = await axiosInstance.get(`activation-code/teacher/${teacherId}/activation-preview`);
+   return response.data;
+}
+
+export const getActivationCodeTransactionDetails = async (transactionId) => {
+   const response = await axiosInstance.get(`activation-code-transaction/${transactionId}`);
+   return response.data;
+}
