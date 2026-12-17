@@ -23,13 +23,13 @@ export function teacherActivationCodeColDefs() {
     textColumn({
       field: "first_name",
       headerName: "First Name",
-      hide: false,
+      hide: true,
       cellRenderer: TextComponent,
     }),
     textColumn({
       field: "last_name",
       headerName: "Last Name",
-      hide: false,
+      hide: true,
       cellRenderer: TextComponent,
     }),
     textColumn({
@@ -44,6 +44,16 @@ export function teacherActivationCodeColDefs() {
       headerName: "Activation Code",
       hide: false,
       cellRenderer: TextComponent,
+    }),
+    dateColumn({
+      field: "activated_at",
+      headerName: "Activated On",
+      format: "dd/MM/yyyy",
+    }),
+    dateColumn({
+      field: "expires_at",
+      headerName: "Access Until",
+      format: "dd/MM/yyyy",
     }),
     dateColumn({
       field: "created_at",

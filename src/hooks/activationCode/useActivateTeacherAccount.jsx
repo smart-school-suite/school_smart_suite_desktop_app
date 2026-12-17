@@ -10,7 +10,7 @@ export const useActivateTeacherAccount = (handleClose) => {
       toast.custom(
         <ToastSuccess
           title={"Account Activated"}
-          description={"Student Account Activated Successfully"}
+          description={"Teacher Account Activated Successfully"}
         />
       );
       if (handleClose) {
@@ -21,6 +21,10 @@ export const useActivateTeacherAccount = (handleClose) => {
       queryClient.invalidateQueries({
         queryKey: ["teacherActivationCodeStatus"],
       });
+      queryClient.invalidateQueries({ queryKey: ["teacherActivationPreview"] });
+      queryClient.invalidateQueries({ queryKey: ["teacherSubscriptionDetail"] });
+      queryClient.invalidateQueries({ queryKey: ["activationCodeTransaction"] });
+      queryClient.invalidateQueries({ queryKey: ["activationCodeTransactions"] });
     },
   });
 };
