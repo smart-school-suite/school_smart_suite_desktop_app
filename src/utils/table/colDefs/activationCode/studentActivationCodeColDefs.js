@@ -52,10 +52,27 @@ export function studentActivationCodeColDefs() {
       cellRendererParams: { context: BADGE_CONTEXT.SUBSCRIPTION },
     }),
     textColumn({
+      field: "school_year",
+      headerName: "School Year",
+      hide: false,
+      cellRenderer: TextComponent,
+    }),
+    textColumn({
       field: "activation_code",
       headerName: "Activation Code",
       hide: false,
       cellRenderer: TextComponent,
+    }),
+    dateColumn({
+      field: "activated_at",
+      headerName: "Activated On",
+      format: "dd/MM/yyyy",
+      hide: true,
+    }),
+    dateColumn({
+      field: "expires_at",
+      headerName: "Access Until",
+      format: "dd/MM/yyyy",
     }),
     dateColumn({
       field: "created_at",
