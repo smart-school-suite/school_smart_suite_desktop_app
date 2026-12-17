@@ -18,7 +18,7 @@ import { DeleteIcon, ReverseIcon } from "../../icons/ActionIcons";
 import BulkDeleteResitFeeTransaction from "../../ModalContent/ResitFee/BulkDeleteResitFeeTransaction";
 import BulkReverseResitFeeTransaction from "../../ModalContent/ResitFee/BulkReverseResitFeeTransaction";
 import DeleteResitFeeTransaction from "../../ModalContent/ResitFee/DeleteResitFeeTransaction";
-import ResitFeeTransactionDetails from "../../ModalContent/ResitFee/ResitFeeTransactionDetails";
+import { ResitFeeTransactionDetails } from "../../DrawerContent/Finance/FeeTransactionDetails";
 import ReverseResitFeeTransaction from "../../ModalContent/ResitFee/ReverseResitFeeTransaction";
 import { resitFeeTransactionColDefs } from "../../utils/table/colDefs/resitFee/resitFeeTransactionColDefs";
 import TableToolbar from "../../components/TableFilters/TableToolbar";
@@ -194,7 +194,13 @@ export function ActionComponent(props) {
           className={
             "remove-button-styles w-100 dropdown-item-table p-0 rounded-2 pointer-cursor"
           }
-          onClick={() => handleShowModal(ResitFeeTransactionDetails, "md")}
+          onClick={() =>
+            handleShowDrawer(ResitFeeTransactionDetails, {
+              title: "Transaction Details",
+              closeOnOutsideClick: true,
+              showHeader: true,
+            })
+          }
         >
           <div>
             <div className="px-2 d-flex flex-row align-items-center w-100 font-size-sm  justify-content-between">
