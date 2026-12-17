@@ -21,6 +21,8 @@ export const useActivateStudentAccount = (handleClose) => {
       queryClient.invalidateQueries({
         queryKey: ["studentActivationCodeStatus"],
       });
+      queryClient.invalidateQueries({ queryKey: ["studentActivationPreview"] });
+      queryClient.invalidateQueries({ queryKey: ["studentSubscriptionDetail"] });
     },
   });
 };
