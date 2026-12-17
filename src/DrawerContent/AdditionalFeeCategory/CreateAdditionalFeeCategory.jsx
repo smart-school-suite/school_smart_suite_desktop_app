@@ -1,8 +1,5 @@
 import { useRef, useState } from "react";
-import {
-  nameSchema,
-  textareaSchema,
-} from "../../utils/validation";
+import Button from "../../components/Buttons/Button";
 import HorizontalDashedLine from "../../components/DashedLine/HorizonetalDashedLine";
 import FormErrorBanner from "../../components/errors/FormErrorBanner";
 import {
@@ -12,7 +9,10 @@ import { RichTextEditor } from "../../components/FormComponents/RichTextEditor/R
 import { useCreateAdditionalFeeCategory } from "../../hooks/additionalFee/useCreateAdditionalFeeCategory";
 import { useFormError } from "../../hooks/form/useFormError";
 import { allFieldsValid } from "../../utils/functions";
-import Button from "../../components/Buttons/Button";
+import {
+  textareaSchema,
+  titleSchema
+} from "../../utils/validation";
 function CreateAdditionalFeeCategory({ handleClose }) {
   const titleRef = useRef();
   const descriptionRef = useRef();
@@ -74,7 +74,7 @@ function CreateAdditionalFeeCategory({ handleClose }) {
               onValidationChange={(value) =>
                 handleInputChange("title", value, setIsValid)
               }
-              validationSchema={nameSchema({
+              validationSchema={titleSchema({
                 min: 3,
                 max: 100,
                 required: true,
