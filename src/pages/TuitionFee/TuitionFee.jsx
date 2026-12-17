@@ -22,7 +22,7 @@ import Table from "../../components/Tables/Tables";
 import PayTuitionFee from "../../DrawerContent/TuitionFee/PayTuitionFee";
 import { useGetTuitionFees } from "../../hooks/FeePayment/useGetTuitionFees";
 import DeleteTuitionFee from "../../ModalContent/TuitionFee/DeleteTuitionFee";
-import TuitionFeeDetails from "../../ModalContent/TuitionFee/TuitionFeeDetails";
+import { TuitionFeeDetails } from "../../DrawerContent/Finance/FeeDetails";
 import { tuitionFeeColDefs } from "../../utils/table/colDefs/tuitionfee/tuitionFeeColDefs";
 import TableToolbar from "../../components/TableFilters/TableToolbar";
 import { TableFilterLayout } from "../../components/TableFilters/TableFilterPanel";
@@ -212,7 +212,11 @@ export function ActionComponent(props) {
           className={
             "remove-button-styles w-100 dropdown-item-table p-0 rounded-2 pointer-cursor"
           }
-          onClick={() => handleShowModal(TuitionFeeDetails, "md")}
+          onClick={() => handleShowDrawer(TuitionFeeDetails, {
+              title: "Fee Details",
+              closeOnOutsideClick: true,
+              showHeader: true,
+            })}
         >
           <div>
             <div className="px-2 d-flex flex-row align-items-center w-100 font-size-sm  justify-content-between">

@@ -16,7 +16,7 @@ import CustomTooltip from "../../components/Tooltips/Tooltip";
 import BulkPayResitFee from "../../DrawerContent/ResitFee/BulkPayResitFee";
 import PayResitFee from "../../DrawerContent/ResitFee/PayResitFee";
 import { useGetStudentResits } from "../../hooks/studentResit/useGetStudentResits";
-import ResitFeeDetails from "../../ModalContent/ResitFee/ResitFeeDetails";
+import { ResitFeeDetails } from "../../DrawerContent/Finance/FeeDetails";
 import { resitFeeColDefs } from "../../utils/table/colDefs/resitFee/resitFeeColDefs";
 import TableToolbar from "../../components/TableFilters/TableToolbar";
 import { TableFilterLayout } from "../../components/TableFilters/TableFilterPanel";
@@ -210,7 +210,11 @@ export function ActionComponent(props) {
           className={
             "remove-button-styles w-100 dropdown-item-table p-0 rounded-2 pointer-cursor"
           }
-          onClick={() => handleShowModal(ResitFeeDetails, "md")}
+          onClick={() => handleShowDrawer(ResitFeeDetails, {
+              title: "Fee Details",
+              closeOnOutsideClick: true,
+              showHeader: true,
+            })}
         >
           <div>
             <div className="px-2 d-flex flex-row align-items-center w-100 font-size-sm  justify-content-between">

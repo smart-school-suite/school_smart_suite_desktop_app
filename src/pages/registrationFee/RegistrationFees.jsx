@@ -29,7 +29,7 @@ import { useGetRegistrationFees } from "../../hooks/registrationFee/useGetRegist
 import { CreateIcon, DeleteIcon } from "../../icons/ActionIcons";
 import BulkDeleteRegistrationFee from "../../ModalContent/RegistrationFees/BulkDeleteRegistrationFee";
 import DeleteRegistrationFee from "../../ModalContent/RegistrationFees/DeleteRegistrationFees";
-import RegistrationFeeDetail from "../../ModalContent/RegistrationFees/RegistrationFeeDetail";
+import { RegistrationFeeDetails } from "../../DrawerContent/Finance/FeeDetails";
 import { registrationFeeColDefs } from "../../utils/table/colDefs/finance/registrationFeeColDefs";
 import TableToolbar from "../../components/TableFilters/TableToolbar";
 import { TableFilterLayout } from "../../components/TableFilters/TableFilterPanel";
@@ -244,7 +244,11 @@ export function ActionComponent(props) {
           className={
             "remove-button-styles w-100 dropdown-item-table p-0 rounded-2 pointer-cursor"
           }
-          onClick={() => handleShowModal(RegistrationFeeDetail, "md")}
+          onClick={() => handleShowDrawer(RegistrationFeeDetails, {
+              title: "Fee Details",
+              closeOnOutsideClick: true,
+              showHeader: true,
+            })}
         >
           <div>
             <div className="px-2 d-flex flex-row align-items-center w-100 font-size-sm  justify-content-between">
