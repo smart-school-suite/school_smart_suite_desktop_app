@@ -13,7 +13,11 @@ import {
   importSpecialtyHall,
   importStudentBatch,
   importTeacherCourse,
+  importAdditionalFeeCategory,
+  importAdditionalFee,
+  importAdditionalFeePayment,
 } from "../../../services/import";
+import { additionalFeeKeys } from "../../../hooks/additionalFee/additionalFeeKeys";
 import {
   TEACHER_COURSE_QUERY_KEYS,
   TEACHER_SPECIALTY_QUERY_KEYS,
@@ -162,6 +166,34 @@ const IMPORT_CONFIG_MAP = {
     template: {
       path: "/import/templates/grade_scale_import_template.csv",
       fileName: "grade_scale_import_template.csv",
+    },
+  },
+  additionalFeeCategory: {
+    mutationFn: importAdditionalFeeCategory,
+    queryKey: additionalFeeKeys.categories,
+    title: "Additional Fee Category Import",
+    template: {
+      path: "/import/templates/additional_fee_category_import_template.csv",
+      fileName: "additional_fee_category_import_template.csv",
+    },
+  },
+  additionalFee: {
+    mutationFn: importAdditionalFee,
+    queryKey: additionalFeeKeys.list,
+    title: "Additional Fee Import",
+    template: {
+      path: "/import/templates/additional_fee_import_template.csv",
+      fileName: "additional_fee_import_template.csv",
+    },
+  },
+  additionalFeePayment: {
+    mutationFn: importAdditionalFeePayment,
+    queryKey: additionalFeeKeys.transactions,
+    refreshKeys: [additionalFeeKeys.list],
+    title: "Additional Fee Payment Import",
+    template: {
+      path: "/import/templates/additional_fee_payment_import_template.csv",
+      fileName: "additional_fee_payment_import_template.csv",
     },
   },
 };
