@@ -1,5 +1,6 @@
 import { format, isValid, parseISO } from "date-fns";
 import { Badge } from "../../components/Renderer/badges";
+import { htmlToPlainText } from "../../utils/richText/richText";
 
 /** Shared pieces of the single and bulk Delete Expense modals. */
 
@@ -22,7 +23,9 @@ export function ExpenseRow({ expense, money, bordered = false, showStatus = fals
           {expense.category_name || "Uncategorised"}
         </span>
         <span className="font-size-xs text-iron-500 text-truncate">
-          {[formatExpenseDate(expense.date), expense.description].filter(Boolean).join(" · ")}
+          {[formatExpenseDate(expense.date), htmlToPlainText(expense.description)]
+            .filter(Boolean)
+            .join(" · ")}
         </span>
       </div>
       {showStatus && expense.category_status === "inactive" && (
