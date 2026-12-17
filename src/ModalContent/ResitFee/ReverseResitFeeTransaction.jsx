@@ -1,64 +1,16 @@
 import { useReverseTransaction } from "../../hooks/studentResit/useReverseTransaction";
-import FormErrorBanner from "../../components/errors/FormErrorBanner";
-import { useFormError } from "../../hooks/form/useFormError";
-import Button, { CloseButton } from "../../components/Buttons/Button";
+import ResitTransactionModal from "./ResitTransactionModal";
+
 function ReverseResitFeeTransaction({ handleClose, rowData }) {
-  const { id: transactionId } = rowData;
-  const { mutate: reverseTransaction, isPending } =
-    useReverseTransaction(handleClose);
-  const { formError, errorBannerRef, handleServerError, clearFormError } =
-    useFormError("Failed To Reverse Resit Fee Transaction");
-  const handleReverseTransaction = () => {
-    clearFormError();
-    reverseTransaction(transactionId, { onError: handleServerError });
-  };
+  const { mutate: reverseTransaction, isPending } = useReverseTransaction(handleClose);
   return (
-    <>
-      <div className="w-100">
-        <div
-          className="border-bottom rounded-top-4 p-2 d-flex flex-column justify-content-center"
-          style={{ height: "6dvh", background: "#f9f9f9" }}
-        >
-          <div className="d-flex flex-row align-items-center justify-content-between">
-            <div>
-              <span className="font-size-sm fw-semibold">
-                Reverse Transaction
-              </span>
-            </div>
-            <CloseButton onClick={() => handleClose()} />
-          </div>
-        </div>
-        <FormErrorBanner
-          ref={errorBannerRef}
-          error={formError}
-          onDismiss={clearFormError}
-          className="mx-2 mt-2 mb-0"
-        />
-        <div className="px-1 d-flex flex-column gap-2 font-size-sm pt-3">
-          <span className="fw-semibold">Are you Absolutely sure ?</span>
-          <p>
-            This action cannot be undone. This will Permanently delete This
-            account and remove this account data from our servers
-          </p>
-        </div>
-        <div className="mt-auto border-top p-2" style={{ height: "8dvh" }}>
-          <div className="d-flex flex-row align-items-center justify-content-end gap-2 w-100">
-            <Button variant="secondary" className="w-50" onClick={handleClose}>
-              Cancel
-            </Button>
-            <Button
-              className="w-50"
-              onClick={() => {
-                handleReverseTransaction();
-              }}
-              loading={isPending}
-            >
-              Yes, Reverse
-            </Button>
-          </div>
-        </div>
-      </div>
-    </>
+    <ResitTransactionModal
+      action="reverse"
+      transactions={[rowData]}
+      isPending={isPending}
+      handleClose={handleClose}
+      onConfirm={(options) => reverseTransaction(rowData?.id, options)}
+    />
   );
 }
 export default ReverseResitFeeTransaction;
