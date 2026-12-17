@@ -8,6 +8,7 @@ export const useBulkDeleteStudent = (handleClose, resetAll) => {
     mutationFn: bulkDeleteStudent,
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ["students"] });
+      queryClient.invalidateQueries({ queryKey: ["studentDropout"] });
 
       if (handleClose) {
         handleClose();

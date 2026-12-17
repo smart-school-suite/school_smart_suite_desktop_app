@@ -1,62 +1,47 @@
+import { UserRoundArrowLeft } from "lucide-react";
+import { useState } from "react";
+import { TextAreaInput } from "../../components/FormComponents/InputComponents";
 import { useMarkStudentAsDropout } from "../../hooks/student/useMarkStudentAsDropout";
-import FormErrorBanner from "../../components/errors/FormErrorBanner";
-import { useFormError } from "../../hooks/form/useFormError";
-import Button, { CloseButton } from "../../components/Buttons/Button";
+import StudentActionDialog from "./StudentActionDialog";
+
+export const DROPOUT_OUTCOMES = [
+  { tone: "lose", text: "They leave the Students list and appear on the Drop-outs page." },
+  { tone: "lose", text: "They can’t sign in, aren’t billed tuition for new school years and stop receiving notifications sent to their specialty." },
+  { tone: "keep", text: "Fees, payments, results and other records are kept." },
+  { tone: "info", text: "You can reinstate them from the Drop-outs page later." },
+];
+
 function MarkAsDropout({ handleClose, rowData }) {
-  const studentId = rowData.id
-  const { mutate: markStudentAsDropout, isPending } =
-    useMarkStudentAsDropout(handleClose, studentId);
-  const { formError, errorBannerRef, handleServerError, clearFormError } =
-    useFormError("Failed To Mark As Dropout");
-  const handleMarkStudentAsDropout = () => {
-      clearFormError();
-      markStudentAsDropout(studentId, { onError: handleServerError });
-  }
+  const studentId = rowData.id;
+  const [reason, setReason] = useState("");
+  const { mutate, isPending } = useMarkStudentAsDropout(handleClose, studentId);
   return (
-    <>
-      <div className="w-100">
-        <div
-          className="border-bottom rounded-top-4 p-2 d-flex flex-column justify-content-center"
-          style={{ height: "6dvh", background: "#f9f9f9" }}
-        >
-          <div className="d-flex flex-row align-items-center justify-content-between">
-            <div>
-              <span className="font-size-sm fw-semibold">Mark Student As Dropout</span>
-            </div>
-            <CloseButton onClick={() => handleClose()} />
-          </div>
-        </div>
-        <FormErrorBanner
-          ref={errorBannerRef}
-          error={formError}
-          onDismiss={clearFormError}
-          className="mx-2 mt-2 mb-0"
+    <StudentActionDialog
+      students={[rowData]}
+      title="Mark as drop-out"
+      icon={UserRoundArrowLeft}
+      tone="danger"
+      description="Use this when the student has left the school. Nothing is deleted."
+      outcomes={DROPOUT_OUTCOMES}
+      confirmLabel="Mark as drop-out"
+      errorTitle="Failed To Mark As Drop-out"
+      onConfirm={(options) => mutate({ studentId, reason: reason.trim() }, options)}
+      isPending={isPending}
+      handleClose={handleClose}
+    >
+      <div className="d-flex flex-column gap-1">
+        <label className="font-size-xs fw-medium text-iron-500">
+          Reason <span className="fw-light">(optional)</span>
+        </label>
+        <TextAreaInput
+          value={reason}
+          onChange={setReason}
+          onValidationChange={() => {}}
+          rows={2}
+          placeholder="E.g. transferred to another school"
         />
-        <div className="px-1 d-flex flex-column gap-2 font-size-sm pt-3">
-          <span className="fw-semibold">Are you Absolutely sure ?</span>
-          <p>
-            This action cannot be undone. This will Permanently delete This
-            account and remove this account data from our servers
-          </p>
-        </div>
-        <div className="mt-auto border-top p-2" style={{ height: "8dvh" }}>
-          <div className="d-flex flex-row align-items-center justify-content-end gap-2 w-100">
-            <Button variant="secondary" className="w-50" onClick={handleClose}>
-              Cancel
-            </Button>
-            <Button
-              className="w-50"
-              onClick={() => {
-                handleMarkStudentAsDropout();
-              }}
-              loading={isPending}
-            >
-              Yes, Delete
-            </Button>
-          </div>
-        </div>
       </div>
-    </>
+    </StudentActionDialog>
   );
 }
 export default MarkAsDropout;
