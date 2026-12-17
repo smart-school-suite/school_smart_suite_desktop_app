@@ -615,6 +615,17 @@
   color: var(--cw-accent-ink);
 }
 
+/* The option currently in effect (e.g. "No break periods"). */
+.cw-choice.is-emphasis {
+  border-color: var(--cw-accent);
+  background: var(--cw-accent-weak);
+}
+
+.cw-choice.is-emphasis .cw-choice__icon {
+  background: var(--cw-surface);
+  color: var(--cw-accent-ink);
+}
+
 .cw-choice__body {
   flex: 1;
   min-width: 0;
@@ -1131,7 +1142,8 @@
   color: var(--ctl-accent-ink);
 }
 
-.ctl-tag--soon {
+.ctl-tag--soon,
+.ctl-tag--optional {
   background: transparent;
   color: var(--ctl-ink-3);
   border: 1px dashed #d5dae0;
@@ -2023,6 +2035,7 @@
   background: var(--surface-hover);
 }
 [data-bs-theme="dark"] .ctl-tag--soon,
+[data-bs-theme="dark"] .ctl-tag--optional,
 [data-bs-theme="dark"] .ctl-tag--readonly {
   border-color: #3f3f46;
 }
