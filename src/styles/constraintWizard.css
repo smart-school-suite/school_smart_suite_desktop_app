@@ -1927,3 +1927,129 @@
   overflow: hidden;
   text-overflow: ellipsis;
 }
+
+/* ==========================================================================
+   Dark theme: the wizard (.cw) and the versions/constraints panel (.ctl)
+   are built on their own tokens, so dark mode mostly re-points those at the
+   app's dark tokens (global.css), plus the few hard-coded light colours.
+   ========================================================================== */
+
+[data-bs-theme="dark"] .cw {
+  --cw-ink: var(--text-secondary);
+  --cw-ink-2: var(--text-tertiary);
+  --cw-ink-3: var(--text-muted);
+  --cw-line: var(--line);
+  --cw-line-strong: #3f3f46;
+  --cw-surface: var(--surface-card);
+  --cw-subtle: var(--surface-raised);
+  --cw-hover: var(--surface-hover);
+  --cw-accent-ink: #7dd3fc;
+  --cw-accent-weak: rgba(14, 167, 233, 0.12);
+  --cw-accent-line: rgba(14, 167, 233, 0.4);
+  --cw-warn-ink: #fbbf24;
+  --cw-warn-weak: rgba(245, 158, 11, 0.12);
+  --cw-muted-weak: var(--surface-hover);
+  --cw-success: #4ade80;
+  --cw-danger: #fb923c;
+}
+
+[data-bs-theme="dark"] .ctl {
+  --ctl-ink: var(--text-primary);
+  --ctl-ink-2: var(--text-secondary);
+  --ctl-ink-3: var(--text-muted);
+  --ctl-line: var(--line);
+  --ctl-hover: var(--surface-hover);
+  --ctl-accent-ink: #7dd3fc;
+  --ctl-accent-weak: rgba(14, 167, 233, 0.12);
+  background: var(--surface-card);
+}
+
+/* Wizard */
+[data-bs-theme="dark"] .cw-title,
+[data-bs-theme="dark"] .cw-intro__title,
+[data-bs-theme="dark"] .cw .cw-section__label,
+[data-bs-theme="dark"] .cw-outline__title {
+  color: var(--text-primary);
+}
+[data-bs-theme="dark"] .cw-seg__btn.is-active {
+  background: var(--surface-hover);
+  box-shadow: none;
+}
+[data-bs-theme="dark"] .cw .cw-seg {
+  background: var(--surface-raised);
+}
+[data-bs-theme="dark"] .cw .cw-seg__tab {
+  color: var(--text-tertiary);
+}
+[data-bs-theme="dark"] .cw .cw-seg__tab:hover:not(.is-active) {
+  background: var(--surface-hover);
+  color: var(--text-primary);
+}
+[data-bs-theme="dark"] .cw .cw-seg__tab.is-active {
+  color: var(--text-primary);
+}
+[data-bs-theme="dark"] .cw .cw-seg__pill {
+  background: var(--surface-hover);
+  border-color: var(--line);
+}
+[data-bs-theme="dark"] .cw .cw-seg__divider {
+  background: #3f3f46;
+}
+[data-bs-theme="dark"] .cw .cw-seg__tab.is-active .cw-seg__count,
+[data-bs-theme="dark"] .cw .cw-tw__avatar {
+  background: var(--surface-raised);
+  color: var(--text-secondary);
+}
+[data-bs-theme="dark"] .cw .cw-tw__skeleton,
+[data-bs-theme="dark"] .cw .cw-tl__cell.is-muted {
+  background: var(--surface-raised);
+}
+[data-bs-theme="dark"] .cw .form-control,
+[data-bs-theme="dark"] .cw .form-select {
+  background-color: var(--surface-raised);
+  border-color: var(--line);
+  color: var(--text-primary);
+}
+
+/* Versions and constraints panel */
+[data-bs-theme="dark"] .ctl-scroll::-webkit-scrollbar-thumb {
+  background: #3f3f46;
+}
+[data-bs-theme="dark"] .ctl-tag--latest {
+  background: rgba(34, 197, 94, 0.14);
+  color: #4ade80;
+}
+[data-bs-theme="dark"] .ctl-tag--hard {
+  background: var(--surface-hover);
+}
+[data-bs-theme="dark"] .ctl-tag--soon,
+[data-bs-theme="dark"] .ctl-tag--readonly {
+  border-color: #3f3f46;
+}
+[data-bs-theme="dark"] .ctl-tag--warn {
+  background: rgba(245, 158, 11, 0.14);
+  color: #fbbf24;
+}
+[data-bs-theme="dark"] .ctl-search__input {
+  background: var(--surface-raised);
+  border-color: var(--line);
+  color: var(--text-primary);
+}
+[data-bs-theme="dark"] .ctl-search__input:focus,
+[data-bs-theme="dark"] .ctl-cat__head--sticky {
+  background: var(--surface-card);
+}
+[data-bs-theme="dark"] .ctl-cat__icon {
+  background: var(--surface-hover);
+  color: var(--text-tertiary);
+}
+[data-bs-theme="dark"] .ctl-notice {
+  background: var(--surface-raised);
+}
+[data-bs-theme="dark"] .ctl-empty--error {
+  color: #f87171;
+}
+[data-bs-theme="dark"] .ctl-skeleton {
+  background: linear-gradient(90deg, var(--surface-raised) 0%, var(--surface-hover) 50%, var(--surface-raised) 100%);
+  background-size: 200% 100%;
+}

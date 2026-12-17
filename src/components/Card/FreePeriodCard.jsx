@@ -9,12 +9,10 @@ import { Coffee } from "lucide-react";
 function FreePeriodCard({ slot }) {
   return (
     <div
-      className="card font-size-sm p-2 d-flex flex-column gap-3"
+      className="card period-card--free font-size-sm p-2 d-flex flex-column gap-3"
       style={{
         width: "49%",
         borderRadius: "0.85rem",
-        border: "1px dashed var(--iron-300)",
-        background: "var(--iron-50)",
         boxShadow: "none",
       }}
       aria-label={`Free period, ${slot?.start_time} – ${slot?.end_time}`}

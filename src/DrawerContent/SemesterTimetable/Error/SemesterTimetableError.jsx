@@ -23,7 +23,6 @@ import {
 import { useEffect, useMemo, useState } from "react";
 import { useDispatch, useSelector } from "react-redux";
 import { useNavigate } from "react-router-dom";
-import HorizontalDashedLine from "../../../components/DashedLine/HorizonetalDashedLine";
 import RectangleSkeleton from "../../../components/SkeletonPageLoader/RectangularSkeleton";
 import { useApplySemesterTimetableSolutions } from "../../../hooks/semesterTimetable/useApplySolutionSemesterTimetable";
 import { useGetSemesterTimetableSolutions } from "../../../hooks/semesterTimetable/useGetSemesterTimetableSolutions";
@@ -66,12 +65,13 @@ const TONE = {
   info: "bg-primary-50 text-primary-700",
   muted: "bg-iron-50 text-iron-600",
 };
+// Variables defined in global.css, so each tone has its own dark border.
 const TONE_BORDER = {
-  danger: "--red-100",
-  warn: "--old-lace-200",
-  success: "--fern-200",
-  info: "--primary-color-200",
-  muted: "--iron-200",
+  danger: "--tone-border-danger",
+  warn: "--tone-border-warn",
+  success: "--tone-border-success",
+  info: "--tone-border-info",
+  muted: "--tone-border-muted",
 };
 const toneBorder = (tone, extra) => ({ border: `1px solid var(${TONE_BORDER[tone]})`, ...extra });
 const EFFORT_TONE = { small: "text-fern-600", medium: "text-old-lace-600", large: "text-red-700" };
@@ -304,9 +304,8 @@ function Callout({ tone = "info", icon: Icon, children }) {
 function Footer({ children }) {
   return (
     <div className="drawer-footer font-size-sm">
-      <div className="d-flex flex-column w-100">
-        <HorizontalDashedLine dashed={false} color="#ccc" thickness={0.5} />
-        <div className="d-flex flex-row align-items-center justify-content-between gap-2 px-3 py-2">
+      <div className="d-flex flex-column w-100 border-top">
+        <div className="d-flex flex-row align-items-center justify-content-between gap-2 p-2">
           {children}
         </div>
       </div>
@@ -643,7 +642,7 @@ function OptionCard({ option, selected, conflict, onSelect }) {
       className={`rounded-3 p-2 transition-all duration-200 ${
         selected ? "bg-primary-50" : disabled ? "bg-iron-50 cursor-not-allowed" : "bg-white cursor-pointer hover-bg-iron-50"
       }`}
-      style={{ border: `1px solid var(${selected ? "--primary-color-400" : "--iron-200"})` }}
+      style={{ border: `1px solid var(${selected ? "--primary-color-400" : "--tone-border-muted"})` }}
     >
       <div className={`d-flex align-items-start gap-2 ${disabled ? "opacity-60" : ""}`}>
         <input
