@@ -80,3 +80,38 @@ export const chipClassName = (active) =>
   }`;
 
 export const SECTION_HEADING_CLASS = "font-size-xs fw-semibold text-iron-500 text-uppercase";
+
+/*
+ * What an update may change, by what was paid (the API enforces the same):
+ *   nothing paid  -> everything
+ *   partly paid   -> not the category (receipts name it); amount >= paid
+ *   fully paid    -> only the reason
+ * The API sends `locked_fields`; older rows fall back to amount_paid.
+ */
+const API_LOCK_KEYS = { additionalfee_category_id: "category", amount: "amount", due_date: "due_date" };
+
+/** { category?, amount?, due_date? } -> why each is locked for this fee. */
+export const feeLocks = (fee) => {
+  if (fee?.locked_fields && typeof fee.locked_fields === "object") {
+    return Object.fromEntries(
+      Object.entries(fee.locked_fields)
+        .filter(([key]) => API_LOCK_KEYS[key])
+        .map(([key, why]) => [API_LOCK_KEYS[key], why]),
+    );
+  }
+  const paid = Number(fee?.amount_paid) || 0;
+  if (paid <= 0) return {};
+  const locks = { category: "Payments were recorded against this category." };
+  if (toCents(paid) >= toCents(fee?.amount)) {
+    locks.amount = "The fee is fully paid.";
+    locks.due_date = "The fee is fully paid.";
+  }
+  return locks;
+};
+
+/** The status a fee of `amount` with `paid` paid would have (as the API computes it). */
+export const statusAfter = (amount, paid, currentStatus) => {
+  if (paid > 0 && toCents(paid) >= toCents(amount)) return "paid";
+  if (paid > 0) return "partially_paid";
+  return currentStatus === "due" ? "due" : "unpaid";
+};

@@ -23,6 +23,7 @@ import { assetUrl } from "../../utils/assets";
 import {
   SECTION_HEADING_CLASS,
   chipClassName,
+  feeLocks,
   formatMoney,
   toCents,
 } from "../../utils/finance/additionalFeePayment";
@@ -132,9 +133,22 @@ function BulkUpdateAdditionalFee({ drawerData, handleClose }) {
   const hasCategory = Boolean(formData.category?.id);
 
   // A fee cannot be set below what the student already paid towards it.
-  const belowPaid = (fee) =>
-    hasAmount && toCents(newAmount) < toCents(Number(fee.amount_paid) || 0);
-  const blockedFees = fees.filter(belowPaid);
+  // What each fee refuses (see feeLocks): a paid fee only takes a new reason,
+  // a partly paid one keeps its category and can't go below what was paid.
+  const blockReason = (fee) => {
+    const locks = feeLocks(fee);
+    if (hasAmount && locks.amount) return "Fully paid: the amount can't change";
+    if (hasDueDate && locks.due_date) return "Fully paid: the due date can't change";
+    if (hasCategory && locks.category && formData.category.title !== fee.category) {
+      return "Has payments: the category can't change";
+    }
+    if (hasAmount && toCents(newAmount) < toCents(Number(fee.amount_paid) || 0)) {
+      return `Below the ${money(Number(fee.amount_paid) || 0)} already paid`;
+    }
+    return "";
+  };
+  const blockedFees = fees.filter((fee) => blockReason(fee));
+  const lockedCount = fees.filter((fee) => Object.keys(feeLocks(fee)).length > 0).length;
 
   const changes = [
     hasAmount && "amount",
@@ -178,8 +192,8 @@ function BulkUpdateAdditionalFee({ drawerData, handleClose }) {
     }
     if (blockedFees.length > 0) {
       setClientError(
-        "Amount Below What Was Paid",
-        `${blockedFees.length} of the selected fees already have more than ${money(newAmount)} paid. Raise the amount or deselect them.`,
+        "Some Fees Can't Change Like That",
+        `${blockedFees.length} of the selected fees refuse these changes (marked in red). Change fewer fields or deselect them.`,
       );
       return;
     }
@@ -227,7 +241,7 @@ function BulkUpdateAdditionalFee({ drawerData, handleClose }) {
               )}
               {fees.map((fee, index) => {
                 const paid = Number(fee.amount_paid) || 0;
-                const blocked = belowPaid(fee);
+                const blocked = blockReason(fee);
                 return (
                   <div
                     key={fee.id}
@@ -266,7 +280,7 @@ function BulkUpdateAdditionalFee({ drawerData, handleClose }) {
                     </div>
                     {blocked && (
                       <span className="font-size-xs text-danger text-end">
-                        Below the {money(paid)} already paid
+                        {blocked}
                       </span>
                     )}
                   </div>
@@ -280,6 +294,13 @@ function BulkUpdateAdditionalFee({ drawerData, handleClose }) {
             <span className="font-size-sm text-iron-500">
               Leave a field empty to keep each fee&apos;s current value.
             </span>
+            {lockedCount > 0 && (
+              <div className="bg-old-lace-50 text-old-lace-600 rounded-3 p-2 font-size-sm">
+                {lockedCount} of the selected fees {lockedCount === 1 ? "has" : "have"} payments. A fee
+                with payments keeps its category and can&apos;t go below what was paid; a fully paid
+                fee only takes a new reason.
+              </div>
+            )}
 
             <div className="d-flex flex-column gap-1">
               <label htmlFor="amount" className="font-size-sm">
