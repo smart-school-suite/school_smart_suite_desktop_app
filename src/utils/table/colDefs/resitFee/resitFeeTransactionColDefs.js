@@ -6,8 +6,14 @@ import {
 } from "@/utils/table/columns";
 import TextComponent from "../../../../components/DataTableComponents/TextComponent";
 import CurrencyComponent from "../../../../components/DataTableComponents/CurrencyComponent";
+import { AvatarRenderer } from "../../../../components/Renderer/AvatarRenderer";
 export function resitFeeTransactionColDefs({ ActionComponent }) {
   return [
+    textColumn({
+      field: "profile_picture",
+      headerName: "Avatar",
+      cellRenderer: AvatarRenderer,
+    }),
     textColumn({
       field: "transaction_id",
       headerName: "Transaction Id",

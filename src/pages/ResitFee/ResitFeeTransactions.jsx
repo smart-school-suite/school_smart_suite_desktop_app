@@ -1,6 +1,5 @@
 import { ReceiptText, Trash2, Undo2 } from "lucide-react";
 import HorizontalLine from "../../components/DashedLine/HorizontalLine";
-import { Icon } from "@iconify/react";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { useDispatch } from "react-redux";
 import ActionButtonDropdown, {
@@ -95,13 +94,7 @@ function ResitFeeTransactions() {
                       key="bulk-actions-toast"
                       anchorRef={tableWrapperRef}
                       rowCount={rowCount}
-                      label={`${
-                        rowCount >= 1
-                          ? "Transaction Selected"
-                          : rowCount >= 2
-                            ? "Transactions Selected"
-                            : null
-                      }`}
+                      label={rowCount === 1 ? "Transaction Selected" : "Transactions Selected"}
                       resetAll={handleResetSelections}
                       dropDownItems={
                         <DropdownItems
@@ -290,6 +283,21 @@ function ActionButtons({ selectedTransactions, resetAll }) {
     <>
       <ModalButton
         classname={"border-none transparent-bg w-100 p-0"}
+        action={{ modalContent: BulkReverseResitFeeTransaction }}
+        bulkData={{
+          selectedTransactions,
+          resetAll,
+        }}
+        resetAll={resetAll}
+      >
+        <CustomTooltip tooltipText={"Reverse All"}>
+          <span className="pointer-cursor hover-text-primary-400">
+            <Undo2 size={20} strokeWidth={1.5} />
+          </span>
+        </CustomTooltip>
+      </ModalButton>
+      <ModalButton
+        classname={"border-none transparent-bg w-100 p-0"}
         action={{ modalContent: BulkDeleteResitFeeTransaction }}
         bulkData={{
           selectedTransactions,
@@ -299,7 +307,7 @@ function ActionButtons({ selectedTransactions, resetAll }) {
       >
         <CustomTooltip tooltipText={"Delete All"}>
           <span className="pointer-cursor hover-text-red-400">
-            <Icon icon="iconamoon:trash-thin" width="24" height="24" />
+            <Trash2 size={20} strokeWidth={1.5} />
           </span>
         </CustomTooltip>
       </ModalButton>

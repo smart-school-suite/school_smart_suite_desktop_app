@@ -22,7 +22,7 @@ export const deleteResitTransaction = async (transactionId) => {
 };
 
 export const getTransactionDetails = async (transactionId) => {
-  const response = await axiosInstance.get(`student-resit/resit-transactions/${transactionId}`);
+  const response = await axiosInstance.get(`resit-payment/resit-transactions/${transactionId}`);
   return response.data;
 };
 
@@ -47,7 +47,7 @@ export const getAllResits = async () => {
 };
 
 export const bulkDeleteStudentResit = async (deleteData) => {
-  const response = await axiosInstance.delete("student-resit/student-resits/bulk-delete", deleteData);
+  const response = await axiosInstance.delete("student-resit/student-resits/bulk-delete", { data: deleteData });
   return response.data;
 };
 

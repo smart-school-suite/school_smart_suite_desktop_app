@@ -6,9 +6,15 @@ import {
   numberColumn,
 } from "@/utils/table/columns";
 import TextComponent from "../../../../components/DataTableComponents/TextComponent";
-import CurrencyComponent from "../../../../components/DataTableComponents/CurrencyComponent";;
+import CurrencyComponent from "../../../../components/DataTableComponents/CurrencyComponent";
+import { AvatarRenderer } from "../../../../components/Renderer/AvatarRenderer";
 export function resitFeeColDefs({ ActionComponent }) {
   return [
+    textColumn({
+      field: "profile_picture",
+      headerName: "Avatar",
+      cellRenderer: AvatarRenderer,
+    }),
     textColumn({
       field: "student_name",
       headerName: "Student Name",
@@ -52,7 +58,19 @@ export function resitFeeColDefs({ ActionComponent }) {
     }),
     textColumn({
       field: "resit_fee",
-      headerName: "Amount",
+      headerName: "Resit Fee",
+      hide: false,
+      cellRenderer: CurrencyComponent,
+    }),
+    textColumn({
+      field: "amount_paid",
+      headerName: "Paid",
+      hide: false,
+      cellRenderer: CurrencyComponent,
+    }),
+    textColumn({
+      field: "balance",
+      headerName: "Balance",
       hide: false,
       cellRenderer: CurrencyComponent,
     }),
