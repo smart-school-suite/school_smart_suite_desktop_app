@@ -11,6 +11,7 @@ export const TextAreaInput = forwardRef(
       validationSchema,
       optional = false,
       rows = 5,
+      className = "",
     },
     ref,
   ) => {
@@ -128,7 +129,7 @@ export const TextAreaInput = forwardRef(
       .join(" ");
 
     return (
-      <div className="text-input-container">
+      <div className={`text-input-container ${className}`.trim()}>
         <textarea
           value={inputValue}
           onChange={handleInputChange}

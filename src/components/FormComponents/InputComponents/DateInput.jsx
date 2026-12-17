@@ -11,6 +11,7 @@ function DateInputComponent(
     validationSchema,
     id,
     name,
+    className = "",
   },
   ref,
 ) {
@@ -126,7 +127,7 @@ function DateInputComponent(
     .join(" ");
 
   return (
-    <div className="input-container">
+    <div className={`input-container ${className}`.trim()}>
       <InputMask
         mask="9999-99-99"
         maskChar="_"
