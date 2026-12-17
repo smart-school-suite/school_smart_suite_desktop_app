@@ -21,6 +21,12 @@ export function studentColDefs({ ActionComponent }) {
       cellRenderer: TextComponent,
     }),
     textColumn({
+      field: "matricule",
+      headerName: "Matricule",
+      hide: false,
+      cellRenderer: TextComponent,
+    }),
+    textColumn({
       field: "first_name",
       headerName: "First Name",
       hide: true,
