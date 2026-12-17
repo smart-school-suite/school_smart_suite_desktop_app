@@ -7,6 +7,8 @@
 export const resitFeeKeys = {
   /** All resits with their fees (GET student-resit/student-resits). */
   list: ["student-resits"],
+  /** Prefix of every resit details query. */
+  details: ["studentResit"],
   detail: (resitId) => ["studentResit", resitId],
   transactions: ["resit-transactions"],
   transaction: (transactionId) => ["resitTransaction", transactionId],
@@ -21,13 +23,29 @@ export const invalidateResits = (queryClient, resitIds = []) => {
 };
 
 /**
- * Money moved (a payment, reversal or deleted transaction): balances and
- * statuses change on both sides, so refresh resits and transactions.
+ * Money moved (a payment, reversal or deleted transaction): amount paid,
+ * balance and status change on the resits, and the transactions list
+ * changes. Resit details are refreshed for the resits named (all of them
+ * when a reversal or deletion doesn't say which resit it hit); details of
+ * removed transactions are dropped, since they no longer exist.
  */
-export const invalidateResitPayments = (queryClient, { resitIds = [], transactionIds = [] } = {}) => {
-  invalidateResits(queryClient, resitIds);
+export const invalidateResitPayments = (
+  queryClient,
+  { resitIds = [], removedTransactionIds = [] } = {},
+) => {
+  const ids = [].concat(resitIds ?? []).filter(Boolean);
+  queryClient.invalidateQueries({ queryKey: resitFeeKeys.list });
   queryClient.invalidateQueries({ queryKey: resitFeeKeys.transactions });
-  [].concat(transactionIds ?? [])
+  if (ids.length > 0) {
+    ids.forEach((id) => queryClient.invalidateQueries({ queryKey: resitFeeKeys.detail(id) }));
+  } else {
+    queryClient.invalidateQueries({ queryKey: resitFeeKeys.details });
+  }
+  [].concat(removedTransactionIds ?? [])
     .filter(Boolean)
     .forEach((id) => queryClient.removeQueries({ queryKey: resitFeeKeys.transaction(id) }));
 };
+
+/** Ids of the transactions in a bulk body: { transactionIds: [{ transaction_id }] }. */
+export const bulkTransactionIds = (variables) =>
+  (variables?.transactionIds ?? []).map((row) => row?.transaction_id).filter(Boolean);
