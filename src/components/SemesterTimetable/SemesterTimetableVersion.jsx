@@ -195,6 +195,9 @@ function CreateVersion({ semesterTimetable }) {
 /* Constraints                                                                */
 /* -------------------------------------------------------------------------- */
 
+// Hard constraints a school may leave out entirely (no break periods).
+const OPTIONAL_CONSTRAINTS = new Set(["break_period"]);
+
 const typeTag = (type) => {
   const value = String(type ?? "").toLowerCase();
   if (value.includes("hard")) return "hard";
@@ -437,11 +440,16 @@ function ConstraintNavigator() {
                                   {!ready ? (
                                     <span className="ctl-tag ctl-tag--soon">Soon</span>
                                   ) : (
-                                    tag && (
-                                      <span className={`ctl-tag ctl-tag--${tag}`}>
-                                        {tag}
-                                      </span>
-                                    )
+                                    <>
+                                      {OPTIONAL_CONSTRAINTS.has(constraint.key) && (
+                                        <span className="ctl-tag ctl-tag--optional">Optional</span>
+                                      )}
+                                      {tag && (
+                                        <span className={`ctl-tag ctl-tag--${tag}`}>
+                                          {tag}
+                                        </span>
+                                      )}
+                                    </>
                                   )}
                                 </span>
                               </button>

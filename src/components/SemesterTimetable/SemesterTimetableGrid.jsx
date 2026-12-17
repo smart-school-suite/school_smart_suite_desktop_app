@@ -44,6 +44,7 @@ import PeriodCard from "../Card/PeriodCard";
 import FreePeriodCard from "../Card/FreePeriodCard";
 import { Drawer } from "../drawer/Drawer";
 import DrawerTrigger from "../drawer/DrawerTrigger";
+import { breaksIncomplete, describeBreaks } from "../../utils/semesterTimetable/breakMode";
 import ConstraintSummary from "../Timetable/ConstraintSummary";
 import { useGetSemesterTimetableConstraints } from "../../hooks/semesterTimetable/useGetSemesterTimetableConstraint";
 import { semesterTimetableConstraintMap } from "../../utils/maps/semesterTimetable/importSemesterTimetableMap";
@@ -332,12 +333,8 @@ function TimetableGridPlaceholder() {
       onEdit: editable("schedule_period_duration_minutes"),
     },
     {
-      label: "Break",
-      value: (() => {
-        const main = range(hardConstraints?.break_period?.start_time?.value, hardConstraints?.break_period?.end_time?.value);
-        const more = (hardConstraints?.break_period?.additional_breaks ?? []).filter((item) => item.start_time && item.end_time).length;
-        return more ? `${main} + ${more} more` : main;
-      })(),
+      label: "Breaks",
+      value: describeBreaks(hardConstraints?.break_period),
       onEdit: editable("break_period"),
     },
   ];
@@ -357,7 +354,9 @@ function TimetableGridPlaceholder() {
         <span className="font-size-xs text-iron-500 text-center">
           {isConfigured
             ? "The other constraints are in the list on the left."
-            : "Set the teaching hours, period length and break to generate the timetable."}
+            : breaksIncomplete(hardConstraints?.break_period)
+              ? "Finish the break times, or choose \"No break periods\" in Breaks."
+              : "Set the teaching hours and period length to generate the timetable. Breaks are optional."}
         </span>
         <GenerateButton />
       </div>

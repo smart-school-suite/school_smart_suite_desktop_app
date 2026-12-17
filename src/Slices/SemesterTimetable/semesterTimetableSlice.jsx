@@ -62,6 +62,9 @@ const initialState = {
   timetableVersion: null,
   hard_constraints: {
     break_period: {
+      // "breaks" or "none" once the school has chosen; null until then.
+      // Breaks are optional: without one, classes run back to back.
+      mode: null,
       start_time: makeTimeField(),
       end_time: makeTimeField(),
       day_exceptions: [],
@@ -224,6 +227,7 @@ const semesterTimetableSlice = createSlice({
     setBreakPeriodField(state, action) {
       const { field, value } = action.payload;
       const bp = state.hard_constraints.break_period;
+      if (bp.mode === "none") bp.mode = "breaks";
       if (field === "day_exceptions") {
         bp.day_exceptions = updateDayExceptions(bp.day_exceptions, value);
         return;
@@ -238,6 +242,7 @@ const semesterTimetableSlice = createSlice({
     },
     addAdditionalBreak(state, action) {
       const bp = state.hard_constraints.break_period;
+      if (bp.mode === "none") bp.mode = "breaks";
       bp.additional_breaks ??= [];
       bp.additional_breaks.push({
         id: `break-${Date.now().toString(36)}-${bp.additional_breaks.length}`,
@@ -347,9 +352,23 @@ const semesterTimetableSlice = createSlice({
     },
 
     //break period
+    // "none" clears every break so nothing stale is sent with the timetable.
+    setBreakPeriodMode(state, action) {
+      const bp = state.hard_constraints.break_period;
+      bp.mode = action.payload;
+      if (action.payload === "none") {
+        bp.start_time = makeTimeField();
+        bp.end_time = makeTimeField();
+        bp.day_exceptions = [];
+        bp.no_break_exceptions = [];
+        bp.additional_breaks = [];
+      }
+    },
     setDefaultBreakPeriodField(state, action) {
       const { field, value } = action.payload;
       const breakPeriod = state.hard_constraints.break_period;
+      // Setting a break time means the school has breaks after all.
+      if (value && breakPeriod.mode === "none") breakPeriod.mode = "breaks";
       if (field === "start_time") {
         breakPeriod.start_time.value = value;
       }
@@ -880,6 +899,7 @@ export const {
   setRequestCourses,
   setRequestHalls,
   setSchoolSemester,
+  setBreakPeriodMode,
   setTimetableVersion,
   setOperationalPeriodField,
   setOperationalPeriodValidation,
