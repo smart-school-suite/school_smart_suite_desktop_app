@@ -5,7 +5,8 @@ import ToastSuccess from "../../components/Toast/ToastSuccess";
 export const useMarkStudentAsDropout = (handleClose, studentId) => {
   const queryClient = useQueryClient();
   return useMutation({
-    mutationFn: (studentId) => markStudentAsDropout(studentId),
+    mutationFn: ({ studentId: id, reason } = {}) =>
+      markStudentAsDropout(id ?? studentId, reason),
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ["students"] });
       queryClient.invalidateQueries({ queryKey: ["studentDropout"] });

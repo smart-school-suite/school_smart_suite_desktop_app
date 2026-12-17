@@ -5789,3 +5789,46 @@ textarea::-webkit-scrollbar-thumb:hover {
   background: var(--surface-page);
   color: var(--text-secondary);
 }
+
+/* Table column settings (ModalContent/Table/TableSetting.jsx) */
+.column-setting-item {
+  background-color: #fff;
+  border-color: var(--bs-border-color) !important;
+  transition: background-color 0.12s ease, border-color 0.12s ease;
+}
+.column-setting-item:hover {
+  background-color: var(--iron-50);
+}
+.column-setting-item.is-dragging {
+  border-color: var(--primary-color-500) !important;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+}
+[data-bs-theme="dark"] .column-setting-item {
+  background-color: var(--surface-raised);
+  border-color: var(--line) !important;
+}
+[data-bs-theme="dark"] .column-setting-item:not(.is-selected) {
+  background-color: var(--surface-card);
+}
+[data-bs-theme="dark"] .column-setting-item:hover {
+  background-color: var(--surface-hover);
+}
+[data-bs-theme="dark"] .column-setting-item.is-dragging {
+  border-color: var(--primary-color-500) !important;
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.5);
+}
+
+/* Chips (components/Card/ChipRow.jsx) */
+[data-bs-theme="dark"] .teacher-card__chip--neutral {
+  background: var(--surface-hover);
+  color: var(--text-secondary);
+}
+[data-bs-theme="dark"] .teacher-card__chip--primary {
+  background: rgba(14, 167, 233, 0.14);
+  color: #7dd3fc;
+}
+[data-bs-theme="dark"] .teacher-card__chip--more {
+  background: transparent;
+  border-color: var(--line);
+  color: var(--text-tertiary);
+}

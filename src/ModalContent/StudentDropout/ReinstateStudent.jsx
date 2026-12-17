@@ -1,67 +1,24 @@
+import { UserRoundCheck } from "lucide-react";
 import { useReinstateDropOutStudent } from "../../hooks/student/useReinstateDropOutStudent";
-import FormErrorBanner from "../../components/errors/FormErrorBanner";
-import { useFormError } from "../../hooks/form/useFormError";
-import Button, { CloseButton } from "../../components/Buttons/Button";
+import { REINSTATE_OUTCOMES } from "../Student/BulkReinstateDropoutStudent";
+import StudentActionDialog from "../Student/StudentActionDialog";
+
 function ReinistateStudent({ handleClose, rowData }) {
   const studentId = rowData.id;
-  const { mutate: reinstateStudent, isPending } = useReinstateDropOutStudent(
-    handleClose,
-    studentId,
-  );
-  const { formError, errorBannerRef, handleServerError, clearFormError } =
-    useFormError();
-  const handleReinstateStudent = async () => {
-    clearFormError();
-    reinstateStudent(studentId, { onError: handleServerError });
-  };
-
+  const { mutate, isPending } = useReinstateDropOutStudent(handleClose, studentId);
   return (
-    <>
-      <div className="w-100">
-        <div
-          className="border-bottom rounded-top-4 p-2 d-flex flex-column justify-content-center"
-          style={{ height: "6dvh", background: "#f9f9f9" }}
-        >
-          <div className="d-flex flex-row align-items-center justify-content-between">
-            <div>
-              <span className="font-size-sm fw-semibold">
-                Reinstate Student
-              </span>
-            </div>
-            <CloseButton onClick={() => handleClose()} />
-          </div>
-        </div>
-        <FormErrorBanner
-          ref={errorBannerRef}
-          error={formError}
-          onDismiss={clearFormError}
-          className="mx-2 mt-2 mb-0"
-        />
-        <div className="px-1 d-flex flex-column gap-2 font-size-sm pt-3">
-          <span className="fw-semibold">Are you Absolutely sure ?</span>
-          <p>
-            This action cannot be undone. This will Permanently delete This
-            account and remove this account data from our servers
-          </p>
-        </div>
-        <div className="mt-auto border-top p-2" style={{ height: "8dvh" }}>
-          <div className="d-flex flex-row align-items-center justify-content-end gap-2 w-100">
-            <Button variant="secondary" className="w-50" onClick={handleClose}>
-              Cancel
-            </Button>
-            <Button
-              className="w-50"
-              onClick={() => {
-                handleReinstateStudent();
-              }}
-              loading={isPending}
-            >
-              Yes, Reinstate
-            </Button>
-          </div>
-        </div>
-      </div>
-    </>
+    <StudentActionDialog
+      students={[rowData]}
+      title="Reinstate student"
+      icon={UserRoundCheck}
+      description="Reinstating brings the drop-out back as a current student."
+      outcomes={REINSTATE_OUTCOMES}
+      confirmLabel="Reinstate"
+      errorTitle="Failed To Reinstate Student"
+      onConfirm={(options) => mutate(studentId, options)}
+      isPending={isPending}
+      handleClose={handleClose}
+    />
   );
 }
 export default ReinistateStudent;

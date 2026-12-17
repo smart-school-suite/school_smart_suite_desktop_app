@@ -1,6 +1,12 @@
 import React, { useState, useEffect, useMemo, useCallback } from "react";
-import { Icon } from "@iconify/react";
-import { DndContext, closestCenter } from "@dnd-kit/core";
+import { Columns3, GripVertical } from "lucide-react";
+import {
+  DndContext,
+  closestCenter,
+  PointerSensor,
+  useSensor,
+  useSensors,
+} from "@dnd-kit/core";
 import {
   SortableContext,
   verticalListSortingStrategy,
@@ -11,7 +17,8 @@ import { CSS } from "@dnd-kit/utilities";
 import Check from "../../components/FormComponents/InputComponents/Check";
 import SearchInput from "../../components/FormComponents/InputComponents/SearchInput";
 import { useClientSearch } from "../../hooks/common/useClientSearch";
-import Button, { CloseButton } from "../../components/Buttons/Button";
+import Button from "../../components/Buttons/Button";
+import { DialogHeader } from "../../components/Modals/ConfirmDialog";
 
 const DEFAULT_EXCLUDED_FIELDS = [
   "action",
@@ -23,7 +30,7 @@ const DEFAULT_EXCLUDED_FIELDS = [
 
 const COLUMN_SEARCH_KEYS = ["headerName", "colId"];
 
-function SortableItem({ id, label }) {
+function SortableItem({ id, label, position }) {
   const {
     attributes,
     listeners,
@@ -37,30 +44,46 @@ function SortableItem({ id, label }) {
     transform: CSS.Transform.toString(transform),
     transition,
     zIndex: isDragging ? 1050 : "auto",
-    opacity: isDragging ? 0.6 : 1,
-    cursor: "grab",
+    cursor: isDragging ? "grabbing" : "grab",
+    minHeight: "2.25rem",
   };
 
   return (
     <div
       ref={setNodeRef}
       style={style}
-      className="card rounded-3 p-2 w-100 bg-white mb-2 user-select-none"
+      className={`column-setting-item is-selected d-flex flex-row align-items-center gap-2 rounded-3 border px-2 py-1 w-100 user-select-none ${
+        isDragging ? "is-dragging" : ""
+      }`}
       {...attributes}
       {...listeners}
     >
-      <div className="d-flex flex-row align-items-center gap-1">
-        <span className="d-flex align-items-center">
-          <Icon
-            icon="codex:menu"
-            width={20}
-            height={20}
-            className="text-muted"
-          />
-        </span>
-        <span className="ms-1 font-size-sm fw-medium">{label}</span>
-      </div>
+      <GripVertical size={14} className="text-iron-400 flex-shrink-0" />
+      <span className="font-size-xs text-iron-400" style={{ minWidth: "1.25rem" }}>
+        {position}
+      </span>
+      <span className="font-size-sm fw-medium text-iron-900 text-truncate">{label}</span>
     </div>
+  );
+}
+
+function PanelHeading({ title, hint, count }) {
+  return (
+    <div className="d-flex flex-row align-items-start justify-content-between gap-2">
+      <div className="d-flex flex-column">
+        <span className="font-size-sm fw-semibold text-iron-900">{title}</span>
+        <span className="font-size-xs text-iron-500">{hint}</span>
+      </div>
+      <span className="rounded-pill px-2 bg-primary-50 text-primary-600 font-size-xs fw-medium text-nowrap">
+        {count}
+      </span>
+    </div>
+  );
+}
+
+function EmptyText({ children }) {
+  return (
+    <span className="text-iron-500 font-size-sm text-center d-block mt-3">{children}</span>
   );
 }
 
@@ -108,6 +131,10 @@ export default function TableColumnSetting(props) {
   const onResetSuccess = props.onResetSuccess ?? rowData.onResetSuccess;
 
   const [columns, setColumns] = useState([]);
+  // A short drag distance keeps plain clicks from starting a drag.
+  const sensors = useSensors(
+    useSensor(PointerSensor, { activationConstraint: { distance: 4 } }),
+  );
 
   // Extract initial column state from the grid API
   useEffect(() => {
@@ -195,41 +222,22 @@ export default function TableColumnSetting(props) {
   }, [tableRef, columns, onSaveSuccess, onResetSuccess, handleClose]);
 
   return (
-    <div className="d-flex flex-column gap-4">
-      {/* Modal Header */}
-      <div
-        className="d-flex flex-row align-items-center justify-content-between border-bottom rounded-top-4 p-2 "
-        style={{ height: "6.5dvh", background: "#f9f9f9" }}
-      >
-        <div className="d-flex flex-column">
-          <span className="font-size-sm fw-semibold">{title}</span>
-          <span className="text-muted font-size-sm">{subtitle}</span>
-        </div>
-        {handleClose && (
-          <CloseButton onClick={handleClose} />
-        )}
-      </div>
+    <div className="d-flex flex-column">
+      <DialogHeader
+        icon={Columns3}
+        title={title}
+        description={subtitle}
+        onClose={handleClose}
+      />
 
-      {/* Main Dual-Column Panel */}
-      <div className="d-flex flex-row align-items-start w-100 gap-4 px-2">
-        {/* Left Box: All Options Toggle */}
-        <div className="w-50 d-flex flex-column gap-3">
-          <div className="d-flex flex-row align-items-center justify-content-between font-size-sm">
-            <div className="d-flex flex-column">
-              <span className="fw-bold">Column Options</span>
-              <span className="text-muted">Select columns to display</span>
-            </div>
-            <div
-              style={{
-                background: "#e0f2fe",
-                color: "#0284c7",
-                fontSize: "0.7rem",
-              }}
-              className="rounded-pill px-2 py-0.5 d-flex flex-row align-items-center gap-1 fw-semibold"
-            >
-              <span>{columns.length} items</span>
-            </div>
-          </div>
+      <div className="d-flex flex-row align-items-stretch w-100 gap-3 p-2">
+        {/* All columns: tick to show or hide */}
+        <div className="w-50 d-flex flex-column gap-2">
+          <PanelHeading
+            title="Columns"
+            hint="Tick the columns to show"
+            count={`${visibleColumns.length} of ${columns.length} shown`}
+          />
           <SearchInput
             placeholder="Search columns"
             value={leftSearch.query}
@@ -238,84 +246,72 @@ export default function TableColumnSetting(props) {
             autoFocus
           />
           <div
-            className="scroll-bar-sm over-flow-x-hidden d-flex flex-column gap-3 over-flow-y-auto"
-            style={{ height: "45dvh", overflowY: "auto" }}
+            className="scroll-bar-sm d-flex flex-column gap-1 pe-1"
+            style={{ height: "45dvh", overflowY: "auto", overflowX: "hidden" }}
           >
-            <div className="d-flex flex-column gap-2 pe-1">
-              {filteredLeftColumns.length === 0 ? (
-                <span className="text-muted font-size-sm text-center mt-3">
-                  No matching columns
-                </span>
-              ) : (
-                filteredLeftColumns.map((column) => (
-                  <div
-                    key={column.colId}
-                    className="d-flex flex-row gap-2 align-items-center card rounded-3 p-2 w-100 bg-white border user-select-none"
-                    style={{ cursor: "pointer" }}
-                    onClick={() => handleToggleHide(column.colId)}
+            {filteredLeftColumns.length === 0 ? (
+              <EmptyText>No matching columns</EmptyText>
+            ) : (
+              filteredLeftColumns.map((column) => (
+                <div
+                  key={column.colId}
+                  className={`column-setting-item d-flex flex-row gap-2 align-items-center rounded-3 border px-2 py-1 w-100 user-select-none ${
+                    column.hide ? "" : "is-selected"
+                  }`}
+                  style={{ cursor: "pointer", minHeight: "2.25rem" }}
+                  onClick={() => handleToggleHide(column.colId)}
+                >
+                  <Check
+                    id={`check-${column.colId}`}
+                    checked={!column.hide}
+                    onChange={() => handleToggleHide(column.colId)}
+                    // The row's own click also toggles; stop it here so
+                    // a click on the box toggles only once.
+                    onClick={(e) => e.stopPropagation()}
+                    aria-label={`Show ${column.headerName || column.colId}`}
+                    size="1rem"
+                  />
+                  <span
+                    className={`font-size-sm m-0 text-truncate ${
+                      column.hide ? "text-iron-500" : "text-iron-900 fw-medium"
+                    }`}
                   >
-                    <Check
-                      id={`check-${column.colId}`}
-                      checked={!column.hide}
-                      onChange={() => handleToggleHide(column.colId)}
-                      // The row's own click also toggles; stop it here so
-                      // a click on the box toggles only once.
-                      onClick={(e) => e.stopPropagation()}
-                      aria-label={`Show ${column.headerName || column.colId}`}
-                      size="1.1rem"
-                    />
-                    <span className="font-size-sm m-0 fw-medium">
-                      {column.headerName || column.colId}
-                    </span>
-                  </div>
-                ))
-              )}
-            </div>
+                    {column.headerName || column.colId}
+                  </span>
+                </div>
+              ))
+            )}
           </div>
         </div>
 
-        {/* Divider */}
-        <div
-          style={{ width: "0.05rem", height: "64dvh", background: "#dadada" }}
-        />
+        <div className="border-start" />
 
-        {/* Right Box: Drag to Reorder */}
-        <div className="w-50 d-flex flex-column gap-3">
-          <div className="d-flex flex-row align-items-center justify-content-between font-size-sm">
-            <div className="d-flex flex-column">
-              <span className="fw-bold">Selected Columns</span>
-              <span className="text-muted">Drag to reorder columns</span>
-            </div>
-            <div
-              style={{
-                background: "#e0f2fe",
-                color: "#0284c7",
-                fontSize: "0.7rem",
-              }}
-              className="rounded-pill px-2 py-0.5 d-flex flex-row align-items-center gap-1 fw-semibold"
-            >
-              <span>{visibleColumns.length} Selected</span>
-            </div>
-          </div>
+        {/* Shown columns: drag to reorder */}
+        <div className="w-50 d-flex flex-column gap-2">
+          <PanelHeading
+            title="Order"
+            hint="Drag to reorder the shown columns"
+            count={`${visibleColumns.length} shown`}
+          />
           <SearchInput
-            placeholder="Search selected columns"
+            placeholder="Search shown columns"
             value={rightSearch.query}
             onChange={rightSearch.setQuery}
             enableShortcut={false}
           />
-
           <div
-            className="scroll-bar-sm pe-1"
+            className="scroll-bar-sm d-flex flex-column gap-1 pe-1"
             style={{ height: "45dvh", overflowY: "auto", overflowX: "hidden" }}
           >
             {filteredRightColumns.length === 0 ? (
-              <span className="text-muted font-size-sm text-center d-block mt-3">
+              <EmptyText>
                 {rightSearch.isSearching
                   ? "No matching columns"
-                  : "No columns selected"}
-              </span>
+                  : "No columns shown. Tick a column on the left."}
+              </EmptyText>
             ) : (
               <DndContext
+                sensors={sensors}
                 collisionDetection={closestCenter}
                 onDragEnd={handleDragEnd}
               >
@@ -323,10 +319,11 @@ export default function TableColumnSetting(props) {
                   items={filteredRightColumns.map((c) => c.colId)}
                   strategy={verticalListSortingStrategy}
                 >
-                  {filteredRightColumns.map((column) => (
+                  {filteredRightColumns.map((column, index) => (
                     <SortableItem
                       key={column.colId}
                       id={column.colId}
+                      position={index + 1}
                       label={column.headerName || column.colId}
                     />
                   ))}
@@ -337,24 +334,15 @@ export default function TableColumnSetting(props) {
         </div>
       </div>
 
-      {/* Modal Actions Footer */}
-      <div
-        className="d-flex flex-row align-items-center justify-content-between mt-2 border-top px-2"
-        style={{ height: "8dvh" }}
-      >
-        <button
-          className="border-none bg-transparent font-size-sm color-primary p-0"
-          onClick={handleResetToDefault}
-        >
-          Reset to Default
-        </button>
+      <div className="d-flex flex-row align-items-center justify-content-between border-top p-2">
+        <Button variant="link" size="sm" onClick={handleResetToDefault}>
+          Reset to default
+        </Button>
         <div className="d-flex flex-row align-items-center gap-2">
           <Button variant="secondary" onClick={handleClose}>
             Cancel
           </Button>
-          <Button onClick={handleSaveChanges}>
-            Save Changes
-          </Button>
+          <Button onClick={handleSaveChanges}>Save changes</Button>
         </div>
       </div>
     </div>
