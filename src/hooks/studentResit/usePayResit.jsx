@@ -1,3 +1,4 @@
+import { invalidateResitPayments } from "./resitFeeKeys";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { payResit } from "../../services/studentResit";
 import toast from "react-hot-toast";
@@ -7,8 +8,7 @@ export const usePayResit = (handleClose) => {
   return useMutation({
     mutationFn: payResit,
     onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: ["student-resits"] });
-      queryClient.invalidateQueries({ queryKey: ["resit-transactions"] });
+      invalidateResitPayments(queryClient);
 
       if (handleClose) {
         handleClose();

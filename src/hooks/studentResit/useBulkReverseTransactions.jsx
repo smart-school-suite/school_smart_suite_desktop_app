@@ -1,3 +1,4 @@
+import { invalidateResitPayments } from "./resitFeeKeys";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { bulkReverseTransaction } from "../../services/studentResit";
 import ToastSuccess from "../../components/Toast/ToastSuccess";
@@ -7,7 +8,7 @@ export const useBulkReverserResitTransactions = (handleClose, resetAll) => {
   return useMutation({
     mutationFn: bulkReverseTransaction,
     onSuccess: () => {
-     queryClient.invalidateQueries({ queryKey: ["resit-transactions"] });
+      invalidateResitPayments(queryClient);
 
       if (handleClose) {
         handleClose();

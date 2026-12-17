@@ -11,7 +11,7 @@ export const useCreateExamMarks = (handleClose) => {
     mutationFn: createExamMark,
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ["examCandidates"] });
-      queryClient.invalidateQueries({ queryKey: ["studentResits"]});
+      queryClient.invalidateQueries({ queryKey: ["student-resits"]});
       if (handleClose) {
         handleClose();
       }

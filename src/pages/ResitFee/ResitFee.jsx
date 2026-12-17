@@ -90,13 +90,7 @@ function ResitFee() {
                       key="bulk-actions-toast"
                       anchorRef={tableWrapperRef}
                       rowCount={rowCount}
-                      label={`${
-                        rowCount >= 1
-                          ? "Resit Selected"
-                          : rowCount >= 2
-                            ? "Resits Selected"
-                            : null
-                      }`}
+                      label={rowCount === 1 ? "Resit Selected" : "Resits Selected"}
                       resetAll={handleResetSelections}
                       dropDownItems={
                         <DropdownItems
@@ -198,7 +192,7 @@ export function ActionComponent(props) {
           }
           onClick={() =>
             handleShowDrawer(PayResitFee, {
-              title: "Resit Fee Payment",
+              title: "Pay Resit Fees",
               closeOnOutsideClick: true,
               showHeader: true,
             })
@@ -264,7 +258,7 @@ function ActionButtons({ selectedResits, resetAll }) {
   return (
     <>
       <DrawerTrigger
-        title="Resit Fee Payment"
+        title="Pay Resit Fees"
         placement="right"
         drawerChildren={BulkPayResitFee}
         showHeader={true}
@@ -368,7 +362,7 @@ function DropdownItems({ selectedResits, resetAll, onModalStateChange }) {
         className="remove-button-styles w-100 border-none transparent-bg p-0 rounded-2 pointer-cursor"
         onClick={() =>
           handleShowDrawer(BulkPayResitFee, {
-            title: "Resit Fee Payment",
+            title: "Pay Resit Fees",
             data: { selectedResitFees: selectedResits, resetAll },
             closeOnOutsideClick: true,
             showHeader: true,
