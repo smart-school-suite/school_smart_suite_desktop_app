@@ -20,7 +20,7 @@ import BulkDeleteTuitionFeeTransaction from "../../ModalContent/TuitionFeeTransa
 import BulkReverseTuitionFeeTransaction from "../../ModalContent/TuitionFeeTransaction/BulkReverseTuitionFeeTransaction";
 import DeleteTransaction from "../../ModalContent/TuitionFeeTransaction/DeleteTransaction";
 import ReverseTransaction from "../../ModalContent/TuitionFeeTransaction/ReverseTransaction";
-import TransactionDetails from "../../ModalContent/TuitionFeeTransaction/TransactionDetails";
+import { TuitionFeeTransactionDetails } from "../../DrawerContent/Finance/FeeTransactionDetails";
 import { tuitionFeeTransacColDefs } from "../../utils/table/colDefs/finance/tuitionFeeTransacColDefs";
 import TableToolbar from "../../components/TableFilters/TableToolbar";
 import { TableFilterLayout } from "../../components/TableFilters/TableFilterPanel";
@@ -208,7 +208,13 @@ export function ActionComponent(props) {
           className={
             "remove-button-styles w-100 dropdown-item-table p-0 rounded-2 pointer-cursor"
           }
-          onClick={() => handleShowModal(TransactionDetails, "md")}
+          onClick={() =>
+            handleShowDrawer(TuitionFeeTransactionDetails, {
+              title: "Transaction Details",
+              closeOnOutsideClick: true,
+              showHeader: true,
+            })
+          }
         >
           <div>
             <div className="px-2 d-flex flex-row align-items-center w-100 font-size-sm  justify-content-between">

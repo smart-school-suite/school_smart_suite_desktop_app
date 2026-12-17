@@ -182,3 +182,19 @@ export function RegistrationFeeTransactionDetails({ drawerData, handleClose }) {
     />
   );
 }
+
+export function TuitionFeeTransactionDetails({ drawerData, handleClose }) {
+  const t = drawerData ?? {};
+  return (
+    <FeeTransactionDetails
+      transaction={t}
+      handleClose={handleClose}
+      feeLabel="Tuition fee"
+      feeRows={[
+        { label: "Department", value: t.department_name },
+        { label: "Academic year", value: t.school_year },
+      ]}
+      fee={{ amount: t.tuition_fee, paid: t.amount_paid, balance: t.balance, status: t.fee_status }}
+    />
+  );
+}
