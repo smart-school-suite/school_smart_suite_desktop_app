@@ -1,4 +1,5 @@
 import { useMutation, useQueryClient } from "@tanstack/react-query";
+import { invalidateAdditionalFees } from "./additionalFeeKeys";
 import { updateAdditionalFee } from "../../services/additionalFee";
 import toast from "react-hot-toast";
 import ToastSuccess from "../../components/Toast/ToastSuccess";
@@ -7,9 +8,7 @@ export const useUpdateAdditionalFee = (handleClose, additionalFeeId) => {
     return useMutation({
          mutationFn: ({ additionalFeeId, updateData }) => updateAdditionalFee(additionalFeeId, updateData),
          onSuccess: () => {
-             queryClient.invalidateQueries({ queryKey:["additionalFees"] })
-             queryClient.removeQueries({ queryKey:["additionalFee", additionalFeeId] })
-
+             invalidateAdditionalFees(queryClient, additionalFeeId);
              if(handleClose){
                 handleClose();
              }

@@ -244,7 +244,7 @@ function ActionComponent(props) {
           }
           onClick={() =>
             handleShowDrawer(UpdateAdditionalFee, {
-              title: "Pay Additional Fees",
+              title: "Update Additional Fee",
               closeOnOutsideClick: true,
               showHeader: true,
             })
