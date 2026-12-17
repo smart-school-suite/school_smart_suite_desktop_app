@@ -312,13 +312,13 @@ function ActionComponent(props) {
     </>
   );
 }
-function ActionButtons({ selectedAdditionalFee, resetAll }) {
+function ActionButtons({ selectedAdditionalFees, resetAll }) {
   return (
     <>
       <ModalButton
         classname={"border-none transparent-bg w-100 p-0"}
-        action={{ modalContent: BulkPayAdditionalFee }}
-        bulkData={selectedAdditionalFee}
+        action={{ modalContent: BulkDeleteAdditionalFee }}
+        bulkData={selectedAdditionalFees}
         resetAll={resetAll}
       >
         <CustomTooltip tooltipText={"Delete All"}>
@@ -331,7 +331,7 @@ function ActionButtons({ selectedAdditionalFee, resetAll }) {
   );
 }
 function DropdownItems({
-  selectedAdditionalFee,
+  selectedAdditionalFees,
   resetAll,
   onModalStateChange,
 }) {
@@ -474,7 +474,7 @@ function DropdownItems({
             resetAll={resetAll}
             drawerData={
               drawerConfig.data || {
-                selectedAdditionalFee,
+                selectedAdditionalFee: selectedAdditionalFees,
                 resetAll,
               }
             }
@@ -495,8 +495,8 @@ function DropdownItems({
           <modalConfig.component
             handleClose={handleCloseModal}
             resetAll={resetAll}
-            modalData={modalConfig.data || selectedAdditionalFee}
-            bulkData={{ selectedAdditionalFee, resetAll }}
+            modalData={modalConfig.data || selectedAdditionalFees}
+            bulkData={selectedAdditionalFees}
           />
         )}
       </CustomModal>

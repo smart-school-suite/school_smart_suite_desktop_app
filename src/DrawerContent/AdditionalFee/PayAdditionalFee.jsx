@@ -6,7 +6,7 @@ import { numberSchema } from "../../utils/validation";
 import { useSelector } from "react-redux";
 import CustomDropdown from "../../components/Dropdowns/Dropdowns";
 import { paymentMethods } from "../../data/data";
-import { allFieldsValid, formatNumber } from "../../utils/functions";
+import { allFieldsValid } from "../../utils/functions";
 import HorizontalDashedLine from "../../components/DashedLine/HorizonetalDashedLine";
 import FormErrorBanner from "../../components/errors/FormErrorBanner";
 import { useFormError } from "../../hooks/form/useFormError";
@@ -14,6 +14,17 @@ import Button from "../../components/Buttons/Button";
 import ProfileAvatar, { getInitials } from "../../components/Profile/ProfileAvatar";
 import { Badge } from "../../components/Renderer/badges";
 import { assetUrl } from "../../utils/assets";
+import {
+  SECTION_HEADING_CLASS,
+  buildAmountSuggestions,
+  chipClassName,
+  feeBalance,
+  formatMoney,
+  quickPayMethods,
+  readLastMethod,
+  rememberMethod,
+  toCents,
+} from "../../utils/finance/additionalFeePayment";
 
 /*
  * Spacing: three steps only, so related things sit together and groups
@@ -22,47 +33,6 @@ import { assetUrl } from "../../utils/assets";
  *   gap-2  between the items of a section (heading, card, fields)
  *   gap-1  inside a field (label, control, suggestions)
  */
-
-const LAST_METHOD_KEY = "sss:additional-fee:last-payment-method";
-
-const readLastMethod = () => {
-  try {
-    const value = localStorage.getItem(LAST_METHOD_KEY);
-    return paymentMethods.some((m) => m.value === value) ? value : null;
-  } catch {
-    return null;
-  }
-};
-
-const rememberMethod = (method) => {
-  try {
-    if (method) localStorage.setItem(LAST_METHOD_KEY, method);
-  } catch {
-    // Storage unavailable: the method is simply not preselected next time.
-  }
-};
-
-const toCents = (value) => Math.round(Number(value) * 100);
-
-/** Round to two significant figures: 3,750 → 3,800, 1,875 → 1,900. */
-const roundNicely = (value) => {
-  if (value <= 0) return 0;
-  const step = Math.max(1, 10 ** (Math.floor(Math.log10(value)) - 1));
-  return Math.round(value / step) * step;
-};
-
-/** The full balance, then about a half and a quarter of it, as round amounts. */
-const buildAmountSuggestions = (balance) => {
-  if (balance <= 0) return [];
-  const parts = [balance / 2, balance / 4].map(roundNicely);
-  return [
-    { value: balance, isFull: true },
-    ...parts
-      .filter((value) => value > 0 && value < balance)
-      .filter((value, index, all) => all.indexOf(value) === index)
-      .map((value) => ({ value, isFull: false })),
-  ];
-};
 
 const formatDueDate = (value) => {
   if (!value) return "—";
@@ -86,7 +56,6 @@ function PayAdditionalFee({ handleClose, drawerData }) {
     id: additionalFeeId,
     amount,
     amount_paid: amountPaidRaw,
-    balance: balanceRaw,
     status,
     student_name: studentName,
     first_name: firstName,
@@ -101,18 +70,15 @@ function PayAdditionalFee({ handleClose, drawerData }) {
   } = drawerData;
   const feeAmount = Number(amount) || 0;
   const amountPaid = Number(amountPaidRaw) || 0;
-  const balance =
-    balanceRaw !== undefined && balanceRaw !== null
-      ? Number(balanceRaw) || 0
-      : Math.max(0, feeAmount - amountPaid);
+  const balance = feeBalance(drawerData);
   const isPaid = status === "paid" || balance <= 0;
   const currencyState = useSelector((state) => state.auth.user);
   const userCurrencySymbol =
     currencyState?.schoolDetails?.school?.country?.currency || "";
-  const money = (value) =>
-    `${formatNumber(value, Number.isInteger(Number(value)) ? 0 : 2)} ${userCurrencySymbol}`.trim();
+  const money = (value) => formatMoney(value, userCurrencySymbol);
   const amountSuggestions = useMemo(() => buildAmountSuggestions(balance), [balance]);
   const lastMethod = useMemo(readLastMethod, []);
+  const quickPay = useMemo(() => quickPayMethods(lastMethod), [lastMethod]);
   const [formData, setFormData] = useState({
     amount: "",
     payment_method: lastMethod ? { value: lastMethod } : "",
@@ -150,6 +116,20 @@ function PayAdditionalFee({ handleClose, drawerData }) {
     setFormData((prev) => ({ ...prev, amount: String(value) }));
     setIsValid((prev) => ({ ...prev, amount: true }));
   };
+  const handleQuickPay = (method) => {
+    clearFormError();
+    setFormData((prev) => ({
+      ...prev,
+      amount: String(balance),
+      payment_method: { value: method.value },
+    }));
+    setIsValid((prev) => ({ ...prev, amount: true }));
+    setErrors((prev) => ({ ...prev, payment_method: "" }));
+  };
+  const isQuickPayActive = (method) =>
+    hasEnteredAmount &&
+    toCents(enteredAmount) === toCents(balance) &&
+    formData.payment_method?.value === method.value;
   const handleSubmit = async () => {
     if (isPaid) {
       setClientError("Fee Already Paid", "This additional fee has already been paid in full.");
@@ -190,7 +170,7 @@ function PayAdditionalFee({ handleClose, drawerData }) {
         />
         <div className="d-flex flex-column gap-3">
           <section className="d-flex flex-column gap-2">
-            <span className="font-size-xs fw-semibold text-iron-500 text-uppercase">Paying for</span>
+            <span className={SECTION_HEADING_CLASS}>Paying for</span>
             <div className="border rounded-3 d-flex flex-column">
               <div className="d-flex flex-row align-items-center gap-2 p-2 border-bottom">
                 <ProfileAvatar
@@ -224,7 +204,33 @@ function PayAdditionalFee({ handleClose, drawerData }) {
             </div>
           </section>
           <section className="d-flex flex-column gap-2">
-            <span className="font-size-xs fw-semibold text-iron-500 text-uppercase">Payment</span>
+            <span className={SECTION_HEADING_CLASS}>Payment</span>
+            {!isPaid && (
+              <div className="d-flex flex-column gap-1">
+                <span className="font-size-sm">
+                  Quick pay <span className="text-iron-400">(full {money(balance)})</span>
+                </span>
+                <div className="d-flex flex-row flex-wrap gap-1" role="group" aria-label="Quick pay">
+                  {quickPay.map((method) => {
+                    const active = isQuickPayActive(method);
+                    return (
+                      <button
+                        key={method.value}
+                        type="button"
+                        aria-pressed={active}
+                        onClick={() => handleQuickPay(method)}
+                        className={chipClassName(active)}
+                      >
+                        {method.label}
+                        {method.isLastUsed && (
+                          <span className="font-size-xs opacity-75">(last used)</span>
+                        )}
+                      </button>
+                    );
+                  })}
+                </div>
+              </div>
+            )}
             <div className="d-flex flex-column gap-1">
               <label htmlFor="amount" className="font-size-sm">
                 Amount <span className="text-iron-400">(up to {money(balance)})</span>
@@ -260,19 +266,15 @@ function PayAdditionalFee({ handleClose, drawerData }) {
                   role="group"
                   aria-label="Suggested amounts"
                 >
-                  {amountSuggestions.map(({ value, isFull }) => {
+                  {amountSuggestions.map(({ key, value, isFull }) => {
                     const active = hasEnteredAmount && toCents(enteredAmount) === toCents(value);
                     return (
                       <button
-                        key={value}
+                        key={key}
                         type="button"
                         aria-pressed={active}
                         onClick={() => handlePickAmount(value)}
-                        className={`rounded-pill d-inline-flex align-items-center gap-1 border-0 fw-normal px-2 py-1 font-size-sm pointer-cursor ${
-                          active
-                            ? "primary-background-100 color-primary"
-                            : "bg-iron-100 text-iron-500"
-                        }`}
+                        className={chipClassName(active)}
                       >
                         {money(value)}
                         {isFull && <span className="font-size-xs opacity-75">· full</span>}
@@ -299,6 +301,7 @@ function PayAdditionalFee({ handleClose, drawerData }) {
                 }
                 error={errors.payment_method}
                 errorMessage="Payment Method Required"
+                className="h-auto"
                 placeholder="Select Payment Method"
                 ref={methodRef}
                 value={formData.payment_method}

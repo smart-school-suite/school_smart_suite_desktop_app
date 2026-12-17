@@ -40,6 +40,9 @@ const CustomDropdown = forwardRef(
       // false: no green "selected" border or "Looks Good" line (for compact
       // optional pickers); errors still show.
       showFeedback = true,
+      // Extra classes for the outer wrapper, e.g. "h-auto" to drop its
+      // window-height-based fixed height.
+      className = "",
     },
     ref,
   ) => {
@@ -175,7 +178,7 @@ const CustomDropdown = forwardRef(
 
     /** ========== Render ========== **/
     return (
-      <div className="input-container w-100">
+      <div className={`input-container w-100 ${className}`.trim()}>
         <div className="dropdown-box z-1" ref={refs.setReference}>
           <div
             className="selected-box"
