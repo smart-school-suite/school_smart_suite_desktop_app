@@ -1,13 +1,11 @@
-import { Outlet, useNavigate } from "react-router-dom";
+import { Outlet, useLocation, useNavigate } from "react-router-dom";
 import { MoneyIcon } from "../icons/Icons";
 import { useSelector } from "react-redux";
 import { motion } from "framer-motion";
-import JobPopOver from "../components/Popover/JobPopover";
-import { ModalButton } from "../components/DataTableComponents/ActionComponent";
-import Button from "../components/Buttons/Button";
 function ResitFeeLayout() {
   const darkMode = useSelector((state) => state.theme.darkMode);
   const navigate = useNavigate();
+  const location = useLocation();
   const sideBarData = [
   {
     title: "Resit Fee",
@@ -39,15 +37,6 @@ function ResitFeeLayout() {
               <span className="font-size-sm fw-semibold">
                 Manage Resit Fee
               </span>
-            </div>
-            <div className="d-flex flex-row align-items-center gap-2">
-              <JobPopOver category={"Resit Fee"} />
-              <ModalButton
-              >
-                <Button variant="secondary" iconRight="tabler:arrow-down">
-                  Import
-                </Button>
-              </ModalButton>
             </div>
           </div>
           <div className="page-head__tabs d-flex flex-row align-items-center gap-4 font-size-sm">
