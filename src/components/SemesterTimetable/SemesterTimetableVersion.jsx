@@ -1,16 +1,24 @@
 import { Icon } from "@iconify/react";
 import { AnimatePresence, motion } from "framer-motion";
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import toast from "react-hot-toast";
 import { useDispatch, useSelector } from "react-redux";
-import { useCreateSemesterTimetableVersion } from "../../hooks/semesterTimetable/useCreateSemesterTimetableVersion";
+import { useVersionSettingsStatus } from "../../hooks/semesterTimetable/useVersionConstraints";
 import { useGetSemesterTimetableConstraints } from "../../hooks/semesterTimetable/useGetSemesterTimetableConstraint";
 import { useGetSemesterTimetableVersions } from "../../hooks/semesterTimetable/useGetSemesterTimetableVersion";
-import { setTimetableVersion } from "../../Slices/SemesterTimetable/semesterTimetableSlice";
+import {
+  clearAllConstraints,
+  clearConstraint,
+  loadConstraints,
+  setTimetableVersion,
+} from "../../Slices/SemesterTimetable/semesterTimetableSlice";
+import { CONSTRAINT_STATE } from "../../utils/semesterTimetable/constraintConfig";
+import NewVersionDialog from "./NewVersionDialog";
 import { semesterTimetableConstraintMap } from "../../utils/maps/semesterTimetable/importSemesterTimetableMap";
 import { SCHEDULER_STATUS } from "../../utils/semesterTimetable/schedulerStatus";
 import { Drawer } from "../drawer/Drawer";
 import CustomModal from "../Modals/Modal";
+import ToastSuccess from "../Toast/ToastSuccess";
 import ToastWarning from "../Toast/ToastWarning";
 import Button from "../Buttons/Button";
 import "../../styles/constraintWizard.css";
@@ -65,6 +73,8 @@ function VersionList({ semesterTimetable }) {
   // useSyncSelectedTimetableVersion on the page, so a refetch (e.g. polling
   // during generation) never overrides the version the user picked.
   const list = versions?.data ?? [];
+  // The selected version's settings are live in the store; the list lags.
+  const settings = useVersionSettingsStatus();
 
   return (
     <section className="ctl-group ctl-group--versions">
@@ -105,6 +115,12 @@ function VersionList({ semesterTimetable }) {
                   const isSelected = selectedVersion?.id === version.id;
                   const isGenerating =
                     version.scheduler_status === SCHEDULER_STATUS.GENERATING;
+                  const configuredCount = isSelected
+                    ? settings.configured.length
+                    : version.configured_constraints?.length ?? 0;
+                  const changed = isSelected
+                    ? settings.changedSinceGeneration
+                    : version.constraints_changed;
                   return (
                     <li key={version.id}>
                       <button
@@ -112,9 +128,22 @@ function VersionList({ semesterTimetable }) {
                         className={`ctl-item ${isSelected ? "is-active" : ""}`}
                         aria-current={isSelected ? "true" : undefined}
                         onClick={() => dispatch(setTimetableVersion(version))}
+                        title={
+                          changed
+                            ? "Settings changed since this timetable was generated"
+                            : undefined
+                        }
                       >
                         <span className="ctl-item__label">{version?.label}</span>
                         <span className="ctl-item__meta">
+                          {configuredCount > 0 && (
+                            <span className="ctl-item__hint">
+                              {configuredCount} set
+                            </span>
+                          )}
+                          {changed && (
+                            <span className="ctl-tag ctl-tag--warn">Edited</span>
+                          )}
                           {isGenerating && (
                             <Icon
                               icon="lucide:loader-circle"
@@ -142,9 +171,10 @@ function VersionList({ semesterTimetable }) {
 }
 
 function CreateVersion({ semesterTimetable }) {
-  const { mutate: createTimetableVersion, isPending } =
-    useCreateSemesterTimetableVersion();
+  const [open, setOpen] = useState(false);
   const schoolSemester = semesterTimetable?.schoolSemester;
+  const { data: versions } = useGetSemesterTimetableVersions(schoolSemester?.id);
+
   function handleCreateVersion() {
     if (!schoolSemester) {
       toast.custom(
@@ -157,37 +187,29 @@ function CreateVersion({ semesterTimetable }) {
       );
       return;
     }
-    if (isPending) {
-      toast.custom(
-        <ToastWarning
-          title={"Version Currently Created"}
-          description={
-            "A Timetable Version Is Currently Being Created Please try again later"
-          }
-        />,
-      );
-      return;
-    }
-    createTimetableVersion({
-      school_semester_id: semesterTimetable?.schoolSemester?.id,
-    });
+    setOpen(true);
   }
   return (
-    <Button
-      variant="secondary"
-      block
-      disabled={isPending}
-      onClick={handleCreateVersion}
-    >
-      <Icon
-        icon={isPending ? "lucide:loader-circle" : "lucide:layers"}
-        width={16}
-        height={16}
-        className={isPending ? "ctl-spin" : undefined}
-      />
-      <span>{isPending ? "Creating version…" : "New version"}</span>
-      <Icon icon="lucide:plus" width={16} height={16} className="ctl-new__plus" />
-    </Button>
+    <>
+      <Button variant="secondary" block onClick={handleCreateVersion}>
+        <Icon icon="lucide:layers" width={16} height={16} />
+        <span>New version</span>
+        <Icon icon="lucide:plus" width={16} height={16} className="ctl-new__plus" />
+      </Button>
+      <CustomModal
+        show={open}
+        handleClose={() => setOpen(false)}
+        size={MODAL_SIZE.MD}
+        centered
+      >
+        {open && (
+          <NewVersionDialog
+            versions={versions?.data ?? []}
+            handleClose={() => setOpen(false)}
+          />
+        )}
+      </CustomModal>
+    </>
   );
 }
 
@@ -218,6 +240,7 @@ const matches = (constraint, category, query) => {
 };
 
 function ConstraintNavigator() {
+  const dispatch = useDispatch();
   const { data: constraints, isLoading, error } =
     useGetSemesterTimetableConstraints();
   const schoolSemester = useSelector(
@@ -315,15 +338,40 @@ function ConstraintNavigator() {
   };
 
   const disabled = !schoolSemester;
+  const settings = useVersionSettingsStatus();
+  const configured = new Set(settings.configured);
 
   return (
     <section className="ctl-group ctl-group--constraints">
       <div className="ctl-group__head" role="presentation">
         <span className="ctl-group__title">Constraints</span>
         {totalConstraints > 0 && (
-          <span className="ctl-group__count">{totalConstraints}</span>
+          <span className="ctl-group__count">
+            {configured.size > 0
+              ? `${configured.size} of ${totalConstraints} set`
+              : totalConstraints}
+          </span>
+        )}
+        {configured.size > 0 && !disabled && (
+          <ConfirmAction
+            className="ctl-head-action"
+            label="Clear all"
+            confirmLabel="Clear all?"
+            title="Remove every constraint setting"
+            onConfirm={() => {
+              dispatch(clearAllConstraints());
+              toast.custom(
+                <ToastSuccess
+                  title={"Constraints Cleared"}
+                  description={`All constraint settings were removed${settings.version ? ` from ${settings.version.label}` : ""}.`}
+                />,
+              );
+            }}
+          />
         )}
       </div>
+
+      {!disabled && <VersionSettingsNotice settings={settings} />}
 
       {totalConstraints > 0 && (
         <div className="ctl-search">
@@ -420,8 +468,12 @@ function ConstraintNavigator() {
                             semesterTimetableConstraintMap[constraint.key];
                           const ready = entry && entry.ready !== false;
                           const tag = typeTag(constraint.type);
+                          const isSet = configured.has(constraint.key);
                           return (
-                            <li key={constraint.id}>
+                            <li
+                              key={constraint.id}
+                              className={`ctl-row ${isSet ? "is-set" : ""}`}
+                            >
                               <button
                                 type="button"
                                 className={`ctl-item ${activeKey === constraint.key ? "is-active" : ""}`}
@@ -433,8 +485,15 @@ function ConstraintNavigator() {
                                     : "This constraint can't be configured yet"
                                 }
                               >
+                                <span
+                                  className={`ctl-dot ${isSet ? "is-set" : ""}`}
+                                  aria-hidden="true"
+                                />
                                 <span className="ctl-item__label">
                                   {constraint.name}
+                                  {isSet && (
+                                    <span className="visually-hidden"> (configured)</span>
+                                  )}
                                 </span>
                                 <span className="ctl-item__meta">
                                   {!ready ? (
@@ -453,6 +512,23 @@ function ConstraintNavigator() {
                                   )}
                                 </span>
                               </button>
+                              {isSet && ready && CONSTRAINT_STATE[constraint.key] && (
+                                <ConfirmAction
+                                  className="ctl-remove"
+                                  icon="lucide:x"
+                                  confirmLabel="Remove"
+                                  title={`Remove ${constraint.name} settings`}
+                                  onConfirm={() => {
+                                    dispatch(clearConstraint(constraint.key));
+                                    toast.custom(
+                                      <ToastSuccess
+                                        title={"Constraint Removed"}
+                                        description={`${constraint.name} is no longer configured.`}
+                                      />,
+                                    );
+                                  }}
+                                />
+                              )}
                             </li>
                           );
                         })}
@@ -505,5 +581,90 @@ function ConstraintNavigator() {
         )}
       </CustomModal>
     </section>
+  );
+}
+
+/* -------------------------------------------------------------------------- */
+/* Settings status                                                            */
+/* -------------------------------------------------------------------------- */
+
+/**
+ * A small button that asks once more before acting: the first click arms it
+ * ("Remove"), the second acts. It disarms after a few seconds or on leave.
+ */
+function ConfirmAction({ label, confirmLabel, icon, title, onConfirm, className = "" }) {
+  const [armed, setArmed] = useState(false);
+  useEffect(() => {
+    if (!armed) return undefined;
+    const timer = setTimeout(() => setArmed(false), 3000);
+    return () => clearTimeout(timer);
+  }, [armed]);
+
+  return (
+    <button
+      type="button"
+      className={`${className} ${armed ? "is-armed" : ""}`}
+      title={armed ? "Click again to confirm" : title}
+      aria-label={armed ? `${confirmLabel}: click again to confirm` : title}
+      onMouseLeave={() => setArmed(false)}
+      onBlur={() => setArmed(false)}
+      onClick={(event) => {
+        event.stopPropagation();
+        if (!armed) {
+          setArmed(true);
+          return;
+        }
+        setArmed(false);
+        onConfirm();
+      }}
+    >
+      {armed ? (
+        <span>{confirmLabel}</span>
+      ) : icon ? (
+        <Icon icon={icon} width={13} height={13} />
+      ) : (
+        <span>{label}</span>
+      )}
+    </button>
+  );
+}
+
+/** Which version the settings belong to, and whether they still match its result. */
+function VersionSettingsNotice({ settings }) {
+  const dispatch = useDispatch();
+  const { version, generated, changedSinceGeneration } = settings;
+  if (!version) return null;
+
+  if (changedSinceGeneration) {
+    return (
+      <div className="ctl-notice ctl-notice--warn" role="status">
+        <Icon icon="lucide:history" width={14} height={14} />
+        <span className="d-flex flex-column gap-1">
+          <span>
+            These settings changed since {version.label} was generated. The
+            timetable shown used the earlier settings.
+          </span>
+          <button
+            type="button"
+            className="ctl-link"
+            onClick={() => dispatch(loadConstraints(generated))}
+          >
+            Restore the settings it was generated with
+          </button>
+        </span>
+      </div>
+    );
+  }
+
+  return (
+    <div className="ctl-notice">
+      <Icon icon="lucide:layers" width={14} height={14} />
+      <span>
+        Settings of <strong className="fw-semibold">{version.label}</strong>
+        {generated
+          ? " · the timetable shown was generated with them."
+          : " · saved with this version as you edit."}
+      </span>
+    </div>
   );
 }

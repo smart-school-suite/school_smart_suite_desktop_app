@@ -6,9 +6,13 @@ export const useGenerateSemesterTimetable = () => {
   const queryClient = useQueryClient();
   return useMutation({
     mutationFn: generateSemesterTimetable,
-    onSuccess: () => {
+    onSuccess: (response) => {
       queryClient.invalidateQueries({
         queryKey: ["semester-timetable-versions"],
+      });
+      // The version now records the settings it was generated with.
+      queryClient.invalidateQueries({
+        queryKey: ["semester-timetable-version-constraints", response?.data?.version?.id],
       });
       toast.custom(
         <ToastSuccess
