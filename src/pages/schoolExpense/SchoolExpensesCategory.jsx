@@ -1,6 +1,5 @@
-import { FilePen, ReceiptText, Trash2 } from "lucide-react";
+import { CircleCheck, CircleSlash, FilePen, ReceiptText, Trash2 } from "lucide-react";
 import HorizontalLine from "../../components/DashedLine/HorizontalLine";
-import { Icon } from "@iconify/react";
 import { useCallback, useMemo, useRef, useState } from "react";
 import { useDispatch } from "react-redux";
 import ActionButtonDropdown, {
@@ -20,8 +19,14 @@ import CustomTooltip from "../../components/Tooltips/Tooltip";
 import ExpenseCategoryDetails from "../../DrawerContent/ExpenseCategory/ExpenseCategoryDetails";
 import UpdateExpenseCategory from "../../DrawerContent/ExpenseCategory/UpdateExpenseCategory";
 import { useGetExpensesCategories } from "../../hooks/expenseCategory/useGetExpensesCategories";
-import { DeleteIcon, ActivateIcon, SuspendIcon } from "../../icons/ActionIcons";
+import { ActivateIcon, SuspendIcon } from "../../icons/ActionIcons";
 import DeleteCategory from "../../ModalContent/ExpenseCategory/DeleteCategory";
+import {
+  ActivateCategory,
+  BulkActivateCategories,
+  BulkDeactivateCategories,
+  DeactivateCategory,
+} from "../../ModalContent/ExpenseCategory/CategoryStatus";
 import { expenseCategoryColDefs } from "../../utils/table/colDefs/schoolExpense/expenseCategoryColDefs";
 import TableToolbar from "../../components/TableFilters/TableToolbar";
 import { TableFilterLayout } from "../../components/TableFilters/TableFilterPanel";
@@ -143,6 +148,7 @@ export default SchoolExpensesCategory;
 
 export function ActionComponent(props) {
   const rowData = props.data;
+  const isInactive = rowData?.status === "inactive";
   const [showModal, setShowModal] = useState(false);
   const [showDrawer, setShowDrawer] = useState(false);
   const [modalConfig, setModalConfig] = useState({
@@ -254,6 +260,30 @@ export function ActionComponent(props) {
         <HorizontalLine />
         <DropDownMenuItem
           className={
+            "remove-button-styles w-100 dropdown-item-table p-0 rounded-2 pointer-cursor"
+          }
+          onClick={() =>
+            handleShowModal(isInactive ? ActivateCategory : DeactivateCategory, {
+              size: MODAL_SIZE.MD,
+              closeOnOutsideClick: true,
+              closeOnEscape: true,
+            })
+          }
+        >
+          <div>
+            <div className="px-2 d-flex flex-row align-items-center w-100 font-size-sm  justify-content-between">
+              <span>{isInactive ? "Activate" : "Deactivate"}</span>
+              {isInactive ? (
+                <CircleCheck size={16} strokeWidth={1.5} />
+              ) : (
+                <CircleSlash size={16} strokeWidth={1.5} />
+              )}
+            </div>
+          </div>
+        </DropDownMenuItem>
+        <HorizontalLine />
+        <DropDownMenuItem
+          className={
             "remove-button-styles w-100 dropdown-item-table dropdown-item-danger p-0 rounded-2 pointer-cursor"
           }
           onClick={() =>
@@ -310,13 +340,27 @@ function ActionButtons({ selectedCategories, resetAll }) {
     <>
       <ModalButton
         classname={"border-none transparent-bg w-100 p-0 dark-mode-text"}
-        //action={{ modalContent: BulkDeleteTeacher }}
+        action={{ modalContent: BulkActivateCategories }}
         bulkData={selectedCategories}
         resetAll={resetAll}
+        size={MODAL_SIZE.MD}
       >
-        <CustomTooltip tooltipText={"Delete All"}>
-          <span className="pointer-cursor">
-            <Icon icon="iconamoon:trash-thin" width="24" height="24" />
+        <CustomTooltip tooltipText={"Activate All"}>
+          <span className="pointer-cursor hover-text-primary-400">
+            <CircleCheck size={20} strokeWidth={1.5} />
+          </span>
+        </CustomTooltip>
+      </ModalButton>
+      <ModalButton
+        classname={"border-none transparent-bg w-100 p-0 dark-mode-text"}
+        action={{ modalContent: BulkDeactivateCategories }}
+        bulkData={selectedCategories}
+        resetAll={resetAll}
+        size={MODAL_SIZE.MD}
+      >
+        <CustomTooltip tooltipText={"Deactivate All"}>
+          <span className="pointer-cursor hover-text-red-400">
+            <CircleSlash size={20} strokeWidth={1.5} />
           </span>
         </CustomTooltip>
       </ModalButton>
@@ -328,21 +372,10 @@ function DropdownItems({ selectedCategories, resetAll }) {
     <>
       <ModalButton
         classname={"border-none transparent-bg w-100 p-0"}
-        //action={{ modalContent: BulkDeleteCourse }}
+        action={{ modalContent: BulkDeactivateCategories }}
         bulkData={selectedCategories}
         resetAll={resetAll}
-      >
-        <div className="py-2 px-1  rounded-1 d-flex flex-row justify-content-between dropdown-content-item dark-mode-text">
-          <span className="font-size-sm">Delete All</span>
-          <DeleteIcon />
-        </div>
-      </ModalButton>
-      <HorizontalLine />
-      <ModalButton
-        classname={"border-none transparent-bg w-100 p-0"}
-        //action={{ modalContent:BulkDeactivateCourse }}
-        bulkData={selectedCategories}
-        resetAll={resetAll}
+        size={MODAL_SIZE.MD}
       >
         <div className="py-2 px-1  rounded-1 d-flex flex-row justify-content-between dropdown-content-item dark-mode-text">
           <span className="font-size-sm">Deactivate All</span>
@@ -352,9 +385,10 @@ function DropdownItems({ selectedCategories, resetAll }) {
       <HorizontalLine />
       <ModalButton
         classname={"border-none transparent-bg w-100 p-0"}
-        // action={{ modalContent: BulkActivateCourse }}
+        action={{ modalContent: BulkActivateCategories }}
         bulkData={selectedCategories}
         resetAll={resetAll}
+        size={MODAL_SIZE.MD}
       >
         <div className="py-2 px-1  rounded-1 d-flex flex-row justify-content-between dropdown-content-item dark-mode-text">
           <span className="font-size-sm">Activate All</span>

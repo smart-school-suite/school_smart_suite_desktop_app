@@ -138,7 +138,7 @@ function CreateSchoolExpense({ handleClose }) {
               Category Name
             </label>
             <CustomDropdown
-              data={expenseCategory?.data || []}
+              data={(expenseCategory?.data || []).filter((category) => category.status !== "inactive")}
               displayKey={["name"]}
               valueKey={["id"]}
               isLoading={isFetching}

@@ -128,7 +128,7 @@ function BulkUpdateExpense({ handleClose, resetAll, bulkData }) {
             Expenses Category
           </label>
           <CustomDropdown
-            data={expenseCategory?.data || []}
+            data={(expenseCategory?.data || []).filter((category) => category.status !== "inactive")}
             displayKey={["name"]}
             valueKey={["id"]}
             isLoading={isFetching}
