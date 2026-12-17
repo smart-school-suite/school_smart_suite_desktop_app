@@ -98,6 +98,7 @@ export const APP_STATUS = Object.freeze({
   READY: "ready",
 
   PAID: "paid",
+  PARTIALLY_PAID: "partially_paid",
   UNPAID: "unpaid",
   NOT_PAID: "not_paid",
   OWING: "owing",
