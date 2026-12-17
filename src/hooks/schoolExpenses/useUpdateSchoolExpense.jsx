@@ -1,6 +1,7 @@
 import { updateExpense } from "../../services/schoolExpenses";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import toast from "react-hot-toast";
+import { invalidateSchoolExpenseQueries } from "./schoolExpenseKeys";
 import ToastSuccess from "../../components/Toast/ToastSuccess";
 export const useUpdateExpense = (handleClose) => {
   const queryClient = useQueryClient();
@@ -8,8 +9,8 @@ export const useUpdateExpense = (handleClose) => {
     mutationFn: ({ expenseId, updateData }) =>
       updateExpense(expenseId, updateData),
     onSuccess: (expenseId) => {
-      queryClient.invalidateQueries({ queryKey: ["schoolExpenses"] });
-      queryClient.removeQueries({ queryKey: ["schoolExpense", expenseId] });
+      invalidateSchoolExpenseQueries(queryClient);
+      queryClient.removeQueries({ queryKey: ["expense", expenseId] });
 
       if (handleClose) {
         handleClose();

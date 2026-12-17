@@ -1,14 +1,18 @@
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { bulkUpdateSchoolExpenses } from "../../services/schoolExpenses";
 import toast from "react-hot-toast";
+import { invalidateSchoolExpenseQueries } from "./schoolExpenseKeys";
 import ToastSuccess from "../../components/Toast/ToastSuccess";
-export const useBulkUpdateSchoolExpenses = (handleClose) => {
+export const useBulkUpdateSchoolExpenses = (handleClose, resetAll) => {
   const queryClient = useQueryClient();
   return useMutation({
     mutationFn: bulkUpdateSchoolExpenses,
     onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: ["schoolExpenses"] });
+      invalidateSchoolExpenseQueries(queryClient);
 
+      if (resetAll) {
+        resetAll();
+      }
       if (handleClose) {
         handleClose();
       }
