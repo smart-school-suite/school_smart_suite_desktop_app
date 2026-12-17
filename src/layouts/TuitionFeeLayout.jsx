@@ -3,11 +3,7 @@ import TuitionFeeSideBar from "../components/SideBars/TuitionFeeSideBar";
 import { MoneyIcon } from "../icons/Icons";
 import { useSelector } from "react-redux";
 import { motion } from "framer-motion";
-import ImportWizzard from "../ModalContent/Import/ImportWizzard";
-import JobPopOver from "../components/Popover/JobPopover";
-import { ModalButton } from "../components/DataTableComponents/ActionComponent";
 import { useNavigate } from "react-router-dom";
-import Button from "../components/Buttons/Button";
 function TuitionFeeLayout() {
   const darkMode = useSelector((state) => state.theme.darkMode);
   const navigate = useNavigate();
@@ -44,15 +40,6 @@ function TuitionFeeLayout() {
                 <MoneyIcon />
               </div>
               <span className="font-size-sm fw-semibold">Manage Tuition Fee</span>
-            </div>
-            <div className="d-flex flex-row align-items-center gap-2">
-              <JobPopOver category={"Tuition Fee"} />
-              <ModalButton
-              >
-                <Button variant="secondary" iconRight="tabler:arrow-down">
-                  Import
-                </Button>
-              </ModalButton>
             </div>
           </div>
           <div className="page-head__tabs d-flex flex-row align-items-center gap-4 font-size-sm">
