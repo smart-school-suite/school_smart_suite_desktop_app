@@ -16,6 +16,7 @@ export const useDeleteRegistrationFeeTransaction = (
       queryClient.removeQueries({
         queryKey: ["registrationFeeTransaction", transactionId],
       });
+      queryClient.invalidateQueries({ queryKey: ["registrationFees"] });
       if (handleClose) {
         handleClose();
       }

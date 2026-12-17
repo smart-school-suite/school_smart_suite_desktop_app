@@ -1,70 +1,22 @@
 import { useBulkReverseRegistrationFeeTransactions } from "../../hooks/registrationFee/useBulkReverseRegistrationFeeTransactions";
-import FormErrorBanner from "../../components/errors/FormErrorBanner";
-import { useFormError } from "../../hooks/form/useFormError";
-import Button, { CloseButton } from "../../components/Buttons/Button";
-function BulkReverseRegistrationFeeTransaction({
-  handleClose,
-  resetAll,
-  bulkData,
-}) {
-  const formattedData = bulkData?.selectedTransactions?.map((items) => ({
-    transaction_id: items.id,
-  }));
-  const { mutate: bulkReverseTransaction, isPending } =
-    useBulkReverseRegistrationFeeTransactions(handleClose, resetAll);
-  const { formError, errorBannerRef, handleServerError, clearFormError } =
-    useFormError("Failed To Bulk Reverse Registration Fee Transaction");
-  const handleBulkReverse = () => {
-    clearFormError();
-    bulkReverseTransaction({ transactionIds: formattedData }, { onError: handleServerError });
-  };
+import FeeTransactionModal from "../Finance/FeeTransactionModal";
+import { describeRegistrationTransaction, selectedFrom } from "./registrationTransactionRow";
+
+function BulkReverseRegistrationFeeTransaction({ handleClose, resetAll, bulkData }) {
+  const transactions = selectedFrom(bulkData);
+  const { mutate, isPending } = useBulkReverseRegistrationFeeTransactions(handleClose, resetAll ?? bulkData?.resetAll);
   return (
-    <>
-      <div className="w-100">
-        <div
-          className="border-bottom rounded-top-4 p-2 d-flex flex-column justify-content-center"
-          style={{ height: "6dvh", background: "#f9f9f9" }}
-        >
-          <div className="d-flex flex-row align-items-center justify-content-between">
-            <div>
-              <span className="font-size-sm fw-semibold">
-                Reverse Transaction
-              </span>
-            </div>
-            <CloseButton onClick={() => handleClose()} />
-          </div>
-        </div>
-        <FormErrorBanner
-          ref={errorBannerRef}
-          error={formError}
-          onDismiss={clearFormError}
-          className="mx-2 mt-2 mb-0"
-        />
-        <div className="px-1 d-flex flex-column gap-2 font-size-sm pt-3">
-          <span className="fw-semibold">Are you Absolutely sure ?</span>
-          <p>
-            This action cannot be undone. This will Permanently delete This
-            account and remove this account data from our servers
-          </p>
-        </div>
-        <div className="mt-auto border-top p-2" style={{ height: "8dvh" }}>
-          <div className="d-flex flex-row align-items-center justify-content-end gap-2 w-100">
-            <Button variant="secondary" className="w-50" onClick={handleClose}>
-              Cancel
-            </Button>
-            <Button
-              className="w-50"
-              onClick={() => {
-                handleBulkReverse();
-              }}
-              loading={isPending}
-            >
-              Yes, Reverse
-            </Button>
-          </div>
-        </div>
-      </div>
-    </>
+    <FeeTransactionModal
+      action="reverse"
+      feeNoun="registration fee"
+      describe={describeRegistrationTransaction}
+      transactions={transactions}
+      isPending={isPending}
+      handleClose={handleClose}
+      onConfirm={(options) =>
+        mutate({ transactionIds: transactions.map((t) => ({ transaction_id: t.id })) }, options)
+      }
+    />
   );
 }
 export default BulkReverseRegistrationFeeTransaction;

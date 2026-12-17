@@ -1,10 +1,11 @@
 import { useDeleteResitTransaction } from "../../hooks/studentResit/useDeleteResitTransaction";
-import ResitTransactionModal from "./ResitTransactionModal";
+import FeeTransactionModal from "../Finance/FeeTransactionModal";
 
 function DeleteResitFeeTransaction({ handleClose, rowData }) {
   const { mutate: deleteTransaction, isPending } = useDeleteResitTransaction(handleClose);
   return (
-    <ResitTransactionModal
+    <FeeTransactionModal
+      feeNoun="resit fee"
       action="delete"
       transactions={[rowData]}
       isPending={isPending}
