@@ -159,7 +159,13 @@ function UpdateSchoolExpense({ handleClose, drawerData }) {
                 Expenses Category
               </label>
               <CustomDropdown
-                data={expenseCategory?.data || []}
+                data={(expenseCategory?.data || []).filter(
+                  // Inactive categories can't take new expenses, but the
+                  // expense may keep the one it already has.
+                  (category) =>
+                    category.status !== "inactive" ||
+                    category.id === expenseDetails?.data?.expenses_category_id,
+                )}
                 displayKey={["name"]}
                 valueKey={["id"]}
                 isLoading={isFetching}
