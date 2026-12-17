@@ -5224,7 +5224,7 @@ textarea::-webkit-scrollbar-thumb:hover {
   --sss-btn-edge: var(--red-800);
   --sss-btn-drop: rgba(110, 10, 10, 0.22);
 }
-:is(.dark-bg, .sss-notif--dark) .sss-btn--pressable {
+:is(.dark-bg, .sss-notif--dark, [data-bs-theme="dark"]) .sss-btn--pressable {
   --sss-btn-drop: rgba(0, 0, 0, 0.45);
 }
 .sss-btn.sss-btn--pressable {
@@ -5313,7 +5313,7 @@ textarea::-webkit-scrollbar-thumb:hover {
 }
 
 /* Buttons on dark surfaces (Settings → Display → dark mode) */
-:is(.dark-bg, .sss-notif--dark) .sss-btn--secondary {
+:is(.dark-bg, .sss-notif--dark, [data-bs-theme="dark"]) .sss-btn--secondary {
   --sss-btn-bg: rgba(255, 255, 255, 0.03);
   --sss-btn-fg: var(--iron-100);
   --sss-btn-border: var(--iron-700);
@@ -5323,7 +5323,7 @@ textarea::-webkit-scrollbar-thumb:hover {
   --sss-btn-border-bottom-hover: var(--iron-700);
   --sss-btn-bg-active: rgba(255, 255, 255, 0.1);
 }
-:is(.dark-bg, .sss-notif--dark) .sss-btn--outline {
+:is(.dark-bg, .sss-notif--dark, [data-bs-theme="dark"]) .sss-btn--outline {
   --sss-btn-bg: rgba(14, 167, 233, 0.06);
   --sss-btn-fg: var(--primary-color-300);
   --sss-btn-border: rgba(56, 191, 248, 0.45);
@@ -5333,12 +5333,12 @@ textarea::-webkit-scrollbar-thumb:hover {
   --sss-btn-border-bottom-hover: var(--primary-color-400);
   --sss-btn-bg-active: rgba(14, 167, 233, 0.18);
 }
-:is(.dark-bg, .sss-notif--dark) .sss-btn--ghost {
+:is(.dark-bg, .sss-notif--dark, [data-bs-theme="dark"]) .sss-btn--ghost {
   --sss-btn-bg-hover: rgba(255, 255, 255, 0.08);
   --sss-btn-bg-active: rgba(255, 255, 255, 0.12);
 }
 /* On dark surfaces the raised variants use black shadows and a faint light edge */
-:is(.dark-bg, .sss-notif--dark) :is(.sss-btn--secondary, .sss-btn--outline) {
+:is(.dark-bg, .sss-notif--dark, [data-bs-theme="dark"]) :is(.sss-btn--secondary, .sss-btn--outline) {
   --sss-btn-shadow:
     inset 0 1px 0 rgba(255, 255, 255, 0.06),
     inset 0 -1px 0 rgba(0, 0, 0, 0.2),
@@ -5358,7 +5358,7 @@ textarea::-webkit-scrollbar-thumb:hover {
     0 0 0 rgba(0, 0, 0, 0),
     0 1px 1px -1px rgba(0, 0, 0, 0.3);
 }
-:is(.dark-bg, .sss-notif--dark) .sss-btn--ghost {
+:is(.dark-bg, .sss-notif--dark, [data-bs-theme="dark"]) .sss-btn--ghost {
   --sss-btn-shadow:
     inset 0 1px 0 rgba(255, 255, 255, 0.04),
     inset 0 -1px 0 rgba(0, 0, 0, 0.15),
@@ -5378,33 +5378,231 @@ textarea::-webkit-scrollbar-thumb:hover {
     0 0 0 rgba(0, 0, 0, 0),
     0 0 0 rgba(0, 0, 0, 0);
 }
-:is(.dark-bg, .sss-notif--dark) .sss-btn--soft {
+:is(.dark-bg, .sss-notif--dark, [data-bs-theme="dark"]) .sss-btn--soft {
   --sss-btn-bg: rgba(14, 167, 233, 0.12);
   --sss-btn-fg: var(--primary-color-300);
   --sss-btn-bg-hover: rgba(14, 167, 233, 0.2);
   --sss-btn-bg-active: rgba(14, 167, 233, 0.26);
 }
-:is(.dark-bg, .sss-notif--dark) .sss-btn--link {
+:is(.dark-bg, .sss-notif--dark, [data-bs-theme="dark"]) .sss-btn--link {
   --sss-btn-fg: var(--primary-color-300);
   --sss-btn-fg-hover: var(--primary-color-200);
 }
-:is(.dark-bg, .sss-notif--dark) .sss-btn--danger:is(.sss-btn--secondary, .sss-btn--outline, .sss-btn--soft, .sss-btn--ghost, .sss-btn--link) {
+:is(.dark-bg, .sss-notif--dark, [data-bs-theme="dark"]) .sss-btn--danger:is(.sss-btn--secondary, .sss-btn--outline, .sss-btn--soft, .sss-btn--ghost, .sss-btn--link) {
   --sss-btn-fg: var(--red-300);
   --sss-btn-fg-hover: var(--red-300);
   --sss-btn-bg-hover: rgba(240, 68, 56, 0.14);
   --sss-btn-bg-active: rgba(240, 68, 56, 0.2);
 }
-:is(.dark-bg, .sss-notif--dark) .sss-btn--outline.sss-btn--danger {
+:is(.dark-bg, .sss-notif--dark, [data-bs-theme="dark"]) .sss-btn--outline.sss-btn--danger {
   --sss-btn-border: rgba(255, 87, 87, 0.45);
   --sss-btn-border-bottom: rgba(255, 87, 87, 0.6);
   --sss-btn-border-hover: rgba(255, 87, 87, 0.65);
   --sss-btn-border-bottom-hover: var(--red-400);
   --sss-btn-bg: rgba(240, 68, 56, 0.06);
 }
-:is(.dark-bg, .sss-notif--dark) .sss-btn--soft.sss-btn--danger {
+:is(.dark-bg, .sss-notif--dark, [data-bs-theme="dark"]) .sss-btn--soft.sss-btn--danger {
   --sss-btn-bg: rgba(240, 68, 56, 0.14);
 }
 .course-card--disabled {
   cursor: not-allowed;
   opacity: 0.6;
+}
+
+/* ==========================================================================
+   Dark theme
+
+   ThemeSync puts data-bs-theme="dark" on <html> when dark mode is on, which
+   switches Bootstrap to its dark colours and the tokens below. Text uses four
+   steps: primary for names and values, secondary for body text, tertiary for
+   labels, muted for hints. Surfaces get lighter as they rise: page, cards,
+   then drawers, dialogs and menus.
+   ========================================================================== */
+[data-bs-theme="dark"] {
+  color-scheme: dark;
+
+  --text-primary: #fafafa;
+  --text-secondary: #d4d4d8;
+  --text-tertiary: #a1a1aa;
+  --text-muted: #71717a;
+
+  --surface-page: #09090b;
+  --surface-card: #111113;
+  --surface-raised: #18181b;
+  --surface-hover: #27272a;
+  --line: #27272a;
+  --line-soft: #1f1f23;
+
+  --bs-body-bg: var(--surface-page);
+  --bs-body-color: var(--text-secondary);
+  --bs-emphasis-color: var(--text-primary);
+  --bs-secondary-color: var(--text-tertiary);
+  --bs-tertiary-color: var(--text-muted);
+  --bs-heading-color: var(--text-primary);
+  --bs-border-color: var(--line);
+  --bs-border-color-translucent: var(--line);
+  --bs-secondary-bg: var(--surface-raised);
+  --bs-tertiary-bg: var(--surface-card);
+
+  /* App shell (pageHeader.css) */
+  --app-line: var(--line);
+  --app-head-bg: var(--surface-page);
+}
+
+/* Page background and text, including the layout's own dark classes. */
+[data-bs-theme="dark"] body,
+[data-bs-theme="dark"] .dark-bg-light {
+  background-color: var(--surface-page);
+}
+[data-bs-theme="dark"] .app-content.text-white {
+  color: var(--text-secondary) !important;
+}
+
+/* Text hierarchy: emphasis is primary; the light theme's greys map onto the
+   four steps. Badge and brand colours keep their own utilities. */
+[data-bs-theme="dark"] :where(h1, h2, h3, h4, h5, h6, .fw-semibold, .fw-bold) {
+  color: var(--text-primary);
+}
+[data-bs-theme="dark"] :is(.text-iron-950, .text-iron-900, .text-iron-800, .text-dark, .text-black) {
+  color: var(--text-primary) !important;
+}
+[data-bs-theme="dark"] :is(.text-iron-700, .text-iron-600) {
+  color: var(--text-secondary);
+}
+[data-bs-theme="dark"] .text-iron-500,
+[data-bs-theme="dark"] .gainsboro-color {
+  color: var(--text-tertiary);
+}
+[data-bs-theme="dark"] :is(.text-iron-400, .text-muted, .dark-mode-text) {
+  color: var(--text-muted) !important;
+}
+
+/* Surfaces */
+[data-bs-theme="dark"] :is(.bg-white, .white-bg) {
+  background-color: var(--surface-raised) !important;
+}
+[data-bs-theme="dark"] :is(.bg-iron-50, .bg-iron-100) {
+  background-color: var(--surface-hover) !important;
+}
+[data-bs-theme="dark"] .border-bottom,
+[data-bs-theme="dark"] .border-top,
+[data-bs-theme="dark"] .border {
+  border-color: var(--line) !important;
+}
+[data-bs-theme="dark"] .drawer-panel {
+  color: var(--text-secondary);
+  border-color: var(--line);
+}
+[data-bs-theme="dark"] .drawer-panel .drawer-content,
+[data-bs-theme="dark"] .drawer-panel .drawer-footer {
+  scrollbar-color: var(--surface-hover) transparent;
+}
+[data-bs-theme="dark"] .custom-modal-content.dark-bg {
+  background-color: var(--surface-raised);
+  color: var(--text-secondary);
+}
+
+/* Table filters (tableFilters.css) */
+[data-bs-theme="dark"] :is(.tf-toolbar, .tf-pop, .tf-panel) {
+  --tf-ink: var(--text-primary);
+  --tf-ink-2: var(--text-secondary);
+  --tf-ink-3: var(--text-tertiary);
+  --tf-line: var(--line);
+  --tf-line-soft: var(--line-soft);
+  --tf-bg: var(--surface-raised);
+  --tf-subtle: var(--surface-card);
+  --tf-hover: var(--surface-hover);
+  --tf-accent-ink: var(--primary-color-300);
+  --tf-accent-weak: rgba(14, 167, 233, 0.12);
+  --tf-accent-line: rgba(56, 191, 248, 0.4);
+}
+[data-bs-theme="dark"] .tf-chip.bg-white {
+  background-color: transparent !important;
+}
+
+/* Search input (SearchInput.jsx) */
+[data-bs-theme="dark"] .search-input {
+  --search-bg: var(--surface-card);
+  --search-placeholder: var(--text-muted);
+  --search-icon: var(--text-muted);
+  --search-shortcut-bg: var(--surface-hover);
+  --search-shortcut-text: var(--text-tertiary);
+  --search-clear-hover-bg: var(--surface-hover);
+}
+
+/* Row and bulk action menus */
+[data-bs-theme="dark"] .dropdown-item-table {
+  color: var(--text-secondary);
+}
+[data-bs-theme="dark"] .dropdown-item-table:hover {
+  background-color: rgba(14, 167, 233, 0.12);
+  color: var(--primary-color-300);
+}
+
+/* Status badges: tinted fills instead of the light theme's pastels. */
+[data-bs-theme="dark"] .status-badge[data-variant="success"] {
+  background-color: rgba(34, 197, 94, 0.12) !important;
+  color: #4ade80 !important;
+}
+[data-bs-theme="dark"] .status-badge[data-variant="primary"] {
+  background-color: rgba(14, 167, 233, 0.14) !important;
+  color: var(--primary-color-300) !important;
+}
+[data-bs-theme="dark"] .status-badge[data-variant="warning"] {
+  background-color: rgba(234, 129, 37, 0.14) !important;
+  color: var(--old-lace-300) !important;
+}
+[data-bs-theme="dark"] .status-badge[data-variant="danger"] {
+  background-color: rgba(255, 35, 35, 0.14) !important;
+  color: var(--red-300) !important;
+}
+[data-bs-theme="dark"] .status-badge[data-variant="neutral"] {
+  background-color: var(--surface-hover) !important;
+  color: var(--text-secondary) !important;
+}
+
+/* Initials avatars and the page icon tile */
+[data-bs-theme="dark"] .teacher-card__avatar {
+  background: var(--surface-hover);
+  color: var(--text-secondary);
+}
+[data-bs-theme="dark"] .page-head .dark-mode-active {
+  background-color: rgba(14, 167, 233, 0.14);
+  color: var(--primary-color-300);
+}
+[data-bs-theme="dark"] .profile-avatar.bg-primary-100 {
+  background-color: rgba(14, 167, 233, 0.14) !important;
+  color: var(--primary-color-300) !important;
+}
+[data-bs-theme="dark"] .ag-header-cell {
+  background-color: transparent;
+}
+[data-bs-theme="dark"] .dark-bg-light {
+  --app-line: var(--line);
+  --app-head-bg: var(--surface-page);
+}
+
+/* Choice tiles and brand-tinted panels (creation drawers) */
+[data-bs-theme="dark"] .semester-choice {
+  background-color: transparent;
+  border-color: var(--line) !important;
+  color: var(--text-secondary);
+}
+[data-bs-theme="dark"] .semester-choice--selected {
+  background-color: rgba(14, 167, 233, 0.12);
+  border-color: var(--primary-color-500) !important;
+  color: var(--text-primary);
+}
+[data-bs-theme="dark"] .semester-choice--taken {
+  background-color: var(--surface-card);
+  color: var(--text-muted);
+}
+[data-bs-theme="dark"] .suggestion-chip:hover {
+  background-color: rgba(14, 167, 233, 0.2) !important;
+}
+[data-bs-theme="dark"] :is(.bg-primary-50, .primary-background-50) {
+  background-color: rgba(14, 167, 233, 0.08) !important;
+}
+[data-bs-theme="dark"] :is(.bg-primary-100, .primary-background-100) {
+  background-color: rgba(14, 167, 233, 0.14) !important;
 }

@@ -7,6 +7,13 @@ export const STUDENT_COLUMNS = [
     aliases: ["email_address", "mail", "e-mail"],
   },
   {
+    program_name: "matricule",
+    type: "standard_field",
+    label: "Matricule",
+    required: false,
+    aliases: ["matric", "matric_no", "matricule_number", "registration_number", "reg_no", "student_id"],
+  },
+  {
     program_name: "full_names",
     type: "standard_field",
     label: "Full Names",
@@ -86,7 +93,7 @@ export const STUDENT_COLUMNS = [
      program_name:"student_source",
      type: "standard_field",
      label: "Student Source",
-     required: true,
+     required: false,
      aliases: ["source", "student_source", "stud_source"]
   },
   {
