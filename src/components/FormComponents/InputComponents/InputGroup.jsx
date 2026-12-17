@@ -13,6 +13,7 @@ export const InputGroup = forwardRef(
       type = "number",
       InputGroupText,
       optional = false,
+      className = "",
     },
     ref,
   ) => {
@@ -107,7 +108,7 @@ export const InputGroup = forwardRef(
       .join(" ");
 
     return (
-      <div className="input-container">
+      <div className={`input-container ${className}`.trim()}>
         <div className="input-group position-relative z-0 has-validation">
           <input
             type={type}
