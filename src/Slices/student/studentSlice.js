@@ -73,6 +73,11 @@ const initialState = {
           error: null,
           automatched: false,
         },
+        matricule: {
+          value: "",
+          error: null,
+          automatched: false,
+        },
         dob: {
           value: "",
           error: null,
