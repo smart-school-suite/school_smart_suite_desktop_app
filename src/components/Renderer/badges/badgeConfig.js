@@ -133,6 +133,7 @@ export const STATUS_BADGE_CONFIG = Object.freeze({
   [APP_STATUS.READY]: { variant: SUCCESS },
 
   [APP_STATUS.PAID]: { variant: SUCCESS },
+  [APP_STATUS.PARTIALLY_PAID]: { variant: PRIMARY },
   [APP_STATUS.UNPAID]: { variant: WARNING },
   [APP_STATUS.NOT_PAID]: { variant: WARNING },
   [APP_STATUS.OWING]: { variant: WARNING },
