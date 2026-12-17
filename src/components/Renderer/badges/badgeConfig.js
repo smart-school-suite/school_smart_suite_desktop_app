@@ -122,8 +122,9 @@ export const STATUS_BADGE_CONFIG = Object.freeze({
   [APP_STATUS.NOT_ADDED]: { variant: WARNING },
   [APP_STATUS.ACCESSED]: { variant: SUCCESS },
   [APP_STATUS.NOT_ACCESSED]: { variant: WARNING },
-  [APP_STATUS.USED]: { variant: NEUTRAL },
-  [APP_STATUS.UNUSED]: { variant: SUCCESS },
+  // Activation codes: used = redeemed (locked), unused = still available (open).
+  [APP_STATUS.USED]: { variant: NEUTRAL, icon: "solar:lock-keyhole-minimalistic-bold" },
+  [APP_STATUS.UNUSED]: { variant: SUCCESS, icon: "solar:lock-keyhole-unlocked-bold" },
   [APP_STATUS.SELECTED]: { variant: PRIMARY },
   [APP_STATUS.INCOMPLETE]: { variant: NEUTRAL },
   [APP_STATUS.INVALID]: { variant: DANGER },
