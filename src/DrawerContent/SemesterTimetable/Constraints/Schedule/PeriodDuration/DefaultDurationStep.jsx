@@ -69,7 +69,7 @@ function DefaultDurationStep({ nextStep, previousStep }) {
       {pD && (
         <Section
           label="Daily impact"
-          hint="Estimated from your operating hours and default break."
+          hint="Estimated from your operating hours and breaks, if any."
         >
           <Stats
             items={[

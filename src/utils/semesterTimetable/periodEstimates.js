@@ -12,7 +12,7 @@ export const resolveOperatingWindow = (operationalPeriod, day) => {
 
 /** Break minutes for a day, honouring no-break and custom-break days. */
 export const resolveBreakMinutes = (breakPeriod, day) => {
-  if (breakPeriod.no_break_exceptions.includes(day)) return 0;
+  if (breakPeriod.mode === "none" || breakPeriod.no_break_exceptions.includes(day)) return 0;
   const custom = breakPeriod.day_exceptions.find((item) => item.day === day);
   const source = custom ?? breakPeriod;
   return minutesBetween(source.start_time?.value, source.end_time?.value) ?? 0;

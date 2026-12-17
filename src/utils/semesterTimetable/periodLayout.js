@@ -56,7 +56,7 @@ export function layoutDay(open, close, duration, breaks = []) {
  * plus the additional breaks that apply that day. A day without a break has none.
  */
 export function breaksForDay(breakPeriod, day) {
-  if (!breakPeriod || (breakPeriod.no_break_exceptions ?? []).includes(day)) return [];
+  if (!breakPeriod || breakPeriod.mode === "none" || (breakPeriod.no_break_exceptions ?? []).includes(day)) return [];
 
   const breaks = [];
   const custom = (breakPeriod.day_exceptions ?? []).find((item) => item.day === day);

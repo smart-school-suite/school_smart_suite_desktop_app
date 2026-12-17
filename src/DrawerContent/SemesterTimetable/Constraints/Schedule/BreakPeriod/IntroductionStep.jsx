@@ -1,4 +1,8 @@
+import toast from "react-hot-toast";
+import { useDispatch, useSelector } from "react-redux";
 import {
+  ChoiceCard,
+  Note,
   Outline,
   Panel,
   PointList,
@@ -7,6 +11,9 @@ import {
   WizardFooter,
   WizardStep,
 } from "../../../../../components/SemesterTimetable/ConstraintWizard/WizardPrimitives";
+import ToastSuccess from "../../../../../components/Toast/ToastSuccess";
+import { setBreakPeriodMode } from "../../../../../Slices/SemesterTimetable/semesterTimetableSlice";
+import { BREAK_MODE, breakMode } from "../../../../../utils/semesterTimetable/breakMode";
 
 const WITHOUT_BREAK = [
   { time: "10:00", label: "Chemistry" },
@@ -22,13 +29,68 @@ const WITH_BREAK = [
   { time: "13:00", label: "Physics" },
 ];
 
-function IntroductionStep({ nextStep }) {
+function IntroductionStep({ nextStep, handleClose }) {
+  const dispatch = useDispatch();
+  const breakPeriod = useSelector(
+    (state) => state.semesterTimetable.hard_constraints.break_period,
+  );
+  const mode = breakMode(breakPeriod);
+
+  const useBreaks = () => {
+    dispatch(setBreakPeriodMode(BREAK_MODE.BREAKS));
+    nextStep();
+  };
+
+  const skipBreaks = () => {
+    dispatch(setBreakPeriodMode(BREAK_MODE.NONE));
+    handleClose?.();
+    toast.custom(
+      <ToastSuccess
+        title={"No Break Periods"}
+        description={"Classes will be scheduled back to back through the school day."}
+      />,
+    );
+  };
+
   return (
     <WizardStep
-      title="Protect time for a break"
-      description="A break period is a block of the school day where no class can be placed, giving students and staff time to rest."
-      footer={<WizardFooter onNext={nextStep} nextLabel="Get started" />}
+      title="Does your school have break periods?"
+      description="Break periods are optional. A break is a block of the school day where no class can be placed; without one, classes follow each other back to back."
+      footer={
+        <WizardFooter
+          nextDisabled
+          hint={
+            mode === BREAK_MODE.NONE
+              ? "Currently: no break periods."
+              : mode === BREAK_MODE.BREAKS
+                ? "Currently: the school has breaks."
+                : "Choose an option above to continue."
+          }
+        />
+      }
     >
+      <Section label="Choose one">
+        <div className="cw-choices">
+          <ChoiceCard
+            icon="lucide:coffee"
+            title="Yes, we have breaks"
+            text="Set a default break, days without one and any further breaks such as lunch."
+            onClick={useBreaks}
+            emphasis={mode === BREAK_MODE.BREAKS}
+          />
+          <ChoiceCard
+            icon="lucide:arrow-right-to-line"
+            title="No break periods"
+            text="Classes follow each other through the day. You can add breaks later."
+            onClick={skipBreaks}
+            emphasis={mode === BREAK_MODE.NONE}
+          />
+        </div>
+        {mode === BREAK_MODE.BREAKS && (
+          <Note>Choosing "No break periods" removes the breaks you have set.</Note>
+        )}
+      </Section>
+
       <Section label="How it works">
         <Panel>
           <PointList
@@ -49,7 +111,7 @@ function IntroductionStep({ nextStep }) {
         </div>
       </Section>
 
-      <Section label="What you will set up">
+      <Section label="If you have breaks, you will set up">
         <Outline
           items={[
             {

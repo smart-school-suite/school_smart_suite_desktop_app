@@ -3,12 +3,14 @@ import { useSelector } from "react-redux";
 import TimetableGridWrapper from "../../components/SemesterTimetable/SemesterTimetableGrid";
 import ConstraintVersionWrapper from "../../components/SemesterTimetable/SemesterTimetableVersion";
 import { useSyncSelectedTimetableVersion } from "../../hooks/semesterTimetable/useSyncSelectedTimetableVersion";
+import { useVersionConstraintSync } from "../../hooks/semesterTimetable/useVersionConstraints";
 import { useTimetableGenerationEvents } from "../../hooks/semesterTimetable/useTimetableGenerationEvents";
 function SemesterTimetable() {
   const selectedVersionId = useSelector(
     (state) => state.semesterTimetable.timetableVersion?.id ?? null,
   );
   useSyncSelectedTimetableVersion();
+  useVersionConstraintSync();
   const generationProgress = useTimetableGenerationEvents(selectedVersionId);
   return (
     <>

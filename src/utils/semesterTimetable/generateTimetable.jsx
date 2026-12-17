@@ -1,5 +1,7 @@
 import toast from "react-hot-toast";
 import ToastWarning from "../../components/Toast/ToastWarning";
+import { breaksIncomplete, usesBreaks } from "./breakMode";
+import { constraintSnapshot } from "./constraintConfig";
 import { buildRequestPayload, REQUEST_CONSTRAINTS } from "./requestedSlots";
 export function handleGenerateTimetable(
   hardConstraints,
@@ -38,12 +40,14 @@ export function handleGenerateTimetable(
     );
     return;
   }
-  if (!breakPeriod.start_time.value || !breakPeriod.end_time.value) {
+  // Breaks are optional; only a break the school started but didn't finish
+  // stops generation.
+  if (breaksIncomplete(breakPeriod)) {
     toast.custom(
       <ToastWarning
-        title={"Break Period Incomplete"}
+        title={"Break Period Not Finished"}
         description={
-          "Please ensure that both the start and end times for the break period are set before generating the timetable."
+          "Set the default break's start and end time, or choose \"No break periods\" in the break period settings."
         }
       />,
     );
@@ -104,6 +108,42 @@ export const buildDailyClassLimits = (limits) => {
   };
 };
 
+/** The default break, its day exceptions and any further breaks. */
+const buildBreaks = (breakPeriod) => {
+  const dayExceptions = breakPeriod.day_exceptions.filter(
+    (exception) => exception.start_time.value && exception.end_time.value,
+  );
+  const additional = (breakPeriod.additional_breaks ?? []).filter(
+    (item) => item.start_time && item.end_time,
+  );
+  return {
+    break_period: {
+      start_time: breakPeriod.start_time.value,
+      end_time: breakPeriod.end_time.value,
+      ...(dayExceptions.length > 0 && {
+        day_exceptions: dayExceptions.map((exception) => ({
+          day: exception.day,
+          start_time: exception.start_time.value,
+          end_time: exception.end_time.value,
+        })),
+      }),
+      ...(breakPeriod.no_break_exceptions.length > 0 && {
+        // Stored as day names, which is what the API validates.
+        no_break_exceptions: breakPeriod.no_break_exceptions,
+      }),
+    },
+    // More breaks the same day; periods are laid out around every break.
+    ...(additional.length > 0 && {
+      additional_breaks: additional.map((item, index) => ({
+        name: item.name?.trim() || `Break ${index + 2}`,
+        start_time: item.start_time,
+        end_time: item.end_time,
+        ...(item.days?.length && { days: item.days }),
+      })),
+    }),
+  };
+};
+
 const buildRequestBody = (
   hardConstraints,
   schoolSemester,
@@ -112,36 +152,8 @@ const buildRequestBody = (
 ) => ({
   school_semester_id: schoolSemester.id,
   version_id: timetableVersion?.id || null,
-  break_period: {
-    start_time: hardConstraints.break_period.start_time.value,
-    end_time: hardConstraints.break_period.end_time.value,
-    ...(hardConstraints.break_period.day_exceptions.filter(
-      (exception) => exception.start_time.value && exception.end_time.value,
-    ).length > 0 && {
-      day_exceptions: hardConstraints.break_period.day_exceptions.map(
-        (exception) => ({
-          day: exception.day,
-          start_time: exception.start_time.value,
-          end_time: exception.end_time.value,
-        }),
-      ),
-    }),
-    ...(hardConstraints.break_period.no_break_exceptions.length > 0 && {
-      // Stored as day names, which is what the API validates.
-      no_break_exceptions: hardConstraints.break_period.no_break_exceptions,
-    }),
-  },
-  // More breaks the same day; periods are laid out around every break.
-  ...((hardConstraints.break_period.additional_breaks ?? []).some((item) => item.start_time && item.end_time) && {
-    additional_breaks: hardConstraints.break_period.additional_breaks
-      .filter((item) => item.start_time && item.end_time)
-      .map((item, index) => ({
-        name: item.name?.trim() || `Break ${index + 2}`,
-        start_time: item.start_time,
-        end_time: item.end_time,
-        ...(item.days?.length && { days: item.days }),
-      })),
-  }),
+  // Without breaks nothing is sent: the generator fills the day back to back.
+  ...(usesBreaks(hardConstraints.break_period) && buildBreaks(hardConstraints.break_period)),
   operational_period: {
     start_time: hardConstraints.operational_period.start_time.value,
     end_time: hardConstraints.operational_period.end_time.value,
@@ -177,6 +189,8 @@ const buildRequestBody = (
     }),
   },
   ...buildSoftConstraints(softConstraints),
+  // Saved on the version as the settings this timetable is generated with.
+  constraint_snapshot: constraintSnapshot(hardConstraints, softConstraints),
 });
 
 export function checkConfiguration(hardConstraints) {
@@ -192,8 +206,5 @@ export function checkConfiguration(hardConstraints) {
   if (!periodDuration.duration_minutes) {
     return false;
   }
-  if (!breakPeriod.start_time.value || !breakPeriod.end_time.value) {
-    return false;
-  }
-  return true;
+  return !breaksIncomplete(breakPeriod);
 }
