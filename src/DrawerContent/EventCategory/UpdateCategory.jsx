@@ -1,21 +1,21 @@
 import { useState } from "react";
+import Button from "../../components/Buttons/Button";
+import HorizontalDashedLine from "../../components/DashedLine/HorizonetalDashedLine";
+import FormErrorBanner from "../../components/errors/FormErrorBanner";
 import {
   TextInput,
 } from "../../components/FormComponents/InputComponents";
-import {
-  nameSchema,
-  textareaSchema,
-} from "../../utils/validation";
+import { RichTextEditor } from "../../components/FormComponents/RichTextEditor/RichTextEditor";
+import { useUpdateEventCategory } from "../../hooks/eventCategory/useUpdateEventCategory";
+import { useFormError } from "../../hooks/form/useFormError";
 import {
   hasNonEmptyValue,
   optionalValidateObject,
 } from "../../utils/functions";
-import { useUpdateEventCategory } from "../../hooks/eventCategory/useUpdateEventCategory";
-import HorizontalDashedLine from "../../components/DashedLine/HorizonetalDashedLine";
-import FormErrorBanner from "../../components/errors/FormErrorBanner";
-import { useFormError } from "../../hooks/form/useFormError";
-import { RichTextEditor } from "../../components/FormComponents/RichTextEditor/RichTextEditor";
-import Button from "../../components/Buttons/Button";
+import {
+  textareaSchema,
+  titleSchema
+} from "../../utils/validation";
 function UpdateCategory({ drawerData, handleClose }) {
   const { id: categoryId, name, description } = drawerData;
   const { mutate: updateEventCategory, isPending } =
@@ -48,7 +48,7 @@ function UpdateCategory({ drawerData, handleClose }) {
   };
   return (
     <>
-      <div className="drawer-content px-2 pt-3">
+      <div className="drawer-content ps-2 pt-3">
         <FormErrorBanner
           ref={errorBannerRef}
           error={formError}
@@ -67,7 +67,7 @@ function UpdateCategory({ drawerData, handleClose }) {
               onValidationChange={(value) =>
                 handleStateChange("name", value, setIsValid)
               }
-              validationSchema={nameSchema({
+              validationSchema={titleSchema({
                 min: 3,
                 max: 150,
                 required: false,

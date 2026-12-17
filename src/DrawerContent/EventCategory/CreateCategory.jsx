@@ -1,19 +1,18 @@
-import { useCreateEventCategory } from "../../hooks/eventCategory/useCreateEventCategory";
-import { useState } from "react";
-import { useRef } from "react";
+import { useRef, useState } from "react";
+import Button from "../../components/Buttons/Button";
+import HorizontalDashedLine from "../../components/DashedLine/HorizonetalDashedLine";
+import FormErrorBanner from "../../components/errors/FormErrorBanner";
 import {
   TextInput,
 } from "../../components/FormComponents/InputComponents";
-import {
-  nameSchema,
-  textareaSchema,
-} from "../../utils/validation";
-import { allFieldsValid } from "../../utils/functions";
-import HorizontalDashedLine from "../../components/DashedLine/HorizonetalDashedLine";
-import FormErrorBanner from "../../components/errors/FormErrorBanner";
-import { useFormError } from "../../hooks/form/useFormError";
 import { RichTextEditor } from "../../components/FormComponents/RichTextEditor/RichTextEditor";
-import Button from "../../components/Buttons/Button";
+import { useCreateEventCategory } from "../../hooks/eventCategory/useCreateEventCategory";
+import { useFormError } from "../../hooks/form/useFormError";
+import { allFieldsValid } from "../../utils/functions";
+import {
+  textareaSchema,
+  titleSchema
+} from "../../utils/validation";
 function CreateCategory({ handleClose }) {
   const { mutate: createCategory, isPending } =
     useCreateEventCategory(handleClose);
@@ -58,7 +57,7 @@ function CreateCategory({ handleClose }) {
   };
   return (
     <>
-      <div className="drawer-content px-2 pt-3">
+      <div className="drawer-content ps-2 pt-3">
         <FormErrorBanner
           ref={errorBannerRef}
           error={formError}
@@ -77,7 +76,7 @@ function CreateCategory({ handleClose }) {
               onValidationChange={(value) =>
                 handleStateChange("name", value, setIsValid)
               }
-              validationSchema={nameSchema({
+              validationSchema={titleSchema({
                 min: 3,
                 max: 150,
                 required: true,

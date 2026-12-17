@@ -1,19 +1,19 @@
-import { useMemo, useState, useRef } from "react";
 import { format, isValid as isValidDate, parseISO } from "date-fns";
-import { usePayAdditionalFee } from "../../hooks/additionalFee/usePayAdditionalFee";
-import { InputGroup } from "../../components/FormComponents/InputComponents";
-import { numberSchema } from "../../utils/validation";
+import { useMemo, useRef, useState } from "react";
 import { useSelector } from "react-redux";
-import CustomDropdown from "../../components/Dropdowns/Dropdowns";
-import { paymentMethods } from "../../data/data";
-import { allFieldsValid, formatNumber } from "../../utils/functions";
-import HorizontalDashedLine from "../../components/DashedLine/HorizonetalDashedLine";
-import FormErrorBanner from "../../components/errors/FormErrorBanner";
-import { useFormError } from "../../hooks/form/useFormError";
 import Button from "../../components/Buttons/Button";
+import HorizontalDashedLine from "../../components/DashedLine/HorizonetalDashedLine";
+import CustomDropdown from "../../components/Dropdowns/Dropdowns";
+import FormErrorBanner from "../../components/errors/FormErrorBanner";
+import { InputGroup } from "../../components/FormComponents/InputComponents";
 import ProfileAvatar, { getInitials } from "../../components/Profile/ProfileAvatar";
 import { Badge } from "../../components/Renderer/badges";
+import { paymentMethods } from "../../data/data";
+import { usePayAdditionalFee } from "../../hooks/additionalFee/usePayAdditionalFee";
+import { useFormError } from "../../hooks/form/useFormError";
 import { assetUrl } from "../../utils/assets";
+import { allFieldsValid, formatNumber } from "../../utils/functions";
+import { numberSchema } from "../../utils/validation";
 
 const LAST_METHOD_KEY = "sss:additional-fee:last-payment-method";
 const FALLBACK_METHODS = ["cash", "bank_transfer"];
@@ -160,7 +160,7 @@ function PayAdditionalFee({ handleClose, drawerData }) {
   };
   return (
     <>
-      <div className="drawer-content px-2 pt-2">
+      <div className="drawer-content ps-2 pt-2">
         <FormErrorBanner
           ref={errorBannerRef}
           error={formError}
