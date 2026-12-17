@@ -28,7 +28,7 @@ import PayAdditionalFee from "../../DrawerContent/AdditionalFee/PayAdditionalFee
 import UpdateAdditionalFee from "../../DrawerContent/AdditionalFee/UpdateAdditionalFee";
 import { useGetAdditionalFees } from "../../hooks/additionalFee/useGetAdditionalFees";
 import { CreateIcon, DeleteIcon, UpdateIcon } from "../../icons/ActionIcons";
-import AdditionalFeeDetail from "../../ModalContent/AdditionalFees/AdditionalFeesDetails";
+import { AdditionalFeeDetails } from "../../DrawerContent/Finance/FeeDetails";
 import BulkDeleteAdditionalFee from "../../ModalContent/AdditionalFees/BulkDeleteAdditionalFee";
 import DeleteAdditionalFees from "../../ModalContent/AdditionalFees/DeleteAdditionalFees";
 import { additionalFeeColDefs } from "../../utils/table/colDefs/finance/additionalFeeColDefs";
@@ -228,7 +228,11 @@ function ActionComponent(props) {
           className={
             "remove-button-styles w-100 dropdown-item-table p-0 rounded-2 pointer-cursor"
           }
-          onClick={() => handleShowModal(AdditionalFeeDetail, "md")}
+          onClick={() => handleShowDrawer(AdditionalFeeDetails, {
+              title: "Fee Details",
+              closeOnOutsideClick: true,
+              showHeader: true,
+            })}
         >
           <div>
             <div className="px-2 d-flex flex-row align-items-center w-100 font-size-sm  justify-content-between">
