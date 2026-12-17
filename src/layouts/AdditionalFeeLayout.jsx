@@ -3,16 +3,23 @@ import { MoneyIcon } from "../icons/Icons";
 import { useSelector } from "react-redux";
 import { motion } from "framer-motion";
 import JobPopOver from "../components/Popover/JobPopover";
-import { ModalButton } from "../components/DataTableComponents/ActionComponent";
 import { useLocation, useNavigate } from "react-router-dom";
 import DrawerTrigger from "../components/drawer/DrawerTrigger";
 import CreateAdditionalFeeCategory from "../DrawerContent/AdditionalFeeCategory/CreateAdditionalFeeCategory";
 import Button from "../components/Buttons/Button";
+import { useMemo } from "react";
+import { ADDITIONAL_FEE_IMPORT_TRIGGER_MAP } from "../utils/maps/additionalFee/additionalFeeImportMap";
 const CATEGORY_PATH = "/additional-fee/category";
 function AdditionalFeeLayout() {
   const darkMode = useSelector((state) => state.theme.darkMode);
   const navigate = useNavigate();
   const location = useLocation();
+  const ImportTrigger = useMemo(
+    () =>
+      (ADDITIONAL_FEE_IMPORT_TRIGGER_MAP[location.pathname] ??
+        ADDITIONAL_FEE_IMPORT_TRIGGER_MAP["/additional-fees"]).component,
+    [location.pathname],
+  );
   const sideBarData = [
     {
       title: "Fee Payment",
@@ -55,12 +62,7 @@ function AdditionalFeeLayout() {
             </div>
             <div className="d-flex flex-row align-items-center gap-2">
               <JobPopOver category={"Additional Fee"} />
-              <ModalButton
-              >
-                <Button variant="secondary" iconRight="tabler:arrow-down">
-                  Import
-                </Button>
-              </ModalButton>
+              <ImportTrigger />
               {location.pathname === CATEGORY_PATH && (
                 <DrawerTrigger
                   title="Create Additional Fee Category"

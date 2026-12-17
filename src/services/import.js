@@ -57,3 +57,12 @@ export const importParent = (payload) => uploadImport("parent/import", payload);
 
 export const importStudentBatch = (payload) =>
   uploadImport("student-batch/import", payload);
+
+export const importAdditionalFeeCategory = (payload) =>
+  uploadImport("additional-fee-category/import", payload);
+
+export const importAdditionalFee = (payload) =>
+  uploadImport("additional-fees/import", payload);
+
+export const importAdditionalFeePayment = (payload) =>
+  uploadImport("additional-fees/import-payments", payload);
