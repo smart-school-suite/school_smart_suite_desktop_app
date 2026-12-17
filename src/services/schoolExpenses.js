@@ -11,8 +11,9 @@ export const getExpenses = async () => {
   return response.data;
 };
 
-export const bulkDeleteSchoolExpenses = async (expenseIds) => {
-  const response = await axiosInstance.post("school-expenses/bulk-delete", { ids: expenseIds });
+// payload: { expenseIds: [{ expense_id }] }
+export const bulkDeleteSchoolExpenses = async (payload) => {
+  const response = await axiosInstance.post("school-expenses/bulk-delete", payload);
   return response.data;
 };
 

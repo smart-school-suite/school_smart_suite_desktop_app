@@ -27,7 +27,6 @@ import SchoolExpenseDetails from "../../DrawerContent/SchoolExpenses/SchoolExpen
 import UpdateSchoolExpense from "../../DrawerContent/SchoolExpenses/UpdateSchoolExpense";
 import { useGetExpenses } from "../../hooks/schoolExpenses/useGetSchoolExpenses";
 import { DeleteIcon, UpdateIcon } from "../../icons/ActionIcons";
-import BulkDeleteAdditionalFee from "../../ModalContent/AdditionalFees/BulkDeleteAdditionalFee";
 import BulkDeleteExpense from "../../ModalContent/SchoolExpenses/BulkDeleteExpense";
 import BulkUpdateExpense from "../../ModalContent/SchoolExpenses/BulkUpdateExpense";
 import DeleteExpense from "../../ModalContent/SchoolExpenses/DeleteExpense";
@@ -355,7 +354,7 @@ function DropdownItems({ selectedExpenses, resetAll, onModalStateChange }) {
       <HorizontalLine />
       <DropDownMenuItem
         className="remove-button-styles w-100 border-none transparent-bg p-0 rounded-2 pointer-cursor"
-        onClick={() => handleShowModal(BulkDeleteAdditionalFee, "md")}
+        onClick={() => handleShowModal(BulkDeleteExpense, "md")}
       >
         <div className="py-2 px-1  rounded-1 d-flex flex-row justify-content-between dropdown-content-item dark-mode-text">
           <span className="font-size-sm">Delete All</span>
