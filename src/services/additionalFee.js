@@ -15,6 +15,15 @@ export const getAdditionalFeeCategory = async () => {
      return response.data;
 }
 
+export const setAdditionalFeeCategoryStatus = async ({ categoryIds, status }) => {
+     const ids = [].concat(categoryIds ?? []).filter(Boolean);
+     const action = status === "active" ? "activate" : "deactivate";
+     const response = ids.length === 1
+          ? await axiosInstance.patch(`additional-fee-category/${ids[0]}/${action}`)
+          : await axiosInstance.post(`additional-fee-category/bulk-${action}`, { categoryIds: ids });
+     return response.data;
+}
+
 export const updateAdditionalFeeCategory = async (categoryId, categoryData) => {
      const response = await axiosInstance.put(`additional-fee-category/${categoryId}`, categoryData);
      return response.data;

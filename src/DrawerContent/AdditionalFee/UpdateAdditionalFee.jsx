@@ -110,7 +110,14 @@ function UpdateAdditionalFee({ handleClose, drawerData }) {
 
   const { data: category, isFetching } = useGetAdditionalFeeCategory();
   const { data: billed } = useGetAdditionalFees();
-  const categories = useMemo(() => category?.data ?? [], [category]);
+  // Fees can only move to active categories; the current one stays listed.
+  const categories = useMemo(
+    () =>
+      (category?.data ?? []).filter(
+        (item) => item.status !== "inactive" || item.title === currentCategory,
+      ),
+    [category, currentCategory],
+  );
 
   const [formData, setFormData] = useState({ amount: "", category: null, due_date: "", reason: "" });
   const [isValid, setIsValid] = useState({ amount: true, due_date: true, reason: true });

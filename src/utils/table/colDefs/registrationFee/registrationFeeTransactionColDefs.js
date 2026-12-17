@@ -6,9 +6,15 @@ import {
 } from "@/utils/table/columns";
 import TextComponent from "../../../../components/DataTableComponents/TextComponent";
 import CurrencyComponent from "../../../../components/DataTableComponents/CurrencyComponent";
+import { AvatarRenderer } from "../../../../components/Renderer/AvatarRenderer";
 
 export function registrationFeeTransactionColDefs({ ActionComponent }) {
   return [
+    textColumn({
+      field: "profile_picture",
+      headerName: "Avatar",
+      cellRenderer: AvatarRenderer,
+    }),
     textColumn({
       field: "transaction_id",
       headerName: "Transaction Id",
@@ -52,7 +58,13 @@ export function registrationFeeTransactionColDefs({ ActionComponent }) {
       cellRenderer: TextComponent,
     }),
     textColumn({
-      field: "level_number",
+      field: "school_year",
+      headerName: "Academic Year",
+      hide: false,
+      cellRenderer: TextComponent,
+    }),
+    textColumn({
+      field: "level",
       headerName: "Level Number",
       hide: true,
       cellRenderer: TextComponent,
