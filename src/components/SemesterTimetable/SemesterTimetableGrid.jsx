@@ -535,8 +535,8 @@ function SemesterDropdown({
   const borderColor = open
     ? "var(--primary-color-400)"
     : hovered
-      ? "var(--iron-300)"
-      : "var(--iron-200)";
+      ? "var(--semester-picker-border-hover)"
+      : "var(--semester-picker-border)";
 
   return (
     <>
@@ -546,7 +546,7 @@ function SemesterDropdown({
           type="button"
           aria-haspopup="listbox"
           aria-expanded={open}
-          className="outline-none w-100 px-2 py-1 bg-white font-size-sm d-flex flex-row align-items-center gap-2 rounded-3 text-start transition-all duration-200"
+          className="semester-picker outline-none w-100 px-2 py-1 bg-white font-size-sm d-flex flex-row align-items-center gap-2 rounded-3 text-start transition-all duration-200"
           style={{
             border: `1px solid ${borderColor}`,
             boxShadow: open
@@ -620,7 +620,7 @@ function SemesterDropdown({
                   minWidth: "unset",
                   width: refs.reference.current?.offsetWidth ?? "auto",
                 }}
-                className="bg-white p-2 rounded-4 border shadow-sm d-flex flex-column gap-2"
+                className="semester-picker__menu bg-white p-2 rounded-4 border shadow-sm d-flex flex-column gap-2"
                 {...getFloatingProps()}
                 initial={{ opacity: 0, y: -6, scale: 0.98 }}
                 animate={{ opacity: 1, y: 0, scale: 1 }}
