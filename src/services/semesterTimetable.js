@@ -33,9 +33,9 @@ export const saveSemesterTimetableVersionConstraints = async ({ versionId, const
   );
   return response.data;
 };
-export const deleteSemesterTimetableVersion = async ($versionId) => {
+export const deleteSemesterTimetableVersion = async (versionId) => {
   const response = await axiosInstance.delete(
-    `semester-timetable/version/delete/${$versionId}`,
+    `semester-timetable/version/${versionId}`,
   );
   return response.data;
 };

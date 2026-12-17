@@ -13,6 +13,7 @@ import {
   setTimetableVersion,
 } from "../../Slices/SemesterTimetable/semesterTimetableSlice";
 import { CONSTRAINT_STATE } from "../../utils/semesterTimetable/constraintConfig";
+import DeleteVersionDialog, { versionDeleteBlocker } from "./DeleteVersionDialog";
 import NewVersionDialog from "./NewVersionDialog";
 import { semesterTimetableConstraintMap } from "../../utils/maps/semesterTimetable/importSemesterTimetableMap";
 import { SCHEDULER_STATUS } from "../../utils/semesterTimetable/schedulerStatus";
@@ -75,6 +76,7 @@ function VersionList({ semesterTimetable }) {
   const list = versions?.data ?? [];
   // The selected version's settings are live in the store; the list lags.
   const settings = useVersionSettingsStatus();
+  const [deleting, setDeleting] = useState(null); // { version, configuredCount }
 
   return (
     <section className="ctl-group ctl-group--versions">
@@ -121,8 +123,9 @@ function VersionList({ semesterTimetable }) {
                   const changed = isSelected
                     ? settings.changedSinceGeneration
                     : version.constraints_changed;
+                  const blocker = versionDeleteBlocker(version);
                   return (
-                    <li key={version.id}>
+                    <li key={version.id} className="ctl-row has-action">
                       <button
                         type="button"
                         className={`ctl-item ${isSelected ? "is-active" : ""}`}
@@ -153,10 +156,28 @@ function VersionList({ semesterTimetable }) {
                               aria-label="Generating"
                             />
                           )}
-                          {version.is_latest && (
-                            <span className="ctl-tag ctl-tag--latest">Latest</span>
+                          {version.is_active ? (
+                            <span
+                              className="ctl-tag ctl-tag--active"
+                              title="The timetable students and teachers see"
+                            >
+                              Active
+                            </span>
+                          ) : (
+                            version.is_latest && (
+                              <span className="ctl-tag ctl-tag--latest">Latest</span>
+                            )
                           )}
                         </span>
+                      </button>
+                      <button
+                        type="button"
+                        className="ctl-remove"
+                        title={blocker ?? `Delete ${version.label}`}
+                        aria-label={`Delete ${version.label}`}
+                        onClick={() => setDeleting({ version, configuredCount })}
+                      >
+                        <Icon icon="lucide:trash-2" width={13} height={13} />
                       </button>
                     </li>
                   );
@@ -166,6 +187,21 @@ function VersionList({ semesterTimetable }) {
           </motion.div>
         )}
       </AnimatePresence>
+
+      <CustomModal
+        show={Boolean(deleting)}
+        handleClose={() => setDeleting(null)}
+        size={MODAL_SIZE.MD}
+        centered
+      >
+        {deleting && (
+          <DeleteVersionDialog
+            version={deleting.version}
+            configuredCount={deleting.configuredCount}
+            handleClose={() => setDeleting(null)}
+          />
+        )}
+      </CustomModal>
     </section>
   );
 }
@@ -472,7 +508,9 @@ function ConstraintNavigator() {
                           return (
                             <li
                               key={constraint.id}
-                              className={`ctl-row ${isSet ? "is-set" : ""}`}
+                              className={`ctl-row ${isSet ? "is-set" : ""} ${
+                                isSet && ready && CONSTRAINT_STATE[constraint.key] ? "has-action" : ""
+                              }`}
                             >
                               <button
                                 type="button"
