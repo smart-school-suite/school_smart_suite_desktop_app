@@ -17,17 +17,17 @@ import { SECTION_HEADING_CLASS, formatMoney } from "../../utils/finance/addition
  * between items, p-2 inside cards.
  */
 
-const formatDate = (value, pattern = "dd MMM yyyy, HH:mm") => {
+export const formatDate = (value, pattern = "dd MMM yyyy, HH:mm") => {
   if (!value) return "—";
   const date = parseISO(String(value));
   return isValidDate(date) ? format(date, pattern) : String(value);
 };
 
-const methodLabel = (value) =>
+export const methodLabel = (value) =>
   paymentMethods.find((method) => method.value === value)?.label ??
   (value ? String(value).replace(/_/g, " ") : "—");
 
-function Row({ label, children, strong = false }) {
+export function Row({ label, children, strong = false }) {
   return (
     <div className="d-flex flex-row align-items-start justify-content-between gap-2 font-size-sm">
       <span className="text-iron-500 flex-shrink-0">{label}</span>
