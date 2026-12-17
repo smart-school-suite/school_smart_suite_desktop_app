@@ -46,7 +46,9 @@ const Table = forwardRef((props, ref) => {
     headerTextColor: "#a1a1aa",
     borderColor: "#27272a",
     rowBorder: { color: "#1f1f23" },
-    rowHoverColor: "#18181b",
+    // The grid paints hover and selection as a layer over the row's cells,
+    // so these must be translucent or they hide the row's content.
+    rowHoverColor: "rgba(255, 255, 255, 0.06)",
     selectedRowBackgroundColor: "rgba(14, 167, 233, 0.12)",
     chromeBackgroundColor: "#09090b",
     oddRowBackgroundColor: "#09090b",
