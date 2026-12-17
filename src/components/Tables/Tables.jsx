@@ -38,10 +38,20 @@ const Table = forwardRef((props, ref) => {
     headerHeight: HEADER_HEIGHT,
     headerFontSize: "0.75rem",
     fontFamily: { googleFont: "Poppins, sans-serif" },
-    backgroundColor: "#111",
-    foregroundColor: "#666",
-    headerBackgroundColor: "#111",
-    headerForegroundColor: "#f5f5f5",
+    // Same tokens as the dark theme in global.css.
+    backgroundColor: "#09090b",
+    foregroundColor: "#d4d4d8",
+    textColor: "#d4d4d8",
+    headerBackgroundColor: "#111113",
+    headerTextColor: "#a1a1aa",
+    borderColor: "#27272a",
+    rowBorder: { color: "#1f1f23" },
+    rowHoverColor: "#18181b",
+    selectedRowBackgroundColor: "rgba(14, 167, 233, 0.12)",
+    chromeBackgroundColor: "#09090b",
+    oddRowBackgroundColor: "#09090b",
+    checkboxUncheckedBorderColor: "#52525b",
+    checkboxUncheckedBackgroundColor: "transparent",
   });
 
   const appliedTheme = darkMode ? darkTheme : lightTheme;
