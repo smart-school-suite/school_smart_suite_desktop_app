@@ -8,6 +8,7 @@ export const useDeleteStudent = (handleClose, studentId) => {
     mutationFn: deleteStudent,
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ["students"] });
+      queryClient.invalidateQueries({ queryKey: ["studentDropout"] });
       queryClient.removeQueries({ queryKey: ["student", studentId] });
 
       if (handleClose) {

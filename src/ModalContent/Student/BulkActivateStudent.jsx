@@ -1,67 +1,26 @@
-import FormErrorBanner from "../../components/errors/FormErrorBanner";
-import { useFormError } from "../../hooks/form/useFormError";
+import { CircleCheck } from "lucide-react";
 import { useBulkActivateStudent } from "../../hooks/student/useBulkActivateStudent";
-import Button, { CloseButton } from "../../components/Buttons/Button";
-function BulkActivateStudent({ handleClose, resetAll, rowData }) {
-  const { selectedStudents } = rowData;
-  const formattedData = selectedStudents.map((items) => ({ student_id: items.id }));
-  const { mutate: bulkActivate, isPending } = useBulkActivateStudent(
-    handleClose,
-    resetAll,
-  );
-  const { formError, errorBannerRef, handleServerError, clearFormError } =
-    useFormError("Failed To Bulk Activate Student");
-  const handleBulkActivate = () => {
-    clearFormError();
-    bulkActivate({ studentIds: formattedData }, { onError: handleServerError });
-  };
+import { ACTIVATE_OUTCOMES } from "./ActivateStudent";
+import StudentActionDialog, { plural, studentsFrom } from "./StudentActionDialog";
+
+function BulkActivateStudent({ handleClose, resetAll, rowData, bulkData }) {
+  const students = studentsFrom(rowData, bulkData);
+  const { mutate, isPending } = useBulkActivateStudent(handleClose, resetAll);
   return (
-    <>
-      <div className="w-100">
-        <div
-          className="border-bottom rounded-top-4 p-2 d-flex flex-column justify-content-center"
-          style={{ height: "6dvh", background: "#f9f9f9" }}
-        >
-          <div className="d-flex flex-row align-items-center justify-content-between">
-            <div>
-              <span className="font-size-sm fw-semibold">
-                Activate Student
-              </span>
-            </div>
-            <CloseButton onClick={() => handleClose()} />
-          </div>
-        </div>
-        <FormErrorBanner
-          ref={errorBannerRef}
-          error={formError}
-          onDismiss={clearFormError}
-          className="mx-2 mt-2 mb-0"
-        />
-        <div className="px-1 d-flex flex-column gap-2 font-size-sm pt-3">
-          <span className="fw-semibold">Are you Absolutely sure ?</span>
-          <p>
-            This action cannot be undone. This will Permanently delete This
-            account and remove this account data from our servers
-          </p>
-        </div>
-        <div className="mt-auto border-top p-2" style={{ height: "8dvh" }}>
-          <div className="d-flex flex-row align-items-center justify-content-end gap-2 w-100">
-            <Button variant="secondary" className="w-50" onClick={handleClose}>
-              Cancel
-            </Button>
-            <Button
-              className="w-50"
-              onClick={() => {
-                handleBulkActivate();
-              }}
-              loading={isPending}
-            >
-              Yes, Activate
-            </Button>
-          </div>
-        </div>
-      </div>
-    </>
+    <StudentActionDialog
+      students={students}
+      title="Activate students"
+      icon={CircleCheck}
+      description="Activating restores access to each student's account."
+      outcomes={ACTIVATE_OUTCOMES}
+      confirmLabel={`Activate ${plural(students.length, "student")}`}
+      errorTitle="Failed To Activate Students"
+      onConfirm={(options) =>
+        mutate({ studentIds: students.map((s) => ({ student_id: s.id })) }, options)
+      }
+      isPending={isPending}
+      handleClose={handleClose}
+    />
   );
 }
 export default BulkActivateStudent;

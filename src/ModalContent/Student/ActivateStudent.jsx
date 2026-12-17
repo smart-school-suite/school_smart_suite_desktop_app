@@ -1,64 +1,28 @@
-import { useActivateStudent } from "../../hooks/student/useActivateStudent.jsx";
-import FormErrorBanner from "../../components/errors/FormErrorBanner";
-import { useFormError } from "../../hooks/form/useFormError";
-import Button, { CloseButton } from "../../components/Buttons/Button";
-function ActivateStudent({ handleClose, rowData }){
-  const studentId = rowData.id;
-  const {mutate:activateStudent, isPending} = useActivateStudent(studentId, handleClose)
-  const { formError, errorBannerRef, handleServerError, clearFormError } =
-    useFormError("Failed To Activate Student");
-  const handleActivateStudent = () => {
-      clearFormError();
-      activateStudent(studentId, { onError: handleServerError });
-  }
-   return(
-    <>
-      <div className="w-100">
-        <div
-          className="border-bottom rounded-top-4 p-2 d-flex flex-column justify-content-center"
-          style={{ height: "6dvh", background: "#f9f9f9" }}
-        >
-          <div className="d-flex flex-row align-items-center justify-content-between">
-            <div>
-              <span className="font-size-sm fw-semibold">
-                Activate Student
-              </span>
-            </div>
-            <CloseButton onClick={() => handleClose()} />
-          </div>
-        </div>
-        <FormErrorBanner
-          ref={errorBannerRef}
-          error={formError}
-          onDismiss={clearFormError}
-          className="mx-2 mt-2 mb-0"
-        />
-        <div className="px-1 d-flex flex-column gap-2 font-size-sm pt-3">
-          <span className="fw-semibold">Are you Absolutely sure ?</span>
-          <p>
-            This action cannot be undone. This will Permanently delete This
-            account and remove this account data from our servers
-          </p>
-        </div>
-        <div className="mt-auto border-top p-2" style={{ height: "8dvh" }}>
-          <div className="d-flex flex-row align-items-center justify-content-end gap-2 w-100">
-            <Button variant="secondary" className="w-50" onClick={handleClose}>
-              Cancel
-            </Button>
-            <Button
-              className="w-50"
-              onClick={() => {
-                handleActivateStudent();
-              }}
-              loading={isPending}
-            >
-              Yes, Activate
-            </Button>
-          </div>
-        </div>
-      </div>
-    </>
-   )
-}
+import { CircleCheck } from "lucide-react";
+import { useActivateStudent } from "../../hooks/student/useActivateStudent";
+import StudentActionDialog from "./StudentActionDialog";
 
+export const ACTIVATE_OUTCOMES = [
+  { tone: "keep", text: "They can sign in to the student app again with their existing password." },
+  { tone: "info", text: "Fees, results and other records are unchanged, and their app activation status stays as it is." },
+];
+
+function ActivateStudent({ handleClose, rowData }) {
+  const studentId = rowData.id;
+  const { mutate, isPending } = useActivateStudent(studentId, handleClose);
+  return (
+    <StudentActionDialog
+      students={[rowData]}
+      title="Activate student"
+      icon={CircleCheck}
+      description="Activating restores access to the student's account."
+      outcomes={ACTIVATE_OUTCOMES}
+      confirmLabel="Activate"
+      errorTitle="Failed To Activate Student"
+      onConfirm={(options) => mutate(undefined, options)}
+      isPending={isPending}
+      handleClose={handleClose}
+    />
+  );
+}
 export default ActivateStudent;

@@ -34,8 +34,11 @@ export const deactivateStudent = async (studentId) => {
   return response.data;
 };
 
-export const markStudentAsDropout = async (studentId) => {
-  const response = await axiosInstance.post(`student/${studentId}/dropout`);
+export const markStudentAsDropout = async (studentId, reason) => {
+  const response = await axiosInstance.post(
+    `student/${studentId}/dropout`,
+    reason ? { reason } : undefined,
+  );
   return response.data;
 };
 
@@ -52,6 +55,15 @@ export const bulkDeactivateStudent = async (studentData) => {
     "student/bulk-deactivate",
     studentData,
   );
+  return response.data;
+};
+
+// Who among the given students can be deleted, what blocks the others and
+// what is removed together with a student.
+export const checkStudentDeletion = async (studentIds) => {
+  const response = await axiosInstance.post("student/delete-check", {
+    student_ids: studentIds,
+  });
   return response.data;
 };
 

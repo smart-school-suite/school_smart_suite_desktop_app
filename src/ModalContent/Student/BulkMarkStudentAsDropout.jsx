@@ -1,63 +1,27 @@
-import FormErrorBanner from "../../components/errors/FormErrorBanner";
-import { useFormError } from "../../hooks/form/useFormError";
+import { UserRoundArrowLeft } from "lucide-react";
 import { useBulkMarkStudentAsDropout } from "../../hooks/student/useBulkMarkStudentAsDropout";
-import Button, { CloseButton } from "../../components/Buttons/Button";
-function BulkMarkStudentAsDropout({ resetAll, handleClose, rowData }) {
-  const { selectedStudents } = rowData;
-  const formattedData = selectedStudents.map((items) => ({ student_id: items.id }));
-  const { mutate: bulkMarkStudentAsDropout, isPending } =
-    useBulkMarkStudentAsDropout(resetAll, handleClose);
-  const { formError, errorBannerRef, handleServerError, clearFormError } =
-    useFormError("Failed To Bulk Mark Student As Dropout");
-  const handleBulkMarkStudentAsDropdout = () => {
-    clearFormError();
-    bulkMarkStudentAsDropout({ dropout_list: formattedData }, { onError: handleServerError });
-  };
+import { DROPOUT_OUTCOMES } from "./MarkAsDropout";
+import StudentActionDialog, { plural, studentsFrom } from "./StudentActionDialog";
+
+function BulkMarkStudentAsDropout({ resetAll, handleClose, rowData, bulkData }) {
+  const students = studentsFrom(rowData, bulkData);
+  const { mutate, isPending } = useBulkMarkStudentAsDropout(resetAll, handleClose);
   return (
-    <>
-      <div className="w-100">
-        <div
-          className="border-bottom rounded-top-4 p-2 d-flex flex-column justify-content-center"
-          style={{ height: "6dvh", background: "#f9f9f9" }}
-        >
-          <div className="d-flex flex-row align-items-center justify-content-between">
-            <div>
-              <span className="font-size-sm fw-semibold">Mark Student As Dropout</span>
-            </div>
-            <CloseButton onClick={() => handleClose()} />
-          </div>
-        </div>
-        <FormErrorBanner
-          ref={errorBannerRef}
-          error={formError}
-          onDismiss={clearFormError}
-          className="mx-2 mt-2 mb-0"
-        />
-        <div className="px-1 d-flex flex-column gap-2 font-size-sm pt-3">
-          <span className="fw-semibold">Are you Absolutely sure ?</span>
-          <p>
-            This action cannot be undone. This will Permanently delete This
-            account and remove this account data from our servers
-          </p>
-        </div>
-        <div className="mt-auto border-top p-2" style={{ height: "8dvh" }}>
-          <div className="d-flex flex-row align-items-center justify-content-end gap-2 w-100">
-            <Button variant="secondary" className="w-50" onClick={handleClose}>
-              Cancel
-            </Button>
-            <Button
-              className="w-50"
-              onClick={() => {
-                handleBulkMarkStudentAsDropdout();
-              }}
-              loading={isPending}
-            >
-              Yes, Mark Student
-            </Button>
-          </div>
-        </div>
-      </div>
-    </>
+    <StudentActionDialog
+      students={students}
+      title="Mark as drop-outs"
+      icon={UserRoundArrowLeft}
+      tone="danger"
+      description="Use this when the students have left the school. Nothing is deleted."
+      outcomes={DROPOUT_OUTCOMES}
+      confirmLabel={`Mark ${plural(students.length, "student")}`}
+      errorTitle="Failed To Mark Students As Drop-outs"
+      onConfirm={(options) =>
+        mutate({ dropout_list: students.map((s) => ({ student_id: s.id })) }, options)
+      }
+      isPending={isPending}
+      handleClose={handleClose}
+    />
   );
 }
 export default BulkMarkStudentAsDropout;
