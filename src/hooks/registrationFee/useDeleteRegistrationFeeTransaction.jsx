@@ -1,22 +1,14 @@
+import { invalidateRegistrationFeePayments } from "./registrationFeeKeys";
 import { deleteRegistrationFeeTransaction } from "../../services/registrationFee";
 import toast from "react-hot-toast";
 import ToastSuccess from "../../components/Toast/ToastSuccess";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
-export const useDeleteRegistrationFeeTransaction = (
-  handleClose,
-  transactionId
-) => {
+export const useDeleteRegistrationFeeTransaction = (handleClose) => {
   const queryClient = useQueryClient();
   return useMutation({
     mutationFn: deleteRegistrationFeeTransaction,
-    onSuccess: () => {
-      queryClient.invalidateQueries({
-        queryKey: ["registrationFeeTransactions"],
-      });
-      queryClient.removeQueries({
-        queryKey: ["registrationFeeTransaction", transactionId],
-      });
-      queryClient.invalidateQueries({ queryKey: ["registrationFees"] });
+    onSuccess: (_data, variables) => {
+      invalidateRegistrationFeePayments(queryClient, { removedTransactionIds: [variables] });
       if (handleClose) {
         handleClose();
       }

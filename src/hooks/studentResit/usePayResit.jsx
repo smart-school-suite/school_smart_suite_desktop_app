@@ -7,8 +7,8 @@ export const usePayResit = (handleClose) => {
   const queryClient = useQueryClient();
   return useMutation({
     mutationFn: payResit,
-    onSuccess: () => {
-      invalidateResitPayments(queryClient);
+    onSuccess: (_data, variables) => {
+      invalidateResitPayments(queryClient, { resitIds: [variables?.student_resit_id] });
 
       if (handleClose) {
         handleClose();

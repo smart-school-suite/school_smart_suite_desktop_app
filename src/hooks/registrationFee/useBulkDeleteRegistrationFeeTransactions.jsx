@@ -1,3 +1,4 @@
+import { invalidateRegistrationFeePayments, bulkTransactionIds } from "./registrationFeeKeys";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { bulkDeleteRegistrationFeeTransactions } from "../../services/registrationFee";
 import toast from "react-hot-toast";
@@ -9,11 +10,8 @@ export const useBulkDeleteRegistrationFeeTransactions = (
   const queryClient = useQueryClient();
   return useMutation({
     mutationFn: bulkDeleteRegistrationFeeTransactions,
-    onSuccess: () => {
-      queryClient.invalidateQueries({
-        queryKey: ["registrationFeeTransactions"],
-      });
-      queryClient.invalidateQueries({ queryKey: ["registrationFees"] });
+    onSuccess: (_data, variables) => {
+      invalidateRegistrationFeePayments(queryClient, { removedTransactionIds: bulkTransactionIds(variables) });
 
       if (handleClose) {
         handleClose();
