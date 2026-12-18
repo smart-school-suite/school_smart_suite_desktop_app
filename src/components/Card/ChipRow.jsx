@@ -4,15 +4,17 @@ import Popover from "../Popover/Popover";
 // same height however many items they hold.
 export const MAX_CHIPS = 3;
 
-// Accepts strings, or { key, label, style } for chips with their own colours
-// (e.g. course types).
+// Accepts strings, or { key, label, style, className } for chips with their
+// own colours (e.g. course types).
 const normalise = (item) =>
   typeof item === "string" ? { key: item, label: item } : { key: item.key ?? item.label, ...item };
 
 function Chip({ item, variant, full = false }) {
   return (
     <span
-      className={`teacher-card__chip teacher-card__chip--${variant} ${full ? "teacher-card__chip--full" : ""}`}
+      className={`teacher-card__chip teacher-card__chip--${variant} ${full ? "teacher-card__chip--full" : ""} ${
+        item.className ?? ""
+      }`}
       style={item.style}
       title={full ? undefined : item.label}
     >
