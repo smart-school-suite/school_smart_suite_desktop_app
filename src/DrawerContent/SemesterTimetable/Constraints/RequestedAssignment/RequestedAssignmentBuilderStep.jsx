@@ -1,13 +1,7 @@
-import RequestConfigureStep from "../RequestedSlots/RequestConfigureStep";
-import { REQUEST_CONSTRAINTS } from "../../../../utils/semesterTimetable/requestedSlots";
+import AssignmentOptionsStep from "./AssignmentOptionsStep";
 
 function RequestedAssignmentBuilderStep(props) {
-  return (
-    <RequestConfigureStep
-      config={REQUEST_CONSTRAINTS.requested_assignments}
-      {...props}
-    />
-  );
+  return <AssignmentOptionsStep {...props} />;
 }
 
 export default RequestedAssignmentBuilderStep;

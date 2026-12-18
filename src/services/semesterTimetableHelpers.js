@@ -68,3 +68,12 @@ export const getSemesterHalls = async (schoolSemesterId) => {
   );
   return response.data;
 };
+
+// Ready-made lessons (course, teacher, hall) free together in each period of a day.
+export const getAssignmentOptions = async (payload) => {
+  const response = await axiosInstance.post(
+    "semester-timetable-helpers/assignment-options",
+    payload,
+  );
+  return response.data;
+};

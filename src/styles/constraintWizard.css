@@ -2052,6 +2052,142 @@
   text-overflow: ellipsis;
 }
 
+/* Requested assignments: ready-made lessons grouped by period ------------- */
+.cw .cw-ao__search {
+  margin-bottom: 0.5rem;
+}
+
+.cw .cw-ao__list {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.cw .cw-ao__period {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.cw .cw-ao__period + .cw-ao__period {
+  padding-top: 1rem;
+  border-top: 1px solid var(--cw-line);
+}
+
+.cw .cw-ao__head {
+  display: flex;
+  align-items: baseline;
+  gap: 0.5rem;
+}
+
+.cw .cw-ao__time {
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+
+.cw .cw-ao__grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(13.5rem, 1fr));
+  gap: 0.5rem;
+}
+
+.cw .cw-ao {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  min-width: 0;
+  padding: 0.625rem 0.75rem;
+  border: 1px solid var(--cw-line);
+  border-radius: var(--cw-radius);
+  background: var(--cw-surface);
+  text-align: left;
+  cursor: pointer;
+  transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+
+.cw .cw-ao:hover:not(:disabled) {
+  border-color: var(--cw-line-strong);
+  background: var(--cw-hover);
+}
+
+.cw .cw-ao:focus-visible {
+  outline: 2px solid var(--cw-accent);
+  outline-offset: 1px;
+}
+
+.cw .cw-ao.is-picked {
+  border-color: var(--cw-accent);
+  background: var(--cw-accent-weak);
+}
+
+.cw .cw-ao.is-blocked {
+  cursor: not-allowed;
+  border-style: dashed;
+  background: var(--cw-subtle);
+  opacity: 0.6;
+}
+
+.cw .cw-ao.is-stale {
+  border-color: var(--cw-warn-ink);
+}
+
+.cw .cw-ao__course {
+  display: flex;
+  align-items: center;
+  gap: 0.375rem;
+  min-width: 0;
+}
+
+.cw .cw-ao__name {
+  min-width: 0;
+  overflow: hidden;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.cw .cw-ao__code {
+  flex-shrink: 0;
+  font-size: 0.6875rem;
+  color: var(--cw-ink-3);
+}
+
+.cw .cw-ao__course .cw-period__check {
+  margin-left: auto;
+}
+
+.cw .cw-ao__meta {
+  display: flex;
+  align-items: center;
+  gap: 0.375rem;
+  min-width: 0;
+  overflow: hidden;
+  font-size: 0.75rem;
+  color: var(--cw-ink-2, var(--cw-ink-3));
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.cw .cw-ao__meta svg {
+  flex-shrink: 0;
+  color: var(--cw-ink-3);
+}
+
+.cw .cw-ao__stale {
+  font-size: 0.6875rem;
+  color: var(--cw-warn-ink);
+}
+
+.cw .cw-ao__more {
+  align-self: flex-start;
+  padding: 0;
+  border: none;
+  background: none;
+  font-size: 0.75rem;
+  color: var(--cw-accent);
+}
+
 /* ==========================================================================
    Dark theme: the wizard (.cw) and the versions/constraints panel (.ctl)
    are built on their own tokens, so dark mode mostly re-points those at the
