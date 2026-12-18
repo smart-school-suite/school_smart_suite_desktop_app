@@ -1,3 +1,4 @@
+import CourseDailyFrequencyWizzard from "../../../DrawerContent/SemesterTimetable/Constraints/Course/CourseDailyFrequency/CourseDailyFrequencyWizzard";
 import CourseRequestedSlotWizzard from "../../../DrawerContent/SemesterTimetable/Constraints/Course/CourseRequestedSlot/CourseRequestedSlotWizzard";
 import RequiredJointCourse from "../../../DrawerContent/SemesterTimetable/Constraints/Course/JointCourse/RequiredJointCourse";
 import RequestedFreePeriodWizzard from "../../../DrawerContent/SemesterTimetable/Constraints/FreePeriod/RequestedFreePeriod/RequestedFreePeriodWizzard";
@@ -61,6 +62,10 @@ export const semesterTimetableConstraintMap = {
   },
   teacher_weekly_hours: {
     component: TeacherWeeklyHoursWizzard,
+    editor: "drawer",
+  },
+  course_daily_frequency: {
+    component: CourseDailyFrequencyWizzard,
     editor: "drawer",
   },
   teacher_daily_hours: {

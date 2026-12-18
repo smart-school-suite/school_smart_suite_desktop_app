@@ -106,6 +106,8 @@ const makeSoftConstraints = () => ({
   // their lessons in other timetables. Sent only once saved (enabled).
   teacher_weekly_hours: makeTeacherHours(),
   teacher_daily_hours: makeTeacherHours(),
+  // Most periods of a course a day (soft), with courses that differ.
+  course_daily_frequency: { enabled: false, max_frequency: null, course_exceptions: [] },
 });
 
 const initialState = {
@@ -139,6 +141,13 @@ const teacherHours = (state, constraint) => {
   state.soft_constraints[constraint] ??= makeTeacherHours();
   state.soft_constraints[constraint].teacher_exceptions ??= [];
   return state.soft_constraints[constraint];
+};
+
+const courseFrequency = (state) => {
+  state.soft_constraints ??= {};
+  state.soft_constraints.course_daily_frequency ??= { enabled: false, max_frequency: null, course_exceptions: [] };
+  state.soft_constraints.course_daily_frequency.course_exceptions ??= [];
+  return state.soft_constraints.course_daily_frequency;
 };
 
 const toCount = (value) =>
@@ -966,6 +975,29 @@ const semesterTimetableSlice = createSlice({
       const exception = teacherHours(state, constraint)?.teacher_exceptions.find((item) => String(item.teacher_id) === String(teacher_id));
       if (exception) exception.max_hours = toCount(max_hours);
     },
+    /* Course daily frequency (course_daily_frequency) -------------------- */
+    setCourseFrequencyMax(state, action) {
+      courseFrequency(state).max_frequency = toCount(action.payload);
+    },
+    toggleCourseFrequencyException(state, action) {
+      const limits = courseFrequency(state);
+      const { course_id, course_title } = action.payload;
+      const id = String(course_id);
+      if (limits.course_exceptions.some((item) => String(item.course_id) === id)) {
+        limits.course_exceptions = limits.course_exceptions.filter((item) => String(item.course_id) !== id);
+        return;
+      }
+      // Starts from the default so only what differs has to change.
+      limits.course_exceptions.push({ course_id, course_title: course_title ?? null, max_frequency: limits.max_frequency });
+    },
+    setCourseFrequencyException(state, action) {
+      const { course_id, max_frequency } = action.payload;
+      const exception = courseFrequency(state).course_exceptions.find((item) => String(item.course_id) === String(course_id));
+      if (exception) exception.max_frequency = toCount(max_frequency);
+    },
+    setCourseFrequencyEnabled(state, action) {
+      courseFrequency(state).enabled = Boolean(action.payload);
+    },
     setTeacherHoursEnabled(state, action) {
       const hours = teacherHours(state, action.payload.constraint);
       if (hours) hours.enabled = Boolean(action.payload.enabled);
@@ -977,6 +1009,10 @@ export const {
   loadConstraints,
   clearConstraint,
   setTeacherHoursMax,
+  setCourseFrequencyMax,
+  toggleCourseFrequencyException,
+  setCourseFrequencyException,
+  setCourseFrequencyEnabled,
   toggleTeacherHoursException,
   setTeacherHoursException,
   setTeacherHoursEnabled,
