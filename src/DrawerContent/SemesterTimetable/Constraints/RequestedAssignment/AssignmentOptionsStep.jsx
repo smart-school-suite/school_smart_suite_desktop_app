@@ -1,5 +1,5 @@
 import { useQuery } from "@tanstack/react-query";
-import { Check, DoorOpen, User } from "lucide-react";
+import { Check } from "lucide-react";
 import { useMemo, useState } from "react";
 import { useDispatch, useSelector } from "react-redux";
 import SearchInput from "../../../../components/FormComponents/InputComponents/SearchInput";
@@ -252,43 +252,33 @@ function AssignmentOptionsStep({ nextStep, previousStep }) {
   );
 }
 
-// One hue per course, the same in every period, so a course is found by colour.
-const COURSE_TONES = ["#0ea5e9", "#8b5cf6", "#f59e0b", "#10b981", "#f43f5e", "#14b8a6", "#6366f1", "#ec4899"];
-const toneOf = (id) => {
-  const text = String(id ?? "");
-  let hash = 0;
-  for (let index = 0; index < text.length; index += 1) hash = (hash * 31 + text.charCodeAt(index)) >>> 0;
-  return COURSE_TONES[hash % COURSE_TONES.length];
-};
-
+/**
+ * One ready-made lesson. Read top to bottom in order of importance: the
+ * course, who teaches it, where. No borders or icons: the fill marks the
+ * card, and the round marker on the right works like a radio button, since
+ * a period takes one lesson.
+ */
 function OptionCard({ option, picked = false, blocked = false, stale = false, onClick }) {
+  const where = [option.hall?.name, option.hall?.capacity ? `${option.hall.capacity} seats` : null].filter(Boolean).join(" · ");
   return (
     <button
       type="button"
       aria-pressed={picked}
       disabled={blocked}
       className={`cw-ao ${picked ? "is-picked" : ""} ${blocked ? "is-blocked" : ""} ${stale ? "is-stale" : ""}`}
-      style={{ "--ao-tone": toneOf(option.course?.id ?? option.course?.name) }}
-      title={option.course?.name}
+      title={[option.course?.name, option.course?.code].filter(Boolean).join(" · ")}
       onClick={onClick}
     >
       <span className="cw-ao__top">
-        <span className="cw-ao__code">{option.course?.code ?? "Course"}</span>
-        {picked && (
-          <span className="cw-period__check" aria-hidden="true">
-            <Check size={11} strokeWidth={3.5} />
-          </span>
-        )}
+        <span className="cw-ao__name">{option.course?.name}</span>
+        <span className="cw-ao__mark" aria-hidden="true">
+          {picked && <Check size={10} strokeWidth={3.5} />}
+        </span>
       </span>
-      <span className="cw-ao__name">{option.course?.name}</span>
-      <span className="cw-ao__meta">
-        <User size={12} aria-hidden="true" />
-        <span className="text-truncate">{option.teacher?.name}</span>
-      </span>
-      <span className="cw-ao__meta">
-        <DoorOpen size={12} aria-hidden="true" />
-        <span className="text-truncate">{option.hall?.name}</span>
-        {option.hall?.capacity ? <span className="cw-ao__seats">{option.hall.capacity} seats</span> : null}
+      <span className="cw-ao__teacher text-truncate">{option.teacher?.name}</span>
+      <span className="cw-ao__where">
+        <span className="text-truncate">{where}</span>
+        {option.course?.code && <span className="cw-ao__code">{option.course.code}</span>}
       </span>
       {stale && <span className="cw-ao__stale">No longer free · click to remove</span>}
     </button>
