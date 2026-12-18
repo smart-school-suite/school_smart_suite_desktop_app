@@ -2441,3 +2441,65 @@
 [data-bs-theme="dark"] .ctl-notice--warn svg {
   color: #fbbf24;
 }
+
+/* Teacher weekly hours: a teacher's week against their maximum ----------- */
+.cw .cw-hours {
+  display: inline-flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  min-width: 8rem;
+  flex: 1 1 8rem;
+}
+
+.cw .cw-hours__bar {
+  display: flex;
+  height: 0.5rem;
+  border-radius: 999px;
+  overflow: hidden;
+  background: var(--cw-muted-weak);
+}
+
+.cw .cw-hours__seg {
+  display: block;
+  height: 100%;
+}
+
+.cw .cw-hours__seg.is-busy,
+.cw .cw-hours__swatch.is-busy {
+  background: repeating-linear-gradient(135deg, var(--cw-line-strong) 0 3px, var(--cw-muted-weak) 3px 6px);
+}
+
+.cw .cw-hours__seg.is-left,
+.cw .cw-hours__swatch.is-left {
+  background: var(--cw-accent);
+}
+
+.cw .cw-hours__seg.is-over {
+  background: var(--cw-danger);
+}
+
+.cw .cw-hours__text {
+  font-size: 0.75rem;
+  color: var(--cw-ink-3);
+  white-space: nowrap;
+}
+
+.cw .cw-hours__text.is-over {
+  color: var(--cw-danger);
+}
+
+.cw .cw-hours__swatch {
+  display: inline-block;
+  width: 0.875rem;
+  height: 0.5rem;
+  border-radius: 999px;
+}
+
+.cw .cw-hoursrow .cw-dayrow__day {
+  max-width: 9rem;
+}
+
+.teacher-card .cw-hours {
+  width: 100%;
+  padding: 0 0.25rem;
+}
