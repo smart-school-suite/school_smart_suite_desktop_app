@@ -4,21 +4,20 @@ import SearchInput from "../../../../../components/FormComponents/InputComponent
 import { DayList, Section, WizardFooter, WizardStep } from "../../../../../components/SemesterTimetable/ConstraintWizard/WizardPrimitives";
 import TeacherSelectList from "../../../../../components/Teacher/TeacherSelectList";
 import { useDebounce } from "../../../../../hooks/common/useDebounce";
-import {
-  setTeacherWeeklyException,
-  toggleTeacherWeeklyException,
-} from "../../../../../Slices/SemesterTimetable/semesterTimetableSlice";
+import { setTeacherHoursException, toggleTeacherHoursException } from "../../../../../Slices/SemesterTimetable/semesterTimetableSlice";
 import HoursBar from "./HoursBar";
 import TeacherHoursRow from "./TeacherHoursRow";
-import { formatHours, isValidHours, maxFor, useWeeklyHours } from "./weeklyHours";
+import { elsewhereDay, formatHours, isValidHours, maxFor, useTeacherHours } from "./teacherHours";
+
+const NONE = { hours: 0, day: null };
 
 /**
- * Optional: teachers with their own maximum. Every card shows the teacher's
- * week, so the ones already busy elsewhere stand out.
+ * Optional: teachers with their own maximum. Every card shows how much the
+ * teacher already teaches elsewhere, so the busy ones stand out.
  */
-function WeeklyHoursTeachersStep({ nextStep, previousStep }) {
+export function HoursTeachersStep({ config, nextStep, previousStep }) {
   const dispatch = useDispatch();
-  const { hours, teachers, query } = useWeeklyHours();
+  const { hours, teachers, query } = useTeacherHours(config);
   const [search, setSearch] = useState("");
   const debouncedSearch = useDebounce(search, 250);
 
@@ -27,11 +26,12 @@ function WeeklyHoursTeachersStep({ nextStep, previousStep }) {
   const isCustom = (teacher) => exceptions.some((item) => String(item.teacher_id) === String(teacher.id));
   const allValid = exceptions.every((item) => isValidHours(item.max_hours));
   const hasTeachers = !query.isLoading && teachers.length > 0;
+  const toggle = (teacher_id, teacher_name) => dispatch(toggleTeacherHoursException({ constraint: config.key, teacher_id, teacher_name }));
 
   return (
     <WizardStep
       title="Teachers with their own maximum"
-      description={`Optional. Everyone else keeps ${isValidHours(hours.max_hours) ? formatHours(hours.max_hours) : "the default"} a week.`}
+      description={`Optional. Everyone else keeps ${isValidHours(hours.max_hours) ? formatHours(hours.max_hours) : "the default"} ${config.per}.`}
       footer={
         <WizardFooter
           onBack={previousStep}
@@ -47,15 +47,20 @@ function WeeklyHoursTeachersStep({ nextStep, previousStep }) {
           <DayList>
             {exceptions.map((item) => {
               const teacher = byId.get(String(item.teacher_id));
-              const name = teacher?.name ?? item.teacher_name ?? "Teacher";
+              const elsewhere = teacher?.elsewhere ?? NONE;
               return (
                 <TeacherHoursRow
                   key={item.teacher_id}
-                  name={name}
+                  name={teacher?.name ?? item.teacher_name ?? "Teacher"}
                   max={item.max_hours}
-                  elsewhere={teacher?.busy_hours_elsewhere ?? 0}
-                  onChange={(value) => dispatch(setTeacherWeeklyException({ teacher_id: item.teacher_id, max_hours: value }))}
-                  onRemove={() => dispatch(toggleTeacherWeeklyException({ teacher_id: item.teacher_id }))}
+                  elsewhere={elsewhere.hours}
+                  elsewhereDay={elsewhereDay(elsewhere)}
+                  per={config.per}
+                  upTo={config.upTo}
+                  onChange={(value) =>
+                    dispatch(setTeacherHoursException({ constraint: config.key, teacher_id: item.teacher_id, max_hours: value }))
+                  }
+                  onRemove={() => toggle(item.teacher_id)}
                 />
               );
             })}
@@ -79,13 +84,15 @@ function WeeklyHoursTeachersStep({ nextStep, previousStep }) {
             search={debouncedSearch}
             onClearSearch={() => setSearch("")}
             isSelected={isCustom}
-            onSelect={(teacher) =>
-              dispatch(toggleTeacherWeeklyException({ teacher_id: teacher.id, teacher_name: teacher.name }))
-            }
+            onSelect={(teacher) => toggle(teacher.id, teacher.name)}
             renderFooter={(teacher) => (
               <>
                 <div className="teacher-card__divider" />
-                <HoursBar max={maxFor(hours, teacher.id).max} elsewhere={teacher.busy_hours_elsewhere} />
+                <HoursBar
+                  max={maxFor(hours, teacher.id).max}
+                  elsewhere={teacher.elsewhere.hours}
+                  elsewhereDay={elsewhereDay(teacher.elsewhere)}
+                />
               </>
             )}
             empty={{
@@ -99,4 +106,4 @@ function WeeklyHoursTeachersStep({ nextStep, previousStep }) {
   );
 }
 
-export default WeeklyHoursTeachersStep;
+export default HoursTeachersStep;
