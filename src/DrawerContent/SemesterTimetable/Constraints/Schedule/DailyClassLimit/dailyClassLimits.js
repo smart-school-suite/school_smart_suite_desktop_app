@@ -41,5 +41,30 @@ export function useSchoolDays() {
       }),
     ]),
   );
-  return { days, periods, limits };
+  // Each day with the limits it uses and its periods, ready for WeekPreview.
+  const rows = days.map((day) => ({ day, ...limitsForDay(limits, day), periods: periods[day] }));
+  return { days, periods, limits, rows };
 }
+
+/**
+ * What each period of a day becomes under its limits, as a list of cell
+ * states: "least" up to the fewest classes, "upto" up to the most, "free"
+ * after that, and "short" for the classes the day has no period for.
+ * "unset" while the limits are incomplete.
+ */
+export function dayCells({ periods, min_periods: min, max_periods: max }) {
+  if (!Number.isInteger(periods)) return [];
+  if (!isValidLimit({ min_periods: min, max_periods: max })) return Array(periods).fill("unset");
+  return Array.from({ length: Math.max(periods, min) }, (_, index) => {
+    if (index >= periods) return "short";
+    if (index < min) return "least";
+    if (index < max) return "upto";
+    return "free";
+  });
+}
+
+/** How far a day is from its limits: classes it can't reach, periods left free. */
+export const dayFit = ({ periods, min_periods: min, max_periods: max }) => ({
+  short: Number.isInteger(periods) && Number.isInteger(min) ? Math.max(0, min - periods) : 0,
+  free: Number.isInteger(periods) && Number.isInteger(max) ? Math.max(0, periods - max) : 0,
+});
