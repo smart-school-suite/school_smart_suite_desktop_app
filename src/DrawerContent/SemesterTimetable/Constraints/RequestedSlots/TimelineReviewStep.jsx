@@ -21,8 +21,10 @@ const sameTime = (slot, start, end) => timeOf(slot.start_time) === start && time
  *
  *   <TimelineReviewStep config field="course_id" nameOf={{ [id]: name }}
  *     noun={{ one: "course", many: "courses" }} builderStep savedTitle ... />
+ *
+ * `labelOf(request)`, when given, names a request in its period instead of `nameOf`.
  */
-export function TimelineReviewStep({ config, field, nameOf, noun, builderStep, savedTitle, handleClose, previousStep, goToStep }) {
+export function TimelineReviewStep({ config, field, nameOf, labelOf, noun, builderStep, savedTitle, handleClose, previousStep, goToStep }) {
   const { soft_constraints: soft, hard_constraints: hard } = useSelector((state) => state.semesterTimetable);
   const entry = requestEntryOf(soft, config.key);
   const [tab, setTab] = useState(ALL);
@@ -54,7 +56,8 @@ export function TimelineReviewStep({ config, field, nameOf, noun, builderStep, s
     const start = fromMinutes(period.start);
     const end = fromMinutes(period.end);
     const request = placedOn(day).find((item) => sameTime(item, start, end));
-    return request ? (nameOf[String(request[field])] ?? cap(noun.one)) : false;
+    if (!request) return false;
+    return labelOf ? labelOf(request) : (nameOf[String(request[field])] ?? cap(noun.one));
   };
   const freeAt = (day) => (period) =>
     freeOn(day).some((slot) => sameTime(slot, fromMinutes(period.start), fromMinutes(period.end))) ? "Free" : null;

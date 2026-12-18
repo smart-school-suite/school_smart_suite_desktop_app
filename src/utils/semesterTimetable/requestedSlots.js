@@ -75,12 +75,11 @@ export const REQUEST_CONSTRAINTS = {
     description:
       "Request an exact lesson: a course, taught by a chosen teacher, in a chosen hall, at a chosen time.",
     points: [
-      "Each request fixes the course, teacher, hall, day and time together.",
-      "Suggestions only show times when the teacher, the hall and this class are all free.",
-      "Picking a suggestion fills in a free teacher if you have not chosen one.",
+      "Each request fixes the course, teacher, hall, day and period together.",
+      "Only lessons whose teacher and hall are both free, in a period the class has free, are offered.",
+      "The class has one lesson per period, so picking a lesson closes the period's other lessons.",
     ],
-    configureHint:
-      "Pick a course to see when its teachers and the hall are free.",
+    configureHint: "Pick a lesson for any period you want to fix.",
   },
 };
 
