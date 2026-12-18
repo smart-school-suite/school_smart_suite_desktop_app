@@ -1,48 +1,29 @@
-import { Note, Outline, Panel, PointList, Section, WizardFooter, WizardStep } from "../../../../../components/SemesterTimetable/ConstraintWizard/WizardPrimitives";
+import { Icon } from "@iconify/react";
+import { Panel, Section, WizardFooter, WizardStep } from "../../../../../components/SemesterTimetable/ConstraintWizard/WizardPrimitives";
+import { CellLegend, PeriodCells } from "./PeriodCells";
+
+// An eight-period day with 4–6 classes: the picture that explains the limits.
+const SAMPLE = { periods: 8, min_periods: 4, max_periods: 6 };
 
 function IntroductionStep({ nextStep }) {
   return (
     <WizardStep
       title="How many classes in a day?"
-      description="Set the fewest and the most classes the timetable should give each school day, with different limits for the days that need them."
+      description="Set the fewest and most classes per day. Any day can have its own."
       footer={<WizardFooter onNext={nextStep} nextLabel="Get started" />}
     >
-      <Section label="How it works">
-        <Panel>
-          <PointList
-            items={[
-              {
-                title: "Most classes",
-                text: "A day never gets more classes than this. The last periods of the day are left free instead.",
-              },
-              {
-                title: "Fewest classes",
-                text: "The generator fills the day up to this number when a teacher and a hall are free.",
-              },
-              {
-                title: "Different days",
-                text: "A short Friday or a long Monday can have its own limits.",
-              },
-            ]}
-          />
+      <Section label="Example" hint="An 8-period day with 4–6 classes">
+        <Panel className="d-flex flex-column gap-2">
+          <PeriodCells {...SAMPLE} label="8 periods: at least 4 classes, up to 6, the last 2 left free" />
+          <CellLegend min={SAMPLE.min_periods} max={SAMPLE.max_periods} />
         </Panel>
       </Section>
 
       <Section>
-        <Note icon="lucide:sliders-horizontal">
-          This is a soft constraint: the timetable is still generated when a day cannot meet it. The day is flagged
-          with the reason and a suggestion to fix it.
-        </Note>
-      </Section>
-
-      <Section label="What you will set up">
-        <Outline
-          items={[
-            { title: "Default limits", text: "The fewest and most classes on a normal day." },
-            { title: "Different days", text: "Days with their own limits." },
-            { title: "Review", text: "Check the limits of every day against the periods it has." },
-          ]}
-        />
+        <span className="d-inline-flex align-items-center gap-2 cw-muted font-size-xs">
+          <Icon icon="lucide:sliders-horizontal" width={14} height={14} />
+          Soft limit: a day that can't meet it is flagged, never blocked.
+        </span>
       </Section>
     </WizardStep>
   );
