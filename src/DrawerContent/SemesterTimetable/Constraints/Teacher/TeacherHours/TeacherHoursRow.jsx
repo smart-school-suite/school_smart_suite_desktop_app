@@ -2,10 +2,9 @@ import { Badge, BADGE_VARIANT } from "@/components/Renderer/badges";
 import Button from "../../../../../components/Buttons/Button";
 import ClassCountInput from "../../Schedule/DailyClassLimit/ClassCountInput";
 import HoursBar from "./HoursBar";
-import { MAX_WEEKLY_HOURS } from "./weeklyHours";
 
 /** One teacher in a list: name, their maximum (editable when `onChange`), their week as a bar. */
-function TeacherHoursRow({ name, max, elsewhere, isCustom = false, onChange, onRemove, scaleTo }) {
+function TeacherHoursRow({ name, max, elsewhere, elsewhereDay, per = "a week", upTo = 80, isCustom = false, onChange, onRemove, scaleTo }) {
   return (
     <li className="cw-dayrow cw-hoursrow">
       <span className="cw-dayrow__day text-truncate" title={name}>
@@ -17,16 +16,16 @@ function TeacherHoursRow({ name, max, elsewhere, isCustom = false, onChange, onR
             <ClassCountInput
               compact
               size="sm"
-              label={`Most teaching hours a week for ${name}`}
+              label={`Most teaching hours ${per} for ${name}`}
               value={max}
               min={1}
-              max={MAX_WEEKLY_HOURS}
+              max={upTo}
               onChange={onChange}
             />
           ) : (
             <span className="fw-semibold font-size-sm text-nowrap">{Number.isInteger(max) ? `${max} h` : "—"}</span>
           )}
-          <HoursBar max={max} elsewhere={elsewhere} scaleTo={scaleTo} />
+          <HoursBar max={max} elsewhere={elsewhere} elsewhereDay={elsewhereDay} scaleTo={scaleTo} />
         </span>
       </span>
       <span className="cw-dayrow__meta">

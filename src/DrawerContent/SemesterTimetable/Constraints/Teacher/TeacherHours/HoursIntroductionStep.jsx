@@ -2,16 +2,21 @@ import { Icon } from "@iconify/react";
 import { Panel, Section, WizardFooter, WizardStep } from "../../../../../components/SemesterTimetable/ConstraintWizard/WizardPrimitives";
 import HoursBar, { HoursLegend } from "./HoursBar";
 
-function WeeklyHoursIntroductionStep({ nextStep }) {
+export function HoursIntroductionStep({ config, nextStep }) {
+  const { max, elsewhere } = config.example;
   return (
     <WizardStep
-      title="How many hours can a teacher teach in a week?"
+      title={config.intro.title}
       description="Set one maximum for every teacher. Any teacher can have their own."
       footer={<WizardFooter onNext={nextStep} nextLabel="Get started" />}
     >
-      <Section label="Example" hint="An 18-hour maximum">
+      <Section label="Example" hint={`A ${max}-hour maximum ${config.per}`}>
         <Panel className="d-flex flex-column gap-2">
-          <HoursBar max={18} elsewhere={6} label="18 hours a week: 6 already taught elsewhere, 12 left for this timetable" />
+          <HoursBar
+            max={max}
+            elsewhere={elsewhere}
+            label={`${max} hours ${config.per}: ${elsewhere} already taught elsewhere, ${max - elsewhere} left for this timetable`}
+          />
           <HoursLegend />
         </Panel>
       </Section>
@@ -20,7 +25,7 @@ function WeeklyHoursIntroductionStep({ nextStep }) {
         <div className="d-flex flex-column gap-2">
           <span className="d-inline-flex align-items-center gap-2 cw-muted font-size-xs">
             <Icon icon="lucide:calendar-range" width={14} height={14} />
-            Lessons in other semesters' timetables and joint courses count too.
+            {config.intro.elsewhere}
           </span>
           <span className="d-inline-flex align-items-center gap-2 cw-muted font-size-xs">
             <Icon icon="lucide:sliders-horizontal" width={14} height={14} />
@@ -32,4 +37,4 @@ function WeeklyHoursIntroductionStep({ nextStep }) {
   );
 }
 
-export default WeeklyHoursIntroductionStep;
+export default HoursIntroductionStep;

@@ -90,13 +90,15 @@ const buildSoftConstraints = (softConstraints) => {
   });
   const dailyLimits = buildDailyClassLimits(softConstraints?.schedule_periods_per_day);
   if (dailyLimits) body.schedule_periods_per_day = dailyLimits;
-  const weeklyHours = buildTeacherWeeklyHours(softConstraints?.teacher_weekly_hours);
+  const weeklyHours = buildTeacherHours(softConstraints?.teacher_weekly_hours);
   if (weeklyHours) body.teacher_max_weekly_hours = weeklyHours;
+  const dailyHours = buildTeacherHours(softConstraints?.teacher_daily_hours);
+  if (dailyHours) body.teacher_max_daily_hours = dailyHours;
   return body;
 };
 
-/** Most teaching hours a week, with the teachers who differ; null until saved. */
-export const buildTeacherWeeklyHours = (hours) => {
+/** Most teaching hours a week or a day, with the teachers who differ; null until saved. */
+export const buildTeacherHours = (hours) => {
   const isHours = (value) => Number.isInteger(value) && value >= 1;
   if (!hours?.enabled || !isHours(hours.max_hours)) return null;
   const exceptions = (hours.teacher_exceptions ?? [])
