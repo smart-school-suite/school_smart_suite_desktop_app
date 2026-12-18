@@ -2218,6 +2218,32 @@ textarea::-webkit-scrollbar-thumb:hover {
   min-height: calc(2 * 1.5em); /* always reserve two lines */
   line-height: 1.5;
 }
+/* Course card badges, both themes: a very light shade with deep text
+   (about 8:1). Specific enough to win over the badge utility classes and
+   the dark theme badge tints. */
+.teacher-card.course-card .status-badge[data-variant="success"] {
+  background-color: #dcfce7 !important;
+  color: #14532d !important;
+}
+.teacher-card.course-card .status-badge[data-variant="primary"] {
+  background-color: #e0f2fe !important;
+  color: #0c4a6e !important;
+}
+.teacher-card.course-card .status-badge[data-variant="warning"] {
+  background-color: #ffedd5 !important;
+  color: #7c2d12 !important;
+}
+.teacher-card.course-card .status-badge[data-variant="danger"] {
+  background-color: #fee2e2 !important;
+  color: #7f1d1d !important;
+}
+.teacher-card.course-card .status-badge[data-variant="neutral"] {
+  background-color: #f4f4f5 !important;
+  color: #27272a !important;
+}
+.course-card .status-badge {
+  font-weight: 600;
+}
 .course-card__avatar-empty {
   width: 2rem;
   height: 2rem;
@@ -5842,37 +5868,6 @@ textarea::-webkit-scrollbar-thumb:hover {
 }
 [data-bs-theme="dark"] .course-card__avatar-empty {
   border-color: #52525b;
-}
-
-/* Course card badges: a very light shade with deep text, so they keep
-   7:1 contrast on the dark card (tinted fills failed contrast here). */
-[data-bs-theme="dark"] .course-card .status-badge[data-variant="success"] {
-  background-color: #dcfce7 !important;
-  color: #14532d !important;
-}
-[data-bs-theme="dark"] .course-card .status-badge[data-variant="primary"] {
-  background-color: #e0f2fe !important;
-  color: #0c4a6e !important;
-}
-[data-bs-theme="dark"] .course-card .status-badge[data-variant="warning"] {
-  background-color: #ffedd5 !important;
-  color: #7c2d12 !important;
-}
-[data-bs-theme="dark"] .course-card .status-badge[data-variant="danger"] {
-  background-color: #fee2e2 !important;
-  color: #7f1d1d !important;
-}
-[data-bs-theme="dark"] .course-card .status-badge[data-variant="neutral"] {
-  background-color: #f4f4f5 !important;
-  color: #27272a !important;
-}
-[data-bs-theme="dark"] .course-card .status-badge {
-  font-weight: 600;
-}
-/* Course types: a light shade of the type's own hue with deep text. */
-[data-bs-theme="dark"] .teacher-card__chip--tinted {
-  background: var(--chip-tone-bg) !important;
-  color: var(--chip-tone-fg) !important;
 }
 
 /* Chips (components/Card/ChipRow.jsx) */

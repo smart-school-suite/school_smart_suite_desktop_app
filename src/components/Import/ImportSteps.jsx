@@ -54,7 +54,7 @@ export default function ImportSteps({
   }, [steps, stepIndex]);
 
   return (
-    <nav ref={navRef} aria-label={ariaLabel} className={`position-relative border-bottom px-3 flex-shrink-0 ${className}`}>
+    <nav ref={navRef} aria-label={ariaLabel} className={`position-relative overflow-hidden border-bottom px-3 flex-shrink-0 ${className}`}>
       <ol className="d-flex flex-row align-items-center gap-1 m-0 p-0 list-unstyled" style={{ height: "2.1rem" }}>
         {steps.map((step, index) => (
           <StepItem
@@ -71,7 +71,9 @@ export default function ImportSteps({
         {fit.counter && <Counter stepIndex={stepIndex} total={steps.length} />}
       </ol>
 
-      {/* Invisible copy of the same line with every label, to know what fits. */}
+      {/* Invisible copy of the same line with every label, to know what fits.
+          The nav clips it: left to stick out, it widened the drawer overlay,
+          which then scrolled sideways and pulled the drawer off the edge. */}
       <ol
         ref={fullRef}
         aria-hidden="true"
