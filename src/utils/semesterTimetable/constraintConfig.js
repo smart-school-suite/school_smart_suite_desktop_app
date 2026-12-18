@@ -64,6 +64,11 @@ export const CONSTRAINT_STATE = {
     field: "teacher_weekly_hours",
     isSet: (value) => Boolean(value?.enabled),
   },
+  teacher_daily_hours: {
+    group: "soft_constraints",
+    field: "teacher_daily_hours",
+    isSet: (value) => Boolean(value?.enabled),
+  },
 };
 
 const groups = (hard, soft) => ({ hard_constraints: hard ?? {}, soft_constraints: soft ?? {} });

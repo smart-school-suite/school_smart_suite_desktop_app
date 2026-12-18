@@ -1,10 +1,10 @@
-import { formatHours, isValidHours } from "./weeklyHours";
+import { formatHours, isValidHours } from "./teacherHours";
 
 /**
  * A teacher's week against their maximum: hours already taught elsewhere,
  * then what is left for this timetable. Over the maximum shows in red.
  */
-function HoursBar({ max, elsewhere = 0, label, scaleTo }) {
+function HoursBar({ max, elsewhere = 0, label, scaleTo, elsewhereDay = null }) {
   const limit = isValidHours(max) ? max : null;
   // `scaleTo` puts bars of a list on one scale, so they compare.
   const scale = Math.max(limit ?? 0, elsewhere, scaleTo ?? 0, 1);
@@ -15,20 +15,22 @@ function HoursBar({ max, elsewhere = 0, label, scaleTo }) {
 
   return (
     <span className="cw-hours">
-      <span className="cw-hours__bar" role="img" aria-label={label ?? summary(limit, elsewhere, left)}>
+      <span className="cw-hours__bar" role="img" aria-label={label ?? summary(limit, elsewhere, left, elsewhereDay)}>
         {busyShare > 0 && <span className="cw-hours__seg is-busy" style={{ width: `${busyShare * 100}%` }} />}
         {overShare > 0 && <span className="cw-hours__seg is-over" style={{ width: `${overShare * 100}%` }} />}
         {leftShare > 0 && <span className="cw-hours__seg is-left" style={{ width: `${leftShare * 100}%` }} />}
       </span>
-      <span className={`cw-hours__text ${left === 0 ? "is-over" : ""}`}>{summary(limit, elsewhere, left)}</span>
+      <span className={`cw-hours__text ${left === 0 ? "is-over" : ""}`}>{summary(limit, elsewhere, left, elsewhereDay)}</span>
     </span>
   );
 }
 
-const summary = (limit, elsewhere, left) => {
-  if (limit === null) return elsewhere > 0 ? `${formatHours(elsewhere)} elsewhere` : "No maximum";
-  if (left === 0) return elsewhere > 0 ? `${formatHours(elsewhere)} elsewhere, none left` : "None left";
-  return elsewhere > 0 ? `${formatHours(left)} left · ${formatHours(elsewhere)} elsewhere` : `Up to ${formatHours(limit)}`;
+// `elsewhereDay` names the day the hours elsewhere fall on (daily hours).
+const summary = (limit, elsewhere, left, elsewhereDay) => {
+  const busy = `${formatHours(elsewhere)} elsewhere${elsewhereDay ? ` ${elsewhereDay}` : ""}`;
+  if (limit === null) return elsewhere > 0 ? busy : "No maximum";
+  if (left === 0) return elsewhere > 0 ? `${busy}, none left` : "None left";
+  return elsewhere > 0 ? `${formatHours(left)} left · ${busy}` : `Up to ${formatHours(limit)}`;
 };
 
 export function HoursLegend() {
