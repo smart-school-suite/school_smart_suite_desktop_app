@@ -275,10 +275,13 @@ function OptionCard({ option, picked = false, blocked = false, stale = false, on
           {picked && <Check size={10} strokeWidth={3.5} />}
         </span>
       </span>
-      <span className="cw-ao__teacher text-truncate">{option.teacher?.name}</span>
-      <span className="cw-ao__where">
-        <span className="text-truncate">{where}</span>
-        {option.course?.code && <span className="cw-ao__code">{option.course.code}</span>}
+      {/* Who and where, grouped apart from the course and kept at the bottom. */}
+      <span className="cw-ao__details">
+        <span className="cw-ao__teacher text-truncate">{option.teacher?.name}</span>
+        <span className="cw-ao__where">
+          <span className="text-truncate">{where}</span>
+          {option.course?.code && <span className="cw-ao__code">{option.course.code}</span>}
+        </span>
       </span>
       {stale && <span className="cw-ao__stale">No longer free · click to remove</span>}
     </button>
