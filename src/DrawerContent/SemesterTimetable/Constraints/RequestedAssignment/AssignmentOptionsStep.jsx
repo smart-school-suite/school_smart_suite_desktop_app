@@ -252,32 +252,43 @@ function AssignmentOptionsStep({ nextStep, previousStep }) {
   );
 }
 
+// One hue per course, the same in every period, so a course is found by colour.
+const COURSE_TONES = ["#0ea5e9", "#8b5cf6", "#f59e0b", "#10b981", "#f43f5e", "#14b8a6", "#6366f1", "#ec4899"];
+const toneOf = (id) => {
+  const text = String(id ?? "");
+  let hash = 0;
+  for (let index = 0; index < text.length; index += 1) hash = (hash * 31 + text.charCodeAt(index)) >>> 0;
+  return COURSE_TONES[hash % COURSE_TONES.length];
+};
+
 function OptionCard({ option, picked = false, blocked = false, stale = false, onClick }) {
-  const hallCaption = [option.hall?.name, option.hall?.capacity ? `${option.hall.capacity} seats` : null].filter(Boolean).join(" · ");
   return (
     <button
       type="button"
       aria-pressed={picked}
       disabled={blocked}
       className={`cw-ao ${picked ? "is-picked" : ""} ${blocked ? "is-blocked" : ""} ${stale ? "is-stale" : ""}`}
+      style={{ "--ao-tone": toneOf(option.course?.id ?? option.course?.name) }}
+      title={option.course?.name}
       onClick={onClick}
     >
-      <span className="cw-ao__course">
-        <span className="cw-ao__name">{option.course?.name}</span>
-        {option.course?.code && <span className="cw-ao__code">{option.course.code}</span>}
+      <span className="cw-ao__top">
+        <span className="cw-ao__code">{option.course?.code ?? "Course"}</span>
         {picked && (
           <span className="cw-period__check" aria-hidden="true">
             <Check size={11} strokeWidth={3.5} />
           </span>
         )}
       </span>
+      <span className="cw-ao__name">{option.course?.name}</span>
       <span className="cw-ao__meta">
         <User size={12} aria-hidden="true" />
-        {option.teacher?.name}
+        <span className="text-truncate">{option.teacher?.name}</span>
       </span>
       <span className="cw-ao__meta">
         <DoorOpen size={12} aria-hidden="true" />
-        {hallCaption}
+        <span className="text-truncate">{option.hall?.name}</span>
+        {option.hall?.capacity ? <span className="cw-ao__seats">{option.hall.capacity} seats</span> : null}
       </span>
       {stale && <span className="cw-ao__stale">No longer free · click to remove</span>}
     </button>
