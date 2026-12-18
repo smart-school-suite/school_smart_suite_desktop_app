@@ -94,7 +94,22 @@ const buildSoftConstraints = (softConstraints) => {
   if (weeklyHours) body.teacher_max_weekly_hours = weeklyHours;
   const dailyHours = buildTeacherHours(softConstraints?.teacher_daily_hours);
   if (dailyHours) body.teacher_max_daily_hours = dailyHours;
+  const frequency = buildCourseFrequency(softConstraints?.course_daily_frequency);
+  if (frequency) body.course_max_daily_frequency = frequency;
   return body;
+};
+
+/** Most periods of a course a day, with the courses that differ; null until saved. */
+export const buildCourseFrequency = (limits) => {
+  const isCount = (value) => Number.isInteger(value) && value >= 1;
+  if (!limits?.enabled || !isCount(limits.max_frequency)) return null;
+  const exceptions = (limits.course_exceptions ?? [])
+    .filter((item) => item?.course_id && isCount(item.max_frequency))
+    .map(({ course_id, max_frequency }) => ({ course_id, max_frequency }));
+  return {
+    max_frequency: limits.max_frequency,
+    ...(exceptions.length > 0 && { course_exceptions: exceptions }),
+  };
 };
 
 /** Most teaching hours a week or a day, with the teachers who differ; null until saved. */
