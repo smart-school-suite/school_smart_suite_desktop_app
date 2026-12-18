@@ -7,6 +7,7 @@ import OperationalPeriodWizzard from "../../../DrawerContent/SemesterTimetable/C
 import DailyClassLimitWizzard from "../../../DrawerContent/SemesterTimetable/Constraints/Schedule/DailyClassLimit/DailyClassLimitWizzard";
 import PeriodDurationWizzard from "../../../DrawerContent/SemesterTimetable/Constraints/Schedule/PeriodDuration/PeriodDurationWizzard";
 import RequestedAssignmentWizzard from "../../../DrawerContent/SemesterTimetable/Constraints/RequestedAssignment/RequestedAssignmentWizzard";
+import TeacherWeeklyHoursWizzard from "../../../DrawerContent/SemesterTimetable/Constraints/Teacher/TeacherWeeklyHours/TeacherWeeklyHoursWizzard";
 import TeacherRequestedSlotWizzard from "../../../DrawerContent/SemesterTimetable/Constraints/Teacher/TeacherRequestedSlot/TeacherRequestedSlotWizzard";
 
 /**
@@ -56,6 +57,10 @@ export const semesterTimetableConstraintMap = {
   },
   requested_assignments: {
     component: RequestedAssignmentWizzard,
+    editor: "drawer",
+  },
+  teacher_weekly_hours: {
+    component: TeacherWeeklyHoursWizzard,
     editor: "drawer",
   },
 };

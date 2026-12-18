@@ -100,6 +100,13 @@ const makeSoftConstraints = () => ({
     max_periods: null,
     day_exceptions: [],
   },
+  // Most teaching hours a teacher may have in a week (soft), counting their
+  // lessons in other timetables. Sent only once saved (enabled).
+  teacher_weekly_hours: {
+    enabled: false,
+    max_hours: null,
+    teacher_exceptions: [],
+  },
 });
 
 const initialState = {
@@ -122,6 +129,15 @@ const dailyLimits = (state) => {
     };
   }
   return state.soft_constraints.schedule_periods_per_day;
+};
+
+const weeklyHours = (state) => {
+  state.soft_constraints ??= {};
+  if (!state.soft_constraints.teacher_weekly_hours) {
+    state.soft_constraints.teacher_weekly_hours = { enabled: false, max_hours: null, teacher_exceptions: [] };
+  }
+  state.soft_constraints.teacher_weekly_hours.teacher_exceptions ??= [];
+  return state.soft_constraints.teacher_weekly_hours;
 };
 
 const toCount = (value) =>
@@ -926,12 +942,40 @@ const semesterTimetableSlice = createSlice({
     setDailyClassLimitsEnabled(state, action) {
       dailyLimits(state).enabled = Boolean(action.payload);
     },
+
+    /* Teacher weekly hours (teacher_weekly_hours) ------------------------ */
+    setTeacherWeeklyMaxHours(state, action) {
+      weeklyHours(state).max_hours = toCount(action.payload);
+    },
+    toggleTeacherWeeklyException(state, action) {
+      const hours = weeklyHours(state);
+      const { teacher_id, teacher_name } = action.payload;
+      const id = String(teacher_id);
+      if (hours.teacher_exceptions.some((item) => String(item.teacher_id) === id)) {
+        hours.teacher_exceptions = hours.teacher_exceptions.filter((item) => String(item.teacher_id) !== id);
+        return;
+      }
+      // Starts from the default so only what differs has to change.
+      hours.teacher_exceptions.push({ teacher_id, teacher_name: teacher_name ?? null, max_hours: hours.max_hours });
+    },
+    setTeacherWeeklyException(state, action) {
+      const { teacher_id, max_hours } = action.payload;
+      const exception = weeklyHours(state).teacher_exceptions.find((item) => String(item.teacher_id) === String(teacher_id));
+      if (exception) exception.max_hours = toCount(max_hours);
+    },
+    setTeacherWeeklyHoursEnabled(state, action) {
+      weeklyHours(state).enabled = Boolean(action.payload);
+    },
   },
 });
 
 export const {
   loadConstraints,
   clearConstraint,
+  setTeacherWeeklyMaxHours,
+  toggleTeacherWeeklyException,
+  setTeacherWeeklyException,
+  setTeacherWeeklyHoursEnabled,
   clearAllConstraints,
   addRequestDay,
   removeRequestDay,
