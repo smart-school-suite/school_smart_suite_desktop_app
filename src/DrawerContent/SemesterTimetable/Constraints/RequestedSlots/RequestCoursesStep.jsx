@@ -18,7 +18,7 @@ const MASCOT_HEIGHT = "6rem";
 const listOf = (response) => (Array.isArray(response?.data) ? response.data : Array.isArray(response) ? response : []);
 
 // Every word of the query must appear in the title, code, types or teachers.
-const matches = (course, query) => {
+export const matches = (course, query) => {
   const terms = (query ?? "").toLowerCase().trim().split(/\s+/).filter(Boolean);
   if (terms.length === 0) return true;
   const text = [

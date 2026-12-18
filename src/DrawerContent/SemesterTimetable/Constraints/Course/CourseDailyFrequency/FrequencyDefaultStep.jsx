@@ -1,0 +1,49 @@
+import { useDispatch } from "react-redux";
+import { Note, Section, WizardFooter, WizardStep } from "../../../../../components/SemesterTimetable/ConstraintWizard/WizardPrimitives";
+import { setCourseFrequencyMax } from "../../../../../Slices/SemesterTimetable/semesterTimetableSlice";
+import ClassCountInput from "../../Schedule/DailyClassLimit/ClassCountInput";
+import FrequencyCells from "./FrequencyCells";
+import { isValidFrequency, MAX_FREQUENCY, useCourseFrequency } from "./courseFrequency";
+
+function FrequencyDefaultStep({ nextStep, previousStep }) {
+  const dispatch = useDispatch();
+  const { limits, courses, dayPeriods } = useCourseFrequency();
+  const max = limits.max_frequency;
+  // With few courses, a low maximum leaves periods nobody can fill.
+  const fillable = isValidFrequency(max) && courses.length > 0 ? max * courses.length : null;
+
+  return (
+    <WizardStep
+      title="Most periods a day"
+      description="For every course of this timetable."
+      footer={
+        <WizardFooter onBack={previousStep} onNext={nextStep} nextDisabled={!isValidFrequency(max)} hint="Set the maximum" />
+      }
+    >
+      <Section>
+        <div className="cw-panel d-flex flex-column gap-3">
+          <ClassCountInput
+            label="Maximum"
+            unit="periods a day"
+            value={max}
+            min={1}
+            max={MAX_FREQUENCY}
+            onChange={(value) => dispatch(setCourseFrequencyMax(value))}
+          />
+          {isValidFrequency(max) && <FrequencyCells max={max} periods={dayPeriods} />}
+        </div>
+      </Section>
+
+      {fillable !== null && dayPeriods !== null && fillable < dayPeriods && (
+        <Section>
+          <Note icon="lucide:triangle-alert">
+            {courses.length} {courses.length === 1 ? "course" : "courses"} at {max} a day fill at most {fillable} of the{" "}
+            {dayPeriods} periods of your longest day. The rest stay free.
+          </Note>
+        </Section>
+      )}
+    </WizardStep>
+  );
+}
+
+export default FrequencyDefaultStep;
