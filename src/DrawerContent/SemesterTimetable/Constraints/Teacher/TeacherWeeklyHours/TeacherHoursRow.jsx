@@ -1,0 +1,49 @@
+import { Badge, BADGE_VARIANT } from "@/components/Renderer/badges";
+import Button from "../../../../../components/Buttons/Button";
+import ClassCountInput from "../../Schedule/DailyClassLimit/ClassCountInput";
+import HoursBar from "./HoursBar";
+import { MAX_WEEKLY_HOURS } from "./weeklyHours";
+
+/** One teacher in a list: name, their maximum (editable when `onChange`), their week as a bar. */
+function TeacherHoursRow({ name, max, elsewhere, isCustom = false, onChange, onRemove, scaleTo }) {
+  return (
+    <li className="cw-dayrow cw-hoursrow">
+      <span className="cw-dayrow__day text-truncate" title={name}>
+        {name}
+      </span>
+      <span className="cw-dayrow__value">
+        <span className="d-flex flex-row flex-wrap align-items-center gap-3">
+          {onChange ? (
+            <ClassCountInput
+              compact
+              size="sm"
+              label={`Most teaching hours a week for ${name}`}
+              value={max}
+              min={1}
+              max={MAX_WEEKLY_HOURS}
+              onChange={onChange}
+            />
+          ) : (
+            <span className="fw-semibold font-size-sm text-nowrap">{Number.isInteger(max) ? `${max} h` : "—"}</span>
+          )}
+          <HoursBar max={max} elsewhere={elsewhere} scaleTo={scaleTo} />
+        </span>
+      </span>
+      <span className="cw-dayrow__meta">
+        {isCustom && !onRemove && <Badge variant={BADGE_VARIANT.PRIMARY}>Own</Badge>}
+        {onRemove && (
+          <Button
+            variant="ghost"
+            size="sm"
+            icon="lucide:x"
+            onClick={onRemove}
+            aria-label={`Remove ${name}`}
+            title={`Remove ${name}`}
+          />
+        )}
+      </span>
+    </li>
+  );
+}
+
+export default TeacherHoursRow;
