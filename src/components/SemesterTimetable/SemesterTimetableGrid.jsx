@@ -1,3 +1,5 @@
+import toast from "react-hot-toast";
+import ToastWarning from "../Toast/ToastWarning";
 import {
   autoUpdate,
   flip,
@@ -44,6 +46,7 @@ import PeriodCard from "../Card/PeriodCard";
 import FreePeriodCard from "../Card/FreePeriodCard";
 import { Drawer } from "../drawer/Drawer";
 import DrawerTrigger from "../drawer/DrawerTrigger";
+import { useSemesterJointCourses } from "../../hooks/semesterTimetable/useSemesterJointCourses";
 import { breaksIncomplete, describeBreaks } from "../../utils/semesterTimetable/breakMode";
 import ConstraintSummary from "../Timetable/ConstraintSummary";
 import { useGetSemesterTimetableConstraints } from "../../hooks/semesterTimetable/useGetSemesterTimetableConstraint";
@@ -199,8 +202,21 @@ function useStartGeneration() {
   const { mutate: generateTimetable, isPending } =
     useGenerateSemesterTimetable();
 
+  const { data: jointCourses } = useSemesterJointCourses(semesterTimetable.schoolSemester?.id);
+  const missingJoint = jointCourses?.data?.summary?.not_configured_count ?? 0;
+
   const start = () => {
     if (isPending) return;
+    // Generation stops on a joint course without a time: say so up front.
+    if (missingJoint > 0) {
+      toast.custom(
+        <ToastWarning
+          title={"Joint Courses Need A Time"}
+          description={`${missingJoint} joint course${missingJoint === 1 ? "" : "s"} of this semester ${missingJoint === 1 ? "has" : "have"} no time yet. Set ${missingJoint === 1 ? "it" : "them"} on the joint course timetable, then generate.`}
+        />,
+      );
+      return;
+    }
     handleGenerateTimetable(
       semesterTimetable.hard_constraints,
       generateTimetable,
@@ -318,8 +334,10 @@ function TimetableGridPlaceholder() {
   };
   const Editor = active ? semesterTimetableConstraintMap[active.key]?.component : null;
   const { isConfigured } = useStartGeneration();
+  const { data: jointCourses } = useSemesterJointCourses(semesterTimetable.schoolSemester?.id);
 
   const range = (start, end) => (start && end ? `${start} – ${end}` : "Not set");
+  const jointSummary = jointCourses?.data?.summary;
   const duration = hardConstraints?.schedule_period_duration_minutes?.duration_minutes;
   const rows = [
     {
@@ -337,6 +355,18 @@ function TimetableGridPlaceholder() {
       value: describeBreaks(hardConstraints?.break_period),
       onEdit: editable("break_period"),
     },
+    // Read only: shown when the semester has joint courses.
+    ...(jointSummary?.course_count
+      ? [
+          {
+            label: "Joint courses",
+            value: jointSummary.not_configured_count
+              ? `${jointSummary.not_configured_count} of ${jointSummary.course_count} need a time`
+              : `${jointSummary.course_count} fixed`,
+            onEdit: editable("required_joint_course_periods"),
+          },
+        ]
+      : []),
   ];
 
   return (
@@ -352,9 +382,11 @@ function TimetableGridPlaceholder() {
         </div>
         <ConstraintSummary rows={rows} />
         <span className="font-size-xs text-iron-500 text-center">
-          {isConfigured
-            ? "The other constraints are in the list on the left."
-            : breaksIncomplete(hardConstraints?.break_period)
+          {jointSummary?.not_configured_count
+            ? "Set the missing joint course times on the joint course timetable before generating."
+            : isConfigured
+              ? "The other constraints are in the list on the left."
+              : breaksIncomplete(hardConstraints?.break_period)
               ? "Finish the break times, or choose \"No break periods\" in Breaks."
               : "Set the teaching hours and period length to generate the timetable. Breaks are optional."}
         </span>
