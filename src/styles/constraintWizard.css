@@ -2158,7 +2158,8 @@
 .cw .cw-ao {
   display: flex;
   flex-direction: column;
-  gap: 0.125rem;
+  /* The course, then a clear gap, then who and where. */
+  gap: 0.75rem;
   min-width: 0;
   padding: 0.5rem 0.625rem;
   border: 1px solid transparent;
@@ -2218,7 +2219,7 @@
   overflow: hidden;
   font-size: 0.8125rem;
   font-weight: 600;
-  line-height: 1.35;
+  line-height: 1.4;
   color: var(--text-primary, var(--iron-900));
 }
 
@@ -2241,8 +2242,18 @@
   background: var(--cw-accent);
 }
 
+.cw .cw-ao__details {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  min-width: 0;
+  /* Cards in a row share a height: who and where line up at the bottom. */
+  margin-top: auto;
+}
+
 .cw .cw-ao__teacher {
   font-size: 0.75rem;
+  line-height: 1.4;
   color: var(--cw-ink);
 }
 
