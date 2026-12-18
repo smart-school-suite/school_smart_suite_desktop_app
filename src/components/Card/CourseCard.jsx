@@ -6,20 +6,16 @@ import TeacherAvatar from "./TeacherAvatar";
 import { htmlToPlainText } from "../../utils/richText/richText";
 import { chipTone } from "../../utils/color/chipTone";
 
-// The school's colours as they are; in dark mode the chip uses a readable
-// tone of the same hue instead (see .teacher-card__chip--tinted).
+// A readable tone of the type's own colour: a very light shade behind deep
+// text (7:1). The school's colours are used as they are only when they
+// can't be read as hex.
 const typeChips = (course) =>
   (course?.types ?? []).map((type) => {
     const tone = chipTone(type?.text_color, type?.background_color);
     return {
       key: type?.id ?? type?.name,
       label: type?.name,
-      className: tone ? "teacher-card__chip--tinted" : undefined,
-      style: {
-        background: type?.background_color,
-        color: type?.text_color,
-        ...(tone && { "--chip-tone-bg": tone.background, "--chip-tone-fg": tone.color }),
-      },
+      style: tone ?? { background: type?.background_color, color: type?.text_color },
     };
   });
 
