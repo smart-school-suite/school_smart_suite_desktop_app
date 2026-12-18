@@ -1,11 +1,21 @@
-import { RequestReviewStep } from "../RequestedSlots/RequestSteps";
 import { REQUEST_CONSTRAINTS } from "../../../../utils/semesterTimetable/requestedSlots";
+import { TimelineReviewStep } from "../RequestedSlots/TimelineReviewStep";
 
+// The course names the lesson in its period; its teacher and hall were chosen with it.
+const lessonLabel = (request) => request.course_name ?? "Requested lesson";
+
+/** Each day with assignments, in full, with each requested lesson in its period. */
 function RequestedAssignmentReviewStep(props) {
   return (
-    <RequestReviewStep
-      config={REQUEST_CONSTRAINTS.requested_assignments}
+    <TimelineReviewStep
       {...props}
+      config={REQUEST_CONSTRAINTS.requested_assignments}
+      field="course_id"
+      nameOf={{}}
+      labelOf={lessonLabel}
+      noun={{ one: "course", many: "courses" }}
+      builderStep="REQUESTED_ASSIGNMENT_BUILDER_STEP"
+      savedTitle="Assignments saved"
     />
   );
 }
