@@ -1557,8 +1557,7 @@
 }
 
 .ctl-row:hover .ctl-remove,
-.ctl-remove:focus-visible,
-.ctl-remove.is-armed {
+.ctl-remove:focus-visible {
   display: inline-flex;
 }
 
@@ -1568,14 +1567,9 @@
   visibility: hidden;
 }
 
-.ctl-remove:hover,
-.ctl-remove.is-armed {
+.ctl-remove:hover {
   border-color: #fda29b;
   color: #b42318 !important;
-}
-
-.ctl-remove.is-armed {
-  background: #fef3f2;
 }
 
 .ctl-head-action {
@@ -1588,8 +1582,7 @@
   font-size: 0.6875rem !important;
 }
 
-.ctl-head-action:hover,
-.ctl-head-action.is-armed {
+.ctl-head-action:hover {
   color: #b42318 !important;
 }
 
@@ -2564,16 +2557,11 @@
 }
 
 /* Configured constraints, quick remove and version settings */
-[data-bs-theme="dark"] .ctl-remove:hover,
-[data-bs-theme="dark"] .ctl-remove.is-armed {
+[data-bs-theme="dark"] .ctl-remove:hover {
   border-color: rgba(248, 113, 113, 0.45);
   color: #fca5a5 !important;
 }
-[data-bs-theme="dark"] .ctl-remove.is-armed {
-  background: rgba(248, 113, 113, 0.12);
-}
-[data-bs-theme="dark"] .ctl-head-action:hover,
-[data-bs-theme="dark"] .ctl-head-action.is-armed {
+[data-bs-theme="dark"] .ctl-head-action:hover {
   color: #fca5a5 !important;
 }
 [data-bs-theme="dark"] .ctl-notice--warn {
