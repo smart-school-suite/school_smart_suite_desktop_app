@@ -2,7 +2,8 @@ import { Icon } from "@iconify/react";
 import { useSelector } from "react-redux";
 import TextDisplay from "../TextComponents/TextDisplay";
 import { X } from "lucide-react";
-function ToastSuccess({ title, description, closeToast }) {
+/** `action`: optional { label, onClick }, e.g. an Undo button under the text. */
+function ToastSuccess({ title, description, closeToast, action }) {
   const darkMode = useSelector((state) => state.theme.darkMode);
   return (
     <>
@@ -34,6 +35,15 @@ function ToastSuccess({ title, description, closeToast }) {
             <div className="font-size-sm fw-light">
               <TextDisplay content={description} maxLength={70} />
             </div>
+            {action && (
+              <button
+                type="button"
+                className="align-self-start border-0 bg-transparent p-0 mt-1 font-size-sm fw-semibold text-primary"
+                onClick={action.onClick}
+              >
+                {action.label}
+              </button>
+            )}
           </div>
         </div>
       </div>

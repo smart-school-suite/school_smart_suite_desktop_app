@@ -1,8 +1,8 @@
 import { Icon } from "@iconify/react";
 import { AnimatePresence, motion } from "framer-motion";
-import { useEffect, useMemo, useState } from "react";
+import { useMemo, useState } from "react";
 import toast from "react-hot-toast";
-import { useDispatch, useSelector } from "react-redux";
+import { useDispatch, useSelector, useStore } from "react-redux";
 import { useSemesterJointCourses } from "../../hooks/semesterTimetable/useSemesterJointCourses";
 import { useVersionSettingsStatus } from "../../hooks/semesterTimetable/useVersionConstraints";
 import { useGetSemesterTimetableConstraints } from "../../hooks/semesterTimetable/useGetSemesterTimetableConstraint";
@@ -11,6 +11,7 @@ import {
   clearAllConstraints,
   clearConstraint,
   loadConstraints,
+  restoreConstraint,
   setTimetableVersion,
 } from "../../Slices/SemesterTimetable/semesterTimetableSlice";
 import { CONSTRAINT_STATE } from "../../utils/semesterTimetable/constraintConfig";
@@ -400,6 +401,51 @@ function ConstraintNavigator() {
 
   const disabled = !schoolSemester;
   const settings = useVersionSettingsStatus();
+  const store = useStore();
+
+  // Clearing acts at once and offers Undo, so a click is never lost to a
+  // confirm step. Undo only applies to the version it was cleared in.
+  const offerUndo = ({ title, description, undo }) => {
+    const versionId = store.getState().semesterTimetable.timetableVersion?.id ?? null;
+    toast.custom(
+      (t) => (
+        <ToastSuccess
+          title={title}
+          description={description}
+          closeToast={() => toast.dismiss(t.id)}
+          action={{
+            label: "Undo",
+            onClick: () => {
+              toast.dismiss(t.id);
+              if ((store.getState().semesterTimetable.timetableVersion?.id ?? null) === versionId) undo();
+            },
+          }}
+        />
+      ),
+      { id: "constraint-undo", duration: 6000 },
+    );
+  };
+
+  const removeConstraint = (constraint) => {
+    const entry = CONSTRAINT_STATE[constraint.key];
+    const previous = store.getState().semesterTimetable[entry.group]?.[entry.field];
+    dispatch(clearConstraint(constraint.key));
+    offerUndo({
+      title: "Constraint Removed",
+      description: `${constraint.name} is no longer configured.`,
+      undo: () => dispatch(restoreConstraint({ key: constraint.key, value: previous })),
+    });
+  };
+
+  const clearAll = () => {
+    const { hard_constraints, soft_constraints } = store.getState().semesterTimetable;
+    dispatch(clearAllConstraints());
+    offerUndo({
+      title: "Constraints Cleared",
+      description: `All constraint settings were removed${settings.version ? ` from ${settings.version.label}` : ""}.`,
+      undo: () => dispatch(loadConstraints({ hard_constraints, soft_constraints })),
+    });
+  };
   const configured = new Set(settings.configured);
   const { data: jointCourses } = useSemesterJointCourses(schoolSemester?.id);
   const jointSummary = jointCourses?.data?.summary;
@@ -416,21 +462,14 @@ function ConstraintNavigator() {
           </span>
         )}
         {configured.size > 0 && !disabled && (
-          <ConfirmAction
+          <button
+            type="button"
             className="ctl-head-action"
-            label="Clear all"
-            confirmLabel="Clear all?"
-            title="Remove every constraint setting"
-            onConfirm={() => {
-              dispatch(clearAllConstraints());
-              toast.custom(
-                <ToastSuccess
-                  title={"Constraints Cleared"}
-                  description={`All constraint settings were removed${settings.version ? ` from ${settings.version.label}` : ""}.`}
-                />,
-              );
-            }}
-          />
+            title="Remove every constraint setting (you can undo)"
+            onClick={clearAll}
+          >
+            Clear all
+          </button>
         )}
       </div>
 
@@ -581,21 +620,18 @@ function ConstraintNavigator() {
                                 </span>
                               </button>
                               {isSet && ready && CONSTRAINT_STATE[constraint.key] && (
-                                <ConfirmAction
+                                <button
+                                  type="button"
                                   className="ctl-remove"
-                                  icon="lucide:x"
-                                  confirmLabel="Remove"
-                                  title={`Remove ${constraint.name} settings`}
-                                  onConfirm={() => {
-                                    dispatch(clearConstraint(constraint.key));
-                                    toast.custom(
-                                      <ToastSuccess
-                                        title={"Constraint Removed"}
-                                        description={`${constraint.name} is no longer configured.`}
-                                      />,
-                                    );
+                                  title={`Remove ${constraint.name} settings (you can undo)`}
+                                  aria-label={`Remove ${constraint.name} settings`}
+                                  onClick={(event) => {
+                                    event.stopPropagation();
+                                    removeConstraint(constraint);
                                   }}
-                                />
+                                >
+                                  <Icon icon="lucide:x" width={13} height={13} />
+                                </button>
                               )}
                             </li>
                           );
@@ -655,47 +691,6 @@ function ConstraintNavigator() {
 /* -------------------------------------------------------------------------- */
 /* Settings status                                                            */
 /* -------------------------------------------------------------------------- */
-
-/**
- * A small button that asks once more before acting: the first click arms it
- * ("Remove"), the second acts. It disarms after a few seconds or on leave.
- */
-function ConfirmAction({ label, confirmLabel, icon, title, onConfirm, className = "" }) {
-  const [armed, setArmed] = useState(false);
-  useEffect(() => {
-    if (!armed) return undefined;
-    const timer = setTimeout(() => setArmed(false), 3000);
-    return () => clearTimeout(timer);
-  }, [armed]);
-
-  return (
-    <button
-      type="button"
-      className={`${className} ${armed ? "is-armed" : ""}`}
-      title={armed ? "Click again to confirm" : title}
-      aria-label={armed ? `${confirmLabel}: click again to confirm` : title}
-      onMouseLeave={() => setArmed(false)}
-      onBlur={() => setArmed(false)}
-      onClick={(event) => {
-        event.stopPropagation();
-        if (!armed) {
-          setArmed(true);
-          return;
-        }
-        setArmed(false);
-        onConfirm();
-      }}
-    >
-      {armed ? (
-        <span>{confirmLabel}</span>
-      ) : icon ? (
-        <Icon icon={icon} width={13} height={13} />
-      ) : (
-        <span>{label}</span>
-      )}
-    </button>
-  );
-}
 
 /** Which version the settings belong to, and whether they still match its result. */
 function VersionSettingsNotice({ settings }) {

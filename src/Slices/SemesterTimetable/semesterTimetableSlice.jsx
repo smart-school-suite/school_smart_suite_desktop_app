@@ -198,6 +198,13 @@ const semesterTimetableSlice = createSlice({
       const defaults = entry.group === "hard_constraints" ? makeHardConstraints() : makeSoftConstraints();
       state[entry.group][entry.field] = defaults[entry.field];
     },
+    // Puts back one constraint's settings, as they were before it was cleared.
+    restoreConstraint(state, action) {
+      const { key, value } = action.payload ?? {};
+      const entry = CONSTRAINT_STATE[key];
+      if (!entry || value === undefined) return;
+      state[entry.group][entry.field] = value;
+    },
     clearAllConstraints(state) {
       state.hard_constraints = makeHardConstraints();
       state.soft_constraints = makeSoftConstraints();
@@ -1017,6 +1024,7 @@ export const {
   setTeacherHoursException,
   setTeacherHoursEnabled,
   clearAllConstraints,
+  restoreConstraint,
   addRequestDay,
   removeRequestDay,
   addRequestSlot,
