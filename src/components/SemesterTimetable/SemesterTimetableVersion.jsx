@@ -35,6 +35,9 @@ const CATEGORY_ICONS = {
   assignment_constraint: "lucide:link-2",
 };
 
+/** The constraint Undo toast on screen, if any; a new clear replaces it. */
+let lastUndoToast = null;
+
 const collapse = {
   initial: { height: 0, opacity: 0 },
   animate: { height: "auto", opacity: 1 },
@@ -407,22 +410,31 @@ function ConstraintNavigator() {
   // confirm step. Undo only applies to the version it was cleared in.
   const offerUndo = ({ title, description, undo }) => {
     const versionId = store.getState().semesterTimetable.timetableVersion?.id ?? null;
+    // Only the latest clear can be undone: drop the previous toast first.
+    if (lastUndoToast) toast.remove(lastUndoToast);
+    const id = (lastUndoToast = `constraint-undo-${Date.now()}`);
+    const close = () => {
+      toast.dismiss(id);
+      setTimeout(() => toast.remove(id), 200);
+    };
     toast.custom(
       (t) => (
         <ToastSuccess
           title={title}
           description={description}
-          closeToast={() => toast.dismiss(t.id)}
+          active={t.visible}
+          closeToast={close}
           action={{
             label: "Undo",
+            seconds: 8,
             onClick: () => {
-              toast.dismiss(t.id);
+              close();
               if ((store.getState().semesterTimetable.timetableVersion?.id ?? null) === versionId) undo();
             },
           }}
         />
       ),
-      { id: "constraint-undo", duration: 6000 },
+      { id, duration: Infinity },
     );
   };
 
