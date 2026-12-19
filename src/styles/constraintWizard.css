@@ -558,25 +558,43 @@
 }
 
 .cw .cw-limit__input {
+  border: 1px solid transparent;
   cursor: text;
-  transition: background-color 150ms ease, box-shadow 150ms ease;
+  transition: border-color 150ms ease;
 }
 
-/* It reads as a number, but shows it is a field when pointed at or focused. */
+/* It reads as a number, and shows a border when it is pointed at or edited. */
 @media (hover: hover) and (pointer: fine) {
   .cw .cw-limit__input:hover {
-    background: var(--cw-hover);
+    border-color: var(--cw-line);
   }
 }
 
-.cw .cw-limit__input:focus {
+.cw .cw-limit__input:focus,
+.cw .cw-limit__input:focus-visible {
   outline: none;
-  background: var(--cw-subtle);
-  box-shadow: 0 0 0 2px var(--cw-accent);
+  border-color: var(--cw-line-strong);
 }
 
 .cw .cw-limit__input[aria-invalid="true"] {
-  box-shadow: 0 0 0 2px var(--cw-danger);
+  border-color: var(--cw-danger);
+}
+
+/* Key caps in hints. */
+.cw .cw-kbd {
+  display: inline-block;
+  min-width: 1.125rem;
+  padding: 0 0.25rem;
+  border: 1px solid var(--cw-line);
+  border-radius: 4px;
+  background: var(--cw-subtle);
+  color: var(--cw-ink-2);
+  font-family: inherit;
+  font-size: 0.625rem;
+  font-weight: 500;
+  line-height: 1rem;
+  text-align: center;
+  box-shadow: none;
 }
 
 .cw-limit__unit {
