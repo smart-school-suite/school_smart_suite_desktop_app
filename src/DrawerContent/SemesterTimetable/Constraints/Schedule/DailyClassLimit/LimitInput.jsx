@@ -1,6 +1,7 @@
 import { Minus, Plus } from "lucide-react";
 import { useEffect, useRef } from "react";
 import Button from "../../../../../components/Buttons/Button";
+import { useNumberDraft } from "./useNumberDraft";
 
 const HOLD_DELAY = 400;
 const HOLD_EVERY = 80;
@@ -8,21 +9,27 @@ const HOLD_EVERY = 80;
 /**
  * The main value of a limit constraint, large and centred: the number with
  * its unit under it, − and + on either side, a small label and an optional
- * scope tag on top. Type the number, use the arrow keys, or press and hold
+ * scope tag on top. Click the number to type it (checked when you finish),
+ * use the keyboard shortcuts anywhere in the card (see useNumberDraft), or press and hold
  * − / + to count quickly. `children` (a preview of the value) sit under the
  * number. For values repeated in rows, use ClassCountInput.
  *
  *   <LimitInput label="Daily limit" scope="For all teachers" unit="hours a day" value min max onChange />
  */
-function LimitInput({ label, scope, unit, hint = "Use − and +, or type a number.", value, onChange, min = 0, max = 20, children }) {
+function LimitInput({ label, scope, unit, hint, value, onChange, min = 0, max = 20, children }) {
   const current = Number.isInteger(value) ? value : null;
   const latest = useRef(current);
   latest.current = current;
   const timer = useRef(null);
   const holding = useRef(0);
+  const inputRef = useRef(null);
+  // Whether focus is in the card, so it can be kept there (see below).
+  const focusedWithin = useRef(false);
+  const field = useNumberDraft({ value, min, max, onChange });
 
   const clamp = (next) => Math.min(max, Math.max(min, next));
   const step = (direction) => {
+    field.reset();
     const from = latest.current ?? (direction > 0 ? min - 1 : min + 1);
     const next = clamp(from + direction);
     if (next !== latest.current) onChange(next);
@@ -56,13 +63,22 @@ function LimitInput({ label, scope, unit, hint = "Use − and +, or type a numbe
     if ((holding.current < 0 && atMin) || (holding.current > 0 && atMax)) stop();
   }, [atMin, atMax]);
   useEffect(() => stop, []);
+  // A button disabled at its bound drops focus to the page, and the shortcuts
+  // with it. Keep focus in the card: hand it to the number.
+  useEffect(() => {
+    // At this point the browser may not have moved focus off the disabled button yet.
+    const lost = document.activeElement === document.body || document.activeElement?.disabled;
+    if ((atMin || atMax) && focusedWithin.current && lost) {
+      inputRef.current?.focus({ preventScroll: true });
+    }
+  }, [atMin, atMax]);
 
   const stepper = (direction) => ({
     variant: "secondary",
     size: "lg",
     icon: direction > 0 ? Plus : Minus,
     "aria-label": `${direction > 0 ? "Increase" : "Decrease"} ${label.toLowerCase()}`,
-    title: direction > 0 ? `Increase (up to ${max})` : `Decrease (down to ${min})`,
+    title: direction > 0 ? `Increase (↑ or +, up to ${max})` : `Decrease (↓ or −, down to ${min})`,
     disabled: direction > 0 ? atMax : atMin,
     onPointerDown: hold(direction),
     onPointerUp: stop,
@@ -72,7 +88,18 @@ function LimitInput({ label, scope, unit, hint = "Use − and +, or type a numbe
   });
 
   return (
-    <div className="cw-limit">
+    <div
+      className="cw-limit"
+      role="group"
+      aria-label={label}
+      onKeyDown={field.onShortcutKeyDown}
+      onFocus={() => {
+        focusedWithin.current = true;
+      }}
+      onBlur={(event) => {
+        if (event.relatedTarget && !event.currentTarget.contains(event.relatedTarget)) focusedWithin.current = false;
+      }}
+    >
       <div className="cw-limit__head">
         <span className="cw-limit__label">{label}</span>
         {scope && <span className="cw-limit__scope">{scope}</span>}
@@ -81,22 +108,34 @@ function LimitInput({ label, scope, unit, hint = "Use − and +, or type a numbe
         <Button {...stepper(-1)} />
         <label className="cw-limit__value">
           <input
-            type="number"
-            inputMode="numeric"
+            {...field.inputProps}
+            ref={inputRef}
             className="cw-limit__input"
-            min={min}
-            max={max}
-            value={current ?? ""}
             placeholder="—"
-            aria-label={`${label}, ${unit}`}
-            onChange={(event) => (event.target.value === "" ? onChange(null) : onChange(clamp(Math.round(Number(event.target.value)) || 0)))}
+            title="Click to type a number, or use ↑ ↓"
+            aria-label={`${label}, ${unit}, ${min} to ${max}`}
           />
           <span className="cw-limit__unit">{unit}</span>
         </label>
         <Button {...stepper(1)} />
       </div>
       {children}
-      {hint && <span className="cw-limit__hint">{hint}</span>}
+      {field.error ? (
+        <span className="cw-limit__hint is-error" role="alert">
+          {field.error}
+        </span>
+      ) : (
+        hint !== null && (
+          <span className="cw-limit__hint">
+            {hint ?? (
+              <>
+                Type a number or press <kbd className="cw-kbd">↑</kbd> <kbd className="cw-kbd">↓</kbd> ·{" "}
+                <kbd className="cw-kbd">Shift</kbd> for 5
+              </>
+            )}
+          </span>
+        )
+      )}
     </div>
   );
 }
