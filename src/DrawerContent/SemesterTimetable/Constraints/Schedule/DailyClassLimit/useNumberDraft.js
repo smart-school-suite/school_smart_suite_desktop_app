@@ -6,8 +6,13 @@ import { useEffect, useRef, useState } from "react";
  * when the minimum is 4), and the value updates as soon as the draft is in
  * range. Enter or leaving the field commits it, pulled into range; an empty
  * field keeps the previous value; Escape puts back the value from before the
- * typing. The
- * arrow keys step by one (Shift: by five).
+ * typing.
+ *
+ * Shortcuts (in the field, and anywhere in a wrapper given `onShortcutKeyDown`):
+ *   ↑ / ↓ or + / −    one more / one less (Shift: five)
+ *   Page Up / Down    ten more / ten less
+ *   Home / End        the minimum / the maximum
+ *   → / ←             one more / one less, outside the field (in it they move the caret)
  *
  *   const field = useNumberDraft({ value, min, max, onChange });
  *   <input {...field.inputProps} />   field.error → "Enter 1–24" while out of range
@@ -33,12 +38,53 @@ export function useNumberDraft({ value, min, max, onChange }) {
     setDraft(null);
   };
 
-  const step = (by) => {
-    // From empty, either button lands on the minimum.
-    const from = parsed ?? current ?? min - by;
-    const next = clamp(from + by);
+  const setTo = (next) => {
+    const value = clamp(next);
     setDraft(null);
-    if (next !== current) onChange(next);
+    if (value !== current) onChange(value);
+  };
+  // From empty, either direction lands on the minimum.
+  const step = (by) => setTo((parsed ?? current ?? min - by) + by);
+
+  // The shortcut for a key, or null. `inField`: arrows left / right keep moving the caret.
+  const shortcutFor = (event, inField) => {
+    if (event.ctrlKey || event.metaKey || event.altKey) return null;
+    const by = event.shiftKey ? 5 : 1;
+    switch (event.key) {
+      case "ArrowUp":
+      case "+":
+      case "=":
+        return () => step(by);
+      case "ArrowDown":
+      case "-":
+      case "_":
+        return () => step(-by);
+      case "ArrowRight":
+        return inField ? null : () => step(by);
+      case "ArrowLeft":
+        return inField ? null : () => step(-by);
+      case "PageUp":
+        return () => step(10);
+      case "PageDown":
+        return () => step(-10);
+      case "Home":
+        return () => setTo(min);
+      case "End":
+        return () => setTo(max);
+      default:
+        return null;
+    }
+  };
+  const runShortcut = (event, inField) => {
+    const action = shortcutFor(event, inField);
+    if (!action) return;
+    event.preventDefault();
+    action();
+    // Keep the new number selected in the field, so typing next replaces it.
+    if (inField) {
+      const field = event.currentTarget;
+      requestAnimationFrame(() => document.activeElement === field && field.select());
+    }
   };
 
   // Escape reverts the draft. The drawer closes on Escape from a capture
@@ -61,10 +107,16 @@ export function useNumberDraft({ value, min, max, onChange }) {
     error: outOfRange ? `Enter ${min}–${max}` : null,
     // Drop the draft, e.g. when − or + is used.
     reset: () => setDraft(null),
+    // For a wrapper around the field and its buttons; the field handles its own keys.
+    onShortcutKeyDown: (event) => {
+      if (event.defaultPrevented) return;
+      runShortcut(event, false);
+    },
     inputProps: {
       type: "text",
       inputMode: "numeric",
       autoComplete: "off",
+      "aria-keyshortcuts": "ArrowUp ArrowDown + - PageUp PageDown Home End",
       value: draft ?? (current ?? ""),
       "aria-invalid": outOfRange || undefined,
       // Select the number so typing replaces it. On mouse up the browser would
@@ -91,9 +143,8 @@ export function useNumberDraft({ value, min, max, onChange }) {
         if (event.key === "Enter") {
           event.preventDefault();
           commit();
-        } else if (event.key === "ArrowUp" || event.key === "ArrowDown") {
-          event.preventDefault();
-          step((event.key === "ArrowUp" ? 1 : -1) * (event.shiftKey ? 5 : 1));
+        } else {
+          runShortcut(event, true);
         }
       },
     },
