@@ -523,7 +523,9 @@
 .cw-limit__body {
   display: grid;
   grid-template-columns: auto 1fr auto;
-  align-items: center;
+  /* Top-aligned: the number is as tall as the buttons, so it lines up with
+     them and the unit hangs below without pushing it up. */
+  align-items: start;
   gap: 0.75rem;
 }
 
@@ -537,14 +539,15 @@
 
 .cw .cw-limit__input {
   width: 6ch;
+  height: 2.75rem;
   padding: 0;
   border: none;
-  border-radius: var(--cw-radius-sm);
+  border-radius: 0;
   background: transparent;
   color: var(--text-primary, var(--iron-900));
   font-size: 1.75rem;
   font-weight: 600;
-  line-height: 1.15;
+  line-height: 1;
   font-variant-numeric: tabular-nums;
   text-align: center;
   -moz-appearance: textfield;
@@ -558,12 +561,13 @@
 }
 
 .cw .cw-limit__input {
-  border: 1px solid transparent;
+  border-bottom: 1px solid transparent;
+  box-shadow: none;
   cursor: text;
   transition: border-color 150ms ease;
 }
 
-/* It reads as a number, and shows a border when it is pointed at or edited. */
+/* It reads as a number; an underline shows it is a field when pointed at or edited. No ring. */
 @media (hover: hover) and (pointer: fine) {
   .cw .cw-limit__input:hover {
     border-color: var(--cw-line);
@@ -573,6 +577,7 @@
 .cw .cw-limit__input:focus,
 .cw .cw-limit__input:focus-visible {
   outline: none;
+  box-shadow: none;
   border-color: var(--cw-line-strong);
 }
 
@@ -598,7 +603,9 @@
 }
 
 .cw-limit__unit {
-  font-size: 0.8125rem;
+  margin-top: 0.25rem;
+  font-size: 0.6875rem;
+  line-height: 1;
   color: var(--cw-ink-2);
 }
 
