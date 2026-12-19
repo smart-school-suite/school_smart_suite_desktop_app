@@ -1,7 +1,7 @@
 import { useDispatch } from "react-redux";
 import { Note, Section, WizardFooter, WizardStep } from "../../../../../components/SemesterTimetable/ConstraintWizard/WizardPrimitives";
 import { setCourseFrequencyMax } from "../../../../../Slices/SemesterTimetable/semesterTimetableSlice";
-import ClassCountInput from "../../Schedule/DailyClassLimit/ClassCountInput";
+import LimitInput from "../../Schedule/DailyClassLimit/LimitInput";
 import FrequencyCells from "./FrequencyCells";
 import { isValidFrequency, MAX_FREQUENCY, useCourseFrequency } from "./courseFrequency";
 
@@ -21,17 +21,21 @@ function FrequencyDefaultStep({ nextStep, previousStep }) {
       }
     >
       <Section>
-        <div className="cw-panel d-flex flex-column gap-3">
-          <ClassCountInput
-            label="Maximum"
-            unit="periods a day"
-            value={max}
-            min={1}
-            max={MAX_FREQUENCY}
-            onChange={(value) => dispatch(setCourseFrequencyMax(value))}
-          />
-          {isValidFrequency(max) && <FrequencyCells max={max} periods={dayPeriods} />}
-        </div>
+        <LimitInput
+          label="Daily limit"
+          scope="For all courses"
+          unit="periods a day"
+          value={max}
+          min={1}
+          max={MAX_FREQUENCY}
+          onChange={(value) => dispatch(setCourseFrequencyMax(value))}
+        >
+          {isValidFrequency(max) && (
+            <div className="d-flex justify-content-center">
+              <FrequencyCells max={max} periods={dayPeriods} />
+            </div>
+          )}
+        </LimitInput>
       </Section>
 
       {fillable !== null && dayPeriods !== null && fillable < dayPeriods && (

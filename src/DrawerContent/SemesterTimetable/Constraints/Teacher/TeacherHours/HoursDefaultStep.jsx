@@ -1,7 +1,7 @@
 import { useDispatch } from "react-redux";
 import { Note, Section, WizardFooter, WizardStep } from "../../../../../components/SemesterTimetable/ConstraintWizard/WizardPrimitives";
 import { setTeacherHoursMax } from "../../../../../Slices/SemesterTimetable/semesterTimetableSlice";
-import ClassCountInput from "../../Schedule/DailyClassLimit/ClassCountInput";
+import LimitInput from "../../Schedule/DailyClassLimit/LimitInput";
 import { formatHours, isValidHours, teachersAtLimit, useTeacherHours } from "./teacherHours";
 
 export function HoursDefaultStep({ config, nextStep, previousStep }) {
@@ -21,16 +21,15 @@ export function HoursDefaultStep({ config, nextStep, previousStep }) {
       }
     >
       <Section>
-        <div className="cw-panel d-flex flex-row flex-wrap gap-4">
-          <ClassCountInput
-            label="Maximum"
-            unit={`hours ${config.per}`}
-            value={max}
-            min={1}
-            max={config.upTo}
-            onChange={(value) => dispatch(setTeacherHoursMax({ constraint: config.key, value }))}
-          />
-        </div>
+        <LimitInput
+          label={isDaily ? "Daily limit" : "Weekly limit"}
+          scope="For all teachers"
+          unit={`hours ${config.per}`}
+          value={max}
+          min={1}
+          max={config.upTo}
+          onChange={(value) => dispatch(setTeacherHoursMax({ constraint: config.key, value }))}
+        />
       </Section>
 
       <Section>

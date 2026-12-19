@@ -1,7 +1,7 @@
 import { useDispatch } from "react-redux";
 import { Note, Section, WizardFooter, WizardStep } from "../../../../../components/SemesterTimetable/ConstraintWizard/WizardPrimitives";
 import { setDailyClassLimits } from "../../../../../Slices/SemesterTimetable/semesterTimetableSlice";
-import ClassCountInput from "./ClassCountInput";
+import LimitInput from "./LimitInput";
 import { isValidLimit, useSchoolDays } from "./dailyClassLimits";
 import { anyShort, CellLegend, WeekPreview } from "./PeriodCells";
 
@@ -26,15 +26,19 @@ function DefaultLimitsStep({ nextStep, previousStep }) {
       }
     >
       <Section>
-        <div className="cw-panel d-flex flex-row flex-wrap gap-4">
-          <ClassCountInput
-            label="Fewest classes"
+        <div className="cw-limit-pair">
+          <LimitInput
+            label="Fewest"
+            unit="classes a day"
+            hint={null}
             value={min}
             max={Number.isInteger(max) ? max : 20}
             onChange={(value) => dispatch(setDailyClassLimits({ min_periods: value }))}
           />
-          <ClassCountInput
-            label="Most classes"
+          <LimitInput
+            label="Most"
+            unit="classes a day"
+            hint={null}
             value={max}
             min={Number.isInteger(min) ? min : 0}
             onChange={(value) => dispatch(setDailyClassLimits({ max_periods: value }))}
