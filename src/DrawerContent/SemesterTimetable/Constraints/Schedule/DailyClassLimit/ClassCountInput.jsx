@@ -1,13 +1,19 @@
 import { Minus, Plus } from "lucide-react";
 import Button from "../../../../../components/Buttons/Button";
+import { useNumberDraft } from "./useNumberDraft";
 /**
  * A whole number (classes by default, or the given `unit`) with − and +
  * buttons. `compact` drops the visible label and unit (the label stays for
- * screen readers), for inline rows.
+ * screen readers), for inline rows. The number can be typed (checked when
+ * you finish, see useNumberDraft).
  */
 function ClassCountInput({ label, value, onChange, min = 0, max = 20, size = "md", compact = false, unit = "classes" }) {
   const current = Number.isInteger(value) ? value : null;
-  const set = (next) => onChange(Math.min(max, Math.max(min, next)));
+  const field = useNumberDraft({ value, min, max, onChange });
+  const set = (next) => {
+    field.reset();
+    onChange(Math.min(max, Math.max(min, next)));
+  };
 
   return (
     <div className="d-flex flex-column gap-1">
@@ -27,16 +33,12 @@ function ClassCountInput({ label, value, onChange, min = 0, max = 20, size = "md
           onClick={() => set((current ?? min + 1) - 1)}
         />
         <input
-          type="number"
-          inputMode="numeric"
-          className={`form-control ${size === "sm" ? "form-control-sm font-size-sm" : ""} text-center`}
-          style={{ width: size === "sm" ? "3.5rem" : "4.5rem", fontWeight: 600 }}
-          min={min}
-          max={max}
-          value={current ?? ""}
+          {...field.inputProps}
+          className={`form-control ${size === "sm" ? "form-control-sm font-size-sm" : ""} ${field.error ? "is-invalid" : ""} text-center`}
+          style={{ width: size === "sm" ? "3.5rem" : "4.5rem", fontWeight: 600, backgroundImage: "none", paddingRight: undefined }}
           placeholder="—"
-          aria-label={label}
-          onChange={(event) => (event.target.value === "" ? onChange(null) : set(Math.round(Number(event.target.value)) || 0))}
+          aria-label={`${label}, ${min} to ${max}`}
+          title={field.error ?? `Type a number from ${min} to ${max}`}
         />
         <Button
           variant="secondary"
