@@ -1,0 +1,104 @@
+import { Minus, Plus } from "lucide-react";
+import { useEffect, useRef } from "react";
+import Button from "../../../../../components/Buttons/Button";
+
+const HOLD_DELAY = 400;
+const HOLD_EVERY = 80;
+
+/**
+ * The main value of a limit constraint, large and centred: the number with
+ * its unit under it, − and + on either side, a small label and an optional
+ * scope tag on top. Type the number, use the arrow keys, or press and hold
+ * − / + to count quickly. `children` (a preview of the value) sit under the
+ * number. For values repeated in rows, use ClassCountInput.
+ *
+ *   <LimitInput label="Daily limit" scope="For all teachers" unit="hours a day" value min max onChange />
+ */
+function LimitInput({ label, scope, unit, hint = "Use − and +, or type a number.", value, onChange, min = 0, max = 20, children }) {
+  const current = Number.isInteger(value) ? value : null;
+  const latest = useRef(current);
+  latest.current = current;
+  const timer = useRef(null);
+  const holding = useRef(0);
+
+  const clamp = (next) => Math.min(max, Math.max(min, next));
+  const step = (direction) => {
+    const from = latest.current ?? (direction > 0 ? min - 1 : min + 1);
+    const next = clamp(from + direction);
+    if (next !== latest.current) onChange(next);
+    latest.current = next;
+  };
+
+  const stop = () => {
+    clearTimeout(timer.current);
+    clearInterval(timer.current);
+    timer.current = null;
+    holding.current = 0;
+  };
+  // Pointer: one step now, then keep counting while held.
+  const hold = (direction) => (event) => {
+    if (event.button !== 0) return;
+    step(direction);
+    stop();
+    holding.current = direction;
+    timer.current = setTimeout(() => {
+      timer.current = setInterval(() => step(direction), HOLD_EVERY);
+    }, HOLD_DELAY);
+  };
+  // Keyboard (Enter / Space) fires click without a pointer: one step.
+  const press = (direction) => (event) => {
+    if (event.detail === 0) step(direction);
+  };
+  const atMin = current !== null && current <= min;
+  const atMax = current !== null && current >= max;
+  // Reaching its bound disables the held button, which then never sees the pointer go up.
+  useEffect(() => {
+    if ((holding.current < 0 && atMin) || (holding.current > 0 && atMax)) stop();
+  }, [atMin, atMax]);
+  useEffect(() => stop, []);
+
+  const stepper = (direction) => ({
+    variant: "secondary",
+    size: "lg",
+    icon: direction > 0 ? Plus : Minus,
+    "aria-label": `${direction > 0 ? "Increase" : "Decrease"} ${label.toLowerCase()}`,
+    title: direction > 0 ? `Increase (up to ${max})` : `Decrease (down to ${min})`,
+    disabled: direction > 0 ? atMax : atMin,
+    onPointerDown: hold(direction),
+    onPointerUp: stop,
+    onPointerLeave: stop,
+    onPointerCancel: stop,
+    onClick: press(direction),
+  });
+
+  return (
+    <div className="cw-limit">
+      <div className="cw-limit__head">
+        <span className="cw-limit__label">{label}</span>
+        {scope && <span className="cw-limit__scope">{scope}</span>}
+      </div>
+      <div className="cw-limit__body">
+        <Button {...stepper(-1)} />
+        <label className="cw-limit__value">
+          <input
+            type="number"
+            inputMode="numeric"
+            className="cw-limit__input"
+            min={min}
+            max={max}
+            value={current ?? ""}
+            placeholder="—"
+            aria-label={`${label}, ${unit}`}
+            onChange={(event) => (event.target.value === "" ? onChange(null) : onChange(clamp(Math.round(Number(event.target.value)) || 0)))}
+          />
+          <span className="cw-limit__unit">{unit}</span>
+        </label>
+        <Button {...stepper(1)} />
+      </div>
+      {children}
+      {hint && <span className="cw-limit__hint">{hint}</span>}
+    </div>
+  );
+}
+
+export default LimitInput;

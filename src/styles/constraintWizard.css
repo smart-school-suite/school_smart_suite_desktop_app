@@ -483,6 +483,106 @@
   color: var(--cw-ink-3);
 }
 
+/* The main value of a limit: a large centred number between − and +. */
+.cw-limit {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  padding: 0.75rem;
+  border: 1px solid var(--cw-line);
+  border-radius: var(--cw-radius);
+  background: var(--cw-surface);
+}
+
+.cw-limit__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  min-height: 1.375rem;
+}
+
+.cw-limit__label {
+  font-size: 0.6875rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--cw-ink-2);
+}
+
+.cw-limit__scope {
+  padding: 0.125rem 0.5rem;
+  border-radius: 50rem;
+  background: var(--cw-accent-weak);
+  color: var(--cw-accent-ink);
+  font-size: 0.6875rem;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.cw-limit__body {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.cw-limit__value {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin: 0;
+  cursor: text;
+}
+
+.cw .cw-limit__input {
+  width: 6ch;
+  padding: 0;
+  border: none;
+  border-radius: var(--cw-radius-sm);
+  background: transparent;
+  color: var(--text-primary, var(--iron-900));
+  font-size: 1.75rem;
+  font-weight: 600;
+  line-height: 1.15;
+  font-variant-numeric: tabular-nums;
+  text-align: center;
+  -moz-appearance: textfield;
+  appearance: textfield;
+}
+
+.cw .cw-limit__input::-webkit-outer-spin-button,
+.cw .cw-limit__input::-webkit-inner-spin-button {
+  margin: 0;
+  -webkit-appearance: none;
+}
+
+.cw .cw-limit__input:focus {
+  outline: none;
+}
+
+.cw .cw-limit__input:focus-visible {
+  outline: 2px solid var(--cw-accent);
+  outline-offset: 2px;
+}
+
+.cw-limit__unit {
+  font-size: 0.8125rem;
+  color: var(--cw-ink-2);
+}
+
+.cw-limit__hint {
+  font-size: 0.6875rem;
+  color: var(--cw-ink-3);
+  text-align: center;
+}
+
+.cw-limit-pair {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr));
+  gap: 0.5rem;
+}
+
 /* A day drawn as its periods (classes per day). */
 .cw-cells {
   display: inline-flex;
