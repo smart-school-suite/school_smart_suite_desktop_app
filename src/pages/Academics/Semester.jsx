@@ -125,13 +125,13 @@ function Semester() {
               </p>
               <div className="d-flex align-items-center gap-2">
                 <DrawerTrigger
-                  title="Create Semester"
+                  title={tr("Create Semester")}
                   placement="right"
                   drawerChildren={CreateSemester}
                   size={DRAWER_SIZE.MD}
                 >
                   <Button className="text-capitalize">
-                    <span>Create Semester</span>
+                    <span><T>Create Semester</T></span>
                   </Button>
                 </DrawerTrigger>
               </div>
@@ -163,7 +163,7 @@ function Semester() {
                     anchorRef={tableWrapperRef}
                     rowCount={rowCount}
                     label={`${
-                      rowCount > 0 ? "Semester Selected" : "Semesters Selected"
+                      rowCount > 0 ? tr("Semester Selected") : tr("Semesters Selected")
                     }`}
                     resetAll={handleResetSelections}
                     dropDownItems={
@@ -267,7 +267,7 @@ function ActionComponent(props) {
         >
           <div>
             <div className="px-2 d-flex flex-row align-items-center w-100 font-size-sm  justify-content-between">
-              <span>Update</span>
+              <span><T>Update</T></span>
               <FilePen size={16} strokeWidth={1.5} />
             </div>
           </div>
@@ -288,7 +288,7 @@ function ActionComponent(props) {
         >
           <div>
             <div className="px-2 d-flex flex-row align-items-center w-100 font-size-sm  justify-content-between">
-              <span>Details</span>
+              <span><T>Details</T></span>
               <ReceiptText size={16} strokeWidth={1.5} />
             </div>
           </div>
@@ -308,7 +308,7 @@ function ActionComponent(props) {
         >
           <div>
             <div className="px-2 d-flex flex-row align-items-center w-100 font-size-sm  justify-content-between">
-              <span>Delete</span>
+              <span><T>Delete</T></span>
               <Trash2 size={16} strokeWidth={1.5} />
             </div>
           </div>
@@ -451,7 +451,7 @@ function DropdownItems({ selectedSemesters, resetAll, onModalStateChange }) {
         }
       >
         <div className="py-2 px-1 rounded-1 d-flex flex-row justify-content-between hover-text-primary-400 text-iron-700">
-          <span className="font-size-sm">Delete All</span>
+          <span className="font-size-sm"><T>Delete All</T></span>
           <Trash2 size={16} strokeWidth={1.5} />
         </div>
       </DropDownMenuItem>
@@ -468,7 +468,7 @@ function DropdownItems({ selectedSemesters, resetAll, onModalStateChange }) {
         }
       >
         <div className="py-2 px-1 rounded-1 d-flex flex-row justify-content-between hover-text-primary-400 text-iron-700">
-          <span className="font-size-sm">Update All</span>
+          <span className="font-size-sm"><T>Update All</T></span>
           <FilePen size={16} strokeWidth={1.5} />
         </div>
       </DropDownMenuItem>

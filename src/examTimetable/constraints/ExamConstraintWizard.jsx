@@ -12,6 +12,7 @@ import {
 import { configurationProblems } from "../../utils/examTimetable/buildRequest";
 import { useExamSetup } from "./fields";
 import { useKindState, useTimetableKind } from "../TimetableKindContext";
+import { tr } from "../../i18n/T";
 
 /**
  * Every exam constraint editor is the same three steps as the semester
@@ -56,7 +57,7 @@ export function makeExamConstraintEditor(editor) {
     return (
       <WizardStep
         title="Review"
-        description={`These settings are sent with the next generation of the ${kind.noun} timetable.`}
+        description={tr("These settings are sent with the next generation of the {{noun}} timetable.", { noun: kind.noun })}
         footer={<WizardFooter onBack={previousStep} onNext={handleClose} nextLabel="Done" nextIcon="lucide:check" />}
       >
         {problems.length > 0 && (

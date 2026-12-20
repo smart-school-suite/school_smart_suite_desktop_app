@@ -35,6 +35,7 @@ import { Drawer } from "../../components/drawer/Drawer";
 import DrawerTrigger from "../../components/drawer/DrawerTrigger";
 import { useGetHalls } from "../../hooks/hall/useGetHalls";
 import { hallColDefs } from "../../utils/table/colDefs/hall/hallColDefs";
+import T, { tr } from "../../i18n/T";
 function Hall() {
   const { data: halls, isLoading, error } = useGetHalls();
   const tableRef = useRef();
@@ -92,13 +93,13 @@ function Hall() {
               </p>
               <div className="d-flex align-items-center gap-2">
                 <DrawerTrigger
-                  title="Create Hall"
+                  title={tr("Create Hall")}
                   placement="right"
                   drawerChildren={CreateHall}
                   size="md"
                 >
                   <Button className="text-capitalize">
-                    <span>Create Hall</span>
+                    <span><T>Create Hall</T></span>
                   </Button>
                 </DrawerTrigger>
               </div>
@@ -115,20 +116,20 @@ function Hall() {
                 }}
                 className="mb-3"
               />
-              <h5 className="fw-semibold font-size-md mb-1">No Halls Found</h5>
+              <h5 className="fw-semibold font-size-md mb-1"><T>No Halls Found</T></h5>
               <p className="text-muted font-size-sm mb-3 max-w-400">
-                There are currently no hall records available. Get started by
-                creating your first hall.
+                <T>There are currently no hall records available. Get started by
+                creating your first hall.</T>
               </p>
               <div className="d-flex align-items-center gap-2">
                 <DrawerTrigger
-                  title="Create Hall"
+                  title={tr("Create Hall")}
                   placement="right"
                   drawerChildren={CreateHall}
                   size="md"
                 >
                   <Button className="text-capitalize">
-                    <span>Create Hall</span>
+                    <span><T>Create Hall</T></span>
                   </Button>
                 </DrawerTrigger>
               </div>
@@ -160,7 +161,7 @@ function Hall() {
                       anchorRef={tableWrapperRef}
                       rowCount={rowCount}
                       label={`${
-                        rowCount > 1 ? "Halls Selected" : "Hall Selected"
+                        rowCount > 1 ? tr("Halls Selected") : tr("Hall Selected")
                       }`}
                       resetAll={handleResetSelections}
                       dropDownItems={
@@ -277,7 +278,7 @@ export function ActionComponent(props) {
         >
           <div>
             <div className="px-2 d-flex flex-row align-items-center w-100 font-size-sm  justify-content-between">
-              <span>Update Hall</span>
+              <span><T>Update Hall</T></span>
               <FilePen size={16} strokeWidth={1.5} />
             </div>
           </div>
@@ -298,7 +299,7 @@ export function ActionComponent(props) {
         >
           <div>
             <div className="px-2 d-flex flex-row align-items-center w-100 font-size-sm  justify-content-between">
-              <span>Hall Details</span>
+              <span><T>Hall Details</T></span>
               <ReceiptText size={16} strokeWidth={1.5} />
             </div>
           </div>
@@ -318,7 +319,7 @@ export function ActionComponent(props) {
         >
           <div>
             <div className="px-2 d-flex flex-row align-items-center w-100 font-size-sm  justify-content-between">
-              <span>Deactivate Hall</span>
+              <span><T>Deactivate Hall</T></span>
               <CircleOff size={16} strokeWidth={1.5} />
             </div>
           </div>
@@ -338,7 +339,7 @@ export function ActionComponent(props) {
         >
           <div>
             <div className="px-2 d-flex flex-row align-items-center w-100 font-size-sm  justify-content-between">
-              <span>Activate Hall</span>
+              <span><T>Activate Hall</T></span>
               <CircleCheck size={16} strokeWidth={1.5} />
             </div>
           </div>
@@ -358,7 +359,7 @@ export function ActionComponent(props) {
         >
           <div>
             <div className="px-2 d-flex flex-row align-items-center w-100 font-size-sm  justify-content-between">
-              <span>Delete Hall</span>
+              <span><T>Delete Hall</T></span>
               <Trash2 size={16} strokeWidth={1.5} />
             </div>
           </div>
@@ -510,7 +511,7 @@ function DropdownItems({ selectedHalls, resetAll, onModalStateChange }) {
         }
       >
         <div className="py-2 px-1 rounded-1 d-flex flex-row justify-content-between hover-text-primary-400 text-iron-700">
-          <span className="font-size-sm">Delete All</span>
+          <span className="font-size-sm"><T>Delete All</T></span>
           <Trash size={16} strokeWidth={1.5} />
         </div>
       </DropDownMenuItem>
@@ -526,7 +527,7 @@ function DropdownItems({ selectedHalls, resetAll, onModalStateChange }) {
         }
       >
         <div className="py-2 px-1 rounded-1 d-flex flex-row justify-content-between hover-text-primary-400 text-iron-700">
-          <span className="font-size-sm">Deactivate All</span>
+          <span className="font-size-sm"><T>Deactivate All</T></span>
           <CircleOff size={16} strokeWidth={1.5} />
         </div>
       </DropDownMenuItem>
@@ -542,7 +543,7 @@ function DropdownItems({ selectedHalls, resetAll, onModalStateChange }) {
         }
       >
         <div className="py-2 px-1 rounded-1 d-flex flex-row justify-content-between hover-text-primary-400 text-iron-700">
-          <span className="font-size-sm">Activate All</span>
+          <span className="font-size-sm"><T>Activate All</T></span>
           <CircleCheck size={16} strokeWidth={1.5} />
         </div>
       </DropDownMenuItem>

@@ -31,6 +31,7 @@ import { TableFilterLayout } from "../../components/TableFilters/TableFilterPane
 import { useTableFilters } from "../../components/TableFilters/useTableFilters";
 import { ActivateIcon, SuspendIcon } from "../../icons/ActionIcons";
 import { MODAL_SIZE } from "@/constants/ui";
+import T, { tr } from "../../i18n/T";
 function AdditionalFeeCategory() {
   const { data: categories, isLoading, error, refetch, isFetching } = useGetAdditionalFeeCategory();
   const dispatch = useDispatch();
@@ -81,8 +82,8 @@ function AdditionalFeeCategory() {
           ) : memoizedRowData.length === 0 ? (
             // The API answers "no categories yet" with a 404; that is this state too.
             <CreateFirstState
-              title="No additional fee categories yet"
-              description="Categories name the extra fees you bill students, such as Uniform or Lab fees. Create one before billing an additional fee."
+              title={tr("No additional fee categories yet")}
+              description={tr("Categories name the extra fees you bill students, such as Uniform or Lab fees. Create one before billing an additional fee.")}
               createLabel="Create category"
               drawerTitle="Create Additional Fee Category"
               createDrawer={CreateAdditionalFeeCategory}
@@ -113,7 +114,7 @@ function AdditionalFeeCategory() {
                       key="bulk-actions-toast"
                       anchorRef={tableWrapperRef}
                       rowCount={rowCount}
-                      label={rowCount === 1 ? "Category Selected" : "Categories Selected"}
+                      label={rowCount === 1 ? tr("Category Selected") : tr("Categories Selected")}
                       resetAll={handleResetSelections}
                       dropDownItems={
                         <DropdownItems
@@ -225,7 +226,7 @@ export function ActionComponent(props) {
         >
           <div>
             <div className="px-2 d-flex flex-row align-items-center w-100 font-size-sm  justify-content-between">
-              <span>Update Category</span>
+              <span><T>Update Category</T></span>
               <FilePen size={16} strokeWidth={1.5} />
             </div>
           </div>
@@ -244,7 +245,7 @@ export function ActionComponent(props) {
         >
           <div>
             <div className="px-2 d-flex flex-row align-items-center w-100 font-size-sm  justify-content-between">
-              <span>{isInactive ? "Activate Category" : "Deactivate Category"}</span>
+              <span>{isInactive ? tr("Activate Category") : tr("Deactivate Category")}</span>
               {isInactive ? (
                 <CircleCheck size={16} strokeWidth={1.5} />
               ) : (
@@ -268,7 +269,7 @@ export function ActionComponent(props) {
         >
           <div>
             <div className="px-2 d-flex flex-row align-items-center w-100 font-size-sm  justify-content-between">
-              <span>Delete Category</span>
+              <span><T>Delete Category</T></span>
               <Trash2 size={16} strokeWidth={1.5} />
             </div>
           </div>
@@ -351,7 +352,7 @@ function DropdownItems({ selectedCategories, resetAll }) {
         size={MODAL_SIZE.MD}
       >
         <div className="py-2 px-1  rounded-1 d-flex flex-row justify-content-between dropdown-content-item dark-mode-text">
-          <span className="font-size-sm">Deactivate All</span>
+          <span className="font-size-sm"><T>Deactivate All</T></span>
           <SuspendIcon />
         </div>
       </ModalButton>
@@ -364,7 +365,7 @@ function DropdownItems({ selectedCategories, resetAll }) {
         size={MODAL_SIZE.MD}
       >
         <div className="py-2 px-1  rounded-1 d-flex flex-row justify-content-between dropdown-content-item dark-mode-text">
-          <span className="font-size-sm">Activate All</span>
+          <span className="font-size-sm"><T>Activate All</T></span>
           <ActivateIcon />
         </div>
       </ModalButton>

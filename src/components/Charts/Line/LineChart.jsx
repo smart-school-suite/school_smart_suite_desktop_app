@@ -14,6 +14,7 @@ import {
   niceTicks,
   segmentsOf,
 } from "./lineModel";
+import { tr } from "../../../i18n/T";
 
 const MARGIN = { top: 12, right: 14, bottom: 28, left: 8 };
 const CHAR = 6.4; // average width of an axis label character, px
@@ -341,7 +342,7 @@ export default function LineChart({
         style={{ height }}
         tabIndex={loading ? -1 : 0}
         role="group"
-        aria-label={`${ariaLabel}. Use the left and right arrow keys to read each point.`}
+        aria-label={tr("{{ariaLabel}}. Use the left and right arrow keys to read each point.", { ariaLabel })}
         aria-busy={loading || undefined}
         onKeyDown={handleKeyDown}
         onBlur={() => activeProp === undefined && moveTo(null)}

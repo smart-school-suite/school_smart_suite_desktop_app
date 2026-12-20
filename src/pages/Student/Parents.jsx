@@ -152,20 +152,20 @@ function Parents() {
                 className="mb-3"
               />
               <h5 className="fw-semibold font-size-md mb-1">
-                No Guardians Available
+                <T>No Guardians Available</T>
               </h5>
               <p className="text-muted font-size-sm mb-3 max-w-400">
-                No guardian records were found in the system. Create a new
-                guardian or import data to get started.
+                <T>No guardian records were found in the system. Create a new
+                guardian or import data to get started.</T>
               </p>
               <div className="d-flex align-items-center gap-2">
                 <DrawerTrigger
-                  title="Create Guardian"
+                  title={tr("Create Guardian")}
                   placement="right"
                   drawerChildren={CreateGuardian}
                 >
                   <Button className="text-capitalize">
-                    <span>Create Guardian</span>
+                    <span><T>Create Guardian</T></span>
                   </Button>
                 </DrawerTrigger>
               </div>
@@ -306,7 +306,7 @@ export function ActionComponent(props) {
         >
           <div>
             <div className="px-2 d-flex flex-row align-items-center w-100 font-size-sm  justify-content-between">
-              <span>Update Guardian</span>
+              <span><T>Update Guardian</T></span>
               <FilePen size={16} strokeWidth={1.5} />
             </div>
           </div>
@@ -326,7 +326,7 @@ export function ActionComponent(props) {
         >
           <div>
             <div className="px-2 d-flex flex-row align-items-center w-100 font-size-sm  justify-content-between">
-              <span>Guardian Details</span>
+              <span><T>Guardian Details</T></span>
               <ReceiptText size={16} strokeWidth={1.5} />
             </div>
           </div>
@@ -346,7 +346,7 @@ export function ActionComponent(props) {
         >
           <div>
             <div className="px-2 d-flex flex-row align-items-center w-100 font-size-sm  justify-content-between">
-              <span>Delete Guardian</span>
+              <span><T>Delete Guardian</T></span>
               <Trash2 size={16} strokeWidth={1.5} />
             </div>
           </div>
@@ -436,7 +436,7 @@ function DropdownItems({ selectedParents, resetAll, onModalStateChange }) {
         onClick={() => handleShowModal(BulkDeleteGuardian, "md")}
       >
         <div className="py-2 px-1  rounded-1 d-flex flex-row justify-content-between dropdown-content-item dark-mode-text">
-          <span className="font-size-sm">Delete All</span>
+          <span className="font-size-sm"><T>Delete All</T></span>
           <DeleteIcon />
         </div>
       </DropDownMenuItem>

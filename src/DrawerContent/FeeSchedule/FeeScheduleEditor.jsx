@@ -211,7 +211,7 @@ const InstallmentRow = forwardRef(function InstallmentRow(
           icon={Trash2}
           onClick={onRemove}
           disabled={!canRemove}
-          aria-label={`Remove ${row.installment?.name}`}
+          aria-label={tr("Remove {{name}}", { name: row.installment?.name })}
           title={canRemove ? tr("Remove installment") : tr("A schedule needs at least one installment")}
         />
       </div>

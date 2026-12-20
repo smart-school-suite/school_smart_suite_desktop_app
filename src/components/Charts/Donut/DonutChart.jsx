@@ -7,6 +7,7 @@ import { clamp, ringSectorPath } from "../core/geometry";
 import { formatChartNumber, valueFormatter } from "../core/format";
 import { DONUT_COLORS, resolvePalette } from "../core/palettes";
 import { buildSlices, formatShare, layoutLabels, sliceOuterRadius } from "./donutModel";
+import { tr } from "../../../i18n/T";
 
 const MARGIN = 6; // room around the ring for the hovered slice to grow into
 const GROW = 5;
@@ -291,7 +292,7 @@ export default function DonutChart({
       </div>
 
       {mode === "legend" && !loading && slices.length > 0 && (
-        <div className="sss-donut__legend" role="group" aria-label={`${ariaLabel} legend`}>
+        <div className="sss-donut__legend" role="group" aria-label={tr("{{ariaLabel}} legend", { ariaLabel })}>
           {slices.map((slice) => labelButton(slice, "sss-donut__label--legend"))}
         </div>
       )}

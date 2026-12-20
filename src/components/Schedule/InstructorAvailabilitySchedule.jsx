@@ -1,4 +1,5 @@
 import React, { useState, useMemo, useCallback } from "react";
+import { tr } from "../../i18n/T";
 
 const DAYS = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"];
 const DAY_SHORT = { Monday: "Mon", Tuesday: "Tue", Wednesday: "Wed", Thursday: "Thu", Friday: "Fri" };
@@ -206,7 +207,7 @@ export default function InstructorAvailabilitySchedule({
                         onBlur={() => setHoveredId(null)}
                         onClick={() => handleSelect(block.id)}
                         aria-pressed={isSelected}
-                        aria-label={`${block.day}: available ${block.start} to ${block.end}`}
+                        aria-label={tr("{{day}}: available {{start}} to {{end}}", { day: block.day, start: block.start, end: block.end })}
                         style={{
                           position: "absolute",
                           top: block.top + 3,

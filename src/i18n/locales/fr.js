@@ -1,4 +1,5 @@
 import frForms from "./frForms";
+import frToasts from "./frToasts";
 
 const fr = {
   common: {
@@ -57,6 +58,7 @@ const fr = {
   },
   pages: {
     ...frForms,
+    ...frToasts,
     "Activation Code": "Code d'activation",
     "Active": "Actifs",
     "Add a phone number": "Ajouter un numéro de téléphone",

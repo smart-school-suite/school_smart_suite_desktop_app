@@ -10,6 +10,7 @@ import {
   removeExamJointCourseTime,
   syncExamJointCourses,
 } from "../../services/examJointCourseTimetable";
+import { tr } from "../../i18n/T";
 
 export const EXAM_JOINT_TERMS_KEY = "exam-joint-course-terms";
 export const EXAM_JOINT_TERM_KEY = "exam-joint-course-term";
@@ -51,7 +52,7 @@ export function makeJointCourseHooks(api, { termsKey, termKey, schedulingDataKey
         mutationFn: ({ examJointCourseId, proposalId, optionId }) => api.confirm(examJointCourseId, proposalId, optionId),
         onSuccess: (response) => {
           refresh();
-          toast.custom(<ToastSuccess title={`${Noun} Time Saved`} description={response?.data?.message ?? `The ${noun} time was saved.`} />);
+          toast.custom(<ToastSuccess title={tr("{{Noun}} Time Saved", { Noun })} description={response?.data?.message ?? `The ${noun} time was saved.`} />);
         },
       });
     },
@@ -62,7 +63,7 @@ export function makeJointCourseHooks(api, { termsKey, termKey, schedulingDataKey
         mutationFn: ({ examJointCourseId }) => api.remove(examJointCourseId),
         onSuccess: (response) => {
           refresh();
-          toast.custom(<ToastSuccess title={`${Noun} Time Removed`} description={response?.data?.message ?? "The time was removed."} />);
+          toast.custom(<ToastSuccess title={tr("{{Noun}} Time Removed", { Noun })} description={response?.data?.message ?? "The time was removed."} />);
         },
         onError: (error) =>
           toast.custom(
@@ -84,7 +85,7 @@ export function makeJointCourseHooks(api, { termsKey, termKey, schedulingDataKey
         },
         onSuccess: (count) => {
           refresh();
-          toast.custom(<ToastSuccess title={`${Noun}s Updated`} description={`Checked ${count} ${owners} for courses shared with other specialties.`} />);
+          toast.custom(<ToastSuccess title={tr("{{Noun}}s Updated", { Noun })} description={tr("Checked {{count}} {{owners}} for courses shared with other specialties.", { count, owners })} />);
         },
       });
     },

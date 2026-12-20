@@ -8,6 +8,7 @@ import { useFormError } from "../../hooks/form/useFormError";
 import PhotoCropper from "./PhotoCropper";
 import { PHOTO_KIND } from "./photoKinds";
 import { MODAL_SIZE } from "@/constants/ui";
+import { tr } from "../../i18n/T";
 
 export const PHOTO_TYPES = ["image/jpeg", "image/png", "image/webp"];
 export const PHOTO_MAX_BYTES = 10 * 1024 * 1024;
@@ -204,7 +205,7 @@ export function usePhotoManager({ kind, sources = [], name, inline = false }) {
         ? "Choose an image smaller than 10 MB."
         : null;
     if (problem) {
-      toast.custom(<ToastDanger title={`Can't use this file as your ${kind.noun}`} description={problem} />);
+      toast.custom(<ToastDanger title={tr("Can't use this file as your {{noun}}", { noun: kind.noun })} description={problem} />);
       return;
     }
     setCropFile(file);

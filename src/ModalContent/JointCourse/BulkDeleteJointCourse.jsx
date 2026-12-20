@@ -14,7 +14,7 @@ function BulkDeleteJointCourse({ handleClose, rowData, bulkData, resetAll }) {
       title={tr("Delete Joint Courses")}
       icon={Trash}
       tone="danger"
-      description={`This permanently deletes ${plural} for every specialty that shares them. This cannot be undone.`}
+      description={tr("This permanently deletes {{plural}} for every specialty that shares them. This cannot be undone.", { plural })}
       confirmLabel={courses.length === 1 ? tr("Yes, Delete") : tr("Yes, Delete All")}
       errorTitle="Failed To Delete Joint Courses"
       mutate={mutate}

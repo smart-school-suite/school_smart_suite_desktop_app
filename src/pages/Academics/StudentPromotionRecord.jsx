@@ -23,6 +23,7 @@ import { Drawer } from "../../components/drawer/Drawer";
 import { NotFoundError } from "../../components/errors/Error";
 import { useGetPromotionRecords } from "../../hooks/promotionRecord/useGetPromotionRecords";
 import promotionRecordColDefs from "../../utils/table/colDefs/promotion/promotionRecordColDefs";
+import T, { tr } from "../../i18n/T";
 function StudentPromotionRecord() {
   const { data: records, isLoading, error } = useGetPromotionRecords();
   const tableRef = useRef(null);
@@ -92,7 +93,7 @@ function StudentPromotionRecord() {
                       key="bulk-actions-toast"
                       anchorRef={tableWrapperRef}
                       rowCount={rowCount}
-                      label={rowCount > 1 ? "Records Selected" : "Record Selected"}
+                      label={rowCount > 1 ? tr("Records Selected") : tr("Record Selected")}
                       resetAll={handleResetSelections}
                       dropDownItems={
                         <DropdownItems
@@ -211,7 +212,7 @@ export function ActionComponent(props) {
         >
           <div>
             <div className="px-2 d-flex flex-row align-items-center w-100 font-size-sm  justify-content-between">
-              <span>Record Log</span>
+              <span><T>Record Log</T></span>
               <MessageSquareCode size={16} strokeWidth={1.5} />
             </div>
           </div>
@@ -233,7 +234,7 @@ export function ActionComponent(props) {
         >
           <div>
             <div className="px-2 d-flex flex-row align-items-center w-100 font-size-sm  justify-content-between">
-              <span>Approve Promotion</span>
+              <span><T>Approve Promotion</T></span>
               <LayerArrowUp size={16} strokeWidth={1.5} />
             </div>
           </div>
@@ -256,7 +257,7 @@ export function ActionComponent(props) {
         >
           <div>
             <div className="px-2 d-flex flex-row align-items-center w-100 font-size-sm  justify-content-between">
-              <span>Approve Repeat</span>
+              <span><T>Approve Repeat</T></span>
               <RotateCcw size={16} strokeWidth={1.5} />
             </div>
           </div>
@@ -277,7 +278,7 @@ export function ActionComponent(props) {
                 >
                   <div>
                     <div className="px-2 d-flex flex-row align-items-center w-100 font-size-sm  justify-content-between">
-                      <span>Record Details</span>
+                      <span><T>Record Details</T></span>
                       <SquareText size={16} strokeWidth={1.5} />
                     </div>
                   </div>

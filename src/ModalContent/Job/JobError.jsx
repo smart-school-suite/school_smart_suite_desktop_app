@@ -97,7 +97,7 @@ function JobError({ handleClose, rowData }) {
                             key={`${example.row}-${example.value}`}
                             className="border rounded-2 px-2 text-muted"
                             style={{ fontSize: "0.75rem" }}
-                            title={`Row ${example.row}`}
+                            title={tr("Row {{row}}", { row: example.row })}
                           >
                             {example.value} <span className="opacity-75">· row {example.row}</span>
                           </span>

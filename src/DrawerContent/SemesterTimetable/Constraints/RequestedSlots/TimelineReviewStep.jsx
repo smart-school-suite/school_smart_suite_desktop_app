@@ -75,7 +75,7 @@ export function TimelineReviewStep({ config, field, nameOf, labelOf, noun, build
       {days.length === 0 ? (
         <EmptyState
           icon="lucide:calendar-x-2"
-          title={`No ${unit.many} yet`}
+          title={tr("No {{many}} yet", { many: unit.many })}
           action={
             <Button variant="secondary" onClick={() => goToStep(BUILDER)}>
               <T>Pick periods</T>

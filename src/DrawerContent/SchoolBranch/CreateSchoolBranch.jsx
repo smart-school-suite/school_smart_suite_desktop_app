@@ -404,7 +404,7 @@ function CreateSchoolBranch({ handleClose }) {
                         ))}
                       </div>
                       {method && (
-                        <Field label={`${method.name} number`}>
+                        <Field label={tr("{{name}} number", { name: method.name })}>
                           <PhoneNumberInput
                             ref={(el) => (refs.pay.current = el)}
                             value={payPhone}

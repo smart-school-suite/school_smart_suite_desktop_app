@@ -1,4 +1,5 @@
 import { ChevronRight, Lock } from "lucide-react";
+import { tr } from "../../i18n/T";
 
 /**
  * The defaults a timetable will be generated with, one row each. A row with
@@ -32,8 +33,8 @@ export default function ConstraintSummary({ rows = [] }) {
             type="button"
             className={`${className} constraint-summary__row--editable`}
             onClick={onEdit}
-            title={`Change ${label.toLowerCase()}`}
-            aria-label={`${label}: ${value}. Change`}
+            title={tr("Change {{label}}", { label: label.toLowerCase() })}
+            aria-label={tr("{{label}}: {{value}}. Change", { label, value })}
           >
             {content}
           </button>

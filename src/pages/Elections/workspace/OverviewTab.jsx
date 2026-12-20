@@ -10,6 +10,7 @@ import Table from "../../../components/Tables/Tables";
 import { electionBallotPositionColDefs } from "../../../utils/table/colDefs/election/electionBallotPositionColDefs";
 import { PARTICIPANT_TYPES } from "../../../utils/election/electionDisplay";
 import Button from "../../../components/Buttons/Button";
+import { tr } from "../../../i18n/T";
 const breakdown = (summary, key) =>
   Object.entries(summary ?? {})
     .filter(([, counts]) => (counts?.[key] ?? 0) > 0)
@@ -71,7 +72,7 @@ export default function OverviewTab({ details, onTab }) {
       {/* 4. What is on the ballot */}
       <SectionCard
         title="Positions on the ballot"
-        description={`From the ${election?.election_type?.election_title ?? "election"} type. Tenure rules come from each position's office term.`}
+        description={tr("From the {{election_title}} type. Tenure rules come from each position's office term.", { election_title: election?.election_type?.election_title ?? tr("election") })}
         actions={
           <Button
             variant="secondary"

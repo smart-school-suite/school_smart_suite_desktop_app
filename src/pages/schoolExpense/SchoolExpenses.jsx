@@ -32,6 +32,7 @@ import BulkUpdateExpense from "../../ModalContent/SchoolExpenses/BulkUpdateExpen
 import DeleteExpense from "../../ModalContent/SchoolExpenses/DeleteExpense";
 import { schoolExpenseColDefs } from "../../utils/table/colDefs/finance/schoolExpenseColDefs";
 import { MODAL_SIZE } from "@/constants/ui";
+import T from "../../i18n/T";
 function SchoolExpenses() {
   const { data: schoolExpenses, isLoading, error } = useGetExpenses();
   const tableRef = useRef();
@@ -217,7 +218,7 @@ export function ActionComponent(props) {
         >
           <div>
             <div className="px-2 d-flex flex-row align-items-center w-100 font-size-sm  justify-content-between">
-              <span>Update Expense</span>
+              <span><T>Update Expense</T></span>
               <FilePen size={16} strokeWidth={1.5} />
             </div>
           </div>
@@ -237,7 +238,7 @@ export function ActionComponent(props) {
         >
           <div>
             <div className="px-2 d-flex flex-row align-items-center w-100 font-size-sm  justify-content-between">
-              <span>Expense Details</span>
+              <span><T>Expense Details</T></span>
               <ReceiptText size={16} strokeWidth={1.5} />
             </div>
           </div>
@@ -257,7 +258,7 @@ export function ActionComponent(props) {
         >
           <div>
             <div className="px-2 d-flex flex-row align-items-center w-100 font-size-sm  justify-content-between">
-              <span>Delete Expense</span>
+              <span><T>Delete Expense</T></span>
               <Trash2 size={16} strokeWidth={1.5} />
             </div>
           </div>
@@ -347,7 +348,7 @@ function DropdownItems({ selectedExpenses, resetAll, onModalStateChange }) {
         onClick={() => handleShowModal(BulkUpdateExpense, "md")}
       >
         <div className="py-2 px-1  rounded-1 d-flex flex-row justify-content-between dropdown-content-item dark-mode-text">
-          <span className="font-size-sm">Update All</span>
+          <span className="font-size-sm"><T>Update All</T></span>
           <UpdateIcon />
         </div>
       </DropDownMenuItem>
@@ -357,7 +358,7 @@ function DropdownItems({ selectedExpenses, resetAll, onModalStateChange }) {
         onClick={() => handleShowModal(BulkDeleteExpense, "md")}
       >
         <div className="py-2 px-1  rounded-1 d-flex flex-row justify-content-between dropdown-content-item dark-mode-text">
-          <span className="font-size-sm">Delete All</span>
+          <span className="font-size-sm"><T>Delete All</T></span>
           <DeleteIcon />
         </div>
       </DropDownMenuItem>

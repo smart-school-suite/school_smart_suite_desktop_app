@@ -28,7 +28,7 @@ function ActivationCodeDetails({ drawerData, handleClose }) {
   const copy = async () => {
     try {
       await navigator.clipboard.writeText(c.code);
-      toast.custom(<ToastSuccess title={tr("Code Copied")} description={`${c.code} is on your clipboard.`} />);
+      toast.custom(<ToastSuccess title={tr("Code Copied")} description={tr("{{code}} is on your clipboard.", { code: c.code })} />);
     } catch {
       toast.custom(<ToastWarning title={tr("Copy Failed")} description={tr("Copy the code manually.")} />);
     }

@@ -19,6 +19,7 @@ import {
 } from "../../Slices/election/electionSlice";
 import { ANNOUNCEMENT_TARGET_MAP } from "../../utils/maps/announcement/announcementTargetMap";
 import { personName, serverErrorCopy } from "../../utils/election/electionDisplay";
+import { tr } from "../../i18n/T";
 
 const GROUP_COPY = {
   voters: {
@@ -168,7 +169,7 @@ export default function ParticipantAudiencePicker({ group }) {
   }
 
   return (
-    <div className="d-flex flex-column gap-3" role="group" aria-label={`Eligible ${copy.noun}`}>
+    <div className="d-flex flex-column gap-3" role="group" aria-label={tr("Eligible {{noun}}", { noun: copy.noun })}>
       {AUDIENCES.map((item) => (
         <AudienceCard
           key={item.key}

@@ -10,6 +10,7 @@ import {
   generateExamTimetableVersion,
 } from "../../services/examTimetableGeneration";
 import { EXAM_TIMETABLE_KEYS } from "./queries";
+import { tr } from "../../i18n/T";
 
 const errorToast = (error, fallbackTitle) =>
   toast.custom(
@@ -35,7 +36,7 @@ export function makeTimetableMutations(api, keys, { Noun = "Exam", noun = "exam"
         onSuccess: () => {
           queryClient.invalidateQueries({ queryKey: [keys.versions] });
           toast.custom(
-            <ToastSuccess title={`${Noun} Timetable Version Created`} description={`The new ${noun} timetable version was created.`} />,
+            <ToastSuccess title={tr("{{Noun}} Timetable Version Created", { Noun })} description={tr("The new {{noun}} timetable version was created.", { noun })} />,
           );
         },
         onError: (error) => errorToast(error, "Could Not Create Version"),
@@ -48,7 +49,7 @@ export function makeTimetableMutations(api, keys, { Noun = "Exam", noun = "exam"
         mutationFn: api.deleteVersion,
         onSuccess: () => {
           queryClient.invalidateQueries({ queryKey: [keys.versions] });
-          toast.custom(<ToastSuccess title="Version Deleted" description={`The ${noun} timetable version was deleted.`} />);
+          toast.custom(<ToastSuccess title="Version Deleted" description={tr("The {{noun}} timetable version was deleted.", { noun })} />);
         },
         onError: (error) => errorToast(error, "Could Not Delete Version"),
       });
@@ -62,8 +63,8 @@ export function makeTimetableMutations(api, keys, { Noun = "Exam", noun = "exam"
           queryClient.invalidateQueries({ queryKey: [keys.versions] });
           toast.custom(
             <ToastSuccess
-              title={`${Noun} Timetable Generating...`}
-              description={`Every ${noun} is being placed with halls and invigilators. This may take a moment.`}
+              title={tr("{{Noun}} Timetable Generating...", { Noun })}
+              description={tr("Every {{noun}} is being placed with halls and invigilators. This may take a moment.", { noun })}
             />,
           );
         },
@@ -105,7 +106,7 @@ export function makeTimetableMutations(api, keys, { Noun = "Exam", noun = "exam"
           queryClient.invalidateQueries({ queryKey: [keys.versions] });
           toast.custom(
             <ToastSuccess
-              title={`${Noun} Timetable Activated`}
+              title={tr("{{Noun}} Timetable Activated", { Noun })}
               description={response?.data?.message ?? `The selected version is now the ${noun} timetable in use.`}
             />,
           );

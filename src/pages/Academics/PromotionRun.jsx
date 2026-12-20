@@ -32,6 +32,7 @@ import { Drawer } from "../../components/drawer/Drawer";
 import { NotFoundError } from "../../components/errors/Error";
 import { useGetPromotionRuns } from "../../hooks/promotionRun/useGetPromotionRuns";
 import promotionRunColDefs from "../../utils/table/colDefs/promotion/promotionRunColDefs";
+import T, { tr } from "../../i18n/T";
 function PromotionRun() {
   const { data: promotionRuns, isLoading, error } = useGetPromotionRuns();
   const tableRef = useRef(null);
@@ -95,7 +96,7 @@ function PromotionRun() {
                       key="bulk-actions-toast"
                       anchorRef={tableWrapperRef}
                       rowCount={rowCount}
-                      label={rowCount > 1 ? "Runs Selected" : "Run Selected"}
+                      label={rowCount > 1 ? tr("Runs Selected") : tr("Run Selected")}
                       resetAll={handleResetSelections}
                       dropDownItems={
                         <DropdownItems
@@ -213,7 +214,7 @@ export function ActionComponent(props) {
         >
           <div>
             <div className="px-2 d-flex flex-row align-items-center w-100 font-size-sm  justify-content-between">
-              <span>Run Details</span>
+              <span><T>Run Details</T></span>
               <ReceiptText size={16} strokeWidth={1.5} />
             </div>
           </div>
@@ -234,7 +235,7 @@ export function ActionComponent(props) {
         >
           <div>
             <div className="px-2 d-flex flex-row align-items-center w-100 font-size-sm  justify-content-between">
-              <span>Run Log</span>
+              <span><T>Run Log</T></span>
               <MessageSquareCode size={16} strokeWidth={1.5} />
             </div>
           </div>
@@ -256,7 +257,7 @@ export function ActionComponent(props) {
         >
           <div>
             <div className="px-2 d-flex flex-row align-items-center w-100 font-size-sm  justify-content-between">
-              <span>Trigger Run</span>
+              <span><T>Trigger Run</T></span>
               <Play size={16} strokeWidth={1.5} />
             </div>
           </div>
@@ -278,7 +279,7 @@ export function ActionComponent(props) {
         >
           <div>
             <div className="px-2 d-flex flex-row align-items-center w-100 font-size-sm  justify-content-between">
-              <span>Retry Run</span>
+              <span><T>Retry Run</T></span>
               <RotateCcw size={16} strokeWidth={1.5} />
             </div>
           </div>
@@ -300,7 +301,7 @@ export function ActionComponent(props) {
         >
           <div>
             <div className="px-2 d-flex flex-row align-items-center w-100 font-size-sm  justify-content-between">
-              <span>Cancel Run</span>
+              <span><T>Cancel Run</T></span>
               <Ban size={16} strokeWidth={1.5} />
             </div>
           </div>

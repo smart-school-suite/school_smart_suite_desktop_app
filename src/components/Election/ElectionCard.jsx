@@ -7,6 +7,7 @@ import {
 } from "../../utils/election/electionDisplay";
 import ElectionActions from "./ElectionActions";
 import ElectionTimeline from "./ElectionTimeline";
+import { tr } from "../../i18n/T";
 
 /**
  * Fixed-size election summary used in grids (builds on .teacher-card).
@@ -38,7 +39,7 @@ export default function ElectionCard({ election, onOpen }) {
           open();
         }
       }}
-      aria-label={`Open ${title}`}
+      aria-label={tr("Open {{title}}", { title })}
     >
       <div className="d-flex flex-row align-items-start justify-content-between gap-2">
         <div className="d-flex flex-column" style={{ minWidth: 0 }}>

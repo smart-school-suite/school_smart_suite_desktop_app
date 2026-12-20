@@ -4,6 +4,7 @@ import ToastSuccess from "../../components/Toast/ToastSuccess";
 import { getPaymentMethods } from "../../services/paymentMethod";
 import { createSchoolBranch, getSchoolBranchCreationOptions } from "../../services/schoolBranch";
 import { getSubscriptionPlans } from "../../services/subscription";
+import { tr } from "../../i18n/T";
 
 export const useGetSchoolBranchCreationOptions = () =>
   useQuery({
@@ -35,7 +36,7 @@ export const useCreateSchoolBranch = (handleClose) => {
       const { branch, admin } = response?.data ?? {};
       toast.custom(
         <ToastSuccess
-          title={`${branch?.name ?? "Branch"} created`}
+          title={tr("{{name}} created", { name: branch?.name ?? tr("Branch") })}
           description={admin?.email ? `${admin.name} can sign in with ${admin.email}.` : "It's ready to use."}
         />,
       );

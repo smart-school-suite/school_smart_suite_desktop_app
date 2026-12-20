@@ -7,11 +7,14 @@ import {
   normalizeStatus,
 } from "./badgeConfig";
 import { BADGE_CONTEXT_CONFIG } from "./badgeContexts";
+import { tr } from "../../../i18n/T";
 
 const mapRawStatus = (status, statusMap) => {
   if (!statusMap || status === undefined || status === null) return status;
   return statusMap[String(status)] ?? statusMap[normalizeStatus(status)] ?? status;
 };
+
+const translateLabel = (label) => (typeof label === "string" ? tr(label) : label);
 
 export function resolveBadgeConfig(status, overrides = {}) {
   const contextConfig = BADGE_CONTEXT_CONFIG[overrides.context] ?? {};
@@ -31,10 +34,11 @@ export function resolveBadgeConfig(status, overrides = {}) {
     className: variantStyle.className,
     icon: overrides.icon ?? statusConfig.icon ?? fallbackIcon,
     pulse: overrides.pulse ?? statusConfig.pulse ?? false,
-    label:
+    label: translateLabel(
       overrides.label ??
-      statusConfig.label ??
-      (formatStatusLabel(statusKey) || UNKNOWN_STATUS_LABEL),
+        statusConfig.label ??
+        (formatStatusLabel(statusKey) || UNKNOWN_STATUS_LABEL),
+    ),
   };
 }
 

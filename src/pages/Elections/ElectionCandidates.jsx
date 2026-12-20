@@ -34,6 +34,7 @@ import { useTableFilters } from "../../components/TableFilters/useTableFilters";
 import Button from "../../components/Buttons/Button";
 import BulkActionsToast from "../../components/Toast/BulkActionsToast";
 import { MODAL_SIZE } from "@/constants/ui";
+import T, { tr } from "../../i18n/T";
 function ElectionCandidate() {
   const { data: candidates, isLoading, error } = useGetElectionCandidates();
   const dispatch = useDispatch();
@@ -88,10 +89,10 @@ function ElectionCandidate() {
               mascot="sad"
               height="100%"
               mascotHeight="7rem"
-              title="No candidates yet"
-              description="Applicants become candidates when their application is approved. Review applications from the workspace of each election."
+              title={tr("No candidates yet")}
+              description={tr("Applicants become candidates when their application is approved. Review applications from the workspace of each election.")}
               actions={
-                <Button icon={Vote} onClick={() => navigate("/elections")}>Go to Elections</Button>
+                <Button icon={Vote} onClick={() => navigate("/elections")}><T>Go to Elections</T></Button>
               }
             />
           ) : (
@@ -237,7 +238,7 @@ export function ActionComponent(props) {
         >
           <div>
             <div className="px-2 d-flex flex-row align-items-center w-100 font-size-sm  justify-content-between">
-              <span>Candidate Details</span>
+              <span><T>Candidate Details</T></span>
               <ReceiptText size={16} strokeWidth={1.5} />
             </div>
           </div>
@@ -257,7 +258,7 @@ export function ActionComponent(props) {
         >
           <div>
             <div className="px-2 d-flex flex-row align-items-center w-100 font-size-sm  justify-content-between">
-              <span>Disqualify Candidate</span>
+              <span><T>Disqualify Candidate</T></span>
               <CircleOff size={16} strokeWidth={1.5} />
             </div>
           </div>
@@ -277,7 +278,7 @@ export function ActionComponent(props) {
         >
           <div>
             <div className="px-2 d-flex flex-row align-items-center w-100 font-size-sm  justify-content-between">
-              <span>Reinstate Candidate</span>
+              <span><T>Reinstate Candidate</T></span>
               <UserRoundCheck size={16} strokeWidth={1.5} />
             </div>
           </div>
@@ -423,7 +424,7 @@ function DropdownItems({ selectedCandidates, resetAll, onModalStateChange }) {
         }
       >
         <div className="py-2 px-1  rounded-1 d-flex flex-row justify-content-between dropdown-content-item dark-mode-text">
-          <span className="font-size-sm">Reinstate All</span>
+          <span className="font-size-sm"><T>Reinstate All</T></span>
           <ActivateIcon />
         </div>
       </DropDownMenuItem>
@@ -439,7 +440,7 @@ function DropdownItems({ selectedCandidates, resetAll, onModalStateChange }) {
         }
       >
         <div className="py-2 px-1  rounded-1 d-flex flex-row justify-content-between dropdown-content-item dark-mode-text">
-          <span className="font-size-sm">Disqualify All</span>
+          <span className="font-size-sm"><T>Disqualify All</T></span>
 
           <SuspendIcon />
         </div>

@@ -48,7 +48,7 @@ function ReviewWeeklyScheduleStep({ handleClose, nextStep, previousStep }) {
   return (
     <WizardStep
       title={tr("Period length across the week")}
-      description={`Every day currently uses ${pD}-minute periods.`}
+      description={tr("Every day currently uses {{pD}}-minute periods.", { pD })}
       footer={<WizardFooter onBack={previousStep} />}
     >
       <Section label={tr("Summary")}>

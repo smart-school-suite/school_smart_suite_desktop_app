@@ -2,7 +2,10 @@ import { useEffect, useRef, useState } from "react";
 import { Icon } from "@iconify/react";
 import { useSelector } from "react-redux";
 import TextDisplay from "../TextComponents/TextDisplay";
+import { tr } from "../../i18n/T";
 import { X } from "lucide-react";
+
+const tx = (value) => (typeof value === "string" ? tr(value) : value);
 
 const isTyping = (el) =>
   el && (el.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(el.tagName));
@@ -102,14 +105,14 @@ function ToastSuccess({ title, description, closeToast, action, active = true })
               <span aria-hidden="true">
                 <Icon icon="oui:generate" />
               </span>
-              <span className="fw-bolder">{title}</span>
+              <span className="fw-bolder">{tx(title)}</span>
             </div>
             {closeToast && (
               <button
                 type="button"
                 className="border-none bg-transparent"
-                aria-label="Dismiss notification"
-                title="Dismiss (Esc)"
+                aria-label={tr("Dismiss notification")}
+                title={tr("Dismiss (Esc)")}
                 onClick={() => closeToast()}
               >
                 <X size={16} aria-hidden="true" />
@@ -117,7 +120,7 @@ function ToastSuccess({ title, description, closeToast, action, active = true })
             )}
           </div>
           <div className="font-size-sm fw-light">
-            <TextDisplay content={description} maxLength={70} />
+            <TextDisplay content={tx(description)} maxLength={70} />
           </div>
           {action && (
             <button
@@ -125,9 +128,9 @@ function ToastSuccess({ title, description, closeToast, action, active = true })
               className="align-self-start d-inline-flex align-items-baseline gap-1 border-0 bg-transparent p-0 mt-1 font-size-sm fw-semibold text-primary"
               onClick={action.onClick}
               aria-keyshortcuts={action.seconds ? "Control+Z Meta+Z" : undefined}
-              title={action.seconds ? `${action.label} (Ctrl+Z)` : undefined}
+              title={action.seconds ? `${tx(action.label)} (Ctrl+Z)` : undefined}
             >
-              {action.label}
+              {tx(action.label)}
               {action.seconds > 0 && (
                 <span
                   className="fw-normal opacity-75"

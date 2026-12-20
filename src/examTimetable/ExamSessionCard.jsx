@@ -1,6 +1,7 @@
 import { Icon } from "@iconify/react";
 import { Users } from "lucide-react";
 import { useTimetableKind } from "./TimetableKindContext";
+import { tr } from "../i18n/T";
 
 const SOURCE_LABELS = {
   course_requested_slot: "Requested time",
@@ -36,7 +37,7 @@ function ExamSessionCard({ slot }) {
               <span
                 className="d-inline-flex align-items-center gap-1 rounded-pill px-2 font-size-xs text-nowrap bg-white text-primary-700"
                 style={{ border: "1px solid var(--primary-color-200)" }}
-                title={`Shared with other specialties. Its time is set on the ${kind.joint.pageName} page.`}
+                title={tr("Shared with other specialties. Its time is set on the {{pageName}} page.", { pageName: kind.joint.pageName })}
               >
                 <Users size={11} /> Joint {kind.noun}
               </span>

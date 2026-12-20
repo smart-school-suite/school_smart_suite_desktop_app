@@ -98,7 +98,7 @@ export function RequestDaysStep({ config, nextStep, previousStep }) {
   return (
     <WizardStep
       title={tr("Which days?")}
-      description={`Select the days you want to add ${config.noun.many} for.`}
+      description={tr("Select the days you want to add {{many}} for.", { many: config.noun.many })}
       footer={
         <WizardFooter
           onBack={previousStep}
@@ -166,7 +166,7 @@ export function RequestReviewStep({
 
   return (
     <WizardStep
-      title={`Review ${config.noun.many}`}
+      title={tr("Review {{many}}", { many: config.noun.many })}
       description={tr("These requests are sent with the next timetable generation.")}
       footer={
         <WizardFooter

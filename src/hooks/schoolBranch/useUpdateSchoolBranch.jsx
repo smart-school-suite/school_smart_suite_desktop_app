@@ -2,6 +2,7 @@ import toast from "react-hot-toast";
 import ToastSuccess from "../../components/Toast/ToastSuccess";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { updateSchoolBranch } from "../../services/schoolBranch";
+import { tr } from "../../i18n/T";
 
 export const useUpdateSchoolBranch = (handleClose, attribute) => {
      const queryClient = useQueryClient();
@@ -17,7 +18,7 @@ export const useUpdateSchoolBranch = (handleClose, attribute) => {
              toast.custom(
                 <ToastSuccess 
                   title={"Update Successfull"}
-                  description={`${attribute} updated Successfully`}
+                  description={tr("{{attribute}} updated Successfully", { attribute })}
                 />
              )
          },

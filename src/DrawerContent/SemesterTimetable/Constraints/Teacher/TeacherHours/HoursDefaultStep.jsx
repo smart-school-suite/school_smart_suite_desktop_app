@@ -15,7 +15,7 @@ export function HoursDefaultStep({ config, nextStep, previousStep }) {
 
   return (
     <WizardStep
-      title={`Maximum hours ${config.per}`}
+      title={tr("Maximum hours {{per}}", { per: config.per })}
       description={tr("For every teacher of this timetable.")}
       footer={
         <WizardFooter onBack={previousStep} onNext={nextStep} nextDisabled={!isValidHours(max)} hint="Set the maximum" />

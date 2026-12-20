@@ -22,6 +22,7 @@ import TableToolbar from "../../components/TableFilters/TableToolbar";
 import { TableFilterLayout } from "../../components/TableFilters/TableFilterPanel";
 import { useTableFilters } from "../../components/TableFilters/useTableFilters";
 import { MODAL_SIZE } from "@/constants/ui";
+import T, { tr } from "../../i18n/T";
 function ResitFee() {
   const dispatch = useDispatch();
   const tableRef = useRef(null);
@@ -90,7 +91,7 @@ function ResitFee() {
                       key="bulk-actions-toast"
                       anchorRef={tableWrapperRef}
                       rowCount={rowCount}
-                      label={rowCount === 1 ? "Resit Selected" : "Resits Selected"}
+                      label={rowCount === 1 ? tr("Resit Selected") : tr("Resits Selected")}
                       resetAll={handleResetSelections}
                       dropDownItems={
                         <DropdownItems
@@ -200,7 +201,7 @@ export function ActionComponent(props) {
         >
           <div>
             <div className="px-2 d-flex flex-row align-items-center w-100 font-size-sm  justify-content-between">
-              <span>Pay Fee</span>
+              <span><T>Pay Fee</T></span>
               <Banknote size={16} strokeWidth={1.5} />
             </div>
           </div>
@@ -218,7 +219,7 @@ export function ActionComponent(props) {
         >
           <div>
             <div className="px-2 d-flex flex-row align-items-center w-100 font-size-sm  justify-content-between">
-              <span>Fee Details</span>
+              <span><T>Fee Details</T></span>
               <ReceiptText size={16} strokeWidth={1.5} />
             </div>
           </div>
@@ -262,7 +263,7 @@ function ActionButtons({ selectedResits, resetAll }) {
   return (
     <>
       <DrawerTrigger
-        title="Pay Resit Fees"
+        title={tr("Pay Resit Fees")}
         placement="right"
         drawerChildren={BulkPayResitFee}
         showHeader={true}
@@ -374,7 +375,7 @@ function DropdownItems({ selectedResits, resetAll, onModalStateChange }) {
         }
       >
         <div className="py-2 px-1 rounded-1 d-flex flex-row justify-content-between hover-text-primary-400 text-color">
-          <span className="font-size-sm">Pay All</span>
+          <span className="font-size-sm"><T>Pay All</T></span>
           <CreditCard size={14} />
         </div>
       </DropDownMenuItem>

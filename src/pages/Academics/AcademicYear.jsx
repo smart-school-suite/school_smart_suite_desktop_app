@@ -126,13 +126,13 @@ function AcademicYear() {
               </p>
               <div className="d-flex align-items-center gap-2">
                 <DrawerTrigger
-                  title="Create Academic Year"
+                  title={tr("Create Academic Year")}
                   placement="right"
                   drawerChildren={CreateAcademicYear}
                 size={DRAWER_SIZE.MD}
                 >
                   <Button className="text-capitalize">
-                    <span>Create Academic Year</span>
+                    <span><T>Create Academic Year</T></span>
                   </Button>
                 </DrawerTrigger>
               </div>
@@ -254,7 +254,7 @@ export function ActionComponent(props) {
         >
           <div>
             <div className="px-2 d-flex flex-row align-items-center w-100 font-size-sm  justify-content-between">
-              <span>Update</span>
+              <span><T>Update</T></span>
               <FilePen size={16} strokeWidth={1.5} />
             </div>
           </div>
@@ -275,7 +275,7 @@ export function ActionComponent(props) {
         >
           <div>
             <div className="px-2 d-flex flex-row align-items-center w-100 font-size-sm  justify-content-between">
-              <span>Details</span>
+              <span><T>Details</T></span>
               <ReceiptText size={16} strokeWidth={1.5} />
             </div>
           </div>
@@ -295,7 +295,7 @@ export function ActionComponent(props) {
         >
           <div>
             <div className="px-2 d-flex flex-row align-items-center w-100 font-size-sm  justify-content-between">
-              <span>Delete</span>
+              <span><T>Delete</T></span>
               <Trash2 size={16} strokeWidth={1.5} />
             </div>
           </div>

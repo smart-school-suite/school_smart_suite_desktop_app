@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { toast } from 'react-hot-toast';
+import { tr } from "../i18n/T";
 
 const NetworkStatus = ({ checkUrl = 'https://jsonplaceholder.typicode.com/posts', intervalTime = 5000 }) => {
     const [isOnline, setIsOnline] = useState(navigator.onLine);
@@ -11,9 +12,9 @@ const NetworkStatus = ({ checkUrl = 'https://jsonplaceholder.typicode.com/posts'
         if (isOnline !== onlineStatus) {
             setIsOnline(onlineStatus);
             if (onlineStatus) {
-                toast.success('You are back online!'); // Notify when online
+                toast.success(tr("You are back online!"));
             } else {
-                toast.error('You are offline!'); // Notify when offline
+                toast.error(tr("You are offline!"));
             }
         }
         checkInternetConnection();
@@ -59,7 +60,7 @@ const NetworkStatus = ({ checkUrl = 'https://jsonplaceholder.typicode.com/posts'
 
     return (
         <>
-         {toast.success("Checking Connnection status")}
+         {toast.success(tr("Checking connection status"))}
         </>
     );
 };

@@ -9,6 +9,7 @@ import {
   invalidateTeachingQueries,
   TEACHER_COURSE_QUERY_KEYS,
 } from "../teacher/teachingAssignmentQueries";
+import { tr } from "../../i18n/T";
 
 /**
  * Assigns a teacher to a joint course, or replaces the current one, through
@@ -36,7 +37,7 @@ export const useSaveJointCourseAssignment = (courseId) => {
       toast.custom(
         <ToastSuccess
           title={replacingTeacherId ? "Teacher Changed" : "Teacher Assigned"}
-          description={`${teacherName ?? "The teacher"} now teaches this joint course.`}
+          description={tr("{{teacherName}} now teaches this joint course.", { teacherName: teacherName ?? tr("The teacher") })}
         />,
       );
     },
