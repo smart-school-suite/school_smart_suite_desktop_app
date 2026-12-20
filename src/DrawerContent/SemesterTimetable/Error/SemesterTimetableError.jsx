@@ -476,11 +476,13 @@ function Toolbar({ days, dayFilter, onDayFilter, canRecommend, onRecommend, quer
       <div ref={sentinel} aria-hidden="true" style={{ height: 1, marginBottom: -1 }} />
       <div
         ref={ref}
-        className="sticky-top bg-white d-flex flex-wrap align-items-center column-gap-3 row-gap-2 px-2 py-2"
+        className="sticky-top bg-white d-flex flex-column gap-2 px-2 py-2"
         // Always 1px so sticking never shifts content; coloured only once stuck.
         style={{ borderBottom: `1px solid ${stuck ? "var(--bs-border-color)" : "transparent"}` }}
       >
-        <div className="d-flex gap-1 bg-iron-100 rounded-3 p-1 over-flow-x-auto" role="tablist" aria-label={tr("Filter problems by day")} style={{ maxWidth: "100%" }}>
+        {/* The tabs get their own row: however many days there are, they scroll
+            sideways inside it rather than pushing search and actions around. */}
+        <div className="align-self-start d-flex gap-1 bg-iron-100 rounded-3 p-1 over-flow-x-auto" role="tablist" aria-label={tr("Filter problems by day")} style={{ maxWidth: "100%" }}>
           {tabs.map((tab) => {
             const active = dayFilter === tab.day;
             return (
@@ -510,17 +512,11 @@ function Toolbar({ days, dayFilter, onDayFilter, canRecommend, onRecommend, quer
           })}
         </div>
 
-        <div
-          className="d-flex align-items-center gap-2 justify-content-end"
-          // With search open, a fixed basis (not the field's max width) decides
-          // whether it shares the row with the tabs or wraps below them.
-          style={{ flex: showSearch ? "1 1 22rem" : "1 1 auto", minWidth: 0 }}
-        >
+        {/* Search on the left, under the tabs; Select recommended on the right. */}
+        <div className="d-flex align-items-center gap-2" style={{ minWidth: 0 }}>
           {showSearch ? (
             <div
-              // A modest basis decides whether it fits beside the tabs; it then
-              // grows into the free space.
-              style={{ flex: "1 1 12rem", minWidth: "10rem", maxWidth: "20rem" }}
+              style={{ flex: "1 1 auto", minWidth: 0, maxWidth: "24rem" }}
               onKeyDown={(event) => {
                 // Escape on an empty field folds it back into the icon.
                 if (event.key === "Escape" && !query && !prominent) {
@@ -544,7 +540,8 @@ function Toolbar({ days, dayFilter, onDayFilter, canRecommend, onRecommend, quer
               ref={searchButton}
               type="button"
               className="d-inline-flex align-items-center justify-content-center border-none bg-none rounded-2 text-iron-500 hover-bg-iron-50"
-              style={{ width: "2rem", height: "2rem" }}
+              // Pulled left so the glyph lines up with the tabs' edge.
+              style={{ width: "2rem", height: "2rem", marginLeft: "-0.5rem" }}
               onClick={() => setSearchOpen(true)}
               aria-label={tr("Search problems")}
               aria-controls={searchId}
@@ -558,7 +555,7 @@ function Toolbar({ days, dayFilter, onDayFilter, canRecommend, onRecommend, quer
             variant="link"
             size="sm"
             icon={Sparkles}
-            className="flex-shrink-0 font-size-xs"
+            className="flex-shrink-0 font-size-xs ms-auto"
             disabled={!canRecommend}
             onClick={onRecommend}
             title={tr("Select the recommended solution for every problem that has none. Nothing is applied until you review and confirm.")}
