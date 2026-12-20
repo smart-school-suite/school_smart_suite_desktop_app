@@ -10,6 +10,7 @@ import {
 import FormErrorBanner from "../../components/errors/FormErrorBanner";
 import { useFormError } from "../../hooks/form/useFormError";
 import Button from "../../components/Buttons/Button";
+import T from "../../i18n/T";
 function UpdateSchoolMotor({ handleClose }) {
   const [formData, setFormData] = useState({
     motor: "",
@@ -44,7 +45,7 @@ function UpdateSchoolMotor({ handleClose }) {
       <div>
         <div className="block">
           <div className="d-flex flex-row align-items-center justify-content-between mb-3">
-            <span className="m-0">Update School Motor</span>
+            <span className="m-0"><T>Update School Motor</T></span>
             <span
               className="m-0"
               onClick={() => {
@@ -56,7 +57,7 @@ function UpdateSchoolMotor({ handleClose }) {
           </div>
         </div>
         <div className="my-1">
-          <label htmlFor="schoolMotor" className="font-size-sm">School Motor</label>
+          <label htmlFor="schoolMotor" className="font-size-sm"><T>School Motor</T></label>
           <TextAreaInput 
             onChange={(value) => handleStateChange('motor', value, setFormData)}
             onValidationChange={(value) => handleStateChange('motor', value, setIsValid)}
@@ -88,7 +89,7 @@ function UpdateSchoolMotor({ handleClose }) {
             }}
             loading={isPending}
           >
-            Update School Motor
+            <T>Update School Motor</T>
           </Button>    
       </div>
     </>

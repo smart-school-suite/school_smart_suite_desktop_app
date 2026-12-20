@@ -7,6 +7,7 @@ import { hasNonEmptyValue, optionalValidateObject } from "../../utils/functions"
 import FormErrorBanner from "../../components/errors/FormErrorBanner";
 import { useFormError } from "../../hooks/form/useFormError";
 import Button from "../../components/Buttons/Button";
+import T from "../../i18n/T";
 function UpdateSchoolBranchCity({ handleClose }) {
   const [formData, setFormData] = useState({
     city: "",
@@ -41,7 +42,7 @@ function UpdateSchoolBranchCity({ handleClose }) {
       <div>
         <div className="block">
           <div className="d-flex flex-row align-items-center justify-content-between mb-3">
-            <span className="m-0">Update city</span>
+            <span className="m-0"><T>Update city</T></span>
             <span
               className="m-0"
               onClick={() => {
@@ -53,7 +54,7 @@ function UpdateSchoolBranchCity({ handleClose }) {
           </div>
         </div>
         <div className="my-1">
-          <label htmlFor="city" className="font-size-sm">City</label>
+          <label htmlFor="city" className="font-size-sm"><T>City</T></label>
           <TextInput 
              onChange={(value) => handleStateChange('city', value, setFormData)}
              onValidationChange={(value) => handleStateChange('city', value, setIsValid)}
@@ -85,7 +86,7 @@ function UpdateSchoolBranchCity({ handleClose }) {
           }}
           loading={isPending}
         >
-          Update city
+          <T>Update city</T>
         </Button>
       </div>
     </>

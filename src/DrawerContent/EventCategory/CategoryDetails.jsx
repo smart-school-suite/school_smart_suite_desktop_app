@@ -5,6 +5,7 @@ import { useGetEventCategoryDetails } from "../../hooks/eventCategory/useGetEven
 import { formatISODate } from "../../utils/functions";
 import RichTextContent from "../../components/TextComponents/RichTextContent";
 import Button from "../../components/Buttons/Button";
+import T from "../../i18n/T";
 function CategoryDetails({ handleClose, drawerData }) {
   const { id: categoryId } = drawerData;
   const {
@@ -35,21 +36,21 @@ function CategoryDetails({ handleClose, drawerData }) {
           <div>
             <div>
               <div className="d-flex flex-column gap-1">
-                <span>Title</span>
+                <span><T>Title</T></span>
                 <span>{eventCategoryDetails.data.name}</span>
               </div>
             </div>
             <hr />
             <div>
               <div className="d-flex flex-column gap-1">
-                <span>Description</span>
+                <span><T>Description</T></span>
                 <RichTextContent content={eventCategoryDetails.data.description} />
               </div>
             </div>
             <hr />
             <div>
               <div className="d-flex flex-column gap-1">
-                <span>Created At</span>
+                <span><T>Created At</T></span>
                 <span>
                   {formatISODate(eventCategoryDetails.data.created_at)}
                 </span>
@@ -58,7 +59,7 @@ function CategoryDetails({ handleClose, drawerData }) {
             <hr />
             <div>
               <div className="d-flex flex-column gap-1">
-                <span>Updated At</span>
+                <span><T>Updated At</T></span>
                 <span>
                   {formatISODate(eventCategoryDetails.data.updated_at)}
                 </span>
@@ -72,7 +73,7 @@ function CategoryDetails({ handleClose, drawerData }) {
           <HorizontalDashedLine dashed={false} color="#ccc" thickness={0.4} />
           <div className="d-flex flex-row align-items-center justify-content-between py-3 px-2">
             <Button variant="ghost" onClick={() => handleClose()}>
-              Cancel
+              <T>Cancel</T>
             </Button>
           </div>
         </div>

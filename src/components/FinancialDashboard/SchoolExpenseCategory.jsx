@@ -3,6 +3,7 @@ import { useSelector } from "react-redux";
 import { DonutChart } from "../Charts";
 import { CHART_HEIGHT, DashboardPanel, PanelError, PanelSkeleton } from "../Dashboard/DashboardPanel";
 import { useExpensesByCategory } from "../../hooks/dashboard/useDashboardData";
+import { td } from "../../i18n/T";
 
 const TITLE = "School Expenses By Category";
 
@@ -35,10 +36,10 @@ function SchoolExpenseCategory() {
         sort
         height={parseFloat(CHART_HEIGHT) * 16}
         labelWidth={104}
-        centerLabel="Total spent"
+        centerLabel={td("Total spent")}
         formatValue={formatValue}
-        emptyMessage="No expenses yet"
-        ariaLabel="School expenses by category"
+        emptyMessage={td("No expenses yet")}
+        ariaLabel={td("School expenses by category")}
       />
     </DashboardPanel>
   );

@@ -10,6 +10,7 @@ import toast from "react-hot-toast";
 import ToastSuccess from "../../../../../../components/Toast/ToastSuccess";
 import { parse, format } from "date-fns";
 import Button from "../../../../../../components/Buttons/Button";
+import T from "../../../../../../i18n/T";
 function DefaultBreakStep({
   handleClose,
   nextStep,
@@ -36,7 +37,7 @@ function DefaultBreakStep({
     <>
       <div className="d-flex flex-column gap-2">
         <div className="d-flex flex-row align-items-center justify-content-between">
-          <span className="fw-semibold">Default Break Period</span>
+          <span className="fw-semibold"><T>Default Break Period</T></span>
           <span
             onClick={() => {
               handleClose();
@@ -50,8 +51,8 @@ function DefaultBreakStep({
           <div className="d-flex flex-column gap-3">
             <div className="font-size-sm d-flex flex-row align-items-center justify-content-between">
               <p style={{ width: "500px" }}>
-                Define the break schedule that will be applied to all operating
-                days by default.
+                <T>Define the break schedule that will be applied to all operating
+                days by default.</T>
               </p>
               <p className="text-capitalize">
                 step {currentStep} of {fullStep} completed
@@ -60,14 +61,14 @@ function DefaultBreakStep({
             <div className="card p-2 rounded-4 d-flex flex-column gap-2">
               <div>
                 <span className="font-size-sm fw-semibold">
-                  School Break Policy
+                  <T>School Break Policy</T>
                 </span>
               </div>
               <div className="d-flex flex-column font-size-sm">
                 <ul>
                   <li>
-                    This break period will be used across all operating days
-                    unless a specific day is configured differently.
+                    <T>This break period will be used across all operating days
+                    unless a specific day is configured differently.</T>
                   </li>
                 </ul>
               </div>
@@ -108,7 +109,7 @@ function DefaultBreakStep({
               />
               <div className="d-flex flex-row align-items-center gap-2 px-1">
                 <div className="d-flex flex-row font-size-sm gap-1">
-                  <span className="text-muted">Break Start:</span>
+                  <span className="text-muted"><T>Break Start:</T></span>
                   <span className="fw-semibold">
                     {formatTimeToAmPm(breakPeriodState?.start_time?.value)}
                   </span>
@@ -117,7 +118,7 @@ function DefaultBreakStep({
                   <Icon icon="octicon:dash-16" width={14} />
                 </div>
                 <div className="d-flex flex-row font-size-sm gap-1">
-                  <span className="text-muted">Break End:</span>
+                  <span className="text-muted"><T>Break End:</T></span>
                   <span className="fw-semibold">
                     {formatTimeToAmPm(breakPeriodState?.end_time?.value)}
                   </span>
@@ -126,13 +127,13 @@ function DefaultBreakStep({
             </div>
             <div className="card p-2 rounded-4 d-flex flex-column gap-2">
               <div>
-                <span className="font-size-sm fw-semibold">Next Step</span>
+                <span className="font-size-sm fw-semibold"><T>Next Step</T></span>
               </div>
               <div className="d-flex flex-column font-size-sm">
                 <ul>
                   <li>
-                    You'll review how this break period applies across the week
-                    and decide whether any days should behave differently.
+                    <T>You'll review how this break period applies across the week
+                    and decide whether any days should behave differently.</T>
                   </li>
                 </ul>
               </div>
@@ -145,12 +146,12 @@ function DefaultBreakStep({
               <span>
                 <Icon icon="material-symbols:arrow-back-rounded" />
               </span>
-              <span>Back</span>
+              <span><T>Back</T></span>
             </Button>
           </div>
           <div>
             <Button onClick={nextStep}>
-              Next Step
+              <T>Next Step</T>
             </Button>
           </div>
         </div>

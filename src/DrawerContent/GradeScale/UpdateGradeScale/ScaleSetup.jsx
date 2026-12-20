@@ -13,6 +13,7 @@ import { Scale, Dot } from "lucide-react";
 import FormErrorBanner from "../../../components/errors/FormErrorBanner";
 import { useFormError } from "../../../hooks/form/useFormError";
 import Button, { CloseButton } from "../../../components/Buttons/Button";
+import T, { tr } from "../../../i18n/T";
 function ScaleSetup({
   handleClose,
   nextStep,
@@ -64,9 +65,9 @@ function ScaleSetup({
   return (
     <>
       <div className="d-flex flex-row align-items-center justify-content-between border-bottom p-2 font-size-sm">
-        <span className="fw-medium">Update Grade Scale</span>
+        <span className="fw-medium"><T>Update Grade Scale</T></span>
         <CloseButton
-          aria-label="Close drawer"
+          aria-label={tr("Close drawer")}
           onClick={() => {
             handleClose();
             dispatch(resetScaleState());
@@ -93,7 +94,7 @@ function ScaleSetup({
                 <Scale size={16} />
               </div>
               <div className="d-flex flex-column">
-                <small className="text-muted">Category</small>
+                <small className="text-muted"><T>Category</T></small>
                 <div className="d-flex flex-row align-items-center gap-1 font-size-sm">
                   <span className="fw-semibold">{drawerData.grade_title}</span>
                   <Dot size={16} />
@@ -115,7 +116,7 @@ function ScaleSetup({
           </div>
           <div className="d-flex flex-column gap-2">
             <div className="d-flex flex-row align-items-center gap-1">
-              <span className="fw-medium">Maximum score</span>
+              <span className="fw-medium"><T>Maximum score</T></span>
             </div>
             <NumberInput
               ref={scoreRef}
@@ -147,7 +148,7 @@ function ScaleSetup({
           <HorizontalDashedLine dashed={false} color="#ccc" thickness={0.5} />
           <div className="d-flex flex-row align-items-center justify-content-between p-2">
             <Button variant="ghost" onClick={() => handleClose()}>
-              Cancel
+              <T>Cancel</T>
             </Button>
             <Button onClick={() => handleNext()}>
               next

@@ -1,6 +1,7 @@
 import { CircleOff } from "lucide-react";
 import { useDeactivateStudent } from "../../hooks/student/useDeactivateStudent";
 import StudentActionDialog from "./StudentActionDialog";
+import { tr } from "../../i18n/T";
 
 export const DEACTIVATE_OUTCOMES = [
   { tone: "lose", text: "They can’t sign in to the student app, and anyone already signed in is signed out on their next request." },
@@ -14,10 +15,10 @@ function DeactivateStudent({ handleClose, rowData }) {
   return (
     <StudentActionDialog
       students={[rowData]}
-      title="Deactivate student"
+      title={tr("Deactivate student")}
       icon={CircleOff}
       tone="danger"
-      description="Deactivating blocks the student's account without removing anything."
+      description={tr("Deactivating blocks the student's account without removing anything.")}
       outcomes={DEACTIVATE_OUTCOMES}
       confirmLabel="Deactivate"
       errorTitle="Failed To Deactivate Student"

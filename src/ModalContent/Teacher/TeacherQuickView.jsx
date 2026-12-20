@@ -3,6 +3,7 @@ import { CircleX } from "lucide-react";
 import TeacherAvatar from "../../components/Card/TeacherAvatar";
 import { useEscapeKey } from "../../hooks/common/useEscapeKey";
 import { isLastElement } from "../../utils/functions";
+import T, { tr } from "../../i18n/T";
 
 /**
  * Full teacher profile opened from TeacherCard's "View details".
@@ -30,13 +31,13 @@ function TeacherQuickView({ handleClose, rowData: teacher }) {
         className="border-bottom rounded-top-4 p-2 d-flex flex-row align-items-center justify-content-between"
         style={{ background: "#f9f9f9" }}
       >
-        <span className="fw-semibold">Teacher details</span>
+        <span className="fw-semibold"><T>Teacher details</T></span>
         <button
           type="button"
           onClick={handleClose}
           className="border-none bg-transparent p-0"
           style={{ width: "2rem", height: "2rem", display: "grid", placeItems: "center" }}
-          aria-label="Close"
+          aria-label={tr("Close")}
         >
           <CircleX size={16} />
         </button>
@@ -106,7 +107,7 @@ function TeacherQuickView({ handleClose, rowData: teacher }) {
               })}
             </div>
           ) : (
-            <span className="font-size-xs text-iron-400">No qualifications recorded</span>
+            <span className="font-size-xs text-iron-400"><T>No qualifications recorded</T></span>
           )}
         </div>
 
@@ -126,7 +127,7 @@ function TeacherQuickView({ handleClose, rowData: teacher }) {
               ))}
             </div>
           ) : (
-            <span className="font-size-xs text-iron-400">No teaching levels set</span>
+            <span className="font-size-xs text-iron-400"><T>No teaching levels set</T></span>
           )}
         </div>
       </div>

@@ -4,6 +4,7 @@ import { formatNumber } from "../../utils/functions";
 import { GoalGauge } from "../Charts";
 import { DashboardPanel, PanelError, PanelSkeleton } from "../Dashboard/DashboardPanel";
 import { useTuitionPaymentRate } from "../../hooks/dashboard/useDashboardData";
+import T, { td } from "../../i18n/T";
 
 const TITLE = "Tuition Fee Payment Rate";
 
@@ -43,7 +44,7 @@ function TuitionFeePaymentRate() {
     <DashboardPanel title={TITLE} description="How much of the tuition owed has been paid.">
       {owed === 0 ? (
         <div className="d-flex align-items-center justify-content-center h-100 py-5 text-center font-size-sm text-iron-500">
-          No tuition has been billed this year yet.
+          <T ns="dashboard">No tuition has been billed this year yet.</T>
         </div>
       ) : (
         <div className="d-flex flex-column gap-3 h-100">
@@ -58,9 +59,9 @@ function TuitionFeePaymentRate() {
               colors={GAUGE_BLUE}
               step={0.1}
               formatValue={formatRate}
-              label="of tuition paid"
-              reachedLabel="All tuition paid"
-              ariaLabel={`Tuition paid: ${formatRate(rate)} of ${money(owed)}`}
+              label={td("of tuition paid")}
+              reachedLabel={td("All tuition paid")}
+              ariaLabel={td("Tuition paid: {{rate}} of {{total}}", { rate: formatRate(rate), total: money(owed) })}
             />
           </div>
           <div className="d-flex gap-2 mt-auto">
@@ -80,7 +81,7 @@ function TuitionFigure({ color, label, value, darkMode }) {
     <div className={`d-flex flex-column gap-1 flex-fill rounded-3 px-3 py-2 ${darkMode ? "bg-iron-900" : "bg-iron-50"}`} style={{ minWidth: 0 }}>
       <span className="d-flex align-items-center gap-1 font-size-xs text-iron-500">
         {color && <span className="rounded-circle flex-shrink-0" style={{ width: 8, height: 8, background: color }} aria-hidden="true" />}
-        {label}
+        <T ns="dashboard">{label}</T>
       </span>
       <span className={`fw-semibold font-size-sm text-truncate ${darkMode ? "text-iron-100" : "text-iron-800"}`} title={value}>
         {value}

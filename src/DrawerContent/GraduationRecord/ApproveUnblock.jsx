@@ -7,6 +7,7 @@ import { useUnblockGraduation } from "../../hooks/graduationRecord/useApproveUnb
 import FormErrorBanner from "../../components/errors/FormErrorBanner";
 import { useFormError } from "../../hooks/form/useFormError";
 import Button from "../../components/Buttons/Button";
+import T from "../../i18n/T";
 function ApproveUnblock({ drawerData = {}, handleClose = () => {} }) {
   const { mutate: unblockGraduation, isPending = false } =
     useUnblockGraduation(handleClose) || {};
@@ -73,7 +74,7 @@ function ApproveUnblock({ drawerData = {}, handleClose = () => {} }) {
           )}
 
           <div className="d-flex flex-column gap-1">
-            <span className="fw-medium">Student</span>
+            <span className="fw-medium"><T>Student</T></span>
             <div className="d-flex flex-row align-items-center gap-2">
               <div
                 style={{
@@ -112,17 +113,17 @@ function ApproveUnblock({ drawerData = {}, handleClose = () => {} }) {
           <HorizontalDashedLine dashed={false} color="#ccc" thickness={0.3} />
 
           <div className="d-flex flex-column gap-1">
-            <span className="fw-medium">Unblock Decision</span>
+            <span className="fw-medium"><T>Unblock Decision</T></span>
             <div className="card border-none border p-2 rounded-3">
               <div className="d-flex flex-column gap-4">
                 <div className="d-flex flex-row align-items-center justify-content-between">
                   <div className="d-flex flex-column gap-1">
                     <span className="text-iron-500 fw-light">
-                      Current Status
+                      <T>Current Status</T>
                     </span>
                     <div className="d-flex flex-column">
                       <span className="fw-medium text-red-600">
-                        Graduation Blocked
+                        <T>Graduation Blocked</T>
                       </span>
                       <span className="text-iron-500 fw-light">
                         {drawerData?.specialty || drawerData?.s_specialty || "N/A"}
@@ -131,10 +132,10 @@ function ApproveUnblock({ drawerData = {}, handleClose = () => {} }) {
                   </div>
                   <ArrowRight size={16} strokeWidth={1.5} />
                   <div className="d-flex flex-column gap-1">
-                    <span className="text-iron-500 fw-light">New Status</span>
+                    <span className="text-iron-500 fw-light"><T>New Status</T></span>
                     <div className="d-flex flex-column align-items-start">
                       <span className="fw-medium text-emerald-600">
-                        Unblocked & Active
+                        <T>Unblocked & Active</T>
                       </span>
                       <span className="text-iron-500 fw-light">
                         {drawerData?.academic_year || "Current Session"}
@@ -145,7 +146,7 @@ function ApproveUnblock({ drawerData = {}, handleClose = () => {} }) {
                 <div className="d-flex flex-row align-items-center gap-1 text-iron-500">
                   <Info size={16} strokeWidth={1.5} />
                   <span className="fw-light">
-                    This action will remove the graduation hold and unblock the selected student.
+                    <T>This action will remove the graduation hold and unblock the selected student.</T>
                   </span>
                 </div>
               </div>
@@ -153,7 +154,7 @@ function ApproveUnblock({ drawerData = {}, handleClose = () => {} }) {
           </div>
 
           <div className="d-flex flex-column gap-1">
-            <span className="fw-medium">Administrative Notes (Optional)</span>
+            <span className="fw-medium"><T>Administrative Notes (Optional)</T></span>
             <TextAreaInput
               onChange={(value) =>
                 handleStateChange("admin_notes", value, setFormData)
@@ -179,9 +180,9 @@ function ApproveUnblock({ drawerData = {}, handleClose = () => {} }) {
           <HorizontalDashedLine dashed={false} color="#ccc" thickness={0.5} />
           <div className="d-flex flex-row align-items-center justify-content-between py-2 px-2">
             <Button variant="ghost" onClick={() => handleClose?.()} disabled={isPending}>
-              Close
+              <T>Close</T>
             </Button>
-            <Button onClick={handleApproveUnblock} loading={isPending}>Approve Unblock</Button>
+            <Button onClick={handleApproveUnblock} loading={isPending}><T>Approve Unblock</T></Button>
           </div>
         </div>
       </div>

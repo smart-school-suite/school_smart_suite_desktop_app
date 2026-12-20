@@ -12,6 +12,7 @@ import { allFieldsValid } from "../../utils/functions";
 import { activationCodePaymentMethodComp } from "../../constants/activationCodePaymentMethod";
 import FormErrorBanner from "../../components/errors/FormErrorBanner";
 import { useFormError } from "../../hooks/form/useFormError";
+import T from "../../i18n/T";
 function PurchaseActivationCode({ handleClose }) {
   const {
     data: activationCodeType,
@@ -61,7 +62,7 @@ function PurchaseActivationCode({ handleClose }) {
   return (
     <>
       <div className="d-flex flex-row align-items-center justify-content-between mb-3">
-        <span className="m-0">Purchase Code</span>
+        <span className="m-0"><T>Purchase Code</T></span>
         <span
           className="m-0"
           onClick={() => {
@@ -219,7 +220,7 @@ function PurchaseActivationCode({ handleClose }) {
               >
                 <div className="d-flex flex-row align-items-center gap-2">
                   <div className="w-50">
-                    <span className="font-size-sm">Teacher Code Count</span>
+                    <span className="font-size-sm"><T>Teacher Code Count</T></span>
                     <NumberInput
                       placeholder={"e.g 100 Codes"}
                       onChange={(value) =>
@@ -251,7 +252,7 @@ function PurchaseActivationCode({ handleClose }) {
                     />
                   </div>
                   <div className="w-50">
-                    <span className="font-size-sm">Student Code Count</span>
+                    <span className="font-size-sm"><T>Student Code Count</T></span>
                     <NumberInput
                       placeholder={"e.g 100 Codes"}
                       onChange={(value) =>
@@ -284,17 +285,17 @@ function PurchaseActivationCode({ handleClose }) {
                   </div>
                 </div>
                 <span className="font-size-sm gainsboro-color">
-                  Order Summary
+                  <T>Order Summary</T>
                 </span>
                 <div className="d-flex flex-column gap-2">
                   <div className="d-flex flex-row align-items-center justify-content-between">
-                    <span className="font-size-sm">Teacher Code Count</span>
+                    <span className="font-size-sm"><T>Teacher Code Count</T></span>
                     <span className="font-size-sm fw-bold">
                       {formData.teacher_code_count || 0}
                     </span>
                   </div>
                   <div className="d-flex flex-row align-items-center justify-content-between">
-                    <span className="font-size-sm">Teacher Code Price</span>
+                    <span className="font-size-sm"><T>Teacher Code Price</T></span>
                     <span className="font-size-sm fw-bold">
                       {activationCodeType?.data
                         ? formatNumber(
@@ -310,7 +311,7 @@ function PurchaseActivationCode({ handleClose }) {
                   </div>
                   <div className="d-flex flex-row align-items-center justify-content-between">
                     <span className="font-size-sm">
-                      Teacher Code Price Total
+                      <T>Teacher Code Price Total</T>
                     </span>
                     <span className="font-size-sm fw-bold">
                       {activationCodeType?.data
@@ -325,13 +326,13 @@ function PurchaseActivationCode({ handleClose }) {
                     </span>
                   </div>
                   <div className="d-flex flex-row align-items-center justify-content-between">
-                    <span className="font-size-sm">Student Code Count</span>
+                    <span className="font-size-sm"><T>Student Code Count</T></span>
                     <span className="font-size-sm fw-bold">
                       {formData.student_code_count || 0}
                     </span>
                   </div>
                   <div className="d-flex flex-row align-items-center justify-content-between">
-                    <span className="font-size-sm">Student Code Price</span>
+                    <span className="font-size-sm"><T>Student Code Price</T></span>
                     <span className="font-size-sm fw-bold">
                       {activationCodeType?.data
                         ? parseFloat(
@@ -345,7 +346,7 @@ function PurchaseActivationCode({ handleClose }) {
                   </div>
                   <div className="d-flex flex-row align-items-center justify-content-between">
                     <span className="font-size-sm">
-                      Student Code Price Total
+                      <T>Student Code Price Total</T>
                     </span>
                     <span className="font-size-sm fw-bold">
                       {activationCodeType?.data
@@ -361,7 +362,7 @@ function PurchaseActivationCode({ handleClose }) {
                   </div>
                   <hr />
                   <div className="d-flex flex-row align-items-center justify-content-between">
-                    <span className="font-size-sm">Total Price</span>
+                    <span className="font-size-sm"><T>Total Price</T></span>
                     <span className="font-size-sm fw-bold">
                       {activationCodeType?.data
                         ? formatNumber(
@@ -471,7 +472,7 @@ function PaymentForm({
         />
       ) : (
         <p className="text-center font-size-sm">
-          Please select a valid payment method. to Continue
+          <T>Please select a valid payment method. to Continue</T>
         </p>
       )}
     </>

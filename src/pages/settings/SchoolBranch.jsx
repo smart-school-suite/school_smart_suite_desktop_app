@@ -15,6 +15,7 @@ import UpdateSchoolBranchState from "../../ModalContent/SchoolBranch/UpdateBranc
 import UpdateSchoolBranchWebsite from "../../ModalContent/SchoolBranch/UpdateBranchWebsite";
 import { SettingsDivider } from "../../components/Settings/SettingsSection";
 import Button from "../../components/Buttons/Button";
+import T from "../../i18n/T";
 function SchoolBranch() {
   const darkMode = useSelector((state) => state.theme.darkMode);
   const { data: schoolBranch, isLoading, error } = useGetSchoolBranchDetails();
@@ -43,7 +44,7 @@ function SchoolBranch() {
                 className="my-1 fw-semibold"
                 style={{ fontSize: "0.87rem" }}
               >
-                School Branch Details
+                <T>School Branch Details</T>
               </span>
               <div
                 className={`${
@@ -61,7 +62,7 @@ function SchoolBranch() {
                   >
                     <div className="d-flex flex-column text-start">
                       <span className="fw-semibold">
-                        School Branch Abbreviation
+                        <T>School Branch Abbreviation</T>
                       </span>
                       <span className="gainsboro-color fw-light">
                         {schoolBranch.data.abbreviation}
@@ -79,7 +80,7 @@ function SchoolBranch() {
                 className="my-1 fw-semibold"
                 style={{ fontSize: "0.87rem" }}
               >
-                Location Details
+                <T>Location Details</T>
               </span>
               <div
                 className={`${
@@ -96,7 +97,7 @@ function SchoolBranch() {
                   }}
                 >
                   <div className="d-flex flex-column text-start">
-                    <span className="fw-semibold">Address</span>
+                    <span className="fw-semibold"><T>Address</T></span>
                     <span className="gainsboro-color fw-light">
                       {schoolBranch.data.address === null
                         ? "Add School Branch Address"
@@ -115,7 +116,7 @@ function SchoolBranch() {
                   action={{ modalContent: UpdateSchoolBranchState }}
                 >
                   <div className="d-flex flex-column text-start">
-                    <span className="fw-semibold">State/Region</span>
+                    <span className="fw-semibold"><T>State/Region</T></span>
                     <span className="gainsboro-color fw-light">
                       {schoolBranch.data.state === null
                         ? "Add State Or Region"
@@ -134,7 +135,7 @@ function SchoolBranch() {
                   action={{ modalContent: UpdateSchoolBranchCity }}
                 >
                   <div className="d-flex flex-column text-start">
-                    <span className="fw-semibold">City</span>
+                    <span className="fw-semibold"><T>City</T></span>
                     <span className="gainsboro-color fw-light">
                       {schoolBranch.data.city === null
                         ? "Add City"
@@ -153,7 +154,7 @@ function SchoolBranch() {
                   action={{ modalContent: UpdateBranchPostalCode }}
                 >
                   <div className="d-flex flex-column text-start">
-                    <span className="fw-semibold">Postal Code</span>
+                    <span className="fw-semibold"><T>Postal Code</T></span>
                     <span className="gainsboro-color fw-light">
                       {schoolBranch.data.postal_code === null
                         ? "Add Postal Code"
@@ -171,7 +172,7 @@ function SchoolBranch() {
                 className="my-1 fw-semibold"
                 style={{ fontSize: "0.87rem" }}
               >
-                Contact Details
+                <T>Contact Details</T>
               </span>
               <div
                 className={`${
@@ -187,7 +188,7 @@ function SchoolBranch() {
                 >
                   <div className="d-flex flex-column text-start">
                     <span className="fw-semibold">
-                      Contact Phone Number One
+                      <T>Contact Phone Number One</T>
                     </span>
                     <span className="gainsboro-color fw-light">
                       {schoolBranch.data.phone_one === null
@@ -208,7 +209,7 @@ function SchoolBranch() {
                 >
                   <div className="d-flex flex-column text-start">
                     <span className="fw-semibold">
-                      Contact Phone Number Two
+                      <T>Contact Phone Number Two</T>
                     </span>
                     <span className="gainsboro-color fw-light">
                       {schoolBranch.data.phone_two === null
@@ -229,7 +230,7 @@ function SchoolBranch() {
                     action={{ modalContent: UpdateSchoolBranchEmail }}
                   >
                     <div className="d-flex flex-column text-start">
-                      <span className="fw-semibold">School E-mail</span>
+                      <span className="fw-semibold"><T>School E-mail</T></span>
                       <span className="gainsboro-color fw-light">
                         {schoolBranch.data.email === null
                           ? "Add E-mail"
@@ -250,7 +251,7 @@ function SchoolBranch() {
                     action={{ modalContent: UpdateSchoolBranchWebsite }}
                   >
                     <div className="d-flex flex-column text-start">
-                      <span className="fw-semibold">Website</span>
+                      <span className="fw-semibold"><T>Website</T></span>
                       <span className="gainsboro-color fw-light">
                         {schoolBranch.data.website === null
                           ? "Add Website"
@@ -269,7 +270,7 @@ function SchoolBranch() {
                 className="my-1 fw-semibold text-danger"
                 style={{ fontSize: "0.87rem" }}
               >
-                Danger Zone
+                <T>Danger Zone</T>
               </span>
               <div
                 className={`${
@@ -280,31 +281,31 @@ function SchoolBranch() {
                 <div className="d-flex flex-row align-items-center justify-content-between">
                   <div className="d-flex flex-column">
                     <span className="fw-semibold text-danger">
-                      Delete School Branch
+                      <T>Delete School Branch</T>
                     </span>
                     <span className="gainsboro-color text-danger">
-                      Deleting this branch will remove all associated data.
-                      Proceed with caution.
+                      <T>Deleting this branch will remove all associated data.
+                      Proceed with caution.</T>
                     </span>
                   </div>
                   <div>
                     <Button danger>
-                      Delete Branch
+                      <T>Delete Branch</T>
                     </Button>
                   </div>
                 </div>
                 <SettingsDivider tone="danger" />
                 <div className="d-flex flex-row align-items-center justify-content-between pointer-cursor">
                   <div className="d-flex flex-column">
-                    <span className="fw-semibold">Suspend School Branch</span>
+                    <span className="fw-semibold"><T>Suspend School Branch</T></span>
                     <span className="gainsboro-color fw-light">
-                      Suspending this branch will disable its access but retain
-                      its data
+                      <T>Suspending this branch will disable its access but retain
+                      its data</T>
                     </span>
                   </div>
                   <div>
                     <Button danger>
-                      Suspend School Branch
+                      <T>Suspend School Branch</T>
                     </Button>
                   </div>
                 </div>

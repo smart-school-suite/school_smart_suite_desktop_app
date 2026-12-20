@@ -20,6 +20,7 @@ import { ExamIcon } from "../../icons/Icons";
 import PublishResitResult from "../../ModalContent/ResitResults/PublishResitResult";
 import resitResultColDefs from "../../utils/table/colDefs/resit/resitResultColDefs";
 import { MODAL_SIZE } from "@/constants/ui";
+import T from "../../i18n/T";
 
 /**
  * Resit result management, like Manage Exam Result without standings:
@@ -65,7 +66,7 @@ function ResitResult() {
               >
                 <ExamIcon />
               </div>
-              <span className="fw-semibold font-size-sm">Manage Resit Result</span>
+              <span className="fw-semibold font-size-sm"><T>Manage Resit Result</T></span>
             </div>
           </div>
           <TableToolbar filters={filters} tableRef={tableRef} searchPlaceholder="Search Resit Exam" />

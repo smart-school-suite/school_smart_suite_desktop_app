@@ -3,6 +3,7 @@ import { Fragment } from "react";
 import { useSelector } from "react-redux";
 import { useLocation, useNavigate } from "react-router-dom";
 import VerticalDashedLine from "../DashedLine/VerticalDashedLine";
+import T, { td } from "../../i18n/T";
 
 export const DASHBOARD_TABS = [
   { path: "/", label: "Financial", icon: Wallet },
@@ -26,7 +27,7 @@ export default function DashboardTabs() {
     <div
       className={`d-inline-flex align-items-center gap-1 p-1 rounded-3 border align-self-start ${darkMode ? "dark-bg" : "bg-iron-50"}`}
       role="tablist"
-      aria-label="Dashboard views"
+      aria-label={td("Dashboard views")}
     >
       {DASHBOARD_TABS.map(({ path, label, icon: TabIcon }, index) => {
         const active = index === activeIndex;
@@ -58,7 +59,7 @@ export default function DashboardTabs() {
               style={{ border: `1px solid ${active && !darkMode ? "var(--iron-200)" : "transparent"}` }}
             >
               <TabIcon size={14} aria-hidden="true" />
-              {label}
+              <T ns="dashboard">{label}</T>
             </button>
           </Fragment>
         );

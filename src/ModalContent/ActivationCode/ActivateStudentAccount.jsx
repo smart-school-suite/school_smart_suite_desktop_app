@@ -12,6 +12,7 @@ import { SECTION_HEADING_CLASS } from "../../utils/finance/additionalFeePayment"
 import { Row, formatDate } from "../../DrawerContent/Finance/FeeTransactionDetails";
 import { Notice } from "../AdditionalFees/DeleteFeeParts";
 import { ActivationHistory, DAY, PersonCard } from "./ActivationParts";
+import T, { tr } from "../../i18n/T";
 
 /*
  * Activates a student account for the student's school academic year.
@@ -29,10 +30,10 @@ function YearCard({ year, expiresAt }) {
         {year.status && <Badge status={year.status} />}
       </div>
       <div className="d-flex flex-column gap-2 p-2">
-        <Row label="Starts">{formatDate(year.start_date, DAY)}</Row>
-        <Row label="Ends">{formatDate(year.end_date, DAY)}</Row>
+        <Row label={tr("Starts")}>{formatDate(year.start_date, DAY)}</Row>
+        <Row label={tr("Ends")}>{formatDate(year.end_date, DAY)}</Row>
         {expiresAt && (
-          <Row label="Access until" strong>
+          <Row label={tr("Access until")} strong>
             {formatDate(expiresAt, DAY)}
           </Row>
         )}
@@ -73,7 +74,7 @@ function ActivateStudentAccount({ rowData, handleClose }) {
         className="border-bottom rounded-top-4 p-2 d-flex flex-row align-items-center justify-content-between"
         style={{ background: "#f9f9f9" }}
       >
-        <span className="font-size-sm fw-semibold">Activate Student Account</span>
+        <span className="font-size-sm fw-semibold"><T>Activate Student Account</T></span>
         <CloseButton onClick={() => handleClose()} />
       </div>
       <div className="d-flex flex-column gap-3 p-2">
@@ -105,7 +106,7 @@ function ActivateStudentAccount({ rowData, handleClose }) {
           <>
             {preview?.school_academic_year && (
               <section className="d-flex flex-column gap-2">
-                <span className={SECTION_HEADING_CLASS}>Activates for</span>
+                <span className={SECTION_HEADING_CLASS}><T>Activates for</T></span>
                 <YearCard year={preview.school_academic_year} expiresAt={preview.expires_at} />
                 {canActivate && (
                   <span className="font-size-xs text-iron-500">
@@ -118,7 +119,7 @@ function ActivateStudentAccount({ rowData, handleClose }) {
 
             {canActivate ? (
               <section className="d-flex flex-column gap-2">
-                <span className={SECTION_HEADING_CLASS}>Activation code</span>
+                <span className={SECTION_HEADING_CLASS}><T>Activation code</T></span>
                 <TextInput
                     placeholder={"XXX-XXXXXXXX"}
                     onChange={(value) => {
@@ -141,7 +142,7 @@ function ActivateStudentAccount({ rowData, handleClose }) {
       </div>
       <div className="border-top p-2 d-flex flex-row align-items-center gap-2">
         <Button variant="secondary" className="w-50" onClick={handleClose}>
-          Cancel
+          <T>Cancel</T>
         </Button>
         <Button
           className="w-50"
@@ -149,7 +150,7 @@ function ActivateStudentAccount({ rowData, handleClose }) {
           loading={isPending}
           disabled={!canActivate}
         >
-          Activate Account
+          <T>Activate Account</T>
         </Button>
       </div>
     </div>

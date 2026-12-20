@@ -4,6 +4,7 @@ import { setDailyClassLimits } from "../../../../../Slices/SemesterTimetable/sem
 import LimitInput from "./LimitInput";
 import { isValidLimit, useSchoolDays } from "./dailyClassLimits";
 import { anyShort, CellLegend, WeekPreview } from "./PeriodCells";
+import T, { tr } from "../../../../../i18n/T";
 
 function DefaultLimitsStep({ nextStep, previousStep }) {
   const dispatch = useDispatch();
@@ -14,21 +15,21 @@ function DefaultLimitsStep({ nextStep, previousStep }) {
 
   return (
     <WizardStep
-      title="Default limits"
-      description="For a normal school day."
+      title={tr("Default limits")}
+      description={tr("For a normal school day.")}
       footer={
         <WizardFooter
           onBack={previousStep}
           onNext={nextStep}
           nextDisabled={!isValidLimit(limits)}
-          hint={bothSet ? "The fewest can't be more than the most" : "Set both limits"}
+          hint={bothSet ? tr("The fewest can't be more than the most") : tr("Set both limits")}
         />
       }
     >
       <Section>
         <div className="cw-limit-pair">
           <LimitInput
-            label="Fewest"
+            label={tr("Fewest")}
             unit="classes a day"
             hint={null}
             value={min}
@@ -36,7 +37,7 @@ function DefaultLimitsStep({ nextStep, previousStep }) {
             onChange={(value) => dispatch(setDailyClassLimits({ min_periods: value }))}
           />
           <LimitInput
-            label="Most"
+            label={tr("Most")}
             unit="classes a day"
             hint={null}
             value={max}
@@ -47,12 +48,12 @@ function DefaultLimitsStep({ nextStep, previousStep }) {
       </Section>
 
       {known ? (
-        <Section label="Your week" action={<CellLegend min={min} max={max} short={anyShort(rows)} />}>
+        <Section label={tr("Your week")} action={<CellLegend min={min} max={max} short={anyShort(rows)} />}>
           <WeekPreview rows={rows} />
         </Section>
       ) : (
         <Section>
-          <Note>Set the operating hours and period length to preview your week.</Note>
+          <Note><T>Set the operating hours and period length to preview your week.</T></Note>
         </Section>
       )}
     </WizardStep>

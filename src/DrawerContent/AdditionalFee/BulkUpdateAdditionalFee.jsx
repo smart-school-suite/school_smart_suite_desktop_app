@@ -27,6 +27,7 @@ import {
   formatMoney,
   toCents,
 } from "../../utils/finance/additionalFeePayment";
+import T, { tr } from "../../i18n/T";
 
 /*
  * Same layout and spacing as the Pay drawers:
@@ -223,7 +224,7 @@ function BulkUpdateAdditionalFee({ drawerData, handleClose }) {
         />
         <div className="d-flex flex-column gap-3">
           <section className="d-flex flex-column gap-2">
-            <span className={SECTION_HEADING_CLASS}>Updating</span>
+            <span className={SECTION_HEADING_CLASS}><T>Updating</T></span>
             <div className="border rounded-3 d-flex flex-column">
               <div className="d-flex flex-row align-items-center justify-content-between gap-2 p-2 border-bottom font-size-sm">
                 <span>
@@ -232,12 +233,12 @@ function BulkUpdateAdditionalFee({ drawerData, handleClose }) {
                 </span>
                 {hasAmount && (
                   <span className="text-iron-500">
-                    New amount <span className="fw-semibold text-body">{money(newAmount)}</span>
+                    <T>New amount</T> <span className="fw-semibold text-body">{money(newAmount)}</span>
                   </span>
                 )}
               </div>
               {fees.length === 0 && (
-                <span className="p-2 font-size-sm text-iron-500">No fees selected.</span>
+                <span className="p-2 font-size-sm text-iron-500"><T>No fees selected.</T></span>
               )}
               {fees.map((fee, index) => {
                 const paid = Number(fee.amount_paid) || 0;
@@ -290,7 +291,7 @@ function BulkUpdateAdditionalFee({ drawerData, handleClose }) {
           </section>
 
           <section className="d-flex flex-column gap-2">
-            <span className={SECTION_HEADING_CLASS}>Changes</span>
+            <span className={SECTION_HEADING_CLASS}><T>Changes</T></span>
             <span className="font-size-sm text-iron-500">
               Leave a field empty to keep each fee&apos;s current value.
             </span>
@@ -304,11 +305,11 @@ function BulkUpdateAdditionalFee({ drawerData, handleClose }) {
 
             <div className="d-flex flex-column gap-1">
               <label htmlFor="amount" className="font-size-sm">
-                Amount
+                <T>Amount</T>
               </label>
               <InputGroup
                 className="h-auto"
-                placeholder="Keep current amounts"
+                placeholder={tr("Keep current amounts")}
                 optional
                 value={formData.amount}
                 step="0.01"
@@ -318,7 +319,7 @@ function BulkUpdateAdditionalFee({ drawerData, handleClose }) {
                 InputGroupText={currency}
               />
               {currentAmounts.length > 0 && (
-                <div className="d-flex flex-row flex-wrap gap-1" role="group" aria-label="Current amounts">
+                <div className="d-flex flex-row flex-wrap gap-1" role="group" aria-label={tr("Current amounts")}>
                   {currentAmounts.map((value) => (
                     <button
                       key={value}
@@ -336,7 +337,7 @@ function BulkUpdateAdditionalFee({ drawerData, handleClose }) {
 
             <div className="d-flex flex-column gap-1">
               <label htmlFor="category" className="font-size-sm">
-                Category
+                <T>Category</T>
               </label>
               <CustomDropdown
                 className="h-auto"
@@ -349,18 +350,18 @@ function BulkUpdateAdditionalFee({ drawerData, handleClose }) {
                 showFeedback={false}
                 value={formData.category}
                 onSelect={(_, item) => setField("category", item ?? null)}
-                placeholder="Keep current categories"
+                placeholder={tr("Keep current categories")}
               />
             </div>
 
             <div className="d-flex flex-column gap-1">
               <label htmlFor="due_date" className="font-size-sm">
-                Due Date
+                <T>Due Date</T>
               </label>
               <DateInput
                 className="h-auto"
                 id="due_date"
-                placeholder="Keep current due dates (YYYY-MM-DD)"
+                placeholder={tr("Keep current due dates (YYYY-MM-DD)")}
                 value={formData.due_date}
                 validationSchema={dueDateSchema}
                 onChange={(value) =>
@@ -368,7 +369,7 @@ function BulkUpdateAdditionalFee({ drawerData, handleClose }) {
                 }
                 onValidationChange={onDueDateValid}
               />
-              <div className="d-flex flex-row flex-wrap gap-1" role="group" aria-label="Suggested due dates">
+              <div className="d-flex flex-row flex-wrap gap-1" role="group" aria-label={tr("Suggested due dates")}>
                 {DUE_IN_DAYS.map((days) => {
                   const active = formData.due_date === isoDate(days);
                   return (
@@ -391,7 +392,7 @@ function BulkUpdateAdditionalFee({ drawerData, handleClose }) {
 
             <div className="d-flex flex-column gap-1">
               <label htmlFor="reason" className="font-size-sm">
-                Reason
+                <T>Reason</T>
               </label>
               <TextAreaInput
                 className="h-auto"
@@ -401,12 +402,12 @@ function BulkUpdateAdditionalFee({ drawerData, handleClose }) {
                 onChange={(value) => setField("reason", value)}
                 onValidationChange={onReasonValid}
                 validationSchema={reasonSchema}
-                placeholder="Keep current reasons"
+                placeholder={tr("Keep current reasons")}
               />
             </div>
 
             <div className="d-flex flex-row align-items-center justify-content-between border-top pt-2 font-size-sm">
-              <span className="text-iron-500">Changes</span>
+              <span className="text-iron-500"><T>Changes</T></span>
               <span className="fw-semibold text-end">
                 {changes.length > 0 ? changes.join(", ") : "None yet"}
               </span>
@@ -419,11 +420,11 @@ function BulkUpdateAdditionalFee({ drawerData, handleClose }) {
           <HorizontalDashedLine dashed={false} color="#ccc" thickness={0.5} />
           <div className="d-flex flex-row align-items-center justify-content-between p-2">
             <Button variant="ghost" onClick={() => handleClose()}>
-              Cancel
+              <T>Cancel</T>
             </Button>
             <Button onClick={() => handleUpdate()} loading={isPending} disabled={fees.length === 0}>
               {fees.length > 0
-                ? `Update ${fees.length} ${fees.length === 1 ? "Fee" : "Fees"}`
+                ? `Update ${fees.length} ${fees.length === 1 ? tr("Fee") : tr("Fees")}`
                 : "Update Additional Fees"}
             </Button>
           </div>

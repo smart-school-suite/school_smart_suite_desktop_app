@@ -18,6 +18,7 @@ import FormErrorBanner from "../../components/errors/FormErrorBanner";
 import { useFormError } from "../../hooks/form/useFormError";
 import { RichTextEditor } from "../../components/FormComponents/RichTextEditor/RichTextEditor";
 import Button from "../../components/Buttons/Button";
+import T, { tr } from "../../i18n/T";
 function CreateSchoolExpense({ handleClose }) {
   const dateRef = useRef();
   const amountRef = useRef();
@@ -89,7 +90,7 @@ function CreateSchoolExpense({ handleClose }) {
         <div className="d-flex flex-column gap-2">
           <div>
             <label htmlFor="date" className="font-size-sm">
-              Date
+              <T>Date</T>
             </label>
             <DateInput
               validationSchema={dateValidationSchema({
@@ -107,7 +108,7 @@ function CreateSchoolExpense({ handleClose }) {
           </div>
           <div>
             <label htmlFor="amount" className="font-size-sm">
-              Amount
+              <T>Amount</T>
             </label>
             <InputGroup
               InputGroupText={userCurrencySymbol}
@@ -135,7 +136,7 @@ function CreateSchoolExpense({ handleClose }) {
           </div>
           <div>
             <label htmlFor="categoryName" className="font-size-sm">
-              Category Name
+              <T>Category Name</T>
             </label>
             <CustomDropdown
               data={(expenseCategory?.data || []).filter((category) => category.status !== "inactive")}
@@ -151,14 +152,14 @@ function CreateSchoolExpense({ handleClose }) {
               }
               error={errors.expenses_category_id}
               errorMessage="Expenses Category Required"
-              placeholder="Select Category"
+              placeholder={tr("Select Category")}
               ref={categoryRef}
               value={formData.expenses_category_id}
             />
           </div>
           <div>
             <label htmlFor="description" className="font-size-sm">
-              Reason
+              <T>Reason</T>
             </label>
             <RichTextEditor
               onChange={(value) =>
@@ -189,9 +190,9 @@ function CreateSchoolExpense({ handleClose }) {
           <HorizontalDashedLine dashed={false} color="#ccc" thickness={0.5} />
           <div className="d-flex flex-row align-items-center justify-content-between p-2">
             <Button variant="ghost" onClick={() => handleClose()}>
-              Cancel
+              <T>Cancel</T>
             </Button>
-            <Button onClick={() => handleSubmit()} loading={isPending}>Create Expense</Button>
+            <Button onClick={() => handleSubmit()} loading={isPending}><T>Create Expense</T></Button>
           </div>
         </div>
       </div>

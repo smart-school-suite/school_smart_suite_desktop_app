@@ -7,6 +7,7 @@ import { usePurchaseActivationCode } from "../../hooks/activationCode/usePurchas
 import FormErrorBanner from "../../components/errors/FormErrorBanner";
 import { useFormError } from "../../hooks/form/useFormError";
 import Button, { CloseButton } from "../../components/Buttons/Button";
+import T from "../../i18n/T";
 function MtnMobileMoneyPayment({ handleClose, rowData }) {
   const { method = {}, handleCloseDrawer } = rowData || {};
   const moduleState = useSelector((state) => state?.activationCode?.purchaseCode);
@@ -134,7 +135,7 @@ function MtnMobileMoneyPayment({ handleClose, rowData }) {
         </div>
 
         <p className="text-iron-400 fw-light">
-          We'll send a payment request to this number
+          <T>We'll send a payment request to this number</T>
         </p>
 
         <Button block onClick={handlePayment} loading={isPending}>

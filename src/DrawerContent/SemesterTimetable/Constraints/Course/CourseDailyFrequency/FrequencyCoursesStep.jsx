@@ -13,6 +13,7 @@ import { matches } from "../../RequestedSlots/RequestCoursesStep";
 import CourseFrequencyRow from "./CourseFrequencyRow";
 import FrequencyCells from "./FrequencyCells";
 import { formatPeriods, isValidFrequency, maxFor, useCourseFrequency } from "./courseFrequency";
+import T, { tr } from "../../../../../i18n/T";
 
 const MASCOT_HEIGHT = "6rem";
 
@@ -55,8 +56,8 @@ function FrequencyCoursesStep({ nextStep, previousStep }) {
         mascot="sad"
         height="100%"
         mascotHeight={MASCOT_HEIGHT}
-        title="No courses for this semester"
-        description="Courses appear here once they are added to this specialty and semester."
+        title={tr("No courses for this semester")}
+        description={tr("Courses appear here once they are added to this specialty and semester.")}
       />
     );
   } else if (visible.length === 0) {
@@ -65,11 +66,11 @@ function FrequencyCoursesStep({ nextStep, previousStep }) {
         mascot="notFound"
         height="100%"
         mascotHeight={MASCOT_HEIGHT}
-        title="No matching courses"
+        title={tr("No matching courses")}
         description={`No course matches "${debouncedSearch}". Try a title, code, type or teacher.`}
         actions={
           <Button variant="secondary" onClick={() => setSearch("")}>
-            Clear search
+            <T>Clear search</T>
           </Button>
         }
       />
@@ -88,7 +89,7 @@ function FrequencyCoursesStep({ nextStep, previousStep }) {
 
   return (
     <WizardStep
-      title="Courses with their own maximum"
+      title={tr("Courses with their own maximum")}
       description={`Optional. Every other course keeps ${isValidFrequency(limits.max_frequency) ? formatPeriods(limits.max_frequency) : "the default"} a day.`}
       footer={
         <WizardFooter
@@ -101,7 +102,7 @@ function FrequencyCoursesStep({ nextStep, previousStep }) {
       }
     >
       {exceptions.length > 0 && (
-        <Section label="Their maximum">
+        <Section label={tr("Their maximum")}>
           <DayList>
             {exceptions.map((item) => {
               const title = byId.get(String(item.course_id))?.course_title ?? item.course_title ?? "Course";
@@ -120,10 +121,10 @@ function FrequencyCoursesStep({ nextStep, previousStep }) {
         </Section>
       )}
 
-      <Section label="Courses" hint="Pick a course to give it its own maximum">
+      <Section label={tr("Courses")} hint="Pick a course to give it its own maximum">
         <div className="d-flex flex-column gap-3">
           <SearchInput
-            placeholder="Search by title, code, type or teacher"
+            placeholder={tr("Search by title, code, type or teacher")}
             value={search}
             onChange={(value) => setSearch(value ?? "")}
             enableShortcut={false}

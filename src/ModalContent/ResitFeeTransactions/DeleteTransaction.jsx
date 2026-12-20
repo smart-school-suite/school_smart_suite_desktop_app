@@ -2,6 +2,7 @@ import { useDeleteResitFeeTransactionMutation } from "../../Slices/Asynslices/de
 import { useState } from "react";
 import { SingleSpinner } from "../../components/Spinners";
 import Button from "../../components/Buttons/Button";
+import T from "../../i18n/T";
 function DeleteTransaction({ row_id: transactionId, handleClose }) {
   const [feedback, setFeedback] = useState({
     message: "",
@@ -33,10 +34,10 @@ function DeleteTransaction({ row_id: transactionId, handleClose }) {
         <SingleSpinner />
       ) : !feedback.message ? (
         <div className="w-100">
-          <h4 className="fw-semibold">Are you absolutely sure?</h4>
+          <h4 className="fw-semibold"><T>Are you absolutely sure?</T></h4>
           <p className="my-3" style={{ fontSize: "0.85rem" }}>
-            This action cannot be undone. This will permanently delete this
-            account and remove this account data from our servers.
+            <T>This action cannot be undone. This will permanently delete this
+            account and remove this account data from our servers.</T>
           </p>
           <div className="mt-4 d-flex justify-content-end gap-2">
             <Button
@@ -45,10 +46,10 @@ function DeleteTransaction({ row_id: transactionId, handleClose }) {
                 handleClose();
               }}
             >
-              Cancel
+              <T>Cancel</T>
             </Button>
             <Button onClick={handleDeleteTuitionFeeTransaction}>
-              Continue
+              <T>Continue</T>
             </Button>
           </div>
         </div>
@@ -65,11 +66,11 @@ function DeleteTransaction({ row_id: transactionId, handleClose }) {
           )}
           <div className="mt-4 d-flex justify-content-end gap-2">
             <Button variant="soft" onClick={handleClose}>
-              Close
+              <T>Close</T>
             </Button>
             {feedback.type === "error" && (
               <Button onClick={handleDeleteTuitionFeeTransaction}>
-                Try Again
+                <T>Try Again</T>
               </Button>
             )}
           </div>

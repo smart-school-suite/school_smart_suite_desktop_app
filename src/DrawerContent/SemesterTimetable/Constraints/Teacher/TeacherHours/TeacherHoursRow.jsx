@@ -2,6 +2,7 @@ import { Badge, BADGE_VARIANT } from "@/components/Renderer/badges";
 import Button from "../../../../../components/Buttons/Button";
 import ClassCountInput from "../../Schedule/DailyClassLimit/ClassCountInput";
 import HoursBar from "./HoursBar";
+import T from "../../../../../i18n/T";
 
 /** One teacher in a list: name, their maximum (editable when `onChange`), their week as a bar. */
 function TeacherHoursRow({ name, max, elsewhere, elsewhereDay, per = "a week", upTo = 80, isCustom = false, onChange, onRemove, scaleTo }) {
@@ -29,7 +30,7 @@ function TeacherHoursRow({ name, max, elsewhere, elsewhereDay, per = "a week", u
         </span>
       </span>
       <span className="cw-dayrow__meta">
-        {isCustom && !onRemove && <Badge variant={BADGE_VARIANT.PRIMARY}>Own</Badge>}
+        {isCustom && !onRemove && <Badge variant={BADGE_VARIANT.PRIMARY}><T>Own</T></Badge>}
         {onRemove && (
           <Button
             variant="ghost"

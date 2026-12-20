@@ -1,6 +1,7 @@
 import { formatNumber } from "../../utils/functions";
 import { DashboardPanel, PanelError, PanelSkeleton } from "../Dashboard/DashboardPanel";
 import { useTuitionByLevel } from "../../hooks/dashboard/useDashboardData";
+import T from "../../i18n/T";
 
 const TITLE = "Tuition Fee Breakdown";
 
@@ -16,11 +17,11 @@ function TuitionFeeLevelBreakDown() {
           <thead>
             <tr>
               <th>#</th>
-              <th>Level</th>
-              <th>Level name</th>
-              <th>Amount paid</th>
-              <th>Amount left</th>
-              <th>Payment rate</th>
+              <th><T ns="dashboard">Level</T></th>
+              <th><T ns="dashboard">Level name</T></th>
+              <th><T ns="dashboard">Amount paid</T></th>
+              <th><T ns="dashboard">Amount left</T></th>
+              <th><T ns="dashboard">Payment rate</T></th>
             </tr>
           </thead>
           <tbody>
@@ -36,7 +37,7 @@ function TuitionFeeLevelBreakDown() {
             ))}
             {rows.length === 0 && (
               <tr>
-                <td colSpan={6} className="text-iron-500">No tuition data for this year yet.</td>
+                <td colSpan={6} className="text-iron-500"><T ns="dashboard">No tuition data for this year yet.</T></td>
               </tr>
             )}
           </tbody>

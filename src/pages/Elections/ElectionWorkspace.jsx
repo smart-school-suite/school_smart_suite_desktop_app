@@ -14,6 +14,7 @@ import OverviewTab from "./workspace/OverviewTab";
 import ParticipantsTab from "./workspace/ParticipantsTab";
 import ResultsTab from "./workspace/ResultsTab";
 import Button from "../../components/Buttons/Button";
+import T, { tr } from "../../i18n/T";
 const LOCKED = ["voting_open", "voting_closed", "completed", "cancelled"];
 
 const TABS = [
@@ -88,8 +89,8 @@ function ElectionWorkspace() {
               className="flex-shrink-0"
               icon={ArrowLeft}
               onClick={() => navigate("/elections")}
-              aria-label="Back to all elections"
-              title="All elections"
+              aria-label={tr("Back to all elections")}
+              title={tr("All elections")}
             />
             <span className="fw-semibold font-size-sm text-truncate" title={title}>{title}</span>
             <Badge status={election?.status} context={BADGE_CONTEXT.ELECTION} />
@@ -98,7 +99,7 @@ function ElectionWorkspace() {
             </span>
           </div>
         </div>
-        <div className="page-head__tabs d-flex flex-row align-items-center gap-4 font-size-sm" role="tablist" aria-label="Election sections">
+        <div className="page-head__tabs d-flex flex-row align-items-center gap-4 font-size-sm" role="tablist" aria-label={tr("Election sections")}>
         {TABS.map((item) => {
           const active = item.key === tab;
           const count = item.count?.(election);
@@ -111,7 +112,7 @@ function ElectionWorkspace() {
               onClick={() => setTab(item.key)}
               className={`border-none bg-transparent position-relative pb-2 d-flex flex-row align-items-center gap-1 ${active ? "color-primary fw-medium" : "text-iron-500"}`}
             >
-              <span>{item.label}</span>
+              <span><T>{item.label}</T></span>
               {count > 0 && (
                 <span className={`rounded-pill px-1 font-size-xs ${active ? "bg-primary-50 text-primary-600" : "bg-iron-100 text-iron-600"}`}>{count}</span>
               )}

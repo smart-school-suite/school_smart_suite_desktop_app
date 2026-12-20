@@ -10,6 +10,7 @@ import { allFieldsValid, formatNumber } from "../../utils/functions";
 import FormErrorBanner from "../../components/errors/FormErrorBanner";
 import { useFormError } from "../../hooks/form/useFormError";
 import Button from "../../components/Buttons/Button";
+import T, { tr } from "../../i18n/T";
 function PayStudentTuitionFee({ handleClose, rowData }) {
   const { id: feeId, amount_left: amountLeft } = rowData;
   const amountRef = useRef();
@@ -60,7 +61,7 @@ function PayStudentTuitionFee({ handleClose, rowData }) {
     <>
       <div className="block">
         <div className="d-flex flex-row align-items-center justify-content-between mb-3">
-          <span className="m-0">Make Tuition Fee Payment</span>
+          <span className="m-0"><T>Make Tuition Fee Payment</T></span>
           <span
             className="m-0"
             onClick={() => {
@@ -73,7 +74,7 @@ function PayStudentTuitionFee({ handleClose, rowData }) {
       </div>
       <div className="my-1">
         <label htmlFor="amount" className="font-size-sm">
-          Amount  <span className="gainsboro-color"> Hint(amount left: {formatNumber(amountLeft)} {userCurrencySymbol})</span>
+          <T>Amount</T>  <span className="gainsboro-color"> Hint(amount left: {formatNumber(amountLeft)} {userCurrencySymbol})</span>
         </label>
         <InputGroup
           onChange={(value) => handleStateChange("amount", value, setFormData)}
@@ -98,7 +99,7 @@ function PayStudentTuitionFee({ handleClose, rowData }) {
       </div>
       <div className="my-2">
         <label htmlFor="paymentMethod" className="font-size-sm">
-          Payment Method
+          <T>Payment Method</T>
         </label>
         <CustomDropdown
           data={paymentMethods}
@@ -109,7 +110,7 @@ function PayStudentTuitionFee({ handleClose, rowData }) {
           onSelect={(value) => handleStateChange("payment_method", value, setFormData)}
           error={errors.payment_method}
           errorMessage="Payment Method Required"
-          placeholder="Select Payment Method"
+          placeholder={tr("Select Payment Method")}
           ref={methodRef}
           value={formData.payment_method}
         />
@@ -129,7 +130,7 @@ function PayStudentTuitionFee({ handleClose, rowData }) {
             }}
             loading={isPending}
           >
-            Make Payment
+            <T>Make Payment</T>
           </Button>
         </div>
       </div>

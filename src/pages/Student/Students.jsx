@@ -50,6 +50,7 @@ import { STUDENT_COLUMNS } from "../../utils/student/studentColumns";
 import { studentColDefs } from "../../utils/table/colDefs/student/studentColDefs";
 import Button from "../../components/Buttons/Button";
 import { MODAL_SIZE } from "@/constants/ui";
+import T, { tr } from "../../i18n/T";
 function Students() {
   const { data: students, isLoading, error } = useGetStudents();
   const tableWrapperRef = useRef(null);
@@ -99,7 +100,7 @@ function Students() {
               >
                 <StudentIcon />
               </div>
-              <span className="fw-semibold font-size-sm">Manage Student</span>
+              <span className="fw-semibold font-size-sm"><T>Manage Student</T></span>
             </div>
             <div className="d-flex flex-row align-items-center gap-2">
               <JobPopOver category={"Student"} />
@@ -121,17 +122,17 @@ function Students() {
                 }}
               >
                 <Button variant="secondary" iconRight={ArrowDown}>
-                  Import
+                  <T>Import</T>
                 </Button>
               </ModalButton>
               <DrawerTrigger
-                title="Create Student"
+                title={tr("Create Student")}
                 placement="right"
                 size={DRAWER_SIZE.LG}
                 drawerChildren={CreateStudent}
               >
                 <Button className="text-capitalize">
-                  <span>Create Student</span>
+                  <span><T>Create Student</T></span>
                 </Button>
               </DrawerTrigger>
             </div>

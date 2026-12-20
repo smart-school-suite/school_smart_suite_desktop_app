@@ -11,6 +11,7 @@ import { dayLayoutFor } from "../../../../utils/semesterTimetable/periodEstimate
 import { allRequests, REQUEST_CONSTRAINTS, requestEntryOf, requestsForDay, timeOf } from "../../../../utils/semesterTimetable/requestedSlots";
 import { dayLabel, dayShortLabel, formatTime, sortDays } from "../../../../utils/semesterTimetable/timeUtils";
 import { availabilityPayload, usePeriodDurationId } from "../RequestedSlots/availability";
+import T, { tr } from "../../../../i18n/T";
 
 const config = REQUEST_CONSTRAINTS.requested_assignments;
 const FIVE_MINUTES = 5 * 60 * 1000;
@@ -147,7 +148,7 @@ function AssignmentOptionsStep({ nextStep, previousStep }) {
     );
   } else if (listed.length === 0) {
     content = searching ? (
-      <EmptyState icon="lucide:search-x" title="No matching lesson" text={`Nothing on ${dayLabel(day)} matches "${query}". Try a course, teacher or hall.`} />
+      <EmptyState icon="lucide:search-x" title={tr("No matching lesson")} text={`Nothing on ${dayLabel(day)} matches "${query}". Try a course, teacher or hall.`} />
     ) : (
       <EmptyState icon="lucide:calendar-x-2" title={`No lesson can be placed on ${dayLabel(day)}`} text={data?.summary?.message} />
     );
@@ -210,7 +211,7 @@ function AssignmentOptionsStep({ nextStep, previousStep }) {
       }
     >
       {days.length === 0 ? (
-        <EmptyState title="No days selected" text="Go back and choose the days these assignments apply to." />
+        <EmptyState title={tr("No days selected")} text="Go back and choose the days these assignments apply to." />
       ) : (
         <>
           <SegmentedTabs
@@ -225,7 +226,7 @@ function AssignmentOptionsStep({ nextStep, previousStep }) {
           />
           <div className="cw-ao__search">
             <SearchInput
-              placeholder="Search by course, teacher or hall"
+              placeholder={tr("Search by course, teacher or hall")}
               value={search}
               onChange={(value) => setSearch(value ?? "")}
               enableShortcut={false}
@@ -283,7 +284,7 @@ function OptionCard({ option, picked = false, blocked = false, stale = false, on
           {option.course?.code && <span className="cw-ao__code">{option.course.code}</span>}
         </span>
       </span>
-      {stale && <span className="cw-ao__stale">No longer free · click to remove</span>}
+      {stale && <span className="cw-ao__stale"><T>No longer free · click to remove</T></span>}
     </button>
   );
 }

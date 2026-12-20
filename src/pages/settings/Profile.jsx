@@ -23,6 +23,7 @@ import EditProfile from "../../DrawerContent/Profile/EditProfile";
 import { useGetAuthSchoolAdmin } from "../../hooks/schoolAdmin/useGetAuthSchoolAdmin";
 import Button from "../../components/Buttons/Button";
 import { DRAWER_SIZE } from "@/constants/ui";
+import T, { tr } from "../../i18n/T";
 const SECTIONS = [
   {
     title: "Personal details",
@@ -99,7 +100,7 @@ function Profile() {
             </div>
             <Button variant="secondary" onClick={() => openEditor()}>
               <UserRoundPen size={15} strokeWidth={1.75} />
-              Edit profile
+              <T>Edit profile</T>
             </Button>
           </div>
           <div className="d-flex flex-column gap-1">
@@ -107,7 +108,7 @@ function Profile() {
             <div className="d-flex flex-row flex-wrap align-items-center text-iron-500">
               {schoolAdmin?.username && <span>@{schoolAdmin.username}</span>}
               {schoolAdmin?.username && <Dot size={14} />}
-              <span>School Admin</span>
+              <span><T>School Admin</T></span>
               {school?.name && <Dot size={14} />}
               {school?.name && <span>{school.name}</span>}
             </div>
@@ -121,20 +122,20 @@ function Profile() {
         </div>
       </div>
 
-      <SettingsSection title="Profile photo">
+      <SettingsSection title={tr("Profile photo")}>
         <div className="profile-row d-flex align-items-center gap-3 px-3">
           <button
             type="button"
             className="p-0 border-0 bg-transparent rounded-circle flex-shrink-0"
             onClick={photo.hasPhoto ? photo.openViewer : photo.openPicker}
-            aria-label={photo.hasPhoto ? "View profile photo" : "Upload profile photo"}
+            aria-label={photo.hasPhoto ? tr("View profile photo") : tr("Upload profile photo")}
           >
             <ProfileAvatar src={photoSources} initials={initials} size="2.5rem" />
           </button>
           <span className="d-flex flex-column flex-grow-1 overflow-hidden gap-1">
-            <span className="fw-medium lh-none">{photo.hasPhoto ? "Your profile photo" : "No profile photo yet"}</span>
+            <span className="fw-medium lh-none">{photo.hasPhoto ? tr("Your profile photo") : tr("No profile photo yet")}</span>
             <span className="text-iron-500 font-size-xs text-truncate">
-              JPEG, PNG or WebP. You can crop it before it's saved.
+              <T>JPEG, PNG or WebP. You can crop it before it's saved.</T>
             </span>
           </span>
           <Button
@@ -143,7 +144,7 @@ function Profile() {
             onClick={photo.openPicker}
           >
             <ImageUp size={15} strokeWidth={1.75} />
-            {photo.hasPhoto ? "Change" : "Upload"}
+            {photo.hasPhoto ? tr("Change") : tr("Upload")}
           </Button>
           {photo.hasPhoto && (
             <Button
@@ -152,8 +153,8 @@ function Profile() {
               danger
               className="flex-shrink-0"
               onClick={photo.requestRemove}
-              aria-label="Remove profile photo"
-              title="Remove profile photo"
+              aria-label={tr("Remove profile photo")}
+              title={tr("Remove profile photo")}
             >
               <Trash2 size={16} strokeWidth={1.75} />
             </Button>
@@ -180,10 +181,10 @@ function Profile() {
         </SettingsSection>
       ))}
 
-      <SettingsSection title="Security">
+      <SettingsSection title={tr("Security")}>
         <SettingsRow
           icon={KeyRound}
-          label="Password"
+          label={tr("Password")}
           value="••••••••••"
           plain
           onClick={() => setPasswordOpen(true)}
@@ -195,14 +196,14 @@ function Profile() {
       <Drawer
         isOpen={passwordOpen}
         onClose={() => setPasswordOpen(false)}
-        title="Change password"
+        title={tr("Change password")}
         size={DRAWER_SIZE.MD}
         closeOnOutsideClick={false}
       >
         <ChangePassword handleClose={() => setPasswordOpen(false)} />
       </Drawer>
 
-      <Drawer isOpen={drawer.open} onClose={closeEditor} title="Edit profile" size={DRAWER_SIZE.MD} className="profile-drawer">
+      <Drawer isOpen={drawer.open} onClose={closeEditor} title={tr("Edit profile")} size={DRAWER_SIZE.MD} className="profile-drawer">
         <EditProfile handleClose={closeEditor} drawerData={{ schoolAdmin, focusField: drawer.focusField }} />
       </Drawer>
     </div>

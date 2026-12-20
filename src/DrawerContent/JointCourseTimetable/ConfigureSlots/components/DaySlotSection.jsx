@@ -5,6 +5,7 @@ import { SLOT_STATUS } from "../../../../utils/jointCourseTimetable/slotValidati
 import { dayLabel } from "../../../../utils/semesterTimetable/timeUtils";
 import TimetableSlotCard from "./TimetableSlotCard";
 import Button from "../../../../components/Buttons/Button";
+import T from "../../../../i18n/T";
 /** All slots of one teaching day. Adding a slot here also raises that day's count. */
 function DaySlotSection({
   courseId,
@@ -31,7 +32,7 @@ function DaySlotSection({
             icon="lucide:plus"
             onClick={() => dispatch(addSlot({ courseId, day }))}
           >
-            Add slot
+            <T>Add slot</T>
           </Button>
         )
       }

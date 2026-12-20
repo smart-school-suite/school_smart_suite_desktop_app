@@ -1,6 +1,7 @@
 import { AnimatePresence, motion, MotionConfig, useAnimationControls } from "framer-motion";
 import { useEffect, useState } from "react";
 import { SegmentedTabs } from "../../../../../components/SemesterTimetable/ConstraintWizard/WizardPrimitives";
+import T, { tr } from "../../../../../i18n/T";
 
 /**
  * A small week to see what a hall time window does: pick a hall, click a
@@ -126,13 +127,13 @@ function HallWindowPlayground() {
             <span>{count === 1 ? "window" : "windows"}</span>
             {count > 0 && (
               <button type="button" className="fpp__reset" onClick={() => { setRequests({}); setMessage(null); }}>
-                Reset
+                <T>Reset</T>
               </button>
             )}
           </span>
         </div>
 
-        <div className="fpp__grid" role="grid" aria-label="Example week">
+        <div className="fpp__grid" role="grid" aria-label={tr("Example week")}>
           {DAYS.map((day) => (
             <span key={day} className="fpp__day" role="columnheader">
               {day}
@@ -145,7 +146,7 @@ function HallWindowPlayground() {
               if (row.isBreak) {
                 return (
                   <Cell key={key} className="fpp__cell fpp__cell--break" label={`${day} break, ${rangeOf(row)}`} onClick={() => tapBreak(day)} shakeSignal={signal}>
-                    <span className="fpp__content">Break</span>
+                    <span className="fpp__content"><T>Break</T></span>
                     <span className="fpp__range">{rangeOf(row)}</span>
                   </Cell>
                 );
@@ -173,8 +174,8 @@ function HallWindowPlayground() {
                       transition={quick}
                     >
                       {shown}
-                      {lesson.joint && <span className="fpp__tag">Joint</span>}
-                      {busy && !owner && <span className="fpp__tag fpp__tag--busy">In use</span>}
+                      {lesson.joint && <span className="fpp__tag"><T>Joint</T></span>}
+                      {busy && !owner && <span className="fpp__tag fpp__tag--busy"><T>In use</T></span>}
                     </motion.span>
                   </AnimatePresence>
                   <span className="fpp__range">{owner ? owner.name : rangeOf(row)}</span>
@@ -202,7 +203,7 @@ function HallWindowPlayground() {
           </AnimatePresence>
         </div>
 
-        <p className="fpp__foot">A time window always covers one whole period. The lesson keeps its course and teacher and only changes hall.</p>
+        <p className="fpp__foot"><T>A time window always covers one whole period. The lesson keeps its course and teacher and only changes hall.</T></p>
       </div>
     </MotionConfig>
   );

@@ -20,6 +20,7 @@ import FormErrorBanner from "../../components/errors/FormErrorBanner";
 import { useFormError } from "../../hooks/form/useFormError";
 import { RichTextEditor } from "../../components/FormComponents/RichTextEditor/RichTextEditor";
 import Button from "../../components/Buttons/Button";
+import T, { tr } from "../../i18n/T";
 function CreateSpecialty({ handleClose }) {
   const currency = useSelector(
     (state) => state.auth.user?.schoolDetails?.school?.country?.currency ?? "",
@@ -148,7 +149,7 @@ function CreateSpecialty({ handleClose }) {
         <div className="d-flex flex-column gap-3">
           <div>
             <label htmlFor="specialtyName" className="font-size-sm">
-              Specialty Name
+              <T>Specialty Name</T>
             </label>
             <TextInput
               ref={specialtyNameRef}
@@ -175,7 +176,7 @@ function CreateSpecialty({ handleClose }) {
           <div className="d-flex flex-row w-100 gap-2">
             <div className="w-50">
               <label htmlFor="registrationFeeRef" className="font-size-sm">
-                Registration Fees
+                <T>Registration Fees</T>
               </label>
               <InputGroup
                 ref={registrationFeeRef}
@@ -203,7 +204,7 @@ function CreateSpecialty({ handleClose }) {
             </div>
             <div className="w-50">
               <label htmlFor="schoolFeesRef" className="font-size-sm">
-                School Fees
+                <T>School Fees</T>
               </label>
               <InputGroup
                 ref={schoolFeesRef}
@@ -233,7 +234,7 @@ function CreateSpecialty({ handleClose }) {
           </div>
           <div>
             <label htmlFor="departmentName" className="font-size-sm">
-              Department Name
+              <T>Department Name</T>
             </label>
             <CustomDropdown
               data={departments?.data || []}
@@ -246,7 +247,7 @@ function CreateSpecialty({ handleClose }) {
               onSelect={(value) =>
                 handleStateChange("department_id", value, setFormData)
               }
-              placeholder="Select Department"
+              placeholder={tr("Select Department")}
               error={errors.department_id}
               onError={(value) =>
                 handleStateChange("department_id", value, setErrors)
@@ -258,7 +259,7 @@ function CreateSpecialty({ handleClose }) {
           </div>
           <div>
             <label htmlFor="level" className="font-size-sm">
-              Level
+              <T>Level</T>
             </label>
             <CustomDropdown
               data={educationLevels?.data || []}
@@ -272,7 +273,7 @@ function CreateSpecialty({ handleClose }) {
                 handleStateChange("level_id", value, setFormData);
                 if (value?.id) prefillLevelFees(value.id);
               }}
-              placeholder="Select Level"
+              placeholder={tr("Select Level")}
               error={errors.level_id}
               onError={(value) =>
                 handleStateChange("level_id", value, setErrors)
@@ -284,7 +285,7 @@ function CreateSpecialty({ handleClose }) {
           </div>
           <div>
             <label htmlFor="specialtyDescription" className="font-size-sm">
-              Specialty Description
+              <T>Specialty Description</T>
             </label>
             <RichTextEditor
               onValidationChange={(value) =>
@@ -319,9 +320,9 @@ function CreateSpecialty({ handleClose }) {
           <HorizontalDashedLine dashed={false} color="#ccc" thickness={0.5} />
           <div className="d-flex flex-row align-items-center justify-content-between p-2">
             <Button variant="ghost" onClick={() => handleClose()}>
-              Cancel
+              <T>Cancel</T>
             </Button>
-            <Button onClick={() => handleSubmit()} loading={isPending}>Create Specialty</Button>
+            <Button onClick={() => handleSubmit()} loading={isPending}><T>Create Specialty</T></Button>
           </div>
         </div>
       </div>

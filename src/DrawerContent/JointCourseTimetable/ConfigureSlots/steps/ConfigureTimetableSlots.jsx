@@ -23,6 +23,7 @@ import { sortDays } from "../../../../utils/semesterTimetable/timeUtils";
 import DaySlotSection from "../components/DaySlotSection";
 import TimetablePreview from "../components/TimetablePreview";
 import Button from "../../../../components/Buttons/Button";
+import T, { tr } from "../../../../i18n/T";
 const APP_SETTINGS_PATH = "/settings/app-settings";
 
 const scrollToSlot = (slotId) =>
@@ -63,8 +64,8 @@ function ConfigureTimetableSlots({ nextStep, previousStep, drawerData }) {
 
   return (
     <WizardStep
-      title="Set each slot's time and hall"
-      description="Enter times and choose halls yourself, or ask for a suggestion. Suggestions are never applied until you accept them, and you can change any value afterwards."
+      title={tr("Set each slot's time and hall")}
+      description={tr("Enter times and choose halls yourself, or ask for a suggestion. Suggestions are never applied until you accept them, and you can change any value afterwards.")}
       footer={
         <WizardFooter
           onBack={previousStep}
@@ -77,7 +78,7 @@ function ConfigureTimetableSlots({ nextStep, previousStep, drawerData }) {
     >
       {slots.length === 0 ? (
         <EmptyState
-          title="No slots to configure"
+          title={tr("No slots to configure")}
           text="Go back and set how many slots each day needs."
         />
       ) : (
@@ -96,7 +97,7 @@ function ConfigureTimetableSlots({ nextStep, previousStep, drawerData }) {
 
           <div className="jcs-bulk">
             <div className="d-flex flex-column">
-              <span className="fw-medium">Need help choosing?</span>
+              <span className="fw-medium"><T>Need help choosing?</T></span>
               <span className="jcs-field-hint">
                 {needsHelp.length
                   ? `Get a suggestion for the ${needsHelp.length} slot${needsHelp.length === 1 ? "" : "s"} that aren't ready. Each one avoids the others.`
@@ -122,13 +123,13 @@ function ConfigureTimetableSlots({ nextStep, previousStep, drawerData }) {
                   className={recommendations.isFindingAll ? "ctl-spin" : undefined}
                 />
                 <span>
-                  {recommendations.isFindingAll ? "Finding slots…" : "Find all available slots"}
+                  {recommendations.isFindingAll ? tr("Finding slots…") : tr("Find all available slots")}
                 </span>
               </Button>
             </div>
           </div>
 
-          <Section label="Week at a glance" hint="Click a block to jump to its slot">
+          <Section label={tr("Week at a glance")} hint="Click a block to jump to its slot">
             <TimetablePreview
               days={ordered}
               slots={slots}
@@ -166,24 +167,24 @@ function ConfigureTimetableSlots({ nextStep, previousStep, drawerData }) {
 /** Period length shown in context, read from App Configuration. */
 function PeriodDuration({ period }) {
   if (period.isLoading) {
-    return <span className="jcs-context__item">Loading period duration…</span>;
+    return <span className="jcs-context__item"><T>Loading period duration…</T></span>;
   }
   if (!period.minutes) {
     return (
       <span className="jcs-context__item jcs-context__item--warn">
         <Icon icon="lucide:triangle-alert" width={14} height={14} />
-        {period.error ? "Couldn't load the period duration." : "No period duration set."}
+        {period.error ? tr("Couldn't load the period duration.") : tr("No period duration set.")}
         <Link to={APP_SETTINGS_PATH} className="jcs-link">
-          App Configuration
+          <T>App Configuration</T>
         </Link>
       </span>
     );
   }
   return (
-    <span className="jcs-context__item" title="Source: App Configuration · Timetable Settings">
+    <span className="jcs-context__item" title={tr("Source: App Configuration · Timetable Settings")}>
       <Icon icon="lucide:timer" width={14} height={14} />
       Period: {period.minutes} min
-      <span className="jcs-context__source">App Configuration</span>
+      <span className="jcs-context__source"><T>App Configuration</T></span>
     </span>
   );
 }

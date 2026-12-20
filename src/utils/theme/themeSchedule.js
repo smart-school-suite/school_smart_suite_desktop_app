@@ -1,9 +1,9 @@
 export const DEFAULT_SCHEDULE = { start: "18:00", end: "06:00" };
 
 export const SCHEDULE_PRESETS = [
-  { id: "sunset", label: "Sunset to sunrise", start: "18:00", end: "06:00" },
-  { id: "evening", label: "Evenings", start: "19:00", end: "07:00" },
-  { id: "late", label: "Late night", start: "22:00", end: "06:00" },
+  { id: "sunset", start: "18:00", end: "06:00" },
+  { id: "evening", start: "19:00", end: "07:00" },
+  { id: "late", start: "22:00", end: "06:00" },
 ];
 
 export function toMinutes(time) {
@@ -41,13 +41,11 @@ export function formatDuration(totalMinutes) {
   return `${hours}h ${minutes}m`;
 }
 
-export function formatTime(time) {
+export function formatTime(time, { locale = "en-GB", hour12 } = {}) {
   const value = toMinutes(time);
   if (value === null) return "--:--";
-  const hours = Math.floor(value / 60);
-  const minutes = String(value % 60).padStart(2, "0");
-  const suffix = hours < 12 ? "AM" : "PM";
-  return `${hours % 12 || 12}:${minutes} ${suffix}`;
+  const date = new Date(2000, 0, 1, Math.floor(value / 60), value % 60);
+  return new Intl.DateTimeFormat(locale, { hour: "numeric", minute: "2-digit", hour12 }).format(date);
 }
 
 export function scheduleDuration(schedule) {

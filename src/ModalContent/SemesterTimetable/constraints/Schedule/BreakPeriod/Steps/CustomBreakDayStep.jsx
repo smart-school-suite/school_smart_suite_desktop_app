@@ -13,6 +13,7 @@ import {
 } from "../../../../../../Slices/SemesterTimetable/semesterTimetableSlice";
 import { TimeRangeInput } from "../../../../../../components/FormComponents/InputComponents";
 import Button from "../../../../../../components/Buttons/Button";
+import T from "../../../../../../i18n/T";
 function CustomBreakDayStep({
   handleClose,
   nextStep,
@@ -59,7 +60,7 @@ function CustomBreakDayStep({
     <>
       <div className="d-flex flex-column gap-2">
         <div className="d-flex flex-row align-items-center justify-content-between">
-          <span className="fw-semibold">Custom Break Days</span>
+          <span className="fw-semibold"><T>Custom Break Days</T></span>
           <span
             onClick={() => {
               handleClose();
@@ -76,8 +77,8 @@ function CustomBreakDayStep({
           <div className="d-flex flex-column gap-3">
             <div className="font-size-sm d-flex flex-row align-items-center justify-content-between">
               <p style={{ width: "500px" }}>
-                Configure days that use a different break period than the
-                default schedule.
+                <T>Configure days that use a different break period than the
+                default schedule.</T>
               </p>
               <p className="text-capitalize">
                 step {currentStep} of {fullStep} completed
@@ -85,7 +86,7 @@ function CustomBreakDayStep({
             </div>
             <div className="card font-size-sm rounded-4 p-2 d-flex flex-column gap-2 text-capitalize">
               <div className="d-flex flex-row align-items-center justify-content-between">
-                <span className="fw-semibold">Break Policy Summary</span>
+                <span className="fw-semibold"><T>Break Policy Summary</T></span>
               </div>
               <div className="d-flex flex-row align-items-end justify-content-between">
                 <div className="d-flex flex-column gap-2 justify-content-center ">
@@ -112,7 +113,7 @@ function CustomBreakDayStep({
             </div>
             <div className="card font-size-sm rounded-4 p-2 d-flex flex-column gap-2 text-capitalize">
               <div className="d-flex flex-row align-items-center justify-content-between">
-                <span className="fw-semibold">Days Without Breaks</span>
+                <span className="fw-semibold"><T>Days Without Breaks</T></span>
               </div>
               <div>
                 {noBpDays.map((day, index) => (
@@ -129,7 +130,7 @@ function CustomBreakDayStep({
                 <div className="d-flex flex-column gap-1">
                   <div className="d-flex flex-column gap-2">
                     <span className="font-size-sm">
-                      Which days have a different break period?
+                      <T>Which days have a different break period?</T>
                     </span>
                     <div
                       className="border w-100 p-2 rounded-3 d-flex flex-row align-items-center justify-content-start gap-2 flex-wrap"
@@ -163,7 +164,7 @@ function CustomBreakDayStep({
                     <span>
                       <Icon icon="material-symbols:info-outline-rounded" />
                     </span>
-                    <span>You can select Multiple days</span>
+                    <span><T>You can select Multiple days</T></span>
                   </div>
                 </div>
                 <div className="d-flex flex-row flex-wrap gap-4 justify-content-center">
@@ -279,7 +280,7 @@ function CustomBreakDayStep({
                           />
                         </span>
                         <div className="d-flex flex-row font-size-sm gap-1">
-                          <span className="text-muted">Break Start:</span>
+                          <span className="text-muted"><T>Break Start:</T></span>
                           <span className="fw-semibold">
                             {formatTimeToAmPm(cBp.start_time.value)}
                           </span>
@@ -288,7 +289,7 @@ function CustomBreakDayStep({
                           <Icon icon="octicon:dash-16" width={14} height={14} />
                         </div>
                         <div className="d-flex flex-row font-size-sm gap-1">
-                          <span className="text-muted">Break End:</span>
+                          <span className="text-muted"><T>Break End:</T></span>
                           <span className="fw-semibold">
                             {formatTimeToAmPm(cBp.end_time.value)}
                           </span>
@@ -314,12 +315,12 @@ function CustomBreakDayStep({
               <span>
                 <Icon icon="material-symbols:arrow-back-rounded" />
               </span>
-              <span>Back</span>
+              <span><T>Back</T></span>
             </Button>
           </div>
           <div>
             <Button onClick={nextStep}>
-              Review Break Policy
+              <T>Review Break Policy</T>
             </Button>
           </div>
         </div>

@@ -8,6 +8,7 @@ import { NotFoundError } from "../../components/errors/Error";
 import { useGetAnnouncementReadUnreadList } from "../../hooks/announcement/useGetAnnouncementReadUnreadList";
 import { formatISODate } from "../../utils/functions";
 import { useSelector } from "react-redux";
+import T from "../../i18n/T";
 function AnnouncementEngagementStats({ handleClose, rowData }) {
   const { id: announcementId } = rowData;
   const [tab, setTab] = useState("overview");
@@ -15,7 +16,7 @@ function AnnouncementEngagementStats({ handleClose, rowData }) {
   return (
     <>
       <div className="d-flex flex-row align-items-center justify-content-between mb-3 w-100">
-        <span>Announcement Engagement Stats</span>
+        <span><T>Announcement Engagement Stats</T></span>
         <span
           className="m-0"
           onClick={() => {
@@ -36,7 +37,7 @@ function AnnouncementEngagementStats({ handleClose, rowData }) {
            w-50 p-2 font-size-sm`}
           onClick={() => setTab("overview")}
         >
-          Engagement Overview
+          <T>Engagement Overview</T>
         </button>
         <button
           className={`border-none rounded-2 
@@ -48,7 +49,7 @@ function AnnouncementEngagementStats({ handleClose, rowData }) {
            w-50 p-2 font-size-sm`}
           onClick={() => setTab("viewstatus")}
         >
-          Read/Unread List
+          <T>Read/Unread List</T>
         </button>
       </div>
       {tab == "viewstatus" ? (
@@ -91,7 +92,7 @@ function Overview({ announcementId }) {
         <div className="container">
           <div className="d-flex flex-column gap-3 pt-2">
             <div className="d-flex flex-row align-items-center font-size-sm">
-              <span>Engagement Overview</span>
+              <span><T>Engagement Overview</T></span>
             </div>
             <div className="d-flex flex-row gap-2">
               <div className="col">
@@ -102,7 +103,7 @@ function Overview({ announcementId }) {
                     color: "#390570",
                   }}
                 >
-                  <span>Total Teachers</span>
+                  <span><T>Total Teachers</T></span>
                   <span className="font-size-lg fw-semibold">{stats.data.total_teacher}</span>
                 </div>
               </div>
@@ -114,7 +115,7 @@ function Overview({ announcementId }) {
                     color: "#122c3a",
                   }}
                 >
-                  <span>Total Students</span>
+                  <span><T>Total Students</T></span>
                   <span className="font-size-lg fw-semibold">{stats.data.total_student}</span>
                 </div>
               </div>
@@ -126,7 +127,7 @@ function Overview({ announcementId }) {
                     color: "#342550",
                   }}
                 >
-                  <span>Total Admin</span>
+                  <span><T>Total Admin</T></span>
                   <span className="font-size-lg fw-semibold">{stats.data.total_school_admin}</span>
                 </div>
               </div>
@@ -138,7 +139,7 @@ function Overview({ announcementId }) {
                   style={{ height: "33dvh" }}
                 >
                   <div className="d-flex flex-column">
-                    <span className="font-size-xs">Total Reciepients</span>
+                    <span className="font-size-xs"><T>Total Reciepients</T></span>
                     <span className="fw-bold font-size-lg">{stats.data.total_reciepient}</span>
                   </div>
                   <BarChart
@@ -157,10 +158,10 @@ function Overview({ announcementId }) {
                   style={{ height: "33dvh" }}
                 >
                   <div className="d-flex flex-column">
-                    <span className="fw-bold font-size-sm">Read/Unread</span>
+                    <span className="fw-bold font-size-sm"><T>Read/Unread</T></span>
                     <span className="gainsboro-color font-size-sm fw-light">
-                      The chart below shows the distribution of read and unread
-                      announcements.
+                      <T>The chart below shows the distribution of read and unread
+                      announcements.</T>
                     </span>
                   </div>
                   <DoughnutChart
@@ -202,7 +203,7 @@ function ViewersSummary({ announcementId }) {
         {
            engagement.data.student_announcement.length > 0 && (
              <div className="d-flex flex-column gap-2">
-          <span className="font-size-sm gainsboro-color">Student Reciepients</span>
+          <span className="font-size-sm gainsboro-color"><T>Student Reciepients</T></span>
            {
              engagement?.data?.student_announcement.map((items) => (
                <div className="d-flex flex-column gap-1">
@@ -230,7 +231,7 @@ function ViewersSummary({ announcementId }) {
         {
           engagement.data.teacher_announcement.length > 0 && (
               <div className="d-flex flex-column gap-2">
-          <span className="font-size-sm gainsboro-color">Teacher Reciepients</span>
+          <span className="font-size-sm gainsboro-color"><T>Teacher Reciepients</T></span>
            {
              engagement?.data?.teacher_announcement.map((items) => (
                <div className="d-flex flex-column gap-1">
@@ -258,7 +259,7 @@ function ViewersSummary({ announcementId }) {
         {
           engagement.data.school_admin_announcement.length > 0 && (
               <div className="d-flex flex-column gap-2">
-          <span className="font-size-sm gainsboro-color">School Reciepients</span>
+          <span className="font-size-sm gainsboro-color"><T>School Reciepients</T></span>
            {
              engagement?.data?.school_admin_announcement.map((items) => (
                <div className="d-flex flex-column gap-1">

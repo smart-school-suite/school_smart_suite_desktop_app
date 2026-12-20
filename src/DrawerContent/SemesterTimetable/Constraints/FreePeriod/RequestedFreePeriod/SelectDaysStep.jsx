@@ -11,6 +11,7 @@ import {
   removeRequestedFreePeriodDays,
 } from "../../../../../Slices/SemesterTimetable/semesterTimetableSlice";
 import { resolveScheduleDays } from "../../../../../utils/semesterTimetable/timeUtils";
+import T, { tr } from "../../../../../i18n/T";
 
 function SelectDaysStep({ nextStep, previousStep }) {
   const dispatch = useDispatch();
@@ -39,7 +40,7 @@ function SelectDaysStep({ nextStep, previousStep }) {
 
   return (
     <WizardStep
-      title="Which days need free periods?"
+      title={tr("Which days need free periods?")}
       footer={
         <WizardFooter
           onBack={previousStep}
@@ -59,7 +60,7 @@ function SelectDaysStep({ nextStep, previousStep }) {
 
       {daysWithSlots > 0 && (
         <Section>
-          <Note>Removing a day also removes its free periods.</Note>
+          <Note><T>Removing a day also removes its free periods.</T></Note>
         </Section>
       )}
     </WizardStep>

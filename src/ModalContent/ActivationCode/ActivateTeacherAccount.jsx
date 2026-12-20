@@ -11,6 +11,7 @@ import { SECTION_HEADING_CLASS } from "../../utils/finance/additionalFeePayment"
 import { Row, formatDate } from "../../DrawerContent/Finance/FeeTransactionDetails";
 import { Notice } from "../AdditionalFees/DeleteFeeParts";
 import { ActivationHistory, DAY, PersonCard } from "./ActivationParts";
+import T, { tr } from "../../i18n/T";
 
 /*
  * Activates a teacher account. Unlike students, teachers are not tied to an
@@ -49,7 +50,7 @@ function ActivateTeacherAccount({ rowData, handleClose }) {
         className="border-bottom rounded-top-4 p-2 d-flex flex-row align-items-center justify-content-between"
         style={{ background: "#f9f9f9" }}
       >
-        <span className="font-size-sm fw-semibold">Activate Teacher Account</span>
+        <span className="font-size-sm fw-semibold"><T>Activate Teacher Account</T></span>
         <CloseButton onClick={() => handleClose()} />
       </div>
       <div className="d-flex flex-column gap-3 p-2">
@@ -76,15 +77,15 @@ function ActivateTeacherAccount({ rowData, handleClose }) {
             {canActivate ? (
               <>
                 <section className="d-flex flex-column gap-2">
-                  <span className={SECTION_HEADING_CLASS}>Subscription</span>
+                  <span className={SECTION_HEADING_CLASS}><T>Subscription</T></span>
                   <div className="border rounded-3 d-flex flex-column">
                     <div className="d-flex flex-row align-items-center justify-content-between gap-2 p-2 border-bottom">
                       <span className="font-size-sm fw-semibold">{days} days</span>
                       <span className="font-size-xs text-iron-500">from today</span>
                     </div>
                     <div className="d-flex flex-column gap-2 p-2">
-                      <Row label="Starts">{formatDate(preview?.starts_at, DAY)}</Row>
-                      <Row label="Access until" strong>
+                      <Row label={tr("Starts")}>{formatDate(preview?.starts_at, DAY)}</Row>
+                      <Row label={tr("Access until")} strong>
                         {formatDate(preview?.expires_at, DAY)}
                       </Row>
                     </div>
@@ -95,7 +96,7 @@ function ActivateTeacherAccount({ rowData, handleClose }) {
                   </span>
                 </section>
                 <section className="d-flex flex-column gap-2">
-                  <span className={SECTION_HEADING_CLASS}>Activation code</span>
+                  <span className={SECTION_HEADING_CLASS}><T>Activation code</T></span>
                   <TextInput
                     placeholder={"XXX-XXXXXXXX"}
                     onChange={(value) => {
@@ -119,7 +120,7 @@ function ActivateTeacherAccount({ rowData, handleClose }) {
       </div>
       <div className="border-top p-2 d-flex flex-row align-items-center gap-2">
         <Button variant="secondary" className="w-50" onClick={handleClose}>
-          Cancel
+          <T>Cancel</T>
         </Button>
         <Button
           className="w-50"
@@ -127,7 +128,7 @@ function ActivateTeacherAccount({ rowData, handleClose }) {
           loading={isPending}
           disabled={!canActivate}
         >
-          Activate Account
+          <T>Activate Account</T>
         </Button>
       </div>
     </div>

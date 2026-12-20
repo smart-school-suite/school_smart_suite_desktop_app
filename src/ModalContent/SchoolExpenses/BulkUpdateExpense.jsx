@@ -21,6 +21,7 @@ import FormErrorBanner from "../../components/errors/FormErrorBanner";
 import { useFormError } from "../../hooks/form/useFormError";
 import { RichTextEditor } from "../../components/FormComponents/RichTextEditor/RichTextEditor";
 import Button from "../../components/Buttons/Button";
+import T, { tr } from "../../i18n/T";
 function BulkUpdateExpense({ handleClose, resetAll, bulkData }) {
   const [formData, setFormData] = useState({
     date: "",
@@ -74,7 +75,7 @@ function BulkUpdateExpense({ handleClose, resetAll, bulkData }) {
     <>
       <div className=" w-100 border-none">
         <div className="d-flex flex-row align-items-center justify-content-between mb-3 w-100">
-          <span className="m-0">Update Expenses</span>
+          <span className="m-0"><T>Update Expenses</T></span>
           <span
             className="m-0"
             onClick={() => {
@@ -86,7 +87,7 @@ function BulkUpdateExpense({ handleClose, resetAll, bulkData }) {
         </div>
         <div>
           <label htmlFor="Date" className="font-size-sm">
-            Date
+            <T>Date</T>
           </label>
           <DateInput
             onChange={(value) => handleStateChange("date", value, setFormData)}
@@ -100,13 +101,13 @@ function BulkUpdateExpense({ handleClose, resetAll, bulkData }) {
         </div>
         <div>
           <label htmlFor="amount" className="font-size-sm">
-            Amount
+            <T>Amount</T>
           </label>
           <InputGroup
             onChange={(value) =>
               handleStateChange("amount", value, setFormData)
             }
-            placeholder="Enter Amount"
+            placeholder={tr("Enter Amount")}
             validationSchema={numberSchema({
               min: 1,
               max: 1000000,
@@ -125,7 +126,7 @@ function BulkUpdateExpense({ handleClose, resetAll, bulkData }) {
         </div>
         <div>
           <label htmlFor="category" className="font-size-sm">
-            Expenses Category
+            <T>Expenses Category</T>
           </label>
           <CustomDropdown
             data={(expenseCategory?.data || []).filter((category) => category.status !== "inactive")}
@@ -140,14 +141,14 @@ function BulkUpdateExpense({ handleClose, resetAll, bulkData }) {
               handleStateChange("expenses_category_id", value, setErrors)
             }
             error={errors.expenses_category_id}
-            placeholder="Select Category"
+            placeholder={tr("Select Category")}
             errorMessage="Expenses Category Required"
             optional={true}
           />
         </div>
         <div>
           <label htmlFor="description" className="font-size-sm">
-            Description
+            <T>Description</T>
           </label>
           <RichTextEditor
             onChange={(value) =>
@@ -184,7 +185,7 @@ function BulkUpdateExpense({ handleClose, resetAll, bulkData }) {
           }}
           loading={isPending}
         >
-          Update Expense
+          <T>Update Expense</T>
         </Button>
       </div>
     </>

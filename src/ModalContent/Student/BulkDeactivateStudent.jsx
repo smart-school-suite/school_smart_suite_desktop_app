@@ -2,6 +2,7 @@ import { CircleOff } from "lucide-react";
 import { useBulkDeactivateStudent } from "../../hooks/student/useBulkDeactivateStudent";
 import { DEACTIVATE_OUTCOMES } from "./DeactivateStudent";
 import StudentActionDialog, { plural, studentsFrom } from "./StudentActionDialog";
+import { tr } from "../../i18n/T";
 
 function BulkDeactivateStudent({ handleClose, resetAll, rowData, bulkData }) {
   const students = studentsFrom(rowData, bulkData);
@@ -9,10 +10,10 @@ function BulkDeactivateStudent({ handleClose, resetAll, rowData, bulkData }) {
   return (
     <StudentActionDialog
       students={students}
-      title="Deactivate students"
+      title={tr("Deactivate students")}
       icon={CircleOff}
       tone="danger"
-      description="Deactivating blocks each student's account without removing anything."
+      description={tr("Deactivating blocks each student's account without removing anything.")}
       outcomes={DEACTIVATE_OUTCOMES}
       confirmLabel={`Deactivate ${plural(students.length, "student")}`}
       errorTitle="Failed To Deactivate Students"

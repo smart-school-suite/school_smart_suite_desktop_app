@@ -18,6 +18,7 @@ import {
   Image as ImageIcon,
   Quote,
 } from "lucide-react";
+import { tr } from "../../../i18n/T";
 
 const HEADING_OPTIONS = [
   { label: "Normal Text", level: 0 },
@@ -115,7 +116,7 @@ function AlignDropdown({ editor }) {
 
   return (
     <div className="rte-dropdown" ref={ref}>
-      <ToolbarButton title="Alignment" onClick={() => setOpen((o) => !o)}>
+      <ToolbarButton title={tr("Alignment")} onClick={() => setOpen((o) => !o)}>
         <CurrentIcon size={16} />
         <ChevronDown size={11} style={{ marginLeft: 2 }} />
       </ToolbarButton>
@@ -151,7 +152,7 @@ function ColorDropdown({ editor }) {
 
   return (
     <div className="rte-dropdown" ref={ref}>
-      <ToolbarButton title="Text color" onClick={() => setOpen((o) => !o)}>
+      <ToolbarButton title={tr("Text color")} onClick={() => setOpen((o) => !o)}>
         <span className="rte-color-swatch" style={{ background: current }} />
         <ChevronDown size={11} style={{ marginLeft: 2 }} />
       </ToolbarButton>
@@ -198,10 +199,10 @@ export default function EditorToolbar({ editor }) {
 
   return (
     <div className="rte-toolbar">
-      <ToolbarButton title="Undo" onClick={() => editor.chain().focus().undo().run()} disabled={!editor.can().undo()}>
+      <ToolbarButton title={tr("Undo")} onClick={() => editor.chain().focus().undo().run()} disabled={!editor.can().undo()}>
         <Undo2 size={16} />
       </ToolbarButton>
-      <ToolbarButton title="Redo" onClick={() => editor.chain().focus().redo().run()} disabled={!editor.can().redo()}>
+      <ToolbarButton title={tr("Redo")} onClick={() => editor.chain().focus().redo().run()} disabled={!editor.can().redo()}>
         <Redo2 size={16} />
       </ToolbarButton>
 
@@ -213,37 +214,37 @@ export default function EditorToolbar({ editor }) {
 
       <span className="rte-sep" />
 
-      <ToolbarButton title="Bold" active={editor.isActive("bold")} onClick={() => editor.chain().focus().toggleBold().run()}>
+      <ToolbarButton title={tr("Bold")} active={editor.isActive("bold")} onClick={() => editor.chain().focus().toggleBold().run()}>
         <Bold size={15} />
       </ToolbarButton>
-      <ToolbarButton title="Italic" active={editor.isActive("italic")} onClick={() => editor.chain().focus().toggleItalic().run()}>
+      <ToolbarButton title={tr("Italic")} active={editor.isActive("italic")} onClick={() => editor.chain().focus().toggleItalic().run()}>
         <Italic size={15} />
       </ToolbarButton>
-      <ToolbarButton title="Underline" active={editor.isActive("underline")} onClick={() => editor.chain().focus().toggleUnderline().run()}>
+      <ToolbarButton title={tr("Underline")} active={editor.isActive("underline")} onClick={() => editor.chain().focus().toggleUnderline().run()}>
         <UnderlineIcon size={15} />
       </ToolbarButton>
-      <ToolbarButton title="Strikethrough" active={editor.isActive("strike")} onClick={() => editor.chain().focus().toggleStrike().run()}>
+      <ToolbarButton title={tr("Strikethrough")} active={editor.isActive("strike")} onClick={() => editor.chain().focus().toggleStrike().run()}>
         <Strikethrough size={15} />
       </ToolbarButton>
-      <ToolbarButton title="Inline code" active={editor.isActive("code")} onClick={() => editor.chain().focus().toggleCode().run()}>
+      <ToolbarButton title={tr("Inline code")} active={editor.isActive("code")} onClick={() => editor.chain().focus().toggleCode().run()}>
         <Code size={15} />
       </ToolbarButton>
 
       <span className="rte-sep" />
 
-      <ToolbarButton title="Bullet list" active={editor.isActive("bulletList")} onClick={() => editor.chain().focus().toggleBulletList().run()}>
+      <ToolbarButton title={tr("Bullet list")} active={editor.isActive("bulletList")} onClick={() => editor.chain().focus().toggleBulletList().run()}>
         <List size={16} />
       </ToolbarButton>
-      <ToolbarButton title="Numbered list" active={editor.isActive("orderedList")} onClick={() => editor.chain().focus().toggleOrderedList().run()}>
+      <ToolbarButton title={tr("Numbered list")} active={editor.isActive("orderedList")} onClick={() => editor.chain().focus().toggleOrderedList().run()}>
         <ListOrdered size={16} />
       </ToolbarButton>
-      <ToolbarButton title="Link" active={editor.isActive("link")} onClick={setLink}>
+      <ToolbarButton title={tr("Link")} active={editor.isActive("link")} onClick={setLink}>
         <Link2 size={15} />
       </ToolbarButton>
-      <ToolbarButton title="Image" onClick={setImage}>
+      <ToolbarButton title={tr("Image")} onClick={setImage}>
         <ImageIcon size={15} />
       </ToolbarButton>
-      <ToolbarButton title="Quote" active={editor.isActive("blockquote")} onClick={() => editor.chain().focus().toggleBlockquote().run()}>
+      <ToolbarButton title={tr("Quote")} active={editor.isActive("blockquote")} onClick={() => editor.chain().focus().toggleBlockquote().run()}>
         <Quote size={15} />
       </ToolbarButton>
     </div>

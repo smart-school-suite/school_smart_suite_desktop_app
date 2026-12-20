@@ -16,6 +16,7 @@ import {
 } from "../../../../../utils/semesterTimetable/timeUtils";
 
 import Button from "../../../../../components/Buttons/Button";
+import { tr } from "../../../../../i18n/T";
 function CustomBreakDayStep({ nextStep, previousStep }) {
   const dispatch = useDispatch();
   const breakPeriod = useSelector(
@@ -46,8 +47,8 @@ function CustomBreakDayStep({ nextStep, previousStep }) {
 
   return (
     <WizardStep
-      title="Custom break days"
-      description="Pick the days whose break starts or ends at a different time, then set the time for each one."
+      title={tr("Custom break days")}
+      description={tr("Pick the days whose break starts or ends at a different time, then set the time for each one.")}
       footer={
         <WizardFooter
           onBack={previousStep}
@@ -58,7 +59,7 @@ function CustomBreakDayStep({ nextStep, previousStep }) {
         />
       }
     >
-      <Section label="Default break">
+      <Section label={tr("Default break")}>
         <div className="cw-panel cw-panel--subtle d-flex align-items-center justify-content-between gap-3">
           <TimeSpan
             start={breakPeriod.start_time.value}
@@ -73,7 +74,7 @@ function CustomBreakDayStep({ nextStep, previousStep }) {
       </Section>
 
       <Section
-        label="Days with a different break"
+        label={tr("Days with a different break")}
         hint={
           customDays.length
             ? `${customDays.length} selected`
@@ -89,7 +90,7 @@ function CustomBreakDayStep({ nextStep, previousStep }) {
       </Section>
 
       {orderedCustomBreaks.length > 0 && (
-        <Section label="Break times">
+        <Section label={tr("Break times")}>
           {orderedCustomBreaks.map((customBreak) => (
             <div className="cw-slot" key={customBreak.day}>
               <div className="cw-slot__head">

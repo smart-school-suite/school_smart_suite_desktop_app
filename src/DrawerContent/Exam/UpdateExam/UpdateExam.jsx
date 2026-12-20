@@ -22,6 +22,7 @@ import { boundsFor, dateError } from "../../../utils/updateRules/dateRules";
 
 
 import Button from "../../../components/Buttons/Button";
+import T, { tr } from "../../../i18n/T";
 const FIELD_LABELS = {
   school_year_id: "Academic year",
   exam_type_id: "Exam type",
@@ -92,7 +93,7 @@ function Dependents({ counts }) {
   const shown = DEPENDENTS.filter((item) => (counts?.[item.key] ?? 0) > 0);
   if (shown.length === 0) return null;
   return (
-    <SectionCard title="Linked to this exam" description="These were set up for this exam.">
+    <SectionCard title={tr("Linked to this exam")} description={tr("These were set up for this exam.")}>
       <div className="row g-2">
         {shown.map((item) => (
           <div key={item.key} className="col-6">
@@ -186,12 +187,12 @@ function UpdateExamForm({ rules, handleClose }) {
       <div className="drawer-content px-2 pb-3 d-flex flex-column gap-3">
         <FormErrorBanner ref={errorBannerRef} error={formError} onDismiss={clearFormError} className="mb-0" />
 
-        {rules.read_only && <ReadOnlyNotice>This exam is read-only. Nothing on it can be changed.</ReadOnlyNotice>}
+        {rules.read_only && <ReadOnlyNotice><T>This exam is read-only. Nothing on it can be changed.</T></ReadOnlyNotice>}
 
         {anyEditable && (
-          <SectionCard title="What you can change" description="Only these fields can be changed right now." bodyClassName="p-3 d-flex flex-column gap-2">
+          <SectionCard title={tr("What you can change")} description={tr("Only these fields can be changed right now.")} bodyClassName="p-3 d-flex flex-column gap-2">
             <div className="d-flex flex-column gap-1">
-              <label className="font-size-sm m-0">Exam type</label>
+              <label className="font-size-sm m-0"><T>Exam type</T></label>
               {fields.exam_type_id.editable ? (
                 <CustomDropdown
                   data={[currentType, ...(fields.exam_type_id.options ?? [])]}
@@ -199,7 +200,7 @@ function UpdateExamForm({ rules, handleClose }) {
                   valueKey={["id"]}
                   // The second argument is the whole option, with its semester window.
                   onSelect={(value, item) => set("examType", item ?? value)}
-                  placeholder="Select exam type"
+                  placeholder={tr("Select exam type")}
                   value={form.examType}
                   defaultValue={form.examType}
                   showFeedback={false}
@@ -215,7 +216,7 @@ function UpdateExamForm({ rules, handleClose }) {
             </div>
             <RuleDateField
               id="exam-start"
-              label="Start date"
+              label={tr("Start date")}
               value={form.start_date}
               onChange={(value) => set("start_date", value)}
               bounds={startBounds}
@@ -224,7 +225,7 @@ function UpdateExamForm({ rules, handleClose }) {
             />
             <RuleDateField
               id="exam-end"
-              label="End date"
+              label={tr("End date")}
               value={form.end_date}
               onChange={(value) => set("end_date", value)}
               bounds={endBounds}
@@ -233,7 +234,7 @@ function UpdateExamForm({ rules, handleClose }) {
             />
             <div className="d-flex flex-column gap-1">
               <label className="font-size-sm m-0">
-                {isSemesterExam ? "Exam score (without the CA)" : "Max score"}
+                {isSemesterExam ? tr("Exam score (without the CA)") : tr("Max score")}
               </label>
               {fields.max_score.editable ? (
                 <NumberInput
@@ -255,7 +256,7 @@ function UpdateExamForm({ rules, handleClose }) {
               {scoreChanged && rules.dependents?.grade_scale && (
                 <div className="d-flex flex-row align-items-start gap-2 rounded-3 bg-primary-50 px-2 py-2 font-size-xs text-iron-700">
                   <Info size={14} className="flex-shrink-0" style={{ marginTop: "0.1rem" }} />
-                  <span>If the new total no longer matches the grade scale's max score, the grade scale is removed and must be configured again.</span>
+                  <span><T>If the new total no longer matches the grade scale's max score, the grade scale is removed and must be configured again.</T></span>
                 </div>
               )}
             </div>
@@ -265,7 +266,7 @@ function UpdateExamForm({ rules, handleClose }) {
         <LockedList
           fields={fields}
           labels={FIELD_LABELS}
-          description="Protected because of the exam's status or the records set up for it."
+          description={tr("Protected because of the exam's status or the records set up for it.")}
         />
         <Dependents counts={rules.dependents} />
       </div>
@@ -275,7 +276,7 @@ function UpdateExamForm({ rules, handleClose }) {
           <HorizontalDashedLine dashed={false} color="#ccc" thickness={0.5} />
           <div className="d-flex flex-row align-items-center justify-content-between gap-3 p-2">
             <Button variant="ghost" onClick={() => handleClose?.()}>
-              {anyEditable ? "Cancel" : "Close"}
+              {anyEditable ? tr("Cancel") : tr("Close")}
             </Button>
             {anyEditable && (
               <div className="d-flex flex-row align-items-center gap-3" style={{ minWidth: 0 }}>
@@ -283,7 +284,7 @@ function UpdateExamForm({ rules, handleClose }) {
                   className={`text-truncate ${problems.length ? "text-red-600" : isDirty ? "text-fern-600" : "text-iron-500"}`}
                   title={problems[0]}
                 >
-                  {problems.length ? problems[0] : isDirty ? "Ready to save" : "No changes yet"}
+                  {problems.length ? problems[0] : isDirty ? tr("Ready to save") : tr("No changes yet")}
                 </span>
                 <Button
                   className="flex-shrink-0"
@@ -291,7 +292,7 @@ function UpdateExamForm({ rules, handleClose }) {
                   disabled={!canSave}
                   loading={isPending}
                 >
-                  Save Changes
+                  <T>Save Changes</T>
                 </Button>
               </div>
             )}

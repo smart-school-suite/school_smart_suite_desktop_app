@@ -6,6 +6,7 @@ import { formatElectionDate } from "../../utils/election/electionDisplay";
 import CreateElectionRole from "../ElectionRole/CreateElectionRole";
 import RichTextContent from "../../components/TextComponents/RichTextContent";
 import Button from "../../components/Buttons/Button";
+import T, { tr } from "../../i18n/T";
 function Item({ label, children }) {
   return (
     <div className="d-flex flex-column gap-1 py-2 border-bottom">
@@ -23,25 +24,25 @@ function ElectionTypeDetail({ drawerData }) {
   return (
     <div className="drawer-content px-2 pt-2 pb-4 d-flex flex-column gap-3">
       <div className="d-flex flex-column">
-        <Item label="Election type">{type.election_title}</Item>
-        <Item label="Description">
+        <Item label={tr("Election type")}>{type.election_title}</Item>
+        <Item label={tr("Description")}>
           <RichTextContent content={type.description} fallback="—" />
         </Item>
-        <Item label="Status"><span className="text-capitalize">{type.status}</span></Item>
-        <Item label="Elections held">{type.elections_count ?? 0}</Item>
-        <Item label="Created">{formatElectionDate(type.created_at)}</Item>
+        <Item label={tr("Status")}><span className="text-capitalize">{type.status}</span></Item>
+        <Item label={tr("Elections held")}>{type.elections_count ?? 0}</Item>
+        <Item label={tr("Created")}>{formatElectionDate(type.created_at)}</Item>
       </div>
       <div className="d-flex flex-column gap-2">
         <div className="d-flex flex-row align-items-center justify-content-between">
-          <span className="fw-semibold font-size-sm">Positions</span>
-          <DrawerTrigger title="Create Position" drawerChildren={CreateElectionRole} drawerData={{ electionType: type }}>
-            <Button variant="secondary" icon={Plus}>Add position</Button>
+          <span className="fw-semibold font-size-sm"><T>Positions</T></span>
+          <DrawerTrigger title={tr("Create Position")} drawerChildren={CreateElectionRole} drawerData={{ electionType: type }}>
+            <Button variant="secondary" icon={Plus}><T>Add position</T></Button>
           </DrawerTrigger>
         </div>
         {isLoading ? (
           [...Array(3)].map((_, index) => <RectangleSkeleton key={index} height="2.75rem" />)
         ) : positions.length === 0 ? (
-          <span className="text-iron-500 font-size-sm">No positions yet. Add the positions people can stand for.</span>
+          <span className="text-iron-500 font-size-sm"><T>No positions yet. Add the positions people can stand for.</T></span>
         ) : (
           positions.map((position) => {
             const years = position.office_term?.duration_academic_years ?? 1;
@@ -54,7 +55,7 @@ function ElectionTypeDetail({ drawerData }) {
                     {position.office_term?.allow_reelection ? " · re-election allowed" : ""}
                   </span>
                 </div>
-                {position.status !== "active" && <span className="pill-sm-warning">Inactive</span>}
+                {position.status !== "active" && <span className="pill-sm-warning"><T>Inactive</T></span>}
               </div>
             );
           })

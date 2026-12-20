@@ -10,6 +10,7 @@ import { dateValidationSchema } from "../../utils/validation";
 import FormErrorBanner from "../../components/errors/FormErrorBanner";
 import { useFormError } from "../../hooks/form/useFormError";
 import Button from "../../components/Buttons/Button";
+import T from "../../i18n/T";
 function UpdateEstablishedDate({ handleClose }) {
   const [formData, setFormData] = useState({
     established_year: "",
@@ -44,7 +45,7 @@ function UpdateEstablishedDate({ handleClose }) {
       <div>
         <div className="block">
           <div className="d-flex flex-row align-items-center justify-content-between mb-3">
-            <h5 className="m-0">Update Established Date</h5>
+            <h5 className="m-0"><T>Update Established Date</T></h5>
             <span
               className="m-0"
               onClick={() => {
@@ -56,7 +57,7 @@ function UpdateEstablishedDate({ handleClose }) {
           </div>
         </div>
         <div className="my-1">
-          <label htmlFor="establishedDate" className="date">Established Date</label>
+          <label htmlFor="establishedDate" className="date"><T>Established Date</T></label>
           <DateInput 
             onChange={(value) => handleStateChange('established_year', value, setFormData)}
             onValidationChange={(value) => handleStateChange('established_year', value, setIsValid)}
@@ -81,7 +82,7 @@ function UpdateEstablishedDate({ handleClose }) {
           }}
           loading={isPending}
         >
-          Update Established Date
+          <T>Update Established Date</T>
         </Button>
       </div>
     </>

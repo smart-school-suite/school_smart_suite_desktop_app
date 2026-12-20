@@ -16,6 +16,7 @@ import {
 
 import Button, { CloseButton } from "../../components/Buttons/Button";
 import { MODAL_SIZE } from "@/constants/ui";
+import T, { tr } from "../../i18n/T";
 /**
  * Shared pieces of the create / edit-draft school event drawer
  * (DrawerContent/SchoolEvent/CreateSchoolEvent).
@@ -169,7 +170,7 @@ export function EventWizardHeader({
   const { saveDraft, isSaving } = useSaveEventDraft(handleClose);
   const { formError, handleServerError, setFormError, clearFormError } =
     useFormError("Failed To Save Draft");
-  const title = isDraft ? "Update Draft School Event" : "Create School Event";
+  const title = isDraft ? tr("Update Draft School Event") : tr("Create School Event");
   const savedLabel = lastSavedLabel(moduleState?.draftUpdatedAt);
   const isBusy = disabled || isSaving;
   const closeButtonStyle = {
@@ -205,7 +206,7 @@ export function EventWizardHeader({
                 color: "#0EA7E9",
               }}
             >
-              Draft
+              <T>Draft</T>
             </span>
           )}
           <AnimatePresence mode="wait" initial={false}>
@@ -245,7 +246,7 @@ export function EventWizardHeader({
                   disabled={isBusy}
                   loading={isSaving}
                 >
-                  Save draft
+                  <T>Save draft</T>
                 </Button>
               </motion.div>
             )}
@@ -262,7 +263,7 @@ export function EventWizardHeader({
             >
               <button
                 className="bg-none border-none border rounded-circle"
-                aria-label="Close drawer"
+                aria-label={tr("Close drawer")}
                 style={closeButtonStyle}
                 disabled={isBusy}
               >
@@ -272,7 +273,7 @@ export function EventWizardHeader({
           ) : (
             <button
               className="bg-none border-none border rounded-circle"
-              aria-label="Close drawer"
+              aria-label={tr("Close drawer")}
               onClick={() => {
                 handleClose();
                 dispatch(resetCreateEvent());
@@ -394,7 +395,7 @@ function EventDiscardWarning({ handleClose, rowData }) {
           <div className="d-flex flex-row align-items-center justify-content-between">
             <div>
               <span className="font-size-sm fw-semibold">
-                Dont Loose Progress
+                <T>Dont Loose Progress</T>
               </span>
             </div>
             <CloseButton onClick={() => handleClose()} disabled={isPending} />
@@ -407,7 +408,7 @@ function EventDiscardWarning({ handleClose, rowData }) {
           className="mx-2 mt-2 mb-0"
         />
         <div className="px-1 d-flex flex-column gap-2 font-size-sm pt-3">
-          <span className="fw-semibold">Save This School Event As A Draft?</span>
+          <span className="fw-semibold"><T>Save This School Event As A Draft?</T></span>
           <p>
             {isDraftEdit
               ? "You have unsaved changes to this draft. Save them to the draft, or discard them and keep the draft as it was."
@@ -424,7 +425,7 @@ function EventDiscardWarning({ handleClose, rowData }) {
               }}
               disabled={isPending}
             >
-              Discard
+              <T>Discard</T>
             </Button>
             <Button
               className="w-50"
@@ -433,7 +434,7 @@ function EventDiscardWarning({ handleClose, rowData }) {
               }}
               loading={isPending}
             >
-              Yes, Save to draft
+              <T>Yes, Save to draft</T>
             </Button>
           </div>
         </div>

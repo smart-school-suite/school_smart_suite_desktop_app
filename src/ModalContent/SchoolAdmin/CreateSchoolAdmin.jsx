@@ -7,6 +7,7 @@ import { allFieldsValid, objectHasEmpty } from "../../utils/functions";
 import FormErrorBanner from "../../components/errors/FormErrorBanner";
 import { useFormError } from "../../hooks/form/useFormError";
 import Button from "../../components/Buttons/Button";
+import T from "../../i18n/T";
 function CreateSchoolAdmin({ handleClose }) {
   const { mutate: createAdmin, isPending } =
     useCreateSchoolAdmin(handleClose);
@@ -61,7 +62,7 @@ function CreateSchoolAdmin({ handleClose }) {
     <>
       <div className="w-100">
         <div className="d-flex flex-row align-items-center justify-content-between mb-3 w-100">
-          <span className="m-0">Create School Admin</span>
+          <span className="m-0"><T>Create School Admin</T></span>
           <span
             className="m-0"
             onClick={() => {
@@ -73,7 +74,7 @@ function CreateSchoolAdmin({ handleClose }) {
         </div>
         <div>
           <label htmlFor="firstName" className="font-size-sm">
-            First Name
+            <T>First Name</T>
           </label>
           <TextInput
             onChange={(value) => {
@@ -97,7 +98,7 @@ function CreateSchoolAdmin({ handleClose }) {
         </div>
         <div>
           <label htmlFor="lastName" className="font-size-sm">
-            Last Name
+            <T>Last Name</T>
           </label>
           <TextInput
             onChange={(value) => handleStateChange("last_name", value, setFormData)}
@@ -121,7 +122,7 @@ function CreateSchoolAdmin({ handleClose }) {
         </div>
         <div>
           <label htmlFor="fullname" className="font-size-sm">
-            Full Names
+            <T>Full Names</T>
           </label>
           <TextInput
             onChange={(value) => handleStateChange("name", value, setFormData)}
@@ -143,7 +144,7 @@ function CreateSchoolAdmin({ handleClose }) {
         </div>
         <div>
           <label htmlFor="email" className="font-size-sm">
-            Email
+            <T>Email</T>
           </label>
           <TextInput
             onChange={(value) => handleStateChange("email", value, setFormData)}
@@ -164,7 +165,7 @@ function CreateSchoolAdmin({ handleClose }) {
           className="mb-2"
         />
         <div className="mt-2">
-          <Button block onClick={handleCreateSchoolAdmin} loading={isPending}>Create School Admin</Button>
+          <Button block onClick={handleCreateSchoolAdmin} loading={isPending}><T>Create School Admin</T></Button>
         </div>
       </div>
     </>

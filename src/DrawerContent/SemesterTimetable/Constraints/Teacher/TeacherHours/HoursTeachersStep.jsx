@@ -8,6 +8,7 @@ import { setTeacherHoursException, toggleTeacherHoursException } from "../../../
 import HoursBar from "./HoursBar";
 import TeacherHoursRow from "./TeacherHoursRow";
 import { elsewhereDay, formatHours, isValidHours, maxFor, useTeacherHours } from "./teacherHours";
+import { tr } from "../../../../../i18n/T";
 
 const NONE = { hours: 0, day: null };
 
@@ -30,7 +31,7 @@ export function HoursTeachersStep({ config, nextStep, previousStep }) {
 
   return (
     <WizardStep
-      title="Teachers with their own maximum"
+      title={tr("Teachers with their own maximum")}
       description={`Optional. Everyone else keeps ${isValidHours(hours.max_hours) ? formatHours(hours.max_hours) : "the default"} ${config.per}.`}
       footer={
         <WizardFooter
@@ -43,7 +44,7 @@ export function HoursTeachersStep({ config, nextStep, previousStep }) {
       }
     >
       {exceptions.length > 0 && (
-        <Section label="Their maximum">
+        <Section label={tr("Their maximum")}>
           <DayList>
             {exceptions.map((item) => {
               const teacher = byId.get(String(item.teacher_id));
@@ -68,10 +69,10 @@ export function HoursTeachersStep({ config, nextStep, previousStep }) {
         </Section>
       )}
 
-      <Section label="Teachers" hint="Pick a teacher to give them their own maximum">
+      <Section label={tr("Teachers")} hint="Pick a teacher to give them their own maximum">
         <div className="d-flex flex-column gap-3">
           <SearchInput
-            placeholder="Search by name, qualification or level"
+            placeholder={tr("Search by name, qualification or level")}
             value={search}
             onChange={(value) => setSearch(value ?? "")}
             enableShortcut={false}

@@ -3,9 +3,10 @@ import { useSelector } from "react-redux";
 import { formatNumber } from "../../utils/functions";
 import { StatCards } from "../Dashboard/DashboardPanel";
 import { useFinancialCards, useFinancialRevenue } from "../../hooks/dashboard/useDashboardData";
+import { td } from "../../i18n/T";
 
 const share = (part, whole) => (Number(whole) > 0 ? (Number(part) / Number(whole)) * 100 : 0);
-const shareNote = (part, whole) => (Number(whole) > 0 ? `${share(part, whole).toFixed(1)}% of revenue` : "No revenue recorded yet");
+const shareNote = (part, whole) => (Number(whole) > 0 ? td("{{percent}}% of revenue", { percent: share(part, whole).toFixed(1) }) : td("No revenue recorded yet"));
 
 /** Financial headline figures: revenue, then the API's card-stats. */
 function FinanceDashboardCard() {
@@ -34,7 +35,7 @@ function FinanceDashboardCard() {
           value: stats.school_expense,
           prefix: currency,
           meter: { percent: share(stats.school_expense, revenue), color: "var(--old-lace-400)", label: "Expenses against revenue" },
-          note: Number(revenue) > 0 ? `${share(stats.school_expense, revenue).toFixed(1)}% of revenue spent` : `${formatNumber(stats.school_expense ?? 0)} spent`,
+          note: Number(revenue) > 0 ? td("{{percent}}% of revenue spent", { percent: share(stats.school_expense, revenue).toFixed(1) }) : td("{{amount}} spent", { amount: formatNumber(stats.school_expense ?? 0) }),
         },
         {
           label: "Registration Fees Paid",

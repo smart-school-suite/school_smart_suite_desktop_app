@@ -8,6 +8,7 @@ import FormErrorBanner from "../../components/errors/FormErrorBanner";
 import { useFormError } from "../../hooks/form/useFormError";
 import { RichTextEditor } from "../../components/FormComponents/RichTextEditor/RichTextEditor";
 import Button from "../../components/Buttons/Button";
+import T from "../../i18n/T";
 function CreateAnnouncementCategory({ handleClose }) {
   const titleRef = useRef();
   const descriptionRef = useRef();
@@ -51,7 +52,7 @@ function CreateAnnouncementCategory({ handleClose }) {
     <>
       <div className="w-100">
         <div className="d-flex flex-row align-items-center justify-content-between mb-3">
-          <span className="m-0">Create Category</span>
+          <span className="m-0"><T>Create Category</T></span>
           <span
             className="m-0"
             onClick={() => {
@@ -64,7 +65,7 @@ function CreateAnnouncementCategory({ handleClose }) {
         <div className="d-flex flex-column gap-2">
             <div>
           <label htmlFor="title" className="font-size-sm">
-            Title
+            <T>Title</T>
           </label>
           <TextInput
             onChange={(value) => handleInputChange("name", value, setFormData)}
@@ -85,7 +86,7 @@ function CreateAnnouncementCategory({ handleClose }) {
           />
         </div>
         <div>
-          <label htmlFor="description" className="font-size-sm">Description</label>
+          <label htmlFor="description" className="font-size-sm"><T>Description</T></label>
           <RichTextEditor 
             onChange={(value) => handleInputChange('description', value, setFormData)}
             validationSchema={textareaSchema({
@@ -119,7 +120,7 @@ function CreateAnnouncementCategory({ handleClose }) {
             }}
             loading={isPending}
           >
-            Create Category
+            <T>Create Category</T>
           </Button>
         </div>
       </div>

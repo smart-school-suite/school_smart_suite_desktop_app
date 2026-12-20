@@ -10,6 +10,7 @@ import { phoneValidationSchema } from "../../utils/validation";
 import FormErrorBanner from "../../components/errors/FormErrorBanner";
 import { useFormError } from "../../hooks/form/useFormError";
 import Button from "../../components/Buttons/Button";
+import T from "../../i18n/T";
 function UpdateSchoolBranchContactTwo({ handleClose }) {
   const [formData, setFormData] = useState({
     phone_two: "",
@@ -44,7 +45,7 @@ function UpdateSchoolBranchContactTwo({ handleClose }) {
       <div>
         <div className="block">
           <div className="d-flex flex-row align-items-center justify-content-between mb-3">
-            <span className="m-0">Update Contact</span>
+            <span className="m-0"><T>Update Contact</T></span>
             <span
               className="m-0"
               onClick={() => {
@@ -57,7 +58,7 @@ function UpdateSchoolBranchContactTwo({ handleClose }) {
         </div>
         <div className="my-1">
           <label htmlFor="contactTwo" className="font-size-sm">
-            Contact Two
+            <T>Contact Two</T>
           </label>
           <PhoneNumberInput
             onChange={(value) =>
@@ -87,7 +88,7 @@ function UpdateSchoolBranchContactTwo({ handleClose }) {
           }}
           loading={isPending}
         >
-          Update Contact
+          <T>Update Contact</T>
         </Button>
       </div>
     </>

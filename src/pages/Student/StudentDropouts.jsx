@@ -44,6 +44,7 @@ import { TableFilterLayout } from "../../components/TableFilters/TableFilterPane
 import { useTableFilters } from "../../components/TableFilters/useTableFilters";
 import Button from "../../components/Buttons/Button";
 import { DRAWER_SIZE, MODAL_SIZE } from "@/constants/ui";
+import T from "../../i18n/T";
 function StudentDropOuts() {
   const { data: students, isLoading, error } = useGetDropdoutStudents();
   const tableRef = useRef();
@@ -121,7 +122,7 @@ function StudentDropOuts() {
                     <StudentIcon />
                   </div>
                   <span className="fw-semibold font-size-sm">
-                    Manage DropOut Students
+                    <T>Manage DropOut Students</T>
                   </span>
                 </div>
                 <div className="d-flex flex-row align-items-center gap-2">
@@ -144,7 +145,7 @@ function StudentDropOuts() {
                     }}
                   >
                     <Button variant="secondary" iconRight={ArrowDown}>
-                      Import
+                      <T>Import</T>
                     </Button>
                   </ModalButton>
                 </div>

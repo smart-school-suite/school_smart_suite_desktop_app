@@ -16,6 +16,7 @@ import {
   optionalValidateObject,
 } from "../../utils/functions";
 import Button from "../../components/Buttons/Button";
+import T from "../../i18n/T";
 function UpdateExpenseCategory({ handleClose, drawerData }) {
   const { id: categoryId, name, description } = drawerData;
   const { mutate: updateCategory, isPending } =
@@ -59,7 +60,7 @@ function UpdateExpenseCategory({ handleClose, drawerData }) {
         <div className="d-flex flex-column gap-4">
           <div>
             <label htmlFor="departmentName" className="font-size-sm">
-              Category Name
+              <T>Category Name</T>
             </label>
             <TextInput
               onChange={(value) =>
@@ -82,7 +83,7 @@ function UpdateExpenseCategory({ handleClose, drawerData }) {
           </div>
           <div>
             <label htmlFor="description" className="font-size-sm">
-              Category Description
+              <T>Category Description</T>
             </label>
             <RichTextEditor
               onChange={(value) =>
@@ -110,9 +111,9 @@ function UpdateExpenseCategory({ handleClose, drawerData }) {
           <HorizontalDashedLine dashed={false} color="#ccc" thickness={0.5} />
           <div className="d-flex flex-row align-items-center justify-content-between p-2">
             <Button variant="ghost" onClick={() => handleClose()}>
-              Cancel
+              <T>Cancel</T>
             </Button>
-            <Button onClick={() => handleUpdate()} loading={isPending}>Update Category</Button>
+            <Button onClick={() => handleUpdate()} loading={isPending}><T>Update Category</T></Button>
           </div>
         </div>
       </div>

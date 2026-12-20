@@ -3,6 +3,7 @@ import { useState } from "react";
 import HorizontalDashedLine from "../../../components/DashedLine/HorizonetalDashedLine";
 import { htmlToPlainText } from "../../../utils/richText/richText";
 import Button from "../../../components/Buttons/Button";
+import T, { tr } from "../../../i18n/T";
 function CourseAssignmentSummary({ course }) {
   const [isExpanded, setIsExpanded] = useState(false);
   
@@ -72,7 +73,7 @@ function CourseAssignmentSummary({ course }) {
                   className="ms-1 fw-medium"
                   onClick={() => setIsExpanded(!isExpanded)}
                 >
-                  {isExpanded ? "Show less" : "Show more"}
+                  {isExpanded ? tr("Show less") : tr("Show more")}
                 </Button>
               )}
             </p>
@@ -84,10 +85,10 @@ function CourseAssignmentSummary({ course }) {
         <div className="d-flex flex-column gap-2">
           <div className="d-flex align-items-center justify-content-between text-iron-500 font-size-xs">
             <span className="fw-medium d-flex align-items-center gap-1">
-              <Layers size={13} /> Affected Scope
+              <Layers size={13} /> <T>Affected Scope</T>
             </span>
             <span className="bg-iron-100 text-iron-700 px-2 py-0.5 rounded-pill fw-medium">
-              {levelsCount} {levelsCount === 1 ? "Level" : "Levels"} • {specialtiesCount} {specialtiesCount === 1 ? "Specialty" : "Specialties"}
+              {levelsCount} {levelsCount === 1 ? tr("Level") : tr("Levels")} • {specialtiesCount} {specialtiesCount === 1 ? tr("Specialty") : tr("Specialties")}
             </span>
           </div>
 

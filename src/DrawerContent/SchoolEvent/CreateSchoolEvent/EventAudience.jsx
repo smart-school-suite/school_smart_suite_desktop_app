@@ -20,6 +20,7 @@ import FormErrorBanner from "../../../components/errors/FormErrorBanner";
 import { useFormError } from "../../../hooks/form/useFormError";
 import { EventWizardHeader } from "../../../ModalContent/Events/CreateEvent";
 import Button from "../../../components/Buttons/Button";
+import T, { tr } from "../../../i18n/T";
 const selectEventTargeting = (state) =>
   state.schoolEvent.createEvent.audience.targeting;
 
@@ -147,9 +148,9 @@ function EventAudience({
           imageOrder={imageOrder}
         />
         <div className="d-flex flex-column px-2 pt-2 font-size-sm">
-          <span className="fw-medium">Invitee Targeting</span>
+          <span className="fw-medium"><T>Invitee Targeting</T></span>
           <p className="text-iron-400">
-            Choose exactly who in this group is invited to the event.
+            <T>Choose exactly who in this group is invited to the event.</T>
           </p>
         </div>
         <div
@@ -167,7 +168,7 @@ function EventAudience({
             <HorizontalDashedLine dashed={false} color="#ccc" thickness={0.5} />
             <div className="d-flex flex-row align-items-center justify-content-between p-3">
               <Button variant="ghost" onClick={() => dispatch(resetTargetingContext())}>
-                <span>Back To Invitees</span>
+                <span><T>Back To Invitees</T></span>
               </Button>
             </div>
           </div>
@@ -185,9 +186,9 @@ function EventAudience({
         />
       <div className="d-flex flex-row align-items-center justify-content-between font-size-sm px-2 pt-2">
         <div className="d-flex flex-column">
-          <span className="fw-medium">Event Invitees</span>
+          <span className="fw-medium"><T>Event Invitees</T></span>
           <p className="text-iron-400">
-            Choose the groups of people invited to this event.
+            <T>Choose the groups of people invited to this event.</T>
           </p>
         </div>
         <div className="d-flex flex-row align-items-center gap-1 fw-semibold text-capitalize">
@@ -195,7 +196,7 @@ function EventAudience({
           <span>{currentStep}</span>
           <span>of</span>
           <span>{fullStep}</span>
-          <span>Completed</span>
+          <span><T>Completed</T></span>
         </div>
       </div>
       <div className="drawer-content font-size-sm">
@@ -216,7 +217,7 @@ function EventAudience({
         >
           <div
             role="group"
-            aria-label="Select Event Invitees"
+            aria-label={tr("Select Event Invitees")}
             style={{
               display: "flex",
               flexDirection: "column",
@@ -262,10 +263,10 @@ function EventAudience({
           <HorizontalDashedLine dashed={false} color="#ccc" thickness={0.5} />
           <div className="d-flex flex-row align-items-center justify-content-between p-2">
             <Button variant="ghost" onClick={() => previousStep()}>
-              <span>Back To Images</span>
+              <span><T>Back To Images</T></span>
             </Button>
             <Button onClick={() => handleNext()}>
-              Next
+              <T>Next</T>
             </Button>
           </div>
         </div>

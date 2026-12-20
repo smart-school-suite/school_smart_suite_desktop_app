@@ -10,6 +10,7 @@ import {
 import FormErrorBanner from "../../../components/errors/FormErrorBanner";
 import { useFormError } from "../../../hooks/form/useFormError";
 import Button from "../../../components/Buttons/Button";
+import T from "../../../i18n/T";
 function UpdatePassingGpa({ handleClose, rowData }) {
   const { formError, errorBannerRef, setClientError, handleServerError, clearFormError } =
     useFormError("Failed To Update Passing Gpa");
@@ -43,7 +44,7 @@ function UpdatePassingGpa({ handleClose, rowData }) {
   return (
     <>
       <div className="d-flex flex-row align-items-center justify-content-between mb-3 w-100">
-        <span className="m-0">Update Pass GPA</span>
+        <span className="m-0"><T>Update Pass GPA</T></span>
         <span
           className="m-0"
           onClick={() => {
@@ -55,7 +56,7 @@ function UpdatePassingGpa({ handleClose, rowData }) {
       </div>
       <div className="w-100">
         <label htmlFor="passGPA" className="font-size-sm">
-          Pass GPA
+          <T>Pass GPA</T>
         </label>
         <TextInput
           placeholder={rowData.value}
@@ -91,7 +92,7 @@ function UpdatePassingGpa({ handleClose, rowData }) {
         }}
         loading={isPending}
       >
-        Update Passing GPA
+        <T>Update Passing GPA</T>
       </Button>
     </>
   );

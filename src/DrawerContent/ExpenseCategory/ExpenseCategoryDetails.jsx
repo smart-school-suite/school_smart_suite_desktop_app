@@ -5,6 +5,7 @@ import RichTextContent from "../../components/TextComponents/RichTextContent";
 import { SECTION_HEADING_CLASS } from "../../utils/finance/additionalFeePayment";
 import { isRichTextEmpty } from "../../utils/richText/richText";
 import { Row, formatDate } from "../Finance/FeeTransactionDetails";
+import T, { tr } from "../../i18n/T";
 
 /** Read-only view of an expense category, from its table row. */
 function ExpenseCategoryDetails({ drawerData, handleClose }) {
@@ -28,10 +29,10 @@ function ExpenseCategoryDetails({ drawerData, handleClose }) {
           </section>
 
           <section className="d-flex flex-column gap-2">
-            <span className={SECTION_HEADING_CLASS}>Description</span>
+            <span className={SECTION_HEADING_CLASS}><T>Description</T></span>
             <div className="border rounded-3 p-2 font-size-sm">
               {isRichTextEmpty(category.description) ? (
-                <span className="text-iron-500">No description.</span>
+                <span className="text-iron-500"><T>No description.</T></span>
               ) : (
                 <RichTextContent content={category.description} />
               )}
@@ -39,11 +40,11 @@ function ExpenseCategoryDetails({ drawerData, handleClose }) {
           </section>
 
           <section className="d-flex flex-column gap-2">
-            <span className={SECTION_HEADING_CLASS}>Record</span>
+            <span className={SECTION_HEADING_CLASS}><T>Record</T></span>
             <div className="border rounded-3 d-flex flex-column gap-2 p-2">
-              <Row label="Created">{formatDate(category.created_at)}</Row>
+              <Row label={tr("Created")}>{formatDate(category.created_at)}</Row>
               {category.updated_at && category.updated_at !== category.created_at && (
-                <Row label="Updated">{formatDate(category.updated_at)}</Row>
+                <Row label={tr("Updated")}>{formatDate(category.updated_at)}</Row>
               )}
             </div>
           </section>
@@ -54,7 +55,7 @@ function ExpenseCategoryDetails({ drawerData, handleClose }) {
           <HorizontalDashedLine dashed={false} color="#ccc" thickness={0.5} />
           <div className="d-flex flex-row align-items-center justify-content-end p-2">
             <Button variant="ghost" onClick={() => handleClose?.()}>
-              Close
+              <T>Close</T>
             </Button>
           </div>
         </div>

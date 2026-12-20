@@ -8,6 +8,7 @@ import { formatDate, formatNumber } from "../../utils/functions";
 
 
 import Button from "../../components/Buttons/Button";
+import T, { tr } from "../../i18n/T";
 const when = (value, fallback = "-") => (value ? formatDate(value) : fallback);
 
 function detailRows(resit, currency) {
@@ -31,7 +32,7 @@ function detailRows(resit, currency) {
     { label: "Academic Year", value: resit.academic_year ?? "-" },
     { label: "Specialty Name", value: resit.specialty_name ?? "-" },
     { label: "Level", value: level || "-" },
-    { label: "Carry Over", value: resit.is_carry_over ? "Yes" : "No" },
+    { label: "Carry Over", value: resit.is_carry_over ? tr("Yes") : tr("No") },
     { label: "Attempts", value: resit.attempts ?? 0 },
     { label: "Resit Fee", value: money(resit.resit_fee) },
     { label: "Amount Paid", value: money(resit.amount_paid) },
@@ -93,7 +94,7 @@ function ResitDetails({ drawerData, handleClose }) {
                 <HorizontalDashedLine dashed={false} color="#ccc" thickness={0.5} />
                 <div className="d-flex flex-row align-items-center justify-content-between py-3 px-2">
                   <Button variant="ghost" onClick={() => handleClose?.()}>
-                    Close
+                    <T>Close</T>
                   </Button>
                 </div>
               </div>

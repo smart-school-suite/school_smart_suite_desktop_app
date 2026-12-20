@@ -21,6 +21,7 @@ import {
   optionalValidateObject,
 } from "../../utils/functions";
 import Button from "../../components/Buttons/Button";
+import T from "../../i18n/T";
 function UpdateHall({ handleClose, drawerData }) {
   const { id: hallId } = drawerData;
   const {
@@ -119,7 +120,7 @@ function UpdateHall({ handleClose, drawerData }) {
               <div className="d-flex flex-column gap-3">
                 <div>
                   <label htmlFor="courseTitle" className="font-size-sm">
-                    Hall Name
+                    <T>Hall Name</T>
                   </label>
                   <TextInput
                     placeholder={"e.g Amphitheater hall"}
@@ -143,7 +144,7 @@ function UpdateHall({ handleClose, drawerData }) {
                 </div>
                 <div>
                   <label htmlFor="hallLocation" className="font-size-sm">
-                    Hall Location
+                    <T>Hall Location</T>
                   </label>
                   <TextInput
                     placeholder={"e.g Block C"}
@@ -167,7 +168,7 @@ function UpdateHall({ handleClose, drawerData }) {
                 </div>
                 <div>
                   <label htmlFor="hallCapacity" className="font-size-sm">
-                    Hall Capacity
+                    <T>Hall Capacity</T>
                   </label>
                   <NumberInput
                     placeholder={"e.g 100"}
@@ -191,7 +192,7 @@ function UpdateHall({ handleClose, drawerData }) {
                 </div>
                 <div>
                   <label htmlFor="hallType" className="font-size-sm">
-                    Hall Type
+                    <T>Hall Type</T>
                   </label>
                   <MultiSelectDropdown
                     data={hallTypes?.data || []}
@@ -223,9 +224,9 @@ function UpdateHall({ handleClose, drawerData }) {
                 />
                 <div className="d-flex flex-row align-items-center justify-content-between p-2">
                   <Button variant="ghost" onClick={() => handleClose()}>
-                    Cancel
+                    <T>Cancel</T>
                   </Button>
-                  <Button onClick={() => handleUpdateHall()} loading={isPending}>Update Hall</Button>
+                  <Button onClick={() => handleUpdateHall()} loading={isPending}><T>Update Hall</T></Button>
                 </div>
               </div>
             </div>

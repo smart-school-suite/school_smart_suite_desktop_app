@@ -11,6 +11,7 @@ import {
 import { dayLabel, sortDays } from "../../../../utils/semesterTimetable/timeUtils";
 import TeachingDaySelector from "../components/TeachingDaySelector";
 import Button from "../../../../components/Buttons/Button";
+import T, { tr } from "../../../../i18n/T";
 const COURSE_ASSIGNMENT_PATH = "/teacher-course";
 
 function SelectTeachingDays({ nextStep, handleClose, drawerData }) {
@@ -21,14 +22,14 @@ function SelectTeachingDays({ nextStep, handleClose, drawerData }) {
 
   return (
     <WizardStep
-      title="Which days does this course hold?"
-      description="Pick every day the joint course meets. Next you'll say how many slots each day needs, then set their times and halls."
+      title={tr("Which days does this course hold?")}
+      description={tr("Pick every day the joint course meets. Next you'll say how many slots each day needs, then set their times and halls.")}
       footer={
         <WizardFooter
           onNext={nextStep}
           nextLabel="Set slots per day"
           nextDisabled={!hasLecturer || days.length === 0}
-          hint={hasLecturer ? "Select at least one day" : "Assign a lecturer first"}
+          hint={hasLecturer ? tr("Select at least one day") : tr("Assign a lecturer first")}
         />
       }
     >
@@ -43,13 +44,13 @@ function SelectTeachingDays({ nextStep, handleClose, drawerData }) {
         <div className="mb-3">
           <Note icon="lucide:history">
             <div className="d-flex flex-row align-items-center justify-content-between gap-2">
-              <span>We kept the changes you hadn't saved last time.</span>
+              <span><T>We kept the changes you hadn't saved last time.</T></span>
               <span className="d-flex flex-row gap-2">
                 <Button variant="ghost" size="sm" onClick={() => dispatch(discardSlotDraft({ course }))}>
-                  Start over
+                  <T>Start over</T>
                 </Button>
                 <Button variant="link" onClick={() => dispatch(dismissDraftNotice(courseId))}>
-                  Keep
+                  <T>Keep</T>
                 </Button>
               </span>
             </div>
@@ -58,7 +59,7 @@ function SelectTeachingDays({ nextStep, handleClose, drawerData }) {
       )}
 
       <Section
-        label="Teaching days"
+        label={tr("Teaching days")}
         hint={
           days.length
             ? `${days.length} day${days.length === 1 ? "" : "s"}: ${sortDays(days).map(dayLabel).join(", ")}`
@@ -73,7 +74,7 @@ function SelectTeachingDays({ nextStep, handleClose, drawerData }) {
         />
         {hasLecturer && days.length === 0 && (
           <p className="jcs-field-hint mt-2 mb-0">
-            Select at least one day to continue.
+            <T>Select at least one day to continue.</T>
           </p>
         )}
       </Section>
@@ -87,7 +88,7 @@ function LecturerRequired({ title, onAssign }) {
     <div className="jcs-alert jcs-alert--warn mb-3" role="alert">
       <Icon icon="lucide:user-round-x" width={18} height={18} className="jcs-alert__icon" />
       <div className="d-flex flex-column gap-1">
-        <span className="fw-semibold">A lecturer must be assigned first</span>
+        <span className="fw-semibold"><T>A lecturer must be assigned first</T></span>
         <span>
           {title ?? "This course"} has no lecturer yet. Times are checked against the
           lecturer's other classes, so assign one through course assignment, then come back
@@ -100,7 +101,7 @@ function LecturerRequired({ title, onAssign }) {
             navigate(COURSE_ASSIGNMENT_PATH);
           }}
         >
-          <span>Go to course assignment</span>
+          <span><T>Go to course assignment</T></span>
           <Icon icon="lucide:arrow-up-right" width={15} height={15} />
         </Button>
       </div>

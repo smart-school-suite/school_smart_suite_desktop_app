@@ -5,6 +5,7 @@ import RectangleSkeleton from "../../components/SkeletonPageLoader/RectangularSk
 import { useGetElectionRoleDetails } from "../../hooks/electionRole/useGetElectionRoleDetails";
 import { formatElectionDate, serverErrorCopy } from "../../utils/election/electionDisplay";
 import RichTextContent from "../../components/TextComponents/RichTextContent";
+import T, { tr } from "../../i18n/T";
 
 function Item({ label, children }) {
   return (
@@ -45,24 +46,24 @@ function ElectionRoleDetails({ drawerData }) {
   return (
     <div className="drawer-content px-2 pt-2 pb-4 d-flex flex-column gap-3">
       <div className="d-flex flex-column">
-        <Item label="Position">{role?.name}</Item>
-        <Item label="Election type">{role?.election_type?.election_title}</Item>
-        <Item label="Seats">{role?.seats ?? 1}</Item>
-        <Item label="Status"><span className="text-capitalize">{role?.status}</span></Item>
-        <Item label="Tenure">
+        <Item label={tr("Position")}>{role?.name}</Item>
+        <Item label={tr("Election type")}>{role?.election_type?.election_title}</Item>
+        <Item label={tr("Seats")}>{role?.seats ?? 1}</Item>
+        <Item label={tr("Status")}><span className="text-capitalize">{role?.status}</span></Item>
+        <Item label={tr("Tenure")}>
           {term
             ? `${term.duration_academic_years} academic year(s) · ${term.allow_reelection ? `re-election allowed, up to ${term.maximum_terms ?? "unlimited"} terms` : "no re-election"}`
             : "1 academic year · no re-election (default)"}
         </Item>
-        <Item label="Description">
+        <Item label={tr("Description")}>
           <RichTextContent content={role?.description} fallback="—" />
         </Item>
-        <Item label="Created">{formatElectionDate(role?.created_at)}</Item>
+        <Item label={tr("Created")}>{formatElectionDate(role?.created_at)}</Item>
       </div>
       <div className="d-flex flex-column gap-2">
-        <span className="fw-semibold font-size-sm">Current holders</span>
+        <span className="fw-semibold font-size-sm"><T>Current holders</T></span>
         {holders.length === 0 ? (
-          <span className="text-iron-500 font-size-sm">Nobody holds this position right now.</span>
+          <span className="text-iron-500 font-size-sm"><T>Nobody holds this position right now.</T></span>
         ) : (
           holders.map((holder) => (
             <OfficeHolderCard

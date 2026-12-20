@@ -13,6 +13,7 @@ import { useState } from "react";
 import { isHighWorkload } from "../../../utils/jointCourse/teacherAssignment";
 import TeacherAvatar from "./TeacherAvatar";
 import Button from "../../../components/Buttons/Button";
+import T, { tr } from "../../../i18n/T";
 function TeacherOption({ teacher, selected, onSelect }) {
   const [showAllQualifications, setShowAllQualifications] = useState(false);
 
@@ -88,7 +89,7 @@ function TeacherOption({ teacher, selected, onSelect }) {
         <div className="d-flex align-items-center gap-2 mb-2">
           <GraduationCap size={15} className={selected ? "text-primary-500" : "text-iron-500"} />
           <span className={`font-size-xs fw-medium ${selected ? "text-primary-500" : "text-iron-600"}`}>
-            Academic qualifications
+            <T>Academic qualifications</T>
           </span>
         </div>
 
@@ -142,13 +143,13 @@ function TeacherOption({ teacher, selected, onSelect }) {
                 }}
                 disabled={disabled}
               >
-                {showAllQualifications ? "Show less" : "View all qualifications"}
+                {showAllQualifications ? tr("Show less") : tr("View all qualifications")}
               </Button>
             )}
           </>
         ) : (
           <span className={`font-size-xs ${selected ? "text-primary-500" : "text-iron-400"}`}>
-            No qualifications recorded
+            <T>No qualifications recorded</T>
           </span>
         )}
       </div>

@@ -20,6 +20,7 @@ import {
 } from "../../../../../utils/semesterTimetable/timeUtils";
 
 import Button from "../../../../../components/Buttons/Button";
+import T, { tr } from "../../../../../i18n/T";
 /**
  * More breaks the same day (a morning break, lunch, an afternoon break...).
  * Each break keeps its clock time; periods are laid out around every break,
@@ -40,8 +41,8 @@ function AdditionalBreaksStep({ nextStep, previousStep }) {
 
   return (
     <WizardStep
-      title="More breaks"
-      description="Add any other breaks in the school day, such as a morning break or lunch. Each break keeps its time; lessons are placed around every break."
+      title={tr("More breaks")}
+      description={tr("Add any other breaks in the school day, such as a morning break or lunch. Each break keeps its time; lessons are placed around every break.")}
       footer={
         <WizardFooter
           onBack={previousStep}
@@ -53,13 +54,13 @@ function AdditionalBreaksStep({ nextStep, previousStep }) {
       }
     >
       <Section
-        label="Other breaks"
+        label={tr("Other breaks")}
         hint={breaks.length ? `${breaks.length} added` : "Optional — skip if the school has only one break"}
       >
         {breaks.length === 0 ? (
           <EmptyState
             icon="lucide:coffee"
-            title="No other breaks"
+            title={tr("No other breaks")}
             text="Only the default break is used. Add another if the day has a morning break, lunch or an afternoon break."
           />
         ) : (
@@ -75,7 +76,7 @@ function AdditionalBreaksStep({ nextStep, previousStep }) {
                     value={item.name ?? ""}
                     maxLength={60}
                     onChange={(event) => update(item.id, { name: event.target.value })}
-                    aria-label="Break name"
+                    aria-label={tr("Break name")}
                   />
                   <TimeSpan start={item.start_time} end={item.end_time} emptyLabel="Time not set" />
                 </span>
@@ -121,7 +122,7 @@ function AdditionalBreaksStep({ nextStep, previousStep }) {
             icon="lucide:plus"
             onClick={() => dispatch(addAdditionalBreak({}))}
           >
-            Add a break
+            <T>Add a break</T>
           </Button>
         </div>
       </Section>
@@ -142,8 +143,8 @@ function DayPreview({ breakPeriod, operationalPeriod, durationMinutes, days }) {
 
   if (!day || open === null || close === null || !(duration > 0)) {
     return (
-      <Section label="Preview">
-        <Note>Set the operating hours and the period duration to preview the day.</Note>
+      <Section label={tr("Preview")}>
+        <Note><T>Set the operating hours and the period duration to preview the day.</T></Note>
       </Section>
     );
   }

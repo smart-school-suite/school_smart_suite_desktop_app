@@ -34,6 +34,7 @@ import { useGetQualifications } from "../../hooks/qualification/useGetQualificat
 import { useCreateTeacher } from "../../hooks/teacher/useCreateTeacher";
 import { isLastElement } from "../../utils/functions";
 import Button from "../../components/Buttons/Button";
+import T, { tr } from "../../i18n/T";
 const qInstance = {
   qualification_id: "",
   field_of_study: "",
@@ -353,18 +354,18 @@ function CreateTeacher({ handleClose }) {
                   </ul>
                 )}
               </div>
-              <Button variant="ghost" size="sm" danger icon={X} onClick={clearBannerErrors} aria-label="Dismiss error" />
+              <Button variant="ghost" size="sm" danger icon={X} onClick={clearBannerErrors} aria-label={tr("Dismiss error")} />
             </motion.div>
           )}
         </AnimatePresence>
 
         <div className="d-flex flex-column gap-2">
-          <span className="fw-light text-iron-500">Personal Information</span>
+          <span className="fw-light text-iron-500"><T>Personal Information</T></span>
           <div className="d-flex flex-column gap-1">
             <div className="d-flex flex-row align-items-center gap-2">
               <div className="w-50">
                 <label htmlFor="firstName" className="font-size-sm fw-semibold">
-                  First Name
+                  <T>First Name</T>
                 </label>
                 <TextInput
                   placeholder={"Enter Teacher First Name"}
@@ -388,7 +389,7 @@ function CreateTeacher({ handleClose }) {
               </div>
               <div className="w-50">
                 <label htmlFor="lastName" className="font-size-sm fw-semibold">
-                  Last Name
+                  <T>Last Name</T>
                 </label>
                 <TextInput
                   placeholder={"Enter Teacher Last Name"}
@@ -413,7 +414,7 @@ function CreateTeacher({ handleClose }) {
             </div>
             <div>
               <label htmlFor="fullNames" className="font-size-sm fw-semibold">
-                Full Names
+                <T>Full Names</T>
               </label>
               <TextInput
                 onChange={(value) => handleFormChange("name", value)}
@@ -437,7 +438,7 @@ function CreateTeacher({ handleClose }) {
             </div>
             <div>
               <label htmlFor="email" className="font-size-sm fw-semibold">
-                E-mail
+                <T>E-mail</T>
               </label>
               <TextInput
                 type="email"
@@ -453,7 +454,7 @@ function CreateTeacher({ handleClose }) {
             </div>
             <div>
               <label htmlFor="address" className="font-size-sm fw-semibold">
-                Address
+                <T>Address</T>
               </label>
               <TextInput
                 onChange={(value) => handleFormChange("address", value)}
@@ -477,7 +478,7 @@ function CreateTeacher({ handleClose }) {
             </div>
             <div>
               <label htmlFor="gender" className="font-size-sm fw-semibold">
-                Gender
+                <T>Gender</T>
               </label>
               {isGenderLoading ? (
                 <RectangleSkeleton width="100%" height="5dvh" />
@@ -493,20 +494,20 @@ function CreateTeacher({ handleClose }) {
                   }
                   errorMessage="Gender Required"
                   error={errors.gender}
-                  placeholder="Select Gender"
+                  placeholder={tr("Select Gender")}
                   ref={genderRef}
                   value={formData.gender_id?.id || formData.gender_id}
                 />
               )}
               {genderError && (
                 <span className="font-size-sm text-danger">
-                  Failed to load genders. Please refresh and try again.
+                  <T>Failed to load genders. Please refresh and try again.</T>
                 </span>
               )}
             </div>
             <div>
               <label htmlFor="phoneNumber" className="font-size-sm fw-semibold">
-                Phone Number
+                <T>Phone Number</T>
               </label>
               <PhoneNumberInput
                 onChange={(value) => handleFormChange("phone", value)}
@@ -527,10 +528,10 @@ function CreateTeacher({ handleClose }) {
         <hr />
         <div className="d-flex flex-column gap-4">
           <div className="d-flex flex-column gap-3">
-            <span className="fw-light text-iron-500">Teaching Scope</span>
+            <span className="fw-light text-iron-500"><T>Teaching Scope</T></span>
             <div className="d-flex flex-column gap-3">
               <div className="d-flex flex-column gap-1">
-                <span className="fw-semibold">Teaching Levels</span>
+                <span className="fw-semibold"><T>Teaching Levels</T></span>
                 <div className="input-container">
                   <div
                     className={`card rounded-3 p-2 ${getValidationClass(isFieldValid.allowed_levels)}`}
@@ -544,7 +545,7 @@ function CreateTeacher({ handleClose }) {
                   {isFieldValid.allowed_levels === false && (
                     <div className="mt-auto">
                       <span className="font-size-sm text-danger">
-                        At Least One Level Is Required
+                        <T>At Least One Level Is Required</T>
                       </span>
                     </div>
                   )}
@@ -558,8 +559,8 @@ function CreateTeacher({ handleClose }) {
                 </div>
               ) : levelError ? (
                 <div className="alert alert-warning font-size-sm">
-                  An error occurred when fetching levels. Please try refreshing
-                  again.
+                  <T>An error occurred when fetching levels. Please try refreshing
+                  again.</T>
                 </div>
               ) : (
                 <div className="d-flex flex-row flex-wrap gap-2">
@@ -594,11 +595,11 @@ function CreateTeacher({ handleClose }) {
             </div>
           </div>
           <div className="d-flex flex-column gap-3">
-            <span className="fw-semibold">Qualifications</span>
+            <span className="fw-semibold"><T>Qualifications</T></span>
             {qualificationError && (
               <div className="alert alert-warning font-size-sm m-0">
-                An error occurred when fetching qualifications. Please try
-                refreshing again.
+                <T>An error occurred when fetching qualifications. Please try
+                refreshing again.</T>
               </div>
             )}
             <AnimatePresence mode="wait">
@@ -615,8 +616,8 @@ function CreateTeacher({ handleClose }) {
                     style={{ height: "40dvh" }}
                   >
                     <span>
-                      No Qualifications Found. Please click on the button below
-                      to add qualifications.
+                      <T>No Qualifications Found. Please click on the button below
+                      to add qualifications.</T>
                     </span>
                     <motion.button
                       whileHover={{ scale: 1.02 }}
@@ -627,12 +628,12 @@ function CreateTeacher({ handleClose }) {
                     >
                       <div className="d-flex flex-row align-items-center gap-2">
                         <Plus size={16} />
-                        <span>Add Qualification</span>
+                        <span><T>Add Qualification</T></span>
                       </div>
                     </motion.button>
                     {isFieldValid.qualifications === false && (
                       <span className="font-size-sm text-danger">
-                        At Least One Qualification Is Required
+                        <T>At Least One Qualification Is Required</T>
                       </span>
                     )}
                   </div>
@@ -669,12 +670,12 @@ function CreateTeacher({ handleClose }) {
                               onClick={() =>
                                 removeQualification(qualification.id)
                               }
-                              title="Remove Qualification"
-                              aria-label="Remove Qualification"
+                              title={tr("Remove Qualification")}
+                              aria-label={tr("Remove Qualification")}
                             />
                           </div>
                           <div className="d-flex flex-column gap-1 w-100">
-                            <span className="fw-semibold">Field of Study</span>
+                            <span className="fw-semibold"><T>Field of Study</T></span>
                             <TextInput
                               placeholder={"Enter Field of Study"}
                               onChange={(value) =>
@@ -713,7 +714,7 @@ function CreateTeacher({ handleClose }) {
                             />
                           </div>
                           <div className="d-flex flex-column gap-1 w-100">
-                            <span className="fw-semibold">Institution</span>
+                            <span className="fw-semibold"><T>Institution</T></span>
                             <TextInput
                               placeholder={"Enter Institution"}
                               onChange={(value) =>
@@ -752,7 +753,7 @@ function CreateTeacher({ handleClose }) {
                             />
                           </div>
                           <div className="d-flex flex-column gap-1 w-100">
-                            <span className="fw-semibold">Academic Year</span>
+                            <span className="fw-semibold"><T>Academic Year</T></span>
                             <AcademicYearInput
                               id={`year-${qualification.id}`}
                               name={`year-${qualification.id}`}
@@ -789,7 +790,7 @@ function CreateTeacher({ handleClose }) {
                             />
                           </div>
                           <div className="d-flex flex-column gap-1 w-100">
-                            <span className="fw-semibold">Qualification</span>
+                            <span className="fw-semibold"><T>Qualification</T></span>
                             {isQualificationLoading ? (
                               <RectangleSkeleton width="100%" height="5dvh" />
                             ) : (
@@ -813,7 +814,7 @@ function CreateTeacher({ handleClose }) {
                                 }
                                 error={errors.qualifications[qualification.id]}
                                 errorMessage="Qualification Required"
-                                placeholder="Select Qualification"
+                                placeholder={tr("Select Qualification")}
                                 value={
                                   qualification.qualification_id?.id ||
                                   qualification.qualification_id
@@ -849,7 +850,7 @@ function CreateTeacher({ handleClose }) {
                     >
                       <div className="d-flex flex-row align-items-center gap-2">
                         <Plus size={16} />
-                        <span>Add Qualification</span>
+                        <span><T>Add Qualification</T></span>
                       </div>
                     </motion.button>
                   </div>
@@ -864,9 +865,9 @@ function CreateTeacher({ handleClose }) {
           <HorizontalDashedLine dashed={false} color="#ccc" thickness={0.5} />
           <div className="d-flex flex-row align-items-center justify-content-between p-2">
             <Button variant="ghost" onClick={() => handleClose()} disabled={isPending}>
-              Cancel
+              <T>Cancel</T>
             </Button>
-            <Button onClick={handleCreateTeacher} loading={isPending}>Create Teacher</Button>
+            <Button onClick={handleCreateTeacher} loading={isPending}><T>Create Teacher</T></Button>
           </div>
         </div>
       </div>

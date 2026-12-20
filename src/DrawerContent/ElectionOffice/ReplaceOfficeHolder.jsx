@@ -9,6 +9,7 @@ import { useReplaceOfficeHolder } from "../../hooks/electionOffice/useReplaceOff
 import { useFormError } from "../../hooks/form/useFormError";
 import { formatElectionDate } from "../../utils/election/electionDisplay";
 import Button from "../../components/Buttons/Button";
+import T, { tr } from "../../i18n/T";
 /**
  * End a holder's tenure today and hand the remaining academic years to a replacement.
  * drawerData: { holder } (an office holder from the office endpoints)
@@ -64,11 +65,11 @@ export default function ReplaceOfficeHolder({ handleClose, drawerData }) {
           </span>
         </div>
         <div className="d-flex justify-content-center text-iron-400"><ArrowDown size={18} /></div>
-        <PersonPicker ref={pickerRef} label="Replacement" value={replacement} onChange={setReplacement} error={pickerError} onError={setPickerError} />
+        <PersonPicker ref={pickerRef} label={tr("Replacement")} value={replacement} onChange={setReplacement} error={pickerError} onError={setPickerError} />
         <div className="d-flex flex-column gap-1 font-size-xs text-iron-600">
-          <span className="fw-semibold">Remaining tenure</span>
+          <span className="fw-semibold"><T>Remaining tenure</T></span>
           {remaining.length === 0 ? (
-            <span className="text-red-600">No academic years remain in this tenure.</span>
+            <span className="text-red-600"><T>No academic years remain in this tenure.</T></span>
           ) : (
             remaining.map((year) => (
               <span key={year.term_year_number}>
@@ -78,25 +79,25 @@ export default function ReplaceOfficeHolder({ handleClose, drawerData }) {
           )}
         </div>
         <div className="d-flex flex-column gap-1">
-          <label className="font-size-sm fw-medium">Reason for replacement</label>
+          <label className="font-size-sm fw-medium"><T>Reason for replacement</T></label>
           <TextAreaInput value={reason} onChange={setReason} onValidationChange={() => {}} rows={3} placeholder="e.g. Graduated early, resigned, transferred" />
         </div>
         <div className="d-flex flex-column gap-1">
-          <label className="font-size-sm fw-medium">Notes for the replacement</label>
-          <TextAreaInput value={remarks} onChange={setRemarks} onValidationChange={() => {}} optional rows={2} placeholder="Optional" />
+          <label className="font-size-sm fw-medium"><T>Notes for the replacement</T></label>
+          <TextAreaInput value={remarks} onChange={setRemarks} onValidationChange={() => {}} optional rows={2} placeholder={tr("Optional")} />
         </div>
       </div>
       <div className="drawer-footer font-size-sm">
         <div className="d-flex flex-column w-100">
           <HorizontalDashedLine dashed={false} color="#ccc" thickness={0.5} />
           <div className="d-flex flex-row align-items-center justify-content-between p-2">
-            <Button variant="ghost" onClick={() => handleClose?.()}>Cancel</Button>
+            <Button variant="ghost" onClick={() => handleClose?.()}><T>Cancel</T></Button>
             <Button
               onClick={handleSubmit}
               disabled={remaining.length === 0}
               loading={isPending}
             >
-              Replace Holder
+              <T>Replace Holder</T>
             </Button>
           </div>
         </div>

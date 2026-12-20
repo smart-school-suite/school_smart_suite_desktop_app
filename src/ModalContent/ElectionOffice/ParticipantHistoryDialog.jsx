@@ -9,6 +9,7 @@ import {
 } from "../../utils/election/electionDisplay";
 
 import { CloseButton } from "../../components/Buttons/Button";
+import T, { tr } from "../../i18n/T";
 function Section({ title, empty, children, count }) {
   return (
     <div className="d-flex flex-column gap-2">
@@ -39,7 +40,7 @@ export default function ParticipantHistoryDialog({ rowData, handleClose }) {
   return (
     <div className="w-100 d-flex flex-column">
       <div className="border-bottom rounded-top-4 px-3 py-2 d-flex flex-row align-items-center justify-content-between bg-iron-50">
-        <span className="font-size-sm fw-semibold">Election history</span>
+        <span className="font-size-sm fw-semibold"><T>Election history</T></span>
         <CloseButton onClick={() => handleClose?.()} />
       </div>
       <div className="p-3 d-flex flex-column gap-3">
@@ -50,7 +51,7 @@ export default function ParticipantHistoryDialog({ rowData, handleClose }) {
           <EmptyState mascot="error" height="14rem" mascotHeight="6rem" {...serverErrorCopy(error, "Unable to load history", "Something went wrong while loading this person's election history.")} />
         ) : (
           <>
-            <Section title="Offices held" count={history?.offices?.length ?? 0} empty="Has not held an office yet.">
+            <Section title={tr("Offices held")} count={history?.offices?.length ?? 0} empty="Has not held an office yet.">
               {history?.offices?.map((office) => (
                 <Row
                   key={office.id}
@@ -60,12 +61,12 @@ export default function ParticipantHistoryDialog({ rowData, handleClose }) {
                 />
               ))}
             </Section>
-            <Section title="Candidacies" count={history?.candidacies?.length ?? 0} empty="Has not stood as a candidate.">
+            <Section title={tr("Candidacies")} count={history?.candidacies?.length ?? 0} empty="Has not stood as a candidate.">
               {history?.candidacies?.map((candidacy) => (
                 <Row key={candidacy.id} title={candidacy.position?.name} subtitle={candidacy.election?.title} pill={<Badge status={candidacy.status} context={BADGE_CONTEXT.ELECTION_CANDIDATE} />} />
               ))}
             </Section>
-            <Section title="Applications" count={history?.applications?.length ?? 0} empty="Has not applied for a position.">
+            <Section title={tr("Applications")} count={history?.applications?.length ?? 0} empty="Has not applied for a position.">
               {history?.applications?.map((application) => (
                 <Row key={application.id} title={application.position?.name} subtitle={application.election?.title} pill={<Badge status={application.application_status} context={BADGE_CONTEXT.ELECTION_APPLICATION} />} />
               ))}

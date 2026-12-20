@@ -11,10 +11,23 @@ import { ModuleRegistry } from "@ag-grid-community/core";
 import { AgGridReact } from "@ag-grid-community/react";
 import { themeQuartz } from "@ag-grid-community/theming";
 import { useSelector } from "react-redux";
+import { tr } from "../../i18n/T";
+import { AG_GRID_LOCALE } from "../../i18n/agGridLocale";
 
 const Table = forwardRef((props, ref) => {
   const darkMode = useSelector((state) => state.theme.darkMode);
   const gridRef = useRef();
+  const language = useSelector((state) => state.language?.language ?? "en");
+
+  const translatedColDefs = useMemo(() => {
+    const translate = (defs) =>
+      defs?.map((def) => ({
+        ...def,
+        ...(typeof def.headerName === "string" && { headerName: tr(def.headerName, { lng: language }) }),
+        ...(def.children && { children: translate(def.children) }),
+      }));
+    return language === "en" ? props.colDefs : translate(props.colDefs);
+  }, [props.colDefs, language]);
 
   // Rows are selectable with checkboxes unless selectable={false} (read-only previews).
   const rowSelection = useMemo(
@@ -225,7 +238,8 @@ const Table = forwardRef((props, ref) => {
       <AgGridReact
         rowHeight={props.rowHeight}
         rowData={props.rowData}
-        columnDefs={props.colDefs}
+        columnDefs={translatedColDefs}
+        localeText={AG_GRID_LOCALE[language]}
         pagination={true}
         paginationPageSize={50}
         paginationPageSizeSelector={[50, 25, 75]}

@@ -6,15 +6,16 @@ import {
   WizardFooter,
   WizardStep,
 } from "../../../../../components/SemesterTimetable/ConstraintWizard/WizardPrimitives";
+import { tr } from "../../../../../i18n/T";
 
 function IntroductionStep({ nextStep }) {
   return (
     <WizardStep
-      title="How long is a teaching period?"
-      description="Period duration sets the length of every teaching slot. The timetable generator uses it to divide each school day into periods."
+      title={tr("How long is a teaching period?")}
+      description={tr("Period duration sets the length of every teaching slot. The timetable generator uses it to divide each school day into periods.")}
       footer={<WizardFooter onNext={nextStep} nextLabel="Get started" />}
     >
-      <Section label="Why it matters">
+      <Section label={tr("Why it matters")}>
         <Panel>
           <PointList
             items={[
@@ -35,7 +36,7 @@ function IntroductionStep({ nextStep }) {
         </Panel>
       </Section>
 
-      <Section label="What you will set up">
+      <Section label={tr("What you will set up")}>
         <Outline
           items={[
             {

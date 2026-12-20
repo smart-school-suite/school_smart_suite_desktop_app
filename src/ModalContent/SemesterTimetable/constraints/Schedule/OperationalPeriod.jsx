@@ -14,6 +14,7 @@ import {
 } from "../../../../Slices/SemesterTimetable/semesterTimetableSlice";
 import { useDispatch, useSelector } from "react-redux";
 import { timeRangeSchema } from "../../../../utils/validation";
+import T from "../../../../i18n/T";
 function OperationalPeriod({ handleClose }) {
   const daysOfWeekRef = useRef();
   const operationalPeriodState = useSelector(
@@ -24,7 +25,7 @@ function OperationalPeriod({ handleClose }) {
     <>
       <div className="d-flex flex-column gap-3 ">
         <div className="d-flex flex-row align-items-center justify-content-between w-100 px-2">
-          <span className="m-0">Operational Period</span>
+          <span className="m-0"><T>Operational Period</T></span>
           <span
             className="m-0"
             onClick={() => {
@@ -70,7 +71,7 @@ function OperationalPeriod({ handleClose }) {
           </div>
           <div>
             <label htmlFor="operationalDays" className="font-size-sm">
-              Operational Days
+              <T>Operational Days</T>
             </label>
             <MultiSelectDropdown
               data={daysOfWeek || []}
@@ -97,7 +98,7 @@ function OperationalPeriod({ handleClose }) {
           </div>
           <div>
             <label htmlFor="operationalDaysException" className="font-size-sm">
-              Operational Days Exception (optional)
+              <T>Operational Days Exception (optional)</T>
             </label>
             {operationalPeriodState?.operational_days?.map((day, index) => (
               <Fragment key={index}>

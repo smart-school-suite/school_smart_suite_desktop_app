@@ -5,6 +5,7 @@ import { NotFoundError } from "../../components/errors/Error";
 import { useGetResitResultPublishDetails } from "../../hooks/resitResult/useGetResitResultPublishDetails";
 import { formatDate } from "../../utils/functions";
 import Button from "../../components/Buttons/Button";
+import T, { tr } from "../../i18n/T";
 const when = (value, fallback = "-") => (value ? formatDate(value) : fallback);
 
 function detailRows(details) {
@@ -16,7 +17,7 @@ function detailRows(details) {
     { label: "Academic Year", value: details.school_year ?? "-" },
     { label: "Publication Status", value: <Badge status={details.publication_status} context={BADGE_CONTEXT.RESULT_PUBLICATION} /> },
     {
-      label: details.publication_status === "scheduled" ? "Will Be Published On" : "Published On",
+      label: details.publication_status === "scheduled" ? tr("Will Be Published On") : tr("Published On"),
       value: when(details.published_at, "Not published yet"),
     },
     { label: "Published By", value: published ? details.published_by ?? "-" : "Not published yet" },
@@ -68,7 +69,7 @@ function ResitPublicationDetails({ drawerData, handleClose }) {
                 <HorizontalDashedLine dashed={false} color="#ccc" thickness={0.5} />
                 <div className="d-flex flex-row align-items-center justify-content-between py-3 px-2">
                   <Button variant="ghost" onClick={() => handleClose?.()}>
-                    Close
+                    <T>Close</T>
                   </Button>
                 </div>
               </div>

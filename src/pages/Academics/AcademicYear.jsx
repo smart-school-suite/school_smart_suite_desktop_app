@@ -24,6 +24,7 @@ import DrawerTrigger from "../../components/drawer/DrawerTrigger";
 import { useGetSchoolAcademicYears } from "../../hooks/academicYear/useGetSchoolAcademicYears";
 import { AcademicYearIcon } from "../../icons/Icons";
 import { academicYearColDefs } from "../../utils/table/colDefs/academicYear/academicYearColDefs";
+import T, { tr } from "../../i18n/T";
 function AcademicYear() {
   const {
     data: schoolAcademicYears,
@@ -76,24 +77,24 @@ function AcademicYear() {
                 <AcademicYearIcon />
               </div>
               <span className="fw-semibold font-size-sm">
-                Manage Academic Year
+                <T>Manage Academic Year</T>
               </span>
             </div>
             <div className="d-flex flex-row align-items-center gap-2">
               <JobPopOver />
               <ModalButton>
                 <Button variant="secondary" iconRight={ArrowDown}>
-                  Import
+                  <T>Import</T>
                 </Button>
               </ModalButton>
               <DrawerTrigger
-                title="Create Academic Year"
+                title={tr("Create Academic Year")}
                 placement="right"
                 drawerChildren={CreateAcademicYear}
                 size={DRAWER_SIZE.MD}
               >
                 <Button className="text-capitalize">
-                  <span>Create Academic Year</span>
+                  <span><T>Create Academic Year</T></span>
                 </Button>
               </DrawerTrigger>
             </div>

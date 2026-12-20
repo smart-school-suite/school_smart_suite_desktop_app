@@ -9,6 +9,7 @@ import { useFormError } from "../../hooks/form/useFormError";
 import { serverErrorCopy } from "../../utils/election/electionDisplay";
 import PositionForm, { positionFromRole, positionToPayload } from "./PositionForm";
 import Button from "../../components/Buttons/Button";
+import T from "../../i18n/T";
 function UpdateElectionRole({ drawerData, handleClose }) {
   const electionRoleId = drawerData?.id;
   const { data, isLoading, error } = useGetElectionRoleDetails(electionRoleId);
@@ -61,8 +62,8 @@ function UpdateElectionRole({ drawerData, handleClose }) {
         <div className="d-flex flex-column w-100">
           <HorizontalDashedLine dashed={false} color="#ccc" thickness={0.5} />
           <div className="d-flex flex-row align-items-center justify-content-between p-2">
-            <Button variant="ghost" onClick={() => handleClose?.()}>Cancel</Button>
-            <Button onClick={handleSubmit} loading={isPending}>Save Changes</Button>
+            <Button variant="ghost" onClick={() => handleClose?.()}><T>Cancel</T></Button>
+            <Button onClick={handleSubmit} loading={isPending}><T>Save Changes</T></Button>
           </div>
         </div>
       </div>

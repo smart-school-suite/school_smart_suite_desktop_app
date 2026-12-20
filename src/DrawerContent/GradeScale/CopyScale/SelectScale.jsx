@@ -13,6 +13,7 @@ import {
   resetCopyScaleState,
 } from "../../../Slices/academics/gradeScaleSlice";
 import Button, { CloseButton } from "../../../components/Buttons/Button";
+import T, { tr } from "../../../i18n/T";
 function SelectScale({
   handleClose,
   nextStep,
@@ -38,9 +39,9 @@ function SelectScale({
   return (
     <>
       <div className="d-flex flex-row align-items-center justify-content-between border-bottom p-2 font-size-sm">
-        <span className="fw-medium">Copy Grade Scale</span>
+        <span className="fw-medium"><T>Copy Grade Scale</T></span>
         <CloseButton
-          aria-label="Close drawer"
+          aria-label={tr("Close drawer")}
           onClick={() => {
             dispatch(resetCopyScaleState());
             handleClose();
@@ -115,11 +116,11 @@ function SelectScale({
             </div>
           </div>
           <div className="d-flex flex-column gap-1">
-            <span className="fw-medium">Search Scale</span>
+            <span className="fw-medium"><T>Search Scale</T></span>
             <SearchInput placeholder={"Search Scale"} />
           </div>
           <div className="d-flex flex-column gap-2">
-            <span className="fw-medium">Available Scales</span>
+            <span className="fw-medium"><T>Available Scales</T></span>
             {isLoading ? (
               <div className="d-flex flex-column gap-2 px-2">
                 {[...Array(8)].map((_, index) => (
@@ -171,7 +172,7 @@ function SelectScale({
                                 <Scale size={16} />
                               </div>
                               <div className="d-flex flex-column">
-                                <small className="text-muted">Category</small>
+                                <small className="text-muted"><T>Category</T></small>
                                 <div className="d-flex flex-row align-items-center gap-1 font-size-sm">
                                   <span className="fw-semibold ">
                                     {category.grade_title}
@@ -253,7 +254,7 @@ function SelectScale({
                   nextStep();
                 }}
               >
-                Review Scale
+                <T>Review Scale</T>
               </Button>
             )}
           </div>

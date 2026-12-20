@@ -20,6 +20,7 @@ import {
   toMinutes,
 } from "../../../../../utils/semesterTimetable/timeUtils";
 import PeriodOptions from "./PeriodOptions";
+import T, { tr } from "../../../../../i18n/T";
 
 function DefaultDurationStep({ nextStep, previousStep }) {
   const dispatch = useDispatch();
@@ -46,8 +47,8 @@ function DefaultDurationStep({ nextStep, previousStep }) {
 
   return (
     <WizardStep
-      title="Default period duration"
-      description="Choose the length used for every teaching period unless a day is configured differently."
+      title={tr("Default period duration")}
+      description={tr("Choose the length used for every teaching period unless a day is configured differently.")}
       footer={
         <WizardFooter
           onBack={previousStep}
@@ -57,7 +58,7 @@ function DefaultDurationStep({ nextStep, previousStep }) {
         />
       }
     >
-      <Section label="Period length">
+      <Section label={tr("Period length")}>
         <PeriodOptions
           value={pD}
           onSelect={(minutes) =>
@@ -68,7 +69,7 @@ function DefaultDurationStep({ nextStep, previousStep }) {
 
       {pD && (
         <Section
-          label="Daily impact"
+          label={tr("Daily impact")}
           hint="Estimated from your operating hours and breaks, if any."
         >
           <Stats
@@ -93,7 +94,7 @@ function DefaultDurationStep({ nextStep, previousStep }) {
       {pD && dailyWindow === null && (
         <Section>
           <Note>
-            Set up the operational period to see how many periods fit in a day.
+            <T>Set up the operational period to see how many periods fit in a day.</T>
           </Note>
         </Section>
       )}

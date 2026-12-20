@@ -16,6 +16,7 @@ import {
   resolveScheduleDays,
   sortDays,
 } from "../../../../../utils/semesterTimetable/timeUtils";
+import T, { tr } from "../../../../../i18n/T";
 
 function NoBreakDayStep({ nextStep, previousStep }) {
   const dispatch = useDispatch();
@@ -45,11 +46,11 @@ function NoBreakDayStep({ nextStep, previousStep }) {
 
   return (
     <WizardStep
-      title="Days without a break"
-      description="Select the days where classes continue without the default break. Leave everything unselected if every day has a break."
+      title={tr("Days without a break")}
+      description={tr("Select the days where classes continue without the default break. Leave everything unselected if every day has a break.")}
       footer={<WizardFooter onBack={previousStep} onNext={nextStep} />}
     >
-      <Section label="Default break">
+      <Section label={tr("Default break")}>
         <div className="cw-panel cw-panel--subtle">
           <TimeSpan
             start={breakPeriod.start_time.value}
@@ -59,7 +60,7 @@ function NoBreakDayStep({ nextStep, previousStep }) {
       </Section>
 
       <Section
-        label="Skip the break on"
+        label={tr("Skip the break on")}
         hint={
           noBreakDays.length
             ? `${noBreakDays.length} selected · ${sortDays(noBreakDays).map(dayLabel).join(", ")}`
@@ -76,8 +77,8 @@ function NoBreakDayStep({ nextStep, previousStep }) {
 
       <Section>
         <Note>
-          Only choose days where students should study straight through. Days
-          that need a break at a different time are set in the next step.
+          <T>Only choose days where students should study straight through. Days
+          that need a break at a different time are set in the next step.</T>
         </Note>
       </Section>
     </WizardStep>

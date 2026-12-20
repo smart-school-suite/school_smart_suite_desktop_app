@@ -12,6 +12,7 @@ import { isEmptyListError } from "../../utils/teacher/teacherFilters";
 
 
 import Button from "../../components/Buttons/Button";
+import T, { tr } from "../../i18n/T";
 const COUNTS = [
   { key: "total", label: "Students" },
   { key: "promoted", label: "Promoted" },
@@ -86,7 +87,7 @@ function StudentRow({ student }) {
           ))}
         </ul>
       ) : (
-        <span className="font-size-xs text-iron-400">Only the run-wide warnings above apply.</span>
+        <span className="font-size-xs text-iron-400"><T>Only the run-wide warnings above apply.</T></span>
       )}
     </div>
   );
@@ -144,29 +145,29 @@ function LogBody({ log }) {
           mascot="empty"
           height="12rem"
           mascotHeight="6rem"
-          title="Nothing to report"
-          description="Every student was evaluated without any problems."
+          title={tr("Nothing to report")}
+          description={tr("Every student was evaluated without any problems.")}
         />
       )}
 
       {errors.length > 0 && (
-        <Section title={errors.length === 1 ? "Problem" : "Problems"} count={errors.length}>
+        <Section title={errors.length === 1 ? tr("Problem") : tr("Problems")} count={errors.length}>
           {errors.map((issue) => <div key={issue.title} className="border-top"><Issue issue={issue} /></div>)}
         </Section>
       )}
 
       {warnings.length > 0 && (
-        <Section title="Warnings" count={warnings.length}>
+        <Section title={tr("Warnings")} count={warnings.length}>
           {warnings.map((issue) => <div key={`${issue.title}-${issue.message}`} className="border-top"><Issue issue={issue} /></div>)}
         </Section>
       )}
 
       {students.length > 0 && (
-        <Section title="Students not promoted" count={debouncedSearch ? `${visibleStudents.length} of ${students.length}` : students.length}>
+        <Section title={tr("Students not promoted")} count={debouncedSearch ? `${visibleStudents.length} of ${students.length}` : students.length}>
           {students.length >= SEARCH_FROM && (
             <div className="py-2">
               <SearchInput
-                placeholder="Search by name or reason"
+                placeholder={tr("Search by name or reason")}
                 value={search}
                 onChange={(value) => setSearch(value ?? "")}
                 enableShortcut={false}
@@ -178,9 +179,9 @@ function LogBody({ log }) {
               mascot="notFound"
               height="10rem"
               mascotHeight="5rem"
-              title="No matching students"
-              description="No student's name or reason matches your search."
-              actions={<Button variant="secondary" onClick={() => setSearch("")}>Clear search</Button>}
+              title={tr("No matching students")}
+              description={tr("No student's name or reason matches your search.")}
+              actions={<Button variant="secondary" onClick={() => setSearch("")}><T>Clear search</T></Button>}
             />
           ) : (
             visibleStudents.map((student) => (
@@ -212,7 +213,7 @@ function PromotionRunLog({ drawerData, handleClose }) {
             {log?.status && <Badge status={log.status} />}
             {finished && <span>Finished {finished}</span>}
             {["scheduled", "evaluating", "processing"].includes(log.run_status) && (
-              <Badge variant="primary" pulse>Running again</Badge>
+              <Badge variant="primary" pulse><T>Running again</T></Badge>
             )}
           </div>
         )}
@@ -256,7 +257,7 @@ function PromotionRunLog({ drawerData, handleClose }) {
           <HorizontalDashedLine dashed={false} color="#ccc" thickness={0.5} />
           <div className="d-flex flex-row align-items-center p-2">
             <Button variant="ghost" onClick={() => handleClose?.()}>
-              Close
+              <T>Close</T>
             </Button>
           </div>
         </div>

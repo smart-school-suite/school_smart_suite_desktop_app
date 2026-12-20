@@ -23,6 +23,7 @@ import {
   shareOf,
   toCents,
 } from "../../utils/finance/additionalFeePayment";
+import T, { tr } from "../../i18n/T";
 
 /*
  * Same layout and spacing as the single Pay drawer:
@@ -154,7 +155,7 @@ function BulkPayRegistrationFees({ drawerData, handleClose }) {
         />
         <div className="d-flex flex-column gap-3">
           <section className="d-flex flex-column gap-2">
-            <span className={SECTION_HEADING_CLASS}>Paying for</span>
+            <span className={SECTION_HEADING_CLASS}><T>Paying for</T></span>
             <div className="border rounded-3 d-flex flex-column">
               <div className="d-flex flex-row align-items-center justify-content-between gap-2 p-2 border-bottom font-size-sm">
                 <span>
@@ -162,11 +163,11 @@ function BulkPayRegistrationFees({ drawerData, handleClose }) {
                   {studentCount === 1 ? "student" : "students"}
                 </span>
                 <span className="text-iron-500">
-                  Balance <span className="fw-semibold text-body">{money(totalBalance)}</span>
+                  <T>Balance</T> <span className="fw-semibold text-body">{money(totalBalance)}</span>
                 </span>
               </div>
               {fees.length === 0 && (
-                <span className="p-2 font-size-sm text-iron-500">No registration fees selected.</span>
+                <span className="p-2 font-size-sm text-iron-500"><T>No registration fees selected.</T></span>
               )}
               {fees.map((fee, index) => {
                 const isPayable = payable.includes(fee);
@@ -220,12 +221,12 @@ function BulkPayRegistrationFees({ drawerData, handleClose }) {
 
           {payable.length > 0 && (
             <section className="d-flex flex-column gap-2">
-              <span className={SECTION_HEADING_CLASS}>Payment</span>
+              <span className={SECTION_HEADING_CLASS}><T>Payment</T></span>
               <div className="d-flex flex-column gap-1">
                 <span className="font-size-sm">
-                  Quick pay <span className="text-iron-400">(full balances, {money(totalBalance)})</span>
+                  <T>Quick pay</T> <span className="text-iron-400">(full balances, {money(totalBalance)})</span>
                 </span>
-                <div className="d-flex flex-row flex-wrap gap-1" role="group" aria-label="Quick pay">
+                <div className="d-flex flex-row flex-wrap gap-1" role="group" aria-label={tr("Quick pay")}>
                   {quickPay.map((method) => {
                     const active =
                       matchesAmounts(shareAmounts(1)) && paymentMethod?.value === method.value;
@@ -251,7 +252,7 @@ function BulkPayRegistrationFees({ drawerData, handleClose }) {
                   Amount for every fee{" "}
                   <span className="text-iron-400">(each from its own balance)</span>
                 </span>
-                <div className="d-flex flex-row flex-wrap gap-1" role="group" aria-label="Suggested amounts">
+                <div className="d-flex flex-row flex-wrap gap-1" role="group" aria-label={tr("Suggested amounts")}>
                   {SHARES.map(({ key, label, fraction }) => {
                     const target = shareAmounts(fraction);
                     const total = Object.values(target).reduce((sum, v) => sum + (Number(v) || 0), 0);
@@ -273,7 +274,7 @@ function BulkPayRegistrationFees({ drawerData, handleClose }) {
               </div>
               <div className="d-flex flex-column gap-1">
                 <label htmlFor="paymentMethod" className="font-size-sm">
-                  Payment Method
+                  <T>Payment Method</T>
                 </label>
                 <CustomDropdown
                   data={paymentMethods}
@@ -288,7 +289,7 @@ function BulkPayRegistrationFees({ drawerData, handleClose }) {
                   error={methodError}
                   errorMessage="Payment Method Required"
                   className="h-auto"
-                  placeholder="Select Payment Method"
+                  placeholder={tr("Select Payment Method")}
                   ref={methodRef}
                   value={paymentMethod}
                 />
@@ -309,7 +310,7 @@ function BulkPayRegistrationFees({ drawerData, handleClose }) {
           <HorizontalDashedLine dashed={false} color="#ccc" thickness={0.5} />
           <div className="d-flex flex-row align-items-center justify-content-between p-2">
             <Button variant="ghost" onClick={() => handleClose()}>
-              Cancel
+              <T>Cancel</T>
             </Button>
             <Button
               onClick={() => handleSubmit()}

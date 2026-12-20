@@ -2,6 +2,7 @@ import { CircleCheck } from "lucide-react";
 import { useBulkActivateStudent } from "../../hooks/student/useBulkActivateStudent";
 import { ACTIVATE_OUTCOMES } from "./ActivateStudent";
 import StudentActionDialog, { plural, studentsFrom } from "./StudentActionDialog";
+import { tr } from "../../i18n/T";
 
 function BulkActivateStudent({ handleClose, resetAll, rowData, bulkData }) {
   const students = studentsFrom(rowData, bulkData);
@@ -9,9 +10,9 @@ function BulkActivateStudent({ handleClose, resetAll, rowData, bulkData }) {
   return (
     <StudentActionDialog
       students={students}
-      title="Activate students"
+      title={tr("Activate students")}
       icon={CircleCheck}
-      description="Activating restores access to each student's account."
+      description={tr("Activating restores access to each student's account.")}
       outcomes={ACTIVATE_OUTCOMES}
       confirmLabel={`Activate ${plural(students.length, "student")}`}
       errorTitle="Failed To Activate Students"

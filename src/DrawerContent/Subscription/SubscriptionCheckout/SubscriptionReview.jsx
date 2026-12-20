@@ -4,6 +4,7 @@ import { useSelector } from "react-redux";
 import HorizontalDashedLine from "../../../components/DashedLine/HorizonetalDashedLine";
 import { formatNumber } from "../../../utils/functions";
 import Button from "../../../components/Buttons/Button";
+import T from "../../../i18n/T";
 function SubscriptionReview({
   handleClose,
   nextStep,
@@ -22,7 +23,7 @@ function SubscriptionReview({
           <span>{currentStep}</span>
           <span>of</span>
           <span>{fullStep}</span>
-          <span>Completed</span>
+          <span><T>Completed</T></span>
         </div>
       </div>
       <div
@@ -31,7 +32,7 @@ function SubscriptionReview({
       >
         <div className="d-flex flex-column gap-4">
           <div className="d-flex flex-column gap-1">
-            <span className="font-size-sm fw-medium">Selected Plan</span>
+            <span className="font-size-sm fw-medium"><T>Selected Plan</T></span>
             <div
               className="card border-none border p-2 shadow-sm"
               style={{ borderRadius: "0.8rem" }}
@@ -49,23 +50,23 @@ function SubscriptionReview({
                       {formatNumber(parseFloat(plan?.price))}
                     </span>
                     <span>/</span>
-                    <span className="text-iron-400">XAF</span>
+                    <span className="text-iron-400"><T>XAF</T></span>
                   </div>
                 </div>
                 <div className="d-flex flex-row align-items-center justify-content-between">
                   <span className="font-size-sm text-iron-500">
-                    Yearly Billing
+                    <T>Yearly Billing</T>
                   </span>
                   <button className="d-flex flex-row align-items-center gap-1 border-none bg-none border-bottom font-size-sm">
                     <ArrowRight size={12} />
-                    <span>Change</span>
+                    <span><T>Change</T></span>
                   </button>
                 </div>
               </div>
             </div>
           </div>
           <div className="d-flex flex-column gap-2">
-            <span className="font-size-sm fw-medium">School</span>
+            <span className="font-size-sm fw-medium"><T>School</T></span>
             <div className="">
               <div className="d-flex flex-row align-items-center gap-2">
                 <div
@@ -88,7 +89,7 @@ function SubscriptionReview({
                     <Dot />
                     <span>{schoolCredentials?.schoolBranchName}</span>
                     <Dot />
-                    <span>Yaounde</span>
+                    <span><T>Yaounde</T></span>
                   </div>
                 </div>
               </div>
@@ -96,7 +97,7 @@ function SubscriptionReview({
           </div>
 
           <div className="d-flex flex-column gap-3">
-            <span className="fw-medium">Included With Your Plan</span>
+            <span className="fw-medium"><T>Included With Your Plan</T></span>
             <div
               className="d-grid gap-3"
               style={{ gridTemplateColumns: "repeat(2, 1fr)" }}
@@ -117,18 +118,18 @@ function SubscriptionReview({
         <div className="d-flex flex-column w-100">
           <HorizontalDashedLine dashed={false} color="#ccc" thickness={0.5} />
           <div className="d-flex flex-column gap-3 px-2 py-4">
-            <span className="fw-medium">Billing Summary</span>
+            <span className="fw-medium"><T>Billing Summary</T></span>
             <div className="d-flex flex-row font-size-sm align-items-center justify-content-between">
-              <span className="text-iron-500">Tax</span>
+              <span className="text-iron-500"><T>Tax</T></span>
               <span>0</span>
             </div>
             <div className="d-flex flex-row font-size-sm align-items-center justify-content-between">
-              <span className="text-iron-500">Additional Fees</span>
+              <span className="text-iron-500"><T>Additional Fees</T></span>
               <span>0</span>
             </div>
             <hr />
             <div className="d-flex flex-row align-items-center font-size-sm  justify-content-between">
-              <span className="text-iron-500">Total</span>
+              <span className="text-iron-500"><T>Total</T></span>
               <div className="d-flex flex-row align-items-baseline gap-1">
                 <span className="font-size-md fw-medium">
                   {formatNumber(parseFloat(plan?.price).toFixed(2))}
@@ -140,10 +141,10 @@ function SubscriptionReview({
           <HorizontalDashedLine dashed={false} color="#ccc" thickness={0.5} />
           <div className="d-flex flex-row align-items-center justify-content-between p-2">
             <Button variant="ghost" onClick={() => handleClose()}>
-              Cancel
+              <T>Cancel</T>
             </Button>
             <Button onClick={() => nextStep()}>
-              Continue To Payment
+              <T>Continue To Payment</T>
             </Button>
           </div>
         </div>

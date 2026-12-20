@@ -1,3 +1,4 @@
+import { tr } from "../../i18n/T";
 import * as Yup from "yup";
 import { sanitizeInput } from "./helpers";
 
@@ -10,8 +11,8 @@ export const textareaSchema = ({
 } = {}) => {
   let schema = Yup.string()
     .transform((value) => sanitizeInput(value?.trim() || "", !allowEmojis))
-    .min(min, messages.min || `Text must be at least ${min} characters long.`)
-    .max(max, messages.max || `Text must not exceed ${max} characters.`)
+    .min(min, messages.min || (() => tr("Text must be at least {{min}} characters long.", { min })))
+    .max(max, messages.max || (() => tr("Text must not exceed {{max}} characters.", { max })))
     // More permissive - allow most Unicode characters
     .matches(
       /^[\p{L}\p{N}\p{P}\p{Z}\p{S}]*$/u,
@@ -41,8 +42,8 @@ export const nameSchema = ({
 } = {}) => {
   let schema = Yup.string()
     .transform((value) => sanitizeInput(value?.trim() || "", true))
-    .min(min, messages.min || `Name must be at least ${min} characters long.`)
-    .max(max, messages.max || `Name must not exceed ${max} characters.`)
+    .min(min, messages.min || (() => tr("Name must be at least {{min}} characters long.", { min })))
+    .max(max, messages.max || (() => tr("Name must not exceed {{max}} characters.", { max })))
     .matches(
       /^[A-Za-zÀ-ÖØ-öø-ÿ' -]+$/u,
       messages.invalid ||
@@ -77,8 +78,8 @@ export const titleSchema = ({
 } = {}) => {
   let schema = Yup.string()
     .transform((value) => sanitizeInput(value?.trim() || "", true))
-    .min(min, messages.min || `Title must be at least ${min} characters long.`)
-    .max(max, messages.max || `Title must not exceed ${max} characters.`)
+    .min(min, messages.min || (() => tr("Title must be at least {{min}} characters long.", { min })))
+    .max(max, messages.max || (() => tr("Title must not exceed {{max}} characters.", { max })))
     .matches(
       /^[A-Za-z0-9À-ÖØ-öø-ÿ' &.,()\-–—:;/!?]+$/u,
       messages.invalid ||

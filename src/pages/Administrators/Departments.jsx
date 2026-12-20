@@ -41,6 +41,7 @@ import {
 import { DEPARTMENT_COLUMNS } from "../../utils/department/departmentColumns";
 import { departmentColDefs } from "../../utils/table/colDefs/department/departmentColDefs";
 import { departmentImportColDefs } from "../../utils/table/colDefs/department/departmentImportColDefs";
+import T, { tr } from "../../i18n/T";
 function Departments() {
   const tableRef = useRef();
   const tableWrapperRef = useRef(null);
@@ -90,7 +91,7 @@ function Departments() {
                 <DepartmentIcon />
               </div>
               <span className="fw-semibold font-size-sm">
-                Manage Department
+                <T>Manage Department</T>
               </span>
             </div>
             <div className="d-flex flex-row align-items-center gap-2">
@@ -113,17 +114,17 @@ function Departments() {
                 }}
               >
                 <Button variant="secondary" iconRight={ArrowUpFromLine}>
-                  Import
+                  <T>Import</T>
                 </Button>
               </ModalButton>
               <DrawerTrigger
-                title="Create Department"
+                title={tr("Create Department")}
                 placement="right"
                 drawerChildren={CreateDepartment}
                 size="lg"
               >
                 <Button className="text-capitalize">
-                  <span>Create Department</span>
+                  <span><T>Create Department</T></span>
                 </Button>
               </DrawerTrigger>
             </div>

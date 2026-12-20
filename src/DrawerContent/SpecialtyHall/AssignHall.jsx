@@ -11,6 +11,7 @@ import { SpecialtyIcon } from "../../icons/Icons";
 import FormErrorBanner from "../../components/errors/FormErrorBanner";
 import { useFormError } from "../../hooks/form/useFormError";
 import Button from "../../components/Buttons/Button";
+import T from "../../i18n/T";
 function AssignHall({ handleClose = () => {}, drawerData }) {
   const specialtyId = drawerData?.id;
 
@@ -155,9 +156,9 @@ function AssignHall({ handleClose = () => {}, drawerData }) {
         />
         <div className="d-flex flex-column gap-3 font-size-sm">
           <div className="d-flex flex-row align-items-center justify-content-between">
-            <span className="text-iron-400 fw-light">Assignable Halls</span>
+            <span className="text-iron-400 fw-light"><T>Assignable Halls</T></span>
             <div className="d-flex align-items-center gap-2">
-              <span className="font-size-sm">Select All</span>
+              <span className="font-size-sm"><T>Select All</T></span>
               <div>
                 <input
                   type="checkbox"
@@ -216,7 +217,7 @@ function AssignHall({ handleClose = () => {}, drawerData }) {
                       }}
                     />
                     <span className="fw-semibold font-size-sm">
-                      No matching halls found
+                      <T>No matching halls found</T>
                     </span>
                     <p className="text-muted font-size-sm mb-2">
                       No halls found matching &quot;{debouncedSearchTerm}&quot;.
@@ -224,7 +225,7 @@ function AssignHall({ handleClose = () => {}, drawerData }) {
                       capacity.
                     </p>
                     <Button variant="link" onClick={() => setSearchTerm("")}>
-                      Clear Search
+                      <T>Clear Search</T>
                     </Button>
                   </div>
                 ) : (
@@ -240,11 +241,11 @@ function AssignHall({ handleClose = () => {}, drawerData }) {
                       }}
                     />
                     <span className="fw-semibold font-size-sm">
-                      No Assignable Halls Available
+                      <T>No Assignable Halls Available</T>
                     </span>
                     <p className="text-muted font-size-sm mb-0">
-                      There are currently no halls available to assign to this
-                      specialty.
+                      <T>There are currently no halls available to assign to this
+                      specialty.</T>
                     </p>
                   </div>
                 )}
@@ -333,14 +334,14 @@ function AssignHall({ handleClose = () => {}, drawerData }) {
           <HorizontalDashedLine dashed={false} color="#ccc" thickness={0.5} />
           <div className="d-flex flex-row align-items-center justify-content-between p-2">
             <Button variant="ghost" onClick={handleClose}>
-              Cancel
+              <T>Cancel</T>
             </Button>
             <Button
               onClick={handleAssign}
               disabled={selectedHallIds.size === 0}
               loading={isPending}
             >
-              Assign Hall To Specialty
+              <T>Assign Hall To Specialty</T>
             </Button>
           </div>
         </div>

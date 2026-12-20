@@ -12,6 +12,7 @@ import { setRequestCourses } from "../../../../Slices/SemesterTimetable/semester
 import { isCourseAssigned } from "../../../../utils/course/courseFilters";
 import { requestEntryOf } from "../../../../utils/semesterTimetable/requestedSlots";
 import { isEmptyListError } from "../../../../utils/teacher/teacherFilters";
+import T, { tr } from "../../../../i18n/T";
 
 const MASCOT_HEIGHT = "6rem";
 
@@ -97,8 +98,8 @@ export function RequestCoursesStep({ config, nextStep, previousStep }) {
         mascot="sad"
         height="100%"
         mascotHeight={MASCOT_HEIGHT}
-        title="No courses for this semester"
-        description="Courses appear here once they are added to this specialty and semester."
+        title={tr("No courses for this semester")}
+        description={tr("Courses appear here once they are added to this specialty and semester.")}
       />
     );
   } else if (visible.length === 0) {
@@ -107,11 +108,11 @@ export function RequestCoursesStep({ config, nextStep, previousStep }) {
         mascot="notFound"
         height="100%"
         mascotHeight={MASCOT_HEIGHT}
-        title="No matching courses"
+        title={tr("No matching courses")}
         description={`No course matches "${debouncedSearch}". Try a title, code, type or teacher.`}
         actions={
           <Button variant="secondary" onClick={() => setSearch("")}>
-            Clear search
+            <T>Clear search</T>
           </Button>
         }
       />
@@ -140,7 +141,7 @@ export function RequestCoursesStep({ config, nextStep, previousStep }) {
     >
       <div className="d-flex flex-column gap-3">
         <SearchInput
-          placeholder="Search by title, code, type or teacher"
+          placeholder={tr("Search by title, code, type or teacher")}
           value={search}
           onChange={(value) => setSearch(value ?? "")}
           enableShortcut={false}
@@ -157,7 +158,7 @@ export function RequestCoursesStep({ config, nextStep, previousStep }) {
               onClick={toggleAllVisible}
               disabled={pickableIds.length === 0}
             >
-              {allVisibleSelected ? "Deselect all" : "Select all"}
+              {allVisibleSelected ? tr("Deselect all") : tr("Select all")}
             </button>
           </div>
         )}

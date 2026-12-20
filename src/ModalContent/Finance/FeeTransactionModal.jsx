@@ -5,6 +5,7 @@ import ProfileAvatar, { getInitials } from "../../components/Profile/ProfileAvat
 import { useFormError } from "../../hooks/form/useFormError";
 import { assetUrl } from "../../utils/assets";
 import { formatMoney } from "../../utils/finance/additionalFeePayment";
+import T, { tr } from "../../i18n/T";
 
 /**
  * One layout for the reverse and delete modals of fee transactions (resit
@@ -52,20 +53,20 @@ function TransactionRow({ transaction, money, bordered, describe }) {
 
 const COPY = {
   reverse: {
-    title: (single) => (single ? "Reverse Payment" : "Reverse Payments"),
-    confirm: (single) => (single ? "Reverse Payment" : "Reverse Payments"),
+    title: (single) => (single ? tr("Reverse Payment") : tr("Reverse Payments")),
+    confirm: (single) => (single ? tr("Reverse Payment") : tr("Reverse Payments")),
     error: "Failed To Reverse Payment",
     consequences: (single, fee) => [
       single
         ? `The amount is taken off the ${fee}, which goes back to unpaid or partially paid.`
         : `The amounts are taken off their ${fee}s, which go back to unpaid or partially paid.`,
-      `${single ? "The student is" : "Each student is"} notified that the payment was reversed.`,
+      `${single ? tr("The student is") : tr("Each student is")} notified that the payment was reversed.`,
       "The transaction is removed and can't be restored. To take the money again, record a new payment.",
     ],
   },
   delete: {
-    title: (single) => (single ? "Delete Transaction" : "Delete Transactions"),
-    confirm: (single) => (single ? "Delete Transaction" : "Delete Transactions"),
+    title: (single) => (single ? tr("Delete Transaction") : tr("Delete Transactions")),
+    confirm: (single) => (single ? tr("Delete Transaction") : tr("Delete Transactions")),
     error: "Failed To Delete Transaction",
     consequences: (single, fee) => [
       single
@@ -129,12 +130,12 @@ export default function FeeTransactionModal({
                 {list.length} payments · {studentCount} {studentCount === 1 ? "student" : "students"}
               </span>
               <span className="text-iron-500">
-                Total <span className="fw-semibold text-body">{money(total)}</span>
+                <T>Total</T> <span className="fw-semibold text-body">{money(total)}</span>
               </span>
             </div>
           )}
           {list.length === 0 && (
-            <span className="p-2 font-size-sm text-iron-500">No transactions selected.</span>
+            <span className="p-2 font-size-sm text-iron-500"><T>No transactions selected.</T></span>
           )}
           {shown.map((transaction, index) => (
             <TransactionRow
@@ -151,7 +152,7 @@ export default function FeeTransactionModal({
             </span>
           )}
         </div>
-        <span className="font-size-sm fw-semibold">What happens</span>
+        <span className="font-size-sm fw-semibold"><T>What happens</T></span>
         <ul className="d-flex flex-column gap-1 font-size-sm m-0 ps-3">
           {copy.consequences(single, feeNoun).map((line) => (
             <li key={line}>{line}</li>
@@ -160,7 +161,7 @@ export default function FeeTransactionModal({
       </div>
       <div className="border-top p-2 d-flex flex-row align-items-center gap-2">
         <Button variant="secondary" className="w-50" onClick={handleClose}>
-          Cancel
+          <T>Cancel</T>
         </Button>
         <Button
           danger

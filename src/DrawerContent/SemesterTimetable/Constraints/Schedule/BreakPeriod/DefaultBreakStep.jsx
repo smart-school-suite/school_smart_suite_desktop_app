@@ -20,6 +20,7 @@ import {
   minutesBetween,
   toMinutes,
 } from "../../../../../utils/semesterTimetable/timeUtils";
+import T, { tr } from "../../../../../i18n/T";
 
 function DefaultBreakStep({ nextStep, previousStep }) {
   const dispatch = useDispatch();
@@ -43,8 +44,8 @@ function DefaultBreakStep({ nextStep, previousStep }) {
 
   return (
     <WizardStep
-      title="Default break"
-      description="Set the break that applies to every operating day unless a day is configured differently."
+      title={tr("Default break")}
+      description={tr("Set the break that applies to every operating day unless a day is configured differently.")}
       footer={
         <WizardFooter
           onBack={previousStep}
@@ -54,7 +55,7 @@ function DefaultBreakStep({ nextStep, previousStep }) {
         />
       }
     >
-      <Section label="Break time">
+      <Section label={tr("Break time")}>
         <TimeField>
           <TimeRangeInput
             startValue={start ?? ""}
@@ -86,7 +87,7 @@ function DefaultBreakStep({ nextStep, previousStep }) {
         </TimeField>
       </Section>
 
-      <Section label="Break summary">
+      <Section label={tr("Break summary")}>
         <Stats
           items={[
             { label: "Starts", value: formatTime(start) },
@@ -109,8 +110,8 @@ function DefaultBreakStep({ nextStep, previousStep }) {
           </Note>
         ) : (
           <Note>
-            Next you will see how this break applies across the week and decide
-            whether any day needs to be different.
+            <T>Next you will see how this break applies across the week and decide
+            whether any day needs to be different.</T>
           </Note>
         )}
       </Section>

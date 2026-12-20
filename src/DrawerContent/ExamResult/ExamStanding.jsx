@@ -6,6 +6,7 @@ import SearchInput from "../../components/FormComponents/InputComponents/SearchI
 import RectangleSkeleton from "../../components/SkeletonPageLoader/RectangularSkeleton";
 import { useGetExamStanding } from "../../hooks/examResult/useGetExamStanding";
 import Button from "../../components/Buttons/Button";
+import T from "../../i18n/T";
 const GRID_COLUMNS = "2.5fr 1fr 1fr 1fr 1fr";
 
 function ExamStanding({ drawerData, handleClose }) {
@@ -81,11 +82,11 @@ function ExamStanding({ drawerData, handleClose }) {
           className="w-100 d-grid align-items-center py-2 px-2 text-iron-500 border rounded-2 bg-iron-100"
           style={{ gridTemplateColumns: GRID_COLUMNS, gap: "0.5rem" }}
         >
-          <span className="fw-medium">Student</span>
-          <span className="fw-medium text-center">Position</span>
-          <span className="fw-medium text-center">GPA</span>
-          <span className="fw-medium text-center">Average Score</span>
-          <span className="fw-medium text-center">Total Credit</span>
+          <span className="fw-medium"><T>Student</T></span>
+          <span className="fw-medium text-center"><T>Position</T></span>
+          <span className="fw-medium text-center"><T>GPA</T></span>
+          <span className="fw-medium text-center"><T>Average Score</T></span>
+          <span className="fw-medium text-center"><T>Total Credit</T></span>
         </div>
       </div>
 
@@ -203,7 +204,7 @@ function ExamStanding({ drawerData, handleClose }) {
                     }}
                   />
                   <span className="fw-semibold font-size-sm">
-                    No matching candidates found
+                    <T>No matching candidates found</T>
                   </span>
                   <p className="text-muted font-size-sm mb-2">
                     No candidates found matching &quot;{debouncedSearchTerm}
@@ -217,7 +218,7 @@ function ExamStanding({ drawerData, handleClose }) {
                       setDebouncedSearchTerm("");
                     }}
                   >
-                    Clear Search
+                    <T>Clear Search</T>
                   </Button>
                 </div>
               ) : (
@@ -233,11 +234,11 @@ function ExamStanding({ drawerData, handleClose }) {
                     }}
                   />
                   <span className="fw-semibold font-size-sm">
-                    No Exam Standings Available
+                    <T>No Exam Standings Available</T>
                   </span>
                   <p className="text-muted font-size-sm mb-0">
-                    There are currently no student standings available for this
-                    exam.
+                    <T>There are currently no student standings available for this
+                    exam.</T>
                   </p>
                 </div>
               )}
@@ -254,7 +255,7 @@ function ExamStanding({ drawerData, handleClose }) {
               className="border-none bg-none pointer"
               onClick={() => handleClose()}
             >
-              Close
+              <T>Close</T>
             </button>
           </div>
         </div>

@@ -7,6 +7,7 @@ import { useApproveEligibility } from "../../hooks/graduationRecord/useApproveEl
 import FormErrorBanner from "../../components/errors/FormErrorBanner";
 import { useFormError } from "../../hooks/form/useFormError";
 import Button from "../../components/Buttons/Button";
+import T from "../../i18n/T";
 function ApproveEligibility({ drawerData = {}, handleClose = () => {} }) {
   const { mutate: approveEligibility, isPending = false } =
     useApproveEligibility(handleClose) || {};
@@ -73,7 +74,7 @@ function ApproveEligibility({ drawerData = {}, handleClose = () => {} }) {
           )}
 
           <div className="d-flex flex-column gap-1">
-            <span className="fw-medium">Student</span>
+            <span className="fw-medium"><T>Student</T></span>
             <div className="d-flex flex-row align-items-center gap-2">
               <div
                 style={{
@@ -112,13 +113,13 @@ function ApproveEligibility({ drawerData = {}, handleClose = () => {} }) {
           <HorizontalDashedLine dashed={false} color="#ccc" thickness={0.3} />
 
           <div className="d-flex flex-column gap-1">
-            <span className="fw-medium">Eligibility Decision</span>
+            <span className="fw-medium"><T>Eligibility Decision</T></span>
             <div className="card border-none border p-2 rounded-3">
               <div className="d-flex flex-column gap-4">
                 <div className="d-flex flex-row align-items-center justify-content-between">
                   <div className="d-flex flex-column gap-1">
                     <span className="text-iron-500 fw-light">
-                      Academic Status
+                      <T>Academic Status</T>
                     </span>
                     <div className="d-flex flex-column">
                       <span className="fw-medium">
@@ -134,7 +135,7 @@ function ApproveEligibility({ drawerData = {}, handleClose = () => {} }) {
                   </div>
                   <ArrowRight size={16} strokeWidth={1.5} />
                   <div className="d-flex flex-column gap-1">
-                    <span className="text-iron-500 fw-light">Graduation Status</span>
+                    <span className="text-iron-500 fw-light"><T>Graduation Status</T></span>
                     <div className="d-flex flex-column align-items-start">
                       <span className="fw-medium">
                         {drawerData?.batch_name || "Graduation Eligible"}
@@ -148,7 +149,7 @@ function ApproveEligibility({ drawerData = {}, handleClose = () => {} }) {
                 <div className="d-flex flex-row align-items-center gap-1 text-iron-500">
                   <Info size={16} strokeWidth={1.5} />
                   <span className="fw-light">
-                    This approval confirms graduation eligibility for the selected student.
+                    <T>This approval confirms graduation eligibility for the selected student.</T>
                   </span>
                 </div>
               </div>
@@ -156,7 +157,7 @@ function ApproveEligibility({ drawerData = {}, handleClose = () => {} }) {
           </div>
 
           <div className="d-flex flex-column gap-1">
-            <span className="fw-medium">Administrative Notes (Optional)</span>
+            <span className="fw-medium"><T>Administrative Notes (Optional)</T></span>
             <TextAreaInput
               onChange={(value) =>
                 handleStateChange("admin_notes", value, setFormData)
@@ -182,9 +183,9 @@ function ApproveEligibility({ drawerData = {}, handleClose = () => {} }) {
           <HorizontalDashedLine dashed={false} color="#ccc" thickness={0.5} />
           <div className="d-flex flex-row align-items-center justify-content-between py-2 px-2">
             <Button variant="ghost" onClick={() => handleClose?.()} disabled={isPending}>
-              Close
+              <T>Close</T>
             </Button>
-            <Button onClick={handleApproveEligibility} loading={isPending}>Approve Eligibility</Button>
+            <Button onClick={handleApproveEligibility} loading={isPending}><T>Approve Eligibility</T></Button>
           </div>
         </div>
       </div>

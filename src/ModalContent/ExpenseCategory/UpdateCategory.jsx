@@ -10,6 +10,7 @@ import {
 import FormErrorBanner from "../../components/errors/FormErrorBanner";
 import { useFormError } from "../../hooks/form/useFormError";
 import Button from "../../components/Buttons/Button";
+import T from "../../i18n/T";
 function UpdateCategory({ handleClose, rowData }) {
   const { id: categoryId, name } = rowData;
   const [formData, setFormData] = useState({
@@ -41,7 +42,7 @@ function UpdateCategory({ handleClose, rowData }) {
     <>
       <div>
        <div className="d-flex flex-row align-items-center justify-content-between mb-3">
-            <span className="m-0">Update Expenses Category</span>
+            <span className="m-0"><T>Update Expenses Category</T></span>
             <span
               className="m-0"
               onClick={() => {
@@ -52,7 +53,7 @@ function UpdateCategory({ handleClose, rowData }) {
             </span>
           </div>
         <div>
-          <label htmlFor="categoryName" className="font-size-sm">Category Name</label>
+          <label htmlFor="categoryName" className="font-size-sm"><T>Category Name</T></label>
           <TextInput 
             onChange={(value) => handleStateChange('name', value, setFormData)}
             onValidationChange={(value) => handleStateChange('name', value, setIsValid)}
@@ -83,7 +84,7 @@ function UpdateCategory({ handleClose, rowData }) {
           }}
           loading={isPending}
         >
-          Update Category
+          <T>Update Category</T>
         </Button>
       </div>
     </>

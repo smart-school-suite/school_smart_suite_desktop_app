@@ -19,6 +19,7 @@ import {
   isValidRange,
   minutesBetween,
 } from "../../../../../utils/semesterTimetable/timeUtils";
+import T, { tr } from "../../../../../i18n/T";
 
 function DefaultHoursStep({ nextStep, previousStep }) {
   const dispatch = useDispatch();
@@ -31,8 +32,8 @@ function DefaultHoursStep({ nextStep, previousStep }) {
 
   return (
     <WizardStep
-      title="Normal operating hours"
-      description="Set the hours your institution is usually open. These hours apply to every operating day unless you add an exception later."
+      title={tr("Normal operating hours")}
+      description={tr("Set the hours your institution is usually open. These hours apply to every operating day unless you add an exception later.")}
       footer={
         <WizardFooter
           onBack={previousStep}
@@ -42,7 +43,7 @@ function DefaultHoursStep({ nextStep, previousStep }) {
         />
       }
     >
-      <Section label="Opening and closing time">
+      <Section label={tr("Opening and closing time")}>
         <TimeField>
           <TimeRangeInput
             startValue={start ?? ""}
@@ -68,7 +69,7 @@ function DefaultHoursStep({ nextStep, previousStep }) {
         </TimeField>
       </Section>
 
-      <Section label="Daily window">
+      <Section label={tr("Daily window")}>
         <Stats
           items={[
             { label: "Opens", value: formatTime(start) },
@@ -83,7 +84,7 @@ function DefaultHoursStep({ nextStep, previousStep }) {
 
       <Section>
         <Note>
-          Use 24-hour time, for example <strong>08:00</strong> and{" "}
+          <T>Use 24-hour time, for example</T> <strong>08:00</strong> and{" "}
           <strong>17:00</strong>. Classes cannot be placed outside this window.
         </Note>
       </Section>

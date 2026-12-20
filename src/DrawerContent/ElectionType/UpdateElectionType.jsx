@@ -17,6 +17,7 @@ import FormErrorBanner from "../../components/errors/FormErrorBanner";
 import { useFormError } from "../../hooks/form/useFormError";
 import { RichTextEditor } from "../../components/FormComponents/RichTextEditor/RichTextEditor";
 import Button from "../../components/Buttons/Button";
+import T from "../../i18n/T";
 function UpdateElectionType({ drawerData, handleClose }) {
   const {
     id: electionTypeId,
@@ -62,7 +63,7 @@ function UpdateElectionType({ drawerData, handleClose }) {
         />
         <div className="d-flex flex-column gap-3">
           <div className="d-flex flex-row align-items-center justify-content-between mb-3">
-            <span>Create Election Type</span>
+            <span><T>Create Election Type</T></span>
             <span
               className="m-0"
               onClick={() => {
@@ -74,7 +75,7 @@ function UpdateElectionType({ drawerData, handleClose }) {
           </div>
           <div>
             <label htmlFor="electiontypetitle" className="font-size-sm">
-              Title
+              <T>Title</T>
             </label>
             <TextInput
               placeholder={electionName}
@@ -99,7 +100,7 @@ function UpdateElectionType({ drawerData, handleClose }) {
           </div>
           <div>
             <label htmlFor="description" className="font-size-sm">
-              Description
+              <T>Description</T>
             </label>
             <RichTextEditor
               placeholder={description}
@@ -129,7 +130,7 @@ function UpdateElectionType({ drawerData, handleClose }) {
           <HorizontalDashedLine dashed={false} color="#ccc" thickness={0.5} />
           <div className="d-flex flex-row align-items-center justify-content-between p-2">
             <Button variant="ghost" onClick={() => handleClose()}>
-              Cancel
+              <T>Cancel</T>
             </Button>
             <Button
               onClick={() => {
@@ -137,7 +138,7 @@ function UpdateElectionType({ drawerData, handleClose }) {
               }}
               loading={isPending}
             >
-              Update Election Type
+              <T>Update Election Type</T>
             </Button>
           </div>
         </div>

@@ -28,6 +28,7 @@ import { ExamIcon } from "../../icons/Icons";
 import DeleteResitExam from "../../ModalContent/ResitExam/DeleteResitExam";
 import { resitExamColDefs } from "../../utils/table/colDefs/resit/resitExamColDefs";
 import { MODAL_SIZE } from "@/constants/ui";
+import T from "../../i18n/T";
 function ResitExam() {
   const { data: resitExams, isLoading, error } = useGetAllResitExams();
   const darkMode = useSelector((state) => state.theme.darkMode);
@@ -105,14 +106,14 @@ function ResitExam() {
                   <ExamIcon />
                 </div>
                 <span className="fw-semibold font-size-sm">
-                  Manage Resit Exams
+                  <T>Manage Resit Exams</T>
                 </span>
               </div>
               <div className="d-flex flex-row align-items-center gap-2">
                 <JobPopOver category={"Exam"} />
                 <ModalButton>
                   <Button variant="secondary" iconRight="tabler:arrow-down">
-                    Import
+                    <T>Import</T>
                   </Button>
                 </ModalButton>
               </div>

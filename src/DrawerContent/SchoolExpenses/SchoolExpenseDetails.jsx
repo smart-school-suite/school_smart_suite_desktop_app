@@ -6,6 +6,7 @@ import RichTextContent from "../../components/TextComponents/RichTextContent";
 import { SECTION_HEADING_CLASS, formatMoney } from "../../utils/finance/additionalFeePayment";
 import { isRichTextEmpty } from "../../utils/richText/richText";
 import { Row, formatDate } from "../Finance/FeeTransactionDetails";
+import T, { tr } from "../../i18n/T";
 
 /*
  * Read-only view of a school expense. It reads the table row (category,
@@ -28,7 +29,7 @@ function SchoolExpenseDetails({ handleClose, drawerData }) {
       <div className="drawer-content ps-2 pt-2">
         <div className="d-flex flex-column gap-3">
           <section className="d-flex flex-column align-items-center gap-1 border rounded-3 p-2 text-center">
-            <span className="font-size-xs text-iron-500">Amount spent</span>
+            <span className="font-size-xs text-iron-500"><T>Amount spent</T></span>
             <span className="fs-4 fw-semibold">{amount}</span>
             <span className="font-size-xs text-iron-500">
               {formatDate(expense.date, "EEEE, dd MMM yyyy")}
@@ -36,7 +37,7 @@ function SchoolExpenseDetails({ handleClose, drawerData }) {
           </section>
 
           <section className="d-flex flex-column gap-2">
-            <span className={SECTION_HEADING_CLASS}>Category</span>
+            <span className={SECTION_HEADING_CLASS}><T>Category</T></span>
             <div className="border rounded-3 d-flex flex-column gap-1 p-2">
               <div className="d-flex flex-row align-items-center justify-content-between gap-2">
                 <span className="font-size-sm fw-semibold text-truncate">
@@ -54,10 +55,10 @@ function SchoolExpenseDetails({ handleClose, drawerData }) {
           </section>
 
           <section className="d-flex flex-column gap-2">
-            <span className={SECTION_HEADING_CLASS}>Description</span>
+            <span className={SECTION_HEADING_CLASS}><T>Description</T></span>
             <div className="border rounded-3 p-2 font-size-sm">
               {isRichTextEmpty(expense.description) ? (
-                <span className="text-iron-500">No description.</span>
+                <span className="text-iron-500"><T>No description.</T></span>
               ) : (
                 <RichTextContent content={expense.description} />
               )}
@@ -65,12 +66,12 @@ function SchoolExpenseDetails({ handleClose, drawerData }) {
           </section>
 
           <section className="d-flex flex-column gap-2">
-            <span className={SECTION_HEADING_CLASS}>Record</span>
+            <span className={SECTION_HEADING_CLASS}><T>Record</T></span>
             <div className="border rounded-3 d-flex flex-column gap-2 p-2">
-              <Row label="Date incurred">{formatDate(expense.date, "dd MMM yyyy")}</Row>
-              <Row label="Recorded">{formatDate(expense.created_at)}</Row>
+              <Row label={tr("Date incurred")}>{formatDate(expense.date, "dd MMM yyyy")}</Row>
+              <Row label={tr("Recorded")}>{formatDate(expense.created_at)}</Row>
               {expense.updated_at && expense.updated_at !== expense.created_at && (
-                <Row label="Last updated">{formatDate(expense.updated_at)}</Row>
+                <Row label={tr("Last updated")}>{formatDate(expense.updated_at)}</Row>
               )}
             </div>
           </section>
@@ -81,7 +82,7 @@ function SchoolExpenseDetails({ handleClose, drawerData }) {
           <HorizontalDashedLine dashed={false} color="#ccc" thickness={0.5} />
           <div className="d-flex flex-row align-items-center justify-content-end p-2">
             <Button variant="ghost" onClick={() => handleClose?.()}>
-              Close
+              <T>Close</T>
             </Button>
           </div>
         </div>

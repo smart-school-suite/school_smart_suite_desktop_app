@@ -8,6 +8,7 @@ import { isEmptyListError } from "../../utils/teacher/teacherFilters";
 
 
 import Button from "../../components/Buttons/Button";
+import T, { tr } from "../../i18n/T";
 const RESULT = {
   failed: { icon: CircleX, className: "text-red-500", label: "Not met" },
   needs_review: { icon: CircleAlert, className: "text-old-lace-600", label: "Needs review" },
@@ -102,7 +103,7 @@ function LogBody({ log, note }) {
       {note && (
         <div className="d-flex flex-column gap-1">
           <span className="font-size-xs fw-semibold text-iron-500 text-uppercase" style={{ letterSpacing: "0.04em" }}>
-            Admin note
+            <T>Admin note</T>
           </span>
           <span className="text-iron-700" style={{ lineHeight: 1.5, whiteSpace: "pre-wrap" }}>{note}</span>
         </div>
@@ -142,8 +143,8 @@ function PromotionRecordLog({ drawerData, handleClose }) {
               mascot={isEmptyListError(error) ? "empty" : "error"}
               height="16rem"
               mascotHeight="6rem"
-              title={apiError?.title ?? (isEmptyListError(error) ? "No log yet" : "The log could not be loaded")}
-              description={apiError?.description ?? (isEmptyListError(error) ? "This student has not been evaluated yet." : "Check your connection and try again.")}
+              title={apiError?.title ?? (isEmptyListError(error) ? tr("No log yet") : tr("The log could not be loaded"))}
+              description={apiError?.description ?? (isEmptyListError(error) ? tr("This student has not been evaluated yet.") : tr("Check your connection and try again."))}
             />
           ) : (
             log && <LogBody log={log} note={drawerData?.admin_note} />
@@ -156,7 +157,7 @@ function PromotionRecordLog({ drawerData, handleClose }) {
           <HorizontalDashedLine dashed={false} color="#ccc" thickness={0.5} />
           <div className="d-flex flex-row align-items-center p-2">
             <Button variant="ghost" onClick={() => handleClose?.()}>
-              Close
+              <T>Close</T>
             </Button>
           </div>
         </div>

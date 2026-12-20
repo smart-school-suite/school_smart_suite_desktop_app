@@ -24,6 +24,7 @@ import FormErrorBanner from "../../components/errors/FormErrorBanner";
 import { useFormError } from "../../hooks/form/useFormError";
 import { RichTextEditor } from "../../components/FormComponents/RichTextEditor/RichTextEditor";
 import Button from "../../components/Buttons/Button";
+import T from "../../i18n/T";
 function UpdateSchoolExpense({ handleClose, drawerData }) {
   const { id: expenseId } = drawerData;
   const currencyState = useSelector((state) => state.auth.user);
@@ -114,7 +115,7 @@ function UpdateSchoolExpense({ handleClose, drawerData }) {
           <div className="d-flex flex-column gap-3">
             <div>
               <label htmlFor="Date" className="font-size-sm">
-                Date
+                <T>Date</T>
               </label>
               <DateInput
                 onChange={(value) =>
@@ -131,7 +132,7 @@ function UpdateSchoolExpense({ handleClose, drawerData }) {
             </div>
             <div>
               <label htmlFor="amount" className="font-size-sm">
-                Amount
+                <T>Amount</T>
               </label>
               <InputGroup
                 onChange={(value) =>
@@ -156,7 +157,7 @@ function UpdateSchoolExpense({ handleClose, drawerData }) {
             </div>
             <div>
               <label htmlFor="category" className="font-size-sm">
-                Expenses Category
+                <T>Expenses Category</T>
               </label>
               <CustomDropdown
                 data={(expenseCategory?.data || []).filter(
@@ -184,7 +185,7 @@ function UpdateSchoolExpense({ handleClose, drawerData }) {
             </div>
             <div>
               <label htmlFor="description" className="font-size-sm">
-                Description
+                <T>Description</T>
               </label>
               <RichTextEditor
                 onChange={(value) =>
@@ -213,9 +214,9 @@ function UpdateSchoolExpense({ handleClose, drawerData }) {
           <HorizontalDashedLine dashed={false} color="#ccc" thickness={0.5} />
           <div className="d-flex flex-row align-items-center justify-content-between p-2">
             <Button variant="ghost" onClick={() => handleClose()}>
-              Cancel
+              <T>Cancel</T>
             </Button>
-            <Button onClick={() => handleSubmit()} loading={isPending}>Update Expense</Button>
+            <Button onClick={() => handleSubmit()} loading={isPending}><T>Update Expense</T></Button>
           </div>
         </div>
       </div>

@@ -6,6 +6,7 @@ import RectangleSkeleton from "../../components/SkeletonPageLoader/RectangularSk
 import { useGetSchoolAdminDetails } from "../../hooks/schoolAdmin/useGetSchoolAdminDetails";
 import { formatDate } from "../../utils/functions";
 import Button from "../../components/Buttons/Button";
+import T from "../../i18n/T";
 function SchoolAdminDetails({ handleClose, drawerData }) {
   const { id: schoolAdminId } = drawerData;
   const {
@@ -90,7 +91,7 @@ function SchoolAdminDetails({ handleClose, drawerData }) {
                       height: "1.4rem",
                     }}
                   >
-                    <span>Subscribed</span>
+                    <span><T>Subscribed</T></span>
                   </span>
                   <span
                     className="rounded-pill d-inline-flex align-items-center gap-1 border-0 fw-normal px-2 pointer-cursor bg-fern-100 text-fern-400"
@@ -99,7 +100,7 @@ function SchoolAdminDetails({ handleClose, drawerData }) {
                       height: "1.4rem",
                     }}
                   >
-                    <span>Active</span>
+                    <span><T>Active</T></span>
                   </span>
                 </div>
               </div>
@@ -107,11 +108,11 @@ function SchoolAdminDetails({ handleClose, drawerData }) {
             <div className="d-flex flex-column pt-2 font-size-sm gap-3">
               <div className="d-flex flex-column gap-3 px-2">
                 <span className="font-size-sm text-iron-400">
-                  Personal Info
+                  <T>Personal Info</T>
                 </span>
                 <div className="d-flex flex-column gap-2">
                   <div className="d-flex flex-column gap-1">
-                    <span className="fw-normal text-iron-500">First Name</span>
+                    <span className="fw-normal text-iron-500"><T>First Name</T></span>
                     <span className="fw-medium">
                       {details?.data?.first_name}
                     </span>
@@ -122,7 +123,7 @@ function SchoolAdminDetails({ handleClose, drawerData }) {
                     thickness={0.2}
                   />
                   <div className="d-flex flex-column gap-1">
-                    <span className="fw-normal text-iron-500">Last Name</span>
+                    <span className="fw-normal text-iron-500"><T>Last Name</T></span>
                     <span className="fw-medium">
                       {details?.data?.last_name}
                     </span>
@@ -133,7 +134,7 @@ function SchoolAdminDetails({ handleClose, drawerData }) {
                     thickness={0.2}
                   />
                   <div className="d-flex flex-column gap-1">
-                    <span className="fw-normal text-iron-500">E-mail</span>
+                    <span className="fw-normal text-iron-500"><T>E-mail</T></span>
                     <span className="fw-medium">{details?.data?.email}</span>
                   </div>
                   <HorizontalDashedLine
@@ -142,7 +143,7 @@ function SchoolAdminDetails({ handleClose, drawerData }) {
                     thickness={0.2}
                   />
                   <div className="d-flex flex-column gap-1">
-                    <span className="fw-normal text-iron-500">Phone</span>
+                    <span className="fw-normal text-iron-500"><T>Phone</T></span>
                     <span className="fw-medium">{details?.data?.phone}</span>
                   </div>
                   <HorizontalDashedLine
@@ -151,7 +152,7 @@ function SchoolAdminDetails({ handleClose, drawerData }) {
                     thickness={0.2}
                   />
                   <div className="d-flex flex-column gap-1">
-                    <span className="fw-normal text-iron-500">Address</span>
+                    <span className="fw-normal text-iron-500"><T>Address</T></span>
                     <span className="fw-medium">{details?.data?.address}</span>
                   </div>
                    <HorizontalDashedLine
@@ -160,19 +161,19 @@ function SchoolAdminDetails({ handleClose, drawerData }) {
                     thickness={0.2}
                   />
                   <div className="d-flex flex-column gap-1">
-                    <span className="fw-normal text-iron-500">Gender</span>
+                    <span className="fw-normal text-iron-500"><T>Gender</T></span>
                     <span className="fw-medium">{details?.data?.gender?.name}</span>
                   </div>
                 </div>
               </div>
               <div className="d-flex flex-column gap-3 px-2">
                 <span className="font-size-sm text-iron-400">
-                  System Info
+                  <T>System Info</T>
                 </span>
                 <div className="d-flex flex-column gap-2">
                   <div className="d-flex flex-column gap-1">
                     <span className="fw-normal text-iron-500">
-                      Updated At
+                      <T>Updated At</T>
                     </span>
                     <span className="fw-semibold">
                       {formatDate(details?.data?.updated_at)}
@@ -185,7 +186,7 @@ function SchoolAdminDetails({ handleClose, drawerData }) {
                   />
                   <div className="d-flex flex-column gap-1">
                     <span className="fw-normal text-iron-500">
-                      Created At
+                      <T>Created At</T>
                     </span>
                     <span className="fw-semibold">
                       {formatDate(details?.data?.created_at)}
@@ -202,7 +203,7 @@ function SchoolAdminDetails({ handleClose, drawerData }) {
           <HorizontalDashedLine dashed={false} color="#ccc" thickness={0.5} />
           <div className="d-flex flex-row align-items-center justify-content-between py-3 px-2">
             <Button variant="ghost" onClick={() => handleClose()}>
-              Close
+              <T>Close</T>
             </Button>
           </div>
         </div>

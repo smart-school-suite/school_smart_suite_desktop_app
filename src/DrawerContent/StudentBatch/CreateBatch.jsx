@@ -13,6 +13,7 @@ import { useFormError } from "../../hooks/form/useFormError";
 import { useCreateStudentBatch } from "../../hooks/studentBatch/useCreateBatch";
 import { allFieldsValid } from "../../utils/functions";
 import Button from "../../components/Buttons/Button";
+import T from "../../i18n/T";
 function CreateBatch({ handleClose }) {
   const batchTitleRef = useRef();
   const batchDescriptionRef = useRef();
@@ -65,7 +66,7 @@ function CreateBatch({ handleClose }) {
         <div className="d-flex flex-column gap-2">
           <div>
             <label htmlFor="batchTitle" className="font-size-sm">
-              Student Batch Title
+              <T>Student Batch Title</T>
             </label>
             <TextInput
               onChange={(value) =>
@@ -91,7 +92,7 @@ function CreateBatch({ handleClose }) {
           </div>
           <div>
             <label htmlFor="batchDescription" className="font-size-sm">
-              Batch Description
+              <T>Batch Description</T>
             </label>
             <RichTextEditor
               onChange={(value) =>
@@ -126,9 +127,9 @@ function CreateBatch({ handleClose }) {
           <HorizontalDashedLine dashed={false} color="#ccc" thickness={0.5} />
           <div className="d-flex flex-row align-items-center justify-content-between p-2">
             <Button variant="ghost" onClick={() => handleClose()}>
-              Cancel
+              <T>Cancel</T>
             </Button>
-            <Button onClick={() => handleSubmit()} loading={isPending}>Create Batch</Button>
+            <Button onClick={() => handleSubmit()} loading={isPending}><T>Create Batch</T></Button>
           </div>
         </div>
       </div>

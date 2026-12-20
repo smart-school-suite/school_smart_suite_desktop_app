@@ -10,6 +10,7 @@ import { useGetElectionRoles } from "../../hooks/electionRole/useGetElectionRole
 import { useAppointOfficeHolder } from "../../hooks/electionOffice/useAppointOfficeHolder";
 import { useFormError } from "../../hooks/form/useFormError";
 import Button from "../../components/Buttons/Button";
+import T, { tr } from "../../i18n/T";
 const termText = (position) => {
   const term = position?.office_term;
   const years = term?.duration_academic_years ?? 1;
@@ -61,14 +62,14 @@ export default function AppointOfficeHolder({ handleClose, drawerData }) {
       <div className="drawer-content px-2 pt-2 pb-4 d-flex flex-column gap-3">
         <FormErrorBanner ref={errorBannerRef} error={formError} onDismiss={clearFormError} />
         <div className="d-flex flex-column gap-1">
-          <label className="font-size-sm fw-medium">Position</label>
+          <label className="font-size-sm fw-medium"><T>Position</T></label>
           <CustomDropdown
             ref={positionRef}
             data={positions}
             isLoading={rolesLoading}
             displayKey={["name"]}
             valueKey={["id"]}
-            placeholder="Select position"
+            placeholder={tr("Select position")}
             value={position}
             onSelect={setPosition}
             error={errors.position}
@@ -80,21 +81,21 @@ export default function AppointOfficeHolder({ handleClose, drawerData }) {
         </div>
         <PersonPicker
           ref={holderRef}
-          label="Office holder"
+          label={tr("Office holder")}
           value={holder}
           onChange={setHolder}
           error={errors.holder}
           onError={(message) => setErrors((prev) => ({ ...prev, holder: message }))}
         />
         <div className="d-flex flex-column gap-1">
-          <label className="font-size-sm fw-medium">Tenure starts in</label>
+          <label className="font-size-sm fw-medium"><T>Tenure starts in</T></label>
           <CustomDropdown
             ref={yearRef}
             data={years?.data ?? []}
             isLoading={yearsLoading}
             displayKey={["name"]}
             valueKey={["id"]}
-            placeholder="Select academic year"
+            placeholder={tr("Select academic year")}
             value={year}
             onSelect={setYear}
             error={errors.year}
@@ -106,21 +107,21 @@ export default function AppointOfficeHolder({ handleClose, drawerData }) {
         <div className="d-flex flex-row gap-2 bg-primary-50 text-primary-800 rounded-3 p-2 font-size-xs" style={{ lineHeight: 1.55 }}>
           <Info size={14} className="flex-shrink-0 mt-1" />
           <span>
-            Tenure dates follow the real school academic years: a student's specialty year, or the latest-ending year for teachers and administrators.
-            Every academic year of the tenure must already exist.
+            <T>Tenure dates follow the real school academic years: a student's specialty year, or the latest-ending year for teachers and administrators.
+            Every academic year of the tenure must already exist.</T>
           </span>
         </div>
         <div className="d-flex flex-column gap-1">
-          <label className="font-size-sm fw-medium">Remarks</label>
-          <TextAreaInput value={remarks} onChange={setRemarks} onValidationChange={() => {}} optional rows={3} placeholder="Why this appointment was made" />
+          <label className="font-size-sm fw-medium"><T>Remarks</T></label>
+          <TextAreaInput value={remarks} onChange={setRemarks} onValidationChange={() => {}} optional rows={3} placeholder={tr("Why this appointment was made")} />
         </div>
       </div>
       <div className="drawer-footer font-size-sm">
         <div className="d-flex flex-column w-100">
           <HorizontalDashedLine dashed={false} color="#ccc" thickness={0.5} />
           <div className="d-flex flex-row align-items-center justify-content-between p-2">
-            <Button variant="ghost" onClick={() => handleClose?.()}>Cancel</Button>
-            <Button onClick={handleSubmit} loading={isPending}>Appoint</Button>
+            <Button variant="ghost" onClick={() => handleClose?.()}><T>Cancel</T></Button>
+            <Button onClick={handleSubmit} loading={isPending}><T>Appoint</T></Button>
           </div>
         </div>
       </div>

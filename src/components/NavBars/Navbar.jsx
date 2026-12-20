@@ -5,6 +5,7 @@ import { useGetSchoolBranchDetails } from "../../hooks/schoolBranch/useGetSchool
 import NotificationBell from "../Notifications/NotificationBell";
 import ProfileAvatar, { getAvatarSources, getInitials } from "../Profile/ProfileAvatar";
 import { HEAD_ACTION, HEAD_ACTION_SIZE, headActionTone } from "./headAction";
+import T, { td } from "../../i18n/T";
 
 /**
  * Dashboard header: the app's page-head bar (flush with the sidebar) with
@@ -26,11 +27,11 @@ function Navbar() {
         <div className={`${darkMode ? "dark-mode-active" : "light-mode-active"} d-flex justify-content-center align-items-center`}>
           <LayoutDashboard />
         </div>
-        <span className="fw-semibold font-size-sm text-nowrap">Dashboard</span>
+        <span className="fw-semibold font-size-sm text-nowrap"><T ns="nav">Dashboard</T></span>
       </div>
 
       <div className="d-flex flex-row align-items-center gap-2">
-        <button type="button" className={`${HEAD_ACTION} ${headActionTone(darkMode)} p-0`} style={HEAD_ACTION_SIZE} aria-label="Search">
+        <button type="button" className={`${HEAD_ACTION} ${headActionTone(darkMode)} p-0`} style={HEAD_ACTION_SIZE} aria-label={td("Search")}>
           <Search size={15} />
         </button>
         <NotificationBell />
@@ -38,7 +39,7 @@ function Navbar() {
           src={getAvatarSources(admin)}
           initials={getInitials(admin?.first_name, admin?.last_name, admin?.name)}
           size="2rem"
-          alt={admin?.name ? `${admin.name}'s profile photo` : ""}
+          alt={admin?.name ? td("{{name}}'s profile photo", { name: admin.name }) : ""}
         />
       </div>
     </div>

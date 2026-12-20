@@ -10,6 +10,7 @@ import { nameSchema } from "../../utils/validation";
 import FormErrorBanner from "../../components/errors/FormErrorBanner";
 import { useFormError } from "../../hooks/form/useFormError";
 import Button from "../../components/Buttons/Button";
+import T, { tr } from "../../i18n/T";
 function UpdateSchoolName({ handleClose }) {
   const [formData, setFormData] = useState({
     name: "",
@@ -44,7 +45,7 @@ function UpdateSchoolName({ handleClose }) {
       <div>
         <div className="block">
           <div className="d-flex flex-row align-items-center justify-content-between mb-3">
-            <span className="m-0">Update School Name</span>
+            <span className="m-0"><T>Update School Name</T></span>
             <span
               className="m-0"
               onClick={() => {
@@ -56,7 +57,7 @@ function UpdateSchoolName({ handleClose }) {
           </div>
         </div>
         <div className="my-1">
-          <label htmlFor="schoolName" className="font-size-sm">School Name</label>
+          <label htmlFor="schoolName" className="font-size-sm"><T>School Name</T></label>
           <TextInput
             onChange={(value) => handleStateChange("name", value, setFormData)}
             onValidationChange={(value) =>
@@ -73,7 +74,7 @@ function UpdateSchoolName({ handleClose }) {
             })}
             value={formData.name}
             type="text"
-            placeholder="Enter School Branch Name"
+            placeholder={tr("Enter School Branch Name")}
           />
         </div>
         <FormErrorBanner
@@ -90,7 +91,7 @@ function UpdateSchoolName({ handleClose }) {
           }}
           loading={isPending}
         >
-          Update School Name
+          <T>Update School Name</T>
         </Button>
       </div>
     </>

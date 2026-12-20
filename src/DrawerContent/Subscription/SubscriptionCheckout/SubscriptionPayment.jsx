@@ -10,6 +10,7 @@ import { useGetPaymentMethod } from "../../../hooks/paymentMethod/useGetPaymentM
 import { formatNumber } from "../../../utils/functions";
 import { PAYMENT_MAP } from "../../../utils/maps/paymentMethod/paymentMethodMap";
 import { MODAL_SIZE } from "@/constants/ui";
+import T from "../../../i18n/T";
 function SubscriptionPayment({
   handleClose,
   nextStep,
@@ -30,9 +31,9 @@ function SubscriptionPayment({
     <>
       <div className="d-flex flex-row align-items-center justify-content-between font-size-sm p-2">
         <div className="d-flex flex-column">
-          <span className="fw-medium">Payment Method</span>
+          <span className="fw-medium"><T>Payment Method</T></span>
           <span className="fw-light text-iron-400">
-            Choose How you will like to pay for subscription
+            <T>Choose How you will like to pay for subscription</T>
           </span>
         </div>
         <div className="d-flex flex-row align-items-center gap-1 fw-semibold text-capitalize">
@@ -40,7 +41,7 @@ function SubscriptionPayment({
           <span>{currentStep}</span>
           <span>of</span>
           <span>{fullStep}</span>
-          <span>Completed</span>
+          <span><T>Completed</T></span>
         </div>
       </div>
       <div className="drawer-content font-size-sm bg-iron-100">
@@ -94,7 +95,7 @@ function SubscriptionPayment({
               onClick={() => previousStep()}
             >
               <ArrowLeft size={16} />
-              <span>Back to Review</span>
+              <span><T>Back to Review</T></span>
             </button>
           </div>
         </div>
@@ -249,7 +250,7 @@ function MethodCard({
         <div className="d-flex flex-row align-items-center gap-2">
           <div className="d-flex flex-row align-items-start gap-1">
             <span className="text-iron-400 text-uppercase fw-light">
-              Max Deposit:
+              <T>Max Deposit:</T>
             </span>
             <div className="d-flex flex-row align-items-center gap-2">
               <span className="fw-medium">
@@ -263,7 +264,7 @@ function MethodCard({
           <Minus size={16} />
           <div className="d-flex flex-row align-items-start gap-2">
             <span className="text-iron-400 text-uppercase fw-light">
-              Max Withdraw:
+              <T>Max Withdraw:</T>
             </span>
             <div className="d-flex flex-row align-items-center gap-1">
               <span className="fw-medium">

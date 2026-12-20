@@ -4,6 +4,7 @@ import ToastSuccess from "../../components/Toast/ToastSuccess";
 import FormErrorBanner from "../../components/errors/FormErrorBanner";
 import { useFormError } from "../../hooks/form/useFormError";
 import Button from "../../components/Buttons/Button";
+import T from "../../i18n/T";
 function DeleteTimetable({ handleClose, row_id: examId }) {
   const { formError, errorBannerRef, setClientError, clearFormError } =
     useFormError("Failed To Delete Timetable");
@@ -28,10 +29,10 @@ function DeleteTimetable({ handleClose, row_id: examId }) {
   return (
     <>
       <div className="w-100">
-        <h4 className="fw-semibold">Are you absolutely sure?</h4>
+        <h4 className="fw-semibold"><T>Are you absolutely sure?</T></h4>
         <p className="my-3" style={{ fontSize: "0.85rem" }}>
-          This action cannot be undone. This will permanently delete this
-          account and remove this account data from our servers.
+          <T>This action cannot be undone. This will permanently delete this
+          account and remove this account data from our servers.</T>
         </p>
         <FormErrorBanner
           ref={errorBannerRef}
@@ -46,9 +47,9 @@ function DeleteTimetable({ handleClose, row_id: examId }) {
               handleClose();
             }}
           >
-            Cancel
+            <T>Cancel</T>
           </Button>
-          <Button onClick={handleDeleteTimetable} loading={isDeleting}>Delete Time</Button>
+          <Button onClick={handleDeleteTimetable} loading={isDeleting}><T>Delete Time</T></Button>
         </div>
       </div>
     </>

@@ -1,5 +1,6 @@
 import React, { useState, useCallback, useEffect } from "react";
 import { Icon } from "@iconify/react";
+import { tr } from "../../i18n/T";
 
 function TimeInput({ value = "", onChange }) {
 const [hours, setHours] = useState("");
@@ -55,7 +56,7 @@ const [hours, setHours] = useState("");
 
   const getPeriod = useCallback(() => {
     const hourNum = parseInt(hours, 10);
-    return isNaN(hourNum) ? "AM" : hourNum >= 12 ? "PM" : "AM";
+    return isNaN(hourNum) ? "AM" : hourNum >= 12 ? tr("PM") : tr("AM");
   }, [hours]);
 
   return (
@@ -68,7 +69,7 @@ const [hours, setHours] = useState("");
         onChange={handleHoursChange}
         min="0"
         max="23"
-        aria-label="Hours"
+        aria-label={tr("Hours")}
       />
 
       <Icon icon="picon:colon" className="fs-1" />
@@ -81,7 +82,7 @@ const [hours, setHours] = useState("");
         onChange={handleMinutesChange}
         min="0"
         max="59"
-        aria-label="Minutes"
+        aria-label={tr("Minutes")}
       />
 
       <span style={{ transition:"all 0.3s" }}>

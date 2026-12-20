@@ -11,6 +11,7 @@ import {
 } from "../../../../../utils/semesterTimetable/timeUtils";
 
 import Button from "../../../../../components/Buttons/Button";
+import T, { tr } from "../../../../../i18n/T";
 function FinalReviewStep({ handleClose, previousStep, goToStep }) {
   const dispatch = useDispatch();
   const operationalPeriod = useSelector(
@@ -55,8 +56,8 @@ function FinalReviewStep({ handleClose, previousStep, goToStep }) {
 
   return (
     <WizardStep
-      title="Review your operating schedule"
-      description="This is the schedule the timetable generator will use. Check it before saving."
+      title={tr("Review your operating schedule")}
+      description={tr("This is the schedule the timetable generator will use. Check it before saving.")}
       footer={
         <WizardFooter
           onBack={previousStep}
@@ -68,7 +69,7 @@ function FinalReviewStep({ handleClose, previousStep, goToStep }) {
         />
       }
     >
-      <Section label="Summary">
+      <Section label={tr("Summary")}>
         <Stats
           items={[
             { label: "Operating days", value: opDays.length },
@@ -79,7 +80,7 @@ function FinalReviewStep({ handleClose, previousStep, goToStep }) {
       </Section>
 
       <Section
-        label="Week at a glance"
+        label={tr("Week at a glance")}
         action={
           <>
             <Button
@@ -88,14 +89,14 @@ function FinalReviewStep({ handleClose, previousStep, goToStep }) {
               icon="lucide:clock"
               onClick={() => goToStep("DEFAULT_OPERATIONAL_PERIOD")}
             >
-              Normal hours
+              <T>Normal hours</T>
             </Button>
             <Button
               variant="link"
               icon="lucide:pencil"
               onClick={() => goToStep("OPERATIONAL_PERIOD_CONFIGURE_EXCEPTION")}
             >
-              Exceptions
+              <T>Exceptions</T>
             </Button>
           </>
         }
@@ -110,9 +111,9 @@ function FinalReviewStep({ handleClose, previousStep, goToStep }) {
                   day={day}
                   badge={
                     isException ? (
-                      <Badge variant={BADGE_VARIANT.WARNING}>Custom hours</Badge>
+                      <Badge variant={BADGE_VARIANT.WARNING}><T>Custom hours</T></Badge>
                     ) : (
-                      <Badge variant={BADGE_VARIANT.NEUTRAL}>Normal</Badge>
+                      <Badge variant={BADGE_VARIANT.NEUTRAL}><T>Normal</T></Badge>
                     )
                   }
                   actions={
@@ -129,8 +130,8 @@ function FinalReviewStep({ handleClose, previousStep, goToStep }) {
                           }),
                         )
                       }
-                      aria-label="Remove day"
-                      title="Remove day"
+                      aria-label={tr("Remove day")}
+                      title={tr("Remove day")}
                     />
                   }
                 >
@@ -141,7 +142,7 @@ function FinalReviewStep({ handleClose, previousStep, goToStep }) {
           </DayList>
         ) : (
           <EmptyState
-            title="No operating days"
+            title={tr("No operating days")}
             text="Without operating days the generator has nowhere to place classes."
           />
         )}

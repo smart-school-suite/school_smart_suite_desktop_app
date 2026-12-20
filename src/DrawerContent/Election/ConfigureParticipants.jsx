@@ -9,6 +9,7 @@ import { useFormError } from "../../hooks/form/useFormError";
 import { loadParticipants, resetParticipants } from "../../Slices/election/electionSlice";
 import { participantsToPayload, validateAudience } from "../../utils/election/participantAudience";
 import Button from "../../components/Buttons/Button";
+import T, { tr } from "../../i18n/T";
 const GROUPS = [
   { step: "voters", label: "Voters" },
   { step: "candidates", label: "Candidates" },
@@ -62,9 +63,9 @@ function ConfigureParticipants({ handleClose, drawerData }) {
         layoutId="participants-active-group"
       />
       <div className="d-flex flex-column px-2 pt-2 font-size-sm flex-shrink-0">
-        <span className="fw-medium">{group === "voters" ? "Who can vote" : "Who can apply for candidacy"}</span>
+        <span className="fw-medium">{group === "voters" ? tr("Who can vote") : tr("Who can apply for candidacy")}</span>
         <span className="text-iron-400 font-size-xs">
-          Saving re-evaluates eligibility for everyone currently in your school.
+          <T>Saving re-evaluates eligibility for everyone currently in your school.</T>
         </span>
       </div>
       <div className="drawer-content px-2 pt-3 pb-4">
@@ -76,15 +77,15 @@ function ConfigureParticipants({ handleClose, drawerData }) {
           <HorizontalDashedLine dashed={false} color="#ccc" thickness={0.5} />
           <div className="d-flex flex-row align-items-center justify-content-between p-2">
             <Button variant="ghost" onClick={() => handleClose?.()}>
-              Cancel
+              <T>Cancel</T>
             </Button>
             <div className="d-flex flex-row gap-2">
               {index === 0 && (
                 <Button variant="secondary" onClick={() => setIndex(1)} disabled={inTargeting}>
-                  Next: Candidates
+                  <T>Next: Candidates</T>
                 </Button>
               )}
-              <Button onClick={handleSave} disabled={inTargeting} loading={isPending}>Save Participants</Button>
+              <Button onClick={handleSave} disabled={inTargeting} loading={isPending}><T>Save Participants</T></Button>
             </div>
           </div>
         </div>

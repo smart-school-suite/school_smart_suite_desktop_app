@@ -31,6 +31,7 @@ import Popover from "./Popover";
 import Button from "../Buttons/Button";
 import "./tableFilters.css";
 import { MODAL_SIZE } from "@/constants/ui";
+import T, { tr } from "../../i18n/T";
 
 function TableToolbar({
   filters,
@@ -82,7 +83,7 @@ function TableToolbar({
           </Button>
           {activeCount > 0 && (
             <Button variant="ghost" size="sm" icon={RotateCcw} onClick={handleReset}>
-              Clear all
+              <T>Clear all</T>
             </Button>
           )}
           <span className="tf-divider" aria-hidden="true" />
@@ -92,7 +93,7 @@ function TableToolbar({
             rowData={{ tableRef, columns }}
           >
             <Button variant="secondary" size="sm" icon={ArrowDownFromLine}>
-              Export
+              <T>Export</T>
             </Button>
           </ModalButton>
           <ModalButton
@@ -104,14 +105,14 @@ function TableToolbar({
               onResetSuccess: filters.resetColumnLayout,
             }}
           >
-            <Button variant="secondary" size="sm" icon={Settings2} aria-label="Table settings" title="Table settings" />
+            <Button variant="secondary" size="sm" icon={Settings2} aria-label={tr("Table settings")} title={tr("Table settings")} />
           </ModalButton>
           {actions}
         </div>
       </div>
 
       {columns.length > 0 && (
-        <div className="tf-toolbar__chips" aria-label="Quick filters">
+        <div className="tf-toolbar__chips" aria-label={tr("Quick filters")}>
           {chipFields.map((field) => (
             <ColumnFilterChip
               key={field}
@@ -155,14 +156,14 @@ function ColumnFilterChip({ filters, column }) {
           className={`tf-chip bg-white rounded-3 border d-flex flex-row gap-3 font-size-sm fw-normal ${active ? "is-active" : ""}`}
           style={{ height:32}}
         >
-          <span className="tf-chip__name">{column.headerName}</span>
+          <span className="tf-chip__name"><T>{column.headerName}</T></span>
           {label && <span className="tf-chip__value">{label}</span>}
           {active ? (
             <span
               role="button"
               tabIndex={0}
               className="tf-chip__clear"
-              aria-label={`Clear ${column.headerName} filter`}
+              aria-label={tr("Clear {{column}} filter", { column: tr(column.headerName) })}
               onClick={clear}
               onKeyDown={(event) => event.key === "Enter" && clear(event)}
             >
@@ -232,11 +233,11 @@ function ChipEditor({ filters, column, initial, close }) {
       }}
     >
       <div className="tf-editor__head">
-        <span className="tf-editor__title">{column.headerName}</span>
+        <span className="tf-editor__title"><T>{column.headerName}</T></span>
         <select
           className="form-select form-select-sm tf-editor__op"
           value={draft.match}
-          aria-label="Condition"
+          aria-label={tr("Condition")}
           onChange={(event) => {
             const nextOp = operatorFor(column.type, event.target.value);
             const prevOp = operatorFor(column.type, draft.match);
@@ -273,11 +274,11 @@ function ChipEditor({ filters, column, initial, close }) {
         <div className="d-flex gap-2">
           {initial && (
             <Button variant="ghost" size="sm" onClick={() => save(null)}>
-              Clear
+              <T>Clear</T>
             </Button>
           )}
           <Button size="sm" type="submit" disabled={!complete}>
-            Apply
+            <T>Apply</T>
           </Button>
         </div>
       </div>
@@ -308,24 +309,24 @@ function ChipPicker({ filters }) {
         <button
           type="button"
           className="tf-chip tf-chip--add bg-white rounded-2 border"
-          aria-label="Choose quick filters"
+          aria-label={tr("Choose quick filters")}
           style={{ width:32, height:32}}
         >
           <Plus size={13} strokeWidth={2} />
           {selected.length === 0 && (
-            <span className="tf-chip__name">Add filter</span>
+            <span className="tf-chip__name"><T>Add filter</T></span>
           )}
         </button>
       }
     >
       {() => (
         <div className="tf-picker">
-          <span className="tf-picker__title">Quick filters</span>
+          <span className="tf-picker__title"><T>Quick filters</T></span>
           {filters.columns.length > 8 && (
             <SearchInput
               className="mb-1"
               size="sm"
-              placeholder="Find a column"
+              placeholder={tr("Find a column")}
               value={columnSearch.query}
               onChange={columnSearch.setQuery}
               enableShortcut={false}
@@ -345,7 +346,7 @@ function ChipPicker({ filters }) {
                     <span className="tf-check" aria-hidden="true">
                       {isOn && <Check size={11} strokeWidth={3} />}
                     </span>
-                    <span className="tf-multi__label">{column.headerName}</span>
+                    <span className="tf-multi__label"><T>{column.headerName}</T></span>
                     <span className="tf-type">{column.type}</span>
                   </button>
                 </li>

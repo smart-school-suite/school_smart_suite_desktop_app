@@ -10,6 +10,7 @@ import FormErrorBanner from "../../components/errors/FormErrorBanner";
 import { useFormError } from "../../hooks/form/useFormError";
 import RichTextContent from "../../components/TextComponents/RichTextContent";
 import Button, { CloseButton } from "../../components/Buttons/Button";
+import T, { tr } from "../../i18n/T";
 function AssignTeacherSpecialty({ handleClose, rowData }) {
   const {
     data: specialty,
@@ -46,9 +47,9 @@ function AssignTeacherSpecialty({ handleClose, rowData }) {
           <div className="d-flex flex-row align-items-center justify-content-between">
             <div className="d-flex flex-column">
               <span className="font-size-sm fw-semibold">
-                Match your columns
+                <T>Match your columns</T>
               </span>
-              <small style={{ fontSize:"0.7rem"}}>Select one or more teachers to join this specialty.</small>
+              <small style={{ fontSize:"0.7rem"}}><T>Select one or more teachers to join this specialty.</T></small>
             </div>
             <CloseButton onClick={() => handleClose()} />
           </div>
@@ -125,7 +126,7 @@ function AssignTeacherSpecialty({ handleClose, rowData }) {
                         style={{ fontSize: "0.7rem" }}
                         className="text-muted"
                       >
-                        Courses Assigned
+                        <T>Courses Assigned</T>
                       </span>
                       <div className="d-flex flex-row align-items-center gap-2 justify-content-center">
                         <span>
@@ -145,7 +146,7 @@ function AssignTeacherSpecialty({ handleClose, rowData }) {
                         style={{ fontSize: "0.7rem" }}
                         className="text-muted"
                       >
-                        Halls Assigned
+                        <T>Halls Assigned</T>
                       </span>
                       <div className="d-flex flex-row align-items-center gap-2 justify-content-center">
                         <span>
@@ -165,7 +166,7 @@ function AssignTeacherSpecialty({ handleClose, rowData }) {
                         style={{ fontSize: "0.7rem" }}
                         className="text-muted"
                       >
-                        Teachers Assigned
+                        <T>Teachers Assigned</T>
                       </span>
                       <div className="d-flex flex-row align-items-center gap-2 justify-content-center">
                         <span>
@@ -185,7 +186,7 @@ function AssignTeacherSpecialty({ handleClose, rowData }) {
                         style={{ fontSize: "0.7rem" }}
                         className="text-muted"
                       >
-                        Student
+                        <T>Student</T>
                       </span>
                       <div className="d-flex flex-row align-items-center gap-2 justify-content-center">
                         <span>
@@ -209,7 +210,7 @@ function AssignTeacherSpecialty({ handleClose, rowData }) {
                 <input
                   type="search"
                   className="form-control font-size-sm w-50"
-                  placeholder="Search Teacher"
+                  placeholder={tr("Search Teacher")}
                 />
               </div>
               {isTeachersLoading ? (
@@ -255,7 +256,7 @@ function AssignTeacherSpecialty({ handleClose, rowData }) {
         <div className="mt-auto border-top p-2" style={{ height: "8dvh" }}>
           <div className="d-flex flex-row align-items-center justify-content-between">
             <Button variant="ghost" onClick={() => handleClose()}>
-              <span>Cancel</span>
+              <span><T>Cancel</T></span>
             </Button>
             <Button
               className="mt-auto"
@@ -338,7 +339,7 @@ function Teacher({ teacher, selectedTeachers, setSelectedTeachers }) {
                         <span className="fw-semibold">{quali?.name}</span>
                       </div>
                       <div className="d-flex flex-row align-items-center gap-1 fw-normal">
-                        <span>University of Buea</span>
+                        <span><T>University of Buea</T></span>
                         <span style={{ lineHeight: 0 }}>
                           <Icon icon="icon-park-outline:dot" />
                         </span>
@@ -375,7 +376,7 @@ function Teacher({ teacher, selectedTeachers, setSelectedTeachers }) {
           <div className="d-flex flex-row align-items-center justify-content-around">
             <div className="d-flex flex-column gap-1 align-center  text-center">
               <span style={{ fontSize: "0.7rem" }} className="text-muted">
-                Courses Assigned
+                <T>Courses Assigned</T>
               </span>
               <div className="d-flex flex-row align-items-center gap-2 justify-content-center">
                 <span>
@@ -391,7 +392,7 @@ function Teacher({ teacher, selectedTeachers, setSelectedTeachers }) {
             ></div>
             <div className="d-flex flex-column gap-1">
               <span style={{ fontSize: "0.7rem" }} className="text-muted">
-                Specailties Assigned
+                <T>Specailties Assigned</T>
               </span>
               <div className="d-flex flex-row align-items-center gap-2 justify-content-center">
                 <span>

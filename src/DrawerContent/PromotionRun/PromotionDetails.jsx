@@ -5,6 +5,7 @@ import { NotFoundError } from "../../components/errors/Error";
 import { useGetPromotionRunDetails } from "../../hooks/promotionRun/useGetPromotionRunDetails";
 import { formatDate, formatNumber } from "../../utils/functions";
 import Button from "../../components/Buttons/Button";
+import T, { tr } from "../../i18n/T";
 const count = (value) => formatNumber(Number(value ?? 0));
 const dateOr = (value, fallback) => (value ? formatDate(value) : fallback);
 const day = (value) =>
@@ -30,7 +31,7 @@ function detailRows(run) {
     { label: "Excluded", value: count(run.excluded_count) },
     { label: "Failed", value: count(run.failed_count) },
     { label: "Initiated By", value: run.initiated_by ?? "Not triggered yet" },
-    { label: run.status === "scheduled" ? "Scheduled For" : "Started At", value: dateOr(run.started_at, "Not started") },
+    { label: run.status === "scheduled" ? tr("Scheduled For") : tr("Started At"), value: dateOr(run.started_at, "Not started") },
     { label: "Completed At", value: dateOr(run.completed_at, "Not completed") },
     { label: "Updated At", value: formatDate(run.updated_at) },
     { label: "Created At", value: formatDate(run.created_at) },
@@ -78,7 +79,7 @@ function PromotionDetails({ drawerData, handleClose }) {
                 <HorizontalDashedLine dashed={false} color="#ccc" thickness={0.5} />
                 <div className="d-flex flex-row align-items-center justify-content-between py-3 px-2">
                   <Button variant="ghost" onClick={() => handleClose?.()}>
-                    Close
+                    <T>Close</T>
                   </Button>
                 </div>
               </div>
