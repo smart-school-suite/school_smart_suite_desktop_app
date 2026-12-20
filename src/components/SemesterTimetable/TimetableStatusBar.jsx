@@ -86,7 +86,7 @@ function TimetableStatusBar({ slotCount }) {
 
       <div className="d-flex align-items-center gap-2 flex-shrink-0">
         {isPartial && (
-          <DrawerTrigger title="Problems & solutions" size={DRAWER_SIZE.LG} drawerChildren={SemesterTimetableError}>
+          <DrawerTrigger title="Timetable review" size={DRAWER_SIZE.LG} drawerChildren={SemesterTimetableError}>
             <Button variant="secondary" size="sm" className="text-nowrap">
               Review requests
             </Button>

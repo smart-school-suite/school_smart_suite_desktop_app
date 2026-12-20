@@ -99,7 +99,7 @@ function TimetableGridWrapper({ progress = null }) {
             <div className="d-flex flex-row align-items-center gap-2">
               <GenerateButton label="Try Again" variant="outline" />
               <DrawerTrigger
-                title={"Problems & solutions"}
+                title={"Timetable review"}
                 size={DRAWER_SIZE.LG}
                 drawerChildren={SemesterTimetableError}
               >
@@ -120,7 +120,7 @@ function TimetableGridWrapper({ progress = null }) {
             <div className="d-flex flex-row align-items-center gap-2">
               <GenerateButton label="Try Again" variant="outline" />
               <DrawerTrigger
-                title={"Problems & solutions"}
+                title={"Timetable review"}
                 size={DRAWER_SIZE.LG}
                 drawerChildren={SemesterTimetableError}
               >

@@ -3,24 +3,18 @@ import { AnimatePresence, motion } from "framer-motion";
 import {
   ArrowLeft,
   ArrowRight,
-  BookOpen,
-  Building2,
   Check,
   ChevronDown,
   CircleAlert,
   CircleCheckBig,
-  Clock,
   ExternalLink,
-  Layers,
   Lock,
   ShieldCheck,
-  ShieldQuestion,
   Sparkles,
   TriangleAlert,
-  User,
   Wrench,
 } from "lucide-react";
-import { useEffect, useMemo, useState } from "react";
+import { Fragment, useEffect, useMemo, useRef, useState } from "react";
 import { useDispatch, useSelector } from "react-redux";
 import { useNavigate } from "react-router-dom";
 import RectangleSkeleton from "../../../components/SkeletonPageLoader/RectangularSkeleton";
@@ -31,8 +25,10 @@ import {
   allProblems,
   apiError,
   canApplyOption,
+  changeKinds,
   claimedIssueIds,
   findOption,
+  overallStatus,
   overlapsClaimed,
   problemSeverity,
   pruneSelection,
@@ -41,6 +37,7 @@ import {
 } from "./resolutionModel";
 
 import Button from "../../../components/Buttons/Button";
+
 const EASE = [0.32, 0.72, 0, 1];
 const fade = {
   initial: { opacity: 0, y: 4 },
@@ -49,32 +46,21 @@ const fade = {
 };
 const collapse = {
   initial: { height: 0, opacity: 0 },
-  animate: { height: "auto", opacity: 1, transition: { duration: 0.24, ease: EASE } },
-  exit: { height: 0, opacity: 0, transition: { duration: 0.18, ease: EASE } },
+  animate: { height: "auto", opacity: 1, transition: { duration: 0.22, ease: EASE } },
+  exit: { height: 0, opacity: 0, transition: { duration: 0.16, ease: EASE } },
 };
 const viewStyle = { display: "flex", flexDirection: "column", flex: 1, minHeight: 0 };
-const iconBox = (size) => ({ width: size, height: size, flexShrink: 0 });
+const spinner = (size) => ({ width: size, height: size, flexShrink: 0 });
+// Expanded content lines up with the row title (icon 16px + gap 0.5rem).
+const INDENT = { paddingLeft: "1.5rem" };
 
-const AFFECTED_ICONS = { course: BookOpen, teacher: User, invigilator: User, hall: Building2 };
-// Bootstrap's .border sets the colour with !important, so toned borders are
-// drawn inline from the palette variables instead.
-const TONE = {
-  danger: "bg-red-50 text-red-700",
-  warn: "bg-old-lace-50 text-old-lace-700",
-  success: "bg-fern-50 text-fern-700",
-  info: "bg-primary-50 text-primary-700",
-  muted: "bg-iron-50 text-iron-600",
+// Text colours that have dark-theme versions in global.css.
+const TONE_TEXT = {
+  danger: "text-red-700",
+  warn: "text-old-lace-700",
+  success: "text-fern-700",
+  muted: "text-iron-500",
 };
-// Variables defined in global.css, so each tone has its own dark border.
-const TONE_BORDER = {
-  danger: "--tone-border-danger",
-  warn: "--tone-border-warn",
-  success: "--tone-border-success",
-  info: "--tone-border-info",
-  muted: "--tone-border-muted",
-};
-const toneBorder = (tone, extra) => ({ border: `1px solid var(${TONE_BORDER[tone]})`, ...extra });
-const EFFORT_TONE = { small: "text-fern-600", medium: "text-old-lace-600", large: "text-red-700" };
 
 /**
  * Drawer: review the problems of a semester timetable version, pick one
@@ -116,21 +102,20 @@ export function TimetableResolution({ version, query, apply, onOpenVersion, hand
   const [selection, setSelection] = useState({});
   const [dayFilter, setDayFilter] = useState("all");
   const [view, setView] = useState("review"); // review | confirm | result
-  const [expanded, setExpanded] = useState({});
+  // One problem open at a time.
+  const [openId, setOpenId] = useState(null);
+  const autoOpened = useRef(false);
 
   // Keep selections valid when solutions are refetched.
   useEffect(() => {
     setSelection((current) => pruneSelection(current, problems));
   }, [problems]);
 
-  // Open the first problem (or both when there are only two).
+  // Open the first problem once, so the drawer starts with something to act on.
   useEffect(() => {
-    if (!problems.length) return;
-    setExpanded((current) => {
-      if (Object.keys(current).length) return current;
-      const open = problems.length <= 2 ? problems : problems.slice(0, 1);
-      return Object.fromEntries(open.map((problem) => [problem.id, true]));
-    });
+    if (autoOpened.current || !problems.length) return;
+    autoOpened.current = true;
+    setOpenId(problems[0].id);
   }, [problems]);
 
   const selectedCount = problems.filter((p) => selection[p.id]).length;
@@ -189,18 +174,15 @@ export function TimetableResolution({ version, query, apply, onOpenVersion, hand
     );
   }
 
+  const visibleDays = days.filter((day) => dayFilter === "all" || day.day === dayFilter);
+
   return (
     <AnimatePresence mode="wait" initial={false}>
       {view === "review" && (
         <motion.div key="review" style={viewStyle} {...fade}>
           <div className="drawer-content font-size-sm">
-            {/* Validation (setup) problems are only listed, each with where to fix it. */}
-            {!(setupProblems.length > 0 && problems.length === 0) && (
-              <SummaryHeader insight={insight} problemCount={problems.length} isFetching={isFetching} />
-            )}
-            {setupProblems.length > 0 && (
-              <SetupProblems problems={setupProblems} onNavigate={handleClose} />
-            )}
+            <SummaryHeader insight={insight} version={version} isFetching={isFetching} />
+            {setupProblems.length > 0 && <SetupProblems problems={setupProblems} onNavigate={handleClose} />}
             {problems.length > 0 && (
               <>
                 <Toolbar
@@ -209,35 +191,32 @@ export function TimetableResolution({ version, query, apply, onOpenVersion, hand
                   onDayFilter={setDayFilter}
                   canRecommend={selectedCount < solvableCount}
                   onRecommend={selectRecommended}
-                  allExpanded={problems.every((p) => expanded[p.id])}
-                  onToggleAll={(open) =>
-                    setExpanded(Object.fromEntries(problems.map((p) => [p.id, open])))
-                  }
                 />
-                <div className="d-flex flex-column gap-3 px-3 pb-3">
-                  {days
-                    .filter((day) => dayFilter === "all" || day.day === dayFilter)
-                    .map((day) => (
-                      <DaySection
-                        key={day.day}
-                        day={day}
-                        problems={problems}
-                        selection={selection}
-                        expanded={expanded}
-                        onToggle={(id) => setExpanded((c) => ({ ...c, [id]: !c[id] }))}
-                        onSelect={selectOption}
-                      />
-                    ))}
+                <div className="d-flex flex-column gap-3 px-2 pt-1 pb-3">
+                  {visibleDays.map((day) => (
+                    <section key={day.day} aria-label={day.day_label}>
+                      {dayFilter === "all" && (
+                        <h3 className="m-0 pb-1 font-size-xs fw-medium text-iron-500">{day.day_label}</h3>
+                      )}
+                      {day.problems.map((problem, index) => (
+                        <ProblemRow
+                          key={problem.id}
+                          problem={problem}
+                          first={index === 0}
+                          allProblems={problems}
+                          selection={selection}
+                          open={openId === problem.id}
+                          onToggle={() => setOpenId((current) => (current === problem.id ? null : problem.id))}
+                          onSelect={(option) => selectOption(problem, option)}
+                        />
+                      ))}
+                    </section>
+                  ))}
                 </div>
               </>
             )}
-            {problems.length === 0 && setupProblems.length === 0 && (
-              <EmptyState
-                icon={CircleCheckBig}
-                tone="success"
-                title="Nothing to fix"
-                description={insight?.summary?.message ?? "Every rule and request was respected."}
-              />
+            {problems.length === 0 && setupProblems.length === 0 && overallStatus(insight).tone === "success" && (
+              <EmptyState icon={CircleCheckBig} tone="success" title="Nothing to fix" />
             )}
           </div>
           <ActionBar
@@ -279,95 +258,56 @@ export function TimetableResolution({ version, query, apply, onOpenVersion, hand
 /* Shared bits                                                         */
 /* ------------------------------------------------------------------ */
 
-function Pill({ tone = "muted", icon: Icon, children, title }) {
+/** Short facts on one line, separated by middots. Falsy items are skipped. */
+function Meta({ items, className = "" }) {
+  const shown = items.filter(Boolean);
+  if (!shown.length) return null;
   return (
-    <span
-      title={title}
-      className={`d-inline-flex align-items-center gap-1 rounded-pill px-2 font-size-xs text-nowrap ${TONE[tone]}`}
-      style={toneBorder(tone)}
-    >
-      {Icon && <Icon size={10} />}
-      {children}
+    <span className={`d-block font-size-xs text-iron-500 ${className}`}>
+      {shown.map((item, index) => (
+        <Fragment key={index}>
+          {index > 0 && <span aria-hidden="true"> · </span>}
+          {item}
+        </Fragment>
+      ))}
     </span>
-  );
-}
-
-function Callout({ tone = "info", icon: Icon, children }) {
-  return (
-    <div className={`d-flex align-items-start gap-2 rounded-3 px-2 py-1 font-size-xs ${TONE[tone]}`} style={toneBorder(tone)}>
-      <Icon size={13} className="flex-shrink-0 mt-1" />
-      <div>{children}</div>
-    </div>
   );
 }
 
 function Footer({ children }) {
   return (
-    <div className="drawer-footer font-size-sm">
-      <div className="d-flex flex-column w-100 border-top">
-        <div className="d-flex flex-row align-items-center justify-content-between gap-2 p-2">
-          {children}
-        </div>
-      </div>
-    </div>
+    <div className="drawer-footer font-size-sm border-top p-2 justify-content-between">{children}</div>
   );
 }
-
-const primaryBtn =
-  "d-inline-flex align-items-center gap-1 border-none rounded-3 primary-background text-white font-size-sm px-3 py-1";
-const plainBtn = "border-none bg-none font-size-sm text-iron-600";
 
 /* ------------------------------------------------------------------ */
 /* Summary                                                             */
 /* ------------------------------------------------------------------ */
 
-function SummaryHeader({ insight, problemCount, isFetching }) {
+function SummaryHeader({ insight, version, isFetching }) {
   const summary = insight?.summary ?? {};
+  const status = overallStatus(insight);
   const blocking = summary.blocking_count ?? 0;
   const warnings = summary.warning_count ?? 0;
-  const daysAffected = summary.days_affected ?? [];
-  const tone = blocking ? "danger" : warnings ? "warn" : "success";
-  const Icon = blocking ? TriangleAlert : warnings ? CircleAlert : CircleCheckBig;
-  const stats = [
-    { label: "Blocking", value: blocking, className: blocking ? "text-red-700" : "" },
-    { label: "Warnings", value: warnings, className: warnings ? "text-old-lace-700" : "" },
-    { label: "Problems", value: problemCount },
-    { label: "Days", value: daysAffected.length, title: daysAffected.join(", ") },
-  ];
 
   return (
-    <div className="d-flex flex-column gap-2 px-3 py-3 border-bottom">
-      <div className="d-flex align-items-start gap-2">
-        <span
-          className={`d-inline-flex align-items-center justify-content-center rounded-3 ${TONE[tone]}`}
-          style={toneBorder(tone, iconBox("2rem"))}
-        >
-          <Icon size={16} />
+    <header className="d-flex flex-column gap-1 px-2 pt-2 pb-2">
+      <span className="font-size-xs text-iron-500 d-flex align-items-center gap-2">
+        {insight?.version?.label ?? version?.label ?? "Timetable version"}
+        {isFetching && <span className="spinner-border text-iron-400" style={spinner("0.6rem")} aria-label="Refreshing" />}
+      </span>
+      <div className="d-flex align-items-baseline flex-wrap column-gap-2">
+        <span className={`fw-semibold ${TONE_TEXT[status.tone]}`} style={{ fontSize: "1rem" }}>
+          {status.label}
         </span>
-        <div className="d-flex flex-column flex-grow-1">
-          <span className="font-size-xs text-iron-500 d-flex align-items-center gap-2">
-            {insight?.version?.label ?? "Timetable version"}
-            {isFetching && <span className="spinner-border text-iron-400" style={iconBox("0.6rem")} />}
+        {(blocking > 0 || warnings > 0) && (
+          <span className="font-size-xs text-iron-500 tabular-nums">
+            {blocking} blocking · {warnings} {warnings === 1 ? "warning" : "warnings"}
           </span>
-          <span className="fw-semibold">{summary.headline}</span>
-          {summary.message && <span className="text-iron-600 font-size-xs">{summary.message}</span>}
-        </div>
+        )}
       </div>
-      <div className="d-flex border rounded-3 bg-iron-50">
-        {stats.map((stat, index) => (
-          <div
-            key={stat.label}
-            title={stat.title || undefined}
-            className={`d-flex flex-column flex-fill px-2 py-1 ${index ? "border-start" : ""}`}
-          >
-            <span className={`fw-semibold tabular-nums ${stat.className ?? ""}`}>
-              <NumberFlow value={stat.value} />
-            </span>
-            <span className="font-size-xs text-iron-500">{stat.label}</span>
-          </div>
-        ))}
-      </div>
-    </div>
+      {summary.message && <p className="m-0 font-size-xs text-iron-600">{summary.message}</p>}
+    </header>
   );
 }
 
@@ -378,17 +318,14 @@ function SummaryHeader({ insight, problemCount, isFetching }) {
 export function SetupProblems({ problems, onNavigate }) {
   const navigate = useNavigate();
   return (
-    <div className="d-flex flex-column gap-2 px-3 py-2">
-      <div className="d-flex flex-column">
-        <span className="fw-semibold">Setup problems ({problems.length})</span>
-        <span className="font-size-xs text-iron-500">
-          Fix these in your school setup before a timetable can be generated.
-        </span>
-      </div>
-      {problems.map((problem) => (
-        <div key={problem.id} className="d-flex align-items-start gap-2 border rounded-3 bg-white p-2">
-          <Wrench size={14} className="text-red-700 flex-shrink-0 mt-1" />
-          <div className="d-flex flex-column flex-grow-1">
+    <div className="d-flex flex-column px-2 pb-2">
+      <span className="font-size-xs fw-medium text-iron-500 pb-1">
+        Fix in your school setup first ({problems.length})
+      </span>
+      {problems.map((problem, index) => (
+        <div key={problem.id} className={`d-flex align-items-start gap-2 py-2 ${index ? "border-top" : ""}`}>
+          <Wrench size={16} className="text-red-700 flex-shrink-0" aria-hidden="true" />
+          <div className="d-flex flex-column flex-grow-1" style={{ minWidth: 0 }}>
             <span className="fw-medium">{problem.title}</span>
             {problem.reasons?.map((reason) => (
               <span key={reason} className="font-size-xs text-iron-600">{reason}</span>
@@ -396,14 +333,15 @@ export function SetupProblems({ problems, onNavigate }) {
           </div>
           {problem.fix_in && (
             <Button
-              variant="secondary"
+              variant="link"
               size="sm"
+              iconRight={ExternalLink}
               onClick={() => {
                 onNavigate?.();
                 navigate(problem.fix_in);
               }}
             >
-              Fix <ExternalLink size={11} />
+              Fix
             </Button>
           )}
         </div>
@@ -413,21 +351,22 @@ export function SetupProblems({ problems, onNavigate }) {
 }
 
 /* ------------------------------------------------------------------ */
-/* Toolbar: day filter + bulk actions                                  */
+/* Toolbar: day filter + recommended                                   */
 /* ------------------------------------------------------------------ */
 
-function Toolbar({ days, dayFilter, onDayFilter, canRecommend, onRecommend, allExpanded, onToggleAll }) {
+function Toolbar({ days, dayFilter, onDayFilter, canRecommend, onRecommend }) {
   const total = days.reduce((sum, d) => sum + (d.problems?.length ?? 0), 0);
   const tabs = [{ day: "all", day_label: "All", count: total }, ...days.map((d) => ({ ...d, count: d.problems?.length ?? 0 }))];
 
   return (
-    <div className="sticky-top bg-white border-bottom d-flex align-items-center justify-content-between gap-2 px-3 py-2 mb-2">
-      <div className="d-flex gap-1 bg-iron-100 rounded-3 p-1 over-flow-x-auto" role="tablist">
+    <div className="sticky-top bg-white d-flex flex-wrap align-items-center justify-content-between gap-2 px-2 py-2">
+      <div className="d-flex gap-1 bg-iron-100 rounded-3 p-1 over-flow-x-auto" role="tablist" aria-label="Filter by day">
         {tabs.map((tab) => {
           const active = dayFilter === tab.day;
           return (
             <button
               key={tab.day}
+              type="button"
               role="tab"
               aria-selected={active}
               onClick={() => onDayFilter(tab.day)}
@@ -441,139 +380,112 @@ function Toolbar({ days, dayFilter, onDayFilter, canRecommend, onRecommend, allE
                 />
               )}
               <span className="position-relative">
-                {tab.day_label} <span className="text-iron-400">{tab.count}</span>
+                {tab.day_label} <span className="text-iron-400 tabular-nums">{tab.count}</span>
               </span>
             </button>
           );
         })}
       </div>
-      <div className="d-flex align-items-center gap-2 font-size-xs">
-        <Button variant="ghost" onClick={() => onToggleAll(!allExpanded)}>
-          {allExpanded ? "Collapse all" : "Expand all"}
-        </Button>
-        <button
-          className={`d-inline-flex align-items-center gap-1 border-none bg-none color-primary ${canRecommend ? "" : "opacity-50"}`}
-          disabled={!canRecommend}
-          onClick={onRecommend}
-          title="Select the recommended solution for every problem without a selection"
-        >
-          <Sparkles size={12} /> Use recommended
-        </button>
-      </div>
+      <Button
+        variant="link"
+        size="sm"
+        icon={Sparkles}
+        className="flex-shrink-0 font-size-xs"
+        disabled={!canRecommend}
+        onClick={onRecommend}
+        title="Select the recommended solution for every problem that has none. Nothing is applied until you review and confirm."
+      >
+        Select recommended
+      </Button>
     </div>
   );
 }
 
 /* ------------------------------------------------------------------ */
-/* Day → problems                                                      */
+/* Problem rows                                                        */
 /* ------------------------------------------------------------------ */
 
-function DaySection({ day, problems, selection, expanded, onToggle, onSelect }) {
-  const resolved = day.problems.filter((p) => selection[p.id]).length;
-  return (
-    <div className="d-flex flex-column gap-2">
-      <div className="d-flex align-items-baseline justify-content-between">
-        <span className="fw-semibold">{day.day_label}</span>
-        <span className="font-size-xs text-iron-500">
-          {day.issue_count} {day.issue_count === 1 ? "issue" : "issues"} · {resolved}/{day.problems.length} solved
-        </span>
-      </div>
-      {day.problems.map((problem) => (
-        <ProblemCard
-          key={problem.id}
-          problem={problem}
-          allProblems={problems}
-          selection={selection}
-          open={!!expanded[problem.id]}
-          onToggle={() => onToggle(problem.id)}
-          onSelect={(option) => onSelect(problem, option)}
-        />
-      ))}
-    </div>
-  );
-}
+// Who and when, leaving out names the title already says.
+const issueFacts = (issue) => [
+  ...(issue.affected ?? []).map((item) => item.name).filter((name) => !issue.title?.includes(name)),
+  issue.time && !issue.title?.includes(issue.time) ? issue.time : null,
+];
 
-function ProblemCard({ problem, allProblems, selection, open, onToggle, onSelect }) {
-  const severity = problemSeverity(problem);
+function ProblemRow({ problem, first, allProblems, selection, open, onToggle, onSelect }) {
+  const blocking = problemSeverity(problem) === "blocking";
   const selected = findOption(problem, selection[problem.id]);
-  const connected = problem.issues.length > 1;
+  const issues = problem.issues ?? [];
+  const connected = issues.length > 1;
   const claimed = useMemo(
     () => claimedIssueIds(selection, allProblems, problem.id),
     [selection, allProblems, problem.id],
   );
-  const statusTone = selected ? "bg-fern-500 text-white" : TONE[severity === "blocking" ? "danger" : "warn"];
+  const StatusIcon = selected ? CircleCheckBig : blocking ? TriangleAlert : CircleAlert;
+  const statusClass = selected ? "text-fern-600" : blocking ? "text-red-700" : "text-old-lace-600";
+  const bodyId = `tr-problem-${problem.id}`;
 
   return (
-    <div className={`card rounded-3 transition-all duration-200 ${selected ? "border-fern-300" : ""} ${open ? "shadow-sm" : ""}`}>
+    <div className={first ? "" : "border-top"}>
       <button
-        className="d-flex align-items-start gap-2 w-100 border-none bg-none text-start p-2"
+        type="button"
+        className="d-flex align-items-start gap-2 w-100 border-none bg-none text-start py-2 px-0"
         onClick={onToggle}
         aria-expanded={open}
+        aria-controls={bodyId}
       >
-        <span
-          className={`d-inline-flex align-items-center justify-content-center rounded-2 transition-all duration-200 ${statusTone}`}
-          style={iconBox("1.375rem")}
-        >
-          {selected ? <Check size={12} strokeWidth={3} /> : connected ? <Layers size={12} /> : <CircleAlert size={12} />}
-        </span>
+        <StatusIcon size={16} className={`flex-shrink-0 mt-1 ${statusClass}`} aria-hidden="true" />
+        <span className="visually-hidden">{selected ? "Solution selected." : blocking ? "Blocking." : "Warning."}</span>
         <span className="d-flex flex-column flex-grow-1" style={{ minWidth: 0 }}>
           <span className="fw-medium">{problem.title}</span>
-          <span className="font-size-xs text-iron-600 text-truncate">
-            {selected ? (
-              <>
-                <span className="text-fern-700">Selected:</span> {selected.title}
-              </>
-            ) : (
-              problem.description
-            )}
-          </span>
+          {selected ? (
+            <span className="font-size-xs text-fern-700 text-truncate">{selected.title}</span>
+          ) : (
+            <Meta items={connected ? [`${issues.length} connected issues`] : issueFacts(issues[0] ?? {})} />
+          )}
         </span>
-        <span className="d-flex align-items-center gap-2 flex-shrink-0">
-          <Pill tone={severity === "blocking" ? "danger" : "warn"}>
-            {severity === "blocking" ? "Blocking" : "Warning"}
-          </Pill>
-          <motion.span animate={{ rotate: open ? 180 : 0 }} transition={{ duration: 0.2 }} className="d-inline-flex text-iron-400">
-            <ChevronDown size={15} />
-          </motion.span>
-        </span>
+        <motion.span
+          animate={{ rotate: open ? 180 : 0 }}
+          transition={{ duration: 0.2, ease: EASE }}
+          className="d-inline-flex text-iron-400 flex-shrink-0 mt-1"
+          aria-hidden="true"
+        >
+          <ChevronDown size={15} />
+        </motion.span>
       </button>
 
       <AnimatePresence initial={false}>
         {open && (
-          <motion.div key="body" {...collapse} className="overflow-hidden">
-            <div className="d-flex flex-column gap-2 border-top px-2 pb-2 pt-2">
-              {connected && (
-                <Callout icon={Layers}>
-                  These {problem.issues.length} problems share a cause, so fixing them together takes fewer changes.
-                </Callout>
-              )}
+          <motion.div key="body" id={bodyId} {...collapse} className="overflow-hidden">
+            <div className="d-flex flex-column gap-3 pb-3" style={INDENT}>
+              <ProblemDetails issues={issues} connected={connected} />
 
-              <div className="border rounded-3 bg-iron-50">
-                {problem.issues.map((issue, index) => (
-                  <IssueRow key={issue.id} issue={issue} index={connected ? index + 1 : null} first={index === 0} />
-                ))}
+              <div className="d-flex flex-column gap-1">
+                <span className="font-size-xs fw-medium text-iron-500">
+                  {problem.options.length === 0
+                    ? "No solution"
+                    : problem.options.length === 1
+                      ? "Solution"
+                      : `Choose a solution · ${problem.options.length}`}
+                </span>
+                {problem.options.length === 0 ? (
+                  <span className="font-size-xs text-iron-600">
+                    No automatic solution was found. Adjust the related constraints manually, then generate again.
+                  </span>
+                ) : (
+                  <div className="d-flex flex-column gap-1" role="radiogroup" aria-label={`Solutions for ${problem.title}`}>
+                    {problem.options.map((option) => (
+                      <OptionRow
+                        key={option.id}
+                        option={option}
+                        connected={connected}
+                        selected={selected?.id === option.id}
+                        conflict={selected?.id !== option.id && overlapsClaimed(option, claimed)}
+                        onSelect={() => onSelect(option)}
+                      />
+                    ))}
+                  </div>
+                )}
               </div>
-
-              <span className="font-size-xs text-iron-500 fw-medium">
-                Choose a solution ({problem.options.length})
-              </span>
-              {problem.options.length === 0 ? (
-                <Callout tone="muted" icon={ShieldQuestion}>
-                  No automatic solution was found. Adjust the related constraints manually, then generate again.
-                </Callout>
-              ) : (
-                <div className="d-flex flex-column gap-2" role="radiogroup" aria-label={`Solutions for ${problem.title}`}>
-                  {problem.options.map((option) => (
-                    <OptionCard
-                      key={option.id}
-                      option={option}
-                      selected={selected?.id === option.id}
-                      conflict={selected?.id !== option.id && overlapsClaimed(option, claimed)}
-                      onSelect={() => onSelect(option)}
-                    />
-                  ))}
-                </div>
-              )}
             </div>
           </motion.div>
         )}
@@ -582,35 +494,27 @@ function ProblemCard({ problem, allProblems, selection, open, onToggle, onSelect
   );
 }
 
-function IssueRow({ issue, index, first }) {
+/** What went wrong: the reasons, once. Connected problems list each issue. */
+function ProblemDetails({ issues, connected }) {
   return (
-    <div className={`d-flex flex-column gap-1 px-2 py-2 ${first ? "" : "border-top"}`}>
-      <div className="d-flex align-items-center gap-2">
-        {index && <span className="font-size-xs text-iron-500 fw-semibold">{index}.</span>}
-        <span className="fw-medium">{issue.title}</span>
-        {!issue.can_be_changed && (
-          <Pill icon={Lock} title="This constraint is locked. Only what is around it can change.">Locked</Pill>
-        )}
-      </div>
-      <div className="d-flex flex-wrap gap-1">
-        {issue.time && (
-          <Pill icon={Clock}>
-            {issue.day_label} · {issue.time}
-          </Pill>
-        )}
-        {issue.affected?.map((item) => (
-          <Pill key={`${item.type}-${item.id}`} icon={AFFECTED_ICONS[item.type]}>
-            {item.name}
-          </Pill>
-        ))}
-      </div>
-      {issue.reasons?.length > 0 && (
-        <ul className="mb-0 ps-3 font-size-xs text-iron-600">
-          {issue.reasons.map((reason) => (
-            <li key={reason}>{reason}</li>
-          ))}
-        </ul>
+    <div className="d-flex flex-column gap-2">
+      {connected && (
+        <span className="font-size-xs text-iron-600">These affect each other, so they are fixed together.</span>
       )}
+      {issues.map((issue) => (
+        <div key={issue.id} className="d-flex flex-column">
+          {connected && <span className="fw-medium">{issue.title}</span>}
+          {connected && <Meta items={issueFacts(issue)} />}
+          {issue.reasons?.map((reason) => (
+            <span key={reason} className="text-iron-600">{reason}</span>
+          ))}
+          {!issue.can_be_changed && (
+            <span className="font-size-xs text-iron-500 d-inline-flex align-items-center gap-1 mt-1">
+              <Lock size={11} aria-hidden="true" /> Locked: only what is around it can change
+            </span>
+          )}
+        </div>
+      ))}
     </div>
   );
 }
@@ -619,12 +523,15 @@ function IssueRow({ issue, index, first }) {
 /* Options                                                             */
 /* ------------------------------------------------------------------ */
 
-function OptionCard({ option, selected, conflict, onSelect }) {
+function OptionRow({ option, connected, selected, conflict, onSelect }) {
   const [showSteps, setShowSteps] = useState(false);
   const applicable = canApplyOption(option);
   const disabled = !applicable || conflict;
+  const steps = option.steps ?? [];
+  const kinds = changeKinds(steps);
 
   const onKeyDown = (event) => {
+    if (event.target !== event.currentTarget) return;
     if (!disabled && (event.key === "Enter" || event.key === " ")) {
       event.preventDefault();
       onSelect();
@@ -639,12 +546,11 @@ function OptionCard({ option, selected, conflict, onSelect }) {
       tabIndex={disabled ? -1 : 0}
       onKeyDown={onKeyDown}
       onClick={() => !disabled && onSelect()}
-      className={`rounded-3 p-2 transition-all duration-200 ${
-        selected ? "bg-primary-50" : disabled ? "bg-iron-50 cursor-not-allowed" : "bg-white cursor-pointer hover-bg-iron-50"
+      className={`rounded-3 px-2 py-2 transition-all duration-200 ${
+        selected ? "bg-primary-50" : disabled ? "cursor-not-allowed" : "cursor-pointer hover-bg-iron-50"
       }`}
-      style={{ border: `1px solid var(${selected ? "--primary-color-400" : "--tone-border-muted"})` }}
     >
-      <div className={`d-flex align-items-start gap-2 ${disabled ? "opacity-60" : ""}`}>
+      <div className="d-flex align-items-start gap-2">
         <input
           type="radio"
           className="form-check-input mt-1 flex-shrink-0 pe-none"
@@ -652,124 +558,112 @@ function OptionCard({ option, selected, conflict, onSelect }) {
           disabled={disabled}
           readOnly
           tabIndex={-1}
+          aria-hidden="true"
         />
-        <div className="d-flex flex-column gap-1 flex-grow-1">
-          <div className="d-flex align-items-center flex-wrap gap-2">
-            <span className="fw-medium">{option.title}</span>
-            {option.recommended && applicable && (
-              <Pill tone="info" icon={Sparkles}>Recommended</Pill>
+        <div className="d-flex flex-column flex-grow-1" style={{ minWidth: 0 }}>
+          <div className={disabled ? "opacity-50" : ""}>
+            <div className="d-flex align-items-baseline flex-wrap column-gap-2">
+              <span className="fw-medium">{option.title}</span>
+              {option.recommended && applicable && (
+                <span className="font-size-xs color-primary text-nowrap">Recommended</span>
+              )}
+            </div>
+            {option.summary && option.summary !== option.title && (
+              <span className="d-block font-size-xs text-iron-600">{option.summary}</span>
             )}
+            <Meta
+              className="mt-1"
+              items={[
+                kinds.length > 0 && kinds.join(", "),
+                // Only worth saying when it is not the obvious "fixes this".
+                (connected || !option.fixes?.all) && option.fixes?.label && (
+                  <span className={option.fixes.all ? "" : "text-old-lace-700"}>{option.fixes.label}</span>
+                ),
+                option.effort?.label,
+                option.checked === true && (
+                  <span className="text-fern-700 d-inline-flex align-items-center gap-1" title="Re-checked against the timetable rules">
+                    <ShieldCheck size={11} aria-hidden="true" /> Verified
+                  </span>
+                ),
+                option.checked === false && <span title="Could not be fully re-checked in advance">Not verified</span>,
+              ]}
+            />
           </div>
-          {option.summary && option.summary !== option.title && (
-            <span className="font-size-xs text-iron-600">{option.summary}</span>
+
+          {!applicable && (
+            <span className="d-block font-size-xs text-old-lace-700 mt-1">
+              Needs a manual change, so it can't be applied automatically.
+              {option.apply?.manual_steps?.map((step) => (
+                <span key={step.step} className="d-block">Step {step.step}: {step.reason}</span>
+              ))}
+            </span>
           )}
-          <div className="d-flex flex-wrap align-items-center gap-1">
-            <Pill tone={option.fixes?.all ? "success" : "muted"} icon={Check}>{option.fixes?.label}</Pill>
-            {option.effort && (
-              <span className={`font-size-xs d-inline-flex align-items-center gap-1 px-1 ${EFFORT_TONE[option.effort.level] ?? ""}`}>
-                <EffortBars level={option.effort.level} /> {option.effort.label}
-              </span>
+          {applicable && conflict && (
+            <span className="d-block font-size-xs text-iron-500 mt-1">
+              Overlaps the solution chosen for another problem.
+            </span>
+          )}
+
+          {steps.length > 0 && (
+            <button
+              type="button"
+              className="align-self-start d-inline-flex align-items-center gap-1 border-none bg-none p-0 mt-1 font-size-xs color-primary"
+              onClick={(event) => {
+                event.stopPropagation();
+                setShowSteps((value) => !value);
+              }}
+              aria-expanded={showSteps}
+            >
+              {showSteps ? "Hide proposed changes" : `View proposed changes${steps.length > 1 ? ` · ${steps.length}` : ""}`}
+              <motion.span animate={{ rotate: showSteps ? 180 : 0 }} transition={{ duration: 0.18 }} className="d-inline-flex">
+                <ChevronDown size={12} aria-hidden="true" />
+              </motion.span>
+            </button>
+          )}
+          <AnimatePresence initial={false}>
+            {showSteps && (
+              <motion.div key="steps" {...collapse} className="overflow-hidden" onClick={(e) => e.stopPropagation()}>
+                <div className="pt-2">
+                  <StepList steps={steps} omit={[option.title, option.summary]} />
+                </div>
+              </motion.div>
             )}
-            {option.checked === true && (
-              <Pill tone="success" icon={ShieldCheck} title="Re-checked against the timetable rules">Verified</Pill>
-            )}
-            {option.checked === false && (
-              <Pill icon={ShieldQuestion} title="Could not be fully re-checked in advance">Not verified</Pill>
-            )}
-            {option.steps?.length > 0 && (
-              <Button
-                variant="ghost"
-                size="sm"
-                className="ms-auto"
-                onClick={(event) => {
-                  event.stopPropagation();
-                  setShowSteps((value) => !value);
-                }}
-                onKeyDown={(event) => event.stopPropagation()}
-                aria-expanded={showSteps}
-              >
-                {showSteps ? "Hide" : "Show"} {option.steps.length} {option.steps.length === 1 ? "change" : "changes"}
-                <motion.span animate={{ rotate: showSteps ? 180 : 0 }} transition={{ duration: 0.18 }} className="d-inline-flex">
-                  <ChevronDown size={12} />
-                </motion.span>
-              </Button>
-            )}
-          </div>
+          </AnimatePresence>
         </div>
       </div>
-
-      {!applicable && (
-        <div className="mt-2">
-          <Callout tone="warn" icon={Wrench}>
-            <span className="fw-medium">Needs manual changes, so it can't be applied automatically.</span>
-            {option.apply?.manual_steps?.map((step) => (
-              <div key={step.step}>Step {step.step}: {step.reason}</div>
-            ))}
-          </Callout>
-        </div>
-      )}
-      {applicable && conflict && (
-        <div className="mt-2">
-          <Callout tone="muted" icon={CircleAlert}>Overlaps a solution you chose for another problem.</Callout>
-        </div>
-      )}
-
-      <AnimatePresence initial={false}>
-        {showSteps && (
-          <motion.div key="steps" {...collapse} className="overflow-hidden" onClick={(e) => e.stopPropagation()}>
-            <div className="pt-2">
-              <StepList steps={option.steps} />
-            </div>
-          </motion.div>
-        )}
-      </AnimatePresence>
     </div>
   );
 }
 
-function EffortBars({ level }) {
-  const filled = { small: 1, medium: 2, large: 3 }[level] ?? 1;
+/** The exact changes of a solution: what each step does and each value's before → after. */
+function StepList({ steps, omit = [] }) {
   return (
-    <span className="d-inline-flex align-items-end" style={{ height: 9, gap: 1.5 }} aria-hidden>
-      {[4, 6.5, 9].map((height, i) => (
-        <span
-          key={height}
-          className={`rounded-1 ${i < filled ? "" : "opacity-30"}`}
-          style={{ width: 2.5, height, background: "currentColor" }}
-        />
-      ))}
-    </span>
-  );
-}
-
-function StepList({ steps }) {
-  return (
-    <div className="d-flex flex-column border rounded-3 bg-white">
-      {steps.map((step, index) => (
-        <div key={step.id ?? step.number} className={`d-flex gap-2 px-2 py-1 ${index ? "border-top" : ""}`}>
-          <span className="font-size-xs text-iron-500 fw-semibold mt-1">{step.number}.</span>
-          <div className="d-flex flex-column flex-grow-1">
+    <ol className="d-flex flex-column gap-2 m-0 p-0 list-unstyled">
+      {steps.map((step) => (
+        <li key={step.id ?? step.number} className="d-flex flex-column">
+          {/* A single step that only repeats the solution's own wording shows just its values. */}
+          {!(steps.length === 1 && omit.includes(step.text)) && (
             <span>
-              <span className="font-size-xs fw-semibold text-uppercase text-primary-700 me-1">{step.action_label}</span>
+              {steps.length > 1 && <span className="text-iron-500 tabular-nums me-1">{step.number}.</span>}
               {step.text}
             </span>
-            {step.changes?.map((change) => (
-              <span key={change.field} className="d-flex align-items-center gap-1 font-size-xs tabular-nums">
-                <span className="text-iron-500">{change.label}:</span>
-                <span className="text-iron-400 text-decoration-line-through">{change.from ?? "—"}</span>
-                <ArrowRight size={10} className="text-iron-400" />
-                <span className="fw-medium">{change.to ?? "—"}</span>
-              </span>
-            ))}
-          </div>
-        </div>
+          )}
+          {step.changes?.map((change) => (
+            <span key={change.field} className="d-flex flex-wrap align-items-center column-gap-1 font-size-xs tabular-nums">
+              <span className="text-iron-500">{change.label}</span>
+              <span className="text-iron-500 text-decoration-line-through">{change.from ?? "—"}</span>
+              <ArrowRight size={10} className="text-iron-400" aria-label="to" />
+              <span className="fw-medium">{change.to ?? "—"}</span>
+            </span>
+          ))}
+        </li>
       ))}
-    </div>
+    </ol>
   );
 }
 
 /* ------------------------------------------------------------------ */
-/* Sticky action bar                                                   */
+/* Footer                                                              */
 /* ------------------------------------------------------------------ */
 
 function ActionBar({ selectedCount, total, onClear, onCancel, onContinue }) {
@@ -777,31 +671,38 @@ function ActionBar({ selectedCount, total, onClear, onCancel, onContinue }) {
     return (
       <Footer>
         <span />
-        <button className={plainBtn} onClick={onCancel}>Close</button>
+        <Button variant="ghost" size="sm" onClick={onCancel}>Close</Button>
       </Footer>
     );
   }
   return (
     <Footer>
-      <div className="d-flex flex-column gap-1" style={{ width: "45%" }}>
-        <div className="progress" style={{ height: 4 }}>
-          <div className="progress-bar bg-fern-500" style={{ width: `${(selectedCount / total) * 100}%` }} />
-        </div>
-        <span className="font-size-xs text-iron-600">
-          <span className="fw-semibold"><NumberFlow value={selectedCount} /></span> of {total}{" "}
-          {total === 1 ? "problem" : "problems"} solved
+      <div className="d-flex flex-column gap-1 flex-grow-1" style={{ minWidth: 0, maxWidth: "14rem" }}>
+        <span className="font-size-xs text-iron-600 text-nowrap">
+          <span className="fw-semibold tabular-nums"><NumberFlow value={selectedCount} /></span> of {total} resolved
           {selectedCount > 0 && (
-            <button className="border-none bg-none text-iron-500 text-decoration-underline ms-2 p-0" onClick={onClear}>
+            <Button variant="link" size="sm" className="ms-2 font-size-xs" onClick={onClear}>
               Clear
-            </button>
+            </Button>
           )}
         </span>
+        <div
+          className="progress"
+          style={{ height: 3 }}
+          role="progressbar"
+          aria-label="Problems with a selected solution"
+          aria-valuemin={0}
+          aria-valuemax={total}
+          aria-valuenow={selectedCount}
+        >
+          <div className="progress-bar bg-fern-500" style={{ width: `${(selectedCount / total) * 100}%` }} />
+        </div>
       </div>
-      <div className="d-flex align-items-center gap-3">
-        <button className={plainBtn} onClick={onCancel}>Cancel</button>
-        <button className={`${primaryBtn} ${selectedCount ? "" : "opacity-50"}`} disabled={!selectedCount} onClick={onContinue}>
-          Review {selectedCount || ""} {selectedCount === 1 ? "solution" : "solutions"} <ArrowRight size={13} />
-        </button>
+      <div className="d-flex align-items-center gap-2 flex-shrink-0">
+        <Button variant="ghost" size="sm" onClick={onCancel}>Cancel</Button>
+        <Button size="sm" iconRight={ArrowRight} disabled={!selectedCount} onClick={onContinue}>
+          Review changes
+        </Button>
       </div>
     </Footer>
   );
@@ -815,77 +716,68 @@ function ConfirmView({ version, problems, selection, apply, onBack, onApply }) {
   const chosen = problems
     .map((problem) => ({ problem, option: findOption(problem, selection[problem.id]) }))
     .filter((entry) => entry.option);
-  const skipped = problems.length - chosen.length;
-  const changeCount = chosen.reduce((sum, { option }) => sum + (option.steps?.length ?? 0), 0);
+  const unresolved = problems.length - chosen.length;
+  const allSteps = chosen.flatMap(({ option }) => option.steps ?? []);
+  const issuesFixed = chosen.reduce((sum, { option }) => sum + (option.fixes?.count ?? 0), 0);
+  const kindCounts = changeKinds(allSteps, { count: true });
   const error = apply.isError ? apiError(apply.error) : null;
 
   return (
     <>
       <div className="drawer-content font-size-sm">
-        <div className="d-flex flex-column gap-1 px-3 py-3 border-bottom">
-          <Button
-            variant="ghost"
-            size="sm"
-            className="align-self-start"
-            onClick={onBack}
-            disabled={apply.isPending}
-          >
-            <ArrowLeft size={12} /> Back to problems
-          </Button>
-          <span className="fw-semibold">
-            Apply {chosen.length} {chosen.length === 1 ? "solution" : "solutions"}
-          </span>
-          <span className="font-size-xs text-iron-600">
-            A new version is created from <span className="fw-medium">{version?.label ?? "this version"}</span> with{" "}
-            {changeCount} {changeCount === 1 ? "change" : "changes"} and generated straight away. This version stays as it is.
-          </span>
-        </div>
+        <header className="d-flex flex-column gap-1 px-2 pt-2 pb-3">
+          <span className="fw-semibold" style={{ fontSize: "1rem" }}>Review changes</span>
+          <Meta
+            items={[
+              `${chosen.length} ${chosen.length === 1 ? "solution" : "solutions"}`,
+              `${issuesFixed} ${issuesFixed === 1 ? "issue" : "issues"} resolved`,
+              ...kindCounts,
+              unresolved > 0 && <span className="text-old-lace-700">{unresolved} still unresolved</span>,
+            ]}
+          />
+          <p className="m-0 font-size-xs text-iron-600">
+            These change the settings and requests the timetable is generated from. A new version is created from{" "}
+            <span className="fw-medium">{version?.label ?? "this version"}</span> and generated straight away; this
+            version stays as it is.
+          </p>
+        </header>
 
-        <div className="d-flex flex-column gap-2 px-3 py-2">
-          {skipped > 0 && (
-            <Callout tone="warn" icon={CircleAlert}>
-              {skipped} {skipped === 1 ? "problem has" : "problems have"} no solution selected and may still appear in the new version.
-            </Callout>
+        <AnimatePresence>
+          {error && (
+            <motion.div {...fade} role="alert" className="d-flex align-items-start gap-2 px-2 pb-3">
+              <CircleAlert size={16} className="text-red-700 flex-shrink-0" aria-hidden="true" />
+              <div className="d-flex flex-column font-size-xs">
+                <span className="fw-medium text-red-700">{error.title}</span>
+                <span className="text-iron-600">{error.description}</span>
+              </div>
+            </motion.div>
           )}
-          <AnimatePresence>
-            {error && (
-              <motion.div {...fade} role="alert">
-                <Callout tone="danger" icon={CircleAlert}>
-                  <div className="fw-medium">{error.title}</div>
-                  <div>{error.description}</div>
-                </Callout>
-              </motion.div>
-            )}
-          </AnimatePresence>
+        </AnimatePresence>
 
-          {chosen.map(({ problem, option }) => (
-            <div key={problem.id} className="card rounded-3 p-2 d-flex flex-column gap-2">
-              <div className="d-flex flex-column">
-                <span className="font-size-xs text-iron-500">{problem.day_label}</span>
-                <span className="fw-medium">{problem.title}</span>
+        <div className="d-flex flex-column px-2 pb-3">
+          {chosen.map(({ problem, option }, index) => (
+            <div key={problem.id} className={`d-flex flex-column gap-2 py-2 ${index ? "border-top" : ""}`}>
+              <div className="d-flex align-items-start gap-2">
+                <Check size={16} className="text-fern-600 flex-shrink-0 mt-1" aria-hidden="true" />
+                <div className="d-flex flex-column" style={{ minWidth: 0 }}>
+                  <span className="fw-medium">{option.title}</span>
+                  <Meta items={[problem.day_label, problem.title]} />
+                </div>
               </div>
-              <div className={`d-flex align-items-center gap-2 rounded-3 px-2 py-1 ${TONE.success}`} style={toneBorder("success")}>
-                <Check size={13} />
-                <span className="fw-medium">{option.title}</span>
+              <div style={INDENT}>
+                <StepList steps={option.steps ?? []} omit={[option.title, option.summary]} />
               </div>
-              <StepList steps={option.steps ?? []} />
             </div>
           ))}
         </div>
       </div>
       <Footer>
         <span className="font-size-xs text-iron-500">You can activate the new version once it is generated.</span>
-        <div className="d-flex align-items-center gap-3">
-          <button className={plainBtn} onClick={onBack} disabled={apply.isPending}>Back</button>
-          <button className={primaryBtn} onClick={onApply} disabled={apply.isPending || !chosen.length}>
-            {apply.isPending ? (
-              <>
-                <span className="spinner-border spinner-border-sm" style={iconBox("0.8rem")} /> Applying…
-              </>
-            ) : (
-              "Apply and generate"
-            )}
-          </button>
+        <div className="d-flex align-items-center gap-2 flex-shrink-0">
+          <Button variant="ghost" size="sm" icon={ArrowLeft} onClick={onBack} disabled={apply.isPending}>Back</Button>
+          <Button size="sm" loading={apply.isPending} disabled={!chosen.length} onClick={onApply}>
+            {apply.isPending ? "Applying…" : "Apply and generate"}
+          </Button>
         </div>
       </Footer>
     </>
@@ -908,74 +800,65 @@ function ResultView({ result, onClose, onOpenVersion }) {
   return (
     <>
       <div className="drawer-content font-size-sm">
-        <div className="d-flex flex-column align-items-center text-center gap-1 px-3 py-4 border-bottom">
-          <motion.span
-            className="d-inline-flex align-items-center justify-content-center rounded-circle bg-fern-500 text-white mb-1"
-            style={iconBox("2.5rem")}
-            initial={{ scale: 0.5, opacity: 0 }}
-            animate={{ scale: 1, opacity: 1 }}
-            transition={{ type: "spring", stiffness: 380, damping: 22 }}
-          >
-            <Check size={20} strokeWidth={2.5} />
-          </motion.span>
-          <span className="fw-semibold">Solutions applied</span>
-          <span className="font-size-xs text-iron-600">{result?.message}</span>
-          <div className="d-flex align-items-center gap-2 mt-2">
-            <VersionPill version={result?.source_version} caption="Unchanged" />
-            <ArrowRight size={13} className="text-iron-400" />
-            <VersionPill version={result?.new_version} caption="Generating" active />
-          </div>
-        </div>
+        <header className="d-flex flex-column gap-1 px-2 pt-2 pb-3">
+          <span className="d-flex align-items-center gap-2">
+            <motion.span
+              className="d-inline-flex text-fern-600"
+              initial={{ scale: 0.6, opacity: 0 }}
+              animate={{ scale: 1, opacity: 1 }}
+              transition={{ type: "spring", stiffness: 380, damping: 24 }}
+            >
+              <CircleCheckBig size={18} aria-hidden="true" />
+            </motion.span>
+            <span className="fw-semibold" style={{ fontSize: "1rem" }}>Solutions applied</span>
+          </span>
+          {result?.message && <p className="m-0 font-size-xs text-iron-600">{result.message}</p>}
+          <span className="d-flex align-items-center flex-wrap gap-2 font-size-xs mt-1">
+            <span className="text-iron-500">
+              <span className="fw-medium text-iron-900">{result?.source_version?.label ?? "—"}</span> unchanged
+            </span>
+            <ArrowRight size={12} className="text-iron-400" aria-hidden="true" />
+            <span className="text-iron-500 d-inline-flex align-items-center gap-1">
+              <span className="fw-medium text-iron-900">{result?.new_version?.label ?? "—"}</span>
+              <span className="spinner-border text-iron-400" style={spinner("0.55rem")} aria-hidden="true" /> generating
+            </span>
+          </span>
+        </header>
 
         {changes.length > 0 && (
-          <div className="d-flex flex-column gap-2 px-3 py-2">
-            <span className="fw-semibold">Changes made ({changes.length})</span>
-            <div className="border rounded-3 bg-white">
-              {changes.map((change, index) => (
-                <div
-                  key={`${change.solution_id}-${change.step}-${index}`}
-                  className={`d-flex align-items-start gap-2 px-2 py-1 ${index ? "border-top" : ""}`}
-                >
-                  {change.applied ? (
-                    <Check size={13} className="text-fern-600 flex-shrink-0 mt-1" />
-                  ) : (
-                    <CircleAlert size={13} className="text-old-lace-600 flex-shrink-0 mt-1" />
-                  )}
-                  <div className="d-flex flex-column">
-                    <span>{change.text}</span>
-                    {change.reason && <span className="font-size-xs text-iron-500">{change.reason}</span>}
-                  </div>
+          <div className="d-flex flex-column px-2 pb-3">
+            <span className="font-size-xs fw-medium text-iron-500 pb-1">Changes made · {changes.length}</span>
+            {changes.map((change, index) => (
+              <div
+                key={`${change.solution_id}-${change.step}-${index}`}
+                className={`d-flex align-items-start gap-2 py-2 ${index ? "border-top" : ""}`}
+              >
+                {change.applied ? (
+                  <Check size={14} className="text-fern-600 flex-shrink-0 mt-1" aria-label="Applied" />
+                ) : (
+                  <CircleAlert size={14} className="text-old-lace-600 flex-shrink-0 mt-1" aria-label="Not applied" />
+                )}
+                <div className="d-flex flex-column">
+                  <span>{change.text}</span>
+                  {change.reason && <span className="font-size-xs text-iron-500">{change.reason}</span>}
                 </div>
-              ))}
-            </div>
+              </div>
+            ))}
             {failed > 0 && (
-              <span className="font-size-xs text-old-lace-700">{failed} step(s) were not applied and need a manual change.</span>
+              <span className="font-size-xs text-old-lace-700 pt-1">
+                {failed} {failed === 1 ? "step was" : "steps were"} not applied and need a manual change.
+              </span>
             )}
           </div>
         )}
       </div>
       <Footer>
-        <button className={plainBtn} onClick={onClose}>Stay on this version</button>
-        <button className={primaryBtn} onClick={openNewVersion} disabled={!result?.new_version}>
-          Open {result?.new_version?.label ?? "new version"} <ArrowRight size={13} />
-        </button>
+        <Button variant="ghost" size="sm" onClick={onClose}>Stay on this version</Button>
+        <Button size="sm" iconRight={ArrowRight} onClick={openNewVersion} disabled={!result?.new_version}>
+          Open {result?.new_version?.label ?? "new version"}
+        </Button>
       </Footer>
     </>
-  );
-}
-
-function VersionPill({ version, caption, active }) {
-  return (
-    <div
-      className={`d-flex flex-column align-items-start rounded-3 px-2 py-1 ${TONE[active ? "info" : "muted"]}`}
-      style={toneBorder(active ? "info" : "muted")}
-    >
-      <span className="fw-medium text-iron-900">{version?.label ?? "—"}</span>
-      <span className="font-size-xs d-inline-flex align-items-center gap-1">
-        {active && <span className="spinner-border" style={iconBox("0.55rem")} />}
-        {caption}
-      </span>
-    </div>
   );
 }
 
@@ -985,13 +868,8 @@ function VersionPill({ version, caption, active }) {
 
 function EmptyState({ icon: Icon, title, description, tone = "muted", children }) {
   return (
-    <div className="d-flex flex-column align-items-center justify-content-center text-center gap-1 flex-grow-1 px-3 py-5 font-size-sm">
-      <span
-        className={`d-inline-flex align-items-center justify-content-center rounded-3 mb-1 ${TONE[tone]}`}
-        style={toneBorder(tone, iconBox("2.5rem"))}
-      >
-        <Icon size={18} />
-      </span>
+    <div className="d-flex flex-column align-items-center justify-content-center text-center gap-1 flex-grow-1 px-2 py-5 font-size-sm">
+      <Icon size={22} className={`mb-1 ${TONE_TEXT[tone]}`} aria-hidden="true" />
       <span className="fw-semibold">{title}</span>
       {description && <span className="font-size-xs text-iron-600 mb-2">{description}</span>}
       {children}
@@ -1001,12 +879,12 @@ function EmptyState({ icon: Icon, title, description, tone = "muted", children }
 
 function LoadingState() {
   return (
-    <div className="drawer-content d-flex flex-column gap-2 px-3 py-3">
-      <RectangleSkeleton width="40%" height="0.6rem" />
-      <RectangleSkeleton width="70%" height="0.9rem" />
-      <RectangleSkeleton width="100%" height="2.5rem" />
-      {[...Array(3)].map((_, i) => (
-        <RectangleSkeleton key={i} width="100%" height="3.5rem" />
+    <div className="drawer-content d-flex flex-column gap-2 px-2 py-2">
+      <RectangleSkeleton width="30%" height="0.6rem" />
+      <RectangleSkeleton width="45%" height="1rem" />
+      <RectangleSkeleton width="80%" height="0.6rem" />
+      {[...Array(4)].map((_, i) => (
+        <RectangleSkeleton key={i} width="100%" height="2.75rem" />
       ))}
     </div>
   );
