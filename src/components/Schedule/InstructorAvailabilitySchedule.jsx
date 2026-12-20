@@ -1,5 +1,5 @@
 import React, { useState, useMemo, useCallback } from "react";
-import { tr } from "../../i18n/T";
+import T, { tr } from "../../i18n/T";
 
 const DAYS = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"];
 const DAY_SHORT = { Monday: "Mon", Tuesday: "Tue", Wednesday: "Wed", Thursday: "Thu", Friday: "Fri" };

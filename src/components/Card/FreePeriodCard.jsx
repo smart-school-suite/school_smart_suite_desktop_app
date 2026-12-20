@@ -1,6 +1,6 @@
 import { Icon } from "@iconify/react";
 import { Coffee } from "lucide-react";
-import { tr } from "../../i18n/T";
+import T, { tr } from "../../i18n/T";
 
 /**
  * A period left free on the generated timetable (a requested free period,

@@ -6,7 +6,7 @@ import { makeExamConstraintEditor } from "./ExamConstraintWizard";
 import { EntitySelect, ExamDateSelect, formatExamDate, MinutesInput, SetupNotice, TimeRange } from "./fields";
 import { useKindState, useTimetableKind } from "../TimetableKindContext";
 import Button from "../../components/Buttons/Button";
-import { tr } from "../../i18n/T";
+import T, { tr } from "../../i18n/T";
 const useConstraint = (key) => useKindState((state) => state.constraints?.[key]);
 
 /* -------------------------------------------------------------------------- */

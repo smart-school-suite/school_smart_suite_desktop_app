@@ -13,7 +13,7 @@ import "../styles/constraintWizard.css";
 import { useKindState, useTimetableKind } from "./TimetableKindContext";
 import Button from "../components/Buttons/Button";
 import { DRAWER_SIZE } from "@/constants/ui";
-import { tr } from "../i18n/T";
+import T, { tr } from "../i18n/T";
 const CATEGORY_ICONS = {
   schedule_constraint: "lucide:calendar-clock",
   course_constraint: "lucide:book-open",
