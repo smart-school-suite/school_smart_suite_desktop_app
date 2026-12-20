@@ -1,6 +1,7 @@
 import { Icon } from "@iconify/react";
 import { AnimatePresence, motion } from "framer-motion";
 import { useRef, useState } from "react";
+import T from "../../../i18n/T";
 
 export const ImageUploadComponent = ({
   onImageUpload,
@@ -72,7 +73,7 @@ export const ImageUploadComponent = ({
   return (
     <div className="image-input-container">
       <label htmlFor="eventImage" className="font-size-sm">
-        Event Image (optional)
+        <T>Event Image (optional)</T>
       </label>
       <div className="custom-image-input-container" onClick={handleClick}>
         <div className="d-flex flex-column justify-content-center align-items-center gap-2 w-100  rounded">
@@ -120,7 +121,7 @@ export const ImageUploadComponent = ({
                 ></motion.div>
               </div>
               <div className="d-flex flex-row align-items-center justify-content-between">
-                <span className="font-size-sm text-success">Looks Good</span>
+                <span className="font-size-sm text-success"><T>Looks Good</T></span>
                 <motion.div
                   className="d-flex flex-row align-items-center gap-1 font-size-sm"
                   initial={{ opacity: 0 }}

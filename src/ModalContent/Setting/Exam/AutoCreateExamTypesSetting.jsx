@@ -3,6 +3,7 @@ import { useUpdateSetting } from "../../../hooks/schoolBranchSetting/useUpdateSe
 import FormErrorBanner from "../../../components/errors/FormErrorBanner";
 import { useFormError } from "../../../hooks/form/useFormError";
 import Button, { CloseButton } from "../../../components/Buttons/Button";
+import T from "../../../i18n/T";
 export const EXAM_TYPE_OPTIONS = [
   {
     value: "ca_and_exam",
@@ -49,7 +50,7 @@ function AutoCreateExamTypesSetting({ handleClose = () => {}, rowData }) {
         style={{ height: "6dvh", background: "#f9f9f9" }}
       >
         <div className="d-flex flex-row align-items-center justify-content-between">
-          <span className="font-size-sm fw-semibold">Exams to Create Automatically</span>
+          <span className="font-size-sm fw-semibold"><T>Exams to Create Automatically</T></span>
           <CloseButton onClick={handleClose} disabled={isPending} />
         </div>
       </div>
@@ -67,7 +68,7 @@ function AutoCreateExamTypesSetting({ handleClose = () => {}, rowData }) {
           </div>
         )}
         <span className="text-iron-400">
-          Which exams are also created for specialties whose semester has the same dates.
+          <T>Which exams are also created for specialties whose semester has the same dates.</T>
         </span>
         {EXAM_TYPE_OPTIONS.map((option) => (
           <label
@@ -103,9 +104,9 @@ function AutoCreateExamTypesSetting({ handleClose = () => {}, rowData }) {
             onClick={handleClose}
             disabled={isPending}
           >
-            Cancel
+            <T>Cancel</T>
           </Button>
-          <Button className="w-50" onClick={handleUpdate} loading={isPending}>Save Changes</Button>
+          <Button className="w-50" onClick={handleUpdate} loading={isPending}><T>Save Changes</T></Button>
         </div>
       </div>
     </div>

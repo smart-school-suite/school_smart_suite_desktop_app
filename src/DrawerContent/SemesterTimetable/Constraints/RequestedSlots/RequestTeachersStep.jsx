@@ -9,6 +9,7 @@ import { setRequestTeachers } from "../../../../Slices/SemesterTimetable/semeste
 import { requestEntryOf } from "../../../../utils/semesterTimetable/requestedSlots";
 import { filterTeachers } from "../../../../utils/teacher/teacherFilters";
 import { teacherCardsFrom } from "./useRequestOptions";
+import { tr } from "../../../../i18n/T";
 
 /**
  * Pick the teachers the requests are for, from the teachers who teach this
@@ -60,7 +61,7 @@ export function RequestTeachersStep({ config, nextStep, previousStep }) {
     >
       <div className="d-flex flex-column gap-3">
         <SearchInput
-          placeholder="Search by name, qualification or level"
+          placeholder={tr("Search by name, qualification or level")}
           value={search}
           onChange={(value) => setSearch(value ?? "")}
           enableShortcut={false}
@@ -77,7 +78,7 @@ export function RequestTeachersStep({ config, nextStep, previousStep }) {
               onClick={toggleAllVisible}
               disabled={visibleIds.length === 0}
             >
-              {allVisibleSelected ? "Deselect all" : "Select all"}
+              {allVisibleSelected ? tr("Deselect all") : tr("Select all")}
             </button>
           </div>
         )}

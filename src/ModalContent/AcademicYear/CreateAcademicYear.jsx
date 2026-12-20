@@ -13,6 +13,7 @@ import { allFieldsValid } from "../../utils/functions";
 import FormErrorBanner from "../../components/errors/FormErrorBanner";
 import { useFormError } from "../../hooks/form/useFormError";
 import Button from "../../components/Buttons/Button";
+import T, { tr } from "../../i18n/T";
 function CreateAcademicYear({ handleClose }) {
   const dateRangeRef = useRef();
   const specialtyRef = useRef();
@@ -83,7 +84,7 @@ function CreateAcademicYear({ handleClose }) {
     <>
       <div className="w-100 d-flex flex-column gap-4">
         <div className="d-flex flex-row align-items-center justify-content-between mb-3 w-100">
-          <span className="m-0">Create Academic Year</span>
+          <span className="m-0"><T>Create Academic Year</T></span>
           <span
             className="m-0"
             onClick={() => {
@@ -119,7 +120,7 @@ function CreateAcademicYear({ handleClose }) {
           </div>
           <div>
             <label htmlFor="specialty" className="font-size-sm">
-              Specialty
+              <T>Specialty</T>
             </label>
             <CustomDropdown
               data={specialties?.data || []}
@@ -129,7 +130,7 @@ function CreateAcademicYear({ handleClose }) {
               onSelect={(value) =>
                 handleStateChange("specialty_id", value, setFormData)
               }
-              placeholder="Select Specialty"
+              placeholder={tr("Select Specialty")}
               error={errors.specialty_id}
               isLoading={isSpecialtyLoading}
               errorMessage="Specialty Required"
@@ -142,7 +143,7 @@ function CreateAcademicYear({ handleClose }) {
           </div>
           <div>
             <label htmlFor="academicYear" className="font-size-sm">
-              Academic Year
+              <T>Academic Year</T>
             </label>
             <CustomDropdown
               data={academicYears?.data || []}
@@ -152,7 +153,7 @@ function CreateAcademicYear({ handleClose }) {
               onSelect={(value) =>
                 handleStateChange("system_academic_year_id", value, setFormData)
               }
-              placeholder="Select Academic Year"
+              placeholder={tr("Select Academic Year")}
               error={errors.system_academic_year_id}
               isLoading={isAcademicYearLoading}
               errorMessage="System Academic Year Required"
@@ -179,7 +180,7 @@ function CreateAcademicYear({ handleClose }) {
               }}
               loading={isPending}
             >
-              Create Academic Year
+              <T>Create Academic Year</T>
             </Button>
           </div>
         </div>

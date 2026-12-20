@@ -2,6 +2,7 @@ import { UserRoundArrowLeft } from "lucide-react";
 import { useBulkMarkStudentAsDropout } from "../../hooks/student/useBulkMarkStudentAsDropout";
 import { DROPOUT_OUTCOMES } from "./MarkAsDropout";
 import StudentActionDialog, { plural, studentsFrom } from "./StudentActionDialog";
+import { tr } from "../../i18n/T";
 
 function BulkMarkStudentAsDropout({ resetAll, handleClose, rowData, bulkData }) {
   const students = studentsFrom(rowData, bulkData);
@@ -9,10 +10,10 @@ function BulkMarkStudentAsDropout({ resetAll, handleClose, rowData, bulkData }) 
   return (
     <StudentActionDialog
       students={students}
-      title="Mark as drop-outs"
+      title={tr("Mark as drop-outs")}
       icon={UserRoundArrowLeft}
       tone="danger"
-      description="Use this when the students have left the school. Nothing is deleted."
+      description={tr("Use this when the students have left the school. Nothing is deleted.")}
       outcomes={DROPOUT_OUTCOMES}
       confirmLabel={`Mark ${plural(students.length, "student")}`}
       errorTitle="Failed To Mark Students As Drop-outs"

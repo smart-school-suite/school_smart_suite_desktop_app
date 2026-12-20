@@ -7,6 +7,7 @@ import { useGetSpecialties } from "../../hooks/specialty/useGetSpecialties";
 import FormErrorBanner from "../../components/errors/FormErrorBanner";
 import { useFormError } from "../../hooks/form/useFormError";
 import Button from "../../components/Buttons/Button";
+import T, { tr } from "../../i18n/T";
 function BulkRemoveTeacherSpecialtyPreference({
   handleClose,
   bulkData,
@@ -86,7 +87,7 @@ function BulkRemoveTeacherSpecialtyPreference({
   return (
     <>
       <div className="d-flex flex-row align-items-center justify-content-between mb-3">
-        <span>Remove Teacher Specialty Preferences</span>
+        <span><T>Remove Teacher Specialty Preferences</T></span>
         <span onClick={handleClose} style={{ cursor: "pointer" }}>
           <Icon icon="proicons:cancel" />
         </span>
@@ -95,7 +96,7 @@ function BulkRemoveTeacherSpecialtyPreference({
       {/* Select All */}
       <div className="d-flex flex-row align-items-center justify-content-end">
         <div className="d-flex align-items-center gap-2">
-          <span className="font-size-sm">Select All</span>
+          <span className="font-size-sm"><T>Select All</T></span>
           <div>
             <input
               type="checkbox"
@@ -117,7 +118,7 @@ function BulkRemoveTeacherSpecialtyPreference({
           className={`${
             darkMode ? "dark-mode-input" : ""
           } w-100 form-control font-size-sm`}
-          placeholder="Search Specialty"
+          placeholder={tr("Search Specialty")}
           value={searchTerm}
           onChange={(e) => setSearchTerm(e.target.value)}
         />
@@ -187,7 +188,7 @@ function BulkRemoveTeacherSpecialtyPreference({
         }}
         loading={isPending}
       >
-        Remove Specialty Preference
+        <T>Remove Specialty Preference</T>
       </Button>
     </>
   );

@@ -8,6 +8,7 @@ import {
 } from "../../../../Slices/SemesterTimetable/semesterTimetableSlice";
 import { numberSchema } from "../../../../utils/validation";
 import { Fragment } from "react";
+import T, { tr } from "../../../../i18n/T";
 function PeriodDuration({ handleClose }) {
   const periodDurationState = useSelector(
     (state) =>
@@ -18,7 +19,7 @@ function PeriodDuration({ handleClose }) {
     <>
       <div className="d-flex flex-column gap-3">
         <div className="d-flex flex-row align-items-center justify-content-between w-100">
-          <span className="m-0">Period Duration</span>
+          <span className="m-0"><T>Period Duration</T></span>
           <span
             className="m-0"
             onClick={() => {
@@ -31,10 +32,10 @@ function PeriodDuration({ handleClose }) {
         <div className="d-flex flex-column gap-2">
           <div>
             <label htmlFor="DailyFreePeriod" className="font-size-sm">
-              Duration
+              <T>Duration</T>
             </label>
             <NumberInput
-              placeholder="Enter Period Duration Minutes"
+              placeholder={tr("Enter Period Duration Minutes")}
               value={periodDurationState.duration_minutes.value ?? null}
               onChange={(value) =>
                 dispatch(
@@ -63,7 +64,7 @@ function PeriodDuration({ handleClose }) {
           </div>
           <div className="d-flex flex-column gap-2">
             <label htmlFor="breakPeriodDaysException" className="font-size-sm">
-              Period Duration Exception (optional)
+              <T>Period Duration Exception (optional)</T>
             </label>
             {periodDurationState.day_exceptions.map((exception, index) => (
               <Fragment key={index}>
@@ -73,7 +74,7 @@ function PeriodDuration({ handleClose }) {
                   </div>
                   <div className="w-75">
                     <NumberInput
-                      placeholder="Enter Period Duration Minutes"
+                      placeholder={tr("Enter Period Duration Minutes")}
                       value={periodDurationState?.day_exceptions?.find((d) => d.day === exception.day)?.duration_minutes ?? ""}
                       onChange={(value) =>
                         dispatch(

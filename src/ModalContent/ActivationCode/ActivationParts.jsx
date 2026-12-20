@@ -3,6 +3,7 @@ import { Badge } from "../../components/Renderer/badges";
 import { assetUrl } from "../../utils/assets";
 import { SECTION_HEADING_CLASS } from "../../utils/finance/additionalFeePayment";
 import { formatDate } from "../../DrawerContent/Finance/FeeTransactionDetails";
+import T from "../../i18n/T";
 
 /** Shared pieces of the student and teacher activation modals. */
 
@@ -35,7 +36,7 @@ export function ActivationHistory({ items }) {
   if (!items?.length) return null;
   return (
     <section className="d-flex flex-column gap-2">
-      <span className={SECTION_HEADING_CLASS}>Activations</span>
+      <span className={SECTION_HEADING_CLASS}><T>Activations</T></span>
       <div className="border rounded-3 d-flex flex-column">
         {items.map((item, index) => (
           <div

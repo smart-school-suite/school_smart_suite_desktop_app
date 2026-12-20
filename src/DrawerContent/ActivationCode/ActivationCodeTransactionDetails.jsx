@@ -6,6 +6,7 @@ import RectangleSkeleton from "../../components/SkeletonPageLoader/RectangularSk
 import { useGetActivationCodeTransactionDetails } from "../../hooks/activationCode/useGetActivationCodeTransactionDetails";
 import { SECTION_HEADING_CLASS, formatMoney } from "../../utils/finance/additionalFeePayment";
 import { Row, formatDate } from "../Finance/FeeTransactionDetails";
+import T, { tr } from "../../i18n/T";
 
 /*
  * One activation code purchase: what was paid, how, and the codes it bought
@@ -31,7 +32,7 @@ function ActivationCodeTransactionDetails({ drawerData, handleClose }) {
       <div className="drawer-content ps-2 pt-2">
         <div className="d-flex flex-column gap-3">
           <section className="d-flex flex-column align-items-center gap-1 border rounded-3 p-2 text-center">
-            <span className="font-size-xs text-iron-500">Amount paid</span>
+            <span className="font-size-xs text-iron-500"><T>Amount paid</T></span>
             <span className="fs-4 fw-semibold">{money(t.amount)}</span>
             <span className="font-size-xs text-iron-500">
               {[t.payment_method, formatDate(t.created_at)].filter(Boolean).join(" · ")}
@@ -39,7 +40,7 @@ function ActivationCodeTransactionDetails({ drawerData, handleClose }) {
           </section>
 
           <section className="d-flex flex-column gap-2">
-            <span className={SECTION_HEADING_CLASS}>Purchased</span>
+            <span className={SECTION_HEADING_CLASS}><T>Purchased</T></span>
             <div className="border rounded-3 d-flex flex-column">
               {lines.length > 0 && (
                 <div className="d-flex flex-column gap-2 p-2 border-bottom">
@@ -51,11 +52,11 @@ function ActivationCodeTransactionDetails({ drawerData, handleClose }) {
                 </div>
               )}
               <div className="d-flex flex-column gap-2 p-2">
-                <Row label="Codes">{t.codes_count ?? "—"}</Row>
-                <Row label="Used">
+                <Row label={tr("Codes")}>{t.codes_count ?? "—"}</Row>
+                <Row label={tr("Used")}>
                   {t.codes_count !== undefined ? `${t.used_codes ?? 0} of ${t.codes_count}` : "—"}
                 </Row>
-                <Row label="Total" strong>
+                <Row label={tr("Total")} strong>
                   {money(t.amount)}
                 </Row>
               </div>
@@ -63,27 +64,27 @@ function ActivationCodeTransactionDetails({ drawerData, handleClose }) {
           </section>
 
           <section className="d-flex flex-column gap-2">
-            <span className={SECTION_HEADING_CLASS}>Payment</span>
+            <span className={SECTION_HEADING_CLASS}><T>Payment</T></span>
             <div className="border rounded-3 d-flex flex-column gap-2 p-2">
-              <Row label="Status">{t.status ? <Badge status={t.status} /> : "—"}</Row>
-              <Row label="Transaction">
+              <Row label={tr("Status")}>{t.status ? <Badge status={t.status} /> : "—"}</Row>
+              <Row label={tr("Transaction")}>
                 <span className="font-monospace">{t.transaction_id || "—"}</span>
               </Row>
-              <Row label="Payment ref">
+              <Row label={tr("Payment ref")}>
                 <span className="font-monospace">{t.payment_ref || "—"}</span>
               </Row>
-              <Row label="Method">{t.payment_method || "—"}</Row>
-              <Row label="Date">{formatDate(t.created_at)}</Row>
+              <Row label={tr("Method")}>{t.payment_method || "—"}</Row>
+              <Row label={tr("Date")}>{formatDate(t.created_at)}</Row>
             </div>
           </section>
 
           <section className="d-flex flex-column gap-2">
-            <span className={SECTION_HEADING_CLASS}>Codes</span>
+            <span className={SECTION_HEADING_CLASS}><T>Codes</T></span>
             {isLoading && failureCount === 0 ? (
               <RectangleSkeleton width="100%" height="6rem" />
             ) : codes.length === 0 ? (
               <span className="font-size-sm text-iron-500">
-                The codes of this purchase could not be listed.
+                <T>The codes of this purchase could not be listed.</T>
               </span>
             ) : (
               <div className="border rounded-3 d-flex flex-column">
@@ -115,7 +116,7 @@ function ActivationCodeTransactionDetails({ drawerData, handleClose }) {
           <HorizontalDashedLine dashed={false} color="#ccc" thickness={0.5} />
           <div className="d-flex flex-row align-items-center justify-content-end p-2">
             <Button variant="ghost" onClick={() => handleClose?.()}>
-              Close
+              <T>Close</T>
             </Button>
           </div>
         </div>

@@ -13,6 +13,7 @@ import FormErrorBanner from "../../components/errors/FormErrorBanner";
 import { useFormError } from "../../hooks/form/useFormError";
 import { RichTextEditor } from "../../components/FormComponents/RichTextEditor/RichTextEditor";
 import Button from "../../components/Buttons/Button";
+import T from "../../i18n/T";
 function CreateElectionType({ handleClose }) {
   const { mutate: createElectionType, isPending } =
     useCreateElectionType(handleClose);
@@ -68,7 +69,7 @@ function CreateElectionType({ handleClose }) {
         <div className="d-flex flex-column gap-3">
           <div>
             <label htmlFor="electiontypetitle" className="font-size-sm">
-              Title
+              <T>Title</T>
             </label>
             <TextInput
               placeholder={"Student Union Government Elections"}
@@ -94,7 +95,7 @@ function CreateElectionType({ handleClose }) {
           </div>
           <div>
             <label htmlFor="description" className="font-size-sm">
-              Description
+              <T>Description</T>
             </label>
             <RichTextEditor
               placeholder={"Write A Short Description of election type"}
@@ -125,7 +126,7 @@ function CreateElectionType({ handleClose }) {
           <HorizontalDashedLine dashed={false} color="#ccc" thickness={0.5} />
           <div className="d-flex flex-row align-items-center justify-content-between p-2">
             <Button variant="ghost" onClick={() => handleClose()}>
-              Cancel
+              <T>Cancel</T>
             </Button>
             <Button
               onClick={() => {
@@ -133,7 +134,7 @@ function CreateElectionType({ handleClose }) {
               }}
               loading={isPending}
             >
-              Create Election Type
+              <T>Create Election Type</T>
             </Button>
           </div>
         </div>

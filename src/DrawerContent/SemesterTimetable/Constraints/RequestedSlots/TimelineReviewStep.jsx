@@ -8,6 +8,7 @@ import ToastSuccess from "../../../../components/Toast/ToastSuccess";
 import { dayLayoutFor } from "../../../../utils/semesterTimetable/periodEstimates";
 import { allRequests, requestEntryOf, requestsForDay, timeOf } from "../../../../utils/semesterTimetable/requestedSlots";
 import { dayLabel, dayShortLabel, fromMinutes, sortDays } from "../../../../utils/semesterTimetable/timeUtils";
+import T, { tr } from "../../../../i18n/T";
 
 const ALL = "all";
 
@@ -64,7 +65,7 @@ export function TimelineReviewStep({ config, field, nameOf, labelOf, noun, build
 
   const save = () => {
     handleClose();
-    toast.custom(<ToastSuccess title={savedTitle} description="They will be applied the next time you generate." />);
+    toast.custom(<ToastSuccess title={savedTitle} description={tr("They will be applied the next time you generate.")} />);
   };
 
   return (
@@ -77,7 +78,7 @@ export function TimelineReviewStep({ config, field, nameOf, labelOf, noun, build
           title={`No ${unit.many} yet`}
           action={
             <Button variant="secondary" onClick={() => goToStep(BUILDER)}>
-              Pick periods
+              <T>Pick periods</T>
             </Button>
           }
         />

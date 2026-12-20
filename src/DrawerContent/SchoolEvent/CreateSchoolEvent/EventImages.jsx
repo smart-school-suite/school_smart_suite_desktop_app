@@ -11,6 +11,7 @@ import {
 import { formatISODate } from "../../../utils/functions";
 import { EventImagesField, eventImageUrl, FilePreview } from "./EventContent";
 import Button from "../../../components/Buttons/Button";
+import T, { tr } from "../../../i18n/T";
 // How the event card will look with the chosen cover image.
 function CoverPreview({ cover, content }) {
   const reduceMotion = useReducedMotion();
@@ -50,7 +51,7 @@ function CoverPreview({ cover, content }) {
             style={{ color: "#0EA7E9" }}
           >
             <ImagePlus size={28} />
-            <span className="font-size-sm">Your cover image will appear here</span>
+            <span className="font-size-sm"><T>Your cover image will appear here</T></span>
           </motion.div>
         )}
       </AnimatePresence>
@@ -120,9 +121,9 @@ function EventImages({
       />
       <div className="d-flex flex-row align-items-center justify-content-between font-size-sm px-2 pt-2">
         <div className="d-flex flex-column">
-          <span className="fw-medium">Event Images</span>
+          <span className="fw-medium"><T>Event Images</T></span>
           <p className="text-iron-400">
-            Add photos that show what the event is about. They are optional.
+            <T>Add photos that show what the event is about. They are optional.</T>
           </p>
         </div>
         <div className="d-flex flex-row align-items-center gap-1 fw-semibold text-capitalize">
@@ -130,7 +131,7 @@ function EventImages({
           <span>{currentStep}</span>
           <span>of</span>
           <span>{fullStep}</span>
-          <span>Completed</span>
+          <span><T>Completed</T></span>
         </div>
       </div>
       <div
@@ -139,7 +140,7 @@ function EventImages({
       >
         <div className="d-flex flex-column gap-3">
           <div className="d-flex flex-column gap-1">
-            <span className="text-iron-400">Cover Preview</span>
+            <span className="text-iron-400"><T>Cover Preview</T></span>
             <CoverPreview cover={cover} content={moduleState?.content} />
           </div>
           <EventImagesField
@@ -166,7 +167,7 @@ function EventImages({
           <HorizontalDashedLine dashed={false} color="#ccc" thickness={0.5} />
           <div className="d-flex flex-row align-items-center justify-content-between p-2">
             <Button variant="ghost" onClick={() => previousStep()}>
-              <span>Back To Content</span>
+              <span><T>Back To Content</T></span>
             </Button>
             <Button onClick={() => nextStep()}>
               <AnimatePresence mode="wait" initial={false}>
@@ -178,7 +179,7 @@ function EventImages({
                   exit={{ opacity: 0, y: -4 }}
                   transition={{ duration: 0.15 }}
                 >
-                  {hasImages ? "Next" : "Skip For Now"}
+                  {hasImages ? tr("Next") : tr("Skip For Now")}
                 </motion.span>
               </AnimatePresence>
             </Button>

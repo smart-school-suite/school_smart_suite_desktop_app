@@ -12,6 +12,7 @@ import { setDaySlotCount } from "../../../../Slices/jointCourse/jointCourseTimet
 import { totalSlotCount } from "../../../../utils/jointCourseTimetable/slotDraft";
 import { MAX_SLOTS_PER_COURSE } from "../../../../utils/jointCourseTimetable/slotValidation";
 import { dayLabel, sortDays } from "../../../../utils/semesterTimetable/timeUtils";
+import { tr } from "../../../../i18n/T";
 
 function ConfigureDailySlots({ nextStep, previousStep, drawerData }) {
   const dispatch = useDispatch();
@@ -24,8 +25,8 @@ function ConfigureDailySlots({ nextStep, previousStep, drawerData }) {
 
   return (
     <WizardStep
-      title="How many slots does each day need?"
-      description="Set the number of separate teaching slots on each day. A slot is one block of teaching time in one hall; you'll set its exact time and hall next."
+      title={tr("How many slots does each day need?")}
+      description={tr("Set the number of separate teaching slots on each day. A slot is one block of teaching time in one hall; you'll set its exact time and hall next.")}
       footer={
         <WizardFooter
           onBack={previousStep}
@@ -42,12 +43,12 @@ function ConfigureDailySlots({ nextStep, previousStep, drawerData }) {
     >
       {ordered.length === 0 ? (
         <EmptyState
-          title="No teaching days selected"
+          title={tr("No teaching days selected")}
           text="Go back and choose the days this course holds."
         />
       ) : (
         <>
-          <Section label="Slots per day">
+          <Section label={tr("Slots per day")}>
             <ul className="jcs-counts">
               {ordered.map((day) => (
                 <DayCountRow
@@ -66,7 +67,7 @@ function ConfigureDailySlots({ nextStep, previousStep, drawerData }) {
             )}
           </Section>
 
-          <Section label="This week">
+          <Section label={tr("This week")}>
             <Stats
               items={[
                 { label: "Teaching days", value: ordered.length },

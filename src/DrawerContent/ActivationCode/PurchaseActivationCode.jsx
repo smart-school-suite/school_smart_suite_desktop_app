@@ -8,6 +8,7 @@ import HorizontalDashedLine from "../../components/DashedLine/HorizonetalDashedL
 import { setPurchaseCodeContext } from "../../Slices/activationCode/activationCodeSlice";
 import { useDispatch } from "react-redux";
 import Button from "../../components/Buttons/Button";
+import T, { tr } from "../../i18n/T";
 function PurchaseActivationCode({
   handleClose,
   nextStep,
@@ -97,9 +98,9 @@ function PurchaseActivationCode({
     <>
       <div className="d-flex flex-row justify-content-between align-items-center font-size-sm p-2">
         <div className="d-flex flex-column">
-          <span>Activation Codes</span>
+          <span><T>Activation Codes</T></span>
           <span className="fw-light text-iron-400">
-            Select how many codes you need for each user type.
+            <T>Select how many codes you need for each user type.</T>
           </span>
         </div>
         <div className="d-flex flex-row align-items-center gap-1 fw-medium text-capitalize">
@@ -107,7 +108,7 @@ function PurchaseActivationCode({
           <span>{currentStep ?? 1}</span>
           <span>of</span>
           <span>{fullStep ?? 1}</span>
-          <span>Completed</span>
+          <span><T>Completed</T></span>
         </div>
       </div>
 
@@ -167,18 +168,18 @@ function PurchaseActivationCode({
                           <span>{c?.country?.currency || ""}</span>
                         </div>
                         <span>/</span>
-                        <span className="text-iron-400 font-size-sm">Code</span>
+                        <span className="text-iron-400 font-size-sm"><T>Code</T></span>
                       </div>
                     </div>
 
                     <div className="d-flex flex-column gap-2">
-                      <span className="fw-light">How Many Do You Need?</span>
+                      <span className="fw-light"><T>How Many Do You Need?</T></span>
                       <div className="d-flex flex-row gap-2">
                         <Button
                           variant="secondary"
                           size="lg"
                           icon={Minus}
-                          aria-label="Decrease quantity"
+                          aria-label={tr("Decrease quantity")}
                           onClick={() =>
                             handleQuantityChange(c?.id, Math.max(0, currentQty - 1))
                           }
@@ -195,7 +196,7 @@ function PurchaseActivationCode({
                           variant="secondary"
                           size="lg"
                           icon={Plus}
-                          aria-label="Increase quantity"
+                          aria-label={tr("Increase quantity")}
                           onClick={() => handleQuantityChange(c?.id, currentQty + 1)}
                         />
                       </div>
@@ -217,7 +218,7 @@ function PurchaseActivationCode({
 
                     <div className="d-flex flex-row align-items-center justify-content-between">
                       <span className="fw-medium">
-                        {currentQty} {currentQty === 1 ? "Code" : "Codes"}
+                        {currentQty} {currentQty === 1 ? tr("Code") : tr("Codes")}
                       </span>
                       <div className="d-flex flex-row align-items-baseline gap-2">
                         <span className="fw-medium font-size-md">
@@ -239,7 +240,7 @@ function PurchaseActivationCode({
       <div className="drawer-footer font-size-sm">
         <div className="d-flex flex-column w-100">
           <div className="d-flex flex-column px-2 gap-3 py-2">
-            <span className="fw-medium">Purchase Summary</span>
+            <span className="fw-medium"><T>Purchase Summary</T></span>
             <div className="d-flex flex-column gap-3">
               {itemsBreakdown.map((item) => (
                 <div
@@ -251,7 +252,7 @@ function PurchaseActivationCode({
                   </span>
                   <div className="d-flex flex-row align-items-center gap-2">
                     <span className="fw-semibold">{item?.qty}</span>
-                    <span>X</span>
+                    <span><T>X</T></span>
                     <div className="d-flex flex-row align-items-baseline gap-1">
                       <span className="fw-semibold">
                         {formatNumber(item?.unitPrice)}
@@ -280,10 +281,10 @@ function PurchaseActivationCode({
 
           <div className="d-flex flex-row align-items-center justify-content-between p-2">
             <Button variant="ghost" onClick={() => handleClose && handleClose()}>
-              Cancel
+              <T>Cancel</T>
             </Button>
             <Button disabled={totalCodes === 0} onClick={() => handleNext()}>
-              Continue to Payment
+              <T>Continue to Payment</T>
             </Button>
           </div>
         </div>

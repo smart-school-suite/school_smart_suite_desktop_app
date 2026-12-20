@@ -1,6 +1,7 @@
 import { RotateCcw } from "lucide-react";
 import { useBulkPromotionRunAction } from "../../hooks/promotionRun/useBulkPromotionRunAction";
 import PromotionRunBulkConfirm, { selectedPromotionRuns } from "./PromotionRunBulkConfirm";
+import { tr } from "../../i18n/T";
 
 function BulkRetryPromotionRuns({ handleClose, rowData, bulkData, resetAll }) {
   const runs = selectedPromotionRuns(rowData, bulkData);
@@ -10,9 +11,9 @@ function BulkRetryPromotionRuns({ handleClose, rowData, bulkData, resetAll }) {
     <PromotionRunBulkConfirm
       runs={runs}
       action="retry"
-      title="Retry Promotion Runs"
+      title={tr("Retry Promotion Runs")}
       icon={RotateCcw}
-      description="Runs that failed, finished with issues or were cancelled are queued to run again now. Each student's promotion record is updated, not duplicated."
+      description={tr("Runs that failed, finished with issues or were cancelled are queued to run again now. Each student's promotion record is updated, not duplicated.")}
       confirmLabel="Retry"
       errorTitle="Failed To Retry Promotion Runs"
       mutate={mutate}

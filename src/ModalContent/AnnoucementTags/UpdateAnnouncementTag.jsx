@@ -4,6 +4,7 @@ import { useUpdateAnnouncementTag } from "../../hooks/announcement/useUpdateAnno
 import FormErrorBanner from "../../components/errors/FormErrorBanner";
 import { useFormError } from "../../hooks/form/useFormError";
 import Button from "../../components/Buttons/Button";
+import T, { tr } from "../../i18n/T";
 function UpdateAnnouncementTag({ handleClose, rowData }) {
   const { id:tagId } = rowData
   const [formData, setFormData] = useState({
@@ -25,7 +26,7 @@ function UpdateAnnouncementTag({ handleClose, rowData }) {
         <div className="d-flex flex-row align-items-center">
           <div className="block">
             <div className="d-flex flex-row align-items-center justify-content-between mb-3">
-              <h5 className="m-0">Update Announcement Tag</h5>
+              <h5 className="m-0"><T>Update Announcement Tag</T></h5>
               <span
                 className="m-0"
                 onClick={() => {
@@ -36,18 +37,18 @@ function UpdateAnnouncementTag({ handleClose, rowData }) {
               </span>
             </div>
             <span className="gainsboro-color font-size-sm">
-              Lorem ipsum dolor sit amet consectetur adipisicing elit. Autem
-              harum nesciunt sunt
+              <T>Lorem ipsum dolor sit amet consectetur adipisicing elit. Autem
+              harum nesciunt sunt</T>
             </span>
           </div>
         </div>
         <div className="my-1">
-          <label htmlFor="">Title</label>
+          <label htmlFor=""><T>Title</T></label>
           <input
             type="text"
             className="form-control"
             name="name"
-            placeholder="Enter Announcement Tag Name"
+            placeholder={tr("Enter Announcement Tag Name")}
             onChange={(e) => handleInputChange("name", e.target.value)}
           />
         </div>
@@ -65,7 +66,7 @@ function UpdateAnnouncementTag({ handleClose, rowData }) {
             }}
             loading={isPending}
           >
-            Update Tag
+            <T>Update Tag</T>
           </Button>
         </div>
       </div>

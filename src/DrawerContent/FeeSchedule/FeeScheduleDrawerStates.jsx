@@ -1,5 +1,6 @@
 import EmptyState from "../../components/errors/EmptyState";
 import { isEmptyListError } from "../../utils/teacher/teacherFilters";
+import { tr } from "../../i18n/T";
 
 /** The installment plans could not be loaded, or none are active. */
 export function InstallmentsUnavailable({ error }) {
@@ -9,8 +10,8 @@ export function InstallmentsUnavailable({ error }) {
         mascot="sad"
         height="100%"
         mascotHeight="7rem"
-        title="No installment plans available"
-        description="A payment schedule is built from installment plans (1st, 2nd, 3rd…). None are active yet."
+        title={tr("No installment plans available")}
+        description={tr("A payment schedule is built from installment plans (1st, 2nd, 3rd…). None are active yet.")}
         hint="Installment plans are managed by your system administrator. Ask them to activate at least one, then come back."
       />
     );

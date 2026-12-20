@@ -5,6 +5,7 @@ import { useUpdateElection } from "../../hooks/election/useUpdateElection";
 import { useFormError } from "../../hooks/form/useFormError";
 import ElectionDetailsForm, { detailsFromElection, detailsToPayload } from "./ElectionDetailsForm";
 import Button from "../../components/Buttons/Button";
+import T from "../../i18n/T";
 /**
  * Edit an election's details. The type and academic year are locked once
  * applications exist (the API enforces the same rule).
@@ -40,7 +41,7 @@ function UpdateElection({ handleClose, drawerData }) {
         <FormErrorBanner ref={errorBannerRef} error={formError} onDismiss={clearFormError} className="mb-3" />
         {lockStructure && (
           <div className="bg-old-lace-50 text-old-lace-800 rounded-3 p-2 mb-3 font-size-xs" style={{ lineHeight: 1.55 }}>
-            Applications have been submitted, so the election type and academic year can no longer change.
+            <T>Applications have been submitted, so the election type and academic year can no longer change.</T>
           </div>
         )}
         <ElectionDetailsForm
@@ -59,9 +60,9 @@ function UpdateElection({ handleClose, drawerData }) {
           <HorizontalDashedLine dashed={false} color="#ccc" thickness={0.5} />
           <div className="d-flex flex-row align-items-center justify-content-between p-2">
             <Button variant="ghost" onClick={() => handleClose?.()}>
-              Cancel
+              <T>Cancel</T>
             </Button>
-            <Button onClick={handleSave} loading={isPending}>Save Changes</Button>
+            <Button onClick={handleSave} loading={isPending}><T>Save Changes</T></Button>
           </div>
         </div>
       </div>

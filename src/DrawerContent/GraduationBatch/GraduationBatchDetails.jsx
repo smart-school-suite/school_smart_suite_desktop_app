@@ -8,6 +8,7 @@ import { formatDate, formatNumber } from "../../utils/functions";
 
 
 import Button from "../../components/Buttons/Button";
+import T from "../../i18n/T";
 const count = (value) => formatNumber(Number(value ?? 0));
 const when = (value, fallback = "-") => (value ? formatDate(value) : fallback);
 
@@ -93,7 +94,7 @@ function GraduationBatchDetails({ drawerData, handleClose }) {
                 <>
                   <hr />
                   <div className="py-2 d-flex flex-column gap-2">
-                    <span className="text-iron-500">Graduates By Specialty</span>
+                    <span className="text-iron-500"><T>Graduates By Specialty</T></span>
                     {batch.specialties.map((specialty) => (
                       <div key={specialty.specialty_id} className="d-flex flex-row align-items-center justify-content-between gap-2">
                         <span className="text-truncate">
@@ -112,7 +113,7 @@ function GraduationBatchDetails({ drawerData, handleClose }) {
                 <HorizontalDashedLine dashed={false} color="#ccc" thickness={0.5} />
                 <div className="d-flex flex-row align-items-center justify-content-between py-3 px-2">
                   <Button variant="ghost" onClick={() => handleClose?.()}>
-                    Close
+                    <T>Close</T>
                   </Button>
                 </div>
               </div>

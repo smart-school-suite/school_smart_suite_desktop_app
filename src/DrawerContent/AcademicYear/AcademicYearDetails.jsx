@@ -4,6 +4,7 @@ import { NotFoundError } from "../../components/errors/Error";
 import { useGetSchoolAcademicYearDetails } from "../../hooks/academicYear/useGetSchoolAcademicYearDetails";
 import { formatDate } from "../../utils/functions";
 import Button from "../../components/Buttons/Button";
+import T from "../../i18n/T";
 function AcademicYearDetails({ handleClose, drawerData }) {
   const { id: academicYearId } = drawerData;
   const {
@@ -39,7 +40,7 @@ function AcademicYearDetails({ handleClose, drawerData }) {
               <div className="d-flex flex-column gap-2">
                 <div className="d-flex align-items-center justify-content-between w-100">
                   <div className="d-flex flex-column">
-                    <span className="text-iron-500">Academic Year</span>
+                    <span className="text-iron-500"><T>Academic Year</T></span>
                     <span className="fw-medium">
                       {academicYear?.data?.system_academic_year?.name}
                     </span>
@@ -49,7 +50,7 @@ function AcademicYearDetails({ handleClose, drawerData }) {
                 <div className="d-flex align-items-center justify-content-between w-100">
                   <div className="d-flex flex-column">
                     <span className="text-iron-500">
-                      Academic Year Start Date
+                      <T>Academic Year Start Date</T>
                     </span>
                     <span className="fw-medium">
                       {academicYear?.data?.start_date}
@@ -60,7 +61,7 @@ function AcademicYearDetails({ handleClose, drawerData }) {
                 <div className="d-flex align-items-center justify-content-between w-100">
                   <div className="d-flex flex-column">
                     <span className="text-iron-500">
-                      Academic Year End Date
+                      <T>Academic Year End Date</T>
                     </span>
                     <span className="fw-medium">
                       {academicYear?.data?.end_date}
@@ -70,7 +71,7 @@ function AcademicYearDetails({ handleClose, drawerData }) {
                 <hr />
                 <div className="d-flex align-items-center justify-content-between w-100">
                   <div className="d-flex flex-column">
-                    <span className="text-iron-500">Specialty</span>
+                    <span className="text-iron-500"><T>Specialty</T></span>
                     <span className="fw-medium">
                       {academicYear?.data?.specialty?.specialty_name}
                     </span>
@@ -79,7 +80,7 @@ function AcademicYearDetails({ handleClose, drawerData }) {
                 <hr />
                 <div className="d-flex align-items-center justify-content-between w-100">
                   <div className="d-flex flex-column">
-                    <span className="text-iron-500">Level Name</span>
+                    <span className="text-iron-500"><T>Level Name</T></span>
                     <span className="fw-medium">
                       {academicYear?.data?.specialty?.level?.name}
                     </span>
@@ -88,7 +89,7 @@ function AcademicYearDetails({ handleClose, drawerData }) {
                 <hr />
                 <div className="d-flex align-items-center justify-content-between w-100">
                   <div className="d-flex flex-column">
-                    <span className="text-iron-500">Level Number</span>
+                    <span className="text-iron-500"><T>Level Number</T></span>
                     <span className="fw-medium">
                       {academicYear?.data?.specialty?.level?.level}
                     </span>
@@ -123,7 +124,7 @@ function AcademicYearDetails({ handleClose, drawerData }) {
                 />
                 <div className="d-flex flex-row align-items-center justify-content-between py-3 px-2">
                   <Button variant="ghost" onClick={() => handleClose()}>
-                    Cancel
+                    <T>Cancel</T>
                   </Button>
                 </div>
               </div>

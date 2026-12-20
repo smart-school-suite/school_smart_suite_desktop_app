@@ -6,6 +6,7 @@ import { useFormError } from "../../hooks/form/useFormError";
 import Button from "../../components/Buttons/Button";
 import { SECTION_HEADING_CLASS } from "../../utils/finance/additionalFeePayment";
 import { BilledStudentRow, BillingFeeFields, useBillingFeeForm } from "./BillingFeeFields";
+import T from "../../i18n/T";
 
 function BillStudentAdditionalFees({ handleClose, drawerData }) {
   const student = drawerData ?? {};
@@ -37,12 +38,12 @@ function BillStudentAdditionalFees({ handleClose, drawerData }) {
         />
         <div className="d-flex flex-column gap-3">
           <section className="d-flex flex-column gap-2">
-            <span className={SECTION_HEADING_CLASS}>Billing</span>
+            <span className={SECTION_HEADING_CLASS}><T>Billing</T></span>
             <div className="border rounded-3">
               {student.id ? (
                 <BilledStudentRow student={student} form={form} />
               ) : (
-                <span className="d-block p-2 font-size-sm text-iron-500">No student selected.</span>
+                <span className="d-block p-2 font-size-sm text-iron-500"><T>No student selected.</T></span>
               )}
             </div>
           </section>
@@ -55,10 +56,10 @@ function BillStudentAdditionalFees({ handleClose, drawerData }) {
           <HorizontalDashedLine dashed={false} color="#ccc" thickness={0.5} />
           <div className="d-flex flex-row align-items-center justify-content-between p-2">
             <Button variant="ghost" onClick={() => handleClose()}>
-              Cancel
+              <T>Cancel</T>
             </Button>
             <Button onClick={handleSubmit} loading={isPending} disabled={!student.id}>
-              Bill Student
+              <T>Bill Student</T>
             </Button>
           </div>
         </div>

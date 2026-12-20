@@ -1,5 +1,6 @@
 import { Section, WizardFooter, WizardStep } from "../../../../../components/SemesterTimetable/ConstraintWizard/WizardPrimitives";
 import HallWindowPlayground from "./HallWindowPlayground";
+import { tr } from "../../../../../i18n/T";
 
 /**
  * Overview: a week to play with, so what a hall time window does (and when
@@ -8,7 +9,7 @@ import HallWindowPlayground from "./HallWindowPlayground";
 function HallRequestedSlotIntroductionStep({ nextStep }) {
   return (
     <WizardStep
-      title="See what a time window does"
+      title={tr("See what a time window does")}
       footer={<WizardFooter onNext={nextStep} nextLabel="Get started" />}
     >
       <Section>

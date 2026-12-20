@@ -1,6 +1,7 @@
 import { AnimatePresence, motion, MotionConfig, useAnimationControls } from "framer-motion";
 import { useEffect, useState } from "react";
 import { SegmentedTabs } from "../../../../../components/SemesterTimetable/ConstraintWizard/WizardPrimitives";
+import T, { tr } from "../../../../../i18n/T";
 
 /**
  * A small week to see what a course time slot does: pick a course, click a
@@ -139,13 +140,13 @@ function CourseSlotPlayground() {
             <span>{count === 1 ? "slot" : "slots"}</span>
             {count > 0 && (
               <button type="button" className="fpp__reset" onClick={() => { setRequests({}); setMessage(null); }}>
-                Reset
+                <T>Reset</T>
               </button>
             )}
           </span>
         </div>
 
-        <div className="fpp__grid" role="grid" aria-label="Example week">
+        <div className="fpp__grid" role="grid" aria-label={tr("Example week")}>
           {DAYS.map((day) => (
             <span key={day} className="fpp__day" role="columnheader">
               {day}
@@ -158,7 +159,7 @@ function CourseSlotPlayground() {
               if (row.isBreak) {
                 return (
                   <Cell key={key} className="fpp__cell fpp__cell--break" label={`${day} break, ${rangeOf(row)}`} onClick={() => tapBreak(day)} shakeSignal={signal}>
-                    <span className="fpp__content">Break</span>
+                    <span className="fpp__content"><T>Break</T></span>
                     <span className="fpp__range">{rangeOf(row)}</span>
                   </Cell>
                 );
@@ -187,9 +188,9 @@ function CourseSlotPlayground() {
                       transition={quick}
                     >
                       {shown}
-                      {lesson.joint && <span className="fpp__tag">Joint</span>}
-                      {busy && !owner && <span className="fpp__tag fpp__tag--busy">Busy</span>}
-                      {noHall && !owner && <span className="fpp__tag fpp__tag--busy">No hall</span>}
+                      {lesson.joint && <span className="fpp__tag"><T>Joint</T></span>}
+                      {busy && !owner && <span className="fpp__tag fpp__tag--busy"><T>Busy</T></span>}
+                      {noHall && !owner && <span className="fpp__tag fpp__tag--busy"><T>No hall</T></span>}
                     </motion.span>
                   </AnimatePresence>
                   <span className="fpp__range">{owner ? owner.teacher : rangeOf(row)}</span>
@@ -217,7 +218,7 @@ function CourseSlotPlayground() {
           </AnimatePresence>
         </div>
 
-        <p className="fpp__foot">A time slot always covers one whole period, and the course gets its teacher and a free hall of the specialty.</p>
+        <p className="fpp__foot"><T>A time slot always covers one whole period, and the course gets its teacher and a free hall of the specialty.</T></p>
       </div>
     </MotionConfig>
   );

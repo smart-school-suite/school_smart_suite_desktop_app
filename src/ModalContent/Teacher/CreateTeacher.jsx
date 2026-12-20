@@ -17,6 +17,7 @@ import { useGetActiveGender } from "../../hooks/gender/useGetActiveGender";
 import FormErrorBanner from "../../components/errors/FormErrorBanner";
 import { useFormError } from "../../hooks/form/useFormError";
 import Button from "../../components/Buttons/Button";
+import T, { tr } from "../../i18n/T";
 function CreateTeacher({ handleClose }) {
   const {
     data: gender,
@@ -88,7 +89,7 @@ function CreateTeacher({ handleClose }) {
     <>
       <div>
         <div className="d-flex flex-row align-items-center justify-content-between mb-3">
-          <span className="m-0">Create Teacher</span>
+          <span className="m-0"><T>Create Teacher</T></span>
           <span
             className="m-0"
             onClick={() => {
@@ -101,7 +102,7 @@ function CreateTeacher({ handleClose }) {
         <div className="d-flex flex-row align-items-center gap-2">
           <div className="w-50">
             <label htmlFor="firstName" className="font-size-sm">
-              First Name
+              <T>First Name</T>
             </label>
             <TextInput
               placeholder={"Enter Teacher First Name"}
@@ -127,7 +128,7 @@ function CreateTeacher({ handleClose }) {
           </div>
           <div className="w-50">
             <label htmlFor="lastName" className="font-size-sm">
-              Last Name
+              <T>Last Name</T>
             </label>
             <TextInput
               placeholder={"Enter Teacher Last Name"}
@@ -154,7 +155,7 @@ function CreateTeacher({ handleClose }) {
         </div>
         <div>
           <label htmlFor="fullNames" className="font-size-sm">
-            Full Names
+            <T>Full Names</T>
           </label>
           <TextInput
             onChange={(value) => handleStateChange("name", value, setFormData)}
@@ -178,7 +179,7 @@ function CreateTeacher({ handleClose }) {
         </div>
         <div>
           <label htmlFor="email" className="font-size-sm">
-            E-mail
+            <T>E-mail</T>
           </label>
           <TextInput
             onChange={(value) => handleStateChange("email", value, setFormData)}
@@ -195,7 +196,7 @@ function CreateTeacher({ handleClose }) {
         </div>
         <div>
           <label htmlFor="gender" className="font-size-sm">
-            Gender
+            <T>Gender</T>
           </label>
           <CustomDropdown
             data={gender?.data || []}
@@ -210,14 +211,14 @@ function CreateTeacher({ handleClose }) {
             }
             errorMessage="Gender Required"
             error={errors.gender}
-            placeholder="Select Gender"
+            placeholder={tr("Select Gender")}
             ref={genderRef}
             value={formData.gender_id}
           />
         </div>
         <div>
           <label htmlFor="phoneNumber" className="font-size-sm">
-            Phone Number
+            <T>Phone Number</T>
           </label>
           <PhoneNumberInput
             onChange={(value) => handleStateChange("phone", value, setFormData)}
@@ -249,7 +250,7 @@ function CreateTeacher({ handleClose }) {
             }}
             loading={isPending}
           >
-            Create Teacher
+            <T>Create Teacher</T>
           </Button>
         </div>
       </div>

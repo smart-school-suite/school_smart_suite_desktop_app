@@ -1,3 +1,5 @@
+import frForms from "./frForms";
+
 const fr = {
   common: {
     cancel: "Annuler",
@@ -54,6 +56,7 @@ const fr = {
     "Tuition Fees": "Frais de scolarité",
   },
   pages: {
+    ...frForms,
     "Activation Code": "Code d'activation",
     "Active": "Actifs",
     "Add a phone number": "Ajouter un numéro de téléphone",

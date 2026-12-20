@@ -40,6 +40,7 @@ import {
 import { RichTextEditor } from "../../components/FormComponents/RichTextEditor/RichTextEditor";
 import Button from "../../components/Buttons/Button";
 import { MODAL_SIZE } from "@/constants/ui";
+import T, { tr } from "../../i18n/T";
 /** Drawer for updating a school event's content and images. */
 function UpdateEventContent({ drawerData, handleClose }) {
   const { id: schoolEventId } = drawerData;
@@ -181,7 +182,7 @@ function UpdateEventContent({ drawerData, handleClose }) {
   return (
     <>
       <div className="d-flex flex-row align-items-center justify-content-between border-bottom p-2 font-size-sm">
-        <span className="fw-medium">Update School Event Content</span>
+        <span className="fw-medium"><T>Update School Event Content</T></span>
         {isDirty ? (
           <ModalButton
             action={{ modalContent: UpdateEventDiscardWarning }}
@@ -201,7 +202,7 @@ function UpdateEventContent({ drawerData, handleClose }) {
         ) : (
           <button
             className="bg-none border-none border rounded-circle"
-            aria-label="Close drawer"
+            aria-label={tr("Close drawer")}
             onClick={closeDrawer}
             disabled={isPending}
             style={closeButtonStyle}
@@ -241,7 +242,7 @@ function UpdateEventContent({ drawerData, handleClose }) {
           />
           <div className="d-flex flex-column gap-3">
             <div className="d-flex flex-column gap-1">
-              <span className="fw-medium">Category</span>
+              <span className="fw-medium"><T>Category</T></span>
               <CustomDropdown
                 data={category?.data || []}
                 displayKey={["name"]}
@@ -253,7 +254,7 @@ function UpdateEventContent({ drawerData, handleClose }) {
                       category?.data?.find((g) => g.id === value.id) || {},
                   })
                 }
-                placeholder="Select Event Category"
+                placeholder={tr("Select Event Category")}
                 error={moduleState?.category?.error}
                 isLoading={isCategoryLoading}
                 errorMessage="Event Category Required"
@@ -263,7 +264,7 @@ function UpdateEventContent({ drawerData, handleClose }) {
               />
             </div>
             <div className="d-flex flex-column gap-1">
-              <span className="fw-medium">Tags</span>
+              <span className="fw-medium"><T>Tags</T></span>
               <MultiSelectDropdown
                 data={tags?.data || []}
                 displayKey={["name"]}
@@ -293,7 +294,7 @@ function UpdateEventContent({ drawerData, handleClose }) {
               />
             </div>
             <div className="d-flex flex-column gap-1">
-              <span className="fw-medium">Title</span>
+              <span className="fw-medium"><T>Title</T></span>
               <TextInput
                 onChange={(value) => setField("title", { value })}
                 onValidationChange={(isValid) => setField("title", { isValid })}
@@ -313,7 +314,7 @@ function UpdateEventContent({ drawerData, handleClose }) {
               />
             </div>
             <div className="d-flex flex-column gap-1">
-              <span className="fw-medium">Description</span>
+              <span className="fw-medium"><T>Description</T></span>
               <RichTextEditor
                 onChange={(value) => setField("description", { value })}
                 onValidationChange={(isValid) =>
@@ -335,7 +336,7 @@ function UpdateEventContent({ drawerData, handleClose }) {
               />
             </div>
             <HorizontalDashedLine dashed={false} color="#ccc" thickness={0.2} />
-            <span className="text-iron-400">Schedule</span>
+            <span className="text-iron-400"><T>Schedule</T></span>
             <DateTimeRangeInput
               startValue={moduleState?.start_date?.value}
               endValue={moduleState?.end_date?.value}
@@ -357,9 +358,9 @@ function UpdateEventContent({ drawerData, handleClose }) {
               ref={dateRef}
             />
             <HorizontalDashedLine dashed={false} color="#ccc" thickness={0.2} />
-            <span className="text-iron-400">Location & Organizer</span>
+            <span className="text-iron-400"><T>Location & Organizer</T></span>
             <div className="d-flex flex-column gap-1">
-              <span className="fw-medium">Location</span>
+              <span className="fw-medium"><T>Location</T></span>
               <TextInput
                 onChange={(value) => setField("location", { value })}
                 onValidationChange={(isValid) =>
@@ -381,7 +382,7 @@ function UpdateEventContent({ drawerData, handleClose }) {
               />
             </div>
             <div className="d-flex flex-column gap-1">
-              <span className="fw-medium">Organizer</span>
+              <span className="fw-medium"><T>Organizer</T></span>
               <TextInput
                 onChange={(value) => setField("organizer", { value })}
                 onValidationChange={(isValid) =>
@@ -431,15 +432,15 @@ function UpdateEventContent({ drawerData, handleClose }) {
                 closeOnOutsideClick={false}
                 closeOnEscape={false}
               >
-                <Button variant="ghost">Cancel</Button>
+                <Button variant="ghost"><T>Cancel</T></Button>
               </ModalButton>
             ) : (
               <Button variant="ghost" onClick={closeDrawer}>
-                Cancel
+                <T>Cancel</T>
               </Button>
             )}
             {isDirty && (
-              <Button onClick={() => handleUpdateContent()} loading={isPending}>Update Content</Button>
+              <Button onClick={() => handleUpdateContent()} loading={isPending}><T>Update Content</T></Button>
             )}
           </div>
         </div>

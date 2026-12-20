@@ -11,6 +11,7 @@ import RectangleSkeleton from "../../components/SkeletonPageLoader/RectangularSk
 import { NotFoundError } from "../../components/errors/Error";
 import { useGetGradeScaleCategoryId } from "../../hooks/gradeScale/useGetGradeScaleCategoryId";
 import Button from "../../components/Buttons/Button";
+import T from "../../i18n/T";
 function GradeScale({ drawerData, handleClose }) {
   const {
     data: gradeScales,
@@ -29,7 +30,7 @@ function GradeScale({ drawerData, handleClose }) {
               <Scale size={16} />
             </div>
             <div className="d-flex flex-column">
-              <small className="text-muted">Category</small>
+              <small className="text-muted"><T>Category</T></small>
               <div className="d-flex flex-row align-items-center gap-1">
                 <span className="fw-semibold">
                   {drawerData.grade_title}
@@ -50,7 +51,7 @@ function GradeScale({ drawerData, handleClose }) {
             </div>
           </div>
           <div className="d-flex flex-column gap-1">
-            <span className="fw-medium">Scales</span>
+            <span className="fw-medium"><T>Scales</T></span>
             <div
               className="d-flex flex-column gap-2"
               style={{ paddingBottom: "10rem" }}
@@ -116,7 +117,7 @@ function GradeListCard({ grade }) {
               {grade?.letter_grade}
             </div>
             <div className="d-flex flex-column">
-              <small className="text-muted">Grade Tier</small>
+              <small className="text-muted"><T>Grade Tier</T></small>
               <span className="fw-semibold">
                 Grade {grade?.letter_grade}
               </span>
@@ -130,14 +131,14 @@ function GradeListCard({ grade }) {
               height: "1rem",
             }}
           >
-            Configured
+            <T>Configured</T>
           </span>
         </div>
         <HorizontalDashedLine dashed={false} color="#ccc" thickness={0.2} />
         <div className="d-flex flex-row font-size-sm  gap-4">
           <div className="d-flex flex-column gap-2 align-items-center">
             <span className="fw-normal gainsboro-color text-uppercase">
-              Score Range
+              <T>Score Range</T>
             </span>
             <span className="fw-semibold">
               {grade?.configuration?.minimum_score} -{" "}
@@ -146,7 +147,7 @@ function GradeListCard({ grade }) {
           </div>
           <div className="d-flex flex-column gap-2 align-items-center">
             <span className="fw-normal gainsboro-color text-uppercase">
-              Grade Points
+              <T>Grade Points</T>
             </span>
             <span className="fw-semibold">
               {grade?.configuration?.grade_points}
@@ -154,7 +155,7 @@ function GradeListCard({ grade }) {
           </div>
           <div className="d-flex flex-column gap-2 align-items-center">
             <span className="fw-normal gainsboro-color text-uppercase">
-              Result
+              <T>Result</T>
             </span>
             <span className="fw-semibold text-capitalize">
               {grade?.configuration?.result}
@@ -162,7 +163,7 @@ function GradeListCard({ grade }) {
           </div>
           <div className="d-flex flex-column gap-2 align-items-center">
             <span className="fw-normal gainsboro-color text-uppercase">
-              Resit Result
+              <T>Resit Result</T>
             </span>
             <span className="fw-semibold text-capitalize">
               {RESIT_LABEL[grade?.configuration?.resit_result]}
@@ -172,7 +173,7 @@ function GradeListCard({ grade }) {
         <HorizontalDashedLine dashed={false} color="#ccc" thickness={0.2} />
         <div className="d-flex flex-row justify-content-between">
           <div className="d-flex flex-row align-items-center gap-2">
-            <span>Count As</span>
+            <span><T>Count As</T></span>
             {grade?.configuration?.result == RESULT.FAILED ? (
               <span className=" red-color fw-semibold">
                 {RESULT_LABEL[RESULT.FAILED]}
@@ -209,7 +210,7 @@ function NotConfiguredCard({ grade }) {
               {grade?.letter_grade}
             </div>
             <div className="d-flex flex-column">
-              <small className="text-muted">Grade Tier</small>
+              <small className="text-muted"><T>Grade Tier</T></small>
               <span className="fw-semibold">
                 Grade {grade?.letter_grade}
               </span>
@@ -224,13 +225,13 @@ function NotConfiguredCard({ grade }) {
               height: "1.5rem",
             }}
           >
-            Not Setup
+            <T>Not Setup</T>
           </span>
         </div>
         <HorizontalDashedLine dashed={false} color="#ccc" thickness={0.2} />
         <p className="w-50 text-muted">
-          Set a score range and grade points so that students in this tier are
-          grades correctly
+          <T>Set a score range and grade points so that students in this tier are
+          grades correctly</T>
         </p>
       </div>
     </>

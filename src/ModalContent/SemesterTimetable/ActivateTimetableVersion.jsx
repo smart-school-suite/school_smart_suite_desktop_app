@@ -17,6 +17,7 @@ import { useActivateSemesterTimetable } from "../../hooks/semesterTimetable/useA
 import { useGetActivationCheck } from "../../hooks/semesterTimetable/useGetActivationCheck";
 import { parseServerError } from "../../utils/functions";
 import Button from "../../components/Buttons/Button";
+import T, { tr } from "../../i18n/T";
 const CLASH = {
   teacher: { icon: User, label: "Teacher clash" },
   hall: { icon: Building2, label: "Hall clash" },
@@ -66,7 +67,7 @@ function ActivateTimetableVersion({ handleClose, rowData }) {
           onClick={handleClose}
           className="border-none bg-transparent p-0 d-grid"
           style={{ width: "2rem", height: "2rem", placeItems: "center" }}
-          aria-label="Close"
+          aria-label={tr("Close")}
         >
           <CircleX size={16} />
         </button>
@@ -93,11 +94,11 @@ function ActivateTimetableVersion({ handleClose, rowData }) {
         ) : (
           <>
             <span className="text-iron-600">
-              Students, teachers and parents will see this version as the semester timetable.
+              <T>Students, teachers and parents will see this version as the semester timetable.</T>
             </span>
 
             <div className="d-flex align-items-center gap-2 border rounded-3 bg-iron-50 px-2 py-2">
-              <VersionBox label={result?.replaces?.label ?? "None"} caption={result?.replaces ? "Currently active" : "Nothing active yet"} muted />
+              <VersionBox label={result?.replaces?.label ?? "None"} caption={result?.replaces ? tr("Currently active") : tr("Nothing active yet")} muted />
               <ArrowRight size={14} className="text-iron-400 flex-shrink-0" />
               <VersionBox label={version?.label} caption={`${result?.slot_count ?? 0} slots`} />
             </div>
@@ -105,7 +106,7 @@ function ActivateTimetableVersion({ handleClose, rowData }) {
             {conflicts.length === 0 ? (
               <div className="d-flex align-items-center gap-2 bg-fern-50 text-fern-700 rounded-3 px-2 py-1">
                 <CircleCheckBig size={14} />
-                <span>No clashes with other timetables or joint courses. Ready to activate.</span>
+                <span><T>No clashes with other timetables or joint courses. Ready to activate.</T></span>
               </div>
             ) : (
               <ConflictList conflicts={conflicts} />
@@ -116,10 +117,10 @@ function ActivateTimetableVersion({ handleClose, rowData }) {
 
       <div className="d-flex flex-row align-items-center justify-content-end gap-2 border-top px-3 py-2">
         <Button variant="secondary" size="sm" onClick={handleClose}>
-          Cancel
+          <T>Cancel</T>
         </Button>
         <Button disabled={!canActivate} loading={activate.isPending} onClick={handleActivate}>
-          Activate timetable
+          <T>Activate timetable</T>
         </Button>
       </div>
     </div>

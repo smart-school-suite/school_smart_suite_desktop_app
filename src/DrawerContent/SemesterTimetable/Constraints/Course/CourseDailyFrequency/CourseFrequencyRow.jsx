@@ -3,6 +3,7 @@ import Button from "../../../../../components/Buttons/Button";
 import ClassCountInput from "../../Schedule/DailyClassLimit/ClassCountInput";
 import FrequencyCells from "./FrequencyCells";
 import { MAX_FREQUENCY } from "./courseFrequency";
+import T from "../../../../../i18n/T";
 
 /** One course in a list: title, its maximum (editable when `onChange`), its day as cells. */
 function CourseFrequencyRow({ title, max, dayPeriods, isCustom = false, onChange, onRemove }) {
@@ -28,7 +29,7 @@ function CourseFrequencyRow({ title, max, dayPeriods, isCustom = false, onChange
         </span>
       </span>
       <span className="cw-dayrow__meta">
-        {isCustom && !onRemove && <Badge variant={BADGE_VARIANT.PRIMARY}>Own</Badge>}
+        {isCustom && !onRemove && <Badge variant={BADGE_VARIANT.PRIMARY}><T>Own</T></Badge>}
         {onRemove && (
           <Button variant="ghost" size="sm" icon="lucide:x" onClick={onRemove} aria-label={`Remove ${title}`} title={`Remove ${title}`} />
         )}

@@ -7,6 +7,7 @@ import { useBulkAddTeacherSpecialtyPreference } from "../../hooks/teacher/useBul
 import FormErrorBanner from "../../components/errors/FormErrorBanner";
 import { useFormError } from "../../hooks/form/useFormError";
 import Button from "../../components/Buttons/Button";
+import T, { tr } from "../../i18n/T";
 function useDebounce(value, delay) {
   const [debouncedValue, setDebouncedValue] = useState(value);
 
@@ -106,7 +107,7 @@ function BulkAddTeacherSpecialtyPreference({
   return (
     <>
       <div className="d-flex flex-row align-items-center justify-content-between mb-3">
-        <span>Add Teacher Specialty Preferences</span>
+        <span><T>Add Teacher Specialty Preferences</T></span>
         <span
           onClick={handleClose}
           style={{ cursor: "pointer" }}
@@ -118,7 +119,7 @@ function BulkAddTeacherSpecialtyPreference({
       {/* Select All */}
       <div className="d-flex flex-row align-items-center justify-content-end">
         <div className="d-flex align-items-center gap-2">
-          <span className="font-size-sm">Select All</span>
+          <span className="font-size-sm"><T>Select All</T></span>
           <div>
             <input
               type="checkbox"
@@ -140,7 +141,7 @@ function BulkAddTeacherSpecialtyPreference({
           className={`${
             darkMode ? "dark-mode-input" : ""
           } w-100 form-control font-size-sm`}
-          placeholder="Search Specialty"
+          placeholder={tr("Search Specialty")}
           value={searchTerm}
           onChange={(e) => setSearchTerm(e.target.value)}
         />
@@ -210,7 +211,7 @@ function BulkAddTeacherSpecialtyPreference({
         }}
         loading={isPending}
       >
-        Add Specialty Preference
+        <T>Add Specialty Preference</T>
       </Button>
     </>
   );

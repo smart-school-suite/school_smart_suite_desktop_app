@@ -8,6 +8,7 @@ import { setOperationalPeriodField } from "../../../../../../Slices/SemesterTime
 import NumberFlow from "@number-flow/react";
 import Button from "../../../../../../components/Buttons/Button";
 import ToastSuccess from "../../../../../../components/Toast/ToastSuccess";
+import T, { tr } from "../../../../../../i18n/T";
 function ReviewScheduleStep({
   handleClose,
   nextStep,
@@ -33,7 +34,7 @@ function ReviewScheduleStep({
     <>
       <div className="px-2 d-flex flex-column gap-4 h-100">
         <div className="d-flex flex-row align-items-center justify-content-between">
-          <span className="fw-semibold">Review Your Operating Schedule</span>
+          <span className="fw-semibold"><T>Review Your Operating Schedule</T></span>
           <span
             onClick={() => {
               handleClose();
@@ -46,8 +47,8 @@ function ReviewScheduleStep({
           <div className="d-flex flex-row align-items-center justify-content-between">
             <div className="font-size-sm">
               <p style={{ width: "500px" }}>
-                Verify your institution's regular operating schedule before
-                continuing.
+                <T>Verify your institution's regular operating schedule before
+                continuing.</T>
               </p>
             </div>
             <div>
@@ -66,8 +67,8 @@ function ReviewScheduleStep({
                   <Button
                     variant="ghost"
                     icon={<Icon icon="material-symbols:cancel-outline-rounded" width={20} height={20} />}
-                    aria-label="Remove"
-                    title="Remove"
+                    aria-label={tr("Remove")}
+                    title={tr("Remove")}
                     onClick={() => {
                       dispatch(
                         setOperationalPeriodField({
@@ -96,7 +97,7 @@ function ReviewScheduleStep({
                     <Button
                       variant="secondary"
                       icon="basil:edit-outline"
-                    >Edit</Button>
+                    ><T>Edit</T></Button>
                   </div>
                 </div>
               </div>
@@ -107,29 +108,29 @@ function ReviewScheduleStep({
           className="card rounded-4 d-flex flex-column gap-2 font-size-sm bg-white"
           style={{ padding: "0.7rem" }}
         >
-          <span>Summary</span>
+          <span><T>Summary</T></span>
           <div className="d-flex flex-row align-items-center justify-content-between">
             <div className="d-flex flex-row align-items-center gap-2">
               <Icon icon="mingcute:time-line" width={16} height={16} />
-              <span className="fw-semibold">Total Hours</span>
+              <span className="fw-semibold"><T>Total Hours</T></span>
             </div>
             <span className="fw-semibold">
-              <NumberFlow value={totalHours.toFixed(1) * opDays.length} /> Hours
+              <NumberFlow value={totalHours.toFixed(1) * opDays.length} /> <T>Hours</T>
             </span>
           </div>
           <div className="d-flex flex-row align-items-center justify-content-between">
             <div className="d-flex flex-row align-items-center gap-2">
               <Icon icon="lucide:calendar-days" width={16} height={16} />
-              <span className="fw-semibold">Total Operational Days</span>
+              <span className="fw-semibold"><T>Total Operational Days</T></span>
             </div>
             <span className="fw-semibold">
-              <NumberFlow value={opDays.length} /> Days
+              <NumberFlow value={opDays.length} /> <T>Days</T>
             </span>
           </div>
         </div>
         <div className="d-flex flex-column">
           <p className="font-size-sm fw-medium">
-            Do all operating days follow the same schedule?
+            <T>Do all operating days follow the same schedule?</T>
           </p>
           <div className="d-flex flex-row align-items-center w-100 gap-4">
             <button className="d-flex flex-row align-items-center justify-content-between w-100 border-none bg-transparent"
@@ -144,8 +145,8 @@ function ReviewScheduleStep({
               }}
             >
               <div className="d-flex flex-column font-size-sm align-items-start">
-                <span className="fw-semibold">Same Schedule</span>
-                <span>Monday to Friday All Use 07:00 AM - 17:00</span>
+                <span className="fw-semibold"><T>Same Schedule</T></span>
+                <span><T>Monday to Friday All Use 07:00 AM - 17:00</T></span>
               </div>
               <div>
                 <Icon
@@ -159,8 +160,8 @@ function ReviewScheduleStep({
               onClick={nextStep}
             >
               <div className="d-flex flex-column font-size-sm align-items-start">
-                <span className="fw-semibold">Custom Schedule</span>
-                <span>Some Days Follow Different Schedule St</span>
+                <span className="fw-semibold"><T>Custom Schedule</T></span>
+                <span><T>Some Days Follow Different Schedule St</T></span>
               </div>
               <div>
                 <button
@@ -179,7 +180,7 @@ function ReviewScheduleStep({
               <span>
                 <Icon icon="material-symbols:arrow-back-rounded" />
               </span>
-              <span>Back</span>
+              <span><T>Back</T></span>
             </Button>
           </div>
         </div>

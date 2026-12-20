@@ -1,6 +1,7 @@
 import ChipRow from "../../components/Card/ChipRow";
 import ConfirmDialog from "../../components/Modals/ConfirmDialog";
 import { useFormError } from "../../hooks/form/useFormError";
+import { tr } from "../../i18n/T";
 
 /**
  * The selected joint courses, whichever way the bulk modal was opened: the
@@ -62,7 +63,7 @@ export default function JointCourseBulkConfirm({
         </span>
         <ChipRow
           items={courses.map((course) => ({ key: course.id, label: courseLabel(course) }))}
-          label="Selected joint courses"
+          label={tr("Selected joint courses")}
         />
         {note && <span className="font-size-xs text-iron-500">{note}</span>}
       </div>

@@ -5,6 +5,7 @@ import { format, parseISO } from "date-fns";
 import HorizontalDashedLine from "../../components/DashedLine/HorizonetalDashedLine";
 import Button from "../../components/Buttons/Button";
 import { NotFoundError } from "../../components/errors/Error";
+import T from "../../i18n/T";
 function HallDetails({ handleClose, drawerData }) {
   const {
     data: hallDetails,
@@ -36,7 +37,7 @@ function HallDetails({ handleClose, drawerData }) {
             <div className="drawer-content px-2">
               <div className="d-flex flex-column gap-3">
                 <div className="d-flex flex-column gap-1">
-                  <span className="font-size-sm">Hall Name</span>
+                  <span className="font-size-sm"><T>Hall Name</T></span>
                   <span className="font-size-sm fw-medium">
                     {hallDetails?.data?.name}
                   </span>
@@ -47,7 +48,7 @@ function HallDetails({ handleClose, drawerData }) {
                   thickness={0.5}
                 />
                 <div className="d-flex flex-column gap-1">
-                  <span className="font-size-sm">Hall Capacity</span>
+                  <span className="font-size-sm"><T>Hall Capacity</T></span>
                   <span className="font-size-sm fw-medium">
                     {hallDetails?.data?.capacity}
                   </span>
@@ -58,7 +59,7 @@ function HallDetails({ handleClose, drawerData }) {
                   thickness={0.5}
                 />
                 <div className="d-flex flex-column gap-1">
-                  <span className="font-size-sm">Hall Location</span>
+                  <span className="font-size-sm"><T>Hall Location</T></span>
                   <span className="font-size-sm fw-medium">
                     {hallDetails?.data?.location}
                   </span>
@@ -70,7 +71,7 @@ function HallDetails({ handleClose, drawerData }) {
                 />
                 <div className="d-flex flex-column gap-3">
                   <div className="d-flex flex-column gap-1">
-                    <span className="font-size-sm">Hall Type</span>
+                    <span className="font-size-sm"><T>Hall Type</T></span>
                     <div className="d-flex flex-row align-items-center flex-wrap gap-2">
                       {hallDetails?.data?.types?.map((items) => (
                         <Fragment key={items.id}>
@@ -88,10 +89,10 @@ function HallDetails({ handleClose, drawerData }) {
                     </div>
                   </div>
                   <span className="font-size-sm gainsboro-color">
-                    System Info
+                    <T>System Info</T>
                   </span>
                   <div className="d-flex flex-column gap-1">
-                    <span className="font-size-sm">Created At</span>
+                    <span className="font-size-sm"><T>Created At</T></span>
                     <span className="font-size-sm fw-medium">
                       {hallDetails?.data?.created_at
                         ? format(
@@ -108,7 +109,7 @@ function HallDetails({ handleClose, drawerData }) {
                   thickness={0.5}
                 />
                 <div className="d-flex flex-column gap-1">
-                  <span className="font-size-sm">Updated At</span>
+                  <span className="font-size-sm"><T>Updated At</T></span>
                   <span className="font-size-sm fw-medium">
                     {hallDetails?.data?.updated_at
                       ? format(
@@ -129,7 +130,7 @@ function HallDetails({ handleClose, drawerData }) {
                 />
                 <div className="d-flex flex-row align-items-center justify-content-between py-3 px-2">
                   <Button variant="ghost" onClick={() => handleClose()}>
-                    Cancel
+                    <T>Cancel</T>
                   </Button>
                 </div>
               </div>

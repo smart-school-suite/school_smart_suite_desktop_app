@@ -9,6 +9,7 @@ import { DAY } from "../../ModalContent/ActivationCode/ActivationParts";
 import { assetUrl } from "../../utils/assets";
 import { SECTION_HEADING_CLASS } from "../../utils/finance/additionalFeePayment";
 import { Row, formatDate } from "../Finance/FeeTransactionDetails";
+import T, { tr } from "../../i18n/T";
 
 const show = (value) => (value === null || value === undefined || value === "" ? "—" : value);
 const capitalize = (value) =>
@@ -79,7 +80,7 @@ function StudentItem({ student, last }) {
       </div>
       <div className="d-flex flex-column align-items-end gap-1 flex-shrink-0">
         {Boolean(student.dropout_status) ? (
-          <Badge status="dropout" label="Drop-out" variant={BADGE_VARIANT.DANGER} />
+          <Badge status="dropout" label={tr("Drop-out")} variant={BADGE_VARIANT.DANGER} />
         ) : (
           student.status && <Badge status={student.status} />
         )}
@@ -149,29 +150,29 @@ function GuardianDetails({ handleClose, drawerData }) {
               </div>
               <div className="d-flex flex-row border-top">
                 <Fact
-                  label="Students"
+                  label={tr("Students")}
                   value={students.length === current.length ? students.length : `${current.length} of ${students.length} current`}
                 />
-                <Fact label="Language" value={capitalize(g.preferred_language)} />
-                <Fact label="Prefers" value={capitalize(g.preferred_contact_method)} last />
+                <Fact label={tr("Language")} value={capitalize(g.preferred_language)} />
+                <Fact label={tr("Prefers")} value={capitalize(g.preferred_contact_method)} last />
               </div>
             </section>
 
-            <Section title="Contact">
+            <Section title={tr("Contact")}>
               <div className="border rounded-3 d-flex flex-column gap-2 p-2">
-                <ContactLine icon={Phone} label="Phone" value={g.phone} />
-                <ContactLine icon={Mail} label="Email" value={g.email} />
-                <ContactLine icon={MapPin} label="Address" value={g.address} />
+                <ContactLine icon={Phone} label={tr("Phone")} value={g.phone} />
+                <ContactLine icon={Mail} label={tr("Email")} value={g.email} />
+                <ContactLine icon={MapPin} label={tr("Address")} value={g.address} />
                 <ContactLine
                   icon={MessageSquareText}
-                  label="Preferred contact method"
+                  label={tr("Preferred contact method")}
                   value={capitalize(g.preferred_contact_method)}
                 />
               </div>
             </Section>
 
             <Section
-              title="Students"
+              title={tr("Students")}
               aside={students.length > 0 && (
                 <span className="font-size-xs text-iron-500">{students.length}</span>
               )}
@@ -184,15 +185,15 @@ function GuardianDetails({ handleClose, drawerData }) {
                 </div>
               ) : (
                 <span className="border rounded-3 p-2 text-iron-500">
-                  No students are linked to this guardian yet.
+                  <T>No students are linked to this guardian yet.</T>
                 </span>
               )}
             </Section>
 
-            <Section title="Record">
+            <Section title={tr("Record")}>
               <div className="border rounded-3 d-flex flex-column gap-2 p-2">
-                <Row label="Added">{formatDate(g.created_at, DAY)}</Row>
-                <Row label="Last updated">{formatDate(g.updated_at, DAY)}</Row>
+                <Row label={tr("Added")}>{formatDate(g.created_at, DAY)}</Row>
+                <Row label={tr("Last updated")}>{formatDate(g.updated_at, DAY)}</Row>
               </div>
             </Section>
           </div>
@@ -201,7 +202,7 @@ function GuardianDetails({ handleClose, drawerData }) {
       <div className="drawer-footer font-size-sm">
         <div className="d-flex flex-row align-items-center justify-content-end w-100 p-2 border-top">
           <Button variant="ghost" onClick={() => handleClose?.()}>
-            Close
+            <T>Close</T>
           </Button>
         </div>
       </div>

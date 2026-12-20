@@ -6,6 +6,7 @@ import { Icon } from "@iconify/react";
 import { NumberInput } from "../../../components/FormComponents/InputComponents";
 import { useEffect, useState } from "react";
 import { numberSchema } from "../../../utils/validation";
+import T from "../../../i18n/T";
 function UpdateLevelResitFee({ handleClose, rowData }) {
   const { id: schoolBranchSettingId } = rowData;
   const {
@@ -60,7 +61,7 @@ function UpdateLevelResitFee({ handleClose, rowData }) {
   return (
     <>
       <div className="d-flex flex-row align-items-center justify-content-between mb-3 w-100">
-        <span>Update Level Based Billing</span>
+        <span><T>Update Level Based Billing</T></span>
         <span
           className="m-0"
           onClick={() => {
@@ -88,8 +89,8 @@ function UpdateLevelResitFee({ handleClose, rowData }) {
           <table className={`table-responsive table`}>
             <thead className="grades-thead">
               <tr>
-                <th>Level</th>
-                <th>Resit Fee</th>
+                <th><T>Level</T></th>
+                <th><T>Resit Fee</T></th>
               </tr>
             </thead>
             <tbody>

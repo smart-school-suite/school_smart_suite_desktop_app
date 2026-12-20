@@ -19,6 +19,7 @@ import Placeholder from "@tiptap/extension-placeholder";
 
 import EditorToolbar from "./EditorToolBar";
 import "../../../styles/richText.css";
+import { tr } from "../../../i18n/T";
 
 /**
  * RichTextEditor
@@ -34,7 +35,7 @@ import "../../../styles/richText.css";
  *     onChange={setDescription}
  *     onValidationChange={setDescriptionValid}
  *     validationSchema={yup.string().required("Description is required")}
- *     placeholder="Product description"
+ *     placeholder={tr("Product description")}
  *   />
  *
  * One difference from TextAreaInput is unavoidable: the field's value is
@@ -88,7 +89,7 @@ export const RichTextEditor = forwardRef(
           onValidationChange?.(true);
           return true;
         } catch (err) {
-          setInputError(err.message || "Invalid input");
+          setInputError(tr(err.message || "Invalid input"));
           onValidationChange?.(false);
           return false;
         }
@@ -167,7 +168,7 @@ export const RichTextEditor = forwardRef(
       isInputTouched && inputError
         ? inputError
         : isInputTouched && !inputError && hasContent
-          ? "Looks Good!"
+          ? tr("Looks Good!")
           : "";
 
     const feedbackClasses = [

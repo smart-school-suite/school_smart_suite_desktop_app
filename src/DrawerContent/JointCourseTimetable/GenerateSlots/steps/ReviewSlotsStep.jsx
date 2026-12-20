@@ -15,6 +15,7 @@ import { describeError } from "../../../../utils/jointCourseTimetable/recommendS
 import { sortPicks } from "../../../../utils/jointCourseTimetable/slotPicks";
 import { dayLabel, formatDuration } from "../../../../utils/semesterTimetable/timeUtils";
 import Button from "../../../../components/Buttons/Button";
+import { tr } from "../../../../i18n/T";
 const DAY_ORDER = daysOfWeek.map((day) => day.value);
 
 // A pick in the shape PeriodCard reads, shown as a plain course card.
@@ -74,7 +75,7 @@ function ReviewSlotsStep({ previousStep, handleNavigate, handleClose, drawerData
         <WizardFooter
           onBack={previousStep}
           onNext={save}
-          nextLabel={confirm.isPending ? "Saving…" : "Save slots"}
+          nextLabel={confirm.isPending ? tr("Saving…") : tr("Save slots")}
           nextIcon={confirm.isPending ? null : "lucide:check"}
           nextDisabled={ordered.length === 0 || confirm.isPending}
           hint="Pick at least one slot"
@@ -82,7 +83,7 @@ function ReviewSlotsStep({ previousStep, handleNavigate, handleClose, drawerData
       }
     >
       {ordered.length === 0 ? (
-        <EmptyState title="Nothing to save" text="Go back and pick the slots you want." />
+        <EmptyState title={tr("Nothing to save")} text="Go back and pick the slots you want." />
       ) : (
         <>
           <div className="mb-4">
@@ -121,7 +122,7 @@ function ReviewSlotsStep({ previousStep, handleNavigate, handleClose, drawerData
                     onClick={() => runGenerate(() => handleNavigate(PICK_STEP_INDEX))}
                   >
                     <Icon icon="lucide:refresh-cw" width={14} height={14} />
-                    <span>{generate.isPending ? "Finding free slots…" : "Find free slots again"}</span>
+                    <span>{generate.isPending ? tr("Finding free slots…") : tr("Find free slots again")}</span>
                   </Button>
                 )}
               </div>
@@ -148,7 +149,7 @@ function ReviewSlotsStep({ previousStep, handleNavigate, handleClose, drawerData
                             danger
                             icon={X}
                             aria-label={`Remove the ${dayLabel(day)} ${pick.start_time} slot`}
-                            title="Remove this slot"
+                            title={tr("Remove this slot")}
                             onClick={() => setPicks(picks.filter((item) => item.option_id !== pick.option_id))}
                           />
                         }

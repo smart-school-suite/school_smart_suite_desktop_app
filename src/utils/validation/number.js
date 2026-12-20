@@ -1,3 +1,4 @@
+import { tr } from "../../i18n/T";
 import * as Yup from "yup";
 
 export const numberSchema = ({
@@ -23,8 +24,8 @@ export const numberSchema = ({
       return isNaN(value) ? undefined : value;
     })
     .typeError(messages.typeError || "Value must be a valid number")
-    .min(min, messages.min || `Number must be at least ${min}`)
-    .max(max, messages.max || `Number must be at most ${max}`);
+    .min(min, messages.min || (() => tr("Number must be at least {{min}}", { min })))
+    .max(max, messages.max || (() => tr("Number must be at most {{max}}", { max })));
 
   if (integerOnly) {
     schema = schema.test(

@@ -9,6 +9,7 @@ import { NotFoundError } from "../../../components/errors/Error";
 import FormErrorBanner from "../../../components/errors/FormErrorBanner";
 import { useFormError } from "../../../hooks/form/useFormError";
 import Button from "../../../components/Buttons/Button";
+import T from "../../../i18n/T";
 function UpdateAllowedGrades({ handleClose, rowData }) {
   const { formError, errorBannerRef, setClientError, handleServerError, clearFormError } =
     useFormError("Failed To Update Allowed Grades");
@@ -64,7 +65,7 @@ function UpdateAllowedGrades({ handleClose, rowData }) {
   return (
     <>
       <div className="d-flex flex-row align-items-center justify-content-between mb-3 w-100">
-        <span>Update Allowed Letter Grades</span>
+        <span><T>Update Allowed Letter Grades</T></span>
         <span
           className="m-0"
           onClick={() => {
@@ -98,7 +99,7 @@ function UpdateAllowedGrades({ handleClose, rowData }) {
         <>
           <div>
             <label htmlFor="teacher" className="font-size-sm">
-              Letter Grades
+              <T>Letter Grades</T>
             </label>
             <MultiSelectDropdown
               data={
@@ -136,7 +137,7 @@ function UpdateAllowedGrades({ handleClose, rowData }) {
             }}
             loading={isPending}
           >
-            Update Letter Grades
+            <T>Update Letter Grades</T>
           </Button>
         </>
       )}

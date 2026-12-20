@@ -1,6 +1,7 @@
 import ProfileAvatar, { getInitials } from "../../components/Profile/ProfileAvatar";
 import { Badge } from "../../components/Renderer/badges";
 import { assetUrl } from "../../utils/assets";
+import { tr } from "../../i18n/T";
 
 /** Shared pieces of the single and bulk Delete Additional Fee modals. */
 
@@ -36,7 +37,7 @@ export function DeleteConsequences({ count }) {
   return (
     <ul className="d-flex flex-column gap-1 font-size-sm m-0 ps-3">
       <li>
-        {single ? "The fee is" : "The fees are"} removed from the student&apos;s charges and no
+        {single ? tr("The fee is") : tr("The fees are")} removed from the student&apos;s charges and no
         longer {single ? "counts" : "count"} towards what they owe, including the promotion debt
         limit.
       </li>

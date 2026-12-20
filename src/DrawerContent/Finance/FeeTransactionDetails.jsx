@@ -7,6 +7,7 @@ import { Badge } from "../../components/Renderer/badges";
 import { paymentMethods } from "../../data/data";
 import { assetUrl } from "../../utils/assets";
 import { SECTION_HEADING_CLASS, formatMoney } from "../../utils/finance/additionalFeePayment";
+import T, { tr } from "../../i18n/T";
 
 /*
  * One read-only drawer for a fee payment (resit, additional or registration
@@ -56,7 +57,7 @@ export function FeeTransactionDetails({ transaction, feeLabel, feeRows = [], fee
       <div className="drawer-content ps-2 pt-2">
         <div className="d-flex flex-column gap-3">
           <section className="d-flex flex-column align-items-center gap-1 border rounded-3 p-2 text-center">
-            <span className="font-size-xs text-iron-500">Amount paid</span>
+            <span className="font-size-xs text-iron-500"><T>Amount paid</T></span>
             <span className="fs-4 fw-semibold">{money(t.amount)}</span>
             <span className="font-size-xs text-iron-500">
               {methodLabel(t.payment_method)} · {formatDate(t.created_at)}
@@ -64,7 +65,7 @@ export function FeeTransactionDetails({ transaction, feeLabel, feeRows = [], fee
           </section>
 
           <section className="d-flex flex-column gap-2">
-            <span className={SECTION_HEADING_CLASS}>Paid by</span>
+            <span className={SECTION_HEADING_CLASS}><T>Paid by</T></span>
             <div className="border rounded-3 d-flex flex-row align-items-center gap-2 p-2">
               <ProfileAvatar
                 src={[assetUrl(t.profile_picture), t.profile_picture_url]}
@@ -82,7 +83,7 @@ export function FeeTransactionDetails({ transaction, feeLabel, feeRows = [], fee
           </section>
 
           <section className="d-flex flex-column gap-2">
-            <span className={SECTION_HEADING_CLASS}>Paid towards</span>
+            <span className={SECTION_HEADING_CLASS}><T>Paid towards</T></span>
             <div className="border rounded-3 d-flex flex-column">
               <div className="d-flex flex-row align-items-center justify-content-between gap-2 p-2 border-bottom">
                 <span className="font-size-sm fw-semibold">{feeLabel}</span>
@@ -100,9 +101,9 @@ export function FeeTransactionDetails({ transaction, feeLabel, feeRows = [], fee
                 </div>
               )}
               <div className="d-flex flex-column gap-2 p-2">
-                <Row label="Fee">{money(fee.amount)}</Row>
-                <Row label="Paid so far">{money(fee.paid)}</Row>
-                <Row label="Balance" strong>
+                <Row label={tr("Fee")}>{money(fee.amount)}</Row>
+                <Row label={tr("Paid so far")}>{money(fee.paid)}</Row>
+                <Row label={tr("Balance")} strong>
                   {money(fee.balance)}
                 </Row>
               </div>
@@ -110,14 +111,14 @@ export function FeeTransactionDetails({ transaction, feeLabel, feeRows = [], fee
           </section>
 
           <section className="d-flex flex-column gap-2">
-            <span className={SECTION_HEADING_CLASS}>Record</span>
+            <span className={SECTION_HEADING_CLASS}><T>Record</T></span>
             <div className="border rounded-3 d-flex flex-column gap-2 p-2">
-              <Row label="Transaction">
+              <Row label={tr("Transaction")}>
                 <span className="font-monospace">{t.transaction_id || "—"}</span>
               </Row>
-              <Row label="Recorded">{formatDate(t.created_at)}</Row>
+              <Row label={tr("Recorded")}>{formatDate(t.created_at)}</Row>
               {t.updated_at && t.updated_at !== t.created_at && (
-                <Row label="Updated">{formatDate(t.updated_at)}</Row>
+                <Row label={tr("Updated")}>{formatDate(t.updated_at)}</Row>
               )}
             </div>
           </section>
@@ -128,7 +129,7 @@ export function FeeTransactionDetails({ transaction, feeLabel, feeRows = [], fee
           <HorizontalDashedLine dashed={false} color="#ccc" thickness={0.5} />
           <div className="d-flex flex-row align-items-center justify-content-end p-2">
             <Button variant="ghost" onClick={() => handleClose?.()}>
-              Close
+              <T>Close</T>
             </Button>
           </div>
         </div>

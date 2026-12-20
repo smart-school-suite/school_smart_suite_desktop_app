@@ -1,6 +1,7 @@
 import { UserRoundCheck } from "lucide-react";
 import { useBulkReinstateDropoutStudent } from "../../hooks/student/useBulkReinstateDropoutStudent";
 import StudentActionDialog, { plural, studentsFrom } from "./StudentActionDialog";
+import { tr } from "../../i18n/T";
 
 export const REINSTATE_OUTCOMES = [
   { tone: "keep", text: "They return to the Students list and can sign in again if their account is active." },
@@ -14,9 +15,9 @@ function BulkReinstateDropoutStudent({ handleClose, resetAll, rowData, bulkData 
   return (
     <StudentActionDialog
       students={students}
-      title="Reinstate students"
+      title={tr("Reinstate students")}
       icon={UserRoundCheck}
-      description="Reinstating brings drop-outs back as current students."
+      description={tr("Reinstating brings drop-outs back as current students.")}
       outcomes={REINSTATE_OUTCOMES}
       confirmLabel={`Reinstate ${plural(students.length, "student")}`}
       errorTitle="Failed To Reinstate Students"

@@ -11,6 +11,7 @@ import {
   setCustomPeriodDuration,
 } from "../../../../../../Slices/SemesterTimetable/semesterTimetableSlice";
 import Button from "../../../../../../components/Buttons/Button";
+import T from "../../../../../../i18n/T";
 function CustomDurationDaysStep({
   handleClose,
   nextStep,
@@ -34,7 +35,7 @@ function CustomDurationDaysStep({
     <>
       <div className="px-2 d-flex flex-column gap-3">
         <div className="d-flex flex-row align-items-center justify-content-between">
-          <span className="fw-semibold">Custom Duration Days</span>
+          <span className="fw-semibold"><T>Custom Duration Days</T></span>
           <span
             onClick={() => {
               handleClose();
@@ -50,8 +51,8 @@ function CustomDurationDaysStep({
           <div className="d-flex flex-column gap-3">
             <div className="font-size-sm d-flex flex-row align-items-center justify-content-between">
               <p style={{ width: "450px" }}>
-                Configure days that use a different period duration than the
-                default schedule.
+                <T>Configure days that use a different period duration than the
+                default schedule.</T>
               </p>
               <p className="text-capitalize">
                 step {currentStep} of {fullStep} completed
@@ -59,7 +60,7 @@ function CustomDurationDaysStep({
             </div>
             <div className="card p-2 rounded-4 d-flex flex-column gap-4 font-size-sm">
               <div>
-                <span className="fw-semibold">Default Period Duration</span>
+                <span className="fw-semibold"><T>Default Period Duration</T></span>
               </div>
               <div className="d-flex flex-column gap-2 mt-auto">
                 <span className="fw-semibold">{pD} Minutes</span>
@@ -70,7 +71,7 @@ function CustomDurationDaysStep({
                     height={16}
                   />
                   <span>
-                    All unconfigured days will continue using this duration.
+                    <T>All unconfigured days will continue using this duration.</T>
                   </span>
                 </div>
               </div>
@@ -79,7 +80,7 @@ function CustomDurationDaysStep({
               <div className="d-flex flex-column gap-1">
                 <div className="d-flex flex-column gap-2">
                   <span className="font-size-sm">
-                    Which days use a different duration?
+                    <T>Which days use a different duration?</T>
                   </span>
                   <div
                     className="border w-100 p-2 rounded-3 d-flex flex-row align-items-center justify-content-start gap-2 flex-wrap"
@@ -109,7 +110,7 @@ function CustomDurationDaysStep({
                   <span>
                     <Icon icon="material-symbols:info-outline-rounded" />
                   </span>
-                  <span>You can select Multiple days</span>
+                  <span><T>You can select Multiple days</T></span>
                 </div>
               </div>
               <div className="d-flex flex-row flex-wrap gap-4 justify-content-center">
@@ -261,10 +262,10 @@ function CustomDurationDaysStep({
               ) : (
                 <div className="d-flex flex-column gap-1 text-center font-size-sm">
                   <span className="fw-medium">
-                    No custom duration days configured.
+                    <T>No custom duration days configured.</T>
                   </span>
                   <span>
-                    All operating days will continue using the default duration.
+                    <T>All operating days will continue using the default duration.</T>
                   </span>
                 </div>
               )}
@@ -277,12 +278,12 @@ function CustomDurationDaysStep({
               <span>
                 <Icon icon="material-symbols:arrow-back-rounded" />
               </span>
-              <span>Back</span>
+              <span><T>Back</T></span>
             </Button>
           </div>
           <div>
             <Button onClick={nextStep}>
-              Review Duration Policy
+              <T>Review Duration Policy</T>
             </Button>
           </div>
         </div>

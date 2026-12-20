@@ -2,6 +2,7 @@ import { useDeleteStudentResit } from "../../hooks/studentResit/useDeleteResit";
 import FormErrorBanner from "../../components/errors/FormErrorBanner";
 import { useFormError } from "../../hooks/form/useFormError";
 import Button from "../../components/Buttons/Button";
+import T from "../../i18n/T";
 function DeleteResitFee({ handleClose, rowData }) {
   const { id: feeId } = rowData;
   const { mutate: deleteStudentResit, isPending } =
@@ -16,11 +17,11 @@ function DeleteResitFee({ handleClose, rowData }) {
     <>
       <div className="w-100">
         <h4 className="fw-semibold">
-          Are you absolutely sure about deleting admins?
+          <T>Are you absolutely sure about deleting admins?</T>
         </h4>
         <p className="my-3" style={{ fontSize: "0.85rem" }}>
-          This action cannot be undone. This will permanently delete this
-          account and remove this account bulkData from our servers.
+          <T>This action cannot be undone. This will permanently delete this
+          account and remove this account bulkData from our servers.</T>
         </p>
         <FormErrorBanner
           ref={errorBannerRef}
@@ -36,9 +37,9 @@ function DeleteResitFee({ handleClose, rowData }) {
               handleClose();
             }}
           >
-            Cancel
+            <T>Cancel</T>
           </Button>
-          <Button className="w-50" onClick={handleDeleteResitFee} loading={isPending}>Yes, Delete All</Button>
+          <Button className="w-50" onClick={handleDeleteResitFee} loading={isPending}><T>Yes, Delete All</T></Button>
         </div>
       </div>
     </>

@@ -11,6 +11,7 @@ import { useGetSemesterHalls } from "../../../../../hooks/semesterTimetableHelpe
 import { setRequestHalls } from "../../../../../Slices/SemesterTimetable/semesterTimetableSlice";
 import { REQUEST_CONSTRAINTS, requestEntryOf } from "../../../../../utils/semesterTimetable/requestedSlots";
 import { isEmptyListError } from "../../../../../utils/teacher/teacherFilters";
+import T, { tr } from "../../../../../i18n/T";
 
 const config = REQUEST_CONSTRAINTS.hall_requested_time_windows;
 const MASCOT_HEIGHT = "6rem";
@@ -89,8 +90,8 @@ function HallRequestedSlotHallsStep({ nextStep, previousStep }) {
         mascot="sad"
         height="100%"
         mascotHeight={MASCOT_HEIGHT}
-        title="No halls for this specialty"
-        description="Assign halls to this specialty first, then come back to set their time windows."
+        title={tr("No halls for this specialty")}
+        description={tr("Assign halls to this specialty first, then come back to set their time windows.")}
       />
     );
   } else if (visible.length === 0) {
@@ -99,11 +100,11 @@ function HallRequestedSlotHallsStep({ nextStep, previousStep }) {
         mascot="notFound"
         height="100%"
         mascotHeight={MASCOT_HEIGHT}
-        title="No matching halls"
+        title={tr("No matching halls")}
         description={`No hall matches "${debouncedSearch}". Try a name, location or hall type.`}
         actions={
           <Button variant="secondary" onClick={() => setSearch("")}>
-            Clear search
+            <T>Clear search</T>
           </Button>
         }
       />
@@ -131,7 +132,7 @@ function HallRequestedSlotHallsStep({ nextStep, previousStep }) {
     >
       <div className="d-flex flex-column gap-3">
         <SearchInput
-          placeholder="Search by name, location or hall type"
+          placeholder={tr("Search by name, location or hall type")}
           value={search}
           onChange={(value) => setSearch(value ?? "")}
           enableShortcut={false}
@@ -148,7 +149,7 @@ function HallRequestedSlotHallsStep({ nextStep, previousStep }) {
               onClick={toggleAllVisible}
               disabled={pickableIds.length === 0}
             >
-              {allVisibleSelected ? "Deselect all" : "Select all"}
+              {allVisibleSelected ? tr("Deselect all") : tr("Select all")}
             </button>
           </div>
         )}

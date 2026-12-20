@@ -10,6 +10,7 @@ import { emailValidationSchema } from "../../utils/validation";
 import FormErrorBanner from "../../components/errors/FormErrorBanner";
 import { useFormError } from "../../hooks/form/useFormError";
 import Button from "../../components/Buttons/Button";
+import T from "../../i18n/T";
 function UpdateSchoolBranchEmail({ handleClose }) {
   const [formData, setFormData] = useState({
     email: "",
@@ -44,7 +45,7 @@ function UpdateSchoolBranchEmail({ handleClose }) {
       <div>
         <div className="block">
           <div className="d-flex flex-row align-items-center justify-content-between mb-3">
-            <span className="m-0">Update email</span>
+            <span className="m-0"><T>Update email</T></span>
             <span
               className="m-0"
               onClick={() => {
@@ -57,7 +58,7 @@ function UpdateSchoolBranchEmail({ handleClose }) {
         </div>
         <div className="my-1">
           <label htmlFor="email" className="font-size-sm">
-            E-mail
+            <T>E-mail</T>
           </label>
           <TextInput
             onChange={(value) => handleStateChange("email", value, setFormData)}
@@ -84,7 +85,7 @@ function UpdateSchoolBranchEmail({ handleClose }) {
           }}
           loading={isPending}
         >
-          Update email
+          <T>Update email</T>
         </Button>
       </div>
     </>

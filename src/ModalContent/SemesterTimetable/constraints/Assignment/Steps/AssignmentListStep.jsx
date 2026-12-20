@@ -18,6 +18,7 @@ import { timeRangeSchema } from "../../../../../utils/validation";
 import CustomDropdown from "../../../../../components/Dropdowns/Dropdowns";
 import { useGetTeachersSemesterId } from "../../../../../hooks/semesterTimetableHelper/useGetTeachersSemesterId";
 import Button from "../../../../../components/Buttons/Button";
+import T, { tr } from "../../../../../i18n/T";
 function AssignmentListStep({
   handleClose,
   nextStep,
@@ -99,7 +100,7 @@ function AssignmentListStep({
       <div className="d-flex flex-column gap-4">
         <div className="d-flex flex-row align-items-center justify-content-between">
           <span className="fw-semibold">
-            Requested Assignments Configuration
+            <T>Requested Assignments Configuration</T>
           </span>
           <span
             onClick={() => {
@@ -160,7 +161,7 @@ function AssignmentListStep({
                     }}
                   >
                     <Icon icon="material-symbols:add" width="16" height="16" />
-                    <span>Add Requested Assignment</span>
+                    <span><T>Add Requested Assignment</T></span>
                   </Button>
                   <Button shape="pill"
                     variant="secondary"
@@ -173,7 +174,7 @@ function AssignmentListStep({
                     }}
                   >
                     <Icon icon="mynaui:trash" width="16" height="16" />
-                    <span>Remove All</span>
+                    <span><T>Remove All</T></span>
                   </Button>
                 </div>
                 <div
@@ -198,7 +199,7 @@ function AssignmentListStep({
               </div>
               <div>
                 <div className="font-size-sm d-flex flex-column  align-items-center">
-                  <span>No requested assignment configured.</span>
+                  <span><T>No requested assignment configured.</T></span>
                   <p className="text-muted">
                     Add Requested Assignment for {day} by clicking the time
                     slots below.
@@ -213,7 +214,7 @@ function AssignmentListStep({
                     }}
                   >
                     <Icon icon="material-symbols:add" width="16" height="16" />
-                    <span>Add Requested Assignment</span>
+                    <span><T>Add Requested Assignment</T></span>
                   </Button>
                 </div>
               </div>
@@ -226,12 +227,12 @@ function AssignmentListStep({
               <span>
                 <Icon icon="material-symbols:arrow-back-rounded" />
               </span>
-              <span>Back</span>
+              <span><T>Back</T></span>
             </Button>
           </div>
           <div>
             <Button onClick={nextStep}>
-              Review Weekly Schedule
+              <T>Review Weekly Schedule</T>
             </Button>
           </div>
         </div>
@@ -276,8 +277,8 @@ function SelectTeacherStep({
             <Button
               variant="ghost"
               icon={<Icon icon="material-symbols:cancel-outline-rounded" width={20} height={20} />}
-              aria-label="Remove"
-              title="Remove"
+              aria-label={tr("Remove")}
+              title={tr("Remove")}
               onClick={() => {
                 dispatch(
                   removeRequestedAssignmentSlot({
@@ -290,7 +291,7 @@ function SelectTeacherStep({
           </div>
         </div>
         <div className="d-flex flex-column gap-2">
-          <span className="fw-semibold">Who Should Teach This Session?</span>
+          <span className="fw-semibold"><T>Who Should Teach This Session?</T></span>
           <CustomDropdown
             data={teachers?.data || []}
             displayKey={["teacher_name", "courses_count"]}
@@ -361,8 +362,8 @@ function SelectCourseStep({
             <Button
               variant="ghost"
               icon={<Icon icon="material-symbols:cancel-outline-rounded" width={20} height={20} />}
-              aria-label="Remove"
-              title="Remove"
+              aria-label={tr("Remove")}
+              title={tr("Remove")}
               onClick={() => {
                 dispatch(
                   removeRequestedAssignmentSlot({
@@ -375,7 +376,7 @@ function SelectCourseStep({
           </div>
         </div>
         <div className="d-flex flex-column gap-2">
-          <span className="fw-semibold">Which Course should Be assigned</span>
+          <span className="fw-semibold"><T>Which Course should Be assigned</T></span>
           <div
             className="scroll-bar-sm pe-1 height-auto overflow-x-hidden overflow-y-scroll overflow-y-auto d-flex flex-column gap-2 pb-4"
             style={{ maxHeight: "34dvh" }}
@@ -545,8 +546,8 @@ function SelectTimeStep({
             <Button
               variant="ghost"
               icon={<Icon icon="material-symbols:cancel-outline-rounded" width={20} height={20} />}
-              aria-label="Remove"
-              title="Remove"
+              aria-label={tr("Remove")}
+              title={tr("Remove")}
               onClick={() => {
                 dispatch(
                   removeRequestedAssignmentSlot({
@@ -559,12 +560,12 @@ function SelectTimeStep({
           </div>
         </div>
         <div className="d-flex flex-column gap-4">
-          <span className="fw-semibold">Choose a preferred time</span>
+          <span className="fw-semibold"><T>Choose a preferred time</T></span>
           <div className="d-flex flex-column gap-2">
             <div className="d-flex flex-row align-items-center justify-content-between">
-              <span>Recommended Slots</span>
+              <span><T>Recommended Slots</T></span>
               <Button shape="pill" variant="secondary" size="sm">
-                <span>Duration</span>
+                <span><T>Duration</T></span>
                 <span style={{ lineHeight: 0 }}>
                   <Icon icon="line-md:chevron-down" />
                 </span>
@@ -583,7 +584,7 @@ function SelectTimeStep({
             </div>
           </div>
           <div className="d-flex flex-column gap-2">
-            <span>Custom Time</span>
+            <span><T>Custom Time</T></span>
             <TimeRangeInput
               startValue={slot?.start_time?.value ?? ""}
               endValue={slot?.end_time?.value ?? ""}
@@ -684,8 +685,8 @@ function SelectHallStep({
             <Button
               variant="ghost"
               icon={<Icon icon="material-symbols:cancel-outline-rounded" width={20} height={20} />}
-              aria-label="Remove"
-              title="Remove"
+              aria-label={tr("Remove")}
+              title={tr("Remove")}
               onClick={() => {
                 dispatch(
                   removeRequestedAssignmentSlot({
@@ -698,9 +699,9 @@ function SelectHallStep({
           </div>
         </div>
         <div className="d-flex flex-column gap-2">
-          <span className="fw-semibold">Which Hall Should Use this slot ?</span>
+          <span className="fw-semibold"><T>Which Hall Should Use this slot ?</T></span>
           <div className="d-flex flex-column gap-1">
-            <span>Recommended Halls</span>
+            <span><T>Recommended Halls</T></span>
             <div className="d-flex flex-row flex-wrap gap-2">
               {[...Array(4)].map((_, index) => (
                 <Fragment key={index}>
@@ -714,7 +715,7 @@ function SelectHallStep({
                   >
                     <div className="d-flex flex-column gap-1">
                       <div className="d-flex flex-row align-items-center justify-content-between">
-                        <span className="fw-semibold">Biochemistry Lab</span>
+                        <span className="fw-semibold"><T>Biochemistry Lab</T></span>
                         <span style={{ lineHeight: 0 }}>
                           <Icon
                             icon="material-symbols:check-circle-rounded"
@@ -750,13 +751,13 @@ function SelectHallStep({
                             />
                           </span>
                           <span style={{ fontSize: "0.7rem" }}>
-                            Engineering Block
+                            <T>Engineering Block</T>
                           </span>
                         </div>
                       </div>
                     </div>
                     <div className="mt-auto">
-                      <span>Practicals</span>
+                      <span><T>Practicals</T></span>
                     </div>
                   </div>
                 </Fragment>
@@ -764,12 +765,12 @@ function SelectHallStep({
             </div>
           </div>
           <div className="d-flex flex-column gap-1">
-            <span>Custom Hall</span>
+            <span><T>Custom Hall</T></span>
             <div
               className="border w-100 p-2 rounded-3 d-flex flex-row align-items-center justify-content-between gap-2"
               style={{ height: "2rem" }}
             >
-              <span>Select Hall</span>
+              <span><T>Select Hall</T></span>
               <span style={{ lineHeight: 0 }}>
                 <Icon icon="line-md:chevron-down" width={16} height={16} />
               </span>
@@ -828,8 +829,8 @@ function ReviewStep({
             <Button
               variant="ghost"
               icon={<Icon icon="material-symbols:cancel-outline-rounded" width={20} height={20} />}
-              aria-label="Remove"
-              title="Remove"
+              aria-label={tr("Remove")}
+              title={tr("Remove")}
               onClick={() => {
                 dispatch(
                   removeRequestedAssignmentSlot({

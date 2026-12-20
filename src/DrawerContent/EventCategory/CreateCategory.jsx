@@ -13,6 +13,7 @@ import {
   textareaSchema,
   titleSchema
 } from "../../utils/validation";
+import T from "../../i18n/T";
 function CreateCategory({ handleClose }) {
   const { mutate: createCategory, isPending } =
     useCreateEventCategory(handleClose);
@@ -67,7 +68,7 @@ function CreateCategory({ handleClose }) {
         <div className="d-flex flex-column gap-2">
           <div>
             <label htmlFor="categoryName" className="font-size-sm">
-              Category Name
+              <T>Category Name</T>
             </label>
             <TextInput
               onChange={(value) =>
@@ -93,7 +94,7 @@ function CreateCategory({ handleClose }) {
           </div>
           <div>
             <label htmlFor="eventCategoryDescription" className="font-size-sm">
-              Description
+              <T>Description</T>
             </label>
             <RichTextEditor
               placeholder={"Enter Event Category Description"}
@@ -124,9 +125,9 @@ function CreateCategory({ handleClose }) {
           <HorizontalDashedLine dashed={false} color="#ccc" thickness={0.5} />
           <div className="d-flex flex-row align-items-center justify-content-between p-2">
             <Button variant="ghost" onClick={() => handleClose()}>
-              Cancel
+              <T>Cancel</T>
             </Button>
-            <Button onClick={() => handleSubmit()} loading={isPending}>Create Category</Button>
+            <Button onClick={() => handleSubmit()} loading={isPending}><T>Create Category</T></Button>
           </div>
         </div>
       </div>

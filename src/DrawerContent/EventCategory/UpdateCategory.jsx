@@ -16,6 +16,7 @@ import {
   textareaSchema,
   titleSchema
 } from "../../utils/validation";
+import T from "../../i18n/T";
 function UpdateCategory({ drawerData, handleClose }) {
   const { id: categoryId, name, description } = drawerData;
   const { mutate: updateEventCategory, isPending } =
@@ -58,7 +59,7 @@ function UpdateCategory({ drawerData, handleClose }) {
         <div className="d-flex flex-column gap-2">
           <div>
             <label htmlFor="categoryName" className="font-size-sm">
-              Category Name
+              <T>Category Name</T>
             </label>
             <TextInput
               onChange={(value) =>
@@ -83,7 +84,7 @@ function UpdateCategory({ drawerData, handleClose }) {
           </div>
           <div>
             <label htmlFor="eventCategoryDescription" className="font-size-sm">
-              Description
+              <T>Description</T>
             </label>
             <RichTextEditor
               placeholder={description}
@@ -112,9 +113,9 @@ function UpdateCategory({ drawerData, handleClose }) {
           <HorizontalDashedLine dashed={false} color="#ccc" thickness={0.5} />
           <div className="d-flex flex-row align-items-center justify-content-between p-2">
             <Button variant="ghost" onClick={() => handleClose()}>
-              Cancel
+              <T>Cancel</T>
             </Button>
-            <Button onClick={() => handleSubmit()} loading={isPending}>Update Category</Button>
+            <Button onClick={() => handleSubmit()} loading={isPending}><T>Update Category</T></Button>
           </div>
         </div>
       </div>

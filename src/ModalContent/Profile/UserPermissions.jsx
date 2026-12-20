@@ -1,5 +1,6 @@
 import Button from "../../components/Buttons/Button";
 import Pageloaderspinner from "../../components/Spinners/Spinners";
+import T from "../../i18n/T";
 function UserPermissions({ handleClose }) {
   const schoolAdminId = useSelector((state) => state.auth.user.id);
   const {
@@ -13,7 +14,7 @@ function UserPermissions({ handleClose }) {
   return (
     <>
       <div className="my-1">
-        <h5>My Permissions</h5>
+        <h5><T>My Permissions</T></h5>
       </div>
       <div
         style={{
@@ -29,8 +30,8 @@ function UserPermissions({ handleClose }) {
               <div className="d-block">
                 <p className="my-0">{replaceDashesWithSpaces(permission)}</p>
                 <span className="font-size-sm gainsboro-color">
-                  Lorem ipsum, dolor sit amet consectetur adipisicing elit.
-                  Aperiam, iure facilis. Officiis placea
+                  <T>Lorem ipsum, dolor sit amet consectetur adipisicing elit.
+                  Aperiam, iure facilis. Officiis placea</T>
                 </span>
               </div>
             </div>
@@ -39,7 +40,7 @@ function UserPermissions({ handleClose }) {
       </div>
       <div className="mt-4 d-flex justify-content-end gap-2 w-100">
         <Button variant="soft" block onClick={handleClose}>
-          Close
+          <T>Close</T>
         </Button>
       </div>
     </>

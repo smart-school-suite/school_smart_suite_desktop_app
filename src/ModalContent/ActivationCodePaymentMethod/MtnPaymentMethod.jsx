@@ -6,6 +6,7 @@ import { usePurchaseActivationCode } from "../../hooks/activationCode/usePurchas
 import FormErrorBanner from "../../components/errors/FormErrorBanner";
 import { useFormError } from "../../hooks/form/useFormError";
 import Button from "../../components/Buttons/Button";
+import T from "../../i18n/T";
 function MtnPaymentMethod({
   selectedMethod,
   paymentMethod,
@@ -57,9 +58,9 @@ function MtnPaymentMethod({
   };
   return (
     <>
-      <span className="font-size-sm gainsboro-color">MTN Mobile Money</span>
+      <span className="font-size-sm gainsboro-color"><T>MTN Mobile Money</T></span>
       <div className="d-flex flex-column gap-2">
-        <span className="font-size-sm">MTN Mobile Money Number</span>
+        <span className="font-size-sm"><T>MTN Mobile Money Number</T></span>
         <PhoneNumberInput
           onChange={(value) =>
             handleStateChange("phone_number", value, setFormData)

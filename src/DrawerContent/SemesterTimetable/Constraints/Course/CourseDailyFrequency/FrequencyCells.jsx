@@ -1,3 +1,4 @@
+import T from "../../../../../i18n/T";
 /**
  * A school day as its periods, with the course's most periods filled in. So
  * "2 of 8" reads at a glance. `periods` is the longest day; null draws only
@@ -28,11 +29,11 @@ export function FrequencyLegend() {
     <span className="cw-legend">
       <span className="cw-legend__item">
         <span className="cw-cell is-least" aria-hidden="true" />
-        Most periods of the course
+        <T>Most periods of the course</T>
       </span>
       <span className="cw-legend__item">
         <span className="cw-cell is-free" aria-hidden="true" />
-        Left for other courses
+        <T>Left for other courses</T>
       </span>
     </span>
   );

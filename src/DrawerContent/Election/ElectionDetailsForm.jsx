@@ -11,6 +11,7 @@ import { useGetAllSystemAcademicYear } from "../../hooks/academicYear/useGetAllS
 import { useGetActiveElectionTypes } from "../../hooks/electionType/useGetActiveElectionTypes";
 import { RichTextEditor } from "../../components/FormComponents/RichTextEditor/RichTextEditor";
 import "../../styles/formLayout.css";
+import T, { tr } from "../../i18n/T";
 
 export const emptyElectionDetails = {
   title: "",
@@ -133,9 +134,9 @@ const ElectionDetailsForm = forwardRef(function ElectionDetailsForm(
     <div className="form-layout">
       <div className="form-layout__section">
         <span className="form-layout__heading">
-          Election
+          <T>Election</T>
         </span>
-        <Field label="Election type" hint="Positions on the ballot come from the election type.">
+        <Field label={tr("Election type")} hint="Positions on the ballot come from the election type.">
           {lockStructure ? (
             <div className="border rounded-3 px-2 py-2 bg-iron-50 font-size-sm">{value.election_type?.election_title ?? "—"}</div>
           ) : (
@@ -145,7 +146,7 @@ const ElectionDetailsForm = forwardRef(function ElectionDetailsForm(
               isLoading={typesLoading}
               displayKey={["election_title"]}
               valueKey={["id"]}
-              placeholder="Select election type"
+              placeholder={tr("Select election type")}
               value={value.election_type}
               onSelect={(next) => set("election_type", next)}
               error={dropdownErrors.type}
@@ -155,7 +156,7 @@ const ElectionDetailsForm = forwardRef(function ElectionDetailsForm(
             />
           )}
         </Field>
-        <Field label="Academic year" hint="Office terms begin in this academic year.">
+        <Field label={tr("Academic year")} hint="Office terms begin in this academic year.">
           {lockStructure ? (
             <div className="border rounded-3 px-2 py-2 bg-iron-50 font-size-sm">{value.system_academic_year?.name ?? "—"}</div>
           ) : (
@@ -165,7 +166,7 @@ const ElectionDetailsForm = forwardRef(function ElectionDetailsForm(
               isLoading={yearsLoading}
               displayKey={["name"]}
               valueKey={["id"]}
-              placeholder="Select academic year"
+              placeholder={tr("Select academic year")}
               value={value.system_academic_year}
               onSelect={(next) => set("system_academic_year", next)}
               error={dropdownErrors.year}
@@ -175,7 +176,7 @@ const ElectionDetailsForm = forwardRef(function ElectionDetailsForm(
             />
           )}
         </Field>
-        <Field label="Title" hint="Optional. Defaults to the election type and academic year.">
+        <Field label={tr("Title")} hint="Optional. Defaults to the election type and academic year.">
           <TextInput
             value={value.title}
             placeholder="e.g. Student Union Government 2026–2027"
@@ -183,11 +184,11 @@ const ElectionDetailsForm = forwardRef(function ElectionDetailsForm(
             onValidationChange={() => {}}
           />
         </Field>
-        <Field label="Description">
+        <Field label={tr("Description")}>
           <RichTextEditor
             value={value.description}
             optional
-            placeholder="What this election is for and what voters should know."
+            placeholder={tr("What this election is for and what voters should know.")}
             onChange={(next) => set("description", next)}
             onValidationChange={() => {}}
           />
@@ -196,7 +197,7 @@ const ElectionDetailsForm = forwardRef(function ElectionDetailsForm(
 
       <div className="form-layout__section">
         <span className="form-layout__heading">
-          Schedule
+          <T>Schedule</T>
         </span>
         <DateTimeRangeInput
           ref={applicationRef}
@@ -226,9 +227,9 @@ const ElectionDetailsForm = forwardRef(function ElectionDetailsForm(
 
       <div className="form-layout__section">
         <span className="form-layout__heading">
-          Settings
+          <T>Settings</T>
         </span>
-        <Field label="Positions per applicant" hint="How many positions one person may apply for in this election.">
+        <Field label={tr("Positions per applicant")} hint="How many positions one person may apply for in this election.">
           <NumberInput
             value={value.max_applications_per_participant}
             onChange={(next) => set("max_applications_per_participant", next)}
@@ -237,13 +238,13 @@ const ElectionDetailsForm = forwardRef(function ElectionDetailsForm(
         </Field>
         <div className="d-flex flex-row align-items-center justify-content-between gap-3 border rounded-3 p-2">
           <div className="d-flex flex-column">
-            <span className="font-size-sm fw-medium">Candidates can vote for themselves</span>
-            <span className="text-iron-400 font-size-xs">Turn off to stop candidates choosing themselves on the ballot.</span>
+            <span className="font-size-sm fw-medium"><T>Candidates can vote for themselves</T></span>
+            <span className="text-iron-400 font-size-xs"><T>Turn off to stop candidates choosing themselves on the ballot.</T></span>
           </div>
           <Switch
             checked={Boolean(value.allow_candidate_self_vote)}
             onChange={(checked) => set("allow_candidate_self_vote", checked)}
-            aria-label="Candidates can vote for themselves"
+            aria-label={tr("Candidates can vote for themselves")}
           />
         </div>
       </div>

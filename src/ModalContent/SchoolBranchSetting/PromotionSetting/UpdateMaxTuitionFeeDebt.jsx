@@ -11,6 +11,7 @@ import {
 import FormErrorBanner from "../../../components/errors/FormErrorBanner";
 import { useFormError } from "../../../hooks/form/useFormError";
 import Button from "../../../components/Buttons/Button";
+import T from "../../../i18n/T";
 function UpdateMaxTuitionFeeDebt({ handleClose, rowData }){
   const { formError, errorBannerRef, setClientError, handleServerError, clearFormError } =
     useFormError("Failed To Update Max Tuition Fee Debt");
@@ -47,7 +48,7 @@ function UpdateMaxTuitionFeeDebt({ handleClose, rowData }){
      return (
         <>
          <div className="d-flex flex-row align-items-center justify-content-between mb-3 w-100">
-        <span className="m-0">Update Max Promotion Tuition Fee Debt</span>
+        <span className="m-0"><T>Update Max Promotion Tuition Fee Debt</T></span>
         <span
           className="m-0"
           onClick={() => {
@@ -59,7 +60,7 @@ function UpdateMaxTuitionFeeDebt({ handleClose, rowData }){
       </div>
             <div className="w-100">
         <label htmlFor="tuitionFeeDebt" className="font-size-sm">
-          Tuition Fee Debt
+          <T>Tuition Fee Debt</T>
         </label>
         <InputGroup
           placeholder={rowData.value}
@@ -95,7 +96,7 @@ function UpdateMaxTuitionFeeDebt({ handleClose, rowData }){
         }}
         loading={isPending}
       >
-        Update Tuition Fee Debt
+        <T>Update Tuition Fee Debt</T>
       </Button>
         </>
      )

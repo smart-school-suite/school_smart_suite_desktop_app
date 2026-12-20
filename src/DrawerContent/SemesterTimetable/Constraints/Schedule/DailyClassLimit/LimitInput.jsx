@@ -2,6 +2,7 @@ import { Minus, Plus } from "lucide-react";
 import { useEffect, useRef } from "react";
 import Button from "../../../../../components/Buttons/Button";
 import { useNumberDraft } from "./useNumberDraft";
+import T, { tr } from "../../../../../i18n/T";
 
 const HOLD_DELAY = 400;
 const HOLD_EVERY = 80;
@@ -14,7 +15,7 @@ const HOLD_EVERY = 80;
  * − / + to count quickly. `children` (a preview of the value) sit under the
  * number. For values repeated in rows, use ClassCountInput.
  *
- *   <LimitInput label="Daily limit" scope="For all teachers" unit="hours a day" value min max onChange />
+ *   <LimitInput label={tr("Daily limit")} scope="For all teachers" unit="hours a day" value min max onChange />
  */
 function LimitInput({ label, scope, unit, hint, value, onChange, min = 0, max = 20, children }) {
   const current = Number.isInteger(value) ? value : null;
@@ -77,7 +78,7 @@ function LimitInput({ label, scope, unit, hint, value, onChange, min = 0, max = 
     variant: "secondary",
     size: "lg",
     icon: direction > 0 ? Plus : Minus,
-    "aria-label": `${direction > 0 ? "Increase" : "Decrease"} ${label.toLowerCase()}`,
+    "aria-label": `${direction > 0 ? tr("Increase") : tr("Decrease")} ${label.toLowerCase()}`,
     title: direction > 0 ? `Increase (↑ or +, up to ${max})` : `Decrease (↓ or −, down to ${min})`,
     disabled: direction > 0 ? atMax : atMin,
     onPointerDown: hold(direction),
@@ -112,7 +113,7 @@ function LimitInput({ label, scope, unit, hint, value, onChange, min = 0, max = 
             ref={inputRef}
             className="cw-limit__input"
             placeholder="—"
-            title="Click to type a number, or use ↑ ↓"
+            title={tr("Click to type a number, or use ↑ ↓")}
             aria-label={`${label}, ${unit}, ${min} to ${max}`}
           />
           <span className="cw-limit__unit">{unit}</span>
@@ -129,8 +130,8 @@ function LimitInput({ label, scope, unit, hint, value, onChange, min = 0, max = 
           <span className="cw-limit__hint">
             {hint ?? (
               <>
-                Type a number or press <kbd className="cw-kbd">↑</kbd> <kbd className="cw-kbd">↓</kbd> ·{" "}
-                <kbd className="cw-kbd">Shift</kbd> for 5
+                <T>Type a number or press</T> <kbd className="cw-kbd">↑</kbd> <kbd className="cw-kbd">↓</kbd> ·{" "}
+                <kbd className="cw-kbd"><T>Shift</T></kbd> for 5
               </>
             )}
           </span>

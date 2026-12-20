@@ -28,6 +28,7 @@ import { useGetCourseCreationOptions } from "../../hooks/course/useGetCourseCrea
 import { useGetCourseTypes } from "../../hooks/course/useGetCourseTypes";
 import { useFormError } from "../../hooks/form/useFormError";
 import Button from "../../components/Buttons/Button";
+import T, { tr } from "../../i18n/T";
 const STEPS = ["Specialty & semester", "Course"];
 const EMPTY_COURSE = { course_title: "", course_code: "", credit: "", description: "", types: [] };
 
@@ -103,7 +104,7 @@ function SpecialtyCard({ specialty, semesters, selected, semesterId, onSelect, o
       </div>
       {selected && (
         <div className="d-flex flex-column gap-2 border-top pt-2" onClick={(event) => event.stopPropagation()}>
-          <FlowTip>Which semester are the courses for?</FlowTip>
+          <FlowTip><T>Which semester are the courses for?</T></FlowTip>
           <div className="semester-choices d-grid gap-2">
             {semesters.map((semester) => (
               <SemesterOption
@@ -273,7 +274,7 @@ function CreateCourse({ handleClose }) {
       descriptionRef.current?.triggerValidation(),
     ]);
     if (!ready || checks.some((ok) => ok === false) || !course.types.length) {
-      setClientError("Almost there", course.types.length ? "Check the highlighted fields." : "Pick at least one course type.");
+      setClientError("Almost there", course.types.length ? tr("Check the highlighted fields.") : tr("Pick at least one course type."));
       return;
     }
     clearFormError();
@@ -338,7 +339,7 @@ function CreateCourse({ handleClose }) {
               <div className="d-flex flex-column gap-3">
                 <div className="d-flex align-items-center gap-2">
                   <div className="flex-grow-1">
-                    <SearchInput placeholder="Search specialty, level or department..." value={query} onChange={setQuery} />
+                    <SearchInput placeholder={tr("Search specialty, level or department...")} value={query} onChange={setQuery} />
                   </div>
                 </div>
                 {visibleSpecialties.length ? (
@@ -356,11 +357,11 @@ function CreateCourse({ handleClose }) {
                 ) : (
                   <EmptyState
                     mascot="notFound"
-                    title="No matching specialties"
+                    title={tr("No matching specialties")}
                     description={`Nothing matches "${debouncedQuery}".`}
                     height="30dvh"
                     mascotHeight="6rem"
-                    actions={<Button variant="secondary" icon={SearchX} onClick={() => setQuery("")}>Clear search</Button>}
+                    actions={<Button variant="secondary" icon={SearchX} onClick={() => setQuery("")}><T>Clear search</T></Button>}
                   />
                 )}
                 <Button
@@ -369,17 +370,17 @@ function CreateCourse({ handleClose }) {
                   onClick={() => goTo("/specialties")}
                 >
                   <Plus size={13} strokeWidth={1.75} />
-                  Can't find it? Create a specialty
+                  <T>Can't find it? Create a specialty</T>
                 </Button>
               </div>
             ) : (
               <EmptyState
                 mascot="empty"
-                title="No specialties yet"
-                description="Courses belong to a specialty."
+                title={tr("No specialties yet")}
+                description={tr("Courses belong to a specialty.")}
                 height="40dvh"
                 mascotHeight="7rem"
-                actions={<Button icon={Plus} onClick={() => goTo("/specialties")}>Create a specialty</Button>}
+                actions={<Button icon={Plus} onClick={() => goTo("/specialties")}><T>Create a specialty</T></Button>}
               />
             )}
           </FlowStep>
@@ -389,14 +390,14 @@ function CreateCourse({ handleClose }) {
           <FlowStep number={2} total={STEPS.length} title={STEPS[1]} context={`${semester.name} · ${specialty.label}`}>
             <div className="d-flex flex-column gap-3">
               <CourseList
-                title="Added now"
+                title={tr("Added now")}
                 icon={Check}
                 courses={addedHere}
                 open={openList === "added"}
                 onToggle={() => setOpenList(openList === "added" ? null : "added")}
               />
               <CourseList
-                title="Already here"
+                title={tr("Already here")}
                 icon={BookOpen}
                 courses={earlier}
                 open={openList === "existing"}
@@ -405,7 +406,7 @@ function CreateCourse({ handleClose }) {
 
               <div key={formKey} className="d-flex flex-column gap-3">
                 <div>
-                  <label className="font-size-sm">Title</label>
+                  <label className="font-size-sm"><T>Title</T></label>
                   <TextInput
                     ref={titleRef}
                     placeholder="e.g. Engineering Mathematics"
@@ -417,7 +418,7 @@ function CreateCourse({ handleClose }) {
                 </div>
                 <div className="d-flex gap-2">
                   <div className="w-50">
-                    <label className="font-size-sm">Code</label>
+                    <label className="font-size-sm"><T>Code</T></label>
                     <TextInput
                       ref={codeRef}
                       placeholder="e.g. SWE101"
@@ -426,10 +427,10 @@ function CreateCourse({ handleClose }) {
                       validationSchema={schemas.code}
                     onValidationChange={ignore}
                     />
-                    {codeTaken && <FlowNote>Code already used. Use a new title or code.</FlowNote>}
+                    {codeTaken && <FlowNote><T>Code already used. Use a new title or code.</T></FlowNote>}
                   </div>
                   <div className="w-50">
-                    <label className="font-size-sm">Credits</label>
+                    <label className="font-size-sm"><T>Credits</T></label>
                     <NumberInput
                       ref={creditRef}
                       placeholder="1 – 10"
@@ -442,16 +443,16 @@ function CreateCourse({ handleClose }) {
                   </div>
                 </div>
                 <div className="d-flex flex-column gap-2">
-                  <label className="font-size-sm">Type</label>
+                  <label className="font-size-sm"><T>Type</T></label>
                   {types.length ? (
                     <TypeChips types={types} selected={course.types} onToggle={toggleType} disabled={isPending} />
                   ) : (
-                    <span className="text-iron-400 font-size-xs">No course types found.</span>
+                    <span className="text-iron-400 font-size-xs"><T>No course types found.</T></span>
                   )}
                 </div>
                 <div>
                   <label className="font-size-sm">
-                    Description <span className="text-iron-400">(optional)</span>
+                    <T>Description</T> <span className="text-iron-400">(optional)</span>
                   </label>
                   <RichTextEditor
                     ref={descriptionRef}
@@ -460,7 +461,7 @@ function CreateCourse({ handleClose }) {
                     onChange={(value) => update("description", value)}
                     validationSchema={schemas.description}
                     onValidationChange={ignore}
-                    placeholder="What students will learn"
+                    placeholder={tr("What students will learn")}
                   />
                 </div>
               </div>
@@ -474,7 +475,7 @@ function CreateCourse({ handleClose }) {
         onBack={goBack}
         secondaryLabel={step === 2 ? "Save & add another" : null}
         onSecondary={() => submit(true)}
-        primaryLabel={step === 1 ? "Next" : canFinish ? "Done" : addedHere.length ? "Save & finish" : "Create course"}
+        primaryLabel={step === 1 ? "Next" : canFinish ? "Done" : addedHere.length ? tr("Save & finish") : tr("Create course")}
         onPrimary={goNext}
         canContinue={canContinue}
         canSecondary={step === 2 && ready && fieldsOk && !isPending}

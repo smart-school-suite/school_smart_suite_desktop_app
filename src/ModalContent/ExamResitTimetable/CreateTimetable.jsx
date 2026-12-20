@@ -10,6 +10,7 @@ import { formatDate } from "../../utils/functions";
 import FormErrorBanner from "../../components/errors/FormErrorBanner";
 import { useFormError } from "../../hooks/form/useFormError";
 import Button from "../../components/Buttons/Button";
+import T from "../../i18n/T";
 function CreateTimetable({ handleClose, rowData }) {
   const { id:resitExamId, start_date, end_date, exam_name, } = rowData;
   const dispatch = useDispatch();
@@ -78,7 +79,7 @@ const timeTableData = formData
   return (
     <>
           <div className="d-flex flex-row align-items-center justify-content-between mb-4 ">
-            <span>Create Resit Exam Timetable</span>
+            <span><T>Create Resit Exam Timetable</T></span>
             <span
               onClick={() => {
                 handleClose();
@@ -95,7 +96,7 @@ const timeTableData = formData
             className="mb-2"
           />
           <div className="d-flex flex-row align-items-center justify-content-end gap-2 mb-2">
-            <Button onClick={() => { handleCreateTimetable(); }} loading={isPending}>Create Timetable</Button>
+            <Button onClick={() => { handleCreateTimetable(); }} loading={isPending}><T>Create Timetable</T></Button>
           </div>
           <div className="my-1">
             <div className="d-flex flex-column gap-2">
@@ -115,11 +116,11 @@ const timeTableData = formData
             <table className="table table-responsive font-size-sm">
               <thead className="grades-thead">
                 <tr>
-                  <th className="text-center">Course</th>
-                  <th className="text-center">Date</th>
-                  <th className="text-center">Start Time</th>
-                  <th className="text-center">End Time</th>
-                  <th className="text-center">Duration</th>
+                  <th className="text-center"><T>Course</T></th>
+                  <th className="text-center"><T>Date</T></th>
+                  <th className="text-center"><T>Start Time</T></th>
+                  <th className="text-center"><T>End Time</T></th>
+                  <th className="text-center"><T>Duration</T></th>
                 </tr>
               </thead>
               <tbody>
@@ -133,7 +134,7 @@ const timeTableData = formData
                         <div className="d-flex flex-column w-100">
                           <span>{items.course_name}</span>
                           <span style={{ fontSize: "0.65rem", opacity: 0 }}>
-                            Error
+                            <T>Error</T>
                           </span>
                         </div>
                       </div>
@@ -153,7 +154,7 @@ const timeTableData = formData
                             }
                           />
                           <span style={{ fontSize: "0.65rem", opacity: 0 }}>
-                            Error
+                            <T>Error</T>
                           </span>
                         </div>
                       </div>
@@ -171,7 +172,7 @@ const timeTableData = formData
                             }
                           />
                           <span style={{ fontSize: "0.65rem", opacity: 0 }}>
-                            Error
+                            <T>Error</T>
                           </span>
                         </div>
                       </div>
@@ -189,7 +190,7 @@ const timeTableData = formData
                             }
                           />
                           <span style={{ fontSize: "0.65rem", opacity: 0 }}>
-                            Error
+                            <T>Error</T>
                           </span>
                         </div>
                       </div>
@@ -202,7 +203,7 @@ const timeTableData = formData
                         <div className="d-flex flex-column">
                           <span>{items.duration || "N/A"}</span>
                           <span style={{ fontSize: "0.65rem", opacity: 0 }}>
-                            Error
+                            <T>Error</T>
                           </span>
                         </div>
                       </div>

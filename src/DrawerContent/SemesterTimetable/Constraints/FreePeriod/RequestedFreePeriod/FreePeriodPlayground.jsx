@@ -1,5 +1,6 @@
 import { AnimatePresence, motion, MotionConfig, useAnimationControls } from "framer-motion";
 import { useEffect, useState } from "react";
+import T, { tr } from "../../../../../i18n/T";
 
 /**
  * A small week the user can click to see what a requested free period does:
@@ -87,7 +88,7 @@ function FreePeriodPlayground() {
     <MotionConfig reducedMotion="user">
       <div className="fpp">
         <div className="fpp__bar">
-          <span className="fpp__hint">Click a lesson to make it a free period</span>
+          <span className="fpp__hint"><T>Click a lesson to make it a free period</T></span>
           <span className="fpp__count" aria-live="polite">
             <AnimatePresence mode="popLayout" initial={false}>
               <motion.span
@@ -104,13 +105,13 @@ function FreePeriodPlayground() {
             <span>lessons this week</span>
             {free.size > 0 && (
               <button type="button" className="fpp__reset" onClick={() => { setFree(new Set()); setMessage(null); }}>
-                Reset
+                <T>Reset</T>
               </button>
             )}
           </span>
         </div>
 
-        <div className="fpp__grid" role="grid" aria-label="Example week">
+        <div className="fpp__grid" role="grid" aria-label={tr("Example week")}>
           {DAYS.map((day) => (
             <span key={day} className="fpp__day" role="columnheader">
               {day}
@@ -140,7 +141,7 @@ function FreePeriodPlayground() {
           </AnimatePresence>
         </div>
 
-        <p className="fpp__foot">A free period always covers one whole period, from its start to its end time.</p>
+        <p className="fpp__foot"><T>A free period always covers one whole period, from its start to its end time.</T></p>
       </div>
     </MotionConfig>
   );
@@ -160,7 +161,7 @@ function Row({ row, free, shake, onToggle, onBreak }) {
             onClick={() => onBreak(day)}
             shakeSignal={signal}
           >
-            <span className="fpp__content">Break</span>
+            <span className="fpp__content"><T>Break</T></span>
             <span className="fpp__range">{rangeOf(row)}</span>
           </Cell>
         ) : (
@@ -198,7 +199,7 @@ function LessonCell({ day, row, isFree, shakeSignal, onClick }) {
             exit={{ opacity: 0, scale: 0.85 }}
             transition={quick}
           >
-            Free
+            <T>Free</T>
           </motion.span>
         ) : (
           <motion.span
@@ -210,7 +211,7 @@ function LessonCell({ day, row, isFree, shakeSignal, onClick }) {
             transition={quick}
           >
             {lesson.name}
-            {lesson.joint && <span className="fpp__tag">Joint</span>}
+            {lesson.joint && <span className="fpp__tag"><T>Joint</T></span>}
           </motion.span>
         )}
       </AnimatePresence>

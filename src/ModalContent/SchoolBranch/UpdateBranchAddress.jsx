@@ -10,6 +10,7 @@ import { addressSchema } from "../../utils/validation";
 import FormErrorBanner from "../../components/errors/FormErrorBanner";
 import { useFormError } from "../../hooks/form/useFormError";
 import Button from "../../components/Buttons/Button";
+import T from "../../i18n/T";
 function UpdateSchoolBranchAddress({ handleClose }) {
   const [formData, setFormData] = useState({
     address: "",
@@ -44,7 +45,7 @@ function UpdateSchoolBranchAddress({ handleClose }) {
       <div>
         <div className="block">
           <div className="d-flex flex-row align-items-center justify-content-between mb-3">
-            <span className="m-0">Update Address</span>
+            <span className="m-0"><T>Update Address</T></span>
             <span
               className="m-0"
               onClick={() => {
@@ -57,7 +58,7 @@ function UpdateSchoolBranchAddress({ handleClose }) {
         </div>
         <div className="my-1">
           <label htmlFor="address" className="font-size-sm">
-            Address
+            <T>Address</T>
           </label>
           <TextInput
             onChange={(value) =>
@@ -87,7 +88,7 @@ function UpdateSchoolBranchAddress({ handleClose }) {
           }}
           loading={isPending}
         >
-          Update Address
+          <T>Update Address</T>
         </Button>
       </div>
     </>

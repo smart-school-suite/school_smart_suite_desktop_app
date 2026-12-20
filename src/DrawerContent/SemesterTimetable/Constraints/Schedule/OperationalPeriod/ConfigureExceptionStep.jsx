@@ -13,6 +13,7 @@ import {
 } from "../../../../../utils/semesterTimetable/timeUtils";
 
 import Button from "../../../../../components/Buttons/Button";
+import { tr } from "../../../../../i18n/T";
 function ConfigureExceptionStep({ nextStep, previousStep }) {
   const dispatch = useDispatch();
   const operationalPeriod = useSelector(
@@ -39,8 +40,8 @@ function ConfigureExceptionStep({ nextStep, previousStep }) {
 
   return (
     <WizardStep
-      title="Set hours for exception days"
-      description="Enter the opening and closing time for each day that differs from the normal schedule."
+      title={tr("Set hours for exception days")}
+      description={tr("Enter the opening and closing time for each day that differs from the normal schedule.")}
       footer={
         <WizardFooter
           onBack={previousStep}
@@ -50,7 +51,7 @@ function ConfigureExceptionStep({ nextStep, previousStep }) {
         />
       }
     >
-      <Section label="Normal operating hours">
+      <Section label={tr("Normal operating hours")}>
         <div className="cw-panel cw-panel--subtle">
           <TimeSpan
             start={operationalPeriod.start_time.value}
@@ -59,10 +60,10 @@ function ConfigureExceptionStep({ nextStep, previousStep }) {
         </div>
       </Section>
 
-      <Section label="Exception days" hint={`${exceptionDays.length} to configure`}>
+      <Section label={tr("Exception days")} hint={`${exceptionDays.length} to configure`}>
         {exceptionDays.length === 0 ? (
           <EmptyState
-            title="No exception days selected"
+            title={tr("No exception days selected")}
             text="Go back and pick the days that follow different hours."
           />
         ) : (

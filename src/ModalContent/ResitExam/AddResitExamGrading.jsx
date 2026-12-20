@@ -10,6 +10,7 @@ import { NotFoundError } from "../../components/errors/Error";
 import FormErrorBanner from "../../components/errors/FormErrorBanner";
 import { useFormError } from "../../hooks/form/useFormError";
 import Button from "../../components/Buttons/Button";
+import T from "../../i18n/T";
 function ResitExamGrading({ handleClose, rowData }) {
   const { formError, errorBannerRef, setClientError, handleServerError, clearFormError } =
     useFormError();
@@ -44,7 +45,7 @@ function ResitExamGrading({ handleClose, rowData }) {
   return (
     <>
       <div className="d-flex flex-row align-items-center justify-content-between mb-3">
-        <span className="m-0">Add Exam Grading</span>
+        <span className="m-0"><T>Add Exam Grading</T></span>
         <span className="m-0" onClick={handleClose}>
           <Icon icon="charm:cross" width="22" height="22" />
         </span>
@@ -95,7 +96,7 @@ function ResitExamGrading({ handleClose, rowData }) {
         onDismiss={clearFormError}
         className="mb-2"
       />
-      <Button block onClick={handleSaveChanges} loading={isPending}>Save Changes</Button>
+      <Button block onClick={handleSaveChanges} loading={isPending}><T>Save Changes</T></Button>
     </>
   );
 }

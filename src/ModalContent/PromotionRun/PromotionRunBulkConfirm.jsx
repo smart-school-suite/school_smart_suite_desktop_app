@@ -1,6 +1,7 @@
 import ChipRow from "../../components/Card/ChipRow";
 import ConfirmDialog from "../../components/Modals/ConfirmDialog";
 import { useFormError } from "../../hooks/form/useFormError";
+import { tr } from "../../i18n/T";
 
 /**
  * The selected runs, whichever way the dialog was opened: the toast's
@@ -70,7 +71,7 @@ export default function PromotionRunBulkConfirm({
             : `${eligible.length} of ${runs.length} selected ${runs.length === 1 ? "run" : "runs"} will be affected`}
         </span>
         {eligible.length > 0 && (
-          <ChipRow items={eligible.map((run) => ({ key: run.id, label: runLabel(run) }))} variant="primary" label="Affected runs" />
+          <ChipRow items={eligible.map((run) => ({ key: run.id, label: runLabel(run) }))} variant="primary" label={tr("Affected runs")} />
         )}
         {skipped.length > 0 && (
           <div className="d-flex flex-column border rounded-3 bg-iron-50">

@@ -18,6 +18,7 @@ import NumberFlow from "@number-flow/react";
 import toast from "react-hot-toast";
 import ToastSuccess from "../../../../../../components/Toast/ToastSuccess";
 import Button from "../../../../../../components/Buttons/Button";
+import T, { tr } from "../../../../../../i18n/T";
 function ReviewStep({
   handleClose,
   nextStep,
@@ -64,7 +65,7 @@ function ReviewStep({
     <>
       <div className="d-flex flex-column gap-2">
         <div className="d-flex flex-row align-items-center justify-content-between">
-          <span className="fw-semibold">Review Break Policy</span>
+          <span className="fw-semibold"><T>Review Break Policy</T></span>
           <span
             onClick={() => {
               handleClose();
@@ -77,8 +78,8 @@ function ReviewStep({
         <div className="d-flex flex-column gap-3">
           <div className="font-size-sm d-flex flex-row align-items-center justify-content-between">
             <p style={{ width: "500px" }}>
-              Review your break period configuration before applying it to
-              timetable generation.
+              <T>Review your break period configuration before applying it to
+              timetable generation.</T>
             </p>
             <p className="text-capitalize">
               step {currentStep} of {fullStep} completed
@@ -117,8 +118,8 @@ function ReviewStep({
                             <Button
                               variant="ghost"
                               icon={<Icon icon="material-symbols:cancel-outline-rounded" width={20} height={20} />}
-                              aria-label="Remove"
-                              title="Remove"
+                              aria-label={tr("Remove")}
+                              title={tr("Remove")}
                               onClick={() => {
                                 isCustomBreak
                                   ? dispatch(
@@ -249,7 +250,7 @@ function ReviewStep({
                             />
                           </span>
                           <div className="d-flex flex-row font-size-sm gap-1">
-                            <span className="text-muted">Break Start:</span>
+                            <span className="text-muted"><T>Break Start:</T></span>
                             <span className="fw-semibold">
                               {formatTimeToAmPm(
                                 isCustomBreak
@@ -267,7 +268,7 @@ function ReviewStep({
                             />
                           </div>
                           <div className="d-flex flex-row font-size-sm gap-1">
-                            <span className="text-muted">Break End:</span>
+                            <span className="text-muted"><T>Break End:</T></span>
                             <span className="fw-semibold">
                               {formatTimeToAmPm(
                                 isCustomBreak
@@ -299,7 +300,7 @@ function ReviewStep({
                         <span className="fw-semibold">{opDay}</span>
                         <div className="d-flex flex-column gap-1 align-items-center">
                           <div className="d-flex flex-column align-items-center">
-                            <span className="fw-medium">No Break Period</span>
+                            <span className="fw-medium"><T>No Break Period</T></span>
                             <p className="text-muted">
                               {opDay} is selected as a day without breaks
                             </p>
@@ -315,7 +316,7 @@ function ReviewStep({
                               );
                             }}
                           >
-                            Add Day
+                            <T>Add Day</T>
                           </Button>
                         </div>
                       </div>
@@ -343,8 +344,8 @@ function ReviewStep({
                             <Button
                               variant="ghost"
                               icon={<Icon icon="material-symbols:cancel-outline-rounded" width={20} height={20} />}
-                              aria-label="Remove"
-                              title="Remove"
+                              aria-label={tr("Remove")}
+                              title={tr("Remove")}
                               onClick={() => {
                                 isCustomBreak
                                   ? dispatch(
@@ -475,7 +476,7 @@ function ReviewStep({
                             />
                           </span>
                           <div className="d-flex flex-row font-size-sm gap-1">
-                            <span className="text-muted">Break Start:</span>
+                            <span className="text-muted"><T>Break Start:</T></span>
                             <span className="fw-semibold">
                               {formatTimeToAmPm(
                                 isCustomBreak
@@ -493,7 +494,7 @@ function ReviewStep({
                             />
                           </div>
                           <div className="d-flex flex-row font-size-sm gap-1">
-                            <span className="text-muted">Break End:</span>
+                            <span className="text-muted"><T>Break End:</T></span>
                             <span className="fw-semibold">
                               {formatTimeToAmPm(
                                 isCustomBreak
@@ -549,8 +550,8 @@ function ReviewStep({
                             <Button
                               variant="ghost"
                               icon={<Icon icon="material-symbols:cancel-outline-rounded" width={20} height={20} />}
-                              aria-label="Remove"
-                              title="Remove"
+                              aria-label={tr("Remove")}
+                              title={tr("Remove")}
                               onClick={() => {
                                 isCustomBreak
                                   ? dispatch(
@@ -681,7 +682,7 @@ function ReviewStep({
                             />
                           </span>
                           <div className="d-flex flex-row font-size-sm gap-1">
-                            <span className="text-muted">Break Start:</span>
+                            <span className="text-muted"><T>Break Start:</T></span>
                             <span className="fw-semibold">
                               {formatTimeToAmPm(
                                 isCustomBreak
@@ -699,7 +700,7 @@ function ReviewStep({
                             />
                           </div>
                           <div className="d-flex flex-row font-size-sm gap-1">
-                            <span className="text-muted">Break End:</span>
+                            <span className="text-muted"><T>Break End:</T></span>
                             <span className="fw-semibold">
                               {formatTimeToAmPm(
                                 isCustomBreak
@@ -731,7 +732,7 @@ function ReviewStep({
                         <span className="fw-semibold">{day.label}</span>
                         <div className="d-flex flex-column gap-1 align-items-center">
                           <div className="d-flex flex-column align-items-center">
-                            <span className="fw-medium">No Break Period</span>
+                            <span className="fw-medium"><T>No Break Period</T></span>
                             <p className="text-muted">
                               {day.label} is selected as a day without breaks
                             </p>
@@ -748,7 +749,7 @@ function ReviewStep({
                               );
                             }}
                           >
-                            Add Day
+                            <T>Add Day</T>
                           </Button>
                         </div>
                       </div>
@@ -776,8 +777,8 @@ function ReviewStep({
                             <Button
                               variant="ghost"
                               icon={<Icon icon="material-symbols:cancel-outline-rounded" width={20} height={20} />}
-                              aria-label="Remove"
-                              title="Remove"
+                              aria-label={tr("Remove")}
+                              title={tr("Remove")}
                               onClick={() => {
                                 isCustomBreak
                                   ? dispatch(
@@ -908,7 +909,7 @@ function ReviewStep({
                             />
                           </span>
                           <div className="d-flex flex-row font-size-sm gap-1">
-                            <span className="text-muted">Break Start:</span>
+                            <span className="text-muted"><T>Break Start:</T></span>
                             <span className="fw-semibold">
                               {formatTimeToAmPm(
                                 isCustomBreak
@@ -926,7 +927,7 @@ function ReviewStep({
                             />
                           </div>
                           <div className="d-flex flex-row font-size-sm gap-1">
-                            <span className="text-muted">Break End:</span>
+                            <span className="text-muted"><T>Break End:</T></span>
                             <span className="fw-semibold">
                               {formatTimeToAmPm(
                                 isCustomBreak
@@ -956,9 +957,9 @@ function ReviewStep({
                 })}
           </div>
           <div className="card p-2 rounded-4 d-flex flex-column gap-2 font-size-sm">
-            <span className="fw-medium">Break Policy Summary</span>
+            <span className="fw-medium"><T>Break Policy Summary</T></span>
             <div className="d-flex flex-row align-items-center justify-content-between">
-              <span>Default Break Days</span>
+              <span><T>Default Break Days</T></span>
               <span className="fw-semibold">
                 <NumberFlow
                   value={daysOfWeek.length - (cBps.length + noBpDays.length)}
@@ -966,19 +967,19 @@ function ReviewStep({
               </span>
             </div>
             <div className="d-flex flex-row align-items-center justify-content-between">
-              <span>No Break Days</span>
+              <span><T>No Break Days</T></span>
               <span className="fw-semibold">
                 <NumberFlow value={noBpDays.length} />
               </span>
             </div>
             <div className="d-flex flex-row align-items-center justify-content-between">
-              <span>Custom Break Days</span>
+              <span><T>Custom Break Days</T></span>
               <span className="fw-semibold">
                 <NumberFlow value={cBps.length} />
               </span>
             </div>
             <div className="d-flex flex-row align-items-center justify-content-between">
-              <span>Weekly Break Coverage</span>
+              <span><T>Weekly Break Coverage</T></span>
               <span className="fw-semibold">
                 <NumberFlow value={daysOfWeek.length - noBpDays.length} />
               </span>
@@ -991,7 +992,7 @@ function ReviewStep({
               <span>
                 <Icon icon="material-symbols:arrow-back-rounded" />
               </span>
-              <span>Back</span>
+              <span><T>Back</T></span>
             </Button>
           </div>
           <div>
@@ -1008,7 +1009,7 @@ function ReviewStep({
                 );
               }}
             >
-              Save Break Policy
+              <T>Save Break Policy</T>
             </Button>
           </div>
         </div>

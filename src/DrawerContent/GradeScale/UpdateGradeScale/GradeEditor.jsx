@@ -25,6 +25,7 @@ import {
   EXAM_TYPE,
 } from "@/constants";
 import Button from "../../../components/Buttons/Button";
+import T from "../../../i18n/T";
 function GradeEditor({
   handleClose,
   nextStep,
@@ -52,7 +53,7 @@ function GradeEditor({
               {moduleState?.configContext?.scale?.letter_grade}
             </div>
             <div className="d-flex flex-column">
-              <small className="text-muted">Grade Tier</small>
+              <small className="text-muted"><T>Grade Tier</T></small>
               <span className="fw-semibold font-size-md">
                 Grade {moduleState?.configContext?.scale?.letter_grade}
               </span>
@@ -60,7 +61,7 @@ function GradeEditor({
           </div>
           <div className="d-flex flex-row align-items-center gap-3">
             <div className="d-flex flex-column gap-1 w-50">
-              <span className="fw-semibold">Min Score</span>
+              <span className="fw-semibold"><T>Min Score</T></span>
               <NumberInput
                 placeholder={"Enter Minumum Score"}
                 validationSchema={numberSchema({
@@ -97,7 +98,7 @@ function GradeEditor({
             </div>
             <Minus size={16} />
             <div className="d-flex flex-column gap-1 w-50">
-              <span className="fw-semibold">Max Score</span>
+              <span className="fw-semibold"><T>Max Score</T></span>
               <NumberInput
                 placeholder={"Enter Maximum Score"}
                 validationSchema={numberSchema({
@@ -173,7 +174,7 @@ function GradeEditor({
             />
           </div>
           <div className="d-flex flex-column gap-1 w-100">
-            <span className="fw-semibold">Performance Level</span>
+            <span className="fw-semibold"><T>Performance Level</T></span>
             <TextInput
               validationSchema={nameSchema({
                 min: 3,
@@ -208,7 +209,7 @@ function GradeEditor({
             />
           </div>
           <div className="d-flex flex-column gap-1">
-            <span className="fw-semibold">Result</span>
+            <span className="fw-semibold"><T>Result</T></span>
             <div className="d-flex flex-row align-items-center gap-2">
               <button
                 className="border-none p-2 rounded-3 w-50 bg-none border d-flex flex-row 
@@ -283,7 +284,7 @@ function GradeEditor({
             </div>
           </div>
           <div className="d-flex flex-column gap-1">
-            <span className="fw-semibold">Resit Result</span>
+            <span className="fw-semibold"><T>Resit Result</T></span>
             {gsCategory.exam_type == EXAM_TYPE.CA ? (
               <div className="d-flex flex-row align-items-center gap-2">
                 <button
@@ -370,7 +371,7 @@ function GradeEditor({
           <div className="d-flex flex-row align-items-center justify-content-between p-2">
             <Button variant="ghost" onClick={() => previousStep()}>
               <ArrowLeft size={16} />
-              <span>Grade List</span>
+              <span><T>Grade List</T></span>
             </Button>
           </div>
         </div>

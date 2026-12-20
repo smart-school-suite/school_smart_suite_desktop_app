@@ -8,6 +8,7 @@ import { useBulkRejectApplications } from "../../hooks/electionApplication/useBu
 import { useDeleteApplications } from "../../hooks/electionApplication/useDeleteApplication";
 import { useRejectElectionApplication } from "../../hooks/electionApplication/useRejectApplication";
 import { useFormError } from "../../hooks/form/useFormError";
+import T, { tr } from "../../i18n/T";
 
 const applicantLabel = (application) =>
   [application?.applicant_name, application?.position?.name].filter(Boolean).join(" · ");
@@ -19,7 +20,7 @@ const selectionOf = ({ rowData, bulkData }) =>
 function Remarks({ value, onChange, placeholder }) {
   return (
     <div className="d-flex flex-column gap-1">
-      <label className="font-size-sm fw-medium">Remarks</label>
+      <label className="font-size-sm fw-medium"><T>Remarks</T></label>
       <TextAreaInput value={value} onChange={onChange} onValidationChange={() => {}} optional rows={3} placeholder={placeholder} />
     </div>
   );
@@ -38,7 +39,7 @@ function DecisionDialog({ decision, rowData, bulkData, handleClose, resetAll }) 
   const single = approve ? approveOne : rejectOne;
   const bulk = approve ? approveMany : rejectMany;
   const { formError, errorBannerRef, handleServerError, clearFormError } = useFormError(
-    approve ? "Failed To Approve Application" : "Failed To Reject Application",
+    approve ? tr("Failed To Approve Application") : tr("Failed To Reject Application"),
   );
   const isPending = single.isPending || bulk.isPending;
 
@@ -67,7 +68,7 @@ function DecisionDialog({ decision, rowData, bulkData, handleClose, resetAll }) 
           ? "Approved applicants become candidates and appear on the ballot when voting opens. Term limits for the position are checked again."
           : "Rejected applicants are not placed on the ballot. Your remarks are shared with them, so be specific and kind."
       }
-      confirmLabel={approve ? "Approve" : "Reject"}
+      confirmLabel={approve ? tr("Approve") : tr("Reject")}
       tone={approve ? "primary" : "danger"}
       onConfirm={confirm}
       onCancel={handleClose}
@@ -80,7 +81,7 @@ function DecisionDialog({ decision, rowData, bulkData, handleClose, resetAll }) 
       <Remarks
         value={remarks}
         onChange={setRemarks}
-        placeholder={approve ? "Optional note for the candidate" : "Why the application was rejected"}
+        placeholder={approve ? tr("Optional note for the candidate") : tr("Why the application was rejected")}
       />
     </ConfirmDialog>
   );
@@ -95,8 +96,8 @@ export function DeleteApplicationDialog({ rowData, handleClose }) {
   return (
     <ConfirmDialog
       icon={Trash2}
-      title="Delete application"
-      description="The application is removed permanently. If it was approved, the candidacy is removed too. Applications whose candidate already received votes cannot be deleted."
+      title={tr("Delete application")}
+      description={tr("The application is removed permanently. If it was approved, the candidacy is removed too. Applications whose candidate already received votes cannot be deleted.")}
       confirmLabel="Delete"
       tone="danger"
       onConfirm={() => {

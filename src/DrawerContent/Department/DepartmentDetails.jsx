@@ -4,6 +4,7 @@ import { NotFoundError } from "../../components/errors/Error";
 import { useGetDepartmentDetails } from "../../hooks/department/useGetDepartmentDetails";
 import RichTextContent from "../../components/TextComponents/RichTextContent";
 import Button from "../../components/Buttons/Button";
+import T from "../../i18n/T";
 function DepartmentDetails({ handleClose, drawerData }) {
   const {
     data: departmentDetails,
@@ -37,7 +38,7 @@ function DepartmentDetails({ handleClose, drawerData }) {
             <div className="drawer-content ps-2 font-size-sm">
               <div className="d-flex align-items-center justify-content-between my-2 w-100">
                 <div className=" py-2 d-flex flex-column">
-                  <span className="text-iron-500">Department Name</span>
+                  <span className="text-iron-500"><T>Department Name</T></span>
                   <span>
                     {departmentDetails.data.department_name}
                   </span>
@@ -47,7 +48,7 @@ function DepartmentDetails({ handleClose, drawerData }) {
               <div className="d-flex align-items-center justify-content-between my-2 w-100">
                 <div className=" py-2 d-flex flex-column">
                   <span className="text-iron-500">
-                    Department Description
+                    <T>Department Description</T>
                   </span>
                   <RichTextContent content={departmentDetails.data.description} />
                 </div>
@@ -62,7 +63,7 @@ function DepartmentDetails({ handleClose, drawerData }) {
                 />
                 <div className="d-flex flex-row align-items-center justify-content-between py-3 px-2">
                   <Button variant="ghost" onClick={() => handleClose()}>
-                    Cancel
+                    <T>Cancel</T>
                   </Button>
                 </div>
               </div>

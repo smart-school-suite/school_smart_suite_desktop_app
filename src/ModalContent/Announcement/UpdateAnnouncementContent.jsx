@@ -28,6 +28,7 @@ import FormErrorBanner from "../../components/errors/FormErrorBanner";
 import { useFormError } from "../../hooks/form/useFormError";
 import Button from "../../components/Buttons/Button";
 import ToastSuccess from "../../components/Toast/ToastSuccess";
+import T, { tr } from "../../i18n/T";
 function UpdateAnnouncementContent({ handleClose, rowData }) {
   const { id: announcementId, title, content } = rowData;
   const darkMode = useSelector((state) => state.theme.darkMode);
@@ -105,7 +106,7 @@ function UpdateAnnouncementContent({ handleClose, rowData }) {
     <>
       <div className="d-flex flex-row align-items-center">
         <div className="d-flex flex-row align-items-center justify-content-between mb-3 w-100">
-          <span className="m-0">Update Announcement Content</span>
+          <span className="m-0"><T>Update Announcement Content</T></span>
           <span
             className="m-0"
             onClick={() => {
@@ -131,7 +132,7 @@ function UpdateAnnouncementContent({ handleClose, rowData }) {
           <div className="d-flex flex-column gap-1 w-50">
             <div>
               <label htmlFor="title" className="font-size-sm">
-                Title
+                <T>Title</T>
               </label>
               <TextInput
                 validationSchema={nameSchema({
@@ -156,7 +157,7 @@ function UpdateAnnouncementContent({ handleClose, rowData }) {
             </div>
             <div>
               <label htmlFor="label" className="font-size-sm">
-                Label
+                <T>Label</T>
               </label>
               <CustomDropdown
                 data={labels?.data.filter((items) => items.name !== 'All') || []}
@@ -166,7 +167,7 @@ function UpdateAnnouncementContent({ handleClose, rowData }) {
                 onSelect={(value) =>
                   handleStateChange("label_id", value, setFormData)
                 }
-                placeholder="Select Announcement Label"
+                placeholder={tr("Select Announcement Label")}
                 error={errors.label_id}
                 isLoading={isLabelLoading}
                 errorMessage="Announcement Label Required"
@@ -178,7 +179,7 @@ function UpdateAnnouncementContent({ handleClose, rowData }) {
 
             <div>
               <label htmlFor="label" className="font-size-sm">
-                Category
+                <T>Category</T>
               </label>
               <CustomDropdown
                 data={categories?.data || []}
@@ -188,7 +189,7 @@ function UpdateAnnouncementContent({ handleClose, rowData }) {
                 onSelect={(value) =>
                   handleStateChange("category_id", value, setFormData)
                 }
-                placeholder="Select Announcement Category"
+                placeholder={tr("Select Announcement Category")}
                 error={errors.category_id}
                 isLoading={isCategoryLoading}
                 errorMessage="Announcement Category Required"
@@ -201,7 +202,7 @@ function UpdateAnnouncementContent({ handleClose, rowData }) {
             </div>
             <div>
               <label htmlFor="tags" className="font-size-sm">
-                Tag (Tip: You can select up to five)
+                <T>Tag (Tip: You can select up to five)</T>
               </label>
               <MultiSelectDropdown
                 data={tags?.data || []}
@@ -233,7 +234,7 @@ function UpdateAnnouncementContent({ handleClose, rowData }) {
             </div>
             <div>
               <label htmlFor="content" className="font-size-sm">
-                Content
+                <T>Content</T>
               </label>
               <TextAreaInput
                 validationSchema={textareaSchema({
@@ -259,7 +260,7 @@ function UpdateAnnouncementContent({ handleClose, rowData }) {
           </div>
           <div className="d-flex flex-column gap-1 w-50">
             <div className="d-flex flex-column gap-1">
-              <span>Announcement Preview</span>
+              <span><T>Announcement Preview</T></span>
               <div
                 className={`
                       card p-2 rounded-4 d-flex flex-column gap-3 align-items-center ${
@@ -354,7 +355,7 @@ function UpdateAnnouncementContent({ handleClose, rowData }) {
               }}
            loading={isPending}
          >
-           <span>Update Content</span>
+           <span><T>Update Content</T></span>
          </Button>
        </div>
     </>

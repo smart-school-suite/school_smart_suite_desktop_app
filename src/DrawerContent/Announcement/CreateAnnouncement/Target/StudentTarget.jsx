@@ -10,6 +10,7 @@ import {
   setTargetIndividuals as setAnnouncementTargetIndividuals,
   setTargetSelection as setAnnouncementTargetSelection,
 } from "../../../../Slices/announcement/announcementSlice";
+import T, { tr } from "../../../../i18n/T";
 // The selector and actions default to the create announcement flow; other
 // flows (e.g. school events) pass their own to reuse this picker.
 function StudentTarget({
@@ -35,8 +36,8 @@ function StudentTarget({
       <div className="d-flex flex-column gap-3 font-size-sm px-2 pt-2">
         <MultiSelectAccordion
           intialState={true}
-          label="Department"
-          placeholder="Select Student By Department"
+          label={tr("Department")}
+          placeholder={tr("Select Student By Department")}
           searchPlaceholder="Search Department"
           items={sDepartmentAudience?.data || []}
           selectedIds={moduleState.criteria.departmentIds.map(
@@ -70,15 +71,15 @@ function StudentTarget({
                     fontSize: 11.5,
                   }}
                 >
-                  Students
+                  <T>Students</T>
                 </span>
               </div>
             </div>
           )}
         />
         <MultiSelectAccordion
-          label="Level"
-          placeholder="Select Student By Level"
+          label={tr("Level")}
+          placeholder={tr("Select Student By Level")}
           searchPlaceholder="Search Level"
           items={sLevelAudience?.data || []}
           selectedIds={moduleState.criteria.levelIds.map((items) => items.id)}
@@ -114,7 +115,7 @@ function StudentTarget({
                     fontSize: 11.5,
                   }}
                 >
-                  Students
+                  <T>Students</T>
                 </span>
               </div>
             </div>
@@ -122,8 +123,8 @@ function StudentTarget({
         />
 
         <MultiSelectAccordion
-          label="Specialty"
-          placeholder="Select Student By Specialty"
+          label={tr("Specialty")}
+          placeholder={tr("Select Student By Specialty")}
           searchPlaceholder="Search Specialty"
           items={sSpecialtyAudience?.data || []}
           selectedIds={moduleState.criteria.specialtyIds.map((items) => items.id)}
@@ -161,7 +162,7 @@ function StudentTarget({
                     fontSize: 11.5,
                   }}
                 >
-                  Students
+                  <T>Students</T>
                 </span>
               </div>
             </div>
@@ -169,8 +170,8 @@ function StudentTarget({
         />
 
         <MultiSelectAccordion
-          label="Student"
-          placeholder="Select Individual Students"
+          label={tr("Student")}
+          placeholder={tr("Select Individual Students")}
           searchPlaceholder="Search Student"
           items={studentAudience?.data || []}
           selectedIds={moduleState.individualIds}

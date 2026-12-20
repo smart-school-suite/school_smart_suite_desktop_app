@@ -5,6 +5,7 @@ import { useUpdateSetting } from "../../../hooks/schoolBranchSetting/useUpdateSe
 import FormErrorBanner from "../../../components/errors/FormErrorBanner";
 import { useFormError } from "../../../hooks/form/useFormError";
 import Button, { CloseButton } from "../../../components/Buttons/Button";
+import T, { tr } from "../../../i18n/T";
 function PassingGpaSetting({ handleClose, rowData }) {
   const { mutate: updateSetting, isPending } = useUpdateSetting(handleClose);
   const { formError, errorBannerRef, handleServerError, clearFormError } =
@@ -45,7 +46,7 @@ function PassingGpaSetting({ handleClose, rowData }) {
         >
           <div className="d-flex flex-row align-items-center justify-content-between">
             <div>
-              <span className="font-size-sm fw-semibold">Passing GPA</span>
+              <span className="font-size-sm fw-semibold"><T>Passing GPA</T></span>
             </div>
             <CloseButton onClick={handleClose} disabled={isPending} />
           </div>
@@ -65,9 +66,9 @@ function PassingGpaSetting({ handleClose, rowData }) {
           )}
 
           <div className="d-flex flex-column">
-            <span className="mb-1">Passing GPA</span>
+            <span className="mb-1"><T>Passing GPA</T></span>
             <NumberInput
-              placeholder="E.g. 2.0, 2.5"
+              placeholder={tr("E.g. 2.0, 2.5")}
               onChange={(value) => {
                 setPassingGpa(value);
                 if (error) setError(null);
@@ -99,9 +100,9 @@ function PassingGpaSetting({ handleClose, rowData }) {
               onClick={handleClose}
               disabled={isPending}
             >
-              Cancel
+              <T>Cancel</T>
             </Button>
-            <Button className="w-50" onClick={handleUpdate} loading={isPending}>Yes Update</Button>
+            <Button className="w-50" onClick={handleUpdate} loading={isPending}><T>Yes Update</T></Button>
           </div>
         </div>
       </div>

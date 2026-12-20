@@ -11,6 +11,7 @@ import {
   plural,
   useBillingFeeForm,
 } from "./BillingFeeFields";
+import T from "../../i18n/T";
 
 function BulkBillStudentAdditionalFee({ handleClose, drawerData }) {
   const { selectedStudents, resetAll } = drawerData ?? {};
@@ -47,16 +48,16 @@ function BulkBillStudentAdditionalFee({ handleClose, drawerData }) {
         />
         <div className="d-flex flex-column gap-3">
           <section className="d-flex flex-column gap-2">
-            <span className={SECTION_HEADING_CLASS}>Billing</span>
+            <span className={SECTION_HEADING_CLASS}><T>Billing</T></span>
             <div className="border rounded-3 d-flex flex-column">
               <div className="d-flex flex-row align-items-center justify-content-between gap-2 p-2 border-bottom font-size-sm">
                 <span>{plural(studentCount, "student")}</span>
                 <span className="text-iron-500">
-                  Total <span className="fw-semibold text-body">{money(total)}</span>
+                  <T>Total</T> <span className="fw-semibold text-body">{money(total)}</span>
                 </span>
               </div>
               {studentCount === 0 && (
-                <span className="p-2 font-size-sm text-iron-500">No students selected.</span>
+                <span className="p-2 font-size-sm text-iron-500"><T>No students selected.</T></span>
               )}
               <div className="overflow-auto" style={{ maxHeight: "15rem" }}>
                 {students.map((student, index) => (
@@ -80,7 +81,7 @@ function BulkBillStudentAdditionalFee({ handleClose, drawerData }) {
 
           <BillingFeeFields
             form={form}
-            amountLabel={<>Amount <span className="text-iron-400">(per student)</span></>}
+            amountLabel={<><T>Amount</T> <span className="text-iron-400">(per student)</span></>}
           />
         </div>
       </div>
@@ -89,7 +90,7 @@ function BulkBillStudentAdditionalFee({ handleClose, drawerData }) {
           <HorizontalDashedLine dashed={false} color="#ccc" thickness={0.5} />
           <div className="d-flex flex-row align-items-center justify-content-between p-2">
             <Button variant="ghost" onClick={() => handleClose()}>
-              Cancel
+              <T>Cancel</T>
             </Button>
             <Button onClick={handleSubmit} loading={isPending} disabled={studentCount === 0}>
               {studentCount > 0 ? `Bill ${plural(studentCount, "Student")}` : "Bill Students"}

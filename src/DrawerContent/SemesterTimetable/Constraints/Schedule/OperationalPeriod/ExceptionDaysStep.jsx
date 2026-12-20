@@ -9,6 +9,7 @@ import {
 } from "../../../../../components/SemesterTimetable/ConstraintWizard/WizardPrimitives";
 import { setOperationalPeriodField } from "../../../../../Slices/SemesterTimetable/semesterTimetableSlice";
 import { dayLabel, sortDays } from "../../../../../utils/semesterTimetable/timeUtils";
+import T, { tr } from "../../../../../i18n/T";
 
 function ExceptionDaysStep({ nextStep, previousStep }) {
   const dispatch = useDispatch();
@@ -33,8 +34,8 @@ function ExceptionDaysStep({ nextStep, previousStep }) {
 
   return (
     <WizardStep
-      title="Which days are different?"
-      description="Select only the days that do not follow the normal operating hours. You will set their hours in the next step."
+      title={tr("Which days are different?")}
+      description={tr("Select only the days that do not follow the normal operating hours. You will set their hours in the next step.")}
       footer={
         <WizardFooter
           onBack={previousStep}
@@ -44,18 +45,18 @@ function ExceptionDaysStep({ nextStep, previousStep }) {
         />
       }
     >
-      <Section label="Normal operating hours">
+      <Section label={tr("Normal operating hours")}>
         <div className="cw-panel cw-panel--subtle d-flex align-items-center justify-content-between">
           <TimeSpan
             start={operationalPeriod.start_time.value}
             end={operationalPeriod.end_time.value}
           />
-          <span className="cw-muted">Applies to all other days</span>
+          <span className="cw-muted"><T>Applies to all other days</T></span>
         </div>
       </Section>
 
       <Section
-        label="Days with different hours"
+        label={tr("Days with different hours")}
         hint={
           exceptionDays.length
             ? `${exceptionDays.length} selected · ${selectedSummary}`
@@ -72,8 +73,8 @@ function ExceptionDaysStep({ nextStep, previousStep }) {
       {opDays.length === 0 && (
         <Section>
           <Note icon="lucide:triangle-alert">
-            No operating days are set. Go back two steps and choose the days
-            your institution is open.
+            <T>No operating days are set. Go back two steps and choose the days
+            your institution is open.</T>
           </Note>
         </Section>
       )}

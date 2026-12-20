@@ -4,6 +4,7 @@ import { setCourseFrequencyMax } from "../../../../../Slices/SemesterTimetable/s
 import LimitInput from "../../Schedule/DailyClassLimit/LimitInput";
 import FrequencyCells from "./FrequencyCells";
 import { isValidFrequency, MAX_FREQUENCY, useCourseFrequency } from "./courseFrequency";
+import { tr } from "../../../../../i18n/T";
 
 function FrequencyDefaultStep({ nextStep, previousStep }) {
   const dispatch = useDispatch();
@@ -14,15 +15,15 @@ function FrequencyDefaultStep({ nextStep, previousStep }) {
 
   return (
     <WizardStep
-      title="Most periods a day"
-      description="For every course of this timetable."
+      title={tr("Most periods a day")}
+      description={tr("For every course of this timetable.")}
       footer={
         <WizardFooter onBack={previousStep} onNext={nextStep} nextDisabled={!isValidFrequency(max)} hint="Set the maximum" />
       }
     >
       <Section>
         <LimitInput
-          label="Daily limit"
+          label={tr("Daily limit")}
           scope="For all courses"
           unit="periods a day"
           value={max}

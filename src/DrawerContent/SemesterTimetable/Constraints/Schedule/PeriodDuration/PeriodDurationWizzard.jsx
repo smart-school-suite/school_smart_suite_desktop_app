@@ -1,11 +1,12 @@
 import ConstraintWizard from "../../../../../components/SemesterTimetable/ConstraintWizard/ConstraintWizard";
 import { PERIOD_DURATION_STEP_FLOW } from "../../../../../utils/steps/semesterTimetable/periodDurationStepFlow";
+import { tr } from "../../../../../i18n/T";
 
 function PeriodDurationWizzard(props) {
   return (
     <ConstraintWizard
       flow={PERIOD_DURATION_STEP_FLOW}
-      title="Period duration"
+      title={tr("Period duration")}
       category="Schedule constraint"
       type="hard"
       {...props}

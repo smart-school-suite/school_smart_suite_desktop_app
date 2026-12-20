@@ -1,6 +1,7 @@
 import { format, isValid, parseISO } from "date-fns";
 import { Badge } from "../../components/Renderer/badges";
 import { htmlToPlainText } from "../../utils/richText/richText";
+import { tr } from "../../i18n/T";
 
 /** Shared pieces of the single and bulk Delete Expense modals. */
 
@@ -44,12 +45,12 @@ export function DeleteExpenseConsequences({ count }) {
   return (
     <ul className="d-flex flex-column gap-1 font-size-sm m-0 ps-3">
       <li>
-        {single ? "The expense is" : "The expenses are"} removed from the expense list and no
+        {single ? tr("The expense is") : tr("The expenses are")} removed from the expense list and no
         longer {single ? "counts" : "count"} towards the school&apos;s spending totals and
         expense reports.
       </li>
       <li>
-        {single ? "Its category stays" : "Their categories stay"}; only the{" "}
+        {single ? tr("Its category stays") : tr("Their categories stay")}; only the{" "}
         {single ? "record is" : "records are"} removed.
       </li>
       <li>

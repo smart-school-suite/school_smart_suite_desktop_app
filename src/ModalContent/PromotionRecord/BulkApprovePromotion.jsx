@@ -1,14 +1,15 @@
 import { LayerArrowUp } from "lucide-react";
 import PromotionRecordBulkConfirm from "./PromotionRecordBulkConfirm";
+import { tr } from "../../i18n/T";
 
 function BulkApprovePromotion(props) {
   return (
     <PromotionRecordBulkConfirm
       {...props}
       action="promote"
-      title="Approve Promotions"
+      title={tr("Approve Promotions")}
       icon={LayerArrowUp}
-      description="Each student moves to the same specialty at the next level and is billed for it. This decision is final."
+      description={tr("Each student moves to the same specialty at the next level and is billed for it. This decision is final.")}
       confirmLabel="Promote"
       errorTitle="Failed To Approve Promotions"
     />

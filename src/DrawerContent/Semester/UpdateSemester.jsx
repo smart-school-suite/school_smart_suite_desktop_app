@@ -21,6 +21,7 @@ import { boundsFor, dateError } from "../../utils/updateRules/dateRules";
 
 
 import Button from "../../components/Buttons/Button";
+import T, { tr } from "../../i18n/T";
 const FIELD_LABELS = {
   school_year_id: "Academic year",
   semester_id: "Semester",
@@ -34,7 +35,7 @@ const DEPENDENTS = [
     key: "timetables",
     label: "Timetable versions",
     icon: CalendarClock,
-    hint: (counts) => (counts.timetable_published ? "Timetable published" : "Not published yet"),
+    hint: (counts) => (counts.timetable_published ? tr("Timetable published") : tr("Not published yet")),
   },
   { key: "joint_courses", label: "Joint courses", icon: Layers },
   { key: "teacher_availabilities", label: "Teacher availabilities", icon: UserRoundCheck },
@@ -87,7 +88,7 @@ function Dependents({ counts }) {
   const shown = DEPENDENTS.filter((item) => (counts?.[item.key] ?? 0) > 0);
   if (shown.length === 0) return null;
   return (
-    <SectionCard title="Linked to this semester" description="These were set up for this semester.">
+    <SectionCard title={tr("Linked to this semester")} description={tr("These were set up for this semester.")}>
       <div className="row g-2">
         {shown.map((item) => (
           <div key={item.key} className="col-6">
@@ -159,19 +160,19 @@ function UpdateSemesterForm({ rules, handleClose }) {
       <div className="drawer-content px-2 pb-3 d-flex flex-column gap-3">
         <FormErrorBanner ref={errorBannerRef} error={formError} onDismiss={clearFormError} className="mb-0" />
 
-        {rules.read_only && <ReadOnlyNotice>This semester is read-only. Nothing on it can be changed.</ReadOnlyNotice>}
+        {rules.read_only && <ReadOnlyNotice><T>This semester is read-only. Nothing on it can be changed.</T></ReadOnlyNotice>}
 
         {anyEditable && (
-          <SectionCard title="What you can change" description="Only these fields can be changed right now." bodyClassName="p-3 d-flex flex-column gap-2">
+          <SectionCard title={tr("What you can change")} description={tr("Only these fields can be changed right now.")} bodyClassName="p-3 d-flex flex-column gap-2">
             <div className="d-flex flex-column gap-1">
-              <label className="font-size-sm m-0">Semester</label>
+              <label className="font-size-sm m-0"><T>Semester</T></label>
               {fields.semester_id.editable ? (
                 <CustomDropdown
                   data={semesterOptions}
                   displayKey={["name"]}
                   valueKey={["id"]}
                   onSelect={(value) => set("semester", value)}
-                  placeholder="Select semester"
+                  placeholder={tr("Select semester")}
                   value={form.semester}
                   defaultValue={form.semester}
                   showFeedback={false}
@@ -182,7 +183,7 @@ function UpdateSemesterForm({ rules, handleClose }) {
             </div>
             <RuleDateField
               id="semester-start"
-              label="Start date"
+              label={tr("Start date")}
               value={form.start_date}
               onChange={(value) => set("start_date", value)}
               bounds={startBounds}
@@ -191,7 +192,7 @@ function UpdateSemesterForm({ rules, handleClose }) {
             />
             <RuleDateField
               id="semester-end"
-              label="End date"
+              label={tr("End date")}
               value={form.end_date}
               onChange={(value) => set("end_date", value)}
               bounds={endBounds}
@@ -204,7 +205,7 @@ function UpdateSemesterForm({ rules, handleClose }) {
         <LockedList
           fields={fields}
           labels={FIELD_LABELS}
-          description="Protected because of the semester's status or the records set up for it."
+          description={tr("Protected because of the semester's status or the records set up for it.")}
         />
         <Dependents counts={rules.dependents} />
       </div>
@@ -214,7 +215,7 @@ function UpdateSemesterForm({ rules, handleClose }) {
           <HorizontalDashedLine dashed={false} color="#ccc" thickness={0.5} />
           <div className="d-flex flex-row align-items-center justify-content-between gap-3 p-2">
             <Button variant="ghost" onClick={() => handleClose?.()}>
-              {anyEditable ? "Cancel" : "Close"}
+              {anyEditable ? tr("Cancel") : tr("Close")}
             </Button>
             {anyEditable && (
               <div className="d-flex flex-row align-items-center gap-3" style={{ minWidth: 0 }}>
@@ -222,7 +223,7 @@ function UpdateSemesterForm({ rules, handleClose }) {
                   className={`text-truncate ${problems.length ? "text-red-600" : isDirty ? "text-fern-600" : "text-iron-500"}`}
                   title={problems[0]}
                 >
-                  {problems.length ? problems[0] : isDirty ? "Ready to save" : "No changes yet"}
+                  {problems.length ? problems[0] : isDirty ? tr("Ready to save") : tr("No changes yet")}
                 </span>
                 <Button
                   className="flex-shrink-0"
@@ -230,7 +231,7 @@ function UpdateSemesterForm({ rules, handleClose }) {
                   disabled={!canSave}
                   loading={isPending}
                 >
-                  Save Changes
+                  <T>Save Changes</T>
                 </Button>
               </div>
             )}

@@ -14,6 +14,7 @@ import {
 import { format, parseISO } from "date-fns";
 import { getDayWindow, getTimeRemaining } from "../../utils/time/date";
 import Button from "../../components/Buttons/Button";
+import T from "../../i18n/T";
 function ExamDetails({ drawerData, handleClose }) {
   const { id: examId } = drawerData;
   const { data: examDetails, isLoading, error } = useGetExamDetails(examId);
@@ -68,7 +69,7 @@ function ExamDetails({ drawerData, handleClose }) {
                         height: "1.5rem",
                       }}
                     >
-                      <span>Upcoming</span>
+                      <span><T>Upcoming</T></span>
                     </span>
                   ) : examDetails?.data?.status == "active" ? (
                     <span
@@ -78,7 +79,7 @@ function ExamDetails({ drawerData, handleClose }) {
                         height: "1.5rem",
                       }}
                     >
-                      <span>Active</span>
+                      <span><T>Active</T></span>
                     </span>
                   ) : (
                     <span
@@ -90,7 +91,7 @@ function ExamDetails({ drawerData, handleClose }) {
                         height: "1.5rem",
                       }}
                     >
-                      <span>Completed</span>
+                      <span><T>Completed</T></span>
                     </span>
                   )}
                 </div>
@@ -101,7 +102,7 @@ function ExamDetails({ drawerData, handleClose }) {
                 />
                 <div className="d-flex flex-row gap-4">
                   <div className="d-flex flex-column gap-1">
-                    <small className="text-muted">MAX SCORE</small>
+                    <small className="text-muted"><T>MAX SCORE</T></small>
                     <div className="d-flex flex-row align-items-baseline gap-2">
                       <div className="d-flex flex-row align-items-baseline gap-2">
                         <Target size={12} style={{ color: "#ccc" }} />
@@ -109,11 +110,11 @@ function ExamDetails({ drawerData, handleClose }) {
                           {examDetails?.data?.max_score}
                         </span>
                       </div>
-                      <small style={{ color: "#ccc" }}>Pts</small>
+                      <small style={{ color: "#ccc" }}><T>Pts</T></small>
                     </div>
                   </div>
                   <div className="d-flex flex-column gap-1">
-                    <small className="text-muted">WINDOW</small>
+                    <small className="text-muted"><T>WINDOW</T></small>
                     <span className="fw-semibold font-size-md">
                       {getDayWindow(
                         examDetails?.data?.start_date,
@@ -196,9 +197,9 @@ function ExamDetails({ drawerData, handleClose }) {
                     </div>
                   </div>
                 </div>
-                <small className="text-muted">System Info</small>
+                <small className="text-muted"><T>System Info</T></small>
                 <div className="d-flex flex-column gap-2">
-                  <span>Created At</span>
+                  <span><T>Created At</T></span>
                   <span className="fw-medium">
                     {format(
                       parseISO(examDetails?.data?.created_at),
@@ -212,7 +213,7 @@ function ExamDetails({ drawerData, handleClose }) {
                   thickness={0.2}
                 />
                 <div className="d-flex flex-column gap-2">
-                  <span>Updated At</span>
+                  <span><T>Updated At</T></span>
 
                   <span className="fw-medium">
                     {format(
@@ -221,9 +222,9 @@ function ExamDetails({ drawerData, handleClose }) {
                     )}
                   </span>
                 </div>
-                <small className="text-muted">Additional Info</small>
+                <small className="text-muted"><T>Additional Info</T></small>
                 <div className="d-flex flex-column gap-2">
-                  <span>Academic Year</span>
+                  <span><T>Academic Year</T></span>
                   <span className="fw-medium">
                     {examDetails?.data?.school_year?.system_academic_year?.name}
                   </span>
@@ -234,7 +235,7 @@ function ExamDetails({ drawerData, handleClose }) {
                   thickness={0.2}
                 />
                 <div className="d-flex flex-column gap-2">
-                  <span>Grade Scale Status</span>
+                  <span><T>Grade Scale Status</T></span>
                   {examDetails?.data?.exam_grade_scale ? (
                     <span
                       className="rounded-pill d-inline-flex align-items-center gap-1 border-0 fw-normal px-2 pointer-cursor bg-fern-100 text-fern-400"
@@ -244,7 +245,7 @@ function ExamDetails({ drawerData, handleClose }) {
                         width: "11.5%",
                       }}
                     >
-                      <span>Configured</span>
+                      <span><T>Configured</T></span>
                     </span>
                   ) : (
                     <div className="d-flex flex-column gap-2">
@@ -254,10 +255,10 @@ function ExamDetails({ drawerData, handleClose }) {
                       >
                         <TriangleAlert size={16} />
                         <p className="m-0" style={{ width: "90%" }}>
-                          <strong>No Grade Scale Linked:</strong> Please assign
+                          <strong><T>No Grade Scale Linked:</T></strong> <T>Please assign
                           a grade scale category to evaluate candidates for this
                           exam.A grade scale category is required to enable
-                          student evaluation and score computation.
+                          student evaluation and score computation.</T>
                         </p>
                       </div>
                     </div>
@@ -274,7 +275,7 @@ function ExamDetails({ drawerData, handleClose }) {
                 />
                 <div className="d-flex flex-row align-items-center justify-content-between py-3 px-2">
                   <Button variant="ghost" onClick={() => handleClose()}>
-                    Cancel
+                    <T>Cancel</T>
                   </Button>
                 </div>
               </div>

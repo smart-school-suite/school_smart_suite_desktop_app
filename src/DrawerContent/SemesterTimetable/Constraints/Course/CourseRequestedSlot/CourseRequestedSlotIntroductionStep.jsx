@@ -1,5 +1,6 @@
 import { Section, WizardFooter, WizardStep } from "../../../../../components/SemesterTimetable/ConstraintWizard/WizardPrimitives";
 import CourseSlotPlayground from "./CourseSlotPlayground";
+import { tr } from "../../../../../i18n/T";
 
 /**
  * Overview: a week to play with, so what a course time slot does (and when
@@ -8,7 +9,7 @@ import CourseSlotPlayground from "./CourseSlotPlayground";
 function CourseRequestedSlotIntroductionStep({ nextStep }) {
   return (
     <WizardStep
-      title="See what a time slot does"
+      title={tr("See what a time slot does")}
       footer={<WizardFooter onNext={nextStep} nextLabel="Get started" />}
     >
       <Section>

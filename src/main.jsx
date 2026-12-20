@@ -12,11 +12,18 @@ import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { Provider } from "react-redux";
 import { PersistGate } from "redux-persist/integration/react";
 import { AuthProvider } from "./context/authContext";
-import "./i18n";
+import i18n from "./i18n";
 import LanguageSync from "./components/Language/LanguageSync";
 import NetworkStatusToast from "./components/Network/NetworkStatusToast";
 import Links from "./routers/Links";
 import { persistor, store } from "./store/store";
+
+const applyLanguage = () => {
+  const language = store.getState().language?.language;
+  if (language && i18n.language !== language) i18n.changeLanguage(language);
+};
+applyLanguage();
+store.subscribe(applyLanguage);
 
 const queryClient = new QueryClient({
   defaultOptions: {

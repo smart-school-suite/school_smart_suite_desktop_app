@@ -33,6 +33,7 @@ import RectangleSkeleton from "../../components/SkeletonPageLoader/RectangularSk
 import FormErrorBanner from "../../components/errors/FormErrorBanner";
 import { useFormError } from "../../hooks/form/useFormError";
 import Button from "../../components/Buttons/Button";
+import T, { tr } from "../../i18n/T";
 function UpdateAnnouncementDraft({ handleClose, rowData }) {
   const { id: announcementId } = rowData;
   const [tab, setTab] = useState("createContent");
@@ -109,7 +110,7 @@ function UpdateAnnouncementDraft({ handleClose, rowData }) {
     <>
       <div className="d-flex flex-row align-items-center">
         <div className="d-flex flex-row align-items-center justify-content-between mb-3 w-100">
-          <span className="m-0">Update Draft Announcement</span>
+          <span className="m-0"><T>Update Draft Announcement</T></span>
           <span
             className="m-0"
             onClick={() => {
@@ -246,7 +247,7 @@ function UpdateContent({
         <div className="d-flex flex-column gap-1 w-50">
           <div>
             <label htmlFor="title" className="font-size-sm">
-              Title
+              <T>Title</T>
             </label>
             <TextInput
               validationSchema={nameSchema({
@@ -271,7 +272,7 @@ function UpdateContent({
           </div>
           <div>
             <label htmlFor="label" className="font-size-sm">
-              Label
+              <T>Label</T>
             </label>
             <CustomDropdown
               data={labels?.data.filter((items) => items.name !== "All") || []}
@@ -281,7 +282,7 @@ function UpdateContent({
               onSelect={(value) =>
                 handleStateChange("label_id", value, setFormData)
               }
-              placeholder="Select Announcement Label"
+              placeholder={tr("Select Announcement Label")}
               error={errors?.label_id}
               isLoading={isLabelLoading}
               errorMessage="Announcement Label Required"
@@ -293,7 +294,7 @@ function UpdateContent({
 
           <div>
             <label htmlFor="label" className="font-size-sm">
-              Category
+              <T>Category</T>
             </label>
             <CustomDropdown
               data={categories?.data || []}
@@ -303,7 +304,7 @@ function UpdateContent({
               onSelect={(value) =>
                 handleStateChange("category_id", value, setFormData)
               }
-              placeholder="Select Announcement Category"
+              placeholder={tr("Select Announcement Category")}
               error={errors.category_id}
               isLoading={isCategoryLoading}
               errorMessage="Announcement Category Required"
@@ -316,7 +317,7 @@ function UpdateContent({
           </div>
           <div>
             <label htmlFor="tags" className="font-size-sm">
-              Tag (Tip: You can select up to five)
+              <T>Tag (Tip: You can select up to five)</T>
             </label>
             <MultiSelectDropdown
               data={tags?.data || []}
@@ -350,7 +351,7 @@ function UpdateContent({
           </div>
           <div>
             <label htmlFor="content" className="font-size-sm">
-              Content
+              <T>Content</T>
             </label>
             <TextAreaInput
               validationSchema={textareaSchema({
@@ -376,7 +377,7 @@ function UpdateContent({
         </div>
         <div className="d-flex flex-column gap-1 w-50">
           <div className="d-flex flex-column gap-1">
-            <span>Announcement Preview</span>
+            <span><T>Announcement Preview</T></span>
             <div
               className={`
                               card p-2 rounded-4 d-flex flex-column gap-3 align-items-center ${
@@ -469,7 +470,7 @@ function UpdateContent({
             handleNext();
           }}
         >
-          Next
+          <T>Next</T>
         </Button>
       </div>
     </>
@@ -566,7 +567,7 @@ function CreateAnnouncement({
         <div className="w-50 d-flex flex-column">
           <div>
             <label htmlFor="students" className="font-size-sm">
-              Students
+              <T>Students</T>
             </label>
             <MultiSelectDropdown
               data={
@@ -595,7 +596,7 @@ function CreateAnnouncement({
           </div>
           <div>
             <label htmlFor="teacher" className="font-size-sm">
-              Teacher
+              <T>Teacher</T>
             </label>
             <MultiSelectDropdown
               data={teachers?.data || []}
@@ -618,7 +619,7 @@ function CreateAnnouncement({
           </div>
           <div>
             <label htmlFor="schoolAdmin" className="font-size-sm">
-              School Admin
+              <T>School Admin</T>
             </label>
             <MultiSelectDropdown
               data={schoolAdmins?.data || []}
@@ -641,7 +642,7 @@ function CreateAnnouncement({
           </div>
           <div>
             <label htmlFor="status" className="font-size-sm">
-              Status
+              <T>Status</T>
             </label>
             <CustomDropdown
               data={
@@ -654,7 +655,7 @@ function CreateAnnouncement({
               onSelect={(value) =>
                 handleStateChange("status", value.value, setFormData)
               }
-              placeholder="Select Announcement Status"
+              placeholder={tr("Select Announcement Status")}
               ref={statusRef}
               value={formData.status}
             />
@@ -665,8 +666,8 @@ function CreateAnnouncement({
                 htmlFor="publishedAt"
                 className="font-size-sm gainsboro-color fw-light"
               >
-                Schedule Announcement To Be Published at the specified datetime
-                mentioned below
+                <T>Schedule Announcement To Be Published at the specified datetime
+                mentioned below</T>
               </label>
                 <div className="w-100">
                 <DateTimeInput
@@ -692,7 +693,7 @@ function CreateAnnouncement({
         </div>
         <div className="w-50 d-flex flex-column">
           <div className="d-flex flex-column gap-1">
-            <span>Announcement Preview</span>
+            <span><T>Announcement Preview</T></span>
             <div
               className={`
               card p-2 rounded-4 d-flex flex-column gap-3 align-items-center ${
@@ -773,7 +774,7 @@ function CreateAnnouncement({
                   <div className="d-flex flex-row w-100 justify-content-start">
                     <div className="d-flex flex-column gap-2">
                       <span className="font-size-sm">
-                        Scheduled To Be Published At
+                        <T>Scheduled To Be Published At</T>
                       </span>
                       <div className="d-flex flex-row gap-2 font-size-sm align-items-center">
                         <span>
@@ -809,7 +810,7 @@ function CreateAnnouncement({
           <span>
             <Icon icon="eva:arrow-back-outline" />
           </span>
-          <span>Back</span>
+          <span><T>Back</T></span>
         </div>
         <Button
           onClick={() => {
@@ -817,7 +818,7 @@ function CreateAnnouncement({
           }}
           loading={isPending}
         >
-          <span>Update Announcement</span>
+          <span><T>Update Announcement</T></span>
         </Button>
       </div>
     </>

@@ -3,6 +3,7 @@ import { Icon } from "@iconify/react";
 import { useSelector } from "react-redux";
 import { formatNumber } from "../../utils/functions";
 import { useGetTeacherDetails } from "../../hooks/teacher/useGetTeacherDetails";
+import T from "../../i18n/T";
 function TeacherDetails({ rowData, handleClose }) {
   const {id:teacherId} = rowData;
   const { data:teacherDetails, isLoading } = useGetTeacherDetails(teacherId);
@@ -14,7 +15,7 @@ function TeacherDetails({ rowData, handleClose }) {
     <>
       <div className="w-100">
         <div className="d-flex flex-row align-items-center justify-content-between mb-3">
-          <h5 className="m-0">Teacher Details</h5>
+          <h5 className="m-0"><T>Teacher Details</T></h5>
           <span
             className="m-0"
             onClick={() => {
@@ -54,7 +55,7 @@ function TeacherDetails({ rowData, handleClose }) {
               <div className="d-block">
                 <h5 className="fw-bold">{teacherDetails?.data?.name}</h5>
                 <div className="d-flex flex-row my-1 gainsboro-color">
-                  <span>Yaounde, Cameroon</span>
+                  <span><T>Yaounde, Cameroon</T></span>
                 </div>
                 <div className="d-flex flex-row gap-2 mt-2 align-items-center">
                   <span className="font-size-sm fw-medium">
@@ -75,7 +76,7 @@ function TeacherDetails({ rowData, handleClose }) {
         </div>
       </div>
       <div className="w-100 mt-2">
-        <p className="fs-6 my-2">Contact Info</p>
+        <p className="fs-6 my-2"><T>Contact Info</T></p>
         <div className="d-flex align-items-center justify-content-between my-1">
           <button
             className="border-none d-flex flex-row align-items-center fs-5 justify-content-center color-primary"
@@ -92,7 +93,7 @@ function TeacherDetails({ rowData, handleClose }) {
             <p
               className="my-0 font-size-sm gainsboro-color"
             >
-              Email
+              <T>Email</T>
             </p>
           </div>
         </div>
@@ -112,7 +113,7 @@ function TeacherDetails({ rowData, handleClose }) {
             <p
               className="my-0 font-size-sm gainsboro-color"
             >
-              Contact one
+              <T>Contact one</T>
             </p>
           </div>
         </div>
@@ -132,13 +133,13 @@ function TeacherDetails({ rowData, handleClose }) {
             <p
               className="my-0 font-size-sm gainsboro-color"
             >
-              Contact two
+              <T>Contact two</T>
             </p>
           </div>
         </div>
       </div>
       <div className="w-100 my-2">
-        <p className="fs-6 my-2">Address</p>
+        <p className="fs-6 my-2"><T>Address</T></p>
         <div className="d-flex align-items-center justify-content-between my-1">
           <button
             className="border-none d-flex flex-row align-items-center fs-5 justify-content-center color-primary"
@@ -155,13 +156,13 @@ function TeacherDetails({ rowData, handleClose }) {
             <p
               className="my-0 font-size-sm gainsboro-color"
             >
-              Home Address
+              <T>Home Address</T>
             </p>
           </div>
         </div>
       </div>
       <div className="w-100 my-2">
-        <p className="fs-6 my-2">Qualifacations</p>
+        <p className="fs-6 my-2"><T>Qualifacations</T></p>
         <div className="d-flex align-items-center justify-content-between my-1">
           <button
             className="border-none d-flex flex-row align-items-center fs-5 justify-content-center color-primary"
@@ -178,7 +179,7 @@ function TeacherDetails({ rowData, handleClose }) {
             <p
               className="my-0 font-size-sm gainsboro-color"
             >
-              Highest School Certificate
+              <T>Highest School Certificate</T>
             </p>
           </div>
         </div>
@@ -198,13 +199,13 @@ function TeacherDetails({ rowData, handleClose }) {
             <p
               className="my-0 font-size-sm gainsboro-color"
             >
-              Field Of Study
+              <T>Field Of Study</T>
             </p>
           </div>
         </div>
       </div>
       <div className="w-100 my-2">
-        <p className="fs-6 my-2">Personal Details</p>
+        <p className="fs-6 my-2"><T>Personal Details</T></p>
         <div className="d-flex align-items-center justify-content-between my-1">
           <button
             className="border-none d-flex flex-row align-items-center fs-5 justify-content-center color-primary"
@@ -221,7 +222,7 @@ function TeacherDetails({ rowData, handleClose }) {
             <p
               className="my-0 font-size-sm gainsboro-color"
             >
-              Cultural Background
+              <T>Cultural Background</T>
             </p>
           </div>
         </div>
@@ -241,7 +242,7 @@ function TeacherDetails({ rowData, handleClose }) {
             <p
               className="my-0 font-size-sm gainsboro-color"
             >
-              Religion
+              <T>Religion</T>
             </p>
           </div>
         </div>
@@ -261,13 +262,13 @@ function TeacherDetails({ rowData, handleClose }) {
             <p
               className="my-0 font-size-sm gainsboro-color"
             >
-              Date of Birth
+              <T>Date of Birth</T>
             </p>
           </div>
         </div>
       </div>
       <div className="w-100 my-2">
-        <p className="fs-6 my-2">Work Details</p>
+        <p className="fs-6 my-2"><T>Work Details</T></p>
         <div className="d-flex align-items-center justify-content-between my-1">
           <button
             className="border-none d-flex flex-row align-items-center fs-5 justify-content-center color-primary"
@@ -284,7 +285,7 @@ function TeacherDetails({ rowData, handleClose }) {
             <p
               className="my-0 font-size-sm gainsboro-color"
             >
-              Employment Status
+              <T>Employment Status</T>
             </p>
           </div>
         </div>
@@ -304,7 +305,7 @@ function TeacherDetails({ rowData, handleClose }) {
             <p
               className="my-0 font-size-sm gainsboro-color"
             >
-              Hire Date
+              <T>Hire Date</T>
             </p>
           </div>
         </div>
@@ -324,7 +325,7 @@ function TeacherDetails({ rowData, handleClose }) {
             <p
               className="my-0 font-size-sm gainsboro-color"
             >
-              Salary
+              <T>Salary</T>
             </p>
           </div>
         </div>
@@ -344,7 +345,7 @@ function TeacherDetails({ rowData, handleClose }) {
             <p
               className="my-0 font-size-sm gainsboro-color"
             >
-              Qualification
+              <T>Qualification</T>
             </p>
           </div>
         </div>
@@ -366,13 +367,13 @@ function TeacherDetails({ rowData, handleClose }) {
             <p
               className="my-0 font-size-sm gainsboro-color"
             >
-              Years of Experience
+              <T>Years of Experience</T>
             </p>
           </div>
         </div>
       </div>
       <div className="w-100 my-2">
-        <p className="fs-6 my-2">Emergency Contact Details</p>
+        <p className="fs-6 my-2"><T>Emergency Contact Details</T></p>
         <div className="d-flex align-items-center justify-content-between my-1">
           <button
             className="border-none d-flex flex-row align-items-center fs-5 justify-content-center color-primary"
@@ -389,7 +390,7 @@ function TeacherDetails({ rowData, handleClose }) {
             <p
               className="my-0 font-size-sm gainsboro-color"
             >
-              Emergency Contact Name
+              <T>Emergency Contact Name</T>
             </p>
           </div>
         </div>
@@ -411,7 +412,7 @@ function TeacherDetails({ rowData, handleClose }) {
             <p
               className="my-0 font-size-sm gainsboro-color"
             >
-              Emergency Contact Phone
+              <T>Emergency Contact Phone</T>
             </p>
           </div>
         </div>

@@ -13,6 +13,7 @@ import { useState } from "react";
 import FormErrorBanner from "../../components/errors/FormErrorBanner";
 import { useFormError } from "../../hooks/form/useFormError";
 import Button from "../../components/Buttons/Button";
+import T, { tr } from "../../i18n/T";
 function BulkUpdateSemester({ handleClose, resetAll, bulkData }) {
       const { data: semesters, isLoading: isFetchingSemesters } =
         useGetSemester();
@@ -60,7 +61,7 @@ function BulkUpdateSemester({ handleClose, resetAll, bulkData }) {
     <>
       <div>
         <div className="d-flex flex-row align-items-center justify-content-between mb-3">
-          <span className="m-0">Bulk Update Semester</span>
+          <span className="m-0"><T>Bulk Update Semester</T></span>
           <span
             className="m-0"
             onClick={() => {
@@ -92,7 +93,7 @@ function BulkUpdateSemester({ handleClose, resetAll, bulkData }) {
         />
         <div>
           <label htmlFor="schoolYear" className="font-size-sm">
-            School Year
+            <T>School Year</T>
           </label>
           <SchoolYearSelector
             onSelect={(value) =>
@@ -106,7 +107,7 @@ function BulkUpdateSemester({ handleClose, resetAll, bulkData }) {
         </div>
         <div>
           <label htmlFor="semester" className="font-size-sm">
-            Semester
+            <T>Semester</T>
           </label>
           <CustomDropdown
             data={semesters?.data || []}
@@ -121,7 +122,7 @@ function BulkUpdateSemester({ handleClose, resetAll, bulkData }) {
             errorMessage="Semester Required"
             onError={(msg) => handleStateChange("semester_id", msg, setErrors)}
             optional={true}
-            placeholder="Select Semester"
+            placeholder={tr("Select Semester")}
           />
         </div>
       </div>
@@ -139,7 +140,7 @@ function BulkUpdateSemester({ handleClose, resetAll, bulkData }) {
           }}
           loading={isPending}
         >
-          Update Semester
+          <T>Update Semester</T>
         </Button>
       </div>
     </>

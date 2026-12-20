@@ -4,6 +4,7 @@ import { ArrowRight, Dot, MapPin, TriangleAlert } from "lucide-react";
 import { formatTime } from "../../../../utils/semesterTimetable/timeUtils";
 import { durationLabel, hallSummary } from "./slotLabels";
 import Button from "../../../../components/Buttons/Button";
+import T from "../../../../i18n/T";
 /**
  * One free teaching period. Click the card to select it; a selected period
  * needs a hall (chosen in the hall picker) before it can be reviewed.
@@ -105,19 +106,19 @@ function SlotCard({ course, teacher, day, time, pick, blocked, disabled, student
                 disabled={disabled}
                 onClick={onSelectHall}
               >
-                Change hall
+                <T>Change hall</T>
               </button>
             </div>
           ) : (
             <div className="d-flex flex-column gap-2 rounded-3 bg-primary-50 p-2 border-primary-500 border-1">
               <span className="d-inline-flex align-items-center gap-2 fw-semibold">
-                <MapPin size={15} className="color-primary flex-shrink-0" /> Hall assignment required
+                <MapPin size={15} className="color-primary flex-shrink-0" /> <T>Hall assignment required</T>
               </span>
               <span className="font-size-xs text-iron-600">
-                Choose a hall for this teaching period before continuing.
+                <T>Choose a hall for this teaching period before continuing.</T>
               </span>
               <Button shape="pill" block disabled={disabled} onClick={onSelectHall}>
-                Select a hall <ArrowRight size={14} />
+                <T>Select a hall</T> <ArrowRight size={14} />
               </Button>
             </div>
           )}

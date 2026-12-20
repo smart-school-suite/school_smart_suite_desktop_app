@@ -7,6 +7,7 @@ import { NotFoundError } from "../../components/errors/Error";
 import { useGetJointCourseDetails } from "../../hooks/jointCourse/useGetJointCourseDetail";
 import { formatDate } from "../../utils/functions";
 import Button from "../../components/Buttons/Button";
+import T from "../../i18n/T";
 function JointCourseDetails({ handleClose, drawerData }) {
   const { id: courseId } = drawerData;
   const {
@@ -47,10 +48,10 @@ function JointCourseDetails({ handleClose, drawerData }) {
               <div>
                 <div className="d-flex flex-column gap-3">
                   <div className="d-flex flex-column gap-2">
-                    <span className="text-muted fw-normal">Overview</span>
+                    <span className="text-muted fw-normal"><T>Overview</T></span>
                     <div className="d-flex align-items-center justify-content-between">
                       <div className="d-flex flex-column">
-                        <span className="text-iron-500">Course Title</span>
+                        <span className="text-iron-500"><T>Course Title</T></span>
                         <span className="fw-medium">
                           {courseDetails?.data?.course_title}
                         </span>
@@ -63,7 +64,7 @@ function JointCourseDetails({ handleClose, drawerData }) {
                     />
                     <div className="d-flex align-items-center justify-content-between">
                       <div className="d-flex flex-column">
-                        <span className="text-iron-500">Course Credit</span>
+                        <span className="text-iron-500"><T>Course Credit</T></span>
                         <span className="fw-medium">
                           {courseDetails?.data?.credit} Credit
                         </span>
@@ -76,7 +77,7 @@ function JointCourseDetails({ handleClose, drawerData }) {
                     />
                     <div className="d-flex align-items-center justify-content-between">
                       <div className="d-flex flex-column">
-                        <span className="text-iron-500">Course Code</span>
+                        <span className="text-iron-500"><T>Course Code</T></span>
                         <span className="fw-medium">
                           {courseDetails?.data?.course_code}
                         </span>
@@ -89,7 +90,7 @@ function JointCourseDetails({ handleClose, drawerData }) {
                     />
                     <div className="d-flex align-items-center justify-content-between">
                       <div className="d-flex flex-column">
-                        <span className="text-iron-500">Semester</span>
+                        <span className="text-iron-500"><T>Semester</T></span>
                         <span className="fw-medium text-capitalize">
                           {courseDetails?.data?.semester?.name}
                         </span>
@@ -101,7 +102,7 @@ function JointCourseDetails({ handleClose, drawerData }) {
                       thickness={0.2}
                     />
                     <div className="d-flex flex-column gap-1">
-                      <span className="text-iron-500">Course Type</span>
+                      <span className="text-iron-500"><T>Course Type</T></span>
                       <div className="d-flex flex-row align-items-center flex-wrap gap-2">
                         {courseDetails?.data?.types?.map((items) => (
                           <Fragment key={items.id}>
@@ -125,7 +126,7 @@ function JointCourseDetails({ handleClose, drawerData }) {
                     />
                     <div className="d-flex align-items-center justify-content-between">
                       <div className="d-flex flex-column">
-                        <span className="text-iron-500">Description</span>
+                        <span className="text-iron-500"><T>Description</T></span>
                         <TextDisplay
                           content={courseDetails?.data?.description}
                           maxLength={200}
@@ -163,7 +164,7 @@ function JointCourseDetails({ handleClose, drawerData }) {
                     )}
                   </div>
                   <div className="d-flex flex-column">
-                    <span className="text-iron-500">Created At</span>
+                    <span className="text-iron-500"><T>Created At</T></span>
                     <span className="fw-medium">
                       {formatDate(courseDetails?.data?.created_at) || "N/A"}
                     </span>
@@ -174,7 +175,7 @@ function JointCourseDetails({ handleClose, drawerData }) {
                     thickness={0.2}
                   />
                   <div className="d-flex flex-column">
-                    <span className="text-iron-500">Updated At</span>
+                    <span className="text-iron-500"><T>Updated At</T></span>
                     <span className="fw-medium">
                       {formatDate(courseDetails?.data?.updated_at) || "N/A"}
                     </span>
@@ -191,7 +192,7 @@ function JointCourseDetails({ handleClose, drawerData }) {
                 />
                 <div className="d-flex flex-row align-items-center justify-content-between py-3 px-2">
                   <Button variant="ghost" onClick={() => handleClose()}>
-                    Cancel
+                    <T>Cancel</T>
                   </Button>
                 </div>
               </div>

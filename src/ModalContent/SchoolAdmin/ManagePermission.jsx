@@ -7,6 +7,7 @@ import { useRevokeSchoolAdminPermissions } from "../../hooks/permission/useRevok
 import { useGivePermissionSchoolAdmin } from "../../hooks/permission/useGivePermissionSchoolAdmin";
 import { useSelector } from "react-redux";
 import Button from "../../components/Buttons/Button";
+import T, { tr } from "../../i18n/T";
 function RemovePermissions({ schoolAdminId }) {
   const darkMode = useSelector((state) => state.theme.darkMode);
   const {
@@ -140,7 +141,7 @@ function RemovePermissions({ schoolAdminId }) {
       <div>
         <div className="d-flex flex-row align-items-center justify-content-end">
           <div className="d-flex align-items-center gap-2">
-            <span className="font-size-sm">Select All</span>
+            <span className="font-size-sm"><T>Select All</T></span>
             <div>
               <input
                 type="checkbox"
@@ -156,7 +157,7 @@ function RemovePermissions({ schoolAdminId }) {
           <input
             type="search"
             className={`${darkMode ? 'dark-mode-input' : 'null' } w-100 form-control font-size-sm`}
-            placeholder="Search Permission"
+            placeholder={tr("Search Permission")}
             value={searchTerm}
             onChange={(e) => setSearchTerm(e.target.value)}
           />
@@ -256,7 +257,7 @@ function RemovePermissions({ schoolAdminId }) {
           }}
           loading={isPending}
         >
-          Remove Permissions
+          <T>Remove Permissions</T>
         </Button>
       </div>
     </>
@@ -277,13 +278,13 @@ function AssignedPermissions({ schoolAdminId }) {
           <input
             type="search"
             className="w-100 form-control my-2"
-            placeholder="Search Permission"
+            placeholder={tr("Search Permission")}
           />
         </div>
         <div>
           <div className="d-flex flex-row align-items-center justify-content-between">
             <span className="fw-semibold font-size-sm">
-              Permission Category
+              <T>Permission Category</T>
             </span>
             <div>
               <input type="checkbox" className="form-check-input" />
@@ -291,9 +292,9 @@ function AssignedPermissions({ schoolAdminId }) {
           </div>
           <div className="d-flex flex-row align-items-center justify-content-between my-2">
             <div className="d-flex flex-column">
-              <span className="font-size-sm fw-semibold">Permission Name</span>
+              <span className="font-size-sm fw-semibold"><T>Permission Name</T></span>
               <span className="font-size-sm fw-light">
-                Permission Description
+                <T>Permission Description</T>
               </span>
             </div>
             <div>
@@ -441,7 +442,7 @@ function AssignablePermissions({ schoolAdminId }) {
       <div>
         <div className="d-flex flex-row align-items-center justify-content-end">
           <div className="d-flex align-items-center gap-2">
-            <span className="font-size-sm">Select All</span>
+            <span className="font-size-sm"><T>Select All</T></span>
             <div className="pe-2">
               <input
                 type="checkbox"
@@ -457,7 +458,7 @@ function AssignablePermissions({ schoolAdminId }) {
           <input
             type="search"
             className={`${darkMode ? 'dark-mode-input' : 'null' } w-100 form-control font-size-sm`}
-            placeholder="Search Permission"
+            placeholder={tr("Search Permission")}
             value={searchTerm}
             onChange={(e) => setSearchTerm(e.target.value)}
           />
@@ -558,7 +559,7 @@ function AssignablePermissions({ schoolAdminId }) {
           }}
           loading={isPending}
         >
-          Assign Permission
+          <T>Assign Permission</T>
         </Button>
       </div>
     </>
@@ -590,7 +591,7 @@ function ManagePermission({ rowData, handleClose }) {
     <>
       <div>
         <div className="d-flex flex-row align-items-center justify-content-between mb-3">
-          <span>Manage School Admin Permissions</span>
+          <span><T>Manage School Admin Permissions</T></span>
           <span onClick={handleClose} style={{ cursor: "pointer" }}>
             <Icon icon="proicons:cancel" />
           </span>

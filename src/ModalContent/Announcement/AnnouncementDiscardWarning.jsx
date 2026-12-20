@@ -4,6 +4,7 @@ import { useCreateAnnouncement } from "../../hooks/announcement/useCreateAnnounc
 import FormErrorBanner from "../../components/errors/FormErrorBanner";
 import { useFormError } from "../../hooks/form/useFormError";
 import Button, { CloseButton } from "../../components/Buttons/Button";
+import T from "../../i18n/T";
 function AnnouncementDiscardWarning({ handleClose, rowData }) {
   const { handleCloseDrawer } = rowData;
   const { mutate: createAnnouncement, isPending } = useCreateAnnouncement(
@@ -77,7 +78,7 @@ function AnnouncementDiscardWarning({ handleClose, rowData }) {
           <div className="d-flex flex-row align-items-center justify-content-between">
             <div>
               <span className="font-size-sm fw-semibold">
-                Dont Loose Progress
+                <T>Dont Loose Progress</T>
               </span>
             </div>
             <CloseButton onClick={() => handleClose()} disabled={isPending} />
@@ -90,10 +91,10 @@ function AnnouncementDiscardWarning({ handleClose, rowData }) {
           className="mx-2 mt-2 mb-0"
         />
         <div className="px-1 d-flex flex-column gap-2 font-size-sm pt-3">
-          <span className="fw-semibold">Are you Absolutely sure ?</span>
+          <span className="fw-semibold"><T>Are you Absolutely sure ?</T></span>
           <p>
-            This action cannot be undone. This will Permanently delete This
-            account and remove this account data from our servers
+            <T>This action cannot be undone. This will Permanently delete This
+            account and remove this account data from our servers</T>
           </p>
         </div>
         <div className="mt-auto border-top p-2" style={{ height: "8dvh" }}>
@@ -106,7 +107,7 @@ function AnnouncementDiscardWarning({ handleClose, rowData }) {
               }}
               disabled={isPending}
             >
-              Discard
+              <T>Discard</T>
             </Button>
             <Button
               className="w-50"
@@ -115,7 +116,7 @@ function AnnouncementDiscardWarning({ handleClose, rowData }) {
               }}
               loading={isPending}
             >
-              Yes, Save to draft
+              <T>Yes, Save to draft</T>
             </Button>
           </div>
         </div>

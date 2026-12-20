@@ -1,6 +1,7 @@
 import { Badge, BADGE_CONTEXT } from "@/components/Renderer/badges";
 import ParticipantIdentity from "../../components/Election/ParticipantIdentity";
 import { useGetElectionCandidateDetails } from "../../hooks/electionCandidate/useGetElectionCandidateDetails";
+import { tr } from "../../i18n/T";
 
 function Block({ label, children }) {
   return (
@@ -24,13 +25,13 @@ function ElectionCandidateDetails({ drawerData }) {
         trailing={<Badge status={candidate?.status} context={BADGE_CONTEXT.ELECTION_CANDIDATE} />}
       />
       <div className="d-flex flex-column">
-        <Block label="Election">{candidate?.election?.title}</Block>
-        <Block label="Position">{candidate?.position?.name}</Block>
-        {candidate?.status_reason && <Block label="Status reason">{candidate.status_reason}</Block>}
-        {candidate?.vote_count !== null && candidate?.vote_count !== undefined && <Block label="Votes received">{candidate.vote_count}</Block>}
-        <Block label="Manifesto">{candidate?.manifesto}</Block>
-        <Block label="Personal vision">{candidate?.personal_vision}</Block>
-        <Block label="Commitment statement">{candidate?.commitment_statement}</Block>
+        <Block label={tr("Election")}>{candidate?.election?.title}</Block>
+        <Block label={tr("Position")}>{candidate?.position?.name}</Block>
+        {candidate?.status_reason && <Block label={tr("Status reason")}>{candidate.status_reason}</Block>}
+        {candidate?.vote_count !== null && candidate?.vote_count !== undefined && <Block label={tr("Votes received")}>{candidate.vote_count}</Block>}
+        <Block label={tr("Manifesto")}>{candidate?.manifesto}</Block>
+        <Block label={tr("Personal vision")}>{candidate?.personal_vision}</Block>
+        <Block label={tr("Commitment statement")}>{candidate?.commitment_statement}</Block>
       </div>
     </div>
   );

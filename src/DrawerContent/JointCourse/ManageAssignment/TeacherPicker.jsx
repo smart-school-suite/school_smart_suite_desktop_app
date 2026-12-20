@@ -4,6 +4,7 @@ import { useMemo, useState } from "react";
 import SearchInput from "../../../components/FormComponents/InputComponents/SearchInput";
 import { matchesTeacher } from "../../../utils/jointCourse/teacherAssignment";
 import TeacherOption from "./TeacherOption";
+import T, { tr } from "../../../i18n/T";
 
 const reveal = {
   initial: { height: 0, opacity: 0 },
@@ -28,14 +29,14 @@ function TeacherPicker({ teachers, selectedId, onSelect, replacing }) {
   }, [teachers, trimmed]);
 
   return (
-    <section className="d-flex flex-column gap-3" aria-label="Choose a teacher">
+    <section className="d-flex flex-column gap-3" aria-label={tr("Choose a teacher")}>
       <div className="d-flex flex-column gap-1">
         <span className="fw-semibold">
-          {replacing ? "Choose the new teacher" : "Choose a teacher"}
+          {replacing ? tr("Choose the new teacher") : tr("Choose a teacher")}
         </span>
         <span className="text-iron-500">
-          Teachers who teach one of this course's specialties can be assigned.
-          Heavier workloads are flagged but never blocked.
+          <T>Teachers who teach one of this course's specialties can be assigned.
+          Heavier workloads are flagged but never blocked.</T>
         </span>
       </div>
 
@@ -58,7 +59,7 @@ function TeacherPicker({ teachers, selectedId, onSelect, replacing }) {
               className="jca-link"
               onClick={() => setQuery("")}
             >
-              Clear search
+              <T>Clear search</T>
             </button>
           )}
         </div>
@@ -66,7 +67,7 @@ function TeacherPicker({ teachers, selectedId, onSelect, replacing }) {
         <>
           <div className="d-flex flex-column gap-1">
             <span className="jca-group-label">
-              Eligible <span className="jca-muted">{eligible.length}</span>
+              <T>Eligible</T> <span className="jca-muted">{eligible.length}</span>
             </span>
             {eligible.length === 0 ? (
               <p className="jca-muted mb-0">
@@ -78,7 +79,7 @@ function TeacherPicker({ teachers, selectedId, onSelect, replacing }) {
               <ul
                 className="jca-options"
                 role="radiogroup"
-                aria-label="Eligible teachers"
+                aria-label={tr("Eligible teachers")}
               >
                 {eligible.map((teacher) => (
                   <TeacherOption

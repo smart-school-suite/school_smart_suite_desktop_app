@@ -9,6 +9,7 @@ import {
   setInitialData,
   updateScore,
 } from "../../Slices/resit/resitEvaluationSlice";
+import { tr } from "../../i18n/T";
 
 function AddResitScores({ handleClose, rowData }) {
   const dispatch = useDispatch();
@@ -56,7 +57,7 @@ function AddResitScores({ handleClose, rowData }) {
 
   return (
     <ScoreEntryDialog
-      title="Evaluate Resit Candidate"
+      title={tr("Evaluate Resit Candidate")}
       rowData={rowData}
       isLoading={entry.isLoading}
       error={entry.error}

@@ -9,6 +9,7 @@ import { allFieldsValid } from "../../utils/functions";
 import FormErrorBanner from "../../components/errors/FormErrorBanner";
 import { useFormError } from "../../hooks/form/useFormError";
 import Button, { CloseButton } from "../../components/Buttons/Button";
+import T, { tr } from "../../i18n/T";
 function PayStudentResitFee({ rowData, handleClose }) {
   const { id: resitFeeId, resit_fee: amount } = rowData;
   const amountRef = useRef();
@@ -65,7 +66,7 @@ function PayStudentResitFee({ rowData, handleClose }) {
           <div className="d-flex flex-row align-items-center justify-content-between">
             <div>
               <span className="font-size-sm fw-semibold">
-                Make Resit Fee Payment
+                <T>Make Resit Fee Payment</T>
               </span>
             </div>
             <CloseButton onClick={() => handleClose()} />
@@ -80,7 +81,7 @@ function PayStudentResitFee({ rowData, handleClose }) {
         <div className="px-2 pt-4">
           <div>
             <label htmlFor="amount" className="font-size-sm">
-              Amount
+              <T>Amount</T>
             </label>
             <InputGroup
               onChange={(value) =>
@@ -107,7 +108,7 @@ function PayStudentResitFee({ rowData, handleClose }) {
           </div>
           <div>
             <label htmlFor="paymentMethod" className="font-size-sm">
-              Payment Method
+              <T>Payment Method</T>
             </label>
             <CustomDropdown
               data={paymentMethods}
@@ -122,14 +123,14 @@ function PayStudentResitFee({ rowData, handleClose }) {
               }
               error={errors.payment_method}
               errorMessage="Payment Method Required"
-              placeholder="Select Payment Method"
+              placeholder={tr("Select Payment Method")}
               ref={methodRef}
               value={formData.payment_method}
             />
           </div>
         </div>
         <div className="mt-3 d-flex gap-2 px-2 mb-3">
-          <Button block onClick={handleSubmit} loading={isPending}>Make Payment</Button>
+          <Button block onClick={handleSubmit} loading={isPending}><T>Make Payment</T></Button>
         </div>
       </div>
     </>

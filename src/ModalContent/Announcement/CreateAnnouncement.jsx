@@ -31,6 +31,7 @@ import { useCreateAnnouncement } from "../../hooks/announcement/useCreateAnnounc
 import FormErrorBanner from "../../components/errors/FormErrorBanner";
 import { useFormError } from "../../hooks/form/useFormError";
 import Button from "../../components/Buttons/Button";
+import T, { tr } from "../../i18n/T";
 function CreateAnnouncement({ handleClose }) {
   const [toggle, setToggle] = useState("createContent");
   const { data: tags, isLoading: isTagLoading } = useGetAnnouncementTags();
@@ -186,7 +187,7 @@ function AnnouncementCreate({
   return (
     <>
       <div className="d-flex flex-row align-items-center justify-content-between mb-3 w-100">
-        <span>Create Announcement Content</span>
+        <span><T>Create Announcement Content</T></span>
         <span
           className="m-0"
           onClick={() => {
@@ -200,7 +201,7 @@ function AnnouncementCreate({
         <div className="w-50 d-flex flex-column">
           <div>
             <label htmlFor="students" className="font-size-sm">
-              Students
+              <T>Students</T>
             </label>
             <MultiSelectDropdown
               data={
@@ -229,7 +230,7 @@ function AnnouncementCreate({
           </div>
           <div>
             <label htmlFor="teacher" className="font-size-sm">
-              Teacher
+              <T>Teacher</T>
             </label>
             <MultiSelectDropdown
               data={teachers?.data || []}
@@ -252,7 +253,7 @@ function AnnouncementCreate({
           </div>
           <div>
             <label htmlFor="schoolAdmin" className="font-size-sm">
-              School Admin
+              <T>School Admin</T>
             </label>
             <MultiSelectDropdown
               data={schoolAdmins?.data || []}
@@ -275,7 +276,7 @@ function AnnouncementCreate({
           </div>
           <div>
             <label htmlFor="status" className="font-size-sm">
-              Status
+              <T>Status</T>
             </label>
             <CustomDropdown
               data={announcementStatus || []}
@@ -285,7 +286,7 @@ function AnnouncementCreate({
               onSelect={(value) =>
                 handleStateChange("status", value, setFormData)
               }
-              placeholder="Select Announcement Status"
+              placeholder={tr("Select Announcement Status")}
               error={errors.status}
               errorMessage="Announcement Status Required"
               onError={(msg) => handleStateChange("status", msg, setErrors)}
@@ -298,8 +299,8 @@ function AnnouncementCreate({
                 htmlFor="publishedAt"
                 className="font-size-sm gainsboro-color fw-light"
               >
-                Schedule Announcement To Be Published at the specified datetime
-                mentioned below
+                <T>Schedule Announcement To Be Published at the specified datetime
+                mentioned below</T>
               </label>
               <div className="w-100">
                 <DateTimeInput
@@ -325,7 +326,7 @@ function AnnouncementCreate({
         </div>
         <div className="w-50 d-flex flex-column">
           <div className="d-flex flex-column gap-1">
-            <span>Announcement Preview</span>
+            <span><T>Announcement Preview</T></span>
             <div
               className={`
               card p-2 rounded-4 d-flex flex-column gap-3 align-items-center ${
@@ -407,7 +408,7 @@ function AnnouncementCreate({
                   <div className="d-flex flex-row w-100 justify-content-start">
                     <div className="d-flex flex-column gap-2">
                       <span className="font-size-sm">
-                        Scheduled To Be Published At
+                        <T>Scheduled To Be Published At</T>
                       </span>
                       <div className="d-flex flex-row gap-2 font-size-sm align-items-center">
                         <span>
@@ -443,7 +444,7 @@ function AnnouncementCreate({
           <span>
             <Icon icon="eva:arrow-back-outline" />
           </span>
-          <span>Back</span>
+          <span><T>Back</T></span>
         </div>
         <Button
           onClick={() => {
@@ -451,7 +452,7 @@ function AnnouncementCreate({
           }}
           loading={isPending}
         >
-          <span>Submit</span>
+          <span><T>Submit</T></span>
         </Button>
       </div>
     </>
@@ -512,7 +513,7 @@ function AnnouncementContent({
   return (
     <>
       <div className="d-flex flex-row align-items-center justify-content-between mb-3 w-100">
-        <span>Create Announcement Content</span>
+        <span><T>Create Announcement Content</T></span>
         <span
           className="m-0"
           onClick={() => {
@@ -526,7 +527,7 @@ function AnnouncementContent({
         <div className="w-50 d-flex flex-column gap-1">
           <div>
             <label htmlFor="title" className="font-size-sm">
-              Title
+              <T>Title</T>
             </label>
             <TextInput
               onChange={(value) =>
@@ -552,7 +553,7 @@ function AnnouncementContent({
           </div>
           <div>
             <label htmlFor="label" className="font-size-sm">
-              Label
+              <T>Label</T>
             </label>
             <CustomDropdown
               data={labelData.filter((items) => items.name !== "All") || []}
@@ -562,7 +563,7 @@ function AnnouncementContent({
               onSelect={(value) =>
                 handleStateChange("label_id", value, setFormData)
               }
-              placeholder="Select Announcement Label"
+              placeholder={tr("Select Announcement Label")}
               error={errors.label_id}
               isLoading={isLabelLoading}
               errorMessage="Announcement Label Required"
@@ -573,7 +574,7 @@ function AnnouncementContent({
           </div>
           <div>
             <label htmlFor="label" className="font-size-sm">
-              Category
+              <T>Category</T>
             </label>
             <CustomDropdown
               data={categories?.data || []}
@@ -583,7 +584,7 @@ function AnnouncementContent({
               onSelect={(value) =>
                 handleStateChange("category_id", value, setFormData)
               }
-              placeholder="Select Announcement Category"
+              placeholder={tr("Select Announcement Category")}
               error={errors.category_id}
               isLoading={isCategoryLoading}
               errorMessage="Announcement Category Required"
@@ -596,7 +597,7 @@ function AnnouncementContent({
           </div>
           <div>
             <label htmlFor="tags" className="font-size-sm">
-              Tag (Tip: You can select up to five)
+              <T>Tag (Tip: You can select up to five)</T>
             </label>
             <MultiSelectDropdown
               data={tagData || []}
@@ -630,7 +631,7 @@ function AnnouncementContent({
           </div>
           <div>
             <label htmlFor="content" className="font-size-sm">
-              Content
+              <T>Content</T>
             </label>
             <TextAreaInput
               onChange={(value) =>
@@ -657,7 +658,7 @@ function AnnouncementContent({
         </div>
         <div className="w-50">
           <div className="d-flex flex-column gap-1">
-            <span>Announcement Preview</span>
+            <span><T>Announcement Preview</T></span>
             <div
               className={`
               card p-2 rounded-4 d-flex flex-column gap-3 align-items-center ${
@@ -748,7 +749,7 @@ function AnnouncementContent({
             handleNext();
           }}
         >
-          <span>Next</span>
+          <span><T>Next</T></span>
         </Button>
       </div>
     </>

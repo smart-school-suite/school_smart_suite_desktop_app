@@ -23,6 +23,7 @@ import {
 } from "../../../../utils/semesterTimetable/timeUtils";
 import { useRequestOptions } from "./useRequestOptions";
 import Button from "../../../../components/Buttons/Button";
+import T, { tr } from "../../../../i18n/T";
 const useEntry = (config) =>
   useSelector((state) =>
     requestEntryOf(state.semesterTimetable.soft_constraints, config.key),
@@ -39,7 +40,7 @@ export function RequestIntroStep({ config, nextStep }) {
       description={config.description}
       footer={<WizardFooter onNext={nextStep} nextLabel="Get started" />}
     >
-      <Section label="How it works">
+      <Section label={tr("How it works")}>
         <Panel>
           <PointList items={config.points} />
         </Panel>
@@ -47,14 +48,14 @@ export function RequestIntroStep({ config, nextStep }) {
 
       <Section>
         <Note icon="lucide:calendar-search">
-          <strong>Suggested times.</strong>{" "}
+          <strong><T>Suggested times.</T></strong>{" "}
           {config.suggest === "periods"
             ? "Each day shows the periods that fit your operating hours and period length, so requests line up with the timetable grid."
             : "Times are checked against the published timetables and joint courses, so you only pick times that are actually free."}
         </Note>
       </Section>
 
-      <Section label="What you will set up">
+      <Section label={tr("What you will set up")}>
         <Outline
           items={[
             { title: "Days", text: "The days these requests apply to." },
@@ -96,7 +97,7 @@ export function RequestDaysStep({ config, nextStep, previousStep }) {
 
   return (
     <WizardStep
-      title="Which days?"
+      title={tr("Which days?")}
       description={`Select the days you want to add ${config.noun.many} for.`}
       footer={
         <WizardFooter
@@ -108,7 +109,7 @@ export function RequestDaysStep({ config, nextStep, previousStep }) {
       }
     >
       <Section
-        label="Days"
+        label={tr("Days")}
         hint={
           entry.days.length
             ? `${entry.days.length} selected · ${sortDays(entry.days).map(dayLabel).join(", ")}`
@@ -166,7 +167,7 @@ export function RequestReviewStep({
   return (
     <WizardStep
       title={`Review ${config.noun.many}`}
-      description="These requests are sent with the next timetable generation."
+      description={tr("These requests are sent with the next timetable generation.")}
       footer={
         <WizardFooter
           onBack={previousStep}
@@ -176,7 +177,7 @@ export function RequestReviewStep({
         />
       }
     >
-      <Section label="Summary">
+      <Section label={tr("Summary")}>
         <Stats
           items={[
             { label: "Days", value: days.length },
@@ -197,20 +198,20 @@ export function RequestReviewStep({
       </Section>
 
       <Section
-        label="By day"
+        label={tr("By day")}
         action={
           <Button
             variant="link"
             icon="lucide:pencil"
             onClick={() => goToStep(`${config.stepPrefix}_BUILDER_STEP`)}
           >
-            Edit
+            <T>Edit</T>
           </Button>
         }
       >
         {days.length === 0 ? (
           <EmptyState
-            title="Nothing to review"
+            title={tr("Nothing to review")}
             text="No days have been selected."
           />
         ) : (
@@ -263,8 +264,8 @@ export function RequestReviewStep({
                                 }),
                               )
                             }
-                            aria-label="Remove request"
-                            title="Remove request"
+                            aria-label={tr("Remove request")}
+                            title={tr("Remove request")}
                           />
                         </span>
                       ))
@@ -276,7 +277,7 @@ export function RequestReviewStep({
                     {requests.length ? (
                       <Badge variant={BADGE_VARIANT.PRIMARY}>{requests.length}</Badge>
                     ) : (
-                      <Badge variant={BADGE_VARIANT.NEUTRAL}>Empty</Badge>
+                      <Badge variant={BADGE_VARIANT.NEUTRAL}><T>Empty</T></Badge>
                     )}
                   </span>
                 </li>

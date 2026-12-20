@@ -5,6 +5,7 @@ import { useFormError } from "../../hooks/form/useFormError";
 import Button, { CloseButton } from "../../components/Buttons/Button";
 import { formatMoney } from "../../utils/finance/additionalFeePayment";
 import { DeleteExpenseConsequences, ExpenseRow, expenseAmount } from "./DeleteExpenseParts";
+import T, { tr } from "../../i18n/T";
 
 /**
  * The API deletes all the selected expenses or none, so the modal lists
@@ -37,7 +38,7 @@ function BulkDeleteExpense({ handleClose, resetAll, bulkData }) {
         style={{ background: "#f9f9f9" }}
       >
         <span className="font-size-sm fw-semibold">
-          Delete {count} {count === 1 ? "Expense" : "Expenses"}
+          Delete {count} {count === 1 ? tr("Expense") : tr("Expenses")}
         </span>
         <CloseButton onClick={() => handleClose()} />
       </div>
@@ -67,7 +68,7 @@ function BulkDeleteExpense({ handleClose, resetAll, bulkData }) {
             ))}
           </div>
         </div>
-        <span className="font-size-sm fw-semibold">What happens when you delete them</span>
+        <span className="font-size-sm fw-semibold"><T>What happens when you delete them</T></span>
         <DeleteExpenseConsequences count={count} />
         <span className="font-size-xs text-iron-500">
           All {count} are deleted together: if any of them was already removed, nothing is
@@ -76,7 +77,7 @@ function BulkDeleteExpense({ handleClose, resetAll, bulkData }) {
       </div>
       <div className="border-top p-2 d-flex flex-row align-items-center gap-2">
         <Button variant="secondary" className="w-50" onClick={handleClose}>
-          Cancel
+          <T>Cancel</T>
         </Button>
         <Button
           danger
@@ -85,7 +86,7 @@ function BulkDeleteExpense({ handleClose, resetAll, bulkData }) {
           loading={isPending}
           disabled={count === 0}
         >
-          Delete {count} {count === 1 ? "Expense" : "Expenses"}
+          Delete {count} {count === 1 ? tr("Expense") : tr("Expenses")}
         </Button>
       </div>
     </div>

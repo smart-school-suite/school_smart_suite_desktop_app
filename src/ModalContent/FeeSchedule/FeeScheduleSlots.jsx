@@ -9,6 +9,7 @@ import {
 } from "../../utils/feeSchedule/scheduleRules";
 import { formatNumber } from "../../utils/functions";
 import { CloseButton } from "../../components/Buttons/Button";
+import T, { tr } from "../../i18n/T";
 /** Read-only view of a payment schedule: each installment's due date, share and amount. */
 function FeeScheduleSlots({ handleClose, rowData: schedule }) {
   const currency =
@@ -24,7 +25,7 @@ function FeeScheduleSlots({ handleClose, rowData: schedule }) {
   return (
     <div className="w-100 font-size-sm">
       <div className="border-bottom rounded-top-4 p-2 bg-iron-50 d-flex flex-row align-items-center justify-content-between">
-        <span className="fw-semibold">Payment Schedule</span>
+        <span className="fw-semibold"><T>Payment Schedule</T></span>
         <CloseButton onClick={handleClose} />
       </div>
 
@@ -59,8 +60,8 @@ function FeeScheduleSlots({ handleClose, rowData: schedule }) {
             mascot="sad"
             height="14rem"
             mascotHeight="6rem"
-            title="No installments yet"
-            description="This academic year has no payment schedule. Use “Configure Schedule” to set its installments."
+            title={tr("No installments yet")}
+            description={tr("This academic year has no payment schedule. Use “Configure Schedule” to set its installments.")}
           />
         ) : (
           <div className="d-flex flex-column border rounded-3 font-size-sm">
@@ -103,7 +104,7 @@ function FeeScheduleSlots({ handleClose, rowData: schedule }) {
               </div>
             ))}
             <div className="d-flex flex-row align-items-center justify-content-between px-3 py-2 border-top bg-iron-50 rounded-bottom-3">
-              <span className="text-iron-500">Total</span>
+              <span className="text-iron-500"><T>Total</T></span>
               <span className="fw-semibold">
                 {formatNumber(
                   Number(schedule?.tuition_fee) * (total / 100) || 0,

@@ -8,6 +8,7 @@ import {
 } from "../../../../../components/SemesterTimetable/ConstraintWizard/WizardPrimitives";
 import { setOperationalPeriodField } from "../../../../../Slices/SemesterTimetable/semesterTimetableSlice";
 import { dayLabel, sortDays } from "../../../../../utils/semesterTimetable/timeUtils";
+import T, { tr } from "../../../../../i18n/T";
 
 function OperatingDaysStep({ nextStep, previousStep }) {
   const dispatch = useDispatch();
@@ -27,8 +28,8 @@ function OperatingDaysStep({ nextStep, previousStep }) {
 
   return (
     <WizardStep
-      title="Operating days"
-      description="Choose the days of the week your institution holds classes. Days you leave out are never used by the timetable generator."
+      title={tr("Operating days")}
+      description={tr("Choose the days of the week your institution holds classes. Days you leave out are never used by the timetable generator.")}
       footer={
         <WizardFooter
           onBack={previousStep}
@@ -39,7 +40,7 @@ function OperatingDaysStep({ nextStep, previousStep }) {
       }
     >
       <Section
-        label="Days of the week"
+        label={tr("Days of the week")}
         hint={
           summary
             ? `${opDays.length} selected · ${summary}`
@@ -51,8 +52,8 @@ function OperatingDaysStep({ nextStep, previousStep }) {
 
       <Section>
         <Note>
-          Every selected day uses the normal operating hours. You can give
-          individual days different hours in the next steps.
+          <T>Every selected day uses the normal operating hours. You can give
+          individual days different hours in the next steps.</T>
         </Note>
       </Section>
     </WizardStep>

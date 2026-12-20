@@ -8,6 +8,7 @@ import { daysOfWeek } from "../../../../../../data/data";
 import toast from "react-hot-toast";
 import Button from "../../../../../../components/Buttons/Button";
 import ToastSuccess from "../../../../../../components/Toast/ToastSuccess";
+import T from "../../../../../../i18n/T";
 function ReviewWeeklyScheduleStep({
   handleClose,
   nextStep,
@@ -28,7 +29,7 @@ function ReviewWeeklyScheduleStep({
     <>
       <div className="px-2 d-flex flex-column gap-3">
         <div className="d-flex flex-row align-items-center justify-content-between">
-          <span className="fw-semibold">Review Weekly Schedule</span>
+          <span className="fw-semibold"><T>Review Weekly Schedule</T></span>
           <span
             onClick={() => {
               handleClose();
@@ -44,7 +45,7 @@ function ReviewWeeklyScheduleStep({
           <div className="d-flex flex-column gap-3">
             <div className="font-size-sm d-flex flex-row align-items-center justify-content-between">
               <p style={{ width: "450px" }}>
-                Review how the selected period duration applies across the week.
+                <T>Review how the selected period duration applies across the week.</T>
               </p>
               <p className="text-capitalize">
                 step {currentStep} of {fullStep} completed
@@ -52,7 +53,7 @@ function ReviewWeeklyScheduleStep({
             </div>
             <div className="card p-2 rounded-4 d-flex flex-column gap-4 font-size-sm">
               <div>
-                <span className="fw-semibold">Default Period Duration</span>
+                <span className="fw-semibold"><T>Default Period Duration</T></span>
               </div>
               <div className="d-flex flex-column gap-2 mt-auto">
                 <span className="fw-semibold">{pD} Minutes</span>
@@ -63,13 +64,13 @@ function ReviewWeeklyScheduleStep({
                     height={16}
                   />
                   <span>
-                    This duration currently applies to all operating days.
+                    <T>This duration currently applies to all operating days.</T>
                   </span>
                 </div>
               </div>
             </div>
             <div className="card p-2 rounded-4 d-flex flex-column gap-2 font-size-sm">
-              <span className="fw-semibold">Weekly Grid</span>
+              <span className="fw-semibold"><T>Weekly Grid</T></span>
               <div className="d-flex flex-column gap-3">
                 {opDays.length >= 1
                   ? opDays.map((opDay, index) => (
@@ -99,52 +100,52 @@ function ReviewWeeklyScheduleStep({
             </div>
             <div className="card p-2 rounded-4 d-flex flex-column gap-2">
               <div>
-                <span className="font-size-sm fw-semibold">Current Policy</span>
+                <span className="font-size-sm fw-semibold"><T>Current Policy</T></span>
               </div>
               <div>
                 <ul className="d-flex flex-column gap-2 font-size-sm">
                   <li> All days use {pD}-minute periods</li>
-                  <li>The timetable structure is identical across the week</li>
-                  <li>No custom durations configured</li>
+                  <li><T>The timetable structure is identical across the week</T></li>
+                  <li><T>No custom durations configured</T></li>
                 </ul>
               </div>
             </div>
             <div className="p-2 rounded-4 d-flex flex-column gap-2">
               <div className="d-flex flex-column gap-1 font-size-sm">
                 <span className="fw-semibold">
-                  Do Any Days Use A Different Duration?
+                  <T>Do Any Days Use A Different Duration?</T>
                 </span>
                 <span>
-                  Some institutions use longer or shorter periods on specific
-                  days.
+                  <T>Some institutions use longer or shorter periods on specific
+                  days.</T>
                 </span>
-                <span>For example:</span>
+                <span><T>For example:</T></span>
               </div>
               <div>
                 <ul className="d-flex flex-column gap-2 font-size-sm">
-                  <li>Extended practical sessions</li>
-                  <li>Special academic days</li>
-                  <li>Weekly activity schedules</li>
+                  <li><T>Extended practical sessions</T></li>
+                  <li><T>Special academic days</T></li>
+                  <li><T>Weekly activity schedules</T></li>
                 </ul>
               </div>
             </div>
             <div className="card p-2 rounded-4 d-flex flex-column gap-2 font-size-sm">
-              <span className="fw-semibold">Weekly Duration Analysis</span>
+              <span className="fw-semibold"><T>Weekly Duration Analysis</T></span>
               <div className="d-flex flex-column gap-3">
                 <div className="d-flex flex-row align-items-center justify-content-between">
-                  <span>Default Duration</span>
+                  <span><T>Default Duration</T></span>
                   <span className="fw-semibold">{pD} Minutes</span>
                 </div>
                 <div className="d-flex flex-row align-items-center justify-content-between">
-                  <span>Operating Days</span>
+                  <span><T>Operating Days</T></span>
                   <span className="fw-semibold">5</span>
                 </div>
                 <div className="d-flex flex-row align-items-center justify-content-between">
-                  <span>Estimated Weekly Periods</span>
+                  <span><T>Estimated Weekly Periods</T></span>
                   <span className="fw-semibold">30</span>
                 </div>
                 <div className="d-flex flex-row align-items-center justify-content-between">
-                  <span>Custom Duration Days</span>
+                  <span><T>Custom Duration Days</T></span>
                   <span className="fw-semibold">0</span>
                 </div>
               </div>
@@ -152,7 +153,7 @@ function ReviewWeeklyScheduleStep({
           </div>
         </div>
         <div className="d-flex flex-column">
-          <p className="font-size-sm fw-medium">Do Any Days Need Exceptions?</p>
+          <p className="font-size-sm fw-medium"><T>Do Any Days Need Exceptions?</T></p>
           <div className="d-flex flex-row align-items-center w-100 gap-4">
             <button
               className="d-flex flex-row align-items-center justify-content-between w-100 border-none bg-transparent"
@@ -170,10 +171,10 @@ function ReviewWeeklyScheduleStep({
             >
               <div className="d-flex flex-column font-size-sm text-start">
                 <span className="fw-semibold">
-                  All Days Use The Same Duration
+                  <T>All Days Use The Same Duration</T>
                 </span>
                 <span style={{ width: "250px" }}>
-                  Apply 90-minute periods across all operating days.
+                  <T>Apply 90-minute periods across all operating days.</T>
                 </span>
               </div>
               <div>
@@ -191,10 +192,10 @@ function ReviewWeeklyScheduleStep({
             >
               <div className="d-flex flex-column font-size-sm text-start">
                 <span className="fw-semibold">
-                  Some Days Use Different Durations
+                  <T>Some Days Use Different Durations</T>
                 </span>
                 <span style={{ width: "250px" }}>
-                  Configure custom period durations for selected days.
+                  <T>Configure custom period durations for selected days.</T>
                 </span>
               </div>
               <div>
@@ -214,7 +215,7 @@ function ReviewWeeklyScheduleStep({
               <span>
                 <Icon icon="material-symbols:arrow-back-rounded" />
               </span>
-              <span>Back</span>
+              <span><T>Back</T></span>
             </Button>
           </div>
         </div>

@@ -9,6 +9,7 @@ import {
   setUpdateInitialData,
   updateDraftScore,
 } from "../../Slices/resit/resitEvaluationSlice";
+import { tr } from "../../i18n/T";
 
 function UpdateResitScore({ handleClose, rowData }) {
   const dispatch = useDispatch();
@@ -54,7 +55,7 @@ function UpdateResitScore({ handleClose, rowData }) {
 
   return (
     <ScoreEntryDialog
-      title="Update Resit Candidate Scores"
+      title={tr("Update Resit Candidate Scores")}
       rowData={rowData}
       isLoading={entry.isLoading}
       error={entry.error}

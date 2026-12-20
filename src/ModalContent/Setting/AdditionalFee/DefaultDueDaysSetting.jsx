@@ -5,6 +5,7 @@ import { useUpdateSetting } from "../../../hooks/schoolBranchSetting/useUpdateSe
 import FormErrorBanner from "../../../components/errors/FormErrorBanner";
 import { useFormError } from "../../../hooks/form/useFormError";
 import Button, { CloseButton } from "../../../components/Buttons/Button";
+import T, { tr } from "../../../i18n/T";
 function DefaultDueDaysSetting({ handleClose, rowData }) {
   const { mutate: updateSetting, isPending } = useUpdateSetting(handleClose);
   const { formError, errorBannerRef, handleServerError, clearFormError } =
@@ -45,7 +46,7 @@ function DefaultDueDaysSetting({ handleClose, rowData }) {
         >
           <div className="d-flex flex-row align-items-center justify-content-between">
             <div>
-              <span className="font-size-sm fw-semibold">Default Due Period</span>
+              <span className="font-size-sm fw-semibold"><T>Default Due Period</T></span>
             </div>
             <CloseButton onClick={handleClose} disabled={isPending} />
           </div>
@@ -65,9 +66,9 @@ function DefaultDueDaysSetting({ handleClose, rowData }) {
           )}
 
           <div className="d-flex flex-column">
-            <span className="mb-1">Days from billing to the due date</span>
+            <span className="mb-1"><T>Days from billing to the due date</T></span>
             <NumberInput
-              placeholder="E.g. 10"
+              placeholder={tr("E.g. 10")}
               onChange={(value) => {
                 setDays(value);
                 if (error) setError(null);
@@ -89,7 +90,7 @@ function DefaultDueDaysSetting({ handleClose, rowData }) {
               disabled={isPending}
             />
             <span className="font-size-xs text-iron-500 mt-1">
-              An additional fee billed without a due date is due this many days after it is billed. Use 0 for the same day.
+              <T>An additional fee billed without a due date is due this many days after it is billed. Use 0 for the same day.</T>
             </span>
           </div>
         </div>
@@ -102,9 +103,9 @@ function DefaultDueDaysSetting({ handleClose, rowData }) {
               onClick={handleClose}
               disabled={isPending}
             >
-              Cancel
+              <T>Cancel</T>
             </Button>
-            <Button className="w-50" onClick={handleUpdate} loading={isPending}>Yes Update</Button>
+            <Button className="w-50" onClick={handleUpdate} loading={isPending}><T>Yes Update</T></Button>
           </div>
         </div>
       </div>

@@ -18,6 +18,7 @@ import { gender } from "../../data/data";
 import FormErrorBanner from "../../components/errors/FormErrorBanner";
 import { useFormError } from "../../hooks/form/useFormError";
 import Button from "../../components/Buttons/Button";
+import T, { tr } from "../../i18n/T";
 function UpdateTeacher({ handleClose, rowData }) {
   const { id: teacherId } = rowData;
   const {
@@ -68,7 +69,7 @@ function UpdateTeacher({ handleClose, rowData }) {
     <>
       <div>
         <div className="d-flex flex-row align-items-center justify-content-between mb-3 w-100">
-          <span className="m-0">Update Teacher</span>
+          <span className="m-0"><T>Update Teacher</T></span>
           <span
             className="m-0"
             onClick={() => {
@@ -97,7 +98,7 @@ function UpdateTeacher({ handleClose, rowData }) {
             <div className="d-flex flex-row align-items-center gap-2 w-100">
               <div className="w-50">
                 <label htmlFor="firstName" className="font-size-sm">
-                  First Name
+                  <T>First Name</T>
                 </label>
                 <TextInput
                   onChange={(value) =>
@@ -120,7 +121,7 @@ function UpdateTeacher({ handleClose, rowData }) {
               </div>
               <div className="w-50">
                 <label htmlFor="lastName" className="font-size-sm">
-                  Last Name
+                  <T>Last Name</T>
                 </label>
                 <TextInput
                   onChange={(value) =>
@@ -144,7 +145,7 @@ function UpdateTeacher({ handleClose, rowData }) {
             </div>
             <div>
               <label htmlFor="fullname" className="font-size-sm">
-                Full Names
+                <T>Full Names</T>
               </label>
               <TextInput
                 onChange={(value) =>
@@ -167,7 +168,7 @@ function UpdateTeacher({ handleClose, rowData }) {
             </div>
             <div>
               <label htmlFor="email" className="font-size-sm">
-                E-mail
+                <T>E-mail</T>
               </label>
               <TextInput
                 onChange={(value) =>
@@ -184,7 +185,7 @@ function UpdateTeacher({ handleClose, rowData }) {
             </div>
             <div>
               <label htmlFor="phone" className="font-size-sm">
-                Contact One
+                <T>Contact One</T>
               </label>
               <PhoneNumberInput
                 onChange={(value) =>
@@ -202,7 +203,7 @@ function UpdateTeacher({ handleClose, rowData }) {
             </div>
             <div>
               <label htmlFor="gender" className="font-size-sm">
-                Gender
+                <T>Gender</T>
               </label>
               <CustomDropdown
                 data={gender || []}
@@ -212,7 +213,7 @@ function UpdateTeacher({ handleClose, rowData }) {
                 onSelect={(value) =>
                   handleStateChange("gender", value, setFormData)
                 }
-                placeholder="Select Gender"
+                placeholder={tr("Select Gender")}
                 optional={true}
                 value={formData.gender}
               />
@@ -231,7 +232,7 @@ function UpdateTeacher({ handleClose, rowData }) {
                 }}
                 loading={isPending}
               >
-                Update Teacher
+                <T>Update Teacher</T>
               </Button>
             </div>
           </>

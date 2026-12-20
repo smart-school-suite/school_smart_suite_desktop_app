@@ -8,6 +8,7 @@ import { format, parseISO } from "date-fns";
 import { Megaphone } from "lucide-react";
 import RichTextContent from "../../components/TextComponents/RichTextContent";
 import Button from "../../components/Buttons/Button";
+import T from "../../i18n/T";
 function AnnouncementDetails({ handleClose, drawerData }) {
   const { id: announcementId } = drawerData;
   const {
@@ -89,14 +90,14 @@ function AnnouncementDetails({ handleClose, drawerData }) {
               </span>
             </div>
             <div className="d-flex flex-column gap-1">
-              <span className="text-iron-400">Announcement Title</span>
+              <span className="text-iron-400"><T>Announcement Title</T></span>
               <span className="fw-medium">
                 {announcementDetails?.data?.title}
               </span>
             </div>
             <HorizontalDashedLine dashed={false} color="#ccc" thickness={0.2} />
             <div className="d-flex flex-column gap-1">
-              <span className="text-iron-400">Announcement Content</span>
+              <span className="text-iron-400"><T>Announcement Content</T></span>
               <span className="fw-light">
                 {announcementDetails?.data?.content}
               </span>
@@ -117,7 +118,7 @@ function AnnouncementDetails({ handleClose, drawerData }) {
             </div>
             <HorizontalDashedLine dashed={false} color="#ccc" thickness={0.2} />
             <div className="d-flex flex-column gap-1">
-              <span className="text-iron-400">Announcement Category</span>
+              <span className="text-iron-400"><T>Announcement Category</T></span>
               <span className="fw-medium">
                 {announcementDetails?.data?.announcement_category?.name}
               </span>
@@ -125,7 +126,7 @@ function AnnouncementDetails({ handleClose, drawerData }) {
             </div>
             <HorizontalDashedLine dashed={false} color="#ccc" thickness={0.2} />
             <div className="d-flex flex-column gap-1">
-              <span className="text-iron-400">Expiration Date</span>
+              <span className="text-iron-400"><T>Expiration Date</T></span>
               <span className="fw-medium">
                 {format(
                   parseISO(announcementDetails?.data?.expires_at),
@@ -135,7 +136,7 @@ function AnnouncementDetails({ handleClose, drawerData }) {
             </div>
             <HorizontalDashedLine dashed={false} color="#ccc" thickness={0.2} />
             <div className="d-flex flex-column gap-1">
-              <span className="text-iron-400">Publish Date</span>
+              <span className="text-iron-400"><T>Publish Date</T></span>
               <span className="fw-medium">
                 {format(
                   parseISO(announcementDetails?.data?.published_at),
@@ -144,9 +145,9 @@ function AnnouncementDetails({ handleClose, drawerData }) {
               </span>
             </div>
             <HorizontalDashedLine dashed={false} color="#ccc" thickness={0.2} />
-            <span className="text-iron-400">System Info</span>
+            <span className="text-iron-400"><T>System Info</T></span>
             <div className="d-flex flex-column gap-1">
-              <span className="text-iron-400">Created At</span>
+              <span className="text-iron-400"><T>Created At</T></span>
               <span className="fw-medium">
                 {format(
                   parseISO(announcementDetails?.data?.created_at),
@@ -156,7 +157,7 @@ function AnnouncementDetails({ handleClose, drawerData }) {
             </div>
             <HorizontalDashedLine dashed={false} color="#ccc" thickness={0.2} />
             <div className="d-flex flex-column gap-1">
-              <span className="text-iron-400">Updated At</span>
+              <span className="text-iron-400"><T>Updated At</T></span>
               <span className="fw-medium">
                 {format(
                   parseISO(announcementDetails?.data?.updated_at),
@@ -172,7 +173,7 @@ function AnnouncementDetails({ handleClose, drawerData }) {
           <HorizontalDashedLine dashed={false} color="#ccc" thickness={0.5} />
           <div className="d-flex flex-row align-items-center justify-content-between p-2">
             <Button onClick={() => handleClose()}>
-              Cancel
+              <T>Cancel</T>
             </Button>
           </div>
         </div>

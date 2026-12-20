@@ -17,6 +17,7 @@ import {
 import FormErrorBanner from "../../components/errors/FormErrorBanner";
 import { useFormError } from "../../hooks/form/useFormError";
 import Button from "../../components/Buttons/Button";
+import T from "../../i18n/T";
 function UpdateResitExam({ handleClose, rowData }) {
   const { id: examId } = rowData;
   const [isValid, setIsValid] = useState({
@@ -56,7 +57,7 @@ function UpdateResitExam({ handleClose, rowData }) {
     <>
       <div className="d-flex flex-row align-items-center">
         <div className="d-flex flex-row align-items-center justify-content-between mb-3 w-100">
-          <span className="m-0">Update Resit Exam</span>
+          <span className="m-0"><T>Update Resit Exam</T></span>
           <span
             className="m-0"
             onClick={() => {
@@ -89,7 +90,7 @@ function UpdateResitExam({ handleClose, rowData }) {
       />
       <div>
         <label htmlFor="weightedMark" className="font-size-sm">
-          Exam Score
+          <T>Exam Score</T>
         </label>
         <NumberInput
           onChange={(value) =>
@@ -114,7 +115,7 @@ function UpdateResitExam({ handleClose, rowData }) {
       </div>
       <div>
         <label htmlFor="schoolYear" className="font-size-sm">
-          School Year
+          <T>School Year</T>
         </label>
         <SchoolYearSelector
           onSelect={(value) =>
@@ -138,7 +139,7 @@ function UpdateResitExam({ handleClose, rowData }) {
           }}
           loading={isPending}
         >
-          Update Exam
+          <T>Update Exam</T>
         </Button>
       </div>
     </>

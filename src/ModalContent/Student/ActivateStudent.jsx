@@ -1,6 +1,7 @@
 import { CircleCheck } from "lucide-react";
 import { useActivateStudent } from "../../hooks/student/useActivateStudent";
 import StudentActionDialog from "./StudentActionDialog";
+import { tr } from "../../i18n/T";
 
 export const ACTIVATE_OUTCOMES = [
   { tone: "keep", text: "They can sign in to the student app again with their existing password." },
@@ -13,9 +14,9 @@ function ActivateStudent({ handleClose, rowData }) {
   return (
     <StudentActionDialog
       students={[rowData]}
-      title="Activate student"
+      title={tr("Activate student")}
       icon={CircleCheck}
-      description="Activating restores access to the student's account."
+      description={tr("Activating restores access to the student's account.")}
       outcomes={ACTIVATE_OUTCOMES}
       confirmLabel="Activate"
       errorTitle="Failed To Activate Student"
