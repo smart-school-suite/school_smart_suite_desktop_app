@@ -188,7 +188,7 @@ export function TimetableResolution({ version, query, apply, onOpenVersion, hand
       {view === "review" && (
         <motion.div key="review" style={viewStyle} {...fade}>
           <div className="drawer-content font-size-sm">
-            <SummaryHeader insight={insight} version={version} isFetching={isFetching} />
+            <SummaryHeader insight={insight} version={version} isFetching={isFetching} problems={problems} />
             {setupProblems.length > 0 && <SetupProblems problems={setupProblems} onNavigate={handleClose} />}
             {problems.length > 0 && (
               <>
@@ -224,7 +224,7 @@ export function TimetableResolution({ version, query, apply, onOpenVersion, hand
                 </div>
               </>
             )}
-            {problems.length === 0 && setupProblems.length === 0 && overallStatus(insight).tone === "success" && (
+            {problems.length === 0 && setupProblems.length === 0 && overallStatus(insight).label === "Ready" && (
               <EmptyState icon={CircleCheckBig} tone="success" title={tr("Nothing to fix")} />
             )}
           </div>
@@ -314,29 +314,40 @@ function Footer({ children }) {
 /* Summary                                                             */
 /* ------------------------------------------------------------------ */
 
-function SummaryHeader({ insight, version, isFetching }) {
+function SummaryHeader({ insight, version, isFetching, problems = [] }) {
   const summary = insight?.summary ?? {};
   const status = overallStatus(insight);
   const blocking = summary.blocking_count ?? 0;
   const warnings = summary.warning_count ?? 0;
+  // The counts are issues (one per request the scheduler could not honour);
+  // the list below groups connected issues into one problem. Say so when the
+  // two differ, so "4 warnings" next to "2" in the day tabs needs no guessing.
+  const listedIssues = problems.reduce((sum, problem) => sum + (problem.issues?.length ?? 0), 0);
+  const grouped = problems.length > 0 && problems.length < listedIssues;
 
   return (
-    <header className="d-flex flex-column gap-1 px-2 pt-2 pb-2">
+    <header className="d-flex flex-column px-2 pt-2 pb-1">
       <span className="font-size-xs text-iron-500 d-flex align-items-center gap-2">
         {insight?.version?.label ?? version?.label ?? "Timetable version"}
         {isFetching && <span className="spinner-border text-iron-400" style={spinner("0.6rem")} aria-label={tr("Refreshing")} />}
       </span>
-      <div className="d-flex align-items-baseline flex-wrap column-gap-2">
+      <div className="d-flex align-items-baseline flex-wrap column-gap-2 mt-1">
         <span className={`fw-semibold ${TONE_TEXT[status.tone]}`} style={{ fontSize: "1rem" }}>
           {status.label}
         </span>
         {(blocking > 0 || warnings > 0) && (
           <span className="font-size-xs text-iron-500 tabular-nums">
             {blocking} blocking · {warnings} {warnings === 1 ? "warning" : "warnings"}
+            {grouped && ` in ${problems.length} ${problems.length === 1 ? "problem" : "problems"}`}
           </span>
         )}
       </div>
-      {summary.message && <p className="m-0 font-size-xs text-iron-600">{summary.message}</p>}
+      {summary.message && (
+        <p className="m-0 mt-1 font-size-xs text-iron-600" style={{ maxWidth: "36rem" }}>
+          {summary.message}
+          {grouped && " Connected requests are grouped into one problem."}
+        </p>
+      )}
     </header>
   );
 }
@@ -387,8 +398,8 @@ function Toolbar({ days, dayFilter, onDayFilter, canRecommend, onRecommend }) {
   const tabs = [{ day: "all", day_label: "All", count: total }, ...days.map((d) => ({ ...d, count: d.problems?.length ?? 0 }))];
 
   return (
-    <div className="sticky-top bg-white d-flex flex-wrap align-items-center justify-content-between gap-2 px-2 py-2">
-      <div className="d-flex gap-1 bg-iron-100 rounded-3 p-1 over-flow-x-auto" role="tablist" aria-label={tr("Filter by day")}>
+    <div className="sticky-top bg-white d-flex flex-wrap align-items-center justify-content-between gap-2 px-2 pt-2 pb-2">
+      <div className="d-flex gap-1 bg-iron-100 rounded-3 p-1 over-flow-x-auto" role="tablist" aria-label={tr("Filter problems by day")}>
         {tabs.map((tab) => {
           const active = dayFilter === tab.day;
           return (
@@ -398,7 +409,9 @@ function Toolbar({ days, dayFilter, onDayFilter, canRecommend, onRecommend }) {
               role="tab"
               aria-selected={active}
               onClick={() => onDayFilter(tab.day)}
-              className={`position-relative border-none bg-none rounded-2 px-2 font-size-xs text-nowrap ${active ? "fw-medium" : "text-iron-600"}`}
+              title={`${tab.count} ${tab.count === 1 ? "problem" : "problems"}`}
+              className={`position-relative border-none bg-none rounded-2 font-size-sm text-nowrap ${active ? "fw-medium" : "text-iron-500"}`}
+              style={{ height: "2rem", paddingInline: "0.75rem" }}
             >
               {active && (
                 <motion.span
@@ -408,7 +421,8 @@ function Toolbar({ days, dayFilter, onDayFilter, canRecommend, onRecommend }) {
                 />
               )}
               <span className="position-relative">
-                {tab.day_label} <span className="text-iron-400 tabular-nums">{tab.count}</span>
+                {tab.day_label}{" "}
+                <span className={`font-size-xs tabular-nums ${active ? "text-iron-500" : "text-iron-400"}`}>{tab.count}</span>
               </span>
             </button>
           );
@@ -483,6 +497,9 @@ function ProblemRow({ problem, first, allProblems, selection, open, onToggle, on
               {chosen.decision}
               {chosen.consequence && chosen.consequence !== chosen.decision ? ` · ${chosen.consequence}` : ""}
             </span>
+          ) : conflict?.clash ? (
+            // Open, the body names the requests and their slot; don't say it twice.
+            !open && <Meta items={[conflict.subject, conflict.slot]} />
           ) : (
             <Meta items={connected ? sharedFacts(issues) : issueFacts(issues[0] ?? {})} />
           )}
@@ -499,7 +516,7 @@ function ProblemRow({ problem, first, allProblems, selection, open, onToggle, on
           <motion.div key="body" id={bodyId} {...collapse} className="overflow-hidden">
             <div className="d-flex flex-column pt-1 pb-3" style={INDENT}>
               {connected ? (
-                <ConnectedDetails issues={issues} conflict={conflict} />
+                <ConnectedDetails issues={issues} conflict={conflict} dayLabel={problem.day_label} />
               ) : (
                 <IssueDetails issue={issues[0] ?? {}} />
               )}
@@ -540,42 +557,47 @@ function IssueDetails({ issue }) {
 
 /**
  * Connected issues as one explanation and a compact row per request. When the
- * requests clash in time, that sentence says it all, so the per-issue
- * diagnostics move behind "Show details"; otherwise each row keeps its reasons.
+ * requests share one slot it heads the rows once ("Tuesday · 13:00–14:00"), so
+ * they read as occupying the same time; the scheduler's own diagnostics move
+ * behind a disclosure. Otherwise each row keeps its time and reasons.
  */
-function ConnectedDetails({ issues, conflict }) {
+function ConnectedDetails({ issues, conflict, dayLabel }) {
   const [showDetails, setShowDetails] = useState(false);
   const shared = new Set(sharedFacts(issues));
   const hasReasons = issues.some((issue) => issue.reasons?.length);
+  const slot = conflict.clash ? [dayLabel, conflict.slot].filter(Boolean).join(" · ") : null;
 
   return (
     <div className="d-flex flex-column gap-2">
-      <span className="text-iron-600">{conflict.sentence}</span>
-      <ul className="list-unstyled m-0 p-0 d-flex flex-column gap-2">
-        {issues.map((issue) => {
-          const kind = kindOfIssue(issue);
-          const Icon = kind?.icon ?? CircleAlert;
-          return (
-            <li key={issue.id} className="d-flex align-items-start gap-2">
-              <Lead className="text-iron-500"><Icon size={14} /></Lead>
-              <div className="d-flex flex-column" style={{ minWidth: 0 }}>
-                <span className="fw-medium">{kind?.label ?? issue.title}</span>
-                <Meta
-                  items={[
-                    issue.time,
-                    ...(issue.affected ?? []).map((item) => item.name).filter((name) => !shared.has(name)),
-                    !issue.can_be_changed && <LockedNote />,
-                  ]}
-                />
-                {!conflict.clash &&
-                  issue.reasons?.map((reason) => (
-                    <span key={reason} className="text-iron-600">{reason}</span>
-                  ))}
-              </div>
-            </li>
-          );
-        })}
-      </ul>
+      <span className="text-iron-600" style={{ maxWidth: "36rem" }}>{conflict.sentence}</span>
+      <div className="d-flex flex-column gap-1">
+        {slot && <Label>{slot}</Label>}
+        <ul className="list-unstyled m-0 p-0 d-flex flex-column gap-1">
+          {issues.map((issue) => {
+            const kind = kindOfIssue(issue);
+            const Icon = kind?.icon ?? CircleAlert;
+            return (
+              <li key={issue.id} className="d-flex align-items-start gap-2">
+                <Lead className="text-iron-500"><Icon size={14} /></Lead>
+                <div className="d-flex flex-column" style={{ minWidth: 0 }}>
+                  <span className="fw-medium">{kind?.label ?? issue.title}</span>
+                  <Meta
+                    items={[
+                      !conflict.slot && issue.time,
+                      ...(issue.affected ?? []).map((item) => item.name).filter((name) => !shared.has(name) || conflict.clash),
+                      !issue.can_be_changed && <LockedNote />,
+                    ]}
+                  />
+                  {!conflict.clash &&
+                    issue.reasons?.map((reason) => (
+                      <span key={reason} className="text-iron-600">{reason}</span>
+                    ))}
+                </div>
+              </li>
+            );
+          })}
+        </ul>
+      </div>
       {conflict.clash && hasReasons && (
         <div className="d-flex flex-column gap-1">
           <button
@@ -584,16 +606,21 @@ function ConnectedDetails({ issues, conflict }) {
             onClick={() => setShowDetails((value) => !value)}
             aria-expanded={showDetails}
           >
-            {showDetails ? tr("Hide details") : tr("Show details")}
+            {showDetails ? tr("Hide scheduler diagnostics") : tr("View scheduler diagnostics")}
             <motion.span animate={{ rotate: showDetails ? 180 : 0 }} transition={{ duration: 0.18 }} className="d-inline-flex">
               <ChevronDown size={12} aria-hidden="true" />
             </motion.span>
           </button>
           <AnimatePresence initial={false}>
             {showDetails && (
-              <motion.ul key="details" {...collapse} className="overflow-hidden list-unstyled m-0 p-0 d-flex flex-column gap-1 font-size-xs text-iron-600">
-                {issues.flatMap((issue) => [issue.title, ...(issue.reasons ?? [])]).filter(Boolean).map((line, index) => (
-                  <li key={`${index}-${line}`}>{line}</li>
+              <motion.ul key="details" {...collapse} className="overflow-hidden list-unstyled m-0 p-0 d-flex flex-column gap-2 font-size-xs text-iron-600">
+                {issues.map((issue) => (
+                  <li key={issue.id} className="d-flex flex-column">
+                    {issue.title && <span className="fw-medium">{friendly(issue.title)}</span>}
+                    {issue.reasons?.map((reason) => (
+                      <span key={reason}>{reason}</span>
+                    ))}
+                  </li>
                 ))}
               </motion.ul>
             )}
@@ -912,7 +939,9 @@ function ConfirmView({ version, problems, selection, apply, onBack, onApply }) {
                   <Meta
                     items={[
                       problem.day_label,
-                      (problem.issues?.length ?? 0) > 1 ? describeConnected(problem).heading : problem.title,
+                      (problem.issues?.length ?? 0) > 1
+                        ? describeConnected(problem).subject ?? describeConnected(problem).heading
+                        : problem.title,
                     ]}
                   />
                 </div>
