@@ -12,6 +12,8 @@ const resitEvaluationSlice = createScoreEntrySlice({
     course_title: resit?.course_title ?? null,
     course_code: resit?.course_code ?? null,
     course_credit: resit?.course_credit ?? resit?.credit ?? null,
+    // The semester the course was failed in, shown for End of Year Resits.
+    semesterLabel: resit?.semester_label ?? null,
   }),
 });
 

@@ -11,6 +11,17 @@ import {
 } from "../../Slices/resit/resitEvaluationSlice";
 import { tr } from "../../i18n/T";
 
+/**
+ * An End of Year Resit holds courses failed in every semester: each course
+ * is labelled with its semester. A semester resit's courses share one, so
+ * they get no label.
+ */
+const withSemesterLabels = (data) =>
+  (Array.isArray(data?.courses) ? data.courses : []).map((course) => ({
+    ...course,
+    semester_label: data?.is_end_of_year ? course?.semester ?? null : null,
+  }));
+
 function AddResitScores({ handleClose, rowData }) {
   const dispatch = useDispatch();
   const state = useSelector((store) => store.resitEvaluation);
@@ -27,7 +38,7 @@ function AddResitScores({ handleClose, rowData }) {
     initialise: (data) =>
       dispatch(
         setInitialData({
-          courses: data.courses,
+          courses: withSemesterLabels(data),
           gradeScale: data.grade_scale,
           maxGpa: data.max_gpa,
           // the helper sends the resit exam as resit_exam

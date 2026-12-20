@@ -2607,6 +2607,16 @@ const frForms = {
   "Failed To Update Specialty": "Échec de la mise à jour de la spécialité",
   "Failed To Update Student": "Échec de la mise à jour de l'étudiant",
   "Failed To Update Teacher": "Échec de la mise à jour de l'enseignant",
+  "When Resits Are Written": "Période des rattrapages",
+  "Resit Timing by Academic Level": "Période des rattrapages par niveau",
+  "End of each semester": "Fin de chaque semestre",
+  "End of the year": "Fin d'année",
+  "By level": "Par niveau",
+  "Choose when students write the resits of the courses they failed. Resit exams already created stay as they are.": "Choisissez quand les étudiants composent les rattrapages des cours échoués. Les examens de rattrapage déjà créés restent inchangés.",
+  "A First Semester Resit and a Second Semester Resit, each created once that semester's exam has been evaluated.": "Un rattrapage du premier semestre et un rattrapage du second semestre, chacun créé une fois l'examen de ce semestre évalué.",
+  "One End of Year Resit for every course failed in the first and second semester, created once the second semester exam has been evaluated.": "Un seul rattrapage de fin d'année pour tous les cours échoués au premier et au second semestre, créé une fois l'examen du second semestre évalué.",
+  "Each level follows the timing chosen for it in Resit Timing by Academic Level. Levels not set there resit at the end of each semester.": "Chaque niveau suit la période choisie dans Période des rattrapages par niveau. Les niveaux non définis composent à la fin de chaque semestre.",
+  "End of the year: one End of Year Resit for the courses failed in both semesters, created once the second semester exam has been evaluated.": "Fin d'année : un seul rattrapage de fin d'année pour les cours échoués aux deux semestres, créé une fois l'examen du second semestre évalué.",
 };
 
 export default frForms;

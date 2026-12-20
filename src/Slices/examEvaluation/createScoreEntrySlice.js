@@ -51,6 +51,8 @@ const mapStoredScore = (score) => ({
   resitResult: score?.resit_result || "N/A",
   performance: score?.performance || "N/A",
   grade: score?.grade || "N/A",
+  // The semester a course was failed in, shown for End of Year Resits.
+  semesterLabel: score?.semester_label ?? null,
 });
 
 const withKey = (course) => course && course.key !== undefined && course.key !== null;
