@@ -187,7 +187,7 @@ export function TimetableResolution({ version, query, apply, onOpenVersion, hand
     <AnimatePresence mode="wait" initial={false}>
       {view === "review" && (
         <motion.div key="review" style={viewStyle} {...fade}>
-          <div className="drawer-content font-size-sm">
+          <div className="drawer-content position-relative font-size-sm">
             <SummaryHeader insight={insight} version={version} isFetching={isFetching} problems={problems} />
             {setupProblems.length > 0 && <SetupProblems problems={setupProblems} onNavigate={handleClose} />}
             {problems.length > 0 && (
@@ -899,7 +899,7 @@ function ConfirmView({ version, problems, selection, apply, onBack, onApply }) {
 
   return (
     <>
-      <div className="drawer-content font-size-sm">
+      <div className="drawer-content position-relative font-size-sm">
         <header className="d-flex flex-column gap-1 px-2 pt-2 pb-3">
           <span className="fw-semibold" style={{ fontSize: "1rem" }}><T>Review changes</T></span>
           <Meta
@@ -981,7 +981,7 @@ function ResultView({ result, onClose, onOpenVersion }) {
 
   return (
     <>
-      <div className="drawer-content font-size-sm">
+      <div className="drawer-content position-relative font-size-sm">
         <header className="d-flex flex-column gap-1 px-2 pt-2 pb-3">
           <span className="d-flex align-items-center gap-2">
             <motion.span
