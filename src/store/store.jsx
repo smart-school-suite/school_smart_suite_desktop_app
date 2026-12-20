@@ -111,7 +111,7 @@ const authPersistConfig = {
 const themePersistConfig = {
   key: "theme",
   storage,
-  whitelist: ["darkMode"],
+  whitelist: ["darkMode", "mode", "syncWithTime", "schedule", "notifyOnAutoSwitch"],
 };
 
 const teacherPersistConfig = {
