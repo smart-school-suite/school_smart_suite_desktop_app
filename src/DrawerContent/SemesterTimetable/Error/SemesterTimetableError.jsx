@@ -6,6 +6,7 @@ import {
   Check,
   ChevronDown,
   CircleAlert,
+  Clock,
   CircleCheckBig,
   ExternalLink,
   Lock,
@@ -37,7 +38,16 @@ import {
   toApplyPayload,
 } from "./resolutionModel";
 
-import { describeConnected, fixesText, friendly, groupOptions, kindOfIssue, matchesQuery, wordOption } from "./solutionWording";
+import {
+  describeConnected,
+  fixesText,
+  formatSpan,
+  friendly,
+  groupOptions,
+  kindOfIssue,
+  matchesQuery,
+  wordOption,
+} from "./solutionWording";
 
 import Button from "../../../components/Buttons/Button";
 import SearchInput from "../../../components/FormComponents/InputComponents/SearchInput";
@@ -294,11 +304,11 @@ export function TimetableResolution({ version, query, apply, onOpenVersion, hand
 /* ------------------------------------------------------------------ */
 
 /** Short facts on one line, separated by middots. Falsy items are skipped. */
-function Meta({ items, className = "" }) {
+function Meta({ items, className = "", style }) {
   const shown = items.filter(Boolean);
   if (!shown.length) return null;
   return (
-    <span className={`d-block font-size-xs text-iron-500 ${className}`}>
+    <span className={`d-block font-size-xs text-iron-500 ${className}`} style={style}>
       {shown.map((item, index) => (
         <Fragment key={index}>
           {index > 0 && <span aria-hidden="true"> · </span>}
@@ -599,7 +609,7 @@ function ProblemRow({ problem, first, allProblems, selection, open, onToggle, on
     [selection, allProblems, problem.id],
   );
   const conflict = useMemo(() => (connected ? describeConnected(problem) : null), [connected, problem]);
-  const chosen = selected ? wordOption(selected) : null;
+  const chosen = selected ? wordOption(selected, conflict?.cause) : null;
   const StatusIcon = selected ? CircleCheckBig : blocking ? TriangleAlert : CircleAlert;
   const statusClass = selected ? "text-fern-600" : blocking ? "text-red-700" : "text-old-lace-600";
   const bodyId = `tr-problem-${problem.id}`;
@@ -625,6 +635,8 @@ function ProblemRow({ problem, first, allProblems, selection, open, onToggle, on
           ) : conflict?.clash ? (
             // Open, the body names the requests and their slot; don't say it twice.
             !open && <Meta items={[conflict.subject, conflict.slot]} />
+          ) : conflict?.cause?.kind === "school_hours" ? (
+            !open && <Meta items={[conflict.cause.constraint]} />
           ) : (
             <Meta items={connected ? sharedFacts(issues) : issueFacts(issues[0] ?? {})} />
           )}
@@ -640,14 +652,16 @@ function ProblemRow({ problem, first, allProblems, selection, open, onToggle, on
         {open && (
           <motion.div key="body" id={bodyId} {...collapse} className="overflow-hidden">
             <div className="d-flex flex-column pt-1 pb-3" style={INDENT}>
-              {connected ? (
+              {conflict?.cause ? (
+                <SharedCauseDetails cause={conflict.cause} issues={issues} />
+              ) : connected ? (
                 <ConnectedDetails issues={issues} conflict={conflict} dayLabel={problem.day_label} />
               ) : (
                 <IssueDetails issue={issues[0] ?? {}} />
               )}
               <SolutionList
                 problem={problem}
-                connected={connected}
+                cause={conflict?.cause}
                 selected={selected}
                 claimed={claimed}
                 onSelect={onSelect}
@@ -687,7 +701,6 @@ function IssueDetails({ issue }) {
  * behind a disclosure. Otherwise each row keeps its time and reasons.
  */
 function ConnectedDetails({ issues, conflict, dayLabel }) {
-  const [showDetails, setShowDetails] = useState(false);
   const shared = new Set(sharedFacts(issues));
   const hasReasons = issues.some((issue) => issue.reasons?.length);
   const slot = conflict.clash ? [dayLabel, conflict.slot].filter(Boolean).join(" · ") : null;
@@ -723,35 +736,100 @@ function ConnectedDetails({ issues, conflict, dayLabel }) {
           })}
         </ul>
       </div>
-      {conflict.clash && hasReasons && (
-        <div className="d-flex flex-column gap-1">
-          <button
-            type="button"
-            className="align-self-start d-inline-flex align-items-center gap-1 border-none bg-none p-0 font-size-xs text-iron-500"
-            onClick={() => setShowDetails((value) => !value)}
-            aria-expanded={showDetails}
-          >
-            {showDetails ? tr("Hide scheduler diagnostics") : tr("View scheduler diagnostics")}
-            <motion.span animate={{ rotate: showDetails ? 180 : 0 }} transition={{ duration: 0.18 }} className="d-inline-flex">
-              <ChevronDown size={12} aria-hidden="true" />
-            </motion.span>
-          </button>
-          <AnimatePresence initial={false}>
-            {showDetails && (
-              <motion.ul key="details" {...collapse} className="overflow-hidden list-unstyled m-0 p-0 d-flex flex-column gap-2 font-size-xs text-iron-600">
-                {issues.map((issue) => (
-                  <li key={issue.id} className="d-flex flex-column">
-                    {issue.title && <span className="fw-medium">{friendly(issue.title)}</span>}
-                    {issue.reasons?.map((reason) => (
-                      <span key={reason}>{reason}</span>
-                    ))}
-                  </li>
+      {conflict.clash && hasReasons && <Diagnostics issues={issues} />}
+    </div>
+  );
+}
+
+/** The scheduler's own diagnostics for each issue, behind a quiet disclosure. */
+function Diagnostics({ issues }) {
+  const [showDetails, setShowDetails] = useState(false);
+  return (
+    <div className="d-flex flex-column gap-1">
+      <button
+        type="button"
+        className="align-self-start d-inline-flex align-items-center gap-1 border-none bg-none p-0 font-size-xs text-iron-500"
+        onClick={() => setShowDetails((value) => !value)}
+        aria-expanded={showDetails}
+      >
+        {showDetails ? tr("Hide scheduler diagnostics") : tr("View scheduler diagnostics")}
+        <motion.span animate={{ rotate: showDetails ? 180 : 0 }} transition={{ duration: 0.18 }} className="d-inline-flex">
+          <ChevronDown size={12} aria-hidden="true" />
+        </motion.span>
+      </button>
+      <AnimatePresence initial={false}>
+        {showDetails && (
+          <motion.ul key="details" {...collapse} className="overflow-hidden list-unstyled m-0 p-0 d-flex flex-column gap-2 font-size-xs text-iron-600">
+            {issues.map((issue) => (
+              <li key={issue.id} className="d-flex flex-column">
+                {issue.title && <span className="fw-medium">{friendly(issue.title)}</span>}
+                {issue.reasons?.map((reason) => (
+                  <span key={reason}>{reason}</span>
                 ))}
-              </motion.ul>
-            )}
-          </AnimatePresence>
-        </div>
-      )}
+              </li>
+            ))}
+          </motion.ul>
+        )}
+      </AnimatePresence>
+    </div>
+  );
+}
+
+// Affected sessions share one grid, so their labels, times and positions line up.
+const SESSION_GRID = { display: "grid", gridTemplateColumns: "auto auto auto minmax(0, 1fr)", columnGap: "0.5rem", rowGap: "0.5rem" };
+const SESSION_ROW = { display: "grid", gridColumn: "1 / -1", gridTemplateColumns: "subgrid", alignItems: "baseline" };
+const AFFECTED_ORDER = { course: 0, teacher: 1, hall: 2 };
+
+/**
+ * Connected issues held up by one constraint: the cause in a sentence, the
+ * constraint as configured, then one aligned row per affected session saying
+ * where it falls against it. The shared reason is stated once, not per row.
+ */
+function SharedCauseDetails({ cause, issues }) {
+  const hours = cause.kind === "school_hours";
+  return (
+    <div className="d-flex flex-column gap-3">
+      <span className="text-iron-600" style={{ maxWidth: "36rem" }}>{cause.sentence}</span>
+
+      <div className="d-flex flex-column gap-1">
+        <Label><T>Shared constraint</T></Label>
+        <span className="d-flex align-items-start gap-2">
+          <Lead className="text-iron-500"><Clock size={14} /></Lead>
+          {hours ? (
+            <span>
+              {cause.constraintLabel}: <span className="fw-medium tabular-nums">{formatSpan(cause.window)}</span>
+            </span>
+          ) : (
+            <span>{cause.constraint}</span>
+          )}
+        </span>
+      </div>
+
+      <div className="d-flex flex-column gap-1">
+        <Label>{hours ? tr("Affected sessions") : tr("Affected requests")}</Label>
+        <ul className="list-unstyled m-0 p-0" style={SESSION_GRID}>
+          {cause.sessions.map(({ issue, kind, time, position }) => {
+            const Icon = kind?.icon ?? CircleAlert;
+            const who = [...(issue.affected ?? [])]
+              .sort((a, b) => (AFFECTED_ORDER[a.type] ?? 3) - (AFFECTED_ORDER[b.type] ?? 3))
+              .map((item) => item.name);
+            return (
+              <li key={issue.id} style={SESSION_ROW}>
+                <Lead className="text-iron-500"><Icon size={14} /></Lead>
+                <span className="fw-medium text-nowrap">{kind?.label ?? friendly(issue.title)}</span>
+                <span className="tabular-nums text-nowrap">{time}</span>
+                <span className="text-iron-600">{position}</span>
+                <Meta
+                  style={{ gridColumn: "2 / -1" }}
+                  items={[...who, issue.can_be_changed === false && <LockedNote />]}
+                />
+              </li>
+            );
+          })}
+        </ul>
+      </div>
+
+      {issues.some((issue) => issue.reasons?.length) && <Diagnostics issues={issues} />}
     </div>
   );
 }
@@ -768,9 +846,9 @@ const OPTION_PAD = { paddingTop: "0.75rem", paddingBottom: "0.75rem" };
  * a decision ("Keep free period") are grouped under it, each then led by what
  * it changes, so variants differ at a glance.
  */
-function SolutionList({ problem, connected, selected, claimed, onSelect }) {
+function SolutionList({ problem, cause, selected, claimed, onSelect }) {
   const options = problem.options ?? [];
-  const { grouped, groups } = useMemo(() => groupOptions(options), [options]);
+  const { grouped, byConsequence, groups } = useMemo(() => groupOptions(options, cause), [options, cause]);
 
   return (
     <section className="d-flex flex-column gap-2 border-top mt-3 pt-3" aria-label={`Solutions for ${problem.title}`}>
@@ -795,8 +873,8 @@ function SolutionList({ problem, connected, selected, claimed, onSelect }) {
               {grouped && group.entries.length > 1 && (
                 <span className="font-size-xs fw-medium text-iron-500 px-2">{group.decision}</span>
               )}
-              {group.entries.map(({ option, decision, consequence }, index) => {
-                const variant = grouped && group.entries.length > 1;
+              {group.entries.map(({ option, decision, consequence, steps }, index) => {
+                const variant = byConsequence || (grouped && group.entries.length > 1);
                 const previous = group.entries[index - 1]?.option;
                 return (
                   <Fragment key={option.id}>
@@ -811,7 +889,7 @@ function SolutionList({ problem, connected, selected, claimed, onSelect }) {
                       option={option}
                       title={variant ? consequence || decision : decision}
                       detail={variant ? null : consequence}
-                      connected={connected}
+                      steps={steps}
                       selected={selected?.id === option.id}
                       conflict={selected?.id !== option.id && overlapsClaimed(option, claimed)}
                       onSelect={() => onSelect(option)}
@@ -827,11 +905,11 @@ function SolutionList({ problem, connected, selected, claimed, onSelect }) {
   );
 }
 
-function OptionRow({ option, title, detail, selected, conflict, onSelect }) {
+function OptionRow({ option, title, detail, steps: worded, selected, conflict, onSelect }) {
   const [showSteps, setShowSteps] = useState(false);
   const applicable = canApplyOption(option);
   const disabled = !applicable || conflict;
-  const steps = option.steps ?? [];
+  const steps = worded ?? option.steps ?? [];
   const fixes = fixesText(option.fixes);
 
   const onKeyDown = (event) => {
@@ -870,8 +948,11 @@ function OptionRow({ option, title, detail, selected, conflict, onSelect }) {
           <div className={disabled ? "opacity-50" : ""}>
             <div className="d-flex align-items-baseline flex-wrap column-gap-2">
               <span className={`fw-medium ${selected ? "color-primary" : ""}`}>{title}</span>
+              {/* A quiet outline, so it informs without competing with the title or the selection. */}
               {option.recommended && applicable && (
-                <span className="font-size-xs color-primary text-nowrap"><T>Recommended</T></span>
+                <span className="font-size-xs text-iron-600 text-nowrap border rounded-pill" style={{ paddingInline: "0.375rem" }}>
+                  <T>Recommended</T>
+                </span>
               )}
             </div>
             {detail && detail !== title && <span className="d-block text-iron-600">{detail}</span>}
@@ -881,11 +962,13 @@ function OptionRow({ option, title, detail, selected, conflict, onSelect }) {
                 fixes && <span className={option.fixes?.all ? "text-fern-700" : "text-old-lace-700"}>{fixes}</span>,
                 option.effort?.label,
                 option.checked === true && (
-                  <span className="text-fern-700" title={tr("Re-checked against the timetable rules")}>
-                    <ShieldCheck size={11} style={{ verticalAlign: "-1px" }} aria-hidden="true" /> <T>Verified</T>
+                  <span className="text-fern-700" title={tr("Passed the scheduler's validation when re-run with this change")}>
+                    <ShieldCheck size={11} style={{ verticalAlign: "-1px" }} aria-hidden="true" /> <T>Validated</T>
                   </span>
                 ),
-                option.checked === false && <span title={tr("Could not be fully re-checked in advance")}><T>Not verified</T></span>,
+                option.checked === false && (
+                  <span title={tr("The scheduler could not validate this change in advance")}><T>Not validated</T></span>
+                ),
               ]}
             />
           </div>
@@ -942,7 +1025,7 @@ function StepList({ steps, omit = [] }) {
       {steps.map((step) => (
         <li key={step.id ?? step.number} className="d-flex flex-column">
           {/* A single step that only repeats the solution's own wording shows just its values. */}
-          {!(steps.length === 1 && (omit.includes(step.text) || omit.includes(friendly(step.text)))) && (
+          {step.text && !(steps.length === 1 && (omit.includes(step.text) || omit.includes(friendly(step.text)))) && (
             <span>
               {steps.length > 1 && <span className="text-iron-500 tabular-nums me-1">{step.number}.</span>}
               {friendly(step.text)}
@@ -1055,27 +1138,24 @@ function ConfirmView({ version, problems, selection, apply, onBack, onApply }) {
         </AnimatePresence>
 
         <div className="d-flex flex-column px-2 pb-3">
-          {chosen.map(({ problem, option }, index) => (
+          {chosen.map(({ problem, option }, index) => {
+            const conflict = (problem.issues?.length ?? 0) > 1 ? describeConnected(problem) : null;
+            const worded = wordOption(option, conflict?.cause);
+            return (
             <div key={problem.id} className={`d-flex flex-column gap-2 py-2 ${index ? "border-top" : ""}`}>
               <div className="d-flex align-items-start gap-2">
                 <Lead><Check size={16} className="text-fern-600" /></Lead>
                 <div className="d-flex flex-column" style={{ minWidth: 0 }}>
-                  <span className="fw-medium">{wordOption(option).decision}</span>
-                  <Meta
-                    items={[
-                      problem.day_label,
-                      (problem.issues?.length ?? 0) > 1
-                        ? describeConnected(problem).subject ?? describeConnected(problem).heading
-                        : problem.title,
-                    ]}
-                  />
+                  <span className="fw-medium">{worded.decision}</span>
+                  <Meta items={[problem.day_label, conflict ? conflict.subject ?? conflict.heading : problem.title]} />
                 </div>
               </div>
               <div style={INDENT}>
-                <StepList steps={option.steps ?? []} omit={[option.title, option.summary]} />
+                <StepList steps={worded.steps ?? option.steps ?? []} omit={[option.title, option.summary]} />
               </div>
             </div>
-          ))}
+            );
+          })}
         </div>
       </div>
       <Footer>
