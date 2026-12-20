@@ -53,6 +53,10 @@ const viewStyle = { display: "flex", flexDirection: "column", flex: 1, minHeight
 const spinner = (size) => ({ width: size, height: size, flexShrink: 0 });
 // Expanded content lines up with the row title (icon 16px + gap 0.5rem).
 const INDENT = { paddingLeft: "1.5rem" };
+// Selectable rows start 0.5rem left of the text column, so their radio sits on
+// it and only the hover and selected fill reaches into the gutter. Left only:
+// overflowing on the right would let focus scroll the clipped body sideways.
+const BLEED = { marginLeft: "-0.5rem" };
 
 // Text colours that have dark-theme versions in global.css.
 const TONE_TEXT = {
@@ -196,7 +200,9 @@ export function TimetableResolution({ version, query, apply, onOpenVersion, hand
                   {visibleDays.map((day) => (
                     <section key={day.day} aria-label={day.day_label}>
                       {dayFilter === "all" && (
-                        <h3 className="m-0 pb-1 font-size-xs fw-medium text-iron-500">{day.day_label}</h3>
+                        <h3 className="m-0 pb-1 font-size-xs fw-semibold text-uppercase text-iron-500" style={{ letterSpacing: "0.04em" }}>
+                          {day.day_label}
+                        </h3>
                       )}
                       {day.problems.map((problem, index) => (
                         <ProblemRow
@@ -274,6 +280,27 @@ function Meta({ items, className = "" }) {
   );
 }
 
+/**
+ * Holds an icon or control at the height of one line of the text beside it,
+ * so it centres on that first line whatever the font size.
+ */
+function Lead({ children, className = "" }) {
+  return (
+    <span
+      className={`d-inline-flex align-items-center justify-content-center flex-shrink-0 ${className}`}
+      style={{ height: "1.5em" }}
+      aria-hidden="true"
+    >
+      {children}
+    </span>
+  );
+}
+
+/** The small grey heading every block in the drawer uses. */
+function Label({ children }) {
+  return <span className="font-size-xs fw-medium text-iron-500">{children}</span>;
+}
+
 function Footer({ children }) {
   return (
     <div className="drawer-footer font-size-sm border-top p-2 justify-content-between">{children}</div>
@@ -319,12 +346,10 @@ export function SetupProblems({ problems, onNavigate }) {
   const navigate = useNavigate();
   return (
     <div className="d-flex flex-column px-2 pb-2">
-      <span className="font-size-xs fw-medium text-iron-500 pb-1">
-        Fix in your school setup first ({problems.length})
-      </span>
+      <Label>Fix in your school setup first · {problems.length}</Label>
       {problems.map((problem, index) => (
         <div key={problem.id} className={`d-flex align-items-start gap-2 py-2 ${index ? "border-top" : ""}`}>
-          <Wrench size={16} className="text-red-700 flex-shrink-0" aria-hidden="true" />
+          <Lead><Wrench size={16} className="text-red-700" /></Lead>
           <div className="d-flex flex-column flex-grow-1" style={{ minWidth: 0 }}>
             <span className="fw-medium">{problem.title}</span>
             {problem.reasons?.map((reason) => (
@@ -405,11 +430,14 @@ function Toolbar({ days, dayFilter, onDayFilter, canRecommend, onRecommend }) {
 /* Problem rows                                                        */
 /* ------------------------------------------------------------------ */
 
-// Who and when, leaving out names the title already says.
-const issueFacts = (issue) => [
-  ...(issue.affected ?? []).map((item) => item.name).filter((name) => !issue.title?.includes(name)),
-  issue.time && !issue.title?.includes(issue.time) ? issue.time : null,
-];
+// Who and when, leaving out what the title (and, where they are shown, the
+// reasons) already say.
+const issueFacts = (issue, { withReasons = false } = {}) => {
+  const said = [issue.title, ...(withReasons ? issue.reasons ?? [] : [])].filter(Boolean).join(" ");
+  return [...(issue.affected ?? []).map((item) => item.name), issue.time].filter(
+    (fact) => fact && !said.includes(fact),
+  );
+};
 
 function ProblemRow({ problem, first, allProblems, selection, open, onToggle, onSelect }) {
   const blocking = problemSeverity(problem) === "blocking";
@@ -433,46 +461,44 @@ function ProblemRow({ problem, first, allProblems, selection, open, onToggle, on
         aria-expanded={open}
         aria-controls={bodyId}
       >
-        <StatusIcon size={16} className={`flex-shrink-0 mt-1 ${statusClass}`} aria-hidden="true" />
+        <Lead><StatusIcon size={16} className={statusClass} /></Lead>
         <span className="visually-hidden">{selected ? "Solution selected." : blocking ? "Blocking." : "Warning."}</span>
         <span className="d-flex flex-column flex-grow-1" style={{ minWidth: 0 }}>
           <span className="fw-medium">{problem.title}</span>
           {selected ? (
             <span className="font-size-xs text-fern-700 text-truncate">{selected.title}</span>
           ) : (
-            <Meta items={connected ? [`${issues.length} connected issues`] : issueFacts(issues[0] ?? {})} />
+            // A connected problem's title already says how many issues it holds.
+            !connected && <Meta items={issueFacts(issues[0] ?? {})} />
           )}
         </span>
-        <motion.span
-          animate={{ rotate: open ? 180 : 0 }}
-          transition={{ duration: 0.2, ease: EASE }}
-          className="d-inline-flex text-iron-400 flex-shrink-0 mt-1"
-          aria-hidden="true"
-        >
-          <ChevronDown size={15} />
-        </motion.span>
+        <Lead className="text-iron-400">
+          <motion.span animate={{ rotate: open ? 180 : 0 }} transition={{ duration: 0.2, ease: EASE }} className="d-inline-flex">
+            <ChevronDown size={15} />
+          </motion.span>
+        </Lead>
       </button>
 
       <AnimatePresence initial={false}>
         {open && (
           <motion.div key="body" id={bodyId} {...collapse} className="overflow-hidden">
-            <div className="d-flex flex-column gap-3 pb-3" style={INDENT}>
+            <div className="d-flex flex-column gap-3 pt-2 pb-3" style={INDENT}>
               <ProblemDetails issues={issues} connected={connected} />
 
-              <div className="d-flex flex-column gap-1">
-                <span className="font-size-xs fw-medium text-iron-500">
+              <div className="d-flex flex-column gap-2">
+                <Label>
                   {problem.options.length === 0
                     ? "No solution"
                     : problem.options.length === 1
                       ? "Solution"
                       : `Choose a solution · ${problem.options.length}`}
-                </span>
+                </Label>
                 {problem.options.length === 0 ? (
                   <span className="font-size-xs text-iron-600">
                     No automatic solution was found. Adjust the related constraints manually, then generate again.
                   </span>
                 ) : (
-                  <div className="d-flex flex-column gap-1" role="radiogroup" aria-label={`Solutions for ${problem.title}`}>
+                  <div className="d-flex flex-column gap-1" style={BLEED} role="radiogroup" aria-label={`Solutions for ${problem.title}`}>
                     {problem.options.map((option) => (
                       <OptionRow
                         key={option.id}
@@ -498,21 +524,24 @@ function ProblemRow({ problem, first, allProblems, selection, open, onToggle, on
 function ProblemDetails({ issues, connected }) {
   return (
     <div className="d-flex flex-column gap-2">
-      {connected && (
-        <span className="font-size-xs text-iron-600">These affect each other, so they are fixed together.</span>
-      )}
+      <Label>{connected ? `${issues.length} issues · they affect each other, so they are fixed together` : "Problem"}</Label>
       {issues.map((issue) => (
         <div key={issue.id} className="d-flex flex-column">
           {connected && <span className="fw-medium">{issue.title}</span>}
-          {connected && <Meta items={issueFacts(issue)} />}
           {issue.reasons?.map((reason) => (
             <span key={reason} className="text-iron-600">{reason}</span>
           ))}
-          {!issue.can_be_changed && (
-            <span className="font-size-xs text-iron-500 d-inline-flex align-items-center gap-1 mt-1">
-              <Lock size={11} aria-hidden="true" /> Locked: only what is around it can change
-            </span>
-          )}
+          <Meta
+            className="mt-1"
+            items={[
+              ...(connected ? issueFacts(issue, { withReasons: true }) : []),
+              !issue.can_be_changed && (
+                <span title="Only what is around it can change">
+                  <Lock size={11} style={{ verticalAlign: "-1px" }} aria-hidden="true" /> Locked
+                </span>
+              ),
+            ]}
+          />
         </div>
       ))}
     </div>
@@ -546,20 +575,21 @@ function OptionRow({ option, connected, selected, conflict, onSelect }) {
       tabIndex={disabled ? -1 : 0}
       onKeyDown={onKeyDown}
       onClick={() => !disabled && onSelect()}
-      className={`rounded-3 px-2 py-2 transition-all duration-200 ${
+      className={`rounded-3 p-2 transition-all duration-200 ${
         selected ? "bg-primary-50" : disabled ? "cursor-not-allowed" : "cursor-pointer hover-bg-iron-50"
       }`}
     >
       <div className="d-flex align-items-start gap-2">
-        <input
-          type="radio"
-          className="form-check-input mt-1 flex-shrink-0 pe-none"
-          checked={selected}
-          disabled={disabled}
-          readOnly
-          tabIndex={-1}
-          aria-hidden="true"
-        />
+        <Lead>
+          <input
+            type="radio"
+            className="form-check-input m-0 pe-none"
+            checked={selected}
+            disabled={disabled}
+            readOnly
+            tabIndex={-1}
+          />
+        </Lead>
         <div className="d-flex flex-column flex-grow-1" style={{ minWidth: 0 }}>
           <div className={disabled ? "opacity-50" : ""}>
             <div className="d-flex align-items-baseline flex-wrap column-gap-2">
@@ -581,8 +611,8 @@ function OptionRow({ option, connected, selected, conflict, onSelect }) {
                 ),
                 option.effort?.label,
                 option.checked === true && (
-                  <span className="text-fern-700 d-inline-flex align-items-center gap-1" title="Re-checked against the timetable rules">
-                    <ShieldCheck size={11} aria-hidden="true" /> Verified
+                  <span className="text-fern-700" title="Re-checked against the timetable rules">
+                    <ShieldCheck size={11} style={{ verticalAlign: "-1px" }} aria-hidden="true" /> Verified
                   </span>
                 ),
                 option.checked === false && <span title="Could not be fully re-checked in advance">Not verified</span>,
@@ -744,9 +774,9 @@ function ConfirmView({ version, problems, selection, apply, onBack, onApply }) {
 
         <AnimatePresence>
           {error && (
-            <motion.div {...fade} role="alert" className="d-flex align-items-start gap-2 px-2 pb-3">
-              <CircleAlert size={16} className="text-red-700 flex-shrink-0" aria-hidden="true" />
-              <div className="d-flex flex-column font-size-xs">
+            <motion.div {...fade} role="alert" className="d-flex align-items-start gap-2 px-2 pb-3 font-size-xs">
+              <Lead><CircleAlert size={14} className="text-red-700" /></Lead>
+              <div className="d-flex flex-column">
                 <span className="fw-medium text-red-700">{error.title}</span>
                 <span className="text-iron-600">{error.description}</span>
               </div>
@@ -758,7 +788,7 @@ function ConfirmView({ version, problems, selection, apply, onBack, onApply }) {
           {chosen.map(({ problem, option }, index) => (
             <div key={problem.id} className={`d-flex flex-column gap-2 py-2 ${index ? "border-top" : ""}`}>
               <div className="d-flex align-items-start gap-2">
-                <Check size={16} className="text-fern-600 flex-shrink-0 mt-1" aria-hidden="true" />
+                <Lead><Check size={16} className="text-fern-600" /></Lead>
                 <div className="d-flex flex-column" style={{ minWidth: 0 }}>
                   <span className="fw-medium">{option.title}</span>
                   <Meta items={[problem.day_label, problem.title]} />
@@ -827,19 +857,22 @@ function ResultView({ result, onClose, onOpenVersion }) {
 
         {changes.length > 0 && (
           <div className="d-flex flex-column px-2 pb-3">
-            <span className="font-size-xs fw-medium text-iron-500 pb-1">Changes made · {changes.length}</span>
+            <Label>Changes made · {changes.length}</Label>
             {changes.map((change, index) => (
               <div
                 key={`${change.solution_id}-${change.step}-${index}`}
                 className={`d-flex align-items-start gap-2 py-2 ${index ? "border-top" : ""}`}
               >
                 {change.applied ? (
-                  <Check size={14} className="text-fern-600 flex-shrink-0 mt-1" aria-label="Applied" />
+                  <Lead><Check size={16} className="text-fern-600" /></Lead>
                 ) : (
-                  <CircleAlert size={14} className="text-old-lace-600 flex-shrink-0 mt-1" aria-label="Not applied" />
+                  <Lead><CircleAlert size={16} className="text-old-lace-600" /></Lead>
                 )}
                 <div className="d-flex flex-column">
-                  <span>{change.text}</span>
+                  <span>
+                    <span className="visually-hidden">{change.applied ? "Applied: " : "Not applied: "}</span>
+                    {change.text}
+                  </span>
                   {change.reason && <span className="font-size-xs text-iron-500">{change.reason}</span>}
                 </div>
               </div>
