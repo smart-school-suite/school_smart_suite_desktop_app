@@ -1,6 +1,8 @@
+import { useTranslation } from "react-i18next";
 import { useLogout } from "../../hooks/auth/useLogout";
 import Button, { CloseButton } from "../../components/Buttons/Button";
 function Logout({ handleClose }) {
+  const { t } = useTranslation();
   const { mutate:logout, isPending } = useLogout();
   const handleLogout = () => {
      logout();
@@ -15,23 +17,20 @@ function Logout({ handleClose }) {
           <div className="d-flex flex-row align-items-center justify-content-between">
             <div>
               <span className="font-size-sm fw-semibold">
-                Logout
+                {t("logout.title")}
               </span>
             </div>
             <CloseButton onClick={() => handleClose()} />
           </div>
         </div>
         <div className="px-1 d-flex flex-column gap-2 font-size-sm pt-3">
-          <span className="fw-semibold">Are you Absolutely sure ?</span>
-          <p>
-            This action cannot be undone. This will Permanently delete This
-            account and remove this account data from our servers
-          </p>
+          <span className="fw-semibold">{t("logout.heading")}</span>
+          <p>{t("logout.body")}</p>
         </div>
         <div className="mt-auto border-top p-2" style={{ height: "8dvh" }}>
           <div className="d-flex flex-row align-items-center justify-content-end gap-2 w-100">
             <Button variant="secondary" className="w-50" onClick={handleClose}>
-              Cancel
+              {t("cancel")}
             </Button>
             <Button
               className="w-50"
@@ -40,7 +39,7 @@ function Logout({ handleClose }) {
               }}
               loading={isPending}
             >
-              Yes, Logout
+              {t("logout.confirm")}
             </Button>
           </div>
         </div>

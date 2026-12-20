@@ -1,8 +1,10 @@
 import { Bell, Check, Clock, Monitor, Moon, MoonStar, Sun, Sunrise, Sunset } from "lucide-react";
+import { useTranslation } from "react-i18next";
 import { useDispatch, useSelector } from "react-redux";
 import Switch from "../../components/FormComponents/InputComponents/Switch";
 import { SettingsSection, useSettingsTone } from "../../components/Settings/SettingsSection";
 import useNow from "../../hooks/ui/useNow";
+import useLocaleFormat from "../../i18n/useLocaleFormat";
 import useSystemDarkMode from "../../hooks/ui/useSystemDarkMode";
 import {
   setNotifyOnAutoSwitch,
@@ -13,7 +15,6 @@ import {
 import {
   SCHEDULE_PRESETS,
   formatDuration,
-  formatTime,
   isWithinSchedule,
   minutesOfDay,
   minutesUntilSwitch,
@@ -22,9 +23,9 @@ import {
 } from "../../utils/theme/themeSchedule";
 
 const MODES = [
-  { id: "light", label: "Light", description: "Bright and clear", icon: Sun },
-  { id: "dark", label: "Dark", description: "Easy on the eyes", icon: Moon },
-  { id: "system", label: "System", description: "Match your device", icon: Monitor },
+  { id: "light", icon: Sun },
+  { id: "dark", icon: Moon },
+  { id: "system", icon: Monitor },
 ];
 
 const PREVIEW_PALETTE = {
@@ -71,6 +72,7 @@ function ThemePreview({ mode }) {
 }
 
 function ModeTile({ mode, selected, onSelect, darkMode }) {
+  const { t } = useTranslation("settings");
   const Icon = mode.icon;
   const border = selected ? "var(--primary-color-500, #0ea7e9)" : darkMode ? "var(--iron-800)" : "var(--iron-200)";
   return (
@@ -95,8 +97,8 @@ function ModeTile({ mode, selected, onSelect, darkMode }) {
         <div className="d-flex align-items-center gap-2">
           <Icon size={16} strokeWidth={1.75} className={selected ? "text-primary-600" : "text-iron-500"} />
           <div className="d-flex flex-column">
-            <span className="fw-semibold font-size-sm lh-tight">{mode.label}</span>
-            <span className="text-iron-500 font-size-xs">{mode.description}</span>
+            <span className="fw-semibold font-size-sm lh-tight">{t(`display.modes.${mode.id}.label`)}</span>
+            <span className="text-iron-500 font-size-xs">{t(`display.modes.${mode.id}.description`)}</span>
           </div>
         </div>
         <span
@@ -150,6 +152,8 @@ function TimeField({ id, label, icon: Icon, value, onChange, darkMode }) {
 }
 
 function ScheduleTimeline({ schedule, now, darkMode }) {
+  const { t } = useTranslation("settings");
+  const { time } = useLocaleFormat();
   const start = toMinutes(schedule.start) ?? 0;
   const end = toMinutes(schedule.end) ?? 0;
   const segments = start <= end ? [[start, end]] : [[start, 1440], [0, end]];
@@ -182,35 +186,43 @@ function ScheduleTimeline({ schedule, now, darkMode }) {
             background: "var(--primary-color-500, #0ea7e9)",
             boxShadow: "0 0 0 2px rgb(255 255 255 / 70%)",
           }}
-          title="Now"
+          title={t("display.now")}
         />
       </div>
       <div className="d-flex justify-content-between text-iron-500" style={{ fontSize: "0.68rem" }}>
-        <span>12 AM</span>
-        <span>6 AM</span>
-        <span>12 PM</span>
-        <span>6 PM</span>
-        <span>12 AM</span>
+        {["00:00", "06:00", "12:00", "18:00", "00:00"].map((mark, index) => (
+          <span key={index}>{time(mark)}</span>
+        ))}
       </div>
     </div>
   );
 }
 
 function StatusCard({ theme, now, systemDark }) {
+  const { t } = useTranslation("settings");
+  const { time } = useLocaleFormat();
   const tone = useSettingsTone();
   const { darkMode, syncWithTime, schedule } = theme;
   const mode = theme.mode ?? (darkMode ? "dark" : "light");
   const StatusIcon = darkMode ? MoonStar : Sun;
 
-  let detail = darkMode ? "A darker palette that is easier on your eyes." : "The bright, everyday look of the app.";
+  let detail = t(darkMode ? "display.status.darkDetail" : "display.status.lightDetail");
   if (syncWithTime) {
     const inDark = isWithinSchedule(schedule, now);
-    detail = `Switches to ${inDark ? "light" : "dark"} at ${formatTime(inDark ? schedule.end : schedule.start)} · in ${formatDuration(minutesUntilSwitch(schedule, now))}`;
+    detail = t("display.status.scheduleDetail", {
+      theme: t(inDark ? "display.status.light" : "display.status.dark"),
+      time: time(inDark ? schedule.end : schedule.start),
+      duration: formatDuration(minutesUntilSwitch(schedule, now)),
+    });
   } else if (mode === "system") {
-    detail = `Following your device, which is set to ${systemDark ? "dark" : "light"}.`;
+    detail = t("display.status.systemDetail", {
+      theme: t(systemDark ? "display.status.dark" : "display.status.light"),
+    });
   }
 
-  const badge = syncWithTime ? "Scheduled" : mode === "system" ? "System" : "Manual";
+  const badge = t(
+    syncWithTime ? "display.status.badgeScheduled" : mode === "system" ? "display.status.badgeSystem" : "display.status.badgeManual",
+  );
 
   return (
     <div
@@ -234,7 +246,7 @@ function StatusCard({ theme, now, systemDark }) {
         <StatusIcon size={22} strokeWidth={1.75} />
       </span>
       <div className="d-flex flex-column flex-grow-1 gap-1 overflow-hidden">
-        <span className="fw-semibold lh-tight">{darkMode ? "Dark mode is on" : "Light mode is on"}</span>
+        <span className="fw-semibold lh-tight">{t(darkMode ? "display.status.darkOn" : "display.status.lightOn")}</span>
         <span className="text-iron-500 font-size-xs text-truncate">{detail}</span>
       </div>
       <span
@@ -249,6 +261,8 @@ function StatusCard({ theme, now, systemDark }) {
 }
 
 function Display() {
+  const { t } = useTranslation("settings");
+  const { time } = useLocaleFormat();
   const theme = useSelector((state) => state.theme);
   const dispatch = useDispatch();
   const now = useNow(30000);
@@ -266,10 +280,10 @@ function Display() {
       <div className="setting-container d-flex flex-column gap-4 px-2 pb-3">
         <StatusCard theme={theme} now={now} systemDark={systemDark} />
 
-        <SettingsSection title="Appearance" padded>
+        <SettingsSection title={t("display.appearance")} padded>
           <div
             role="radiogroup"
-            aria-label="Theme"
+            aria-label={t("display.themeLabel")}
             className="d-grid gap-2"
             style={{ gridTemplateColumns: "repeat(auto-fit, minmax(9.5rem, 1fr))" }}
           >
@@ -285,25 +299,25 @@ function Display() {
           </div>
           {syncWithTime && (
             <span className="text-iron-500 font-size-xs mt-2 px-1">
-              The schedule is choosing the theme. Pick one above to take back manual control.
+              {t("display.scheduleControlling")}
             </span>
           )}
         </SettingsSection>
 
-        <SettingsSection title="Automatic switching" divided dividerInset="0 1rem 0 4rem">
+        <SettingsSection title={t("display.automaticSwitching")} divided dividerInset="0 1rem 0 4rem">
           <ToggleRow
             id="theme-sync-with-time"
             icon={Clock}
-            label="Sync with application time"
-            description="Turn dark mode on and off automatically using the app's clock"
+            label={t("display.syncLabel")}
+            description={t("display.syncDescription")}
             checked={syncWithTime}
             onChange={(value) => dispatch(setSyncWithTime(value))}
           />
           <ToggleRow
             id="theme-notify-auto-switch"
             icon={Bell}
-            label="Notify me when the theme changes"
-            description="Show a short message when the schedule or your device switches the theme"
+            label={t("display.notifyLabel")}
+            description={t("display.notifyDescription")}
             checked={notifyOnAutoSwitch}
             onChange={(value) => dispatch(setNotifyOnAutoSwitch(value))}
           />
@@ -311,9 +325,9 @@ function Display() {
 
         {syncWithTime && (
           <SettingsSection
-            title="Dark mode schedule"
+            title={t("display.scheduleTitle")}
             padded
-            action={<span className="text-iron-500 font-size-xs">{darkHours} of dark mode a day</span>}
+            action={<span className="text-iron-500 font-size-xs">{t("display.darkPerDay", { duration: darkHours })}</span>}
           >
             <div className="d-flex flex-column gap-3">
               <div className="d-flex flex-wrap gap-2">
@@ -331,9 +345,9 @@ function Display() {
                       style={{ border: "none", transition: "background-color 160ms ease" }}
                     >
                       {active && <Check size={12} strokeWidth={3} />}
-                      {preset.label}
+                      {t(`display.presets.${preset.id}`)}
                       <span className={active ? "" : "text-iron-500"}>
-                        {formatTime(preset.start)} – {formatTime(preset.end)}
+                        {time(preset.start)} – {time(preset.end)}
                       </span>
                     </button>
                   );
@@ -341,7 +355,7 @@ function Display() {
                 {!activePreset && (
                   <span className="d-flex align-items-center gap-2 rounded-pill px-3 py-1 font-size-xs fw-medium bg-primary-500 text-white">
                     <Check size={12} strokeWidth={3} />
-                    Custom
+                    {t("display.custom")}
                   </span>
                 )}
               </div>
@@ -349,7 +363,7 @@ function Display() {
               <div className="d-flex flex-wrap gap-3">
                 <TimeField
                   id="theme-schedule-start"
-                  label="Dark mode starts"
+                  label={t("display.starts")}
                   icon={Sunset}
                   value={schedule.start}
                   darkMode={darkMode}
@@ -357,7 +371,7 @@ function Display() {
                 />
                 <TimeField
                   id="theme-schedule-end"
-                  label="Light mode returns"
+                  label={t("display.returns")}
                   icon={Sunrise}
                   value={schedule.end}
                   darkMode={darkMode}
@@ -369,7 +383,7 @@ function Display() {
 
               {schedule.start === schedule.end && (
                 <span className="text-red-600 font-size-xs">
-                  Start and end times are the same, so dark mode will stay off. Choose two different times.
+                  {t("display.sameTimes")}
                 </span>
               )}
             </div>

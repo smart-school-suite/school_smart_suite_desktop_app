@@ -12,6 +12,8 @@ import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { Provider } from "react-redux";
 import { PersistGate } from "redux-persist/integration/react";
 import { AuthProvider } from "./context/authContext";
+import "./i18n";
+import LanguageSync from "./components/Language/LanguageSync";
 import NetworkStatusToast from "./components/Network/NetworkStatusToast";
 import Links from "./routers/Links";
 import { persistor, store } from "./store/store";
@@ -31,6 +33,7 @@ ReactDOM.createRoot(document.getElementById("root")).render(
   <React.StrictMode>
     <Provider store={store}>
       <PersistGate loading={null} persistor={persistor}>
+        <LanguageSync />
         <AuthProvider>
           <QueryClientProvider client={queryClient}>
             <Links />
