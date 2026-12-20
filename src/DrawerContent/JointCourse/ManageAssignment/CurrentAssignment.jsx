@@ -8,7 +8,7 @@ function CurrentAssignment({ teacher, onChange, onAssign, justUpdatedId }) {
     return (
       <div
         className="d-flex flex-column align-items-center justify-content-center text-center gap-2 p-3 rounded-4"
-        style={{ border: "1px dashed #cbd5e1" }}
+        style={{ border: "1px dashed var(--bs-border-color)" }}
       >
         <div
           style={{ width: "2.25rem", height: "2.25rem" }}

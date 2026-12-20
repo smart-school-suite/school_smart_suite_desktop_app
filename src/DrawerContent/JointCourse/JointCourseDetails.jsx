@@ -31,7 +31,7 @@ function JointCourseDetails({ handleClose, drawerData }) {
                   <RectangleSkeleton height="1dvh" width="100%" />
                   <HorizontalDashedLine
                     dashed={false}
-                    color="#ccc"
+                    color="var(--bs-border-color)"
                     thickness={0.2}
                   />
                 </div>
@@ -60,7 +60,7 @@ function JointCourseDetails({ handleClose, drawerData }) {
                     </div>
                     <HorizontalDashedLine
                       dashed={false}
-                      color="#ccc"
+                      color="var(--bs-border-color)"
                       thickness={0.2}
                     />
                     <div className="d-flex align-items-center justify-content-between">
@@ -73,7 +73,7 @@ function JointCourseDetails({ handleClose, drawerData }) {
                     </div>
                     <HorizontalDashedLine
                       dashed={false}
-                      color="#ccc"
+                      color="var(--bs-border-color)"
                       thickness={0.2}
                     />
                     <div className="d-flex align-items-center justify-content-between">
@@ -86,7 +86,7 @@ function JointCourseDetails({ handleClose, drawerData }) {
                     </div>
                     <HorizontalDashedLine
                       dashed={false}
-                      color="#ccc"
+                      color="var(--bs-border-color)"
                       thickness={0.2}
                     />
                     <div className="d-flex align-items-center justify-content-between">
@@ -99,7 +99,7 @@ function JointCourseDetails({ handleClose, drawerData }) {
                     </div>
                     <HorizontalDashedLine
                       dashed={false}
-                      color="#ccc"
+                      color="var(--bs-border-color)"
                       thickness={0.2}
                     />
                     <div className="d-flex flex-column gap-1">
@@ -122,7 +122,7 @@ function JointCourseDetails({ handleClose, drawerData }) {
                     </div>
                     <HorizontalDashedLine
                       dashed={false}
-                      color="#ccc"
+                      color="var(--bs-border-color)"
                       thickness={0.2}
                     />
                     <div className="d-flex align-items-center justify-content-between">
@@ -157,7 +157,7 @@ function JointCourseDetails({ handleClose, drawerData }) {
                            </div>
                           <HorizontalDashedLine
                             dashed={false}
-                            color="#ccc"
+                            color="var(--bs-border-color)"
                             thickness={0.2}
                           />
                         </Fragment>
@@ -172,7 +172,7 @@ function JointCourseDetails({ handleClose, drawerData }) {
                   </div>
                   <HorizontalDashedLine
                     dashed={false}
-                    color="#ccc"
+                    color="var(--bs-border-color)"
                     thickness={0.2}
                   />
                   <div className="d-flex flex-column">
@@ -188,7 +188,7 @@ function JointCourseDetails({ handleClose, drawerData }) {
               <div className="d-flex flex-column w-100">
                 <HorizontalDashedLine
                   dashed={false}
-                  color="#ccc"
+                  color="var(--bs-border-color)"
                   thickness={0.2}
                 />
                 <div className="d-flex flex-row align-items-center justify-content-between py-3 px-2">

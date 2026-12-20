@@ -167,7 +167,7 @@ function TeacherOption({ teacher, selected, onSelect }) {
 
       {/* Ineligibility explanation */}
       {!teacher.eligible && teacher.ineligible_reason && (
-        <div className="d-flex align-items-start gap-2 mt-3 p-2 rounded-3 bg-light text-iron-600">
+        <div className="d-flex align-items-start gap-2 mt-3 p-2 rounded-3 bg-iron-50 text-iron-600">
           <AlertCircle size={15} className="flex-shrink-0 mt-1" />
           <span className="font-size-xs">{teacher.ineligible_reason}</span>
         </div>

@@ -342,7 +342,7 @@ function UpdateJointCourse({ handleClose, drawerData }) {
               <div className="d-flex flex-column w-100">
                 <HorizontalDashedLine
                   dashed={false}
-                  color="#ccc"
+                  color="var(--bs-border-color)"
                   thickness={0.5}
                 />
                 <div className="d-flex flex-row align-items-center justify-content-between p-2">

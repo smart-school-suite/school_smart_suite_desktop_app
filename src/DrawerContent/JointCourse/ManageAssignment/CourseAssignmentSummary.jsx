@@ -80,7 +80,7 @@ function CourseAssignmentSummary({ course }) {
           </div>
         </div>
 
-        <HorizontalDashedLine dashed={false} color="#ccc" thickness={0.2} />
+        <HorizontalDashedLine dashed={false} color="var(--bs-border-color)" thickness={0.2} />
 
         <div className="d-flex flex-column gap-2">
           <div className="d-flex align-items-center justify-content-between text-iron-500 font-size-xs">

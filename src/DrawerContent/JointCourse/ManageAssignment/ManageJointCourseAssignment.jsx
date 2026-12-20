@@ -159,7 +159,7 @@ function ManageJointCourseAssignment({ handleClose, drawerData }) {
       {/* The submit action lives in the fixed footer so it stays visible however long the teacher list is. */}
       <div className="drawer-footer font-size-sm">
         <div className="d-flex flex-column w-100">
-          <HorizontalDashedLine dashed={false} color="#ccc" thickness={0.5} />
+          <HorizontalDashedLine dashed={false} color="var(--bs-border-color)" thickness={0.5} />
           <div className="d-flex flex-row align-items-center justify-content-between gap-2 p-2">
             <Button
               variant="ghost"
