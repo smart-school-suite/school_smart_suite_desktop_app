@@ -6,6 +6,7 @@ import ToastSuccess from "../../../../../components/Toast/ToastSuccess";
 import { estimatePeriodsForDay } from "../../../../../utils/semesterTimetable/periodEstimates";
 import { resolveScheduleDays } from "../../../../../utils/semesterTimetable/timeUtils";
 import Button from "../../../../../components/Buttons/Button";
+import T, { tr } from "../../../../../i18n/T";
 function ReviewStep({ handleClose, previousStep, goToStep }) {
   const { hard_constraints: hardConstraints } = useSelector(
     (state) => state.semesterTimetable,
@@ -46,8 +47,8 @@ function ReviewStep({ handleClose, previousStep, goToStep }) {
 
   return (
     <WizardStep
-      title="Review period duration policy"
-      description="Check the period length for each day before saving."
+      title={tr("Review period duration policy")}
+      description={tr("Check the period length for each day before saving.")}
       footer={
         <WizardFooter
           onBack={previousStep}
@@ -57,7 +58,7 @@ function ReviewStep({ handleClose, previousStep, goToStep }) {
         />
       }
     >
-      <Section label="Summary">
+      <Section label={tr("Summary")}>
         <Stats
           items={[
             { label: "Default", value: pD, unit: "min" },
@@ -77,14 +78,14 @@ function ReviewStep({ handleClose, previousStep, goToStep }) {
       </Section>
 
       <Section
-        label="Weekly grid"
+        label={tr("Weekly grid")}
         action={
           <Button
             variant="link"
             icon="lucide:pencil"
             onClick={() => goToStep("CUSTOM_DURATION_DAYS")}
           >
-            Edit custom days
+            <T>Edit custom days</T>
           </Button>
         }
       >
@@ -96,7 +97,7 @@ function ReviewStep({ handleClose, previousStep, goToStep }) {
                 key={day}
                 day={day}
                 badge={
-                  isCustom ? <Badge variant={BADGE_VARIANT.WARNING}>Custom</Badge> : <Badge variant={BADGE_VARIANT.NEUTRAL}>Default</Badge>
+                  isCustom ? <Badge variant={BADGE_VARIANT.WARNING}><T>Custom</T></Badge> : <Badge variant={BADGE_VARIANT.NEUTRAL}><T>Default</T></Badge>
                 }
               >
                 <span className="d-inline-flex align-items-baseline gap-2">

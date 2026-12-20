@@ -2,6 +2,7 @@ import { useState, useRef, useEffect, useImperativeHandle, forwardRef } from "re
 import { Icon } from "@iconify/react";
 import { CSSTransition } from "react-transition-group";
 import { useSelector } from "react-redux";
+import T from "../../i18n/T";
 function YearPicker({
   minYear = 1900,
   maxYear = new Date().getFullYear() + 50,
@@ -213,7 +214,7 @@ export const SchoolYearSelector = forwardRef(
               <span className="font-size-sm text-danger">{error}</span>
             ) : (
               selectedYear && (
-                <span className="font-size-sm text-success">Looks Good</span>
+                <span className="font-size-sm text-success"><T>Looks Good</T></span>
               )
             )}
           </div>

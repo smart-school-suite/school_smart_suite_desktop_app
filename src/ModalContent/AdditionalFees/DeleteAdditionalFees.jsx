@@ -5,6 +5,7 @@ import { useFormError } from "../../hooks/form/useFormError";
 import Button, { CloseButton } from "../../components/Buttons/Button";
 import { formatMoney } from "../../utils/finance/additionalFeePayment";
 import { DeleteConsequences, FeeRow, Notice, paidOn } from "./DeleteFeeParts";
+import T, { tr } from "../../i18n/T";
 
 function DeleteAdditionalFees({ handleClose, rowData }) {
   const fee = rowData ?? {};
@@ -28,7 +29,7 @@ function DeleteAdditionalFees({ handleClose, rowData }) {
   return (
     <div className="w-100 d-flex flex-column">
       <div className="border-bottom rounded-top-4 p-2 d-flex flex-row align-items-center justify-content-between" style={{ background: "#f9f9f9" }}>
-        <span className="font-size-sm fw-semibold">Delete Additional Fee</span>
+        <span className="font-size-sm fw-semibold"><T>Delete Additional Fee</T></span>
         <CloseButton onClick={() => handleClose()} />
       </div>
       <div className="d-flex flex-column gap-2 p-2">
@@ -48,14 +49,14 @@ function DeleteAdditionalFees({ handleClose, rowData }) {
           </Notice>
         ) : (
           <>
-            <span className="font-size-sm fw-semibold">What happens when you delete it</span>
+            <span className="font-size-sm fw-semibold"><T>What happens when you delete it</T></span>
             <DeleteConsequences count={1} />
           </>
         )}
       </div>
       <div className="border-top p-2 d-flex flex-row align-items-center gap-2">
         <Button variant="secondary" className="w-50" onClick={handleClose}>
-          Cancel
+          <T>Cancel</T>
         </Button>
         <Button
           danger
@@ -64,7 +65,7 @@ function DeleteAdditionalFees({ handleClose, rowData }) {
           loading={isPending}
           disabled={hasPayments}
         >
-          {hasPayments ? "Can't Delete" : "Delete Fee"}
+          {hasPayments ? tr("Can't Delete") : tr("Delete Fee")}
         </Button>
       </div>
     </div>

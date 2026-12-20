@@ -4,6 +4,7 @@ import { CircleX, EllipsisVertical, SquareMousePointer } from "lucide-react";
 import React, { useEffect, useState } from "react";
 import { createPortal } from "react-dom";
 import { useSelector } from "react-redux";
+import { tr } from "../../i18n/T";
 
 function BulkActionsToast({
   anchorRef,
@@ -116,7 +117,7 @@ function BulkActionsToast({
             <div className="d-flex flex-row align-items-center gap-3">
               <SquareMousePointer size={16}  strokeWidth={1.5}/>
               <span className="font-size-sm">
-                {rowCount} {label}
+                {rowCount} {typeof label === "string" ? tr(label) : label}
               </span>
             </div>
 

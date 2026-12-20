@@ -10,6 +10,7 @@ import { nameSchema } from "../../utils/validation";
 import FormErrorBanner from "../../components/errors/FormErrorBanner";
 import { useFormError } from "../../hooks/form/useFormError";
 import Button from "../../components/Buttons/Button";
+import T from "../../i18n/T";
 function UpdateSchoolBranchAbbreviation({ handleClose }) {
   const [formData, setFormData] = useState({
     abbreviation: "",
@@ -44,7 +45,7 @@ function UpdateSchoolBranchAbbreviation({ handleClose }) {
       <div>
         <div className="block">
           <div className="d-flex flex-row align-items-center justify-content-between mb-3">
-            <span className="m-0">Update Abbreviation</span>
+            <span className="m-0"><T>Update Abbreviation</T></span>
             <span
               className="m-0"
               onClick={() => {
@@ -57,7 +58,7 @@ function UpdateSchoolBranchAbbreviation({ handleClose }) {
         </div>
         <div className="my-1">
           <label htmlFor="abbreviation" className="font-size-sm">
-            Abbreviation
+            <T>Abbreviation</T>
           </label>
           <TextInput
             onChange={(value) =>
@@ -93,7 +94,7 @@ function UpdateSchoolBranchAbbreviation({ handleClose }) {
           }}
           loading={isPending}
         >
-          Update Abbreviation
+          <T>Update Abbreviation</T>
         </Button>
       </div>
     </>

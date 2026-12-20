@@ -4,6 +4,7 @@ import {
   OptionTile,
 } from "../../../../../components/SemesterTimetable/ConstraintWizard/WizardPrimitives";
 import { useGetSemesterTimetablePeriods } from "../../../../../hooks/semesterTimetable/useSemesterTimetablePeriodDuration";
+import { tr } from "../../../../../i18n/T";
 
 /**
  * Period lengths offered by the API, rendered as radio tiles.
@@ -51,7 +52,7 @@ function PeriodOptions({ value, onSelect, compact = false }) {
           key={period.id}
           selected={value === period.minutes}
           onClick={() => onSelect(period.minutes)}
-          title={`${period.minutes} min`}
+          title={tr("{{minutes}} min", { minutes: period.minutes })}
           meta={compact ? null : period.name}
         />
       ))}

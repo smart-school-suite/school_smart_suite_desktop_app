@@ -3,6 +3,7 @@ import { MoneyIcon } from "../icons/Icons";
 import { useSelector } from "react-redux";
 import { motion } from "framer-motion";
 import { useNavigate } from "react-router-dom";
+import T from "../i18n/T";
 function RegistrationFeeLayout() {
   const darkMode = useSelector((state) => state.theme.darkMode);
   const navigate = useNavigate();
@@ -36,7 +37,7 @@ function RegistrationFeeLayout() {
                 <MoneyIcon />
               </div>
               <span className="font-size-sm fw-semibold">
-                Manage Registration Fee
+                <T>Manage Registration Fee</T>
               </span>
             </div>
           </div>
@@ -55,7 +56,7 @@ function RegistrationFeeLayout() {
                     }`}
                   >
                     <div className="d-flex flex-row align-items-center gap-1">
-                      <span>{tab.title}</span>
+                      <span><T>{tab.title}</T></span>
                     </div>
                   </button>
                   <div

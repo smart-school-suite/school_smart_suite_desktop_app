@@ -40,6 +40,7 @@ import { useTableFilters } from "../../components/TableFilters/useTableFilters";
 import Button from "../../components/Buttons/Button";
 import BulkActionsToast from "../../components/Toast/BulkActionsToast";
 import { MODAL_SIZE } from "@/constants/ui";
+import T, { tr } from "../../i18n/T";
 function ElectionType() {
   const { data: electionTypes, isLoading, error } = useGetElectionTypes();
   const dispatch = useDispatch();
@@ -88,11 +89,11 @@ function ElectionType() {
               mascot="sad"
               height="100%"
               mascotHeight="7rem"
-              title="No election types yet"
-              description="An election type, such as Student Union Government, groups the positions that are elected together. Create one to start running elections."
+              title={tr("No election types yet")}
+              description={tr("An election type, such as Student Union Government, groups the positions that are elected together. Create one to start running elections.")}
               actions={
-                <DrawerTrigger title="Create Election Type" placement="right" drawerChildren={CreateElectionType}>
-                  <Button icon={Plus}>Create Election Type</Button>
+                <DrawerTrigger title={tr("Create Election Type")} placement="right" drawerChildren={CreateElectionType}>
+                  <Button icon={Plus}><T>Create Election Type</T></Button>
                 </DrawerTrigger>
               }
             />
@@ -105,9 +106,9 @@ function ElectionType() {
                   searchPlaceholder="Search Election Type"
                   onReset={handleResetSelections}
                   actions={
-                    <DrawerTrigger title="Create Election Type" placement="right" drawerChildren={CreateElectionType}>
+                    <DrawerTrigger title={tr("Create Election Type")} placement="right" drawerChildren={CreateElectionType}>
                       <Button className="text-nowrap">
-                        Create Type
+                        <T>Create Type</T>
                       </Button>
                     </DrawerTrigger>
                   }
@@ -241,7 +242,7 @@ export function ActionComponent(props) {
         >
           <div>
             <div className="px-2 d-flex flex-row align-items-center w-100 font-size-sm  justify-content-between">
-              <span>Update</span>
+              <span><T>Update</T></span>
               <FilePen size={16} strokeWidth={1.5} />
             </div>
           </div>
@@ -261,7 +262,7 @@ export function ActionComponent(props) {
         >
           <div>
             <div className="px-2 d-flex flex-row align-items-center w-100 font-size-sm  justify-content-between">
-              <span>Election Type Details</span>
+              <span><T>Election Type Details</T></span>
               <ReceiptText size={16} strokeWidth={1.5} />
             </div>
           </div>
@@ -281,7 +282,7 @@ export function ActionComponent(props) {
         >
           <div>
             <div className="px-2 d-flex flex-row align-items-center w-100 font-size-sm  justify-content-between">
-              <span>Deactivate Election Type</span>
+              <span><T>Deactivate Election Type</T></span>
               <CircleOff size={16} strokeWidth={1.5} />
             </div>
           </div>
@@ -301,7 +302,7 @@ export function ActionComponent(props) {
         >
           <div>
             <div className="px-2 d-flex flex-row align-items-center w-100 font-size-sm  justify-content-between">
-              <span>Activate Election Type</span>
+              <span><T>Activate Election Type</T></span>
               <CircleCheck size={16} strokeWidth={1.5} />
             </div>
           </div>
@@ -321,7 +322,7 @@ export function ActionComponent(props) {
         >
           <div>
             <div className="px-2 d-flex flex-row align-items-center w-100 font-size-sm  justify-content-between">
-              <span>Delete</span>
+              <span><T>Delete</T></span>
               <Trash2 size={16} strokeWidth={1.5} />
             </div>
           </div>
@@ -393,7 +394,7 @@ function DropdownItems({ selectedCourses, resetAll, onModalStateChange }) {
         // onClick={() => handleShowModal(BulkDeleteCourse, "md")}
       >
         <div className="py-2 px-1  rounded-1 d-flex flex-row justify-content-between dropdown-content-item dark-mode-text">
-          <span className="font-size-sm">Delete All</span>
+          <span className="font-size-sm"><T>Delete All</T></span>
           <DeleteIcon />
         </div>
       </DropDownMenuItem>
@@ -403,7 +404,7 @@ function DropdownItems({ selectedCourses, resetAll, onModalStateChange }) {
         // onClick={() => handleShowModal(BulkDeactivateCourse, "md")}
       >
         <div className="py-2 px-1  rounded-1 d-flex flex-row justify-content-between dropdown-content-item dark-mode-text">
-          <span className="font-size-sm">Deactivate All</span>
+          <span className="font-size-sm"><T>Deactivate All</T></span>
           <SuspendIcon />
         </div>
       </DropDownMenuItem>
@@ -413,7 +414,7 @@ function DropdownItems({ selectedCourses, resetAll, onModalStateChange }) {
         // onClick={() => handleShowModal(BulkActivateCourse, "md")}
       >
         <div className="py-2 px-1  rounded-1 d-flex flex-row justify-content-between dropdown-content-item dark-mode-text">
-          <span className="font-size-sm">Activate All</span>
+          <span className="font-size-sm"><T>Activate All</T></span>
           <ActivateIcon />
         </div>
       </DropDownMenuItem>

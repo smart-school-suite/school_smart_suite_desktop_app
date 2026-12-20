@@ -10,6 +10,7 @@ import { useRemoveAssignedSpecialtyHall } from "../../hooks/specialtyHall/useRem
 import FormErrorBanner from "../../components/errors/FormErrorBanner";
 import { useFormError } from "../../hooks/form/useFormError";
 import Button from "../../components/Buttons/Button";
+import T, { tr } from "../../i18n/T";
 function ManageSpecialtyHall({ handleClose, rowData }) {
   const darkMode = useSelector((state) => state.theme.darkMode);
   const [toggle, setToggle] = useState({
@@ -34,7 +35,7 @@ function ManageSpecialtyHall({ handleClose, rowData }) {
     <>
       <div>
         <div className="d-flex flex-row align-items-center justify-content-between mb-3">
-          <span>Manage Specialty Hall Assignment</span>
+          <span><T>Manage Specialty Hall Assignment</T></span>
           <span onClick={handleClose} style={{ cursor: "pointer" }}>
             <Icon icon="proicons:cancel" />
           </span>
@@ -179,7 +180,7 @@ function AssignableHall({ specialtyId }) {
         <>
           <div className="d-flex flex-row align-items-center justify-content-end">
             <div className="d-flex align-items-center gap-2">
-              <span className="font-size-sm">Select All</span>
+              <span className="font-size-sm"><T>Select All</T></span>
               <div>
                 <input
                   type="checkbox"
@@ -199,7 +200,7 @@ function AssignableHall({ specialtyId }) {
               className={`${
                 darkMode ? "dark-mode-input" : "null"
               } w-100 form-control font-size-sm`}
-              placeholder="Search Hall"
+              placeholder={tr("Search Hall")}
               value={searchTerm}
               onChange={(e) => setSearchTerm(e.target.value)}
             />
@@ -306,7 +307,7 @@ function AssignableHall({ specialtyId }) {
             disabled={selectedHallIds.size === 0}
             loading={isPending}
           >
-            Assign Hall To Specialty
+            <T>Assign Hall To Specialty</T>
           </Button>
         </>
       )}
@@ -420,7 +421,7 @@ function RemovableAssignedHall({ specialtyId }) {
         <>
           <div className="d-flex flex-row align-items-center justify-content-end">
             <div className="d-flex align-items-center gap-2">
-              <span className="font-size-sm">Select All</span>
+              <span className="font-size-sm"><T>Select All</T></span>
               <div>
                 <input
                   type="checkbox"
@@ -440,7 +441,7 @@ function RemovableAssignedHall({ specialtyId }) {
               className={`${
                 darkMode ? "dark-mode-input" : "null"
               } w-100 form-control font-size-sm`}
-              placeholder="Search Hall"
+              placeholder={tr("Search Hall")}
               value={searchTerm}
               onChange={(e) => setSearchTerm(e.target.value)}
             />
@@ -546,7 +547,7 @@ function RemovableAssignedHall({ specialtyId }) {
             disabled={selectedHallIds.size === 0}
             loading={isPending}
           >
-            Remove Assigned Hall
+            <T>Remove Assigned Hall</T>
           </Button>
         </>
       )}
@@ -615,7 +616,7 @@ function AssignedHall({ specialtyId }) {
               className={`${
                 darkMode ? "dark-mode-input" : "null"
               } w-100 form-control font-size-sm`}
-              placeholder="Search Hall"
+              placeholder={tr("Search Hall")}
               value={searchTerm}
               onChange={(e) => setSearchTerm(e.target.value)}
             />

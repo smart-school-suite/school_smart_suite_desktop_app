@@ -19,6 +19,7 @@ import SearchInput from "../../components/FormComponents/InputComponents/SearchI
 import { useClientSearch } from "../../hooks/common/useClientSearch";
 import Button from "../../components/Buttons/Button";
 import { DialogHeader } from "../../components/Modals/ConfirmDialog";
+import T, { tr } from "../../i18n/T";
 
 const DEFAULT_EXCLUDED_FIELDS = [
   "action",
@@ -98,7 +99,7 @@ function EmptyText({ children }) {
  *   <TableColumnSetting
  *     handleClose={close}
  *     tableRef={gridRef}
- *     title="Customise Table Columns"
+ *     title={tr("Customise Table Columns")}
  *     onSaveSuccess={(layout) => ...}   // [{ colId, hide }] for every column
  *     onResetSuccess={() => ...}
  *   />
@@ -234,12 +235,12 @@ export default function TableColumnSetting(props) {
         {/* All columns: tick to show or hide */}
         <div className="w-50 d-flex flex-column gap-2">
           <PanelHeading
-            title="Columns"
+            title={tr("Columns")}
             hint="Tick the columns to show"
             count={`${visibleColumns.length} of ${columns.length} shown`}
           />
           <SearchInput
-            placeholder="Search columns"
+            placeholder={tr("Search columns")}
             value={leftSearch.query}
             onChange={leftSearch.setQuery}
             enableShortcut={false}
@@ -250,7 +251,7 @@ export default function TableColumnSetting(props) {
             style={{ height: "45dvh", overflowY: "auto", overflowX: "hidden" }}
           >
             {filteredLeftColumns.length === 0 ? (
-              <EmptyText>No matching columns</EmptyText>
+              <EmptyText><T>No matching columns</T></EmptyText>
             ) : (
               filteredLeftColumns.map((column) => (
                 <div
@@ -289,12 +290,12 @@ export default function TableColumnSetting(props) {
         {/* Shown columns: drag to reorder */}
         <div className="w-50 d-flex flex-column gap-2">
           <PanelHeading
-            title="Order"
+            title={tr("Order")}
             hint="Drag to reorder the shown columns"
             count={`${visibleColumns.length} shown`}
           />
           <SearchInput
-            placeholder="Search shown columns"
+            placeholder={tr("Search shown columns")}
             value={rightSearch.query}
             onChange={rightSearch.setQuery}
             enableShortcut={false}
@@ -336,13 +337,13 @@ export default function TableColumnSetting(props) {
 
       <div className="d-flex flex-row align-items-center justify-content-between border-top p-2">
         <Button variant="link" size="sm" onClick={handleResetToDefault}>
-          Reset to default
+          <T>Reset to default</T>
         </Button>
         <div className="d-flex flex-row align-items-center gap-2">
           <Button variant="secondary" onClick={handleClose}>
-            Cancel
+            <T>Cancel</T>
           </Button>
-          <Button onClick={handleSaveChanges}>Save changes</Button>
+          <Button onClick={handleSaveChanges}><T>Save changes</T></Button>
         </div>
       </div>
     </div>

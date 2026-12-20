@@ -32,6 +32,7 @@ import { assetUrl } from "../../utils/assets";
 import { schoolBranchColDefs } from "../../utils/table/colDefs/schoolBranch/schoolBranchColDefs";
 import Button from "../../components/Buttons/Button";
 import { DRAWER_SIZE } from "@/constants/ui";
+import T, { tr } from "../../i18n/T";
 const schoolInitials = (name) =>
   String(name ?? "")
     .split(/\s+/)
@@ -142,20 +143,20 @@ function School() {
         </div>
       </div>
 
-      <SettingsSection title="School logo">
+      <SettingsSection title={tr("School logo")}>
         <div className="profile-row d-flex align-items-center gap-3 px-3">
           <button
             type="button"
             className="p-0 border-0 bg-transparent flex-shrink-0 profile-avatar--rounded"
             onClick={logo.hasPhoto ? logo.openViewer : logo.openPicker}
-            aria-label={logo.hasPhoto ? "View school logo" : "Upload school logo"}
+            aria-label={logo.hasPhoto ? tr("View school logo") : tr("Upload school logo")}
           >
             <ProfileAvatar src={logoSources} initials={initials} size="2.5rem" shape="rounded" fit="contain" />
           </button>
           <span className="d-flex flex-column flex-grow-1 overflow-hidden gap-1">
-            <span className="fw-medium lh-none">{logo.hasPhoto ? "Your school logo" : "No school logo yet"}</span>
+            <span className="fw-medium lh-none">{logo.hasPhoto ? tr("Your school logo") : tr("No school logo yet")}</span>
             <span className="text-iron-500 font-size-xs text-truncate">
-              JPEG, PNG or WebP. You can crop it first, and transparent backgrounds are kept.
+              <T>JPEG, PNG or WebP. You can crop it first, and transparent backgrounds are kept.</T>
             </span>
           </span>
           <Button
@@ -164,7 +165,7 @@ function School() {
             onClick={logo.openPicker}
           >
             <ImageUp size={15} strokeWidth={1.75} />
-            {logo.hasPhoto ? "Change" : "Upload"}
+            {logo.hasPhoto ? tr("Change") : tr("Upload")}
           </Button>
           {logo.hasPhoto && (
             <Button
@@ -173,8 +174,8 @@ function School() {
               danger
               className="flex-shrink-0"
               onClick={logo.requestRemove}
-              aria-label="Remove school logo"
-              title="Remove school logo"
+              aria-label={tr("Remove school logo")}
+              title={tr("Remove school logo")}
             >
               <Trash2 size={16} strokeWidth={1.75} />
             </Button>
@@ -182,38 +183,38 @@ function School() {
         </div>
       </SettingsSection>
 
-      <SettingsSection title="School details" divided>
-        <EditableRow modal={UpdateSchoolName} icon={Building2} label="School name" value={school?.name} emptyText="Add the school name" />
+      <SettingsSection title={tr("School details")} divided>
+        <EditableRow modal={UpdateSchoolName} icon={Building2} label={tr("School name")} value={school?.name} emptyText={tr("Add the school name")} />
         <EditableRow
           modal={UpdateEstablishedDate}
           icon={CalendarDays}
-          label="Established"
+          label={tr("Established")}
           value={formatEstablished(school?.established_year, "d MMM yyyy")}
-          emptyText="Add the year the school was established"
+          emptyText={tr("Add the year the school was established")}
           plain
         />
-        <EditableRow modal={UpdateSchoolMotor} icon={Quote} label="Motto" value={school?.motor} emptyText="Add the school motto" plain />
+        <EditableRow modal={UpdateSchoolMotor} icon={Quote} label={tr("Motto")} value={school?.motor} emptyText={tr("Add the school motto")} plain />
         <SettingsRow
           icon={Landmark}
-          label="School type"
+          label={tr("School type")}
           value={SCHOOL_TYPE_LABEL[school?.type] ?? school?.type}
-          emptyText="Not set"
+          emptyText={tr("Not set")}
           readOnly
         />
-        <SettingsRow icon={MapPin} label="Country" value={country} emptyText="Not set" readOnly />
+        <SettingsRow icon={MapPin} label={tr("Country")} value={country} emptyText={tr("Not set")} readOnly />
       </SettingsSection>
 
       <SettingsSection
-        title={`School branches · ${branches.length}`}
+        title={tr("School branches · {{branchesCount}}", { branchesCount: branches.length })}
         action={
           <DrawerTrigger
             drawerChildren={CreateSchoolBranch}
-            title="Create Branch"
+            title={tr("Create Branch")}
             placement="right"
             size={DRAWER_SIZE.MD}
             closeOnOutsideClick={false}
           >
-            <Button icon={Plus}>Create branch</Button>
+            <Button icon={Plus}><T>Create branch</T></Button>
           </DrawerTrigger>
         }
         padded
@@ -225,28 +226,28 @@ function School() {
         ) : (
           <div className="d-flex flex-column align-items-center text-center gap-2 py-4 text-iron-500">
             <GitBranch size={22} strokeWidth={1.5} />
-            <span>No branches are registered under this school yet.</span>
+            <span><T>No branches are registered under this school yet.</T></span>
           </div>
         )}
       </SettingsSection>
 
-      <SettingsSection title="Danger zone" tone="danger" divided dividerInset="0 1rem">
+      <SettingsSection title={tr("Danger zone")} tone="danger" divided dividerInset="0 1rem">
         <div className="profile-row d-flex align-items-center justify-content-between gap-3 px-3">
           <span className="d-flex flex-column gap-1">
-            <span className="fw-medium lh-none">Suspend school</span>
+            <span className="fw-medium lh-none"><T>Suspend school</T></span>
             <span className="text-iron-500 font-size-xs">Temporarily blocks access for every branch of {school?.name}.</span>
           </span>
           <Button variant="secondary" danger className="flex-shrink-0">
-            Suspend school
+            <T>Suspend school</T>
           </Button>
         </div>
         <div className="profile-row d-flex align-items-center justify-content-between gap-3 px-3">
           <span className="d-flex flex-column gap-1">
-            <span className="fw-medium lh-none">Delete school</span>
+            <span className="fw-medium lh-none"><T>Delete school</T></span>
             <span className="text-iron-500 font-size-xs">Permanently removes {school?.name} and all of its branches.</span>
           </span>
           <Button danger className="flex-shrink-0">
-            Delete school
+            <T>Delete school</T>
           </Button>
         </div>
       </SettingsSection>

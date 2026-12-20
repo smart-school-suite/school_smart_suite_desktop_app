@@ -1,7 +1,8 @@
+import T from "../../i18n/T";
 function ManageRoles({ rowData, handleClose }) {
     return(
         <>
-         <h1>Manage School Admin Roles</h1>
+         <h1><T>Manage School Admin Roles</T></h1>
         </>
     )
 }

@@ -19,6 +19,7 @@ import FormErrorBanner from "../../components/errors/FormErrorBanner";
 import { useFormError } from "../../hooks/form/useFormError";
 import { RichTextEditor } from "../../components/FormComponents/RichTextEditor/RichTextEditor";
 import Button from "../../components/Buttons/Button";
+import T from "../../i18n/T";
 function UpdateGraduationBatch({ drawerData = {}, handleClose = () => {} }) {
   const batchId = drawerData?.id;
   const {
@@ -130,7 +131,7 @@ function UpdateGraduationBatch({ drawerData = {}, handleClose = () => {} }) {
         ) : (
           <div className="d-flex flex-column gap-3">
             <div className="d-flex flex-column gap-1">
-              <span className="fw-medium">Title</span>
+              <span className="fw-medium"><T>Title</T></span>
               <TextInput
                 onChange={(value) =>
                   handleStateChange("name", value, setFormData)
@@ -179,7 +180,7 @@ function UpdateGraduationBatch({ drawerData = {}, handleClose = () => {} }) {
 
             <div className="d-flex flex-column gap-1">
               <label htmlFor="location" className="fw-medium">
-                Location
+                <T>Location</T>
               </label>
               <TextInput
                 type={"address"}
@@ -204,7 +205,7 @@ function UpdateGraduationBatch({ drawerData = {}, handleClose = () => {} }) {
             </div>
 
             <div className="d-flex flex-column gap-1">
-              <span className="fw-medium">Graduation Batch Description</span>
+              <span className="fw-medium"><T>Graduation Batch Description</T></span>
               <RichTextEditor
                 onChange={(value) =>
                   handleStateChange("description", value, setFormData)
@@ -229,9 +230,9 @@ function UpdateGraduationBatch({ drawerData = {}, handleClose = () => {} }) {
           <HorizontalDashedLine dashed={false} color="#ccc" thickness={0.5} />
           <div className="d-flex flex-row align-items-center justify-content-between p-2">
             <Button variant="ghost" onClick={() => handleClose?.()} disabled={isPending}>
-              Close
+              <T>Close</T>
             </Button>
-            <Button onClick={handleUpdateBatch} disabled={isLoading} loading={isPending}>Update Graduation Batch</Button>
+            <Button onClick={handleUpdateBatch} disabled={isLoading} loading={isPending}><T>Update Graduation Batch</T></Button>
           </div>
         </div>
       </div>

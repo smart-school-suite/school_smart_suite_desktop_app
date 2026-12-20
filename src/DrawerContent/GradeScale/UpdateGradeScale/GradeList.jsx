@@ -34,6 +34,7 @@ import FormErrorBanner from "../../../components/errors/FormErrorBanner";
 import { useFormError } from "../../../hooks/form/useFormError";
 import Button, { CloseButton } from "../../../components/Buttons/Button";
 import { MODAL_SIZE } from "@/constants/ui";
+import T, { tr } from "../../../i18n/T";
 function GradeList({
   handleClose,
   nextStep,
@@ -152,7 +153,7 @@ function GradeList({
   return (
     <>
       <div className="d-flex flex-row align-items-center justify-content-between border-bottom p-2 font-size-sm">
-        <span className="fw-medium">Update Grade Scale</span>
+        <span className="fw-medium"><T>Update Grade Scale</T></span>
         {moduleState.isDirty ? (
           <ModalButton
             action={{
@@ -168,7 +169,7 @@ function GradeList({
           </ModalButton>
         ) : (
           <CloseButton
-            aria-label="Close drawer"
+            aria-label={tr("Close drawer")}
             onClick={() => {
               handleClose();
               dispatch(resetScaleState());
@@ -194,7 +195,7 @@ function GradeList({
                   <Scale size={16} />
                 </div>
                 <div className="d-flex flex-column">
-                  <small className="text-muted">Category</small>
+                  <small className="text-muted"><T>Category</T></small>
                   <div className="d-flex flex-row align-items-center gap-1">
                     <span className="fw-semibold font-size-md">
                       {
@@ -222,8 +223,8 @@ function GradeList({
               <div className="d-flex flex-row align-items-center gap-2">
                 <Info size={16} />
                 <small className="text-muted">
-                  Only configured grades will be included when you save this
-                  scale.
+                  <T>Only configured grades will be included when you save this
+                  scale.</T>
                 </small>
               </div>
               <div className="d-flex flex-row gap-1 fw-semibold">
@@ -238,15 +239,15 @@ function GradeList({
                 <span>
                   {isLoading ? 0 : gradeScales?.data?.grade_scales?.length}
                 </span>
-                <span>Grades Configured</span>
+                <span><T>Grades Configured</T></span>
               </div>
             </div>
           </div>
           {!isValid && (
             <div className="alert alert-danger rounded-4">
               <p>
-                Opps Looks Like you have errors please fix them before
-                submitting again
+                <T>Opps Looks Like you have errors please fix them before
+                submitting again</T>
               </p>
             </div>
           )}
@@ -271,7 +272,7 @@ function GradeList({
               </>
             ) : (
               <div className="d-flex flex-column gap-1">
-                <span className="fw-medium">Scales</span>
+                <span className="fw-medium"><T>Scales</T></span>
                 <div className="d-flex flex-column gap-2">
                   {Object.keys(gradeScaleList).map((objKey, index) => {
                     const grade = gradeScaleList[objKey];
@@ -310,7 +311,7 @@ function GradeList({
           <HorizontalDashedLine dashed={false} color="#ccc" thickness={0.5} />
           <div className="d-flex flex-row align-items-center justify-content-between p-2">
             <Button variant="ghost" onClick={() => previousStep()} disabled={isLoading}>
-              Back
+              <T>Back</T>
             </Button>
             <div className="d-flex flex-row align-items-center gap-2">
               {moduleState.isDirty ? (
@@ -327,7 +328,7 @@ function GradeList({
                   closeOnEscape={false}
                 >
                   <Button variant="secondary">
-                    Cancel
+                    <T>Cancel</T>
                   </Button>
                 </ModalButton>
               ) : (
@@ -345,7 +346,7 @@ function GradeList({
                     });
                   }}
                 >
-                  Cancel
+                  <T>Cancel</T>
                 </Button>
               )}
               {moduleState.isDirty && (
@@ -354,7 +355,7 @@ function GradeList({
                   disabled={isLoading}
                   loading={isPending}
                 >
-                  Update Grade Scale
+                  <T>Update Grade Scale</T>
                 </Button>
               )}
             </div>
@@ -397,7 +398,7 @@ function GradeListCard({ grade, nextStep, moduleState }) {
               {grade?.letter_grade}
             </div>
             <div className="d-flex flex-column">
-              <small className="text-muted">Grade Tier</small>
+              <small className="text-muted"><T>Grade Tier</T></small>
               <span className="fw-semibold font-size-md">
                 Grade {grade?.letter_grade}
               </span>
@@ -415,7 +416,7 @@ function GradeListCard({ grade, nextStep, moduleState }) {
               onClick={() => setIsOpen(true)}
             >
               <TriangleAlert size={14} />
-              <span>Action required</span>
+              <span><T>Action required</T></span>
             </span>
           ) : isWarning(grade?.letter_grade_id, warnings) ? (
             <span
@@ -427,7 +428,7 @@ function GradeListCard({ grade, nextStep, moduleState }) {
               onClick={() => setIsOpen(true)}
             >
               <OctagonAlert size={12} />
-              <span>Review recommended</span>
+              <span><T>Review recommended</T></span>
             </span>
           ) : !isConflicting(grade?.letter_grade_id, conflicts) &&
             !isWarning(grade?.letter_grade_id, warnings) ? (
@@ -439,7 +440,7 @@ function GradeListCard({ grade, nextStep, moduleState }) {
               }}
             >
               <Check size={12} />
-              <span>Configured</span>
+              <span><T>Configured</T></span>
             </span>
           ) : null}
         </div>
@@ -447,7 +448,7 @@ function GradeListCard({ grade, nextStep, moduleState }) {
         <div className="d-flex flex-row font-size-sm  gap-4">
           <div className="d-flex flex-column gap-2 align-items-center">
             <span className="fw-normal gainsboro-color text-uppercase">
-              Score Range
+              <T>Score Range</T>
             </span>
             <span className="fw-semibold">
               {grade?.min_score?.value} - {grade?.max_score?.value}
@@ -455,13 +456,13 @@ function GradeListCard({ grade, nextStep, moduleState }) {
           </div>
           <div className="d-flex flex-column gap-2 align-items-center">
             <span className="fw-normal gainsboro-color text-uppercase">
-              Grade Points
+              <T>Grade Points</T>
             </span>
             <span className="fw-semibold">{grade?.grade_point?.value}</span>
           </div>
           <div className="d-flex flex-column gap-2 align-items-center">
             <span className="fw-normal gainsboro-color text-uppercase">
-              Result
+              <T>Result</T>
             </span>
             <span className="fw-semibold text-capitalize">
               {grade?.result?.value}
@@ -469,7 +470,7 @@ function GradeListCard({ grade, nextStep, moduleState }) {
           </div>
           <div className="d-flex flex-column gap-2 align-items-center">
             <span className="fw-normal gainsboro-color text-uppercase">
-              Resit Result
+              <T>Resit Result</T>
             </span>
             <span className="fw-semibold text-capitalize">
               {RESIT_LABEL[grade?.resit_result?.value]}
@@ -477,7 +478,7 @@ function GradeListCard({ grade, nextStep, moduleState }) {
           </div>
           <div className="d-flex flex-column gap-2 align-items-center">
             <span className="fw-normal gainsboro-color text-uppercase">
-              Performance
+              <T>Performance</T>
             </span>
             <span className="fw-semibold text-capitalize">
               {grade?.performance?.value}
@@ -487,11 +488,11 @@ function GradeListCard({ grade, nextStep, moduleState }) {
         <HorizontalDashedLine dashed={false} color="#ccc" thickness={0.2} />
         <div className="d-flex flex-row justify-content-between">
           <div className="d-flex flex-row align-items-center gap-2">
-            <span>Count As</span>
+            <span><T>Count As</T></span>
             {grade?.result?.value == "failed" ? (
-              <span className="text-danger fw-medium">Failing</span>
+              <span className="text-danger fw-medium"><T>Failing</T></span>
             ) : (
-              <span className="text-success fw-medium">Passing</span>
+              <span className="text-success fw-medium"><T>Passing</T></span>
             )}
           </div>
           <Button
@@ -506,7 +507,7 @@ function GradeListCard({ grade, nextStep, moduleState }) {
               nextStep();
             }}
           >
-            <span>Edit Grade</span>
+            <span><T>Edit Grade</T></span>
             <PenLine size={16} />
           </Button>
         </div>
@@ -518,7 +519,7 @@ function GradeListCard({ grade, nextStep, moduleState }) {
             {groupErrors?.conflicts?.length > 0 && (
               <>
                 <div className="d-flex flex-column gap-1">
-                  <span className="fw-medium">Errors</span>
+                  <span className="fw-medium"><T>Errors</T></span>
                   {groupErrors?.conflicts?.map((conflict) => {
                     const Component =
                       GRADE_SCALE_ERROR_MAP[conflict.type]?.component;
@@ -538,7 +539,7 @@ function GradeListCard({ grade, nextStep, moduleState }) {
             <HorizontalDashedLine dashed={false} color="#ccc" thickness={0.2} />
             {groupErrors?.warnings?.length > 0 && (
               <div className="d-flex flex-column gap-1">
-                <span className="fw-medium">Warnings</span>
+                <span className="fw-medium"><T>Warnings</T></span>
                 {groupErrors?.warnings?.map((warning) => {
                   const Component =
                     GRADE_SCALE_ERROR_MAP[warning.type]?.component;
@@ -581,7 +582,7 @@ function NotConfiguredCard({ grade, nextStep, moduleState }) {
               {grade?.letter_grade}
             </div>
             <div className="d-flex flex-column">
-              <small className="text-muted">Grade Tier</small>
+              <small className="text-muted"><T>Grade Tier</T></small>
               <span className="fw-semibold font-size-md">
                 Grade {grade?.letter_grade}
               </span>
@@ -596,13 +597,13 @@ function NotConfiguredCard({ grade, nextStep, moduleState }) {
               height: "1.5rem",
             }}
           >
-            Not Setup
+            <T>Not Setup</T>
           </span>
         </div>
         <HorizontalDashedLine dashed={false} color="#ccc" thickness={0.2} />
         <p className="w-50 text-muted">
-          Set a score range and grade points so that students in this tier are
-          grades correctly
+          <T>Set a score range and grade points so that students in this tier are
+          grades correctly</T>
         </p>
         <HorizontalDashedLine dashed={false} color="#ccc" thickness={0.2} />
         <Button
@@ -618,7 +619,7 @@ function NotConfiguredCard({ grade, nextStep, moduleState }) {
           }}
         >
           <Plus size={12} />
-          <span>Configure Grade</span>
+          <span><T>Configure Grade</T></span>
         </Button>
       </div>
     </>

@@ -13,6 +13,7 @@ import CurrentAssignment from "./CurrentAssignment";
 import TeacherAvatar from "./TeacherAvatar";
 import TeacherPicker from "./TeacherPicker";
 import Button from "../../../components/Buttons/Button";
+import T, { tr } from "../../../i18n/T";
 const VIEW = { OVERVIEW: "overview", SELECT: "select" };
 
 const slide = (direction) => ({
@@ -124,7 +125,7 @@ function ManageJointCourseAssignment({ handleClose, drawerData }) {
                     className="d-flex flex-column gap-1"
                     {...slide(-1)}
                   >
-                    <span>Assigned teacher</span>
+                    <span><T>Assigned teacher</T></span>
                     <CurrentAssignment
                       teacher={current}
                       justUpdatedId={justUpdatedId}
@@ -137,7 +138,7 @@ function ManageJointCourseAssignment({ handleClose, drawerData }) {
                     <Button variant="link" className="mb-3 fw-medium" onClick={backToOverview}>
                       <Icon icon="lucide:arrow-left" width={14} height={14} />
                       <span>
-                        {current ? "Back to current assignment" : "Back"}
+                        {current ? tr("Back to current assignment") : tr("Back")}
                       </span>
                     </Button>
                     <TeacherPicker
@@ -164,7 +165,7 @@ function ManageJointCourseAssignment({ handleClose, drawerData }) {
               onClick={() => (view === VIEW.SELECT ? backToOverview() : handleClose())}
               disabled={save.isPending}
             >
-              Cancel
+              <T>Cancel</T>
             </Button>
             {view === VIEW.SELECT && assignment && (
               <div className="d-flex flex-row align-items-center gap-2 min-w-0">
@@ -193,7 +194,7 @@ function ManageJointCourseAssignment({ handleClose, drawerData }) {
                   disabled={!canConfirm}
                   loading={save.isPending}
                 >
-                  {replacing ? "Save Changes" : "Assign Teacher"}
+                  {replacing ? tr("Save Changes") : tr("Assign Teacher")}
                 </Button>
               </div>
             )}

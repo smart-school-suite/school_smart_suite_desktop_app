@@ -24,6 +24,7 @@ import {
 import { allFieldsValid } from "../../utils/functions";
 import { numberSchema } from "../../utils/validation";
 import Button from "../../components/Buttons/Button";
+import T, { tr } from "../../i18n/T";
 
 /*
  * Spacing: three steps only, so related things sit together and groups
@@ -167,7 +168,7 @@ function PayResitFee({ handleClose, drawerData }) {
         />
         <div className="d-flex flex-column gap-3">
           <section className="d-flex flex-column gap-2">
-            <span className={SECTION_HEADING_CLASS}>Paying for</span>
+            <span className={SECTION_HEADING_CLASS}><T>Paying for</T></span>
             <div className="border rounded-3 d-flex flex-column">
               <div className="d-flex flex-row align-items-center gap-2 p-2 border-bottom">
                 <ProfileAvatar
@@ -187,33 +188,33 @@ function PayResitFee({ handleClose, drawerData }) {
                 {status && <Badge status={status} />}
               </div>
               <div className="d-flex flex-column gap-2 p-2">
-                <SummaryRow label="Course">
+                <SummaryRow label={tr("Course")}>
                   {[courseCode, courseTitle].filter(Boolean).join(" · ") || "—"}
                 </SummaryRow>
                 {courseCredit !== undefined && courseCredit !== null && (
-                  <SummaryRow label="Credit">{courseCredit}</SummaryRow>
+                  <SummaryRow label={tr("Credit")}>{courseCredit}</SummaryRow>
                 )}
-                <SummaryRow label="Exam">
+                <SummaryRow label={tr("Exam")}>
                   {[examName, semester, schoolYear].filter(Boolean).join(" · ") || "—"}
                 </SummaryRow>
               </div>
               <div className="d-flex flex-column gap-2 p-2 border-top">
-                <SummaryRow label="Resit fee">{money(feeAmount)}</SummaryRow>
+                <SummaryRow label={tr("Resit fee")}>{money(feeAmount)}</SummaryRow>
                 {amountPaid > 0 && (
-                  <SummaryRow label="Already paid">{money(amountPaid)}</SummaryRow>
+                  <SummaryRow label={tr("Already paid")}>{money(amountPaid)}</SummaryRow>
                 )}
-                <SummaryRow label="Balance" strong>{money(balance)}</SummaryRow>
+                <SummaryRow label={tr("Balance")} strong>{money(balance)}</SummaryRow>
               </div>
             </div>
           </section>
           <section className="d-flex flex-column gap-2">
-            <span className={SECTION_HEADING_CLASS}>Payment</span>
+            <span className={SECTION_HEADING_CLASS}><T>Payment</T></span>
             {!isPaid && (
               <div className="d-flex flex-column gap-1">
                 <span className="font-size-sm">
-                  Quick pay <span className="text-iron-400">(full {money(balance)})</span>
+                  <T>Quick pay</T> <span className="text-iron-400">(full {money(balance)})</span>
                 </span>
-                <div className="d-flex flex-row flex-wrap gap-1" role="group" aria-label="Quick pay">
+                <div className="d-flex flex-row flex-wrap gap-1" role="group" aria-label={tr("Quick pay")}>
                   {quickPay.map((method) => {
                     const active = isQuickPayActive(method);
                     return (
@@ -236,7 +237,7 @@ function PayResitFee({ handleClose, drawerData }) {
             )}
             <div className="d-flex flex-column gap-1">
               <label htmlFor="amount" className="font-size-sm">
-                Amount <span className="text-iron-400">(up to {money(balance)})</span>
+                <T>Amount</T> <span className="text-iron-400">(up to {money(balance)})</span>
               </label>
               <InputGroup
                 className="h-auto"
@@ -267,7 +268,7 @@ function PayResitFee({ handleClose, drawerData }) {
                 <div
                   className="d-flex flex-row flex-wrap gap-1"
                   role="group"
-                  aria-label="Suggested amounts"
+                  aria-label={tr("Suggested amounts")}
                 >
                   {amountSuggestions.map(({ key, value, isFull }) => {
                     const active = hasEnteredAmount && toCents(enteredAmount) === toCents(value);
@@ -289,7 +290,7 @@ function PayResitFee({ handleClose, drawerData }) {
             </div>
             <div className="d-flex flex-column gap-1">
               <label htmlFor="paymentMethod" className="font-size-sm">
-                Payment Method
+                <T>Payment Method</T>
               </label>
               <CustomDropdown
                 data={paymentMethods}
@@ -305,7 +306,7 @@ function PayResitFee({ handleClose, drawerData }) {
                 error={errors.payment_method}
                 errorMessage="Payment Method Required"
                 className="h-auto"
-                placeholder="Select Payment Method"
+                placeholder={tr("Select Payment Method")}
                 ref={methodRef}
                 value={formData.payment_method}
               />
@@ -318,7 +319,7 @@ function PayResitFee({ handleClose, drawerData }) {
           <HorizontalDashedLine dashed={false} color="#ccc" thickness={0.5} />
           <div className="d-flex flex-row align-items-center justify-content-between p-2">
             <Button variant="ghost" onClick={() => handleClose()}>
-              Cancel
+              <T>Cancel</T>
             </Button>
             <Button
               onClick={() => handleSubmit()}

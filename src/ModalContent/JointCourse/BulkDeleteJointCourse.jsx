@@ -1,6 +1,7 @@
 import { Trash } from "lucide-react";
 import { useBulkDeleteJointCourse } from "../../hooks/jointCourse/useBulkDeleteJointCourse";
 import JointCourseBulkConfirm, { selectedJointCourses } from "./JointCourseBulkConfirm";
+import { tr } from "../../i18n/T";
 
 function BulkDeleteJointCourse({ handleClose, rowData, bulkData, resetAll }) {
   const courses = selectedJointCourses(rowData, bulkData);
@@ -10,11 +11,11 @@ function BulkDeleteJointCourse({ handleClose, rowData, bulkData, resetAll }) {
   return (
     <JointCourseBulkConfirm
       courses={courses}
-      title="Delete Joint Courses"
+      title={tr("Delete Joint Courses")}
       icon={Trash}
       tone="danger"
-      description={`This permanently deletes ${plural} for every specialty that shares them. This cannot be undone.`}
-      confirmLabel={courses.length === 1 ? "Yes, Delete" : "Yes, Delete All"}
+      description={tr("This permanently deletes {{plural}} for every specialty that shares them. This cannot be undone.", { plural })}
+      confirmLabel={courses.length === 1 ? tr("Yes, Delete") : tr("Yes, Delete All")}
       errorTitle="Failed To Delete Joint Courses"
       mutate={mutate}
       isPending={isPending}

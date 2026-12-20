@@ -8,6 +8,7 @@ import { Fragment } from "react";
 import { Icon } from "@iconify/react";
 import {  RESULT, RESULT_LABEL } from "@/constants";
 import NumberFlow from "@number-flow/react";
+import T from "../../i18n/T";
 function CaScoreDetails({ drawerData }) {
   const { id: candidateId } = drawerData;
   const { data: caScores, isLoading, error } = useGetCaScores(candidateId);
@@ -142,7 +143,7 @@ function CaScoreDetails({ drawerData }) {
                             {score?.grade?.letter_grade}
                           </div>
                           <div className="d-flex flex-column">
-                            <small className="text-muted">Score</small>
+                            <small className="text-muted"><T>Score</T></small>
                             <div className="d-flex flex-row align-items-baseline gap-1">
                               <span className="font-size-lg fw-bold tabular-numbers">
                                 {score?.score}
@@ -190,7 +191,7 @@ function CaScoreDetails({ drawerData }) {
                               icon="carbon:chart-performance"
                               className="text-muted"
                             />
-                            <span className=" text-muted">Performance</span>
+                            <span className=" text-muted"><T>Performance</T></span>
                           </div>
                           <span className="fw-semibold">
                             {score?.grade?.performance}
@@ -202,7 +203,7 @@ function CaScoreDetails({ drawerData }) {
                               icon="arcticons:target"
                               className="text-muted"
                             />
-                            <span className=" text-muted">Grade Points</span>
+                            <span className=" text-muted"><T>Grade Points</T></span>
                           </div>
                           <span className="fw-semibold">
                             {score?.grade?.grade_points}
@@ -223,7 +224,7 @@ function CaScoreDetails({ drawerData }) {
                 />
                 <div className="mt-auto w-100 pt-2 d-flex flex-column gap-2 px-2 pb-3">
                   <div className="d-flex flex-row justify-content-between align-items-center w-100">
-                    <span className="text-muted font-size-sm">GPA</span>
+                    <span className="text-muted font-size-sm"><T>GPA</T></span>
                     <div className="d-flex flex-row align-items-baseline gap-1">
                       <span className="fw-bold font-size-md tabular-numbers">
                         <NumberFlow value={caScores?.data?.summary?.gpa ??  0} />
@@ -234,18 +235,18 @@ function CaScoreDetails({ drawerData }) {
                   </div>
                   <div className="d-flex flex-row justify-content-between align-items-center w-100">
                     <span className="text-muted font-size-sm">
-                      Courses Failed
+                      <T>Courses Failed</T>
                     </span>
                     <span className="fw-bold font-size-sm">{caScores?.data?.summary?.courses_failed}</span>
                   </div>
                   <div className="d-flex flex-row justify-content-between align-items-center w-100">
                     <span className="text-muted font-size-sm">
-                      Courses Passed
+                      <T>Courses Passed</T>
                     </span>
                     <span className="fw-bold font-size-sm">{caScores?.data?.summary?.courses_passed}</span>
                   </div>
                   <div className="d-flex flex-row justify-content-between align-items-center w-100">
-                    <span className="text-muted font-size-sm">Total Grade Point Earned</span>
+                    <span className="text-muted font-size-sm"><T>Total Grade Point Earned</T></span>
                     <span>{caScores?.data?.summary?.total_grade_points_earned}</span>
                   </div>
                 </div>

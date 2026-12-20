@@ -22,6 +22,7 @@ import { TableFilterLayout } from "../../components/TableFilters/TableFilterPane
 import { useTableFilters } from "../../components/TableFilters/useTableFilters";
 import Button from "../../components/Buttons/Button";
 import { DRAWER_SIZE, MODAL_SIZE } from "@/constants/ui";
+import T from "../../i18n/T";
 function ExamResults() {
   const { data: exams, isLoading, error } = useGetExams();
   const tableWrapperRef = useRef(null);
@@ -62,10 +63,10 @@ function ExamResults() {
               className="mb-3"
             />
             <h5 className="fw-semibold font-size-md mb-1">
-              No Exam Results Available
+              <T>No Exam Results Available</T>
             </h5>
             <p className="text-muted font-size-sm mb-3 max-w-400">
-              No exam result records were found in the system.
+              <T>No exam result records were found in the system.</T>
             </p>
           </div>
         ) : (
@@ -86,14 +87,14 @@ function ExamResults() {
                     <ExamIcon />
                   </div>
                   <span className="fw-semibold font-size-sm">
-                    Manage Exam Result
+                    <T>Manage Exam Result</T>
                   </span>
                 </div>
                 <div className="d-flex flex-row align-items-center gap-2">
                   <JobPopOver category={"Exam"} />
                   <ModalButton>
                     <Button variant="secondary" iconRight="tabler:arrow-down">
-                      Import
+                      <T>Import</T>
                     </Button>
                   </ModalButton>
                 </div>
@@ -212,7 +213,7 @@ export function ActionComponent(props) {
         >
           <div>
             <div className="px-2 d-flex flex-row align-items-center w-100 font-size-sm  justify-content-between">
-              <span>Publication Details</span>
+              <span><T>Publication Details</T></span>
               <ReceiptText size={16} strokeWidth={1.5} />
             </div>
           </div>
@@ -232,7 +233,7 @@ export function ActionComponent(props) {
         >
           <div>
             <div className="px-2 d-flex flex-row align-items-center w-100 font-size-sm  justify-content-between">
-              <span>Publish Results</span>
+              <span><T>Publish Results</T></span>
               <Megaphone size={16} strokeWidth={1.5} />
             </div>
           </div>
@@ -252,7 +253,7 @@ export function ActionComponent(props) {
         >
           <div>
             <div className="px-2 d-flex flex-row align-items-center w-100 font-size-sm  justify-content-between">
-              <span>Evaluation Details</span>
+              <span><T>Evaluation Details</T></span>
               <ReceiptText size={16} strokeWidth={1.5} />
             </div>
           </div>
@@ -273,7 +274,7 @@ export function ActionComponent(props) {
         >
           <div>
             <div className="px-2 d-flex flex-row align-items-center w-100 font-size-sm  justify-content-between">
-              <span>Exam Standings</span>
+              <span><T>Exam Standings</T></span>
               <Podium size={16} strokeWidth={1.5} />
             </div>
           </div>

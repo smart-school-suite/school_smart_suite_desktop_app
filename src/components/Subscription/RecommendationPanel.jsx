@@ -2,6 +2,7 @@ import { ArrowRight, Lightbulb } from "lucide-react";
 import { RECOMMENDATION_LOOK, formatDate, formatLimit, formatMoney } from "../../utils/subscription/planDisplay";
 import { Eyebrow, PANEL, Price } from "./BillingParts";
 import { MeterRow } from "./UsageMeter";
+import { tr } from "../../i18n/T";
 
 /**
  * The plan we recommend and why: an explanation with the features that drive
@@ -112,12 +113,12 @@ function Reason({ reason, planName, divided }) {
         {isBoolean ? (
           <span className="font-size-xs text-iron-500">{reason.message}</span>
         ) : (
-          <MeterRow percent={reason.percent} status={reason.status} label={`${reason.name} usage`} />
+          <MeterRow percent={reason.percent} status={reason.status} label={tr("{{name}} usage", { name: reason.name })} />
         )}
       </div>
       <div className="col-12 col-md-3 d-flex justify-content-md-end pe-0">
         {target && planName && (
-          <span className="d-inline-flex align-items-center gap-1 font-size-xs text-iron-500 text-nowrap" title={`On the ${planName}`}>
+          <span className="d-inline-flex align-items-center gap-1 font-size-xs text-iron-500 text-nowrap" title={tr("On the {{planName}}", { planName })}>
             <ArrowRight size={12} aria-hidden="true" />
             <strong className="fw-semibold text-iron-800">{target}</strong> on {planName}
           </span>

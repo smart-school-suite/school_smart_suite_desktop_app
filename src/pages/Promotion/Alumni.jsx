@@ -18,6 +18,7 @@ import TableToolbar from "../../components/TableFilters/TableToolbar";
 import { TableFilterLayout } from "../../components/TableFilters/TableFilterPanel";
 import { useTableFilters } from "../../components/TableFilters/useTableFilters";
 import { MODAL_SIZE } from "@/constants/ui";
+import T from "../../i18n/T";
 function Alumni() {
   const { data: alumni, isLoading, error } = useGetAlumni();
   const dispatch = useDispatch();
@@ -158,7 +159,7 @@ export function ActionComponent(props) {
         >
           <div>
             <div className="px-2 d-flex flex-row align-items-center w-100 font-size-sm  justify-content-between">
-              <span>Add Note</span>
+              <span><T>Add Note</T></span>
               <SquareText size={16} strokeWidth={1.5} />
             </div>
           </div>
@@ -178,7 +179,7 @@ export function ActionComponent(props) {
                 >
                   <div>
                     <div className="px-2 d-flex flex-row align-items-center w-100 font-size-sm  justify-content-between">
-                      <span>Alumnus Details</span>
+                      <span><T>Alumnus Details</T></span>
                       <PenLine size={16} strokeWidth={1.5} />
                     </div>
                   </div>
@@ -197,7 +198,7 @@ export function ActionComponent(props) {
         >
           <div>
             <div className="px-2 d-flex flex-row align-items-center w-100 font-size-sm  justify-content-between">
-              <span>Reinstate Alumnus</span>
+              <span><T>Reinstate Alumnus</T></span>
               <PenLine size={16} strokeWidth={1.5} />
             </div>
           </div>

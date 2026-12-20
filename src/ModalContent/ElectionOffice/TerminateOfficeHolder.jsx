@@ -4,6 +4,7 @@ import { TextAreaInput } from "../../components/FormComponents/InputComponents";
 import ConfirmDialog from "../../components/Modals/ConfirmDialog";
 import { useTerminateOfficeHolder } from "../../hooks/electionOffice/useTerminateOfficeHolder";
 import { useFormError } from "../../hooks/form/useFormError";
+import T, { tr } from "../../i18n/T";
 
 /** End a tenure early without a replacement. rowData: an office holder. */
 export default function TerminateOfficeHolder({ rowData: holder, handleClose }) {
@@ -13,8 +14,8 @@ export default function TerminateOfficeHolder({ rowData: holder, handleClose }) 
   return (
     <ConfirmDialog
       icon={UserX}
-      title="End tenure early"
-      description={`${holder?.name ?? "This holder"} stops holding ${holder?.position?.name ?? "the position"} today. The tenure stays in the office history. To hand over the remaining years, use Replace instead.`}
+      title={tr("End tenure early")}
+      description={tr("{{name}} stops holding {{name2}} today. The tenure stays in the office history. To hand over the remaining years, use Replace instead.", { name: holder?.name ?? tr("This holder"), name2: holder?.position?.name ?? tr("the position") })}
       confirmLabel="End Tenure"
       tone="danger"
       confirmDisabled={!remarks.trim()}
@@ -29,8 +30,8 @@ export default function TerminateOfficeHolder({ rowData: holder, handleClose }) 
       onDismissError={clearFormError}
     >
       <div className="d-flex flex-column gap-1">
-        <label className="font-size-sm fw-medium">Reason</label>
-        <TextAreaInput value={remarks} onChange={setRemarks} onValidationChange={() => {}} rows={3} placeholder="Why the tenure ends early" />
+        <label className="font-size-sm fw-medium"><T>Reason</T></label>
+        <TextAreaInput value={remarks} onChange={setRemarks} onValidationChange={() => {}} rows={3} placeholder={tr("Why the tenure ends early")} />
       </div>
     </ConfirmDialog>
   );

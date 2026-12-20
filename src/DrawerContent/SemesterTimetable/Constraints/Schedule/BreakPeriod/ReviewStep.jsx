@@ -26,6 +26,7 @@ import {
   resolveScheduleDays,
   sortDays,
 } from "../../../../../utils/semesterTimetable/timeUtils";
+import T, { tr } from "../../../../../i18n/T";
 
 const MODES = [
   { value: "default", label: "Default" },
@@ -97,8 +98,8 @@ function ReviewStep({ handleClose, previousStep }) {
 
   return (
     <WizardStep
-      title="Review break policy"
-      description="Confirm the break for each day. You can still switch any day between the default break, a custom time, or no break."
+      title={tr("Review break policy")}
+      description={tr("Confirm the break for each day. You can still switch any day between the default break, a custom time, or no break.")}
       footer={
         <WizardFooter
           onBack={previousStep}
@@ -110,7 +111,7 @@ function ReviewStep({ handleClose, previousStep }) {
         />
       }
     >
-      <Section label="Summary">
+      <Section label={tr("Summary")}>
         <Stats
           items={[
             { label: "Default break", value: counts.default, unit: dayUnit(counts.default) },
@@ -120,7 +121,7 @@ function ReviewStep({ handleClose, previousStep }) {
         />
       </Section>
 
-      <Section label="Break by day">
+      <Section label={tr("Break by day")}>
         <ul className="cw-daylist">
           {days.map((day) => {
             const mode = modeFor(day);
@@ -133,7 +134,7 @@ function ReviewStep({ handleClose, previousStep }) {
                 <span className="cw-dayrow__day">{dayLabel(day)}</span>
                 <span className="cw-dayrow__value">
                   {mode === "none" ? (
-                    <span className="cw-muted">No break</span>
+                    <span className="cw-muted"><T>No break</T></span>
                   ) : mode === "custom" ? (
                     <TimeSpan
                       start={customBreak.start_time.value}
@@ -207,7 +208,7 @@ function ReviewStep({ handleClose, previousStep }) {
       </Section>
 
       {(breakPeriod.additional_breaks ?? []).length > 0 && (
-        <Section label="More breaks" hint="Not on days without a break">
+        <Section label={tr("More breaks")} hint="Not on days without a break">
           <ul className="cw-daylist">
             {breakPeriod.additional_breaks.map((item, index) => (
               <li key={item.id} className="cw-dayrow">

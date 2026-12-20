@@ -22,6 +22,7 @@ import {
 } from "../../utils/feeSchedule/scheduleRules";
 import { formatNumber } from "../../utils/functions";
 import Button from "../../components/Buttons/Button";
+import T, { tr } from "../../i18n/T";
 const useCurrencySymbol = () =>
   useSelector((state) => state.auth.user?.schoolDetails?.school?.country?.currency) || "";
 
@@ -45,7 +46,7 @@ export function FeeScheduleSummary({ schedule, installmentCount }) {
       label: null,
     },
     ...(installmentCount != null
-      ? [{ icon: "solar:layers-minimalistic-linear", value: installmentCount, label: installmentCount === 1 ? "Installment" : "Installments" }]
+      ? [{ icon: "solar:layers-minimalistic-linear", value: installmentCount, label: installmentCount === 1 ? tr("Installment") : tr("Installments") }]
       : []),
   ];
 
@@ -100,7 +101,7 @@ function AllocationMeter({ total, onSplitEvenly, canSplit }) {
     <div className="d-flex flex-column gap-1 font-size-sm">
       <div className="d-flex flex-row align-items-center justify-content-between">
         <span className="text-iron-500">
-          Allocated <span className="fw-semibold text-iron-700">{formatNumber(total, 2)}%</span> of 100%
+          <T>Allocated</T> <span className="fw-semibold text-iron-700">{formatNumber(total, 2)}%</span> of 100%
         </span>
         <Button
           variant="secondary"
@@ -108,9 +109,9 @@ function AllocationMeter({ total, onSplitEvenly, canSplit }) {
           icon="solar:magic-stick-3-linear"
           onClick={onSplitEvenly}
           disabled={!canSplit}
-          title="Share the tuition equally and spread the due dates across the academic year"
+          title={tr("Share the tuition equally and spread the due dates across the academic year")}
         >
-          Split evenly
+          <T>Split evenly</T>
         </Button>
       </div>
       <div
@@ -120,7 +121,7 @@ function AllocationMeter({ total, onSplitEvenly, canSplit }) {
         aria-valuemin={0}
         aria-valuemax={100}
         aria-valuenow={Math.min(total, 100)}
-        aria-label="Tuition allocated"
+        aria-label={tr("Tuition allocated")}
       >
         <div className={`progress-bar ${tone}`} style={{ width: `${Math.min(total, 100)}%` }} />
       </div>
@@ -210,14 +211,14 @@ const InstallmentRow = forwardRef(function InstallmentRow(
           icon={Trash2}
           onClick={onRemove}
           disabled={!canRemove}
-          aria-label={`Remove ${row.installment?.name}`}
-          title={canRemove ? "Remove installment" : "A schedule needs at least one installment"}
+          aria-label={tr("Remove {{name}}", { name: row.installment?.name })}
+          title={canRemove ? tr("Remove installment") : tr("A schedule needs at least one installment")}
         />
       </div>
       <div className="row g-2">
         <div className="col-7 d-flex flex-column gap-1">
           <label htmlFor={dateId} className="font-size-xs text-iron-500 m-0">
-            Due date
+            <T>Due date</T>
           </label>
           <DateInput
             ref={dateRef}
@@ -229,7 +230,7 @@ const InstallmentRow = forwardRef(function InstallmentRow(
           />
         </div>
         <div className="col-5 d-flex flex-column gap-1">
-          <span className="font-size-xs text-iron-500">Share of tuition</span>
+          <span className="font-size-xs text-iron-500"><T>Share of tuition</T></span>
           <InputGroup
             ref={shareRef}
             type="number"
@@ -282,7 +283,7 @@ export default function FeeScheduleEditor({
   const [attempted, setAttempted] = useState(false);
   const rowRefs = useRef(new Map());
   const { formError, errorBannerRef, handleServerError, setClientError, clearFormError } = useFormError(
-    mode === "create" ? "Failed To Create Fee Schedule" : "Failed To Update Fee Schedule",
+    mode === "create" ? tr("Failed To Create Fee Schedule") : tr("Failed To Update Fee Schedule"),
   );
 
   const bounds = useMemo(
@@ -330,7 +331,7 @@ export default function FeeScheduleEditor({
     onSave(toSlotPayload(rows), { onError: handleServerError });
   };
 
-  const saveLabel = mode === "create" ? "Create Schedule" : "Save Changes";
+  const saveLabel = mode === "create" ? tr("Create Schedule") : tr("Save Changes");
   const canSave = !isSaving && (mode === "create" || isDirty);
 
   return (
@@ -376,7 +377,7 @@ export default function FeeScheduleEditor({
           <HorizontalDashedLine dashed={false} color="#ccc" thickness={0.5} />
           <div className="d-flex flex-row align-items-center justify-content-between gap-3 p-2">
             <Button variant="ghost" onClick={() => handleClose?.()}>
-              Cancel
+              <T>Cancel</T>
             </Button>
             <div className="d-flex flex-row align-items-center gap-3" style={{ minWidth: 0 }}>
               <span

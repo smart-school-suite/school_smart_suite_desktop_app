@@ -51,6 +51,7 @@ import { useGetSchoolAdmins } from "../../hooks/schoolAdmin/useGetSchoolAdmins";
 import { SchoolAdminIcon } from "../../icons/Icons";
 import { SCHOOL_ADMIN_COLUMNS } from "../../utils/administrator/schoolAdminColumns";
 import { schoolAdminColDefs } from "../../utils/table/colDefs/schoolAdmin/schoolAdminColDefs";
+import T, { tr } from "../../i18n/T";
 function SchoolAdmins() {
   const tableRef = useRef();
   const tableWrapperRef = useRef(null);
@@ -110,7 +111,7 @@ function SchoolAdmins() {
                     <SchoolAdminIcon />
                   </div>
                   <span className="fw-semibold font-size-sm">
-                    Manage School Admins
+                    <T>Manage School Admins</T>
                   </span>
                 </div>
                 <div className="d-flex flex-row align-items-center gap-2">
@@ -133,17 +134,17 @@ function SchoolAdmins() {
                     }}
                   >
                     <Button variant="secondary" iconRight={ArrowUpFromLine}>
-                      Import
+                      <T>Import</T>
                     </Button>
                   </ModalButton>
                   <DrawerTrigger
-                    title="Create Admin"
+                    title={tr("Create Admin")}
                     placement="right"
                     drawerChildren={CreateSchoolAdmin}
                     size="md"
                   >
                     <Button className="text-capitalize">
-                      <span>Create Admin</span>
+                      <span><T>Create Admin</T></span>
                     </Button>
                   </DrawerTrigger>
                 </div>
@@ -311,7 +312,7 @@ function DropdownItems({ selectedAdmins, resetAll, onModalStateChange }) {
         }
       >
         <div className="py-2 px-1 rounded-1 d-flex flex-row justify-content-between hover-text-primary-400 text-iron-700">
-          <span className="font-size-sm">Delete All</span>
+          <span className="font-size-sm"><T>Delete All</T></span>
           <Trash size={16} strokeWidth={1.5} />
         </div>
       </DropDownMenuItem>
@@ -327,7 +328,7 @@ function DropdownItems({ selectedAdmins, resetAll, onModalStateChange }) {
         }
       >
         <div className="py-2 px-1 rounded-1 d-flex flex-row justify-content-between hover-text-primary-400 text-iron-700">
-          <span className="font-size-sm">Deactivate All</span>
+          <span className="font-size-sm"><T>Deactivate All</T></span>
           <UserRoundMinus size={16} strokeWidth={1.5} />
         </div>
       </DropDownMenuItem>
@@ -343,7 +344,7 @@ function DropdownItems({ selectedAdmins, resetAll, onModalStateChange }) {
         }
       >
         <div className="py-2 px-1 rounded-1 d-flex flex-row justify-content-between hover-text-primary-400 text-iron-700">
-          <span className="font-size-sm">Activate All</span>
+          <span className="font-size-sm"><T>Activate All</T></span>
           <UserRoundPlus size={16} strokeWidth={1.5} />
         </div>
       </DropDownMenuItem>
@@ -477,7 +478,7 @@ function ActionComponent(props) {
         >
           <div>
             <div className="px-2 d-flex flex-row align-items-center w-100 font-size-sm  justify-content-between">
-              <span>Update</span>
+              <span><T>Update</T></span>
               <FilePen size={16} strokeWidth={1.5} />
             </div>
           </div>
@@ -498,7 +499,7 @@ function ActionComponent(props) {
         >
           <div>
             <div className="px-2 d-flex flex-row align-items-center w-100 font-size-sm  justify-content-between">
-              <span>Details</span>
+              <span><T>Details</T></span>
               <ReceiptText size={16} strokeWidth={1.5} />
             </div>
           </div>
@@ -512,7 +513,7 @@ function ActionComponent(props) {
                 >
                   <div>
                     <div className="px-2 d-flex flex-row align-items-center w-100 font-size-sm  justify-content-between">
-                      <span>Manage Permission</span>
+                      <span><T>Manage Permission</T></span>
                       <PermissionIcon />
                     </div>
                   </div>
@@ -525,7 +526,7 @@ function ActionComponent(props) {
                 >
                   <div>
                     <div className="px-2 d-flex flex-row align-items-center w-100 font-size-sm  justify-content-between">
-                      <span>Manage Role</span>
+                      <span><T>Manage Role</T></span>
                       <RoleIcon />
                     </div>
                   </div>
@@ -545,7 +546,7 @@ function ActionComponent(props) {
           >
             <div>
               <div className="px-2 d-flex flex-row align-items-center w-100 font-size-sm  justify-content-between ">
-                <span>Deactivate</span>
+                <span><T>Deactivate</T></span>
                 <CircleOff size={16} strokeWidth={1.5} />
               </div>
             </div>
@@ -565,7 +566,7 @@ function ActionComponent(props) {
           >
             <div>
               <div className="px-2 d-flex flex-row align-items-center w-100 font-size-sm  justify-content-between ">
-                <span>Activate</span>
+                <span><T>Activate</T></span>
                 <CircleCheck size={16} strokeWidth={1.5} />
               </div>
             </div>
@@ -587,7 +588,7 @@ function ActionComponent(props) {
         >
           <div>
             <div className="px-2 d-flex flex-row align-items-center w-100 font-size-sm  justify-content-between">
-              <span>Delete</span>
+              <span><T>Delete</T></span>
               <Trash2 size={16} strokeWidth={1.5} />
             </div>
           </div>

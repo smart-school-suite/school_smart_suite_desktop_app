@@ -5,6 +5,7 @@ import { Outlet, useNavigate } from "react-router-dom";
 import { ModalButton } from "../components/DataTableComponents/ActionComponent";
 import JobPopOver from "../components/Popover/JobPopover";
 import Button from "../components/Buttons/Button";
+import T from "../i18n/T";
 function PromotionLayout() {
       const darkMode = useSelector((state) => state.theme.darkMode);
       const navigate = useNavigate();
@@ -48,14 +49,14 @@ function PromotionLayout() {
               >
                 <Podium size={16} />
               </div>
-              <span className="font-size-sm fw-semibold">Manage Promotion</span>
+              <span className="font-size-sm fw-semibold"><T>Manage Promotion</T></span>
             </div>
             <div className="d-flex flex-row align-items-center gap-2">
               <JobPopOver category={"Resit Fee"} />
               <ModalButton
               >
                 <Button variant="secondary" iconRight="tabler:arrow-down">
-                  Import
+                  <T>Import</T>
                 </Button>
               </ModalButton>
             </div>
@@ -75,7 +76,7 @@ function PromotionLayout() {
                     }`}
                   >
                     <div className="d-flex flex-row align-items-center gap-1">
-                      <span>{tab.title}</span>
+                      <span><T>{tab.title}</T></span>
                     </div>
                   </button>
                   <div

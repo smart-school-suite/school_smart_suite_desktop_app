@@ -13,6 +13,7 @@ import {
 } from "../../../../../utils/semesterTimetable/timeUtils";
 import PeriodOptions from "./PeriodOptions";
 import Button from "../../../../../components/Buttons/Button";
+import T, { tr } from "../../../../../i18n/T";
 function CustomDurationDaysStep({ nextStep, previousStep }) {
   const dispatch = useDispatch();
   const pDState = useSelector(
@@ -40,8 +41,8 @@ function CustomDurationDaysStep({ nextStep, previousStep }) {
 
   return (
     <WizardStep
-      title="Custom duration days"
-      description="Pick the days that use a different period length, then choose the length for each one."
+      title={tr("Custom duration days")}
+      description={tr("Pick the days that use a different period length, then choose the length for each one.")}
       footer={
         <WizardFooter
           onBack={previousStep}
@@ -52,15 +53,15 @@ function CustomDurationDaysStep({ nextStep, previousStep }) {
         />
       }
     >
-      <Section label="Default duration">
+      <Section label={tr("Default duration")}>
         <div className="cw-panel cw-panel--subtle d-flex align-items-center justify-content-between">
           <span className="fw-medium">{pD} minutes</span>
-          <span className="cw-muted">Used by every day you leave unselected</span>
+          <span className="cw-muted"><T>Used by every day you leave unselected</T></span>
         </div>
       </Section>
 
       <Section
-        label="Days with a different length"
+        label={tr("Days with a different length")}
         hint={
           selectedDays.length
             ? `${selectedDays.length} selected`
@@ -75,7 +76,7 @@ function CustomDurationDaysStep({ nextStep, previousStep }) {
       </Section>
 
       {orderedCustomDays.length > 0 && (
-        <Section label="Period length per day">
+        <Section label={tr("Period length per day")}>
           {orderedCustomDays.map((customDay) => (
             <div className="cw-slot pb-3" key={customDay.day}>
               <div className="cw-slot__head">
@@ -84,7 +85,7 @@ function CustomDurationDaysStep({ nextStep, previousStep }) {
                   {customDay.duration_minutes ? (
                     <Badge variant={BADGE_VARIANT.PRIMARY}>{customDay.duration_minutes} min</Badge>
                   ) : (
-                    <Badge variant={BADGE_VARIANT.NEUTRAL}>Not chosen</Badge>
+                    <Badge variant={BADGE_VARIANT.NEUTRAL}><T>Not chosen</T></Badge>
                   )}
                 </span>
                 <Button

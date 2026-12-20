@@ -6,6 +6,7 @@ import { DayTabs, EmptyState, Note, Section, TabPanel, TimeSpan, WizardFooter, W
 import { formatExamDate } from "../../examTimetable/constraints/fields";
 import { formatTime } from "../../utils/semesterTimetable/timeUtils";
 import Button from "../../components/Buttons/Button";
+import { tr } from "../../i18n/T";
 /** Minutes until the proposal expires, refreshed every 15 seconds. */
 const useMinutesLeft = (expiresAt) => {
   const [now, setNow] = useState(() => Date.now());
@@ -63,7 +64,7 @@ function ExamTimeCard({ course, time, selected, recommended, disabled, onSelect,
       </div>
 
       <div className="d-flex flex-row flex-wrap align-items-center gap-3 mt-1 font-size-sm">
-        <span className="d-flex flex-row align-items-center gap-1" title={`${time.halls_needed ?? "?"} hall(s) needed`}>
+        <span className="d-flex flex-row align-items-center gap-1" title={tr("{{halls_needed}} hall(s) needed", { halls_needed: time.halls_needed ?? tr("?") })}>
           <Icon icon="lucide:door-open" width={14} height={14} />
           {time.seats_free} seats free for {time.seats_needed}
         </span>

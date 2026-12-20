@@ -2,6 +2,7 @@ import { useSelector } from "react-redux";
 import { formatNumber } from "../../utils/functions";
 import { DashboardPanel, PanelError, PanelSkeleton } from "../Dashboard/DashboardPanel";
 import { useStudentRegistration } from "../../hooks/dashboard/useDashboardData";
+import T from "../../i18n/T";
 
 const TITLE = "Academic Enrollment";
 
@@ -17,7 +18,7 @@ function StudentRegistrationCard() {
     <DashboardPanel title={TITLE} description="Students registered this academic year.">
       <div className="d-flex flex-column gap-2 h-100">
         <div className="d-flex flex-column px-1">
-          <span className="font-size-xs text-iron-500">Total students</span>
+          <span className="font-size-xs text-iron-500"><T ns="dashboard">Total students</T></span>
           <span className={`fw-semibold ${strong}`} style={{ fontSize: "2.25rem", lineHeight: 1.1 }}>
             {formatNumber(registration?.data?.total_registered_students ?? 0)}
           </span>

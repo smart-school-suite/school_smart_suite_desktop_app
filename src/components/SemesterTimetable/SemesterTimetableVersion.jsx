@@ -26,6 +26,7 @@ import ToastWarning from "../Toast/ToastWarning";
 import Button from "../Buttons/Button";
 import "../../styles/constraintWizard.css";
 import { DRAWER_SIZE, MODAL_SIZE } from "@/constants/ui";
+import { tr } from "../../i18n/T";
 
 const CATEGORY_ICONS = {
   schedule_constraint: "lucide:calendar-clock",
@@ -179,7 +180,7 @@ function VersionList({ semesterTimetable }) {
                         type="button"
                         className="ctl-remove"
                         title={blocker ?? `Delete ${version.label}`}
-                        aria-label={`Delete ${version.label}`}
+                        aria-label={tr("Delete {{label}}", { label: version.label })}
                         onClick={() => setDeleting({ version, configuredCount })}
                       >
                         <Icon icon="lucide:trash-2" width={13} height={13} />
@@ -635,8 +636,8 @@ function ConstraintNavigator() {
                                 <button
                                   type="button"
                                   className="ctl-remove"
-                                  title={`Remove ${constraint.name} settings (you can undo)`}
-                                  aria-label={`Remove ${constraint.name} settings`}
+                                  title={tr("Remove {{name}} settings (you can undo)", { name: constraint.name })}
+                                  aria-label={tr("Remove {{name}} settings", { name: constraint.name })}
                                   onClick={(event) => {
                                     event.stopPropagation();
                                     removeConstraint(constraint);

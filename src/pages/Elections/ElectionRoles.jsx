@@ -40,6 +40,7 @@ import { TableFilterLayout } from "../../components/TableFilters/TableFilterPane
 import { useTableFilters } from "../../components/TableFilters/useTableFilters";
 import Button from "../../components/Buttons/Button";
 import { MODAL_SIZE } from "@/constants/ui";
+import T, { tr } from "../../i18n/T";
 function ElectionRoles() {
   const { data: electionRoles, isLoading, error } = useGetElectionRoles();
   const dispatch = useDispatch();
@@ -98,11 +99,11 @@ function ElectionRoles() {
               mascot="sad"
               height="100%"
               mascotHeight="7rem"
-              title="No positions yet"
-              description="Positions are what people stand for, such as President or Secretary. Each belongs to an election type and has its own seats and office term."
+              title={tr("No positions yet")}
+              description={tr("Positions are what people stand for, such as President or Secretary. Each belongs to an election type and has its own seats and office term.")}
               actions={
-                <DrawerTrigger title="Create Position" placement="right" drawerChildren={CreateElectionRole}>
-                  <Button icon={Plus}>Create Position</Button>
+                <DrawerTrigger title={tr("Create Position")} placement="right" drawerChildren={CreateElectionRole}>
+                  <Button icon={Plus}><T>Create Position</T></Button>
                 </DrawerTrigger>
               }
             />
@@ -115,9 +116,9 @@ function ElectionRoles() {
                   searchPlaceholder="Search positions"
                   onReset={handleResetSelections}
                   actions={
-                    <DrawerTrigger title="Create Position" placement="right" drawerChildren={CreateElectionRole}>
+                    <DrawerTrigger title={tr("Create Position")} placement="right" drawerChildren={CreateElectionRole}>
                       <Button className="text-nowrap">
-                        Create Position
+                        <T>Create Position</T>
                       </Button>
                     </DrawerTrigger>
                   }
@@ -256,7 +257,7 @@ export function ActionComponent(props) {
         >
           <div>
             <div className="px-2 d-flex flex-row align-items-center w-100 font-size-sm  justify-content-between">
-              <span>Update Role</span>
+              <span><T>Update Role</T></span>
               <FilePen size={16} strokeWidth={1.5} />
             </div>
           </div>
@@ -276,7 +277,7 @@ export function ActionComponent(props) {
         >
           <div>
             <div className="px-2 d-flex flex-row align-items-center w-100 font-size-sm  justify-content-between">
-              <span>Position Details</span>
+              <span><T>Position Details</T></span>
               <ReceiptText size={16} strokeWidth={1.5} />
             </div>
           </div>
@@ -296,7 +297,7 @@ export function ActionComponent(props) {
         >
           <div>
             <div className="px-2 d-flex flex-row align-items-center w-100 font-size-sm  justify-content-between">
-              <span>Deactivate Role</span>
+              <span><T>Deactivate Role</T></span>
               <CircleOff size={16} strokeWidth={1.5} />
             </div>
           </div>
@@ -316,7 +317,7 @@ export function ActionComponent(props) {
         >
           <div>
             <div className="px-2 d-flex flex-row align-items-center w-100 font-size-sm  justify-content-between">
-              <span>Activate Role</span>
+              <span><T>Activate Role</T></span>
               <CircleCheck size={16} strokeWidth={1.5} />
             </div>
           </div>
@@ -336,7 +337,7 @@ export function ActionComponent(props) {
         >
           <div>
             <div className="px-2 d-flex flex-row align-items-center w-100 font-size-sm  justify-content-between">
-              <span>Delete Role</span>
+              <span><T>Delete Role</T></span>
               <Trash2 size={16} strokeWidth={1.5} />
             </div>
           </div>
@@ -483,7 +484,7 @@ function DropdownItems({ selectedRoles, resetAll, onModalStateChange }) {
         }
       >
         <div className="py-2 px-1  rounded-1 d-flex flex-row justify-content-between dropdown-content-item dark-mode-text">
-          <span className="font-size-sm">Deactivate All</span>
+          <span className="font-size-sm"><T>Deactivate All</T></span>
           <SuspendIcon />
         </div>
       </DropDownMenuItem>
@@ -499,7 +500,7 @@ function DropdownItems({ selectedRoles, resetAll, onModalStateChange }) {
         }
       >
         <div className="py-2 px-1  rounded-1 d-flex flex-row justify-content-between dropdown-content-item dark-mode-text">
-          <span className="font-size-sm">Activate All</span>
+          <span className="font-size-sm"><T>Activate All</T></span>
           <ActivateIcon />
         </div>
       </DropDownMenuItem>
@@ -515,7 +516,7 @@ function DropdownItems({ selectedRoles, resetAll, onModalStateChange }) {
         }
       >
         <div className="py-2 px-1  rounded-1 d-flex flex-row justify-content-between dropdown-content-item dark-mode-text">
-          <span className="font-size-sm">Delete All</span>
+          <span className="font-size-sm"><T>Delete All</T></span>
           <DeleteIcon />
         </div>
       </DropDownMenuItem>

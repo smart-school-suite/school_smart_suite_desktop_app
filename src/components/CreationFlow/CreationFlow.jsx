@@ -2,6 +2,7 @@ import { differenceInCalendarDays, format, isValid, parseISO } from "date-fns";
 import { CalendarRange, ChevronLeft, Copy, Info, Lightbulb, ShieldCheck, Sparkles } from "lucide-react";
 import RectangleSkeleton from "../SkeletonPageLoader/RectangularSkeleton";
 import Button from "../Buttons/Button";
+import { tr } from "../../i18n/T";
 export const toDate = (value) => {
   const date = value ? parseISO(value) : null;
   return date && isValid(date) ? date : null;
@@ -27,7 +28,7 @@ export const matchesQuery = (values, query) => {
 
 export function FlowStep({ number, total, title, context, tip, children }) {
   return (
-    <section className="d-flex flex-column gap-2" aria-label={`Step ${number} of ${total}: ${title}`}>
+    <section className="d-flex flex-column gap-2" aria-label={tr("Step {{number}} of {{total}}: {{title}}", { number, total, title })}>
       <div className="d-flex flex-column">
         <span className="font-size-xs text-iron-400" aria-live="polite">
           Step {number} of {total}

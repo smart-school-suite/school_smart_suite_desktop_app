@@ -9,6 +9,7 @@ import {
   setInitialData,
   updateScore,
 } from "../../Slices/examEvaluation/caEvaluationSlice";
+import { tr } from "../../i18n/T";
 
 function AddCaScore({ handleClose, rowData }) {
   const dispatch = useDispatch();
@@ -55,7 +56,7 @@ function AddCaScore({ handleClose, rowData }) {
 
   return (
     <ScoreEntryDialog
-      title="Evaluate CA Candidate"
+      title={tr("Evaluate CA Candidate")}
       rowData={rowData}
       isLoading={entry.isLoading}
       error={entry.error}

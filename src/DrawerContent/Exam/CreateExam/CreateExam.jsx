@@ -12,6 +12,7 @@ import { resetCreateExamState } from "../../../Slices/exam/examSlice";
 import { boundsFor, dateError } from "../../../utils/updateRules/dateRules";
 import { SelectedSemester } from "./SelectExamType";
 import Button, { CloseButton } from "../../../components/Buttons/Button";
+import T, { tr } from "../../../i18n/T";
 const TYPE_LABEL = { ca: "Continuous Assessment", exam: "Semester Exam" };
 
 const scoreSchema = numberSchema({
@@ -35,7 +36,7 @@ function ScoreCalculation({ caMax, examMax }) {
     <div className="d-flex flex-column gap-2">
       <div className="d-flex flex-row align-items-center gap-2 fw-medium">
         <Calculator size={16} />
-        <span>Exam score calculation</span>
+        <span><T>Exam score calculation</T></span>
       </div>
       {[
         ["CA maximum", caMax, "primary-background-200"],
@@ -51,7 +52,7 @@ function ScoreCalculation({ caMax, examMax }) {
       ))}
       <HorizontalDashedLine dashed={false} color="#ccc" thickness={0.2} />
       <div className="d-flex flex-row align-items-center justify-content-between">
-        <span className="fw-semibold">Final exam score</span>
+        <span className="fw-semibold"><T>Final exam score</T></span>
         <span className="font-size-lg fw-bold">
           {total.toFixed(2)} <small className="text-iron-400 font-size-sm fw-normal">pts</small>
         </span>
@@ -127,8 +128,8 @@ function CreateExam({ handleClose, previousStep, fullStep, currentStep }) {
   return (
     <>
       <div className="d-flex flex-row align-items-center justify-content-between border-bottom p-2 font-size-sm">
-        <span className="fw-medium">Create Exam</span>
-        <CloseButton aria-label="Close drawer" onClick={close} disabled={isPending} />
+        <span className="fw-medium"><T>Create Exam</T></span>
+        <CloseButton aria-label={tr("Close drawer")} onClick={close} disabled={isPending} />
       </div>
       <div className="drawer-content px-2 font-size-sm pt-2 pb-5">
         <FormErrorBanner ref={errorBannerRef} error={formError} onDismiss={clearFormError} />
@@ -142,7 +143,7 @@ function CreateExam({ handleClose, previousStep, fullStep, currentStep }) {
               <BookOpenCheck size={16} />
             </div>
             <div className="d-flex flex-column">
-              <small className="text-muted">Exam to create</small>
+              <small className="text-muted"><T>Exam to create</T></small>
               <div className="d-flex flex-row align-items-center">
                 <span className="fw-semibold">{examType?.name}</span>
                 <Dot size={14} />
@@ -154,7 +155,7 @@ function CreateExam({ handleClose, previousStep, fullStep, currentStep }) {
 
           <RuleDateField
             id="exam-create-start"
-            label="Start date"
+            label={tr("Start date")}
             value={form.start_date}
             onChange={(value) => set("start_date", value)}
             bounds={startBounds}
@@ -162,7 +163,7 @@ function CreateExam({ handleClose, previousStep, fullStep, currentStep }) {
           />
           <RuleDateField
             id="exam-create-end"
-            label="End date"
+            label={tr("End date")}
             value={form.end_date}
             onChange={(value) => set("end_date", value)}
             bounds={endBounds}
@@ -170,7 +171,7 @@ function CreateExam({ handleClose, previousStep, fullStep, currentStep }) {
           />
           <div className="d-flex flex-column gap-1">
             <label htmlFor="exam-create-score" className="font-size-sm m-0">
-              {isSemesterExam ? "Exam score (without the CA)" : "Max score"}
+              {isSemesterExam ? tr("Exam score (without the CA)") : tr("Max score")}
             </label>
             <NumberInput
               id="exam-create-score"
@@ -192,9 +193,9 @@ function CreateExam({ handleClose, previousStep, fullStep, currentStep }) {
           <HorizontalDashedLine dashed={false} color="#ccc" thickness={0.5} />
           <div className="d-flex flex-row align-items-center justify-content-between p-2">
             <Button variant="ghost" onClick={previousStep} disabled={isPending}>
-              Back (select exam)
+              <T>Back (select exam)</T>
             </Button>
-            <Button onClick={handleSubmit} loading={isPending}>Create Exam</Button>
+            <Button onClick={handleSubmit} loading={isPending}><T>Create Exam</T></Button>
           </div>
         </div>
       </div>

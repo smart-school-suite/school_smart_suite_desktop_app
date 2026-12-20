@@ -16,6 +16,7 @@ import { Icon } from "@iconify/react";
 import FormErrorBanner from "../../components/errors/FormErrorBanner";
 import { useFormError } from "../../hooks/form/useFormError";
 import Button, { CloseButton } from "../../components/Buttons/Button";
+import T, { tr } from "../../i18n/T";
 /**
  * Assigns teachers and school admins to supervise an exam. The resit
  * invigilator page passes its own `usePotential` and `useAssign` hooks and
@@ -55,9 +56,9 @@ function AssignInvigilator({ handleClose, drawerData }) {
     <>
       <div className="d-flex flex-column gap-4">
         <div className="d-flex flex-row align-items-center justify-content-between border-bottom p-2 font-size-sm">
-          <span className="fw-medium">Assign Invigilator</span>
+          <span className="fw-medium"><T>Assign Invigilator</T></span>
           <CloseButton
-            aria-label="Close drawer"
+            aria-label={tr("Close drawer")}
             onClick={() => {
               handleClose();
               dispatch(resetAssignInvigilatorState());
@@ -73,7 +74,7 @@ function AssignInvigilator({ handleClose, drawerData }) {
               <FileText size={16} />
             </div>
             <div className="d-flex flex-column">
-              <small className="text-muted">Selected Exam</small>
+              <small className="text-muted"><T>Selected Exam</T></small>
               <div className="d-flex flex-row align-items-center gap-1 font-size-sm text-capitalize fw-semibold">
                 <span>{selectedExam?.exam_name}</span>
                 {selectedExam?.exam_type && <Dot size={16} />}
@@ -83,7 +84,7 @@ function AssignInvigilator({ handleClose, drawerData }) {
               </div>
             </div>
           </div>
-          <SearchInput placeholder="Search Admin or Teacher" hotkey="Ctrl+T" />
+          <SearchInput placeholder={tr("Search Admin or Teacher")} hotkey="Ctrl+T" />
         </div>
       </div>
       <div className="drawer-content px-2 pt-2 mt-2">
@@ -264,7 +265,7 @@ function AssignInvigilator({ handleClose, drawerData }) {
               }}
               disabled={isPending}
             >
-              Cancel
+              <T>Cancel</T>
             </Button>
             {moduleState?.assignInvigilator?.selectedInvigilator.length > 0 && (
               <Button

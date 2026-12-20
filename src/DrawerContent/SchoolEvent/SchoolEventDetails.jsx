@@ -11,6 +11,7 @@ import { eventImageUrl } from "./CreateSchoolEvent/EventContent";
 import ImageCarousel from "../../components/image/ImageCarousel";
 import RichTextContent from "../../components/TextComponents/RichTextContent";
 import Button from "../../components/Buttons/Button";
+import T, { tr } from "../../i18n/T";
 // Show the time as it was entered (the API's wall-clock time), not shifted to
 // the viewer's timezone: drop any timezone suffix before parsing.
 const formatDateTime = (value, pattern = "MMM d, yyyy h:mm a") => {
@@ -108,7 +109,7 @@ function SchoolEventDetails({ handleClose, drawerData }) {
             </div>
             <HorizontalDashedLine dashed={false} color="#ccc" thickness={0.2} />
             <div className="d-flex flex-column gap-1">
-              <span className="text-iron-400">Description</span>
+              <span className="text-iron-400"><T>Description</T></span>
               <RichTextContent content={event?.description} className="fw-light" />
               <div className="d-flex flex-row align-items-center gap-1 flex-wrap">
                 {parseTags(event?.tags).map((tag) => (
@@ -134,45 +135,45 @@ function SchoolEventDetails({ handleClose, drawerData }) {
               </div>
             </div>
             <HorizontalDashedLine dashed={false} color="#ccc" thickness={0.2} />
-            <DetailRow label="Schedule">
+            <DetailRow label={tr("Schedule")}>
               <span className="d-flex flex-row align-items-center gap-2">
                 <CalendarDays size={14} />
                 {formatDateTime(event?.start_date)} —{" "}
                 {formatDateTime(event?.end_date)}
               </span>
             </DetailRow>
-            <DetailRow label="Location">
+            <DetailRow label={tr("Location")}>
               <span className="d-flex flex-row align-items-center gap-2">
                 <MapPin size={14} />
                 {event?.location}
               </span>
             </DetailRow>
-            <DetailRow label="Organizer">
+            <DetailRow label={tr("Organizer")}>
               <span className="d-flex flex-row align-items-center gap-2">
                 <UserRound size={14} />
                 {event?.organizer}
               </span>
             </DetailRow>
-            <DetailRow label="Event Category">
+            <DetailRow label={tr("Event Category")}>
               {event?.event_category?.name ?? "-"}
             </DetailRow>
-            <DetailRow label="Publish Date">
+            <DetailRow label={tr("Publish Date")}>
               {formatDateTime(event?.published_at)}
             </DetailRow>
-            <DetailRow label="Expiration Date">
+            <DetailRow label={tr("Expiration Date")}>
               {formatDateTime(event?.expires_at)}
             </DetailRow>
-            <span className="text-iron-400">System Info</span>
+            <span className="text-iron-400"><T>System Info</T></span>
             {author && (
-              <DetailRow label="Created By">
+              <DetailRow label={tr("Created By")}>
                 {author?.name} {author?.username ? `(@${author.username})` : ""}
               </DetailRow>
             )}
-            <DetailRow label="Created At">
+            <DetailRow label={tr("Created At")}>
               {formatDateTime(event?.created_at, "MMM d, yyyy")}
             </DetailRow>
             <div className="d-flex flex-column gap-1">
-              <span className="text-iron-400">Updated At</span>
+              <span className="text-iron-400"><T>Updated At</T></span>
               <span className="fw-medium">
                 {formatDateTime(event?.updated_at, "MMM d, yyyy")}
               </span>
@@ -185,7 +186,7 @@ function SchoolEventDetails({ handleClose, drawerData }) {
           <HorizontalDashedLine dashed={false} color="#ccc" thickness={0.5} />
           <div className="d-flex flex-row align-items-center justify-content-between p-2">
             <Button onClick={() => handleClose()}>
-              Close
+              <T>Close</T>
             </Button>
           </div>
         </div>

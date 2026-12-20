@@ -15,6 +15,7 @@ import { IconBox, PANEL, StatusLabel, ironBorder, ironOutline } from "../../comp
 import { PLAN_PROMISES, SALES_CONTACT_URL, formatDate, formatMoney } from "../../utils/subscription/planDisplay";
 import Button from "../../components/Buttons/Button";
 import { DRAWER_SIZE } from "@/constants/ui";
+import T, { tr } from "../../i18n/T";
 const TABS = [
   { id: "plans", label: "Plans" },
   { id: "usage", label: "Usage & limits" },
@@ -56,7 +57,7 @@ function Subscriptions() {
               title={error?.response?.data?.errors?.title ?? "We couldn't load your plans"}
               description={error?.response?.data?.errors?.description ?? "Check your connection and try again."}
               actions={
-                <Button onClick={() => refetch()}>Try again</Button>
+                <Button onClick={() => refetch()}><T>Try again</T></Button>
               }
             />
           ) : !insights?.plans?.length ? (
@@ -64,8 +65,8 @@ function Subscriptions() {
               mascot="sad"
               height="60dvh"
               mascotHeight="7rem"
-              title="No plans available yet"
-              description="There are no active plans for your country. Contact support and we'll set your school up."
+              title={tr("No plans available yet")}
+              description={tr("There are no active plans for your country. Contact support and we'll set your school up.")}
             />
           ) : (
             <Content insights={insights} tab={tab} setTab={setTab} showTab={showTab} plansRef={plansRef} />
@@ -82,12 +83,12 @@ function PageHeader({ subscription }) {
   return (
     <header className="d-flex flex-row flex-wrap align-items-end justify-content-between gap-3">
       <div className="d-flex flex-column gap-1">
-        <h1 className="m-0 font-size-lg fw-semibold text-iron-800">Subscription & Billing</h1>
-        <span className="text-iron-500">Your plan, how your school uses it, and the plans that fit as you grow.</span>
+        <h1 className="m-0 font-size-lg fw-semibold text-iron-800"><T>Subscription & Billing</T></h1>
+        <span className="text-iron-500"><T>Your plan, how your school uses it, and the plans that fit as you grow.</T></span>
       </div>
       {subscription && (
         <div className="d-flex flex-row align-items-center gap-3 font-size-xs text-iron-500">
-          {status && <StatusLabel tone={status.tone} className="text-capitalize">{status.label}</StatusLabel>}
+          {status && <StatusLabel tone={status.tone} className="text-capitalize"><T>{status.label}</T></StatusLabel>}
           <span className="border-start align-self-stretch" aria-hidden="true" />
           <span>
             <strong className="fw-medium text-iron-700">{subscription.plan?.name}</strong> · renews {formatDate(subscription.end_date)}
@@ -129,12 +130,12 @@ function Content({ insights, tab, setTab, showTab, plansRef }) {
       <section ref={plansRef} className="d-flex flex-column gap-3" aria-labelledby="billing-plans-title" style={{ scrollMarginTop: "0.5rem" }}>
         <div className="d-flex flex-row flex-wrap align-items-end justify-content-between gap-3">
           <div className="d-flex flex-column gap-1">
-            <h2 id="billing-plans-title" className="m-0 font-size-md fw-semibold text-iron-800">Plans</h2>
+            <h2 id="billing-plans-title" className="m-0 font-size-md fw-semibold text-iron-800"><T>Plans</T></h2>
             <span className="text-iron-500">
-              Every plan includes the full Smart School Suite. Higher plans raise the limits you use the most.
+              <T>Every plan includes the full Smart School Suite. Higher plans raise the limits you use the most.</T>
             </span>
           </div>
-          <div className="d-inline-flex gap-1 p-1 rounded-3 bg-white" style={ironOutline(200)} role="tablist" aria-label="Plan views">
+          <div className="d-inline-flex gap-1 p-1 rounded-3 bg-white" style={ironOutline(200)} role="tablist" aria-label={tr("Plan views")}>
             {TABS.map((item) => (
               <button
                 key={item.id}
@@ -151,9 +152,9 @@ function Content({ insights, tab, setTab, showTab, plansRef }) {
                 }`}
                 style={{ border: `1px solid ${tab === item.id ? "var(--primary-color-100)" : "transparent"}` }}
               >
-                {item.label}
+                <T>{item.label}</T>
                 {item.id === "usage" && summary?.at_risk > 0 && (
-                  <span className="px-1 rounded-2 primary-background text-white fw-semibold text-center" style={{ minWidth: "1.25rem", fontSize: "0.6875rem", lineHeight: "1.125rem" }} aria-label={`${summary.at_risk} near their limit`}>{summary.at_risk}</span>
+                  <span className="px-1 rounded-2 primary-background text-white fw-semibold text-center" style={{ minWidth: "1.25rem", fontSize: "0.6875rem", lineHeight: "1.125rem" }} aria-label={tr("{{at_risk}} near their limit", { at_risk: summary.at_risk })}>{summary.at_risk}</span>
                 )}
               </button>
             ))}
@@ -190,12 +191,12 @@ function Content({ insights, tab, setTab, showTab, plansRef }) {
         <div className="d-flex flex-row align-items-center gap-3" style={{ minWidth: 0 }}>
           <IconBox icon={Headset} />
           <div className="d-flex flex-column" style={{ minWidth: 0 }}>
-            <span className="fw-semibold text-iron-800">Need custom limits or several campuses?</span>
-            <span className="font-size-xs text-iron-500">Our team builds plans for large institutions and school groups.</span>
+            <span className="fw-semibold text-iron-800"><T>Need custom limits or several campuses?</T></span>
+            <span className="font-size-xs text-iron-500"><T>Our team builds plans for large institutions and school groups.</T></span>
           </div>
         </div>
         <Button variant="secondary" href={SALES_CONTACT_URL}>
-          Talk to sales
+          <T>Talk to sales</T>
         </Button>
       </div>
     </>
@@ -208,20 +209,20 @@ function Overview({ subscription, summary, renewalDue }) {
       icon: Layers,
       label: "Current plan",
       value: subscription.plan?.name ?? "—",
-      hint: `${formatMoney(subscription.plan?.price, subscription.plan?.currency)} / year`,
+      hint: tr("{{price}} / year", { price: formatMoney(subscription.plan?.price, subscription.plan?.currency) }),
     },
     {
       icon: CalendarClock,
-      label: renewalDue ? "Renewal due" : "Renews on",
+      label: renewalDue ? tr("Renewal due") : tr("Renews on"),
       value: formatDate(subscription.end_date),
-      hint: subscription.days_left !== null && subscription.days_left !== undefined ? `${subscription.days_left} days left` : undefined,
+      hint: subscription.days_left !== null && subscription.days_left !== undefined ? tr("{{count}} days left", { count: subscription.days_left }) : undefined,
     },
     {
       icon: Gauge,
       label: "Near their limit",
       value: summary?.at_risk ?? 0,
-      suffix: `of ${summary?.features ?? 0} features`,
-      hint: summary?.at_risk ? "See Usage & limits" : "Everything has room to grow",
+      suffix: tr("of {{count}} features", { count: summary?.features ?? 0 }),
+      hint: summary?.at_risk ? tr("See Usage & limits") : tr("Everything has room to grow"),
     },
     {
       icon: BarChart3,
@@ -232,7 +233,7 @@ function Overview({ subscription, summary, renewalDue }) {
   ];
 
   return (
-    <div className={`${PANEL} row g-0 overflow-hidden`} role="list" aria-label="Subscription overview">
+    <div className={`${PANEL} row g-0 overflow-hidden`} role="list" aria-label={tr("Subscription overview")}>
       {cells.map(({ icon, label, value, suffix, hint }, index) => (
         <div
           key={label}
@@ -242,7 +243,7 @@ function Overview({ subscription, summary, renewalDue }) {
         >
           <IconBox icon={icon} />
           <div className="d-flex flex-column" style={{ minWidth: 0 }}>
-            <span className="font-size-xs text-iron-500">{label}</span>
+            <span className="font-size-xs text-iron-500"><T>{label}</T></span>
             <span className="font-size-md fw-semibold text-iron-800 text-truncate" title={typeof value === "string" ? value : undefined}>
               {value}
               {suffix && <span className="font-size-xs fw-normal text-iron-500 ms-1">{suffix}</span>}
@@ -334,7 +335,7 @@ function PlansPanel({ plans, currentPlan, subscription, renewalDue, focusKeys })
               plan.features?.length > 0 && (
                 <DrawerTrigger
                   className=""
-                  title={`${plan.name} limits`}
+                  title={tr("{{name}} limits", { name: plan.name })}
                   placement="right"
                   size={DRAWER_SIZE.MD}
                   drawerChildren={PlanLimitsDrawer}
@@ -371,19 +372,19 @@ function PlanCta({ plan, currentPlan, subscription, renewalDue, focusKeys }) {
 
   if (plan.action === "current") {
     return renewalDue ? (
-      <ChangePlanButton mode="renew" label="Renew plan" {...props} />
+      <ChangePlanButton mode="renew" label={tr("Renew plan")} {...props} />
     ) : (
       <Button variant="secondary" block disabled>
-        Your current plan
+        <T>Your current plan</T>
       </Button>
     );
   }
   if (plan.action === "upgrade") {
-    return <ChangePlanButton mode="upgrade" label={`Upgrade to ${plan.name}`} primary={plan.is_recommended} {...props} />;
+    return <ChangePlanButton mode="upgrade" label={tr("Upgrade to {{name}}", { name: plan.name })} primary={plan.is_recommended} {...props} />;
   }
   return (
-    <Button variant="secondary" block disabled title="Downgrades are handled by our support team">
-      {plan.action === "downgrade" ? "Below your current plan" : "Available at sign-up"}
+    <Button variant="secondary" block disabled title={tr("Downgrades are handled by our support team")}>
+      {plan.action === "downgrade" ? tr("Below your current plan") : tr("Available at sign-up")}
     </Button>
   );
 }
@@ -395,8 +396,8 @@ function UsagePanel({ usage, summary, plans, currentPlan }) {
         mascot="empty"
         height="16rem"
         mascotHeight="6rem"
-        title="No usage to show yet"
-        description="Usage appears here once your school has an active subscription."
+        title={tr("No usage to show yet")}
+        description={tr("Usage appears here once your school has an active subscription.")}
       />
     );
   }

@@ -19,6 +19,7 @@ import {
 } from "../../utils/functions";
 import { RichTextEditor } from "../../components/FormComponents/RichTextEditor/RichTextEditor";
 import Button from "../../components/Buttons/Button";
+import T from "../../i18n/T";
 function UpdateDepartment({ handleClose, drawerData }) {
   const { mutate: updateDepartment, isPending } =
     useUpdateDepartment(handleClose);
@@ -117,7 +118,7 @@ function UpdateDepartment({ handleClose, drawerData }) {
               <div className="d-flex flex-column gap-3">
                 <div>
                   <label htmlFor="departmentName" className="font-size-sm">
-                    Department Name
+                    <T>Department Name</T>
                   </label>
                   <TextInput
                     onChange={(value) =>
@@ -140,7 +141,7 @@ function UpdateDepartment({ handleClose, drawerData }) {
                 </div>
                 <div>
                   <label htmlFor="description" className="font-size-sm">
-                    Department Description
+                    <T>Department Description</T>
                   </label>
                   <RichTextEditor
                     onChange={(value) =>
@@ -172,9 +173,9 @@ function UpdateDepartment({ handleClose, drawerData }) {
                 />
                 <div className="d-flex flex-row align-items-center justify-content-between p-2">
                   <Button variant="ghost" onClick={() => handleClose()}>
-                    Cancel
+                    <T>Cancel</T>
                   </Button>
-                  <Button onClick={() => handleDepartmentUpdate()} loading={isPending}>Update Department</Button>
+                  <Button onClick={() => handleDepartmentUpdate()} loading={isPending}><T>Update Department</T></Button>
                 </div>
               </div>
             </div>

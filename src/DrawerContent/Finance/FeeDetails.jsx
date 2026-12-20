@@ -12,6 +12,7 @@ import { useGetResitTransactions } from "../../hooks/studentResit/useGetResitTra
 import { assetUrl } from "../../utils/assets";
 import { SECTION_HEADING_CLASS, formatMoney } from "../../utils/finance/additionalFeePayment";
 import { Row, formatDate, methodLabel } from "./FeeTransactionDetails";
+import T, { tr } from "../../i18n/T";
 
 /*
  * One read-only drawer for a student's fee (tuition, registration,
@@ -55,7 +56,7 @@ function Payments({ payments, isLoading, money }) {
   if (payments.length === 0) {
     return (
       <div className="border rounded-3 p-2 font-size-sm text-iron-500 text-center">
-        No payments recorded yet.
+        <T>No payments recorded yet.</T>
       </div>
     );
   }
@@ -134,7 +135,7 @@ export function FeeDetails({ fee, feeLabel, feeRows = [], amounts, payments, han
               <div className="d-flex flex-row align-items-end justify-content-between gap-2">
                 <div className="d-flex flex-column">
                   <span className="font-size-xs text-iron-500">
-                    {settled ? "Fully paid" : "Balance"}
+                    {settled ? tr("Fully paid") : tr("Balance")}
                   </span>
                   <span className="fs-4 fw-semibold lh-sm">
                     {money(settled ? total : balance)}
@@ -151,7 +152,7 @@ export function FeeDetails({ fee, feeLabel, feeRows = [], amounts, payments, han
           </section>
 
           <section className="d-flex flex-column gap-2">
-            <span className={SECTION_HEADING_CLASS}>Fee</span>
+            <span className={SECTION_HEADING_CLASS}><T>Fee</T></span>
             <div className="border rounded-3 d-flex flex-column">
               <div className="p-2 border-bottom font-size-sm fw-semibold">{feeLabel}</div>
               <div className="d-flex flex-column gap-2 p-2">
@@ -160,7 +161,7 @@ export function FeeDetails({ fee, feeLabel, feeRows = [], amounts, payments, han
                     {row.value}
                   </Row>
                 ))}
-                <Row label="Amount" strong>
+                <Row label={tr("Amount")} strong>
                   {money(total)}
                 </Row>
               </div>
@@ -176,11 +177,11 @@ export function FeeDetails({ fee, feeLabel, feeRows = [], amounts, payments, han
           </section>
 
           <section className="d-flex flex-column gap-2">
-            <span className={SECTION_HEADING_CLASS}>Record</span>
+            <span className={SECTION_HEADING_CLASS}><T>Record</T></span>
             <div className="border rounded-3 d-flex flex-column gap-2 p-2">
-              <Row label="Created">{formatDate(f.created_at)}</Row>
+              <Row label={tr("Created")}>{formatDate(f.created_at)}</Row>
               {f.updated_at && f.updated_at !== f.created_at && (
-                <Row label="Updated">{formatDate(f.updated_at)}</Row>
+                <Row label={tr("Updated")}>{formatDate(f.updated_at)}</Row>
               )}
             </div>
           </section>
@@ -191,7 +192,7 @@ export function FeeDetails({ fee, feeLabel, feeRows = [], amounts, payments, han
           <HorizontalDashedLine dashed={false} color="#ccc" thickness={0.5} />
           <div className="d-flex flex-row align-items-center justify-content-end p-2">
             <Button variant="ghost" onClick={() => handleClose?.()}>
-              Close
+              <T>Close</T>
             </Button>
           </div>
         </div>
@@ -230,7 +231,7 @@ export function TuitionFeeDetails({ drawerData, handleClose }) {
       feeRows={[
         { label: "Department", value: f.department },
         { label: "Academic year", value: f.school_year },
-        { label: "Payment format", value: f.payment_format ? (oneTime ? "One time" : "Installments") : null },
+        { label: "Payment format", value: f.payment_format ? (oneTime ? tr("One time") : tr("Installments")) : null },
       ]}
       amounts={{ amount: f.tuition_fee_total, paid: f.amount_paid, balance: f.amount_left, status: f.status }}
       payments={payments}

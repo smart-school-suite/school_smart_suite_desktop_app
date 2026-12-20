@@ -2,6 +2,7 @@ import { useDeleteAdditionalFeeTransaction } from "../../hooks/additionalFee/use
 import FormErrorBanner from "../../components/errors/FormErrorBanner";
 import { useFormError } from "../../hooks/form/useFormError";
 import Button from "../../components/Buttons/Button";
+import T from "../../i18n/T";
 function DeleteTransaction({ rowData, handleClose }) {
   const { id:transactionId } = rowData;
   const { mutate:deleteTransaction, isPending } = useDeleteAdditionalFeeTransaction(handleClose)
@@ -14,10 +15,10 @@ function DeleteTransaction({ rowData, handleClose }) {
   return (
     <>
     <div className="w-100">
-          <h4 className="fw-semibold">Are you absolutely sure?</h4>
+          <h4 className="fw-semibold"><T>Are you absolutely sure?</T></h4>
           <p className="my-3" style={{ fontSize: "0.85rem" }}>
-            This action cannot be undone. This will permanently delete this
-            account and remove this account data from our servers.
+            <T>This action cannot be undone. This will permanently delete this
+            account and remove this account data from our servers.</T>
           </p>
           <FormErrorBanner
             ref={errorBannerRef}
@@ -33,14 +34,14 @@ function DeleteTransaction({ rowData, handleClose }) {
                 handleClose();
               }}
             >
-              Cancel
+              <T>Cancel</T>
             </Button>
             <Button
               className="w-50"
               onClick={handleDeleteTuitionFeeTransaction}
               loading={isPending}
             >
-              Yes, Delete
+              <T>Yes, Delete</T>
             </Button>
           </div>
         </div>

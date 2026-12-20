@@ -31,6 +31,7 @@ import TableToolbar from "../../components/TableFilters/TableToolbar";
 import { TableFilterLayout } from "../../components/TableFilters/TableFilterPanel";
 import { useTableFilters } from "../../components/TableFilters/useTableFilters";
 import { MODAL_SIZE } from "@/constants/ui";
+import T from "../../i18n/T";
 function GraduationRecord() {
   const { data: records, isLoading, error } = useGetGraduationRecords();
   const dispatch = useDispatch();
@@ -171,7 +172,7 @@ export function ActionComponent(props) {
         >
           <div>
             <div className="px-2 d-flex flex-row align-items-center w-100 font-size-sm  justify-content-between">
-              <span>Approve Alumnus</span>
+              <span><T>Approve Alumnus</T></span>
               <GraduationCap size={16} strokeWidth={1.5} />
             </div>
           </div>
@@ -191,7 +192,7 @@ export function ActionComponent(props) {
         >
           <div>
             <div className="px-2 d-flex flex-row align-items-center w-100 font-size-sm  justify-content-between">
-              <span>Approve Continuation</span>
+              <span><T>Approve Continuation</T></span>
               <CircleChevronRight size={16} strokeWidth={1.5} />
             </div>
           </div>
@@ -211,7 +212,7 @@ export function ActionComponent(props) {
         >
           <div>
             <div className="px-2 d-flex flex-row align-items-center w-100 font-size-sm  justify-content-between">
-              <span>Approve Eligibility</span>
+              <span><T>Approve Eligibility</T></span>
               <CircleCheck size={16} strokeWidth={1.5} />
             </div>
           </div>
@@ -231,7 +232,7 @@ export function ActionComponent(props) {
         >
           <div>
             <div className="px-2 d-flex flex-row align-items-center w-100 font-size-sm  justify-content-between">
-              <span>Block Graduation</span>
+              <span><T>Block Graduation</T></span>
               <LockKeyhole size={16} strokeWidth={1.5} />
             </div>
           </div>
@@ -251,7 +252,7 @@ export function ActionComponent(props) {
         >
           <div>
             <div className="px-2 d-flex flex-row align-items-center w-100 font-size-sm  justify-content-between">
-              <span>Mark Ineligible</span>
+              <span><T>Mark Ineligible</T></span>
               <CircleX size={16} strokeWidth={1.5} />
             </div>
           </div>
@@ -271,7 +272,7 @@ export function ActionComponent(props) {
         >
           <div>
             <div className="px-2 d-flex flex-row align-items-center w-100 font-size-sm  justify-content-between">
-              <span>Request Review</span>
+              <span><T>Request Review</T></span>
               <UserStar size={16} strokeWidth={1.5} />
             </div>
           </div>
@@ -291,7 +292,7 @@ export function ActionComponent(props) {
         >
           <div>
             <div className="px-2 d-flex flex-row align-items-center w-100 font-size-sm  justify-content-between">
-              <span>UnBlock</span>
+              <span><T>UnBlock</T></span>
               <LockOpen size={16} strokeWidth={1.5} />
             </div>
           </div>

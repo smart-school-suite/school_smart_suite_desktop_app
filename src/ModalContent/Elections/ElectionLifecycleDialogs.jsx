@@ -5,6 +5,7 @@ import { useCloseElectionVoting } from "../../hooks/election/useCloseElectionVot
 import { useDeleteElection } from "../../hooks/election/useDeleteElection";
 import { usePublishElection } from "../../hooks/election/usePublishElection";
 import { useFormError } from "../../hooks/form/useFormError";
+import { tr } from "../../i18n/T";
 
 // Each dialog receives the election as rowData (ModalButton convention).
 
@@ -34,8 +35,8 @@ export function PublishElectionDialog(props) {
       useAction={usePublishElection}
       fallbackTitle="Failed To Publish Election"
       icon={Rocket}
-      title="Publish election"
-      description="Publishing makes the election visible to its participants. Applications open and voting starts automatically on the scheduled dates."
+      title={tr("Publish election")}
+      description={tr("Publishing makes the election visible to its participants. Applications open and voting starts automatically on the scheduled dates.")}
       confirmLabel="Publish Election"
     />
   );
@@ -48,8 +49,8 @@ export function CloseVotingDialog(props) {
       useAction={useCloseElectionVoting}
       fallbackTitle="Failed To Close Voting"
       icon={Lock}
-      title="Close voting now"
-      description="Voting ends immediately, before the scheduled close time. Voters who have not voted yet will not be able to. You can then review and publish the results."
+      title={tr("Close voting now")}
+      description={tr("Voting ends immediately, before the scheduled close time. Voters who have not voted yet will not be able to. You can then review and publish the results.")}
       confirmLabel="Close Voting"
       tone="danger"
     />
@@ -63,8 +64,8 @@ export function CancelElectionDialog(props) {
       useAction={useCancelElection}
       fallbackTitle="Failed To Cancel Election"
       icon={Ban}
-      title="Cancel election"
-      description="The election stops for everyone. Applications, candidates and ballots are kept for history, but nobody can apply or vote any more. This cannot be undone."
+      title={tr("Cancel election")}
+      description={tr("The election stops for everyone. Applications, candidates and ballots are kept for history, but nobody can apply or vote any more. This cannot be undone.")}
       confirmLabel="Cancel Election"
       cancelLabel="Keep Election"
       tone="danger"
@@ -79,8 +80,8 @@ export function DeleteElectionDialog(props) {
       useAction={useDeleteElection}
       fallbackTitle="Failed To Delete Election"
       icon={Trash2}
-      title="Delete election"
-      description="This permanently deletes the election and its applications. Only drafts or cancelled elections without ballots can be deleted."
+      title={tr("Delete election")}
+      description={tr("This permanently deletes the election and its applications. Only drafts or cancelled elections without ballots can be deleted.")}
       confirmLabel="Delete Election"
       tone="danger"
     />

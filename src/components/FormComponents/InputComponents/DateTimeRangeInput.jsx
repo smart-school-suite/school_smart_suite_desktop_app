@@ -1,6 +1,7 @@
 import { forwardRef, useCallback, useEffect, useImperativeHandle, useState } from "react";
 import InputMask from "react-input-mask";
 import { useSelector } from "react-redux";
+import { tr } from "../../../i18n/T";
 
 export const DateTimeRangeInput = forwardRef(
   (
@@ -49,7 +50,7 @@ export const DateTimeRangeInput = forwardRef(
         } catch (err) {
           setErrors((prev) => ({
             ...prev,
-            start_date: err.message || "Invalid start date & time",
+            start_date: tr(err.message || "Invalid start date & time"),
           }));
           onStartDateTimeValidationChange?.(false);
           return false;
@@ -173,7 +174,7 @@ export const DateTimeRangeInput = forwardRef(
       touched[field] && errors[field]
         ? errors[field]
         : touched[field] && !errors[field] && values[field]
-          ? "Looks Good!"
+          ? tr("Looks Good!")
           : "";
 
     return (

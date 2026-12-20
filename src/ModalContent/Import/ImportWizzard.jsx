@@ -12,6 +12,7 @@ import ImportColumnMatch from "./ImportColumnMatch";
 import ImportFileUpload from "./ImportFileUpload";
 import ImportReview from "./ImportReview";
 import Button from "../../components/Buttons/Button";
+import T, { tr } from "../../i18n/T";
 const STEPS = [
   { step: "upload", label: "Choose file" },
   { step: "match", label: "Match columns" },
@@ -87,8 +88,8 @@ function ImportWizzard({ rowData = {}, handleClose }) {
   if (!config || !Array.isArray(moduleColumns) || moduleColumns.length === 0) {
     return (
       <div className="d-flex flex-column font-size-sm">
-        <DialogHeader icon={FileUp} title={`Import ${moduleName}`} onClose={handleClose} />
-        <div className="p-4 text-iron-600">This import is not available yet. Please contact support.</div>
+        <DialogHeader icon={FileUp} title={tr("Import {{moduleName}}", { moduleName })} onClose={handleClose} />
+        <div className="p-4 text-iron-600"><T>This import is not available yet. Please contact support.</T></div>
       </div>
     );
   }
@@ -99,7 +100,7 @@ function ImportWizzard({ rowData = {}, handleClose }) {
     <div className="d-flex flex-column font-size-sm" style={{ height: "min(86vh, 52rem)" }}>
       <DialogHeader
         icon={FileUp}
-        title={`Import ${moduleName}`}
+        title={tr("Import {{moduleName}}", { moduleName })}
         description={wizard.sheet?.info ? `${wizard.sheet.info.name} · ${wizard.sheet.info.rows.toLocaleString()} rows` : "Add many records at once from a spreadsheet"}
         onClose={requestClose}
         closeDisabled={busy}
@@ -113,18 +114,18 @@ function ImportWizzard({ rowData = {}, handleClose }) {
 
       <div className="border-top px-3 py-2 d-flex flex-row align-items-center justify-content-between gap-2 flex-shrink-0">
         {confirmingClose ? (
-          <div className="d-flex flex-row align-items-center justify-content-between gap-2 w-100" role="alertdialog" aria-label="Discard this import?">
-            <span className="text-iron-700">Close and lose the file and column matches?</span>
+          <div className="d-flex flex-row align-items-center justify-content-between gap-2 w-100" role="alertdialog" aria-label={tr("Discard this import?")}>
+            <span className="text-iron-700"><T>Close and lose the file and column matches?</T></span>
             <div className="d-flex flex-row gap-2">
               <Button
                 variant="secondary"
                 onClick={() => setConfirmingClose(false)}
                 autoFocus
               >
-                Keep importing
+                <T>Keep importing</T>
               </Button>
               <Button danger onClick={() => handleClose?.()}>
-                Discard
+                <T>Discard</T>
               </Button>
             </div>
           </div>
@@ -135,7 +136,7 @@ function ImportWizzard({ rowData = {}, handleClose }) {
               onClick={() => (stepIndex === 0 ? requestClose() : goTo(stepIndex - 1))}
               disabled={busy}
             >
-              {stepIndex === 0 ? "Cancel" : (<><ArrowLeft size={14} /> Back</>)}
+              {stepIndex === 0 ? "Cancel" : (<><ArrowLeft size={14} /> <T>Back</T></>)}
             </Button>
             <div className="d-flex flex-row align-items-center gap-3">
               {primary.hint && <span className="text-iron-500 font-size-xs">{primary.hint}</span>}

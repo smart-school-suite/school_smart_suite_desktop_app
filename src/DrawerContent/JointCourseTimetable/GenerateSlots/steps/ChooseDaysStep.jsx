@@ -19,6 +19,7 @@ import {
   sortDays,
 } from "../../../../utils/semesterTimetable/timeUtils";
 import Button from "../../../../components/Buttons/Button";
+import T, { tr } from "../../../../i18n/T";
 const COURSE_ASSIGNMENT_PATH = "/joint-course";
 // Dropdown option meaning "use the default duration chosen above".
 const SAME_DURATION = "same";
@@ -80,7 +81,7 @@ function ChooseDaysStep({ nextStep, handleClose, drawerData }) {
         <WizardFooter
           onNext={handleNext}
           nextLabel={
-            generate.isPending ? "Finding free slots…" : "Find free slots"
+            generate.isPending ? tr("Finding free slots…") : tr("Find free slots")
           }
           nextDisabled={
             !hasLecturer ||
@@ -133,12 +134,12 @@ function ChooseDaysStep({ nextStep, handleClose, drawerData }) {
           <div className="jcs-context">
             <span
               className="jcs-context__item"
-              title="Source: App Configuration · Timetable Settings"
+              title={tr("Source: App Configuration · Timetable Settings")}
             >
               <Icon icon="lucide:clock" width={14} height={14} />
               School day {formatTime(schoolDay.start)} –{" "}
               {formatTime(schoolDay.end)}
-              <span className="jcs-context__source">App Configuration</span>
+              <span className="jcs-context__source"><T>App Configuration</T></span>
             </span>
           </div>
         )}
@@ -148,10 +149,10 @@ function ChooseDaysStep({ nextStep, handleClose, drawerData }) {
             <div className="d-flex flex-row align-items-center gap-1 fw-semibold">
               <span>01</span>
               <Dot size={12} />
-              <span>Teaching Days</span>
+              <span><T>Teaching Days</T></span>
             </div>
             <span className="font-size-sm text-iron-500">
-              How Long Should Each Teaching Session Last ?
+              <T>How Long Should Each Teaching Session Last ?</T>
             </span>
           </div>
           <DayPicker selected={form.days} onToggle={toggleDay} />
@@ -162,10 +163,10 @@ function ChooseDaysStep({ nextStep, handleClose, drawerData }) {
             <div className="d-flex flex-row align-items-center gap-1 fw-semibold">
               <span>02</span>
               <Dot size={12} />
-              <span>Period Duration</span>
+              <span><T>Period Duration</T></span>
             </div>
             <span className="font-size-sm text-iron-500">
-              How Long Should Each Teaching Session Last ?
+              <T>How Long Should Each Teaching Session Last ?</T>
             </span>
           </div>
           <div
@@ -227,11 +228,11 @@ function ChooseDaysStep({ nextStep, handleClose, drawerData }) {
           <div className="d-flex flex-column gap-2">
             <div className="d-flex flex-column">
               <span className="fw-medium">
-                How should durations be scheduled?
+                <T>How should durations be scheduled?</T>
               </span>
               <span className="font-size-sm text-iron-500">
-                Choose how teaching durations should apply across your selected
-                days.
+                <T>Choose how teaching durations should apply across your selected
+                days.</T>
               </span>
             </div>
             <div
@@ -278,9 +279,9 @@ function ChooseDaysStep({ nextStep, handleClose, drawerData }) {
                   </AnimatePresence>
                 </div>
                 <div className="d-flex flex-column">
-                  <span className="fw-semibold">Same duration</span>
+                  <span className="fw-semibold"><T>Same duration</T></span>
                   <span className="font-size-sm text-iron-500">
-                    All teaching days use one duration.
+                    <T>All teaching days use one duration.</T>
                   </span>
                 </div>
               </motion.div>
@@ -324,9 +325,9 @@ function ChooseDaysStep({ nextStep, handleClose, drawerData }) {
                   </AnimatePresence>
                 </div>
                 <div className="d-flex flex-column">
-                  <span className="fw-semibold">Different durations</span>
+                  <span className="fw-semibold"><T>Different durations</T></span>
                   <span className="font-size-sm text-iron-500">
-                    Customize duration for individual days.
+                    <T>Customize duration for individual days.</T>
                   </span>
                 </div>
               </motion.div>
@@ -350,7 +351,7 @@ function ChooseDaysStep({ nextStep, handleClose, drawerData }) {
                         setOverride(day, id === SAME_DURATION ? null : id)
                       }
                       isLoading={periods.isLoading}
-                      placeholder="Same as above"
+                      placeholder={tr("Same as above")}
                       dropdownWidth={OVERRIDE_WIDTH}
                       optional
                       showFeedback={false}
@@ -376,7 +377,7 @@ function LecturerRequired({ title, onAssign }) {
         className="jcs-alert__icon"
       />
       <div className="d-flex flex-column gap-1">
-        <span className="fw-semibold">A lecturer must be assigned first</span>
+        <span className="fw-semibold"><T>A lecturer must be assigned first</T></span>
         <span>
           {title ?? "This course"} has no lecturer yet. Slots are found around
           the lecturer's other classes, so assign one from the joint course's
@@ -389,7 +390,7 @@ function LecturerRequired({ title, onAssign }) {
             navigate(COURSE_ASSIGNMENT_PATH);
           }}
         >
-          <span>Go to joint courses</span>
+          <span><T>Go to joint courses</T></span>
           <Icon icon="lucide:arrow-up-right" width={15} height={15} />
         </Button>
       </div>

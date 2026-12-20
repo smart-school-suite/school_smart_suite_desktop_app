@@ -1,5 +1,6 @@
 import { Icon } from "@iconify/react";
 import Button from "../../../../../../components/Buttons/Button";
+import T from "../../../../../../i18n/T";
 function IntroductionStep({
   handleClose,
   nextStep,
@@ -11,7 +12,7 @@ function IntroductionStep({
     <>
       <div className="px-2 d-flex flex-column gap-3">
         <div className="d-flex flex-row align-items-center justify-content-between">
-          <span className="fw-semibold">Requested Free Periods</span>
+          <span className="fw-semibold"><T>Requested Free Periods</T></span>
           <span
             onClick={() => {
               handleClose();
@@ -24,8 +25,8 @@ function IntroductionStep({
           <div className="d-flex flex-column gap-3">
             <div className="font-size-sm d-flex flex-row align-items-center justify-content-between">
               <p style={{ width: "450px" }}>
-                Create intentional gaps in student timetables to reduce
-                scheduling load.
+                <T>Create intentional gaps in student timetables to reduce
+                scheduling load.</T>
               </p>
               <p className="text-capitalize">
                 step {currentStep} of {fullStep} completed
@@ -34,26 +35,26 @@ function IntroductionStep({
             <div className="card p-2 rounded-4 d-flex flex-column gap-2">
               <div>
                 <span className="font-size-sm fw-semibold">
-                  What Are Requested Free Periods?
+                  <T>What Are Requested Free Periods?</T>
                 </span>
               </div>
               <div>
                 <div className="d-flex flex-column font-size-sm">
                   <ul>
                     <li>
-                      Requested free periods are specific times where students
-                      should not be assigned classes.
+                      <T>Requested free periods are specific times where students
+                      should not be assigned classes.</T>
                     </li>
                     <li>
-                      The institution remains operational, but the timetable
-                      generator leaves the selected periods empty.
+                      <T>The institution remains operational, but the timetable
+                      generator leaves the selected periods empty.</T>
                     </li>
                   </ul>
                 </div>
               </div>
               <div className="d-flex flex-row align-items-center gap-2 w-100">
                 <div className="d-flex flex-column gap-1 w-50">
-                  <span className="font-size-sm">Without Requested Free</span>
+                  <span className="font-size-sm"><T>Without Requested Free</T></span>
                   <div className="card p-2 rounded-4">
                     <div className="d-flex flex-column font-size-sm align-items-start gap-2 ">
                       <span>08:00 Mathematics</span>
@@ -66,7 +67,7 @@ function IntroductionStep({
                 </div>
                 <div className="d-flex flex-column gap-1 w-50">
                   <span className="font-size-sm">
-                    With Requested Free Periods
+                    <T>With Requested Free Periods</T>
                   </span>
                   <div className="card p-2 rounded-4">
                     <div className="d-flex flex-column font-size-sm align-items-start gap-2 ">
@@ -87,18 +88,18 @@ function IntroductionStep({
             <div className="card p-2 rounded-4 d-flex flex-column gap-2">
               <div>
                 <span className="font-size-sm fw-semibold">
-                  Why is this important
+                  <T>Why is this important</T>
                 </span>
               </div>
               <div>
                 <div className="d-flex flex-column font-size-sm">
                   <ul>
                     <li>
-                      The Timetable generator will only place classes during the
-                      operational periods you defined
+                      <T>The Timetable generator will only place classes during the
+                      operational periods you defined</T>
                     </li>
                     <li>
-                      Anytime outside these hours will be considered unavailable
+                      <T>Anytime outside these hours will be considered unavailable</T>
                     </li>
                   </ul>
                 </div>
@@ -107,20 +108,20 @@ function IntroductionStep({
             <div className="card p-2 rounded-4 d-flex flex-column gap-2">
               <div>
                 <span className="font-size-sm fw-semibold">
-                  How This Affects Scheduling
+                  <T>How This Affects Scheduling</T>
                 </span>
               </div>
               <div>
                 <div className="d-flex flex-column font-size-sm">
                   <ul>
                     <li>
-                      Students will not be assigned classes during requested
-                      free periods
+                      <T>Students will not be assigned classes during requested
+                      free periods</T>
                     </li>
-                    <li>The institution remains operational</li>
-                    <li>Teachers and rooms may still be scheduled elsewhere</li>
+                    <li><T>The institution remains operational</T></li>
+                    <li><T>Teachers and rooms may still be scheduled elsewhere</T></li>
                     <li>
-                      Requested free periods help control timetable density
+                      <T>Requested free periods help control timetable density</T>
                     </li>
                   </ul>
                 </div>
@@ -129,52 +130,52 @@ function IntroductionStep({
             <div className="card p-2 rounded-4 d-flex flex-column gap-2">
               <div>
                 <span className="font-size-sm fw-semibold">
-                  Why Configure Free Periods?
+                  <T>Why Configure Free Periods?</T>
                 </span>
               </div>
               <div>
                 <div className="d-flex flex-column font-size-sm">
                   <ul>
-                    <li>Reduce student workload</li>
-                    <li>Avoid back-to-back classes</li>
-                    <li>Improve timetable flexibility</li>
-                    <li>Create breathing room in schedules</li>
+                    <li><T>Reduce student workload</T></li>
+                    <li><T>Avoid back-to-back classes</T></li>
+                    <li><T>Improve timetable flexibility</T></li>
+                    <li><T>Create breathing room in schedules</T></li>
                   </ul>
                 </div>
               </div>
             </div>
             <div className="d-flex flex-column gap-2">
               <span className="font-size-sm fw-medium">
-                What you will configure
+                <T>What you will configure</T>
               </span>
               <ul>
                 <li>
                   <div className="d-flex flex-column">
                     <span className="font-size-sm fw-medium">
-                      Operational Hours
+                      <T>Operational Hours</T>
                     </span>
                     <p className="font-size-sm text-muted">
-                      Select the days that contain free periods
+                      <T>Select the days that contain free periods</T>
                     </p>
                   </div>
                 </li>
                 <li>
                   <div className="d-flex flex-column">
                     <span className="font-size-sm fw-medium">
-                      Special Exceptions
+                      <T>Special Exceptions</T>
                     </span>
                     <p className="font-size-sm text-muted">
-                      Define the time ranges that should remain free
+                      <T>Define the time ranges that should remain free</T>
                     </p>
                   </div>
                 </li>
                 <li>
                   <div className="d-flex flex-column">
                     <span className="font-size-sm fw-medium">
-                      Special Exceptions
+                      <T>Special Exceptions</T>
                     </span>
                     <p className="font-size-sm text-muted">
-                      Review your schedule before saving
+                      <T>Review your schedule before saving</T>
                     </p>
                   </div>
                 </li>
@@ -185,7 +186,7 @@ function IntroductionStep({
         <div className="w-100 d-flex flex-row align-items-center justify-content-end">
           <div>
             <Button onClick={nextStep}>
-              Next Step
+              <T>Next Step</T>
             </Button>
           </div>
         </div>

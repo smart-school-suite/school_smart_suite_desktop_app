@@ -41,6 +41,7 @@ import {
 import { DEPARTMENT_COLUMNS } from "../../utils/department/departmentColumns";
 import { departmentColDefs } from "../../utils/table/colDefs/department/departmentColDefs";
 import { departmentImportColDefs } from "../../utils/table/colDefs/department/departmentImportColDefs";
+import T, { tr } from "../../i18n/T";
 function Departments() {
   const tableRef = useRef();
   const tableWrapperRef = useRef(null);
@@ -90,7 +91,7 @@ function Departments() {
                 <DepartmentIcon />
               </div>
               <span className="fw-semibold font-size-sm">
-                Manage Department
+                <T>Manage Department</T>
               </span>
             </div>
             <div className="d-flex flex-row align-items-center gap-2">
@@ -113,17 +114,17 @@ function Departments() {
                 }}
               >
                 <Button variant="secondary" iconRight={ArrowUpFromLine}>
-                  Import
+                  <T>Import</T>
                 </Button>
               </ModalButton>
               <DrawerTrigger
-                title="Create Department"
+                title={tr("Create Department")}
                 placement="right"
                 drawerChildren={CreateDepartment}
                 size="lg"
               >
                 <Button className="text-capitalize">
-                  <span>Create Department</span>
+                  <span><T>Create Department</T></span>
                 </Button>
               </DrawerTrigger>
             </div>
@@ -154,13 +155,13 @@ function Departments() {
               </p>
               <div className="d-flex align-items-center gap-2">
                 <DrawerTrigger
-                  title="Create Department"
+                  title={tr("Create Department")}
                   placement="right"
                   drawerChildren={CreateDepartment}
                   size="lg"
                 >
                   <Button className="text-capitalize">
-                    <span>Create Department</span>
+                    <span><T>Create Department</T></span>
                   </Button>
                 </DrawerTrigger>
               </div>
@@ -308,7 +309,7 @@ export function ActionComponent(props) {
         >
           <div>
             <div className="px-2 d-flex flex-row align-items-center w-100 font-size-sm justify-content-between">
-              <span>Update</span>
+              <span><T>Update</T></span>
               <FilePen size={16} strokeWidth={1.5} />
             </div>
           </div>
@@ -327,7 +328,7 @@ export function ActionComponent(props) {
         >
           <div>
             <div className="px-2 d-flex flex-row align-items-center w-100 font-size-sm justify-content-between">
-              <span>Details</span>
+              <span><T>Details</T></span>
               <ReceiptText size={16} strokeWidth={1.5} />
             </div>
           </div>
@@ -346,7 +347,7 @@ export function ActionComponent(props) {
           >
             <div>
               <div className="px-2 d-flex flex-row align-items-center w-100 font-size-sm justify-content-between">
-                <span>Deactivate</span>
+                <span><T>Deactivate</T></span>
                 <CircleOff size={16} strokeWidth={1.5} />
               </div>
             </div>
@@ -364,7 +365,7 @@ export function ActionComponent(props) {
           >
             <div>
               <div className="px-2 d-flex flex-row align-items-center w-100 font-size-sm justify-content-between">
-                <span>Activate</span>
+                <span><T>Activate</T></span>
                 <CircleCheck size={16} strokeWidth={1.5} />
               </div>
             </div>
@@ -383,7 +384,7 @@ export function ActionComponent(props) {
         >
           <div>
             <div className="px-2 d-flex flex-row align-items-center w-100 font-size-sm justify-content-between">
-              <span>Delete</span>
+              <span><T>Delete</T></span>
               <Trash2 size={16} strokeWidth={1.5} />
             </div>
           </div>
@@ -535,7 +536,7 @@ function DropdownItems({ selectedDepartments, resetAll, onModalStateChange }) {
         }
       >
         <div className="py-2 px-1 rounded-1 d-flex flex-row justify-content-between hover-text-primary-400 text-iron-700">
-          <span className="font-size-sm">Delete All</span>
+          <span className="font-size-sm"><T>Delete All</T></span>
           <Trash size={16} strokeWidth={1.5} />
         </div>
       </DropDownMenuItem>
@@ -551,7 +552,7 @@ function DropdownItems({ selectedDepartments, resetAll, onModalStateChange }) {
         }
       >
         <div className="py-2 px-1 rounded-1 d-flex flex-row justify-content-between hover-text-primary-400 text-iron-700">
-          <span className="font-size-sm">Deactivate All</span>
+          <span className="font-size-sm"><T>Deactivate All</T></span>
           <CircleOff size={16} strokeWidth={1.5} />
         </div>
       </DropDownMenuItem>
@@ -567,7 +568,7 @@ function DropdownItems({ selectedDepartments, resetAll, onModalStateChange }) {
         }
       >
         <div className="py-2 px-1 rounded-1 d-flex flex-row justify-content-between hover-text-primary-400 text-iron-700">
-          <span className="font-size-sm">Activate All</span>
+          <span className="font-size-sm"><T>Activate All</T></span>
           <CircleCheck size={16} strokeWidth={1.5} />
         </div>
       </DropDownMenuItem>

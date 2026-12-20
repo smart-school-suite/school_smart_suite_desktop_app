@@ -26,6 +26,7 @@ import {
   numberSchema,
   textareaSchema,
 } from "../../utils/validation";
+import T, { tr } from "../../i18n/T";
 function UpdateJointCourse({ handleClose, drawerData }) {
   const { id: courseId } = drawerData;
   const {
@@ -172,7 +173,7 @@ function UpdateJointCourse({ handleClose, drawerData }) {
               <div className="d-flex flex-column gap-3">
                 <div>
                   <label htmlFor="courseTitle" className="font-size-sm">
-                    Course Title
+                    <T>Course Title</T>
                   </label>
                   <TextInput
                     onChange={(value) =>
@@ -196,7 +197,7 @@ function UpdateJointCourse({ handleClose, drawerData }) {
                 <div className="d-flex flex-row align-items-center gap-2">
                   <div className="w-50">
                     <label htmlFor="courseCode" className="font-size-sm">
-                      Course Code
+                      <T>Course Code</T>
                     </label>
                     <TextInput
                       onChange={(value) =>
@@ -219,7 +220,7 @@ function UpdateJointCourse({ handleClose, drawerData }) {
                   </div>
                   <div className="w-50">
                     <label htmlFor="courseCredit" className="font-size-sm">
-                      Course Credit
+                      <T>Course Credit</T>
                     </label>
                     <NumberInput
                       onChange={(value) =>
@@ -244,7 +245,7 @@ function UpdateJointCourse({ handleClose, drawerData }) {
                 </div>
                 <div>
                   <label htmlFor="hallType" className="font-size-sm">
-                    Course Type
+                    <T>Course Type</T>
                   </label>
                   <MultiSelectDropdown
                     data={courseTypes?.data || []}
@@ -267,7 +268,7 @@ function UpdateJointCourse({ handleClose, drawerData }) {
                 </div>
                 <div>
                   <label htmlFor="semester" className="font-size-sm">
-                    Semester
+                    <T>Semester</T>
                   </label>
                   <CustomDropdown
                     data={semesters.data}
@@ -284,13 +285,13 @@ function UpdateJointCourse({ handleClose, drawerData }) {
                     onError={(value) =>
                       handleStateChange("semester_id", value, setErrors)
                     }
-                    placeholder="Select Semester"
+                    placeholder={tr("Select Semester")}
                     value={formData.semester_id}
                   />
                 </div>
                 <div>
                   <label htmlFor="specialty" className="font-size-sm">
-                    Specialty
+                    <T>Specialty</T>
                   </label>
                   <MultiSelectDropdown
                     data={specialty?.data || []}
@@ -313,7 +314,7 @@ function UpdateJointCourse({ handleClose, drawerData }) {
                 </div>
                 <div>
                   <label htmlFor="courseDescription" className="font-size-sm">
-                    Course Description
+                    <T>Course Description</T>
                   </label>
                   <RichTextEditor
                     onChange={(value) =>
@@ -345,9 +346,9 @@ function UpdateJointCourse({ handleClose, drawerData }) {
                 />
                 <div className="d-flex flex-row align-items-center justify-content-between p-2">
                   <Button variant="ghost" onClick={() => handleClose()}>
-                    Cancel
+                    <T>Cancel</T>
                   </Button>
-                  <Button onClick={() => handleSubmit()} loading={isPending}>Update Joint Course</Button>
+                  <Button onClick={() => handleSubmit()} loading={isPending}><T>Update Joint Course</T></Button>
                 </div>
               </div>
             </div>

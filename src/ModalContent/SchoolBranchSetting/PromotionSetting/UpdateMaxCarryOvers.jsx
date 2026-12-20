@@ -10,6 +10,7 @@ import {
 import FormErrorBanner from "../../../components/errors/FormErrorBanner";
 import { useFormError } from "../../../hooks/form/useFormError";
 import Button from "../../../components/Buttons/Button";
+import T from "../../../i18n/T";
 function UpdateMaxCarryOvers({ handleClose, rowData }) {
   const { formError, errorBannerRef, setClientError, handleServerError, clearFormError } =
     useFormError("Failed To Update Max Carry Overs");
@@ -43,7 +44,7 @@ function UpdateMaxCarryOvers({ handleClose, rowData }) {
   return (
     <>
       <div className="d-flex flex-row align-items-center justify-content-between mb-3 w-100">
-        <span className="m-0">Update Max Carry Over</span>
+        <span className="m-0"><T>Update Max Carry Over</T></span>
         <span
           className="m-0"
           onClick={() => {
@@ -55,7 +56,7 @@ function UpdateMaxCarryOvers({ handleClose, rowData }) {
       </div>
       <div className="w-100">
         <label htmlFor="maxCarryOvers" className="font-size-sm">
-          Max Carry Over
+          <T>Max Carry Over</T>
         </label>
         <TextInput
           placeholder={rowData.value}
@@ -90,7 +91,7 @@ function UpdateMaxCarryOvers({ handleClose, rowData }) {
         }}
         loading={isPending}
       >
-        Update Max Carry Overs
+        <T>Update Max Carry Overs</T>
       </Button>
     </>
   );

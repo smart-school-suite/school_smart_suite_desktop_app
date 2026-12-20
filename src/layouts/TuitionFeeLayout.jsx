@@ -4,6 +4,7 @@ import { MoneyIcon } from "../icons/Icons";
 import { useSelector } from "react-redux";
 import { motion } from "framer-motion";
 import { useNavigate } from "react-router-dom";
+import T from "../i18n/T";
 function TuitionFeeLayout() {
   const darkMode = useSelector((state) => state.theme.darkMode);
   const navigate = useNavigate();
@@ -39,7 +40,7 @@ function TuitionFeeLayout() {
               >
                 <MoneyIcon />
               </div>
-              <span className="font-size-sm fw-semibold">Manage Tuition Fee</span>
+              <span className="font-size-sm fw-semibold"><T>Manage Tuition Fee</T></span>
             </div>
           </div>
           <div className="page-head__tabs d-flex flex-row align-items-center gap-4 font-size-sm">
@@ -57,7 +58,7 @@ function TuitionFeeLayout() {
                     }`}
                   >
                     <div className="d-flex flex-row align-items-center gap-1">
-                      <span>{tab.title}</span>
+                      <span><T>{tab.title}</T></span>
                     </div>
                   </button>
                   <div

@@ -18,6 +18,7 @@ import { filterTeachers, isEmptyListError } from "../../utils/teacher/teacherFil
 
 
 import Button from "../../components/Buttons/Button";
+import T, { tr } from "../../i18n/T";
 function SpecialtySummary({ specialtyId }) {
   const { data, isLoading, error } = useGetSpecialtyDetails(specialtyId);
   const specialty = data?.data;
@@ -27,7 +28,7 @@ function SpecialtySummary({ specialtyId }) {
     return (
       <div className="d-flex flex-row align-items-center gap-2 font-size-sm text-iron-500">
         <Icon icon="lucide:circle-alert" width={16} height={16} />
-        <span>Specialty details could not be loaded.</span>
+        <span><T>Specialty details could not be loaded.</T></span>
       </div>
     );
   }
@@ -163,7 +164,7 @@ export default function AssignTeacherSpecialty({ handleClose, drawerData }) {
           "Your school has no teachers yet. Create teachers first, then come back to assign them to this specialty.",
         actions: (
           <Button icon={Plus} onClick={goToTeachers}>
-            Go to Teachers
+            <T>Go to Teachers</T>
           </Button>
         ),
       }
@@ -182,7 +183,7 @@ export default function AssignTeacherSpecialty({ handleClose, drawerData }) {
       <div className="d-flex flex-column gap-3 pt-2 px-2 pb-2 flex-shrink-0">
         <SpecialtySummary specialtyId={specialtyId} />
         <SearchInput
-          placeholder="Search by name, qualification or level"
+          placeholder={tr("Search by name, qualification or level")}
           value={search}
           onChange={(value) => setSearch(value ?? "")}
           enableShortcut={false}
@@ -202,7 +203,7 @@ export default function AssignTeacherSpecialty({ handleClose, drawerData }) {
               onClick={toggleAllVisible}
               disabled={visibleIds.length === 0}
             >
-              {allVisibleSelected ? "Deselect all" : "Select all"}
+              {allVisibleSelected ? tr("Deselect all") : tr("Select all")}
             </button>
           </div>
         )}
@@ -235,7 +236,7 @@ export default function AssignTeacherSpecialty({ handleClose, drawerData }) {
           <HorizontalDashedLine dashed={false} color="#ccc" thickness={0.5} />
           <div className="d-flex flex-row align-items-center justify-content-between p-2">
             <Button variant="ghost" onClick={() => handleClose?.()}>
-              Cancel
+              <T>Cancel</T>
             </Button>
             <div className="d-flex flex-row align-items-center gap-3">
               {selectedIds.size > 0 && (

@@ -1,6 +1,7 @@
 import { useDispatch } from "react-redux";
 import { resetUpdateContent } from "../../Slices/announcement/announcementSlice";
 import Button, { CloseButton } from "../../components/Buttons/Button";
+import T from "../../i18n/T";
 function UpdateContentDiscardWarning({ handleClose, rowData }) {
   const { handleCloseDrawer } = rowData;
   const dispatch = useDispatch();
@@ -20,23 +21,23 @@ function UpdateContentDiscardWarning({ handleClose, rowData }) {
           <div className="d-flex flex-row align-items-center justify-content-between">
             <div>
               <span className="font-size-sm fw-semibold">
-                Dont Loose Progress
+                <T>Dont Loose Progress</T>
               </span>
             </div>
             <CloseButton onClick={() => handleClose()} />
           </div>
         </div>
         <div className="px-1 d-flex flex-column gap-2 font-size-sm pt-3">
-          <span className="fw-semibold">Are you Absolutely sure ?</span>
+          <span className="fw-semibold"><T>Are you Absolutely sure ?</T></span>
           <p>
-            This action cannot be undone. This will Permanently delete This
-            account and remove this account data from our servers
+            <T>This action cannot be undone. This will Permanently delete This
+            account and remove this account data from our servers</T>
           </p>
         </div>
         <div className="mt-auto border-top p-2" style={{ height: "8dvh" }}>
           <div className="d-flex flex-row align-items-center justify-content-end gap-2 w-100">
             <Button variant="secondary" className="w-50" onClick={() => handleDiscard()}>
-              Discard
+              <T>Discard</T>
             </Button>
             <Button
               className="w-50"
@@ -44,7 +45,7 @@ function UpdateContentDiscardWarning({ handleClose, rowData }) {
                 handleContinue();
               }}
             >
-              Yes, Continue
+              <T>Yes, Continue</T>
             </Button>
           </div>
         </div>

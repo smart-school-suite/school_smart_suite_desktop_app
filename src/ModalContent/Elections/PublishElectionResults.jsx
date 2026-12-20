@@ -4,6 +4,7 @@ import ParticipantIdentity from "../../components/Election/ParticipantIdentity";
 import ConfirmDialog from "../../components/Modals/ConfirmDialog";
 import { usePublishElectionResults } from "../../hooks/election/usePublishElectionResults";
 import { useFormError } from "../../hooks/form/useFormError";
+import T, { tr } from "../../i18n/T";
 
 /**
  * Publish an election's results. Positions with a tie at the last seat need an
@@ -54,8 +55,8 @@ export default function PublishElectionResults({ rowData, handleClose }) {
   return (
     <ConfirmDialog
       icon={Crown}
-      title="Publish results"
-      description="Publishing finalises the election: participants can see the results and the winners become office holders for their tenure. This cannot be undone."
+      title={tr("Publish results")}
+      description={tr("Publishing finalises the election: participants can see the results and the winners become office holders for their tenure. This cannot be undone.")}
       confirmLabel={unresolved.length ? `Resolve ${unresolved.length} tie${unresolved.length > 1 ? "s" : ""} first` : "Publish Results"}
       confirmDisabled={unresolved.length > 0}
       onConfirm={handlePublish}
@@ -67,7 +68,7 @@ export default function PublishElectionResults({ rowData, handleClose }) {
     >
       {winners.length > 0 && (
         <div className="d-flex flex-column gap-2">
-          <span className="text-iron-500 font-size-xs fw-semibold text-uppercase">Confirmed winners</span>
+          <span className="text-iron-500 font-size-xs fw-semibold text-uppercase"><T>Confirmed winners</T></span>
           {winners.map((winner) => (
             <ParticipantIdentity
               key={winner.candidate_id}

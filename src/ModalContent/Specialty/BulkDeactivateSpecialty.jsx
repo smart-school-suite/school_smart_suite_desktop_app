@@ -2,6 +2,7 @@ import FormErrorBanner from "../../components/errors/FormErrorBanner";
 import { useFormError } from "../../hooks/form/useFormError";
 import { useBulkDeactivateSpecialty } from "../../hooks/specialty/useBulkDeactivateSpecialties";
 import Button, { CloseButton } from "../../components/Buttons/Button";
+import T from "../../i18n/T";
 function BulkDeactivateSpecialty({ handleClose, rowData, resetAll }) {
   const { selectedSpecialties } = rowData;
   const { mutate: deactivateSpecialty, isPending } = useBulkDeactivateSpecialty(
@@ -30,7 +31,7 @@ function BulkDeactivateSpecialty({ handleClose, rowData, resetAll }) {
           <div className="d-flex flex-row align-items-center justify-content-between">
             <div>
               <span className="font-size-sm fw-semibold">
-                Deactivate Specialty
+                <T>Deactivate Specialty</T>
               </span>
             </div>
             <CloseButton onClick={() => handleClose()} />
@@ -43,17 +44,17 @@ function BulkDeactivateSpecialty({ handleClose, rowData, resetAll }) {
           className="mb-2"
         />
         <div className="px-1 d-flex flex-column gap-2 font-size-sm pt-3">
-          <span className="fw-semibold">Are you Absolutely sure ?</span>
+          <span className="fw-semibold"><T>Are you Absolutely sure ?</T></span>
           <p>
-            This action cannot be undone. This will Permanently delete This
-            account and remove this account data from our servers
+            <T>This action cannot be undone. This will Permanently delete This
+            account and remove this account data from our servers</T>
           </p>
         </div>
 
         <div className="mt-auto border-top p-2" style={{ height: "8dvh" }}>
           <div className="d-flex flex-row align-items-center justify-content-end gap-2 w-100">
             <Button variant="secondary" className="w-50" onClick={handleClose}>
-              Cancel
+              <T>Cancel</T>
             </Button>
             <Button
               className="w-50"
@@ -62,7 +63,7 @@ function BulkDeactivateSpecialty({ handleClose, rowData, resetAll }) {
               }}
               loading={isPending}
             >
-              Yes, Deactivate All
+              <T>Yes, Deactivate All</T>
             </Button>
           </div>
         </div>

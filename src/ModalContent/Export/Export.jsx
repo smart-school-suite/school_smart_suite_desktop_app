@@ -15,6 +15,7 @@ import ToastSuccess from "../../components/Toast/ToastSuccess";
 import { useFormError } from "../../hooks/form/useFormError";
 import ExportGenerationService from "../../services/export/ExportGenerationService";
 import { SECTION_HEADING_CLASS } from "../../utils/finance/additionalFeePayment";
+import T, { tr } from "../../i18n/T";
 
 const PREVIEW_ROWS = 8;
 
@@ -121,10 +122,10 @@ function EmptyPreview({ title, description }) {
 
 function Preview({ format, title, columns, rows, total }) {
   if (columns.length === 0) {
-    return <EmptyPreview title="No columns chosen" description="Tick at least one column to export." />;
+    return <EmptyPreview title={tr("No columns chosen")} description={tr("Tick at least one column to export.")} />;
   }
   if (total === 0) {
-    return <EmptyPreview title="No rows to export" description="Choose another set of rows." />;
+    return <EmptyPreview title={tr("No rows to export")} description={tr("Choose another set of rows.")} />;
   }
 
   if (format === EXPORT_FORMAT.CSV) {
@@ -270,7 +271,7 @@ function Export({ handleClose, rowData }) {
     if (result?.success) {
       toast.custom(
         <ToastSuccess
-          title="Export Saved"
+          title={tr("Export Saved")}
           description={`${plural(rows.length, "row")} saved as ${formatLabel}.`}
         />,
       );
@@ -285,7 +286,7 @@ function Export({ handleClose, rowData }) {
       <DialogHeader
         icon={ArrowDownFromLine}
         title={title}
-        description="Choose the rows, format and columns to save"
+        description={tr("Choose the rows, format and columns to save")}
         onClose={handleClose}
         closeDisabled={generating}
       />
@@ -296,7 +297,7 @@ function Export({ handleClose, rowData }) {
           style={{ width: "42%", flexShrink: 0 }}
         >
           <section className="d-flex flex-column gap-2">
-            <span className={SECTION_HEADING_CLASS}>Rows</span>
+            <span className={SECTION_HEADING_CLASS}><T>Rows</T></span>
             <div className="d-grid gap-2" style={{ gridTemplateColumns: "repeat(2, minmax(0, 1fr))" }}>
               {SCOPES.map((s) => {
                 const count = rowsByScope[s.id].length;
@@ -320,7 +321,7 @@ function Export({ handleClose, rowData }) {
           </section>
 
           <section className="d-flex flex-column gap-2">
-            <span className={SECTION_HEADING_CLASS}>Format</span>
+            <span className={SECTION_HEADING_CLASS}><T>Format</T></span>
             <div className="d-grid gap-2" style={{ gridTemplateColumns: "repeat(3, minmax(0, 1fr))" }}>
               {FORMATS.map((f) => (
                 <ChoiceTile
@@ -346,10 +347,10 @@ function Export({ handleClose, rowData }) {
               </span>
               <div className="d-flex flex-row align-items-center gap-1">
                 <Button variant="link" size="sm" onClick={() => setChecked(new Set(columns.map((c) => c.field)))}>
-                  All
+                  <T>All</T>
                 </Button>
                 <Button variant="link" size="sm" onClick={() => setChecked(new Set())}>
-                  None
+                  <T>None</T>
                 </Button>
               </div>
             </div>
@@ -361,7 +362,7 @@ function Export({ handleClose, rowData }) {
               size="sm"
             />
             <span className="text-iron-500 font-size-xs">
-              {needle ? "Clear the search to reorder." : "Drag the handles to set the column order."}
+              {needle ? tr("Clear the search to reorder.") : tr("Drag the handles to set the column order.")}
             </span>
             <DndContext sensors={sensors} collisionDetection={closestCenter} onDragEnd={handleDragEnd}>
               <SortableContext items={visible.map((c) => c.field)} strategy={verticalListSortingStrategy}>
@@ -386,7 +387,7 @@ function Export({ handleClose, rowData }) {
 
         <div className="d-flex flex-column gap-2 p-2 flex-grow-1 overflow-hidden">
           <div className="d-flex flex-row align-items-center justify-content-between gap-2">
-            <span className={SECTION_HEADING_CLASS}>Preview</span>
+            <span className={SECTION_HEADING_CLASS}><T>Preview</T></span>
             {rows.length > 0 && exportColumns.length > 0 && (
               <span className="text-iron-500 font-size-xs">
                 First {Math.min(PREVIEW_ROWS, rows.length)} of {plural(rows.length, "row")}
@@ -412,7 +413,7 @@ function Export({ handleClose, rowData }) {
         </span>
         <div className="d-flex flex-row align-items-center gap-2">
           <Button variant="ghost" onClick={handleClose} disabled={generating}>
-            Cancel
+            <T>Cancel</T>
           </Button>
           <Button onClick={handleGenerate} disabled={!canExport} loading={generating}>
             Export {plural(rows.length, "row")}

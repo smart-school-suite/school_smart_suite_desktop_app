@@ -12,6 +12,7 @@ import {
 import { useAuth } from "../../context/authContext";
 import { allFieldsValid, formatNumber } from "../../utils/functions";
 import Button, { CloseButton } from "../../components/Buttons/Button";
+import T from "../../i18n/T";
 function OrangeMobileMoneyPayment({ handleClose, rowData }) {
   const { method, handleCloseDrawer, plan } = rowData;
   const dispatch = useDispatch();
@@ -147,9 +148,9 @@ function OrangeMobileMoneyPayment({ handleClose, rowData }) {
 
         <div className="d-flex flex-column gap-1">
           <div className="d-flex flex-row align-items-center gap-2">
-            <span className="fw-semibold">Promo Code</span>
+            <span className="fw-semibold"><T>Promo Code</T></span>
             <span className="fw-light text-iron-400">
-              Enter Promocode to Benefit from our 10% discount
+              <T>Enter Promocode to Benefit from our 10% discount</T>
             </span>
           </div>
           <TextInput
@@ -174,7 +175,7 @@ function OrangeMobileMoneyPayment({ handleClose, rowData }) {
         </div>
 
         <p className="text-iron-400 fw-light m-0">
-          We'll send a payment request to this number
+          <T>We'll send a payment request to this number</T>
         </p>
 
         <Button

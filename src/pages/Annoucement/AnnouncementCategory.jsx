@@ -34,6 +34,7 @@ import { DeleteIcon, ActivateIcon, SuspendIcon } from "../../icons/ActionIcons";
 import { announcementCategoryColDefs } from "../../utils/table/colDefs/announcement/announcementCategoryColDefs";
 import Button from "../../components/Buttons/Button";
 import { MODAL_SIZE } from "@/constants/ui";
+import T, { tr } from "../../i18n/T";
 // Server titles sometimes end with an emoji ("No Categories Found 📂"); show text only.
 const withoutEmoji = (text) =>
   String(text ?? "")
@@ -84,8 +85,8 @@ function AnnouncementCategory() {
             <RectangleSkeleton width="100%" height="100%" />
           ) : isEmpty ? (
             <CreateFirstState
-              title="No announcement categories yet"
-              description="Categories group your announcements, for example Exams, Events or Fees, so the people receiving them can tell at a glance what each one is about. Create your first category to start."
+              title={tr("No announcement categories yet")}
+              description={tr("Categories group your announcements, for example Exams, Events or Fees, so the people receiving them can tell at a glance what each one is about. Create your first category to start.")}
               createLabel="Create category"
               drawerTitle="Create Announcement Category"
               createDrawer={CreateAnnouncementCategory}
@@ -100,7 +101,7 @@ function AnnouncementCategory() {
                 withoutEmoji(error?.response?.data?.errors?.description) ||
                 "Check your connection and try again."
               }
-              actions={<Button onClick={() => refetch()}>Try again</Button>}
+              actions={<Button onClick={() => refetch()}><T>Try again</T></Button>}
             />
           ) : (
             <>
@@ -246,7 +247,7 @@ export function ActionComponent(props) {
         >
           <div>
             <div className="px-2 d-flex flex-row align-items-center w-100 font-size-sm  justify-content-between">
-              <span>Update</span>
+              <span><T>Update</T></span>
               <FilePen size={16} strokeWidth={1.5} />
             </div>
           </div>
@@ -266,7 +267,7 @@ export function ActionComponent(props) {
         >
           <div>
             <div className="px-2 d-flex flex-row align-items-center w-100 font-size-sm  justify-content-between">
-              <span>Details</span>
+              <span><T>Details</T></span>
               <ReceiptText size={16} strokeWidth={1.5} />
             </div>
           </div>
@@ -286,7 +287,7 @@ export function ActionComponent(props) {
         >
           <div>
             <div className="px-2 d-flex flex-row align-items-center w-100 font-size-sm  justify-content-between">
-              <span>Delete</span>
+              <span><T>Delete</T></span>
               <Trash2 size={16} strokeWidth={1.5} />
             </div>
           </div>
@@ -376,7 +377,7 @@ function DropdownItems({ selectedCourses, resetAll, onModalStateChange }) {
         // onClick={() => handleShowModal(BulkDeleteCourse, "md")}
       >
         <div className="py-2 px-1  rounded-1 d-flex flex-row justify-content-between dropdown-content-item dark-mode-text">
-          <span className="font-size-sm">Delete All</span>
+          <span className="font-size-sm"><T>Delete All</T></span>
           <DeleteIcon />
         </div>
       </DropDownMenuItem>
@@ -386,7 +387,7 @@ function DropdownItems({ selectedCourses, resetAll, onModalStateChange }) {
         // onClick={() => handleShowModal(BulkDeactivateCourse, "md")}
       >
         <div className="py-2 px-1  rounded-1 d-flex flex-row justify-content-between dropdown-content-item dark-mode-text">
-          <span className="font-size-sm">Deactivate All</span>
+          <span className="font-size-sm"><T>Deactivate All</T></span>
           <SuspendIcon />
         </div>
       </DropDownMenuItem>
@@ -396,7 +397,7 @@ function DropdownItems({ selectedCourses, resetAll, onModalStateChange }) {
         // onClick={() => handleShowModal(BulkActivateCourse, "md")}
       >
         <div className="py-2 px-1  rounded-1 d-flex flex-row justify-content-between dropdown-content-item dark-mode-text">
-          <span className="font-size-sm">Activate All</span>
+          <span className="font-size-sm"><T>Activate All</T></span>
           <ActivateIcon />
         </div>
       </DropDownMenuItem>

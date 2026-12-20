@@ -7,6 +7,7 @@ import {
 } from "../../../../../../Slices/SemesterTimetable/semesterTimetableSlice";
 import { timeRangeSchema } from "../../../../../../utils/validation";
 import Button from "../../../../../../components/Buttons/Button";
+import T from "../../../../../../i18n/T";
 function DefaultHoursStep({ handleClose, nextStep, previousStep, fullStep, currentStep }) {
   const operationalPeriodState = useSelector(
     (state) => state.semesterTimetable.hard_constraints.operational_period,
@@ -16,7 +17,7 @@ function DefaultHoursStep({ handleClose, nextStep, previousStep, fullStep, curre
     <>
       <div className="px-2 d-flex flex-column gap-3">
         <div className="d-flex flex-row align-items-center justify-content-between">
-          <span className="fw-semibold">Normal Operating Hours</span>
+          <span className="fw-semibold"><T>Normal Operating Hours</T></span>
           <span
             onClick={() => {
               handleClose();
@@ -29,8 +30,8 @@ function DefaultHoursStep({ handleClose, nextStep, previousStep, fullStep, curre
           <div className="d-flex flex-column gap-3">
             <div className="font-size-sm d-flex flex-row align-items-center justify-content-between">
               <p style={{ width: "500px" }}>
-                Define the hours during which your institution is generally
-                available for scheduling classes
+                <T>Define the hours during which your institution is generally
+                available for scheduling classes</T>
               </p>
               <p className="text-capitalize">
                 step {currentStep} of {fullStep} completed
@@ -39,16 +40,16 @@ function DefaultHoursStep({ handleClose, nextStep, previousStep, fullStep, curre
             <div className="card p-2 rounded-4 d-flex flex-column gap-2">
               <div>
                 <span className="font-size-sm fw-semibold">
-                  Why is this important
+                  <T>Why is this important</T>
                 </span>
               </div>
               <div className="d-flex flex-column font-size-sm">
                 <ul>
                   <li>
-                    These hours establish the scheduling window used by the
-                    timetable generator.
+                    <T>These hours establish the scheduling window used by the
+                    timetable generator.</T>
                   </li>
-                  <li>Classes cannot be placed outside these hours.</li>
+                  <li><T>Classes cannot be placed outside these hours.</T></li>
                 </ul>
               </div>
             </div>
@@ -90,7 +91,7 @@ function DefaultHoursStep({ handleClose, nextStep, previousStep, fullStep, curre
               </div>
               <div className="d-flex flex-row align-items-center gap-2">
                 <div className="d-flex flex-row font-size-sm gap-1">
-                  <span>Opens At</span>
+                  <span><T>Opens At</T></span>
                   <span>{operationalPeriodState.start_time.value}</span>
                 </div>
                 <div>
@@ -99,7 +100,7 @@ function DefaultHoursStep({ handleClose, nextStep, previousStep, fullStep, curre
                   </span>
                 </div>
                 <div className="d-flex flex-row font-size-sm gap-1">
-                  <span>Closes At</span>
+                  <span><T>Closes At</T></span>
                   <span>{operationalPeriodState.end_time.value}</span>
                 </div>
               </div>
@@ -113,12 +114,12 @@ function DefaultHoursStep({ handleClose, nextStep, previousStep, fullStep, curre
                 {" "}
                 <Icon icon="material-symbols:arrow-back-rounded" />{" "}
               </span>
-              <span>Back</span>
+              <span><T>Back</T></span>
             </Button>
           </div>
           <div>
             <Button onClick={nextStep}>
-              Next Step
+              <T>Next Step</T>
             </Button>
           </div>
         </div>

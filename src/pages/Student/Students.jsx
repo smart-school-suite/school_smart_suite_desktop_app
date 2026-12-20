@@ -50,6 +50,7 @@ import { STUDENT_COLUMNS } from "../../utils/student/studentColumns";
 import { studentColDefs } from "../../utils/table/colDefs/student/studentColDefs";
 import Button from "../../components/Buttons/Button";
 import { MODAL_SIZE } from "@/constants/ui";
+import T, { tr } from "../../i18n/T";
 function Students() {
   const { data: students, isLoading, error } = useGetStudents();
   const tableWrapperRef = useRef(null);
@@ -99,7 +100,7 @@ function Students() {
               >
                 <StudentIcon />
               </div>
-              <span className="fw-semibold font-size-sm">Manage Student</span>
+              <span className="fw-semibold font-size-sm"><T>Manage Student</T></span>
             </div>
             <div className="d-flex flex-row align-items-center gap-2">
               <JobPopOver category={"Student"} />
@@ -121,17 +122,17 @@ function Students() {
                 }}
               >
                 <Button variant="secondary" iconRight={ArrowDown}>
-                  Import
+                  <T>Import</T>
                 </Button>
               </ModalButton>
               <DrawerTrigger
-                title="Create Student"
+                title={tr("Create Student")}
                 placement="right"
                 size={DRAWER_SIZE.LG}
                 drawerChildren={CreateStudent}
               >
                 <Button className="text-capitalize">
-                  <span>Create Student</span>
+                  <span><T>Create Student</T></span>
                 </Button>
               </DrawerTrigger>
             </div>
@@ -158,21 +159,21 @@ function Students() {
                 className="mb-3"
               />
               <h5 className="fw-semibold font-size-md mb-1">
-                No Students Available
+                <T>No Students Available</T>
               </h5>
               <p className="text-muted font-size-sm mb-3 max-w-400">
-                No student records were found in the system. Create a new
-                student or import data to get started.
+                <T>No student records were found in the system. Create a new
+                student or import data to get started.</T>
               </p>
               <div className="d-flex align-items-center gap-2">
                 <DrawerTrigger
-                  title="Create Student"
+                  title={tr("Create Student")}
                   placement="right"
                   size={DRAWER_SIZE.LG}
                   drawerChildren={CreateStudent}
                 >
                   <Button className="text-capitalize">
-                    <span>Create Student</span>
+                    <span><T>Create Student</T></span>
                   </Button>
                 </DrawerTrigger>
               </div>
@@ -204,7 +205,7 @@ function Students() {
                       anchorRef={tableWrapperRef}
                       rowCount={rowCount}
                       label={`${
-                        rowCount > 1 ? "Students Selected" : "Student Selected"
+                        rowCount > 1 ? tr("Students Selected") : tr("Student Selected")
                       }`}
                       resetAll={handleResetSelections}
                       dropDownItems={
@@ -315,7 +316,7 @@ export function ActionComponent(props) {
         >
           <div>
             <div className="px-2 d-flex flex-row align-items-center w-100 font-size-sm  justify-content-between">
-              <span>Update Student</span>
+              <span><T>Update Student</T></span>
               <FilePen size={16} strokeWidth={1.5} />
             </div>
           </div>
@@ -335,7 +336,7 @@ export function ActionComponent(props) {
         >
           <div>
             <div className="px-2 d-flex flex-row align-items-center w-100 font-size-sm  justify-content-between">
-              <span>Student Details</span>
+              <span><T>Student Details</T></span>
               <ReceiptText size={16} strokeWidth={1.5} />
             </div>
           </div>
@@ -355,7 +356,7 @@ export function ActionComponent(props) {
         >
           <div>
             <div className="px-2 d-flex flex-row align-items-center w-100 font-size-sm  justify-content-between">
-              <span>Mark As Drop-out</span>
+              <span><T>Mark As Drop-out</T></span>
               <UserRoundArrowLeft size={16} strokeWidth={1.5} />
             </div>
           </div>
@@ -376,7 +377,7 @@ export function ActionComponent(props) {
           >
             <div>
               <div className="px-2 d-flex flex-row align-items-center w-100 font-size-sm  justify-content-between">
-                <span>Deactivate</span>
+                <span><T>Deactivate</T></span>
                 <CircleOff size={16} strokeWidth={1.5} />
               </div>
             </div>
@@ -396,7 +397,7 @@ export function ActionComponent(props) {
           >
             <div>
               <div className="px-2 d-flex flex-row align-items-center w-100 font-size-sm  justify-content-between">
-                <span>Activate</span>
+                <span><T>Activate</T></span>
                 <CircleCheck size={16} strokeWidth={1.5} />
               </div>
             </div>
@@ -417,7 +418,7 @@ export function ActionComponent(props) {
         >
           <div>
             <div className="px-2 d-flex flex-row align-items-center w-100 font-size-sm  justify-content-between">
-              <span>Delete Student</span>
+              <span><T>Delete Student</T></span>
               <Trash2 size={16} strokeWidth={1.5} />
             </div>
           </div>
@@ -563,7 +564,7 @@ function DropdownItems({ selectedStudents, resetAll, onModalStateChange }) {
         }
       >
         <div className="py-2 px-1 rounded-1 d-flex flex-row justify-content-between hover-text-primary-400 text-iron-700">
-          <span className="font-size-sm">Activate All</span>
+          <span className="font-size-sm"><T>Activate All</T></span>
           <UserRoundPlus size={16} strokeWidth={1.5} />
         </div>
       </DropDownMenuItem>
@@ -579,7 +580,7 @@ function DropdownItems({ selectedStudents, resetAll, onModalStateChange }) {
         }
       >
         <div className="py-2 px-1 rounded-1 d-flex flex-row justify-content-between hover-text-primary-400 text-iron-700">
-          <span className="font-size-sm">Deactivate All</span>
+          <span className="font-size-sm"><T>Deactivate All</T></span>
           <UserRoundMinus size={16} strokeWidth={1.5} />
         </div>
       </DropDownMenuItem>
@@ -595,7 +596,7 @@ function DropdownItems({ selectedStudents, resetAll, onModalStateChange }) {
         }
       >
         <div className="py-2 px-1 rounded-1 d-flex flex-row justify-content-between hover-text-primary-400 text-iron-700">
-          <span className="font-size-sm">Mark All As Drop-out</span>
+          <span className="font-size-sm"><T>Mark All As Drop-out</T></span>
           <UserRoundArrowLeft size={16} strokeWidth={1.5} />
         </div>
       </DropDownMenuItem>
@@ -611,7 +612,7 @@ function DropdownItems({ selectedStudents, resetAll, onModalStateChange }) {
         }
       >
         <div className="py-2 px-1 rounded-1 d-flex flex-row justify-content-between hover-text-primary-400 text-iron-700">
-          <span className="font-size-sm">Delete All</span>
+          <span className="font-size-sm"><T>Delete All</T></span>
           <Trash size={16} strokeWidth={1.5} />
         </div>
       </DropDownMenuItem>

@@ -40,6 +40,7 @@ import { TableFilterLayout } from "../../components/TableFilters/TableFilterPane
 import { useTableFilters } from "../../components/TableFilters/useTableFilters";
 import Button from "../../components/Buttons/Button";
 import { MODAL_SIZE } from "@/constants/ui";
+import T, { tr } from "../../i18n/T";
 function StudentBatches() {
   const { data: studentBatches, isLoading, error } = useGetBatches();
   const tableRef = useRef();
@@ -88,7 +89,7 @@ function StudentBatches() {
               >
                 <BatchIcon />
               </div>
-              <span className="fw-semibold font-size-sm">Manage Batches</span>
+              <span className="fw-semibold font-size-sm"><T>Manage Batches</T></span>
             </div>
             <div className="d-flex flex-row align-items-center gap-2">
               <JobPopOver category={"Student Batch"} />
@@ -110,16 +111,16 @@ function StudentBatches() {
                 }}
               >
                 <Button variant="secondary" iconRight={ArrowDown}>
-                  Import
+                  <T>Import</T>
                 </Button>
               </ModalButton>
               <DrawerTrigger
-                title="Create Batch"
+                title={tr("Create Batch")}
                 placement="right"
                 drawerChildren={CreateBatch}
               >
                 <Button className="text-capitalize">
-                  <span>Create Batch</span>
+                  <span><T>Create Batch</T></span>
                 </Button>
               </DrawerTrigger>
             </div>
@@ -146,20 +147,20 @@ function StudentBatches() {
                 className="mb-3"
               />
               <h5 className="fw-semibold font-size-md mb-1">
-                No Student Batches Available
+                <T>No Student Batches Available</T>
               </h5>
               <p className="text-muted font-size-sm mb-3 max-w-400">
-                No student batch records were found in the system. Create a new
-                batch or import data to get started.
+                <T>No student batch records were found in the system. Create a new
+                batch or import data to get started.</T>
               </p>
               <div className="d-flex align-items-center gap-2">
                 <DrawerTrigger
-                  title="Create Batch"
+                  title={tr("Create Batch")}
                   placement="right"
                   drawerChildren={CreateBatch}
                 >
                   <Button className="text-capitalize">
-                    <span>Create Batch</span>
+                    <span><T>Create Batch</T></span>
                   </Button>
                 </DrawerTrigger>
               </div>
@@ -300,7 +301,7 @@ export function ActionComponent(props) {
         >
           <div>
             <div className="px-2 d-flex flex-row align-items-center w-100 font-size-sm  justify-content-between">
-              <span>Update</span>
+              <span><T>Update</T></span>
               <FilePen size={16} strokeWidth={1.5} />
             </div>
           </div>
@@ -320,7 +321,7 @@ export function ActionComponent(props) {
         >
           <div>
             <div className="px-2 d-flex flex-row align-items-center w-100 font-size-sm  justify-content-between">
-              <span>Details</span>
+              <span><T>Details</T></span>
               <ReceiptText size={16} strokeWidth={1.5} />
             </div>
           </div>
@@ -341,7 +342,7 @@ export function ActionComponent(props) {
           >
             <div>
               <div className="px-2 d-flex flex-row align-items-center w-100 font-size-sm  justify-content-between">
-                <span>Deactivate</span>
+                <span><T>Deactivate</T></span>
                 <CircleOff size={16} strokeWidth={1.5} />
               </div>
             </div>
@@ -361,7 +362,7 @@ export function ActionComponent(props) {
           >
             <div>
               <div className="px-2 d-flex flex-row align-items-center w-100 font-size-sm  justify-content-between">
-                <span>Activate</span>
+                <span><T>Activate</T></span>
                 <CircleCheck size={16} strokeWidth={1.5} />
               </div>
             </div>
@@ -382,7 +383,7 @@ export function ActionComponent(props) {
         >
           <div>
             <div className="px-2 d-flex flex-row align-items-center w-100 font-size-sm  justify-content-between">
-              <span>Delete</span>
+              <span><T>Delete</T></span>
               <Trash2 size={16} strokeWidth={1.5} />
             </div>
           </div>
@@ -450,7 +451,7 @@ function DropdownItems({ selectedBatches, resetAll }) {
         resetAll={resetAll}
       >
         <div className="py-2 px-1  rounded-1 d-flex flex-row justify-content-between dropdown-content-item dark-mode-text">
-          <span className="font-size-sm">Delete All</span>
+          <span className="font-size-sm"><T>Delete All</T></span>
           <DeleteIcon />
         </div>
       </ModalButton>
@@ -462,7 +463,7 @@ function DropdownItems({ selectedBatches, resetAll }) {
         resetAll={resetAll}
       >
         <div className="py-2 px-1  rounded-1 d-flex flex-row justify-content-between dropdown-content-item dark-mode-text">
-          <span className="font-size-sm">Deactivate All</span>
+          <span className="font-size-sm"><T>Deactivate All</T></span>
           <SuspendIcon />
         </div>
       </ModalButton>
@@ -474,7 +475,7 @@ function DropdownItems({ selectedBatches, resetAll }) {
         resetAll={resetAll}
       >
         <div className="py-2 px-1  rounded-1 d-flex flex-row justify-content-between dropdown-content-item dark-mode-text">
-          <span className="font-size-sm">Activate All</span>
+          <span className="font-size-sm"><T>Activate All</T></span>
           <ActivateIcon />
         </div>
       </ModalButton>

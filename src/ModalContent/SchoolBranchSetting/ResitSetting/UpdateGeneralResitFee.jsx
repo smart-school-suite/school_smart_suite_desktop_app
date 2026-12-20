@@ -11,6 +11,7 @@ import {
 import FormErrorBanner from "../../../components/errors/FormErrorBanner";
 import { useFormError } from "../../../hooks/form/useFormError";
 import Button from "../../../components/Buttons/Button";
+import T from "../../../i18n/T";
 function UpdateGeneralResitFee({ handleClose, rowData }) {
   const { formError, errorBannerRef, setClientError, handleServerError, clearFormError } =
     useFormError("Failed To Update General Resit Fee");
@@ -47,7 +48,7 @@ function UpdateGeneralResitFee({ handleClose, rowData }) {
   return (
     <>
       <div className="d-flex flex-row align-items-center justify-content-between mb-3 w-100">
-        <span className="m-0">Update General Resit Fee</span>
+        <span className="m-0"><T>Update General Resit Fee</T></span>
         <span
           className="m-0"
           onClick={() => {
@@ -59,7 +60,7 @@ function UpdateGeneralResitFee({ handleClose, rowData }) {
       </div>
       <div className="w-100">
         <label htmlFor="resitFeeRef" className="font-size-sm">
-          Resit Fees
+          <T>Resit Fees</T>
         </label>
         <InputGroup
           placeholder={rowData.value}
@@ -95,7 +96,7 @@ function UpdateGeneralResitFee({ handleClose, rowData }) {
         }}
         loading={isPending}
       >
-        Update Resit Fee
+        <T>Update Resit Fee</T>
       </Button>
     </>
   );

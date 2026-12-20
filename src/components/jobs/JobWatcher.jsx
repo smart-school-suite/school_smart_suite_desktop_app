@@ -12,6 +12,7 @@ import {
 import ToastDanger from "../Toast/ToastDanger";
 import ToastSuccess from "../Toast/ToastSuccess";
 import ToastWarning from "../Toast/ToastWarning";
+import { tr } from "../../i18n/T";
 
 /** How often a running job is checked. */
 const POLL_INTERVAL_MS = 4000;
@@ -23,19 +24,19 @@ const finishedToast = (job) => {
   const description = job.summary ?? job.stage ?? "";
 
   if (job.status === "completed") {
-    return <ToastSuccess title={`${title} finished`} description={description} />;
+    return <ToastSuccess title={tr("{{title}} finished", { title })} description={description} />;
   }
   if (job.status === "completed_with_issues") {
     return (
       <ToastWarning
-        title={`${title} finished with issues`}
-        description={`${description} Open Jobs to see what needs attention.`}
+        title={tr("{{title}} finished with issues", { title })}
+        description={tr("{{description}} Open Jobs to see what needs attention.", { description })}
       />
     );
   }
   return (
     <ToastDanger
-      title={`${title} failed`}
+      title={tr("{{title}} failed", { title })}
       description={job.error_message ?? description}
     />
   );

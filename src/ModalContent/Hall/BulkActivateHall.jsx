@@ -2,6 +2,7 @@ import FormErrorBanner from "../../components/errors/FormErrorBanner";
 import { useBulkActivateHall } from "../../hooks/hall/useBulkActivateHall";
 import { useFormError } from "../../hooks/form/useFormError";
 import Button, { CloseButton } from "../../components/Buttons/Button";
+import T from "../../i18n/T";
 function BulkActivateHall({ handleClose, resetAll, rowData, bulkData }) {
   const selectedHalls = rowData?.selectedHalls ?? bulkData ?? [];
   const { mutate: bulkActivateHall, isPending } = useBulkActivateHall(handleClose, resetAll);
@@ -28,7 +29,7 @@ function BulkActivateHall({ handleClose, resetAll, rowData, bulkData }) {
           <div className="d-flex flex-row align-items-center justify-content-between">
             <div>
               <span className="font-size-sm fw-semibold">
-                Activate Halls
+                <T>Activate Halls</T>
               </span>
             </div>
             <CloseButton onClick={() => handleClose()} />
@@ -41,7 +42,7 @@ function BulkActivateHall({ handleClose, resetAll, rowData, bulkData }) {
           className="mb-2"
         />
         <div className="px-1 d-flex flex-column gap-2 font-size-sm pt-3">
-          <span className="fw-semibold">Are you Absolutely sure ?</span>
+          <span className="fw-semibold"><T>Are you Absolutely sure ?</T></span>
           <p>
             This will mark {hallLabel} as available so they can be used when scheduling timetables and exams.
           </p>
@@ -50,7 +51,7 @@ function BulkActivateHall({ handleClose, resetAll, rowData, bulkData }) {
         <div className="mt-auto border-top p-2" style={{ height: "8dvh" }}>
           <div className="d-flex flex-row align-items-center justify-content-end gap-2 w-100">
             <Button variant="secondary" className="w-50" onClick={handleClose}>
-              Cancel
+              <T>Cancel</T>
             </Button>
             <Button
               className="w-50"
@@ -59,7 +60,7 @@ function BulkActivateHall({ handleClose, resetAll, rowData, bulkData }) {
               }}
               loading={isPending}
             >
-              Yes, Activate
+              <T>Yes, Activate</T>
             </Button>
           </div>
         </div>

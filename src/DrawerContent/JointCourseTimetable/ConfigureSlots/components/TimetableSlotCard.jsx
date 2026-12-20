@@ -13,6 +13,7 @@ import { dayLabel } from "../../../../utils/semesterTimetable/timeUtils";
 import HallSelect from "./HallSelect";
 import SlotRecommendation from "./SlotRecommendation";
 import Button from "../../../../components/Buttons/Button";
+import { tr } from "../../../../i18n/T";
 export const ORIGIN_LABELS = {
   [SLOT_ORIGIN.MANUAL]: "Set manually",
   [SLOT_ORIGIN.RECOMMENDED]: "From suggestion",
@@ -78,10 +79,10 @@ function TimetableSlotCard({
             variant="link"
             disabled={isBusy}
             onClick={() => recommendations.find(slot)}
-            title="Suggest a time and hall when the lecturer and a hall are both free"
+            title={tr("Suggest a time and hall when the lecturer and a hall are both free")}
           >
             <Icon icon="lucide:sparkles" width={14} height={14} />
-            <span>{recommendation ? "Recalculate" : "Find best slot"}</span>
+            <span>{recommendation ? tr("Recalculate") : tr("Find best slot")}</span>
           </Button>
           <Button
             variant="ghost"
@@ -91,8 +92,8 @@ function TimetableSlotCard({
               recommendations.dismiss(slot.id);
               dispatch(resetSlot({ courseId, slotId: slot.id }));
             }}
-            aria-label="Clear this slot's time and hall"
-            title="Clear this slot's time and hall"
+            aria-label={tr("Clear this slot's time and hall")}
+            title={tr("Clear this slot's time and hall")}
           />
           {canRemove && (
             <Button

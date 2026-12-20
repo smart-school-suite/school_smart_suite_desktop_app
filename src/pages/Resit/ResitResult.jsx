@@ -20,6 +20,7 @@ import { ExamIcon } from "../../icons/Icons";
 import PublishResitResult from "../../ModalContent/ResitResults/PublishResitResult";
 import resitResultColDefs from "../../utils/table/colDefs/resit/resitResultColDefs";
 import { MODAL_SIZE } from "@/constants/ui";
+import T from "../../i18n/T";
 
 /**
  * Resit result management, like Manage Exam Result without standings:
@@ -52,8 +53,8 @@ function ResitResult() {
             style={{ height: "140px", width: "140px", objectFit: "contain" }}
             className="mb-3"
           />
-          <h5 className="fw-semibold font-size-md mb-1">No Resit Results Available</h5>
-          <p className="text-muted font-size-sm mb-3 max-w-400">No resit exams were found in the system.</p>
+          <h5 className="fw-semibold font-size-md mb-1"><T>No Resit Results Available</T></h5>
+          <p className="text-muted font-size-sm mb-3 max-w-400"><T>No resit exams were found in the system.</T></p>
         </div>
       ) : (
         <div className="d-flex flex-column gap-3 h-100">
@@ -65,7 +66,7 @@ function ResitResult() {
               >
                 <ExamIcon />
               </div>
-              <span className="fw-semibold font-size-sm">Manage Resit Result</span>
+              <span className="fw-semibold font-size-sm"><T>Manage Resit Result</T></span>
             </div>
           </div>
           <TableToolbar filters={filters} tableRef={tableRef} searchPlaceholder="Search Resit Exam" />
@@ -109,12 +110,12 @@ export function ActionComponent(props) {
           className={ITEM_CLASS}
           onClick={() => setDrawer({ component: ResitPublicationDetails, title: "Publication Details" })}
         >
-          <MenuLabel label="Publication Details" icon={ReceiptText} />
+          <MenuLabel label={tr("Publication Details")} icon={ReceiptText} />
         </DropDownMenuItem>
         <HorizontalLine />
         {canPublish && (
           <DropDownMenuItem className={ITEM_CLASS} onClick={() => setModal(() => PublishResitResult)}>
-            <MenuLabel label={rowData?.publication_status === "scheduled" ? "Reschedule Results" : "Publish Results"} icon={Megaphone} />
+            <MenuLabel label={rowData?.publication_status === "scheduled" ? tr("Reschedule Results") : tr("Publish Results")} icon={Megaphone} />
           </DropDownMenuItem>
         )}
         <HorizontalLine />
@@ -122,7 +123,7 @@ export function ActionComponent(props) {
           className={ITEM_CLASS}
           onClick={() => setDrawer({ component: ResitEvaluationDetails, title: "Evaluation Details" })}
         >
-          <MenuLabel label="Evaluation Details" icon={FileChartColumn} />
+          <MenuLabel label={tr("Evaluation Details")} icon={FileChartColumn} />
         </DropDownMenuItem>
       </ActionButtonDropdown>
       <Drawer

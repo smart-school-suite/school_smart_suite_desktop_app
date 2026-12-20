@@ -4,6 +4,7 @@ import { Fragment } from "react";
 import { useDispatch, useSelector } from "react-redux";
 import { setOperationalPeriodField } from "../../../../../../Slices/SemesterTimetable/semesterTimetableSlice";
 import Button from "../../../../../../components/Buttons/Button";
+import T from "../../../../../../i18n/T";
 function ExceptionDaysStep({
   handleClose,
   nextStep,
@@ -21,7 +22,7 @@ function ExceptionDaysStep({
     <>
       <div className="px-2 d-flex flex-column gap-4">
         <div className="d-flex flex-row align-items-center justify-content-between">
-          <span className="fw-semibold">Customize Specific Days</span>
+          <span className="fw-semibold"><T>Customize Specific Days</T></span>
           <span
             onClick={() => {
               handleClose();
@@ -34,7 +35,7 @@ function ExceptionDaysStep({
           <div className="d-flex flex-column gap-3">
             <div className="font-size-sm d-flex flex-row align-items-center justify-content-between">
               <p style={{ width: "500px" }}>
-                Adjust the operating hours for the days you selected.
+                <T>Adjust the operating hours for the days you selected.</T>
               </p>
               <p className="text-capitalize">
                 step {currentStep} of {fullStep} completed
@@ -43,7 +44,7 @@ function ExceptionDaysStep({
             <div className="card p-2 rounded-4 d-flex flex-column gap-2">
               <div>
                 <span className="font-size-sm fw-semibold">
-                  Normal Operating Hours
+                  <T>Normal Operating Hours</T>
                 </span>
               </div>
               <div className="d-flex flex-column font-size-sm">
@@ -56,12 +57,12 @@ function ExceptionDaysStep({
                       </span>
                     </div>
                   </li>
-                  <li>Applied to all operating days.</li>
+                  <li><T>Applied to all operating days.</T></li>
                 </ul>
               </div>
             </div>
             <div className="d-flex flex-column gap-1">
-              <span className="font-size-sm">Which days are different?</span>
+              <span className="font-size-sm"><T>Which days are different?</T></span>
               <div
                 className="border w-100 p-2 rounded-3 d-flex flex-row align-items-center justify-content-start gap-2"
                 style={{ height: "3rem" }}
@@ -93,7 +94,7 @@ function ExceptionDaysStep({
                   <Icon icon="material-symbols:info-outline-rounded" />
                 </span>
                 <span>
-                  Only select days that do not follow the normal schedule.
+                  <T>Only select days that do not follow the normal schedule.</T>
                 </span>
               </div>
             </div>
@@ -129,7 +130,7 @@ function ExceptionDaysStep({
             {opDaysException.length === 0 ? (
               <div className="d-flex flex-column justify-content-center w-100 align-items-start font-size-sm">
                 <ul>
-                  <li>No Custom Operating Days Selected</li>
+                  <li><T>No Custom Operating Days Selected</T></li>
                   <li>
                     All operating days will use:{" "}
                     {operationalPeriod?.start_time?.value} -{" "}
@@ -158,7 +159,7 @@ function ExceptionDaysStep({
                       {item.day}
                     </li>
                   ))}
-                  <span>Custom operating hours will be configured next.</span>
+                  <span><T>Custom operating hours will be configured next.</T></span>
                 </ul>
               </div>
             )}
@@ -170,12 +171,12 @@ function ExceptionDaysStep({
               <span>
                 <Icon icon="material-symbols:arrow-back-rounded" />
               </span>
-              <span>Back</span>
+              <span><T>Back</T></span>
             </Button>
           </div>
           <div>
             <Button onClick={nextStep}>
-              Next Step
+              <T>Next Step</T>
             </Button>
           </div>
         </div>

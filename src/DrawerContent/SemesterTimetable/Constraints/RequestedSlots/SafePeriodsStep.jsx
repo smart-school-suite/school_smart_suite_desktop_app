@@ -10,6 +10,7 @@ import { dayLayoutFor } from "../../../../utils/semesterTimetable/periodEstimate
 import { allRequests, requestEntryOf, requestsForDay, timeOf } from "../../../../utils/semesterTimetable/requestedSlots";
 import { dayLabel, dayShortLabel, formatTime, fromMinutes, sortDays } from "../../../../utils/semesterTimetable/timeUtils";
 import { availabilityPayload, busyReasons, usePeriodDurationId } from "./availability";
+import T, { tr } from "../../../../i18n/T";
 
 /**
  * Requests picked day by day and subject by subject (a teacher or a course).
@@ -134,7 +135,7 @@ export function SafePeriodsStep({ config, field, subjects, subjectsLoading, noun
       }
     >
       {days.length === 0 ? (
-        <EmptyState title="No days selected" text={`Go back and choose the days these ${config.noun.many} apply to.`} />
+        <EmptyState title={tr("No days selected")} text={`Go back and choose the days these ${config.noun.many} apply to.`} />
       ) : (
         <>
           <SegmentedTabs
@@ -154,7 +155,7 @@ export function SafePeriodsStep({ config, field, subjects, subjectsLoading, noun
             ) : subjects.length === 0 && !subjectsLoading ? (
               <EmptyState
                 icon="lucide:list-checks"
-                title={`No ${noun.many} selected`}
+                title={tr("No {{many}} selected", { many: noun.many })}
                 action={
                   <Button variant="secondary" onClick={() => goToStep?.(chooseStep)}>
                     {chooseLabel}
@@ -204,8 +205,8 @@ function SubjectPeriods({ row, onToggle }) {
         </ul>
       ) : (
         <>
-          {query.error && <Note icon="lucide:circle-alert">Availability couldn't be checked, so every period is shown.</Note>}
-          <ul className="cw-periods cw-periods--grid" aria-label={`Periods for ${subject.name}`}>
+          {query.error && <Note icon="lucide:circle-alert"><T>Availability couldn't be checked, so every period is shown.</T></Note>}
+          <ul className="cw-periods cw-periods--grid" aria-label={tr("Periods for {{name}}", { name: subject.name })}>
             {shown.map((period) => {
               const blocked = Boolean(period.takenBy) && !period.request;
               return (

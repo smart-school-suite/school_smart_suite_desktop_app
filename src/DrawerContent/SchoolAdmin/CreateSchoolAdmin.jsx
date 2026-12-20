@@ -10,6 +10,7 @@ import { useFormError } from "../../hooks/form/useFormError";
 import { useCreateSchoolAdmin } from "../../hooks/schoolAdmin/useCreateSchoolAdmin";
 import { allFieldsValid } from "../../utils/functions";
 import Button from "../../components/Buttons/Button";
+import T from "../../i18n/T";
 function CreateSchoolAdmin({ handleClose }) {
   const { mutate: createAdmin, isPending } = useCreateSchoolAdmin(handleClose);
   const { formError, errorBannerRef, setClientError, handleServerError, clearFormError } =
@@ -70,7 +71,7 @@ function CreateSchoolAdmin({ handleClose }) {
         />
         <div>
           <label htmlFor="firstName" className="font-size-sm">
-            First Name
+            <T>First Name</T>
           </label>
           <TextInput
             onChange={(value) => {
@@ -96,7 +97,7 @@ function CreateSchoolAdmin({ handleClose }) {
         </div>
         <div>
           <label htmlFor="lastName" className="font-size-sm">
-            Last Name
+            <T>Last Name</T>
           </label>
           <TextInput
             onChange={(value) =>
@@ -122,7 +123,7 @@ function CreateSchoolAdmin({ handleClose }) {
         </div>
         <div>
           <label htmlFor="fullname" className="font-size-sm">
-            Full Names
+            <T>Full Names</T>
           </label>
           <TextInput
             onChange={(value) => handleStateChange("name", value, setFormData)}
@@ -146,7 +147,7 @@ function CreateSchoolAdmin({ handleClose }) {
         </div>
         <div>
           <label htmlFor="email" className="font-size-sm">
-            Email
+            <T>Email</T>
           </label>
           <TextInput
             onChange={(value) => handleStateChange("email", value, setFormData)}
@@ -168,9 +169,9 @@ function CreateSchoolAdmin({ handleClose }) {
           <HorizontalDashedLine dashed={false} color="#ccc" thickness={0.5} />
           <div className="d-flex flex-row align-items-center justify-content-between p-2">
             <Button variant="ghost" onClick={() => handleClose()}>
-              Cancel
+              <T>Cancel</T>
             </Button>
-            <Button onClick={() => handleCreateSchoolAdmin()} loading={isPending}>Create School Admin</Button>
+            <Button onClick={() => handleCreateSchoolAdmin()} loading={isPending}><T>Create School Admin</T></Button>
           </div>
         </div>
       </div>

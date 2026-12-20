@@ -18,6 +18,7 @@ import {
 } from "./filterEngine";
 import Button from "../Buttons/Button";
 import "./tableFilters.css";
+import T, { tr } from "../../i18n/T";
 
 const PANEL_WIDTH = 320;
 const sameConditions = (a, b) => JSON.stringify(a) === JSON.stringify(b);
@@ -48,11 +49,11 @@ function TableFilterPanel({ filters }) {
     dispatch(updateCondition({ tableKey, id, changes }));
 
   return (
-    <aside className="tf-panel" aria-label="Filters">
+    <aside className="tf-panel" aria-label={tr("Filters")}>
       <header className="tf-panel__head p-2 text-iron-600">
         <div className="d-flex flex-row align-items-center justify-content-between w-100">
-          <span>General Filter</span>
-          <Button variant="ghost" size="sm" icon={X} onClick={() => filters.togglePanel(false)} aria-label="Close filters" />
+          <span><T>General Filter</T></span>
+          <Button variant="ghost" size="sm" icon={X} onClick={() => filters.togglePanel(false)} aria-label={tr("Close filters")} />
         </div>
       </header>
 
@@ -61,9 +62,9 @@ function TableFilterPanel({ filters }) {
           <div
             className="tf-logic"
             role="radiogroup"
-            aria-label="Combine conditions"
+            aria-label={tr("Combine conditions")}
           >
-            <span className="tf-muted">Rows must match</span>
+            <span className="tf-muted"><T>Rows must match</T></span>
             <div className="tf-seg">
               {[
                 { value: "and", label: "All" },
@@ -94,7 +95,7 @@ function TableFilterPanel({ filters }) {
               <li key={condition.id} className="tf-condition">
                 <div className="tf-condition__head">
                   <span className="tf-condition__join">
-                    {index === 0 ? "Where" : logic === "or" ? "Or" : "And"}
+                    {index === 0 ? "Where" : logic === "or" ? tr("Or") : tr("And")}
                   </span>
                   <Button
                     variant="ghost"
@@ -103,14 +104,14 @@ function TableFilterPanel({ filters }) {
                     onClick={() =>
                       dispatch(removeCondition({ tableKey, id: condition.id }))
                     }
-                    aria-label="Remove condition"
+                    aria-label={tr("Remove condition")}
                   />
                 </div>
                 <div className="tf-condition__fields">
                   <select
                     className="form-select form-select-sm"
                     value={condition.field ?? ""}
-                    aria-label="Column"
+                    aria-label={tr("Column")}
                     onChange={(event) => {
                       const next = columnsByField[event.target.value];
                       update(condition.id, {
@@ -124,10 +125,10 @@ function TableFilterPanel({ filters }) {
                       });
                     }}
                   >
-                    <option value="">Choose a column</option>
+                    <option value=""><T>Choose a column</T></option>
                     {columns.map((item) => (
                       <option key={item.field} value={item.field}>
-                        {item.headerName}
+                        <T>{item.headerName}</T>
                       </option>
                     ))}
                   </select>
@@ -135,7 +136,7 @@ function TableFilterPanel({ filters }) {
                     <select
                       className="form-select form-select-sm"
                       value={condition.match ?? ""}
-                      aria-label="Condition"
+                      aria-label={tr("Condition")}
                       onChange={(event) => {
                         const nextOp = operatorFor(
                           column.type,
@@ -178,7 +179,7 @@ function TableFilterPanel({ filters }) {
         </ol>
 
         <Button variant="secondary" size="sm" block icon={Plus} onClick={() => dispatch(addCondition({ tableKey }))}>
-          Add condition
+          <T>Add condition</T>
         </Button>
 
         {incomplete.length > 0 && (
@@ -202,7 +203,7 @@ function TableFilterPanel({ filters }) {
             onClick={() => dispatch(clearConditions({ tableKey }))}
             disabled={!conditions.some((c) => c.field) && !state.applied.length}
           >
-            Clear
+            <T>Clear</T>
           </Button>
           <Button
             size="sm"
@@ -211,7 +212,7 @@ function TableFilterPanel({ filters }) {
               dispatch(applyConditions({ tableKey, conditions: complete }))
             }
           >
-            Apply
+            <T>Apply</T>
           </Button>
         </div>
       </footer>

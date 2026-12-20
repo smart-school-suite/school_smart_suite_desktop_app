@@ -29,6 +29,7 @@ import { useFormError } from "../../hooks/form/useFormError";
 import { useCreateSchoolSemester } from "../../hooks/schoolSemester/useCreateSchoolSemester";
 import { useGetSchoolSemesterCreationOptions } from "../../hooks/schoolSemester/useGetSchoolSemesterCreationOptions";
 import { dateRangeValidationSchema } from "../../utils/validation";
+import T, { tr } from "../../i18n/T";
 const STEPS = ["Level & semester", "Dates"];
 
 function SemesterChoice({ option, selected, recommended, onSelect }) {
@@ -56,7 +57,7 @@ function SemesterChoice({ option, selected, recommended, onSelect }) {
         ) : recommended ? (
           <Badge
             variant={BADGE_VARIANT.PRIMARY}
-            label="Next up"
+            label={tr("Next up")}
             showIcon={false}
           />
         ) : null}
@@ -137,7 +138,7 @@ function LevelCard({ year, selected, semesterId, onSelect, onSelectSemester }) {
       </div>
       {selected && (
         <div className="d-flex flex-column gap-2" onClick={(event) => event.stopPropagation()}>
-          <FlowTip>{year.recommended_semester_id ? "We picked the next one." : "All semesters are added."}</FlowTip>
+          <FlowTip>{year.recommended_semester_id ? tr("We picked the next one.") : tr("All semesters are added.")}</FlowTip>
           <div className="semester-choices d-grid gap-2">
             {year.semesters.map((option) => (
               <SemesterChoice
@@ -327,7 +328,7 @@ function CreateSemester({ handleClose }) {
                 <div className="d-flex align-items-center gap-2">
                   <div className="flex-grow-1">
                     <SearchInput
-                      placeholder="Search level, specialty or year..."
+                      placeholder={tr("Search level, specialty or year...")}
                       value={query}
                       onChange={setQuery}
                     />
@@ -347,7 +348,7 @@ function CreateSemester({ handleClose }) {
                 ) : (
                   <EmptyState
                     mascot="notFound"
-                    title="No matching levels"
+                    title={tr("No matching levels")}
                     description={`Nothing matches "${debouncedQuery}".`}
                     height="30dvh"
                     mascotHeight="6rem"
@@ -357,7 +358,7 @@ function CreateSemester({ handleClose }) {
                         icon={SearchX}
                         onClick={() => setQuery("")}
                       >
-                        Clear search
+                        <T>Clear search</T>
                       </Button>
                     }
                   />
@@ -368,14 +369,14 @@ function CreateSemester({ handleClose }) {
                   onClick={createAcademicYear}
                 >
                   <CalendarPlus size={13} strokeWidth={1.75} />
-                  Can't find it? Create an academic year
+                  <T>Can't find it? Create an academic year</T>
                 </Button>
               </div>
             ) : (
               <EmptyState
                 mascot="empty"
-                title="No academic years yet"
-                description="Semesters belong to an academic year."
+                title={tr("No academic years yet")}
+                description={tr("Semesters belong to an academic year.")}
                 height="40dvh"
                 mascotHeight="7rem"
                 actions={
@@ -383,7 +384,7 @@ function CreateSemester({ handleClose }) {
                     icon={CalendarPlus}
                     onClick={createAcademicYear}
                   >
-                    Create an academic year
+                    <T>Create an academic year</T>
                   </Button>
                 }
               />
@@ -395,7 +396,7 @@ function CreateSemester({ handleClose }) {
           <FlowStep
             number={2}
             total={STEPS.length}
-            title="Dates"
+            title={tr("Dates")}
             context={`${semester.name} · ${year.label}`}
           >
             <div className="d-flex flex-column gap-2">
@@ -420,7 +421,7 @@ function CreateSemester({ handleClose }) {
                 end={safeRange?.end_date ?? year.end_date}
                 points={safeRangePoints(safeRange, "Within the academic year")}
               />
-              {startsInPast && <FlowNote>Already started? That's fine.</FlowNote>}
+              {startsInPast && <FlowNote><T>Already started? That's fine.</T></FlowNote>}
             </div>
           </FlowStep>
         )}

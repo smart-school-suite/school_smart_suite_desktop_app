@@ -7,15 +7,16 @@ import {
   WizardFooter,
   WizardStep,
 } from "../../../../../components/SemesterTimetable/ConstraintWizard/WizardPrimitives";
+import T, { tr } from "../../../../../i18n/T";
 
 function IntroductionStep({ nextStep }) {
   return (
     <WizardStep
-      title="When can classes take place?"
-      description="The operational period is the window in which your institution is open for teaching. The timetable generator never places a class outside it."
+      title={tr("When can classes take place?")}
+      description={tr("The operational period is the window in which your institution is open for teaching. The timetable generator never places a class outside it.")}
       footer={<WizardFooter onNext={nextStep} nextLabel="Get started" />}
     >
-      <Section label="How it works">
+      <Section label={tr("How it works")}>
         <Panel>
           <PointList
             items={[
@@ -29,12 +30,12 @@ function IntroductionStep({ nextStep }) {
 
       <Section>
         <Note icon="lucide:lightbulb">
-          <strong>Example:</strong> an institution open 8:00 AM – 5:00 PM will
+          <strong><T>Example:</T></strong> an institution open 8:00 AM – 5:00 PM will
           never have a class before 8:00 AM or after 5:00 PM.
         </Note>
       </Section>
 
-      <Section label="What you will set up">
+      <Section label={tr("What you will set up")}>
         <Outline
           items={[
             {

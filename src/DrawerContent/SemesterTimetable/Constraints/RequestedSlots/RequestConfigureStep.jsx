@@ -22,6 +22,7 @@ import {
 import { dayLabel, dayShortLabel, formatTime, fromMinutes, sortDays } from "../../../../utils/semesterTimetable/timeUtils";
 import { useRequestOptions } from "./useRequestOptions";
 import Button from "../../../../components/Buttons/Button";
+import T, { tr } from "../../../../i18n/T";
 
 /**
  * Requests never take typed times: each request picks one of the day's
@@ -88,7 +89,7 @@ function RequestConfigureStep({ config, nextStep, previousStep }) {
       }
     >
       {days.length === 0 ? (
-        <EmptyState title="No days selected" text="Go back and choose the days these requests apply to." />
+        <EmptyState title={tr("No days selected")} text="Go back and choose the days these requests apply to." />
       ) : (
         <>
           <SegmentedTabs
@@ -125,7 +126,7 @@ function RequestConfigureStep({ config, nextStep, previousStep }) {
                 action={
                   <>
                     <Button variant="ghost" size="sm" icon="lucide:rotate-ccw" onClick={() => dispatch(clearRequestDay({ constraint: config.key, day }))}>
-                      Clear day
+                      <T>Clear day</T>
                     </Button>
                     <Button variant="ghost" size="sm" icon="lucide:plus" onClick={add}>
                       Add {config.noun.one}
@@ -278,16 +279,16 @@ function RequestCard({ config, day, index, request, options, hard, layout, teach
           danger
           icon="lucide:x"
           onClick={() => dispatch(removeRequestSlot({ constraint: config.key, day, slotId: request.id }))}
-          aria-label="Remove request"
-          title="Remove request"
+          aria-label={tr("Remove request")}
+          title={tr("Remove request")}
         />
       </div>
 
       {availability.error && (
-        <Note icon="lucide:circle-alert">Availability couldn't be checked. Every period is shown.</Note>
+        <Note icon="lucide:circle-alert"><T>Availability couldn't be checked. Every period is shown.</T></Note>
       )}
 
-      <ul className="cw-periods cw-periods--grid" role="radiogroup" aria-label="Period" aria-busy={availability.isFetching || undefined}>
+      <ul className="cw-periods cw-periods--grid" role="radiogroup" aria-label={tr("Period")} aria-busy={availability.isFetching || undefined}>
         {choices.map((choice) => {
           const blocked = (choice.busy || choice.taken) && !choice.selected;
           return (

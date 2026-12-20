@@ -3,6 +3,7 @@ import { useSelector } from "react-redux";
 import { LineChart } from "../Charts";
 import { CHART_HEIGHT, DashboardPanel, LegendDot, PanelError, PanelSkeleton } from "../Dashboard/DashboardPanel";
 import { useMonthlyExpenses } from "../../hooks/dashboard/useDashboardData";
+import { td } from "../../i18n/T";
 
 const TITLE = "School Expenses Over Months";
 // Light shade of the app blue (utility.css --primary-color-400).
@@ -49,7 +50,7 @@ function MonthlyExpense() {
           {average !== null && (
             <span className="d-inline-flex align-items-center gap-1 font-size-xs text-iron-500">
               <span aria-hidden="true" style={{ width: 12, borderTop: "1.5px dashed #0286c7" }} />
-              Average {money.axis(average)} / month
+              {td("Average {{amount}} / month", { amount: money.axis(average) })}
             </span>
           )}
         </div>
@@ -60,7 +61,7 @@ function MonthlyExpense() {
         <LineChart
           data={rows}
           xKey="month"
-          series={[{ key: "expenses", label: "School expenses", color: LINE_COLOR }]}
+          series={[{ key: "expenses", label: td("School expenses"), color: LINE_COLOR }]}
           height={parseFloat(CHART_HEIGHT) * 16 + 44}
           legend={false}
           formatValue={money.full}
@@ -68,8 +69,8 @@ function MonthlyExpense() {
           referenceLines={average !== null ? [{ y: average, color: "#0286c7" }] : []}
           tooltipVariant="card"
           activeDot="ring"
-          emptyText="No expenses recorded this year yet"
-          ariaLabel="School expenses per month"
+          emptyText={td("No expenses recorded this year yet")}
+          ariaLabel={td("School expenses per month")}
         />
       </div>
     </DashboardPanel>

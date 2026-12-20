@@ -1,3 +1,4 @@
+import { tr } from "../../i18n/T";
 import * as Yup from "yup";
 
 export const academicYearSchema = ({
@@ -25,7 +26,7 @@ export const academicYearSchema = ({
     .test(
       "is-within-range",
       messages.range ||
-        `Academic year must start between ${minStartYear} and ${maxStartYear}`,
+        (() => tr("Academic year must start between {{minStartYear}} and {{maxStartYear}}", { minStartYear, maxStartYear })),
       (val) => {
         if (!val || !/^\d{4}-\d{4}$/.test(val)) return true; // let format handle it
         const start = Number(val.split("-")[0]);

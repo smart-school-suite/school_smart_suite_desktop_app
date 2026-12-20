@@ -15,6 +15,7 @@ import {
 } from "../../../../../../Slices/SemesterTimetable/semesterTimetableSlice";
 
 import Button from "../../../../../../components/Buttons/Button";
+import T, { tr } from "../../../../../../i18n/T";
 function ReviewStep({
   handleClose,
   nextStep,
@@ -100,7 +101,7 @@ function ReviewStep({
     <>
       <div className="px-2 d-flex flex-column gap-3">
         <div className="d-flex flex-row align-items-center justify-content-between">
-          <span className="fw-semibold">Review Requested Free Period</span>
+          <span className="fw-semibold"><T>Review Requested Free Period</T></span>
           <span
             onClick={() => {
               handleClose();
@@ -114,8 +115,8 @@ function ReviewStep({
           <div className="d-flex flex-row align-items-center justify-content-between">
             <div className="font-size-sm">
               <p style={{ width: "500px" }}>
-                Verify your institution's regular operating schedule before
-                continuing.
+                <T>Verify your institution's regular operating schedule before
+                continuing.</T>
               </p>
             </div>
             <div>
@@ -144,8 +145,8 @@ function ReviewStep({
                         <Button
                           variant="ghost"
                           icon={<Icon icon="material-symbols:cancel-outline-rounded" width={20} height={20} />}
-                          aria-label="Remove"
-                          title="Remove"
+                          aria-label={tr("Remove")}
+                          title={tr("Remove")}
                           onClick={() => {
                             dispatch(
                               removeRequestedFreePeriodSlot({
@@ -237,23 +238,23 @@ function ReviewStep({
           className="card rounded-4 d-flex flex-column gap-2 font-size-sm bg-white"
           style={{ padding: "0.7rem" }}
         >
-          <span>Summary</span>
+          <span><T>Summary</T></span>
           <div className="d-flex flex-row align-items-center justify-content-between">
             <div className="d-flex flex-row align-items-center gap-2">
               <Icon icon="mingcute:time-line" width={16} height={16} />
-              <span className="fw-semibold">Total Hours</span>
+              <span className="fw-semibold"><T>Total Hours</T></span>
             </div>
             <span className="fw-semibold">
-              <NumberFlow value={calculateTotalHoursAllDays()} /> Hours
+              <NumberFlow value={calculateTotalHoursAllDays()} /> <T>Hours</T>
             </span>
           </div>
           <div className="d-flex flex-row align-items-center justify-content-between">
             <div className="d-flex flex-row align-items-center gap-2">
               <Icon icon="lucide:calendar-days" width={16} height={16} />
-              <span className="fw-semibold">Total Free Periods</span>
+              <span className="fw-semibold"><T>Total Free Periods</T></span>
             </div>
             <span className="fw-semibold">
-              <NumberFlow value={calculateTotalSlotsAllDays()} /> Slots
+              <NumberFlow value={calculateTotalSlotsAllDays()} /> <T>Slots</T>
             </span>
           </div>
         </div>
@@ -264,7 +265,7 @@ function ReviewStep({
               <span>
                 <Icon icon="material-symbols:arrow-back-rounded" />{" "}
               </span>
-              <span>Back</span>
+              <span><T>Back</T></span>
             </Button>
           </div>
           <div>
@@ -281,7 +282,7 @@ function ReviewStep({
                 );
               }}
             >
-              Finish
+              <T>Finish</T>
             </Button>
           </div>
         </div>

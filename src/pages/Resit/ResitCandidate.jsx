@@ -29,6 +29,7 @@ import { useTableFilters } from "../../components/TableFilters/useTableFilters";
 import BulkActionsToast from "../../components/Toast/BulkActionsToast";
 import CustomTooltip from "../../components/Tooltips/Tooltip";
 import { MODAL_SIZE } from "@/constants/ui";
+import T from "../../i18n/T";
 function ResitCandidates() {
   const { data: resitCandidates, isLoading, error } = useGetResitCandidates();
   const dispatch = useDispatch();
@@ -84,10 +85,10 @@ function ResitCandidates() {
               className="mb-3"
             />
             <h5 className="fw-semibold font-size-md mb-1">
-              No Resit Candidates Available
+              <T>No Resit Candidates Available</T>
             </h5>
             <p className="text-muted font-size-sm mb-3 max-w-400">
-              No resit candidate records were found for the selected session.
+              <T>No resit candidate records were found for the selected session.</T>
             </p>
           </div>
         ) : (
@@ -108,7 +109,7 @@ function ResitCandidates() {
                     <ExamCandidateIcon />
                   </div>
                   <span className="fw-semibold font-size-sm">
-                    Manage Resit Candidates
+                    <T>Manage Resit Candidates</T>
                   </span>
                 </div>
                 <div className="d-flex flex-row align-items-center gap-2">
@@ -257,7 +258,7 @@ function ActionComponent(props) {
           >
             <div>
               <div className="px-2 d-flex flex-row align-items-center w-100 font-size-sm justify-content-between">
-                <span>Update Resit Scores</span>
+                <span><T>Update Resit Scores</T></span>
                 <FilePen size={16} strokeWidth={1.5} />
               </div>
             </div>
@@ -277,7 +278,7 @@ function ActionComponent(props) {
           >
             <div>
               <div className="px-2 d-flex flex-row align-items-center w-100 font-size-sm justify-content-between">
-                <span>Add Resit Scores</span>
+                <span><T>Add Resit Scores</T></span>
                 <FilePlus size={16} strokeWidth={1.5} />
               </div>
             </div>
@@ -298,7 +299,7 @@ function ActionComponent(props) {
         >
           <div>
             <div className="px-2 d-flex flex-row align-items-center w-100 font-size-sm  justify-content-between">
-              <span>Resit Exam Result</span>
+              <span><T>Resit Exam Result</T></span>
               <FileChartColumn size={16} strokeWidth={1.5} />
             </div>
           </div>
@@ -312,7 +313,7 @@ function ActionComponent(props) {
         >
           <div>
             <div className="px-2 d-flex flex-row align-items-center w-100 font-size-sm justify-content-between">
-              <span>Delete Candidate</span>
+              <span><T>Delete Candidate</T></span>
               <Trash2 size={16} strokeWidth={1.5} />
             </div>
           </div>
@@ -332,7 +333,7 @@ function ActionComponent(props) {
         >
           <div>
             <div className="px-2 d-flex flex-row align-items-center w-100 font-size-sm  justify-content-between">
-              <span>Delete Resit Scores</span>
+              <span><T>Delete Resit Scores</T></span>
               <Trash2 size={16} strokeWidth={1.5} />
             </div>
           </div>
@@ -401,7 +402,7 @@ function DropdownItems({ selectedCandidates, resetAll }) {
         resetAll={resetAll}
       >
         <div className="py-2 px-1  rounded-1 d-flex flex-row justify-content-between dropdown-content-item dark-mode-text">
-          <span className="font-size-sm">Delete All</span>
+          <span className="font-size-sm"><T>Delete All</T></span>
           <DeleteIcon />
         </div>
       </ModalButton>
@@ -413,7 +414,7 @@ function DropdownItems({ selectedCandidates, resetAll }) {
         resetAll={resetAll}
       >
         <div className="py-2 px-1  rounded-1 d-flex flex-row justify-content-between dropdown-content-item dark-mode-text">
-          <span className="font-size-sm">Deactivate All</span>
+          <span className="font-size-sm"><T>Deactivate All</T></span>
           <SuspendIcon />
         </div>
       </ModalButton>
@@ -425,7 +426,7 @@ function DropdownItems({ selectedCandidates, resetAll }) {
         resetAll={resetAll}
       >
         <div className="py-2 px-1  rounded-1 d-flex flex-row justify-content-between dropdown-content-item dark-mode-text">
-          <span className="font-size-sm">Activate All</span>
+          <span className="font-size-sm"><T>Activate All</T></span>
           <ActivateIcon />
         </div>
       </ModalButton>

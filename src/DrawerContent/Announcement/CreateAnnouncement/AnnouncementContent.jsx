@@ -26,6 +26,7 @@ import {
   textareaSchema,
   titleSchema
 } from "../../../utils/validation";
+import T, { tr } from "../../../i18n/T";
 function AnnouncementContent({ handleClose, currentStep, nextStep, fullStep }) {
   const { formError, errorBannerRef, setClientError, clearFormError } =
     useFormError();
@@ -80,7 +81,7 @@ function AnnouncementContent({ handleClose, currentStep, nextStep, fullStep }) {
   return (
     <>
       <div className="d-flex flex-row align-items-center justify-content-between border-bottom p-2 font-size-sm">
-        <span className="fw-medium">Create Announcement </span>
+        <span className="fw-medium"><T>Create Announcement</T> </span>
         {moduleState.isDirty ? (
           <ModalButton
             action={{
@@ -95,7 +96,7 @@ function AnnouncementContent({ handleClose, currentStep, nextStep, fullStep }) {
           </ModalButton>
         ) : (
           <CloseButton
-            aria-label="Close drawer"
+            aria-label={tr("Close drawer")}
             onClick={() => {
               handleClose();
               dispatch(resetCreateAnnouncement());
@@ -105,9 +106,9 @@ function AnnouncementContent({ handleClose, currentStep, nextStep, fullStep }) {
       </div>
       <div className="d-flex flex-row align-items-center justify-content-between font-size-sm px-2 pt-2">
         <div className="d-flex flex-column">
-          <span className="fw-medium">Announcement content</span>
+          <span className="fw-medium"><T>Announcement content</T></span>
           <p className="text-iron-400">
-            Give your announcement a clear identity and message.
+            <T>Give your announcement a clear identity and message.</T>
           </p>
         </div>
         <div className="d-flex flex-row align-items-center gap-1 fw-semibold text-capitalize">
@@ -115,7 +116,7 @@ function AnnouncementContent({ handleClose, currentStep, nextStep, fullStep }) {
           <span>{currentStep}</span>
           <span>of</span>
           <span>{fullStep}</span>
-          <span>Completed</span>
+          <span><T>Completed</T></span>
         </div>
       </div>
       {errors && (
@@ -124,7 +125,7 @@ function AnnouncementContent({ handleClose, currentStep, nextStep, fullStep }) {
             <div className="d-flex flex-row align-items-center justify-content-between">
               <span className="fw-semibold">{errors?.title}</span>
               <CloseButton
-                aria-label="Close drawer"
+                aria-label={tr("Close drawer")}
                 onClick={() => {
                   setErrors(null);
                 }}
@@ -147,7 +148,7 @@ function AnnouncementContent({ handleClose, currentStep, nextStep, fullStep }) {
         />
         <div className="d-flex flex-column gap-3">
           <div className="d-flex flex-column gap-1">
-            <span className="fw-medium">Category</span>
+            <span className="fw-medium"><T>Category</T></span>
             <CustomDropdown
               data={category?.data || []}
               displayKey={["name"]}
@@ -162,7 +163,7 @@ function AnnouncementContent({ handleClose, currentStep, nextStep, fullStep }) {
                   }),
                 );
               }}
-              placeholder="Select Announcement Category"
+              placeholder={tr("Select Announcement Category")}
               error={moduleState.content.category.error}
               isLoading={isCategoryLoading}
               errorMessage="Announcement Category Required"
@@ -180,7 +181,7 @@ function AnnouncementContent({ handleClose, currentStep, nextStep, fullStep }) {
             />
           </div>
           <div className="d-flex flex-column gap-1">
-            <span className="fw-medium">Label</span>
+            <span className="fw-medium"><T>Label</T></span>
             {isLabelLoading ? (
               <div className="d-flex flex-row align-items-center gap-3">
                 {[...Array(3)].map((_, index) => (
@@ -218,7 +219,7 @@ function AnnouncementContent({ handleClose, currentStep, nextStep, fullStep }) {
                   <div className="d-flex flex-row align-items-center justify-content-between">
                     <div className="d-flex flex-row align-items-center gap-2">
                       <Info size={16} />
-                      <span className="fw-medium">Info </span>
+                      <span className="fw-medium"><T>Info</T> </span>
                     </div>
                     <AnimatePresence>
                       {moduleState?.content?.label?.value?.id ==
@@ -240,7 +241,7 @@ function AnnouncementContent({ handleClose, currentStep, nextStep, fullStep }) {
                   </div>
 
                   <p className="mt-auto p-0 m-0 text-iron-400">
-                    General Information
+                    <T>General Information</T>
                   </p>
                 </motion.div>
                 <motion.div
@@ -270,7 +271,7 @@ function AnnouncementContent({ handleClose, currentStep, nextStep, fullStep }) {
                   <div className="d-flex flex-row align-items-center justify-content-between">
                     <div className="d-flex flex-row align-items-center gap-2">
                       <TriangleAlert size={16} />
-                      <span className="fw-medium">Important</span>
+                      <span className="fw-medium"><T>Important</T></span>
                     </div>
                     <AnimatePresence>
                       {moduleState?.content?.label?.value?.id ==
@@ -292,7 +293,7 @@ function AnnouncementContent({ handleClose, currentStep, nextStep, fullStep }) {
                     </AnimatePresence>
                   </div>
                   <p className="mt-auto p-0 m-0 text-iron-400">
-                    Needs Attention
+                    <T>Needs Attention</T>
                   </p>
                 </motion.div>
                 <motion.div
@@ -320,7 +321,7 @@ function AnnouncementContent({ handleClose, currentStep, nextStep, fullStep }) {
                   <div className="d-flex flex-row align-items-center justify-content-between">
                     <div className="d-flex flex-row align-items-center gap-2">
                       <ShieldAlert size={16} />
-                      <span className="fw-medium">Urgent</span>
+                      <span className="fw-medium"><T>Urgent</T></span>
                     </div>
                     <AnimatePresence>
                       {moduleState?.content?.label?.value?.id ==
@@ -341,14 +342,14 @@ function AnnouncementContent({ handleClose, currentStep, nextStep, fullStep }) {
                     </AnimatePresence>
                   </div>
                   <p className="mt-auto p-0 m-0 text-iron-400">
-                    Requires Prompt Action
+                    <T>Requires Prompt Action</T>
                   </p>
                 </motion.div>
               </div>
             )}
           </div>
           <div className="d-flex flex-column gap-1">
-            <span className="fw-medium">Tags</span>
+            <span className="fw-medium"><T>Tags</T></span>
             <MultiSelectDropdown
               data={tags?.data || []}
               displayKey={["name"]}
@@ -388,7 +389,7 @@ function AnnouncementContent({ handleClose, currentStep, nextStep, fullStep }) {
           </div>
           <div className="d-flex flex-column gap-1">
             <label htmlFor="title" className="font-size-sm fw-medium">
-              Title
+              <T>Title</T>
             </label>
             <TextInput
               onChange={(value) =>
@@ -425,7 +426,7 @@ function AnnouncementContent({ handleClose, currentStep, nextStep, fullStep }) {
             />
           </div>
           <div className="d-flex flex-column gap-1">
-            <span className="fw-medium">Content</span>
+            <span className="fw-medium"><T>Content</T></span>
             <TextAreaInput
               onChange={(value) =>
                 dispatch(
@@ -477,16 +478,16 @@ function AnnouncementContent({ handleClose, currentStep, nextStep, fullStep }) {
                 closeOnEscape={false}
               >
                 <Button variant="ghost">
-                  Cancel
+                  <T>Cancel</T>
                 </Button>
               </ModalButton>
             ) : (
               <Button variant="ghost" onClick={() => handleClose()}>
-                Cancel
+                <T>Cancel</T>
               </Button>
             )}
             <Button onClick={() => handleNext()}>
-              Next
+              <T>Next</T>
             </Button>
           </div>
         </div>

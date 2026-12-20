@@ -33,6 +33,7 @@ import BulkDeleteAdditionalFee from "../../ModalContent/AdditionalFees/BulkDelet
 import DeleteAdditionalFees from "../../ModalContent/AdditionalFees/DeleteAdditionalFees";
 import { additionalFeeColDefs } from "../../utils/table/colDefs/finance/additionalFeeColDefs";
 import { MODAL_SIZE } from "@/constants/ui";
+import T from "../../i18n/T";
 function AdditionalFees() {
   const { data: additionalFee, isLoading, error } = useGetAdditionalFees();
   const tableRef = useRef();
@@ -218,7 +219,7 @@ function ActionComponent(props) {
         >
           <div>
             <div className="px-2 d-flex flex-row align-items-center w-100 font-size-sm  justify-content-between">
-              <span>Pay Fee</span>
+              <span><T>Pay Fee</T></span>
               <Banknote size={16} strokeWidth={1.5} />
             </div>
           </div>
@@ -236,7 +237,7 @@ function ActionComponent(props) {
         >
           <div>
             <div className="px-2 d-flex flex-row align-items-center w-100 font-size-sm  justify-content-between">
-              <span>Fee Details</span>
+              <span><T>Fee Details</T></span>
               <ReceiptText size={16} strokeWidth={1.5} />
             </div>
           </div>
@@ -256,7 +257,7 @@ function ActionComponent(props) {
         >
           <div>
             <div className="px-2 d-flex flex-row align-items-center w-100 font-size-sm  justify-content-between">
-              <span>Update Fee</span>
+              <span><T>Update Fee</T></span>
               <FilePen size={16} strokeWidth={1.5} />
             </div>
           </div>
@@ -276,7 +277,7 @@ function ActionComponent(props) {
         >
           <div>
             <div className="px-2 d-flex flex-row align-items-center w-100 font-size-sm  justify-content-between">
-              <span>Delete Fee</span>
+              <span><T>Delete Fee</T></span>
               <Trash2 size={16} strokeWidth={1.5} />
             </div>
           </div>
@@ -428,7 +429,7 @@ function DropdownItems({
         }
       >
         <div className="py-2 px-1 rounded-1 d-flex flex-row justify-content-between hover-text-primary-400 text-color">
-          <span className="font-size-sm">Pay All</span>
+          <span className="font-size-sm"><T>Pay All</T></span>
           <CreateIcon />
         </div>
       </DropDownMenuItem>
@@ -444,7 +445,7 @@ function DropdownItems({
         }
       >
         <div className="py-2 px-1 rounded-1 d-flex flex-row justify-content-between hover-text-primary-400 text-color">
-          <span className="font-size-sm">Update All</span>
+          <span className="font-size-sm"><T>Update All</T></span>
           <UpdateIcon />
         </div>
       </DropDownMenuItem>
@@ -460,7 +461,7 @@ function DropdownItems({
         }
       >
         <div className="py-2 px-1 rounded-1 d-flex flex-row justify-content-between hover-text-red-400 text-color">
-          <span className="font-size-sm">Delete All</span>
+          <span className="font-size-sm"><T>Delete All</T></span>
           <DeleteIcon />
         </div>
       </DropDownMenuItem>

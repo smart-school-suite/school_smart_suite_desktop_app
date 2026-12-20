@@ -8,6 +8,7 @@ import CreateHall from "../DrawerContent/Hall/CreateHall";
 import { HallIcon } from "../icons/Icons";
 import { HALL_IMPORT_TRIGGER_MAP } from "../utils/maps/hall/hallImportMap";
 import Button from "../components/Buttons/Button";
+import T, { tr } from "../i18n/T";
 function HallLayout() {
   const darkMode = useSelector((state) => state.theme.darkMode);
   const navigate = useNavigate();
@@ -40,19 +41,19 @@ function HallLayout() {
               >
                 <HallIcon />
               </div>
-              <span className="font-size-sm fw-semibold">Manage Halls</span>
+              <span className="font-size-sm fw-semibold"><T>Manage Halls</T></span>
             </div>
             <div className="d-flex flex-row align-items-center gap-2">
               <JobPopOver category={"Hall"} />
               <ImportTrigger />
               {location.pathname === sideBarData[0].path && (
                 <DrawerTrigger
-                  title="Create Hall"
+                  title={tr("Create Hall")}
                   placement="right"
                   drawerChildren={CreateHall}
                 >
                   <Button className="text-capitalize">
-                    <span>Create Hall</span>
+                    <span><T>Create Hall</T></span>
                   </Button>
                 </DrawerTrigger>
               )}
@@ -73,7 +74,7 @@ function HallLayout() {
                     }`}
                   >
                     <div className="d-flex flex-row align-items-center gap-1">
-                      <span>{tab.title}</span>
+                      <span><T>{tab.title}</T></span>
                     </div>
                   </button>
                   <div

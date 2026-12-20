@@ -14,6 +14,7 @@ import { Scale, Dot, Sparkles, Cog, CircleCheck, Check } from "lucide-react";
 import FormErrorBanner from "../../../components/errors/FormErrorBanner";
 import { useFormError } from "../../../hooks/form/useFormError";
 import Button, { CloseButton } from "../../../components/Buttons/Button";
+import T, { tr } from "../../../i18n/T";
 function ScaleSetup({
   handleClose,
   nextStep,
@@ -68,9 +69,9 @@ function ScaleSetup({
   return (
     <>
       <div className="d-flex flex-row align-items-center justify-content-between border-bottom p-2 font-size-sm">
-        <span className="fw-medium">Grade Scale Configuration</span>
+        <span className="fw-medium"><T>Grade Scale Configuration</T></span>
         <CloseButton
-          aria-label="Close drawer"
+          aria-label={tr("Close drawer")}
           onClick={() => {
             handleClose();
             dispatch(resetScaleState());
@@ -100,7 +101,7 @@ function ScaleSetup({
                 <Scale size={16} />
               </div>
               <div className="d-flex flex-column">
-                <small className="text-muted">Category</small>
+                <small className="text-muted"><T>Category</T></small>
                 <div className="d-flex flex-row align-items-center gap-1">
                   <span className="fw-semibold font-size-md">
                     {drawerData.grade_title}
@@ -124,7 +125,7 @@ function ScaleSetup({
           </div>
           <div className="d-flex flex-column gap-2">
             <span className="fw-medium">
-              How would you like to configure this scale?
+              <T>How would you like to configure this scale?</T>
             </span>
             <div className="d-flex flex-row align-items-center gap-2">
               <motion.div
@@ -144,7 +145,7 @@ function ScaleSetup({
                 <div className="d-flex flex-row align-items-center justify-content-between">
                   <div className="d-flex flex-row align-items-center gap-1">
                     <Sparkles size={16} />
-                    <span className="fw-semibold">Generate automatically</span>
+                    <span className="fw-semibold"><T>Generate automatically</T></span>
                   </div>
                   <AnimatePresence>
                     {formData.gen_type === "automatic" && (
@@ -164,10 +165,10 @@ function ScaleSetup({
                   </AnimatePresence>
                 </div>
                 <p className="text-muted">
-                  Create a grade scale based on your maximum score. You can
-                  review and customize it before saving.
+                  <T>Create a grade scale based on your maximum score. You can
+                  review and customize it before saving.</T>
                 </p>
-                <small className="text-muted">Recommended</small>
+                <small className="text-muted"><T>Recommended</T></small>
               </motion.div>
 
               <motion.div
@@ -187,7 +188,7 @@ function ScaleSetup({
                 <div className="d-flex flex-row align-items-center justify-content-between">
                   <div className="d-flex flex-row align-items-center gap-1">
                     <Cog size={16} />
-                    <span className="fw-semibold">Configure manually</span>
+                    <span className="fw-semibold"><T>Configure manually</T></span>
                   </div>
                   <AnimatePresence>
                     {formData.gen_type === "manual" && (
@@ -207,15 +208,15 @@ function ScaleSetup({
                   </AnimatePresence>
                 </div>
                 <p className="text-muted">
-                  Set the score ranges, grade points, and other values yourself.
+                  <T>Set the score ranges, grade points, and other values yourself.</T>
                 </p>
-                <small className="text-muted">Custom build</small>
+                <small className="text-muted"><T>Custom build</T></small>
               </motion.div>
             </div>
           </div>
           <div className="d-flex flex-column gap-2">
             <div className="d-flex flex-row align-items-center gap-1">
-              <span className="fw-medium">Maximum score</span>
+              <span className="fw-medium"><T>Maximum score</T></span>
             </div>
             <NumberInput
               ref={scoreRef}
@@ -247,7 +248,7 @@ function ScaleSetup({
           <HorizontalDashedLine dashed={false} color="#ccc" thickness={0.5} />
           <div className="d-flex flex-row align-items-center justify-content-between p-2">
             <Button variant="ghost" onClick={() => handleClose()}>
-              Cancel
+              <T>Cancel</T>
             </Button>
             <Button onClick={() => handleNext()}>
               next

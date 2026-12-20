@@ -1,5 +1,6 @@
 import { forwardRef, useEffect, useImperativeHandle, useState } from "react";
 import { useSelector } from "react-redux";
+import { tr } from "../../../i18n/T";
 
 export const TextInput = forwardRef(
   (
@@ -75,7 +76,7 @@ export const TextInput = forwardRef(
       isInputTouched && inputError
         ? inputError
         : isInputTouched && !inputError && inputValue
-          ? "Looks Good!"
+          ? tr("Looks Good!")
           : "";
 
     const feedbackClasses = [

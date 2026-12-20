@@ -10,6 +10,7 @@ import { urlSchema } from "../../utils/validation";
 import FormErrorBanner from "../../components/errors/FormErrorBanner";
 import { useFormError } from "../../hooks/form/useFormError";
 import Button from "../../components/Buttons/Button";
+import T from "../../i18n/T";
 function UpdateSchoolBranchWebsite({ handleClose }) {
   const [formData, setFormData] = useState({
     website: "",
@@ -43,7 +44,7 @@ function UpdateSchoolBranchWebsite({ handleClose }) {
       <div>
         <div className="block">
           <div className="d-flex flex-row align-items-center justify-content-between mb-3">
-            <span className="m-0">Update website</span>
+            <span className="m-0"><T>Update website</T></span>
             <span
               className="m-0"
               onClick={() => {
@@ -55,7 +56,7 @@ function UpdateSchoolBranchWebsite({ handleClose }) {
           </div>
         </div>
         <div className="my-1">
-          <label htmlFor="website" className="font-size-sm">Website</label>
+          <label htmlFor="website" className="font-size-sm"><T>Website</T></label>
           <TextInput 
             type="url"
             placeholder="e.g https://www.example.com"
@@ -79,7 +80,7 @@ function UpdateSchoolBranchWebsite({ handleClose }) {
           }}
           loading={isPending}
         >
-          Update website
+          <T>Update website</T>
         </Button>
       </div>
     </>

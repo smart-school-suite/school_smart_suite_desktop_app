@@ -9,6 +9,7 @@ import ToastWarning from "../../components/Toast/ToastWarning";
 import { SECTION_HEADING_CLASS, formatMoney } from "../../utils/finance/additionalFeePayment";
 import { Row, formatDate } from "../Finance/FeeTransactionDetails";
 import { DAY, PersonCard } from "../../ModalContent/ActivationCode/ActivationParts";
+import T, { tr } from "../../i18n/T";
 
 /*
  * One activation code, read from the table row: its validity, who used it
@@ -27,9 +28,9 @@ function ActivationCodeDetails({ drawerData, handleClose }) {
   const copy = async () => {
     try {
       await navigator.clipboard.writeText(c.code);
-      toast.custom(<ToastSuccess title="Code Copied" description={`${c.code} is on your clipboard.`} />);
+      toast.custom(<ToastSuccess title={tr("Code Copied")} description={tr("{{code}} is on your clipboard.", { code: c.code })} />);
     } catch {
-      toast.custom(<ToastWarning title="Copy Failed" description="Copy the code manually." />);
+      toast.custom(<ToastWarning title={tr("Copy Failed")} description={tr("Copy the code manually.")} />);
     }
   };
 
@@ -45,7 +46,7 @@ function ActivationCodeDetails({ drawerData, handleClose }) {
               type="button"
               className="remove-button-styles d-flex flex-row align-items-center gap-2 fs-4 fw-semibold font-monospace"
               onClick={copy}
-              title="Copy to clipboard"
+              title={tr("Copy to clipboard")}
             >
               {c.code || "—"}
               <Icon icon="solar:copy-linear" width="18" height="18" className="text-iron-500" />
@@ -59,27 +60,27 @@ function ActivationCodeDetails({ drawerData, handleClose }) {
           </section>
 
           <section className="d-flex flex-column gap-2">
-            <span className={SECTION_HEADING_CLASS}>Code</span>
+            <span className={SECTION_HEADING_CLASS}><T>Code</T></span>
             <div className="border rounded-3 d-flex flex-column gap-2 p-2">
-              <Row label="Price">{money(c.price)}</Row>
-              <Row label="Access given">
+              <Row label={tr("Price")}>{money(c.price)}</Row>
+              <Row label={tr("Access given")}>
                 {isTeacher ? "365 days from use" : "Until the school year ends"}
               </Row>
-              <Row label="Use before">{formatDate(c.expires_at, DAY)}</Row>
-              {!usage && c.expires_in && <Row label="Expires">{c.expires_in}</Row>}
+              <Row label={tr("Use before")}>{formatDate(c.expires_at, DAY)}</Row>
+              {!usage && c.expires_in && <Row label={tr("Expires")}>{c.expires_in}</Row>}
             </div>
           </section>
 
           <section className="d-flex flex-column gap-2">
-            <span className={SECTION_HEADING_CLASS}>Used by</span>
+            <span className={SECTION_HEADING_CLASS}><T>Used by</T></span>
             {usage ? (
               <div className="d-flex flex-column gap-2">
                 <PersonCard person={usage} details={[usage.account_type]} />
                 <div className="border rounded-3 d-flex flex-column gap-2 p-2">
-                  <Row label="Status">{usage.status ? <Badge status={usage.status} /> : "—"}</Row>
-                  {usage.school_year && <Row label="School year">{usage.school_year}</Row>}
-                  <Row label="Activated">{formatDate(usage.activated_at)}</Row>
-                  <Row label="Access until" strong>
+                  <Row label={tr("Status")}>{usage.status ? <Badge status={usage.status} /> : "—"}</Row>
+                  {usage.school_year && <Row label={tr("School year")}>{usage.school_year}</Row>}
+                  <Row label={tr("Activated")}>{formatDate(usage.activated_at)}</Row>
+                  <Row label={tr("Access until")} strong>
                     {formatDate(usage.expires_at, DAY)}
                   </Row>
                 </div>
@@ -93,22 +94,22 @@ function ActivationCodeDetails({ drawerData, handleClose }) {
           </section>
 
           <section className="d-flex flex-column gap-2">
-            <span className={SECTION_HEADING_CLASS}>Purchase</span>
+            <span className={SECTION_HEADING_CLASS}><T>Purchase</T></span>
             <div className="border rounded-3 d-flex flex-column gap-2 p-2">
               {purchase ? (
                 <>
-                  <Row label="Transaction">
+                  <Row label={tr("Transaction")}>
                     <span className="font-monospace">{purchase.transaction_id || "—"}</span>
                   </Row>
-                  <Row label="Payment ref">
+                  <Row label={tr("Payment ref")}>
                     <span className="font-monospace">{purchase.payment_ref || "—"}</span>
                   </Row>
-                  <Row label="Method">{purchase.payment_method || "—"}</Row>
-                  <Row label="Purchase total">{money(purchase.amount)}</Row>
-                  <Row label="Bought">{formatDate(purchase.created_at)}</Row>
+                  <Row label={tr("Method")}>{purchase.payment_method || "—"}</Row>
+                  <Row label={tr("Purchase total")}>{money(purchase.amount)}</Row>
+                  <Row label={tr("Bought")}>{formatDate(purchase.created_at)}</Row>
                 </>
               ) : (
-                <Row label="Bought">{formatDate(c.created_at)}</Row>
+                <Row label={tr("Bought")}>{formatDate(c.created_at)}</Row>
               )}
             </div>
           </section>
@@ -119,7 +120,7 @@ function ActivationCodeDetails({ drawerData, handleClose }) {
           <HorizontalDashedLine dashed={false} color="#ccc" thickness={0.5} />
           <div className="d-flex flex-row align-items-center justify-content-end p-2">
             <Button variant="ghost" onClick={() => handleClose?.()}>
-              Close
+              <T>Close</T>
             </Button>
           </div>
         </div>

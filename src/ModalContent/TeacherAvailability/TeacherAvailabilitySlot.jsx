@@ -10,6 +10,7 @@ import { isLastElement } from "../../utils/functions";
 import { groupAndFormatSlots } from "../../utils/time/time";
 import InstructorAvailabilitySchedule from "../../components/Schedule/InstructorAvailabilitySchedule";
 import Button from "../../components/Buttons/Button";
+import T from "../../i18n/T";
 function TeacherAvailabilitySlot({ drawerData, handleClose }) {
   const {
     data: slots,
@@ -61,10 +62,10 @@ function TeacherAvailabilitySlot({ drawerData, handleClose }) {
                   color="#ddd"
                 />
                 <div className="d-flex flex-column gap-3 px-2">
-                  <span className="text-muted">Context</span>
+                  <span className="text-muted"><T>Context</T></span>
                   <div className="d-flex flex-column gap-2">
                     <div className="d-flex flex-column fw-medium">
-                      <span>School year</span>
+                      <span><T>School year</T></span>
                       <span>
                         {
                           slots?.data?.school_semester?.school_year
@@ -78,7 +79,7 @@ function TeacherAvailabilitySlot({ drawerData, handleClose }) {
                       color="#ddd"
                     />
                     <div className="d-flex flex-column fw-medium">
-                      <span>Semester </span>
+                      <span><T>Semester</T> </span>
                       <span>
                         {slots?.data?.school_semester?.semester?.name}
                       </span>
@@ -89,7 +90,7 @@ function TeacherAvailabilitySlot({ drawerData, handleClose }) {
                       color="#ddd"
                     />
                     <div className="d-flex flex-column fw-medium">
-                      <span>Specialty </span>
+                      <span><T>Specialty</T> </span>
                       <div className="d-flex flex-row align-items-center">
                         <span>
                           {
@@ -114,10 +115,10 @@ function TeacherAvailabilitySlot({ drawerData, handleClose }) {
                   color="#ddd"
                 />
                 <div className="d-flex flex-column gap-3 px-2">
-                  <span className="text-muted">Weekly Availability</span>
+                  <span className="text-muted"><T>Weekly Availability</T></span>
                   <div className="d-flex flex-column fw-medium">
                     <span>{slots?.data?.summary?.total_weekly_hours} Hours</span>
-                    <span>Available each week</span>
+                    <span><T>Available each week</T></span>
                   </div>
                   <InstructorAvailabilitySchedule />
                 </div>
@@ -127,7 +128,7 @@ function TeacherAvailabilitySlot({ drawerData, handleClose }) {
                   color="#ddd"
                 />
                 <div className="d-flex flex-column gap-3 px-2">
-                  <span className="text-muted">Availability Windows</span>
+                  <span className="text-muted"><T>Availability Windows</T></span>
                   {slots?.data?.pref_times?.map((ptimes, index) => {
                     const slots = groupAndFormatSlots(ptimes.slots);
                     return (
@@ -187,7 +188,7 @@ function TeacherAvailabilitySlot({ drawerData, handleClose }) {
                 <div className="d-flex flex-row align-items-center justify-content-between p-2">
                   <span> Last updated {slots?.data?.summary?.last_updated_human}</span>
                   <Button variant="secondary" onClick={() => handleClose()}>
-                    Cancel
+                    <T>Cancel</T>
                   </Button>
                 </div>
               </div>

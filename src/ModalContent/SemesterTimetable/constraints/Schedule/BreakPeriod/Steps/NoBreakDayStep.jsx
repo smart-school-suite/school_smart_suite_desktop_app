@@ -9,6 +9,7 @@ import {
 import VerticalDashedLine from "../../../../../../components/DashedLine/VerticalDashedLine";
 import { parse, format, differenceInMinutes } from "date-fns";
 import Button from "../../../../../../components/Buttons/Button";
+import T from "../../../../../../i18n/T";
 function NoBreakDayStep({
   handleClose,
   nextStep,
@@ -56,7 +57,7 @@ function NoBreakDayStep({
     <>
       <div className="d-flex flex-column gap-2">
         <div className="d-flex flex-row align-items-center justify-content-between">
-          <span className="fw-semibold">Days Without Breaks</span>
+          <span className="fw-semibold"><T>Days Without Breaks</T></span>
           <span
             onClick={() => {
               handleClose();
@@ -70,8 +71,8 @@ function NoBreakDayStep({
           <div className="d-flex flex-column gap-3">
             <div className="font-size-sm d-flex flex-row align-items-center justify-content-between">
               <p style={{ width: "500px" }}>
-                Select any days that should not include the default break
-                period.
+                <T>Select any days that should not include the default break
+                period.</T>
               </p>
               <p className="text-capitalize">
                 step {currentStep} of {fullStep} completed
@@ -79,7 +80,7 @@ function NoBreakDayStep({
             </div>
             <div className="card font-size-sm rounded-4 p-2 d-flex flex-column gap-2 text-capitalize">
               <div className="d-flex flex-row align-items-center justify-content-between">
-                <span className="fw-semibold">Break Policy</span>
+                <span className="fw-semibold"><T>Break Policy</T></span>
               </div>
               <div className="d-flex flex-row align-items-end justify-content-between">
                 <div className="d-flex flex-column gap-2 justify-content-center ">
@@ -106,7 +107,7 @@ function NoBreakDayStep({
             </div>
             <div className="d-flex flex-column gap-1">
               <span className="font-size-sm">
-                Selected days will ignore this break schedule.
+                <T>Selected days will ignore this break schedule.</T>
               </span>
               <div
                 className="border w-100 p-2 rounded-3 d-flex flex-row align-items-center justify-content-start gap-2 flex-wrap"
@@ -136,8 +137,8 @@ function NoBreakDayStep({
                   <Icon icon="material-symbols:info-outline-rounded" />
                 </span>
                 <span>
-                  Only select days where students should continue classes
-                  without a scheduled break period.
+                  <T>Only select days where students should continue classes
+                  without a scheduled break period.</T>
                 </span>
               </div>
             </div>
@@ -194,12 +195,12 @@ function NoBreakDayStep({
               <span>
                 <Icon icon="material-symbols:arrow-back-rounded" />
               </span>
-              <span>Back</span>
+              <span><T>Back</T></span>
             </Button>
           </div>
           <div>
             <Button onClick={nextStep}>
-              Next Step
+              <T>Next Step</T>
             </Button>
           </div>
         </div>

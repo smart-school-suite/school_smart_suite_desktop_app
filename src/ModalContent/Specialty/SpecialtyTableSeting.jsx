@@ -10,6 +10,7 @@ import {
 } from "@dnd-kit/sortable";
 import { CSS } from "@dnd-kit/utilities";
 import Button from "../../components/Buttons/Button";
+import T, { tr } from "../../i18n/T";
 function SortableItem({ id, label }) {
   const {
     attributes,
@@ -180,8 +181,8 @@ export default function SpecialtyTableColumnSettings({ handleClose, rowData }) {
         <div className="w-50 d-flex flex-column gap-3">
           <div className="d-flex flex-row align-items-center justify-content-between font-size-sm">
             <div className="d-flex flex-column">
-              <span className="fw-bold">Column Options</span>
-              <span className="text-muted">Select columns to display</span>
+              <span className="fw-bold"><T>Column Options</T></span>
+              <span className="text-muted"><T>Select columns to display</T></span>
             </div>
             <div
               style={{
@@ -196,7 +197,7 @@ export default function SpecialtyTableColumnSettings({ handleClose, rowData }) {
           </div>
           <input
             type="search"
-            placeholder="Search Columns"
+            placeholder={tr("Search Columns")}
             className="font-size-sm form-control w-100"
             value={leftSearch}
             onChange={(e) => setLeftSearch(e.target.value)}
@@ -237,8 +238,8 @@ export default function SpecialtyTableColumnSettings({ handleClose, rowData }) {
         <div className="w-50 d-flex flex-column gap-3">
           <div className="d-flex flex-row align-items-center justify-content-between font-size-sm">
             <div className="d-flex flex-column">
-              <span className="fw-bold">Selected Columns</span>
-              <span className="text-muted">Drag to reorder columns</span>
+              <span className="fw-bold"><T>Selected Columns</T></span>
+              <span className="text-muted"><T>Drag to reorder columns</T></span>
             </div>
             <div
               style={{
@@ -253,7 +254,7 @@ export default function SpecialtyTableColumnSettings({ handleClose, rowData }) {
           </div>
           <input
             type="search"
-            placeholder="Search Selected Columns"
+            placeholder={tr("Search Selected Columns")}
             className="font-size-sm form-control w-100"
             value={rightSearch}
             onChange={(e) => setRightSearch(e.target.value)}
@@ -290,14 +291,14 @@ export default function SpecialtyTableColumnSettings({ handleClose, rowData }) {
           className="border-none bg-transparent font-size-sm color-primary p-0"
           onClick={handleResetToDefault}
         >
-          Reset to Default
+          <T>Reset to Default</T>
         </button>
         <div className="d-flex flex-row align-items-center gap-2">
           <Button variant="secondary" onClick={handleClose}>
-            Cancel
+            <T>Cancel</T>
           </Button>
           <Button onClick={handleSaveChanges}>
-            Save Changes
+            <T>Save Changes</T>
           </Button>
         </div>
       </div>

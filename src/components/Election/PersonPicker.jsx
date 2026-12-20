@@ -4,6 +4,7 @@ import { useGetSchoolAdminAudience } from "../../hooks/Audience/useGetSchoolAdmi
 import { useGetStudentAudience } from "../../hooks/Audience/useGetStudentAudience";
 import { useGetTeacherAudience } from "../../hooks/Audience/useGetTeacherAudience";
 import { PARTICIPANT_TYPES, personName } from "../../utils/election/electionDisplay";
+import { tr } from "../../i18n/T";
 
 const SOURCES = {
   student: useGetStudentAudience,
@@ -41,7 +42,7 @@ const PersonPicker = forwardRef(function PersonPicker(
   return (
     <div className="d-flex flex-column gap-2">
       <label className="font-size-sm fw-medium">{label}</label>
-      <div className="d-flex flex-row gap-1 bg-iron-50 rounded-3 p-1" role="radiogroup" aria-label={`${label} type`}>
+      <div className="d-flex flex-row gap-1 bg-iron-50 rounded-3 p-1" role="radiogroup" aria-label={tr("{{label}} type", { label })}>
         {types.map((key) => (
           <button
             key={key}

@@ -56,6 +56,7 @@ import { GRADE_SCALE_COLUMNS } from "../../utils/gradeScale/gradeScaleColumns";
 import { gradeScaleColDefs } from "../../utils/table/colDefs/gradeScale/gradeScaleColDefs";
 import { gradeScaleImportColDefs } from "../../utils/table/colDefs/gradeScale/gradeScaleImportColDefs";
 import { MODAL_SIZE } from "@/constants/ui";
+import T from "../../i18n/T";
 function Gradesconfiguration() {
   const { data: gradeScales, isLoading, error } = useGetGradeScaleCategories();
   const tableWrapperRef = useRef(null);
@@ -115,7 +116,7 @@ function Gradesconfiguration() {
                     <GradeIcon />
                   </div>
                   <span className="fw-semibold font-size-sm">
-                    Manage Grade Scale
+                    <T>Manage Grade Scale</T>
                   </span>
                 </div>
                 <div className="d-flex flex-row align-items-center gap-2">
@@ -138,7 +139,7 @@ function Gradesconfiguration() {
                     }}
                   >
                     <Button variant="secondary" iconRight={ArrowUpFromLine}>
-                      Import
+                      <T>Import</T>
                     </Button>
                   </ModalButton>
                 </div>
@@ -289,7 +290,7 @@ function ActionComponent(props) {
           >
             <div>
               <div className="px-2 d-flex flex-row align-items-center w-100 font-size-sm  justify-content-between">
-                <span>Update Grades Scale</span>
+                <span><T>Update Grades Scale</T></span>
                 <FilePen size={16} strokeWidth={1.5} />
               </div>
             </div>
@@ -311,7 +312,7 @@ function ActionComponent(props) {
           >
             <div>
               <div className="px-2 d-flex flex-row align-items-center w-100 font-size-sm  justify-content-between">
-                <span>Configure Grade</span>
+                <span><T>Configure Grade</T></span>
                 <FileSliders size={16} strokeWidth={1.5} />
               </div>
             </div>
@@ -333,7 +334,7 @@ function ActionComponent(props) {
         >
           <div>
             <div className="px-2 d-flex flex-row align-items-center w-100 font-size-sm  justify-content-between">
-              <span>Details</span>
+              <span><T>Details</T></span>
               <ReceiptText size={16} strokeWidth={1.5} />
             </div>
           </div>
@@ -354,7 +355,7 @@ function ActionComponent(props) {
         >
           <div>
             <div className="px-2 d-flex flex-row align-items-center w-100 font-size-sm  justify-content-between">
-              <span>View Grades</span>
+              <span><T>View Grades</T></span>
               <ListOrdered size={16} strokeWidth={1.5} />
             </div>
           </div>
@@ -375,7 +376,7 @@ function ActionComponent(props) {
         >
           <div>
             <div className="px-2 d-flex flex-row align-items-center w-100 font-size-sm  justify-content-between">
-              <span>Copy Grade Scale</span>
+              <span><T>Copy Grade Scale</T></span>
               <FileSliders size={16} strokeWidth={1.5} />
             </div>
           </div>
@@ -396,7 +397,7 @@ function ActionComponent(props) {
           >
             <div>
               <div className="px-2 d-flex flex-row align-items-center w-100 font-size-sm  justify-content-between">
-                <span>Deactivate</span>
+                <span><T>Deactivate</T></span>
                 <CircleOff size={16} strokeWidth={1.5} />
               </div>
             </div>
@@ -416,7 +417,7 @@ function ActionComponent(props) {
           >
             <div>
               <div className="px-2 d-flex flex-row align-items-center w-100 font-size-sm  justify-content-between">
-                <span>Activate</span>
+                <span><T>Activate</T></span>
                 <CircleCheck size={16} strokeWidth={1.5} />
               </div>
             </div>
@@ -437,7 +438,7 @@ function ActionComponent(props) {
         >
           <div>
             <div className="px-2 d-flex flex-row align-items-center w-100 font-size-sm  justify-content-between">
-              <span>Delete Grade Scale</span>
+              <span><T>Delete Grade Scale</T></span>
               <Trash2 size={16} strokeWidth={1.5} />
             </div>
           </div>
@@ -589,7 +590,7 @@ function DropdownItems({ selectedGradeScales, resetAll, onModalStateChange }) {
         }
       >
         <div className="py-2 px-1 rounded-1 d-flex flex-row justify-content-between hover-text-primary-400 text-color">
-          <span className="font-size-sm">Delete All Grade Scales</span>
+          <span className="font-size-sm"><T>Delete All Grade Scales</T></span>
           <DeleteIcon />
         </div>
       </DropDownMenuItem>
@@ -605,7 +606,7 @@ function DropdownItems({ selectedGradeScales, resetAll, onModalStateChange }) {
         }
       >
         <div className="py-2 px-1 rounded-1 d-flex flex-row justify-content-between hover-text-primary-400 text-color">
-          <span className="font-size-sm">Activate All Grade Scales</span>
+          <span className="font-size-sm"><T>Activate All Grade Scales</T></span>
           <CircleCheck size={16} strokeWidth={1.5} />
         </div>
       </DropDownMenuItem>
@@ -621,7 +622,7 @@ function DropdownItems({ selectedGradeScales, resetAll, onModalStateChange }) {
         }}
       >
         <div className="py-2 px-1 rounded-1 d-flex flex-row justify-content-between hover-text-primary-400 text-color">
-          <span className="font-size-sm">Deactivate Grade Scale</span>
+          <span className="font-size-sm"><T>Deactivate Grade Scale</T></span>
           <SuspendIcon />
         </div>
       </DropDownMenuItem>
@@ -639,7 +640,7 @@ function DropdownItems({ selectedGradeScales, resetAll, onModalStateChange }) {
         }
       >
         <div className="py-2 px-1 rounded-1 d-flex flex-row justify-content-between hover-text-primary-400 text-color">
-          <span className="font-size-sm">Copy Grade Scale</span>
+          <span className="font-size-sm"><T>Copy Grade Scale</T></span>
           <ReuseIcon />
         </div>
       </DropDownMenuItem>

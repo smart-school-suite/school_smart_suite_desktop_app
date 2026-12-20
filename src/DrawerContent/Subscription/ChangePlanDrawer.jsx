@@ -8,20 +8,21 @@ import { useRenewPlan, useUpgradePlan } from "../../hooks/subscription/useChange
 import { Price, SOLID_BORDER, ironBorder, ironOutline } from "../../components/Subscription/BillingParts";
 import { formatDate, formatLimit, formatMoney, planGains } from "../../utils/subscription/planDisplay";
 import Button from "../../components/Buttons/Button";
+import T, { tr } from "../../i18n/T";
 const STEP_DOT = { width: "1rem", height: "1rem", placeItems: "center", fontSize: "0.625rem" };
 
 /**
  * Drawer to upgrade to another plan or renew the current one: the plan and
  * what it covers, how to pay, and the total, with Pay pinned at the bottom.
  *
- *   <DrawerTrigger drawerChildren={ChangePlanDrawer} title="Upgrade to Growth Plan"
+ *   <DrawerTrigger drawerChildren={ChangePlanDrawer} title={tr("Upgrade to Growth Plan")}
  *     drawerData={{ mode: "upgrade" | "renew", plan, currentPlan, subscription }} />
  */
 export default function ChangePlanDrawer({ handleClose, drawerData }) {
   const { mode = "upgrade", plan, currentPlan, subscription, focusKeys = [] } = drawerData ?? {};
   const isRenew = mode === "renew";
   const { formError, errorBannerRef, setClientError, handleServerError, clearFormError } = useFormError(
-    isRenew ? "Renewal failed" : "Upgrade failed",
+    isRenew ? tr("Renewal failed") : tr("Upgrade failed"),
   );
   const { data: methods, isLoading } = useGetPaymentMethod(plan?.country_id);
   const [methodId, setMethodId] = useState(null);
@@ -60,12 +61,12 @@ export default function ChangePlanDrawer({ handleClose, drawerData }) {
     <div className="d-flex flex-column flex-grow-1 font-size-sm text-iron-800" style={{ minHeight: 0 }}>
       <div className="drawer-content d-flex flex-column gap-4 px-2 py-2">
       <FormErrorBanner ref={errorBannerRef} error={formError} onDismiss={clearFormError} className="m-0" />
-      <section className="d-flex flex-column gap-3 p-2 border rounded-3 bg-iron-50 text-iron-800" style={ironBorder(200)} aria-label="Plan summary">
+      <section className="d-flex flex-column gap-3 p-2 border rounded-3 bg-iron-50 text-iron-800" style={ironBorder(200)} aria-label={tr("Plan summary")}>
         <div className="d-flex flex-row align-items-start justify-content-between gap-3">
           <div className="d-flex flex-column gap-1" style={{ minWidth: 0 }}>
             <span className="font-size-xs fw-medium text-iron-500 d-inline-flex align-items-center gap-1">
               {isRenew ? <RefreshCw size={12} aria-hidden="true" /> : <Sparkles size={12} aria-hidden="true" />}
-              {isRenew ? "Renewal" : "Upgrade"}
+              {isRenew ? tr("Renewal") : tr("Upgrade")}
             </span>
             <div className="d-flex flex-row align-items-center gap-2" style={{ minWidth: 0 }}>
               {!isRenew && currentPlan && (
@@ -75,7 +76,7 @@ export default function ChangePlanDrawer({ handleClose, drawerData }) {
                 </>
               )}
               <span className="fw-semibold text-iron-800 text-truncate" style={{ fontSize: "0.875rem" }}>{plan?.name}</span>
-              {plan?.max_plan && <Crown size={13} className="text-iron-500 flex-shrink-0" aria-label="Top plan" />}
+              {plan?.max_plan && <Crown size={13} className="text-iron-500 flex-shrink-0" aria-label={tr("Top plan")} />}
             </div>
           </div>
           <div className="d-flex flex-column align-items-end flex-shrink-0">
@@ -86,9 +87,9 @@ export default function ChangePlanDrawer({ handleClose, drawerData }) {
           </div>
         </div>
 
-        <div className="d-flex flex-row align-items-center gap-3 pt-2 border-top font-size-sm" style={ironBorder(200)} aria-label="Coverage">
+        <div className="d-flex flex-row align-items-center gap-3 pt-2 border-top font-size-sm" style={ironBorder(200)} aria-label={tr("Coverage")}>
           <div className="d-flex flex-column">
-            <span className="font-size-xs fw-medium text-iron-500">{isRenew ? "New period starts" : "New limits from"}</span>
+            <span className="font-size-xs fw-medium text-iron-500">{isRenew ? tr("New period starts") : tr("New limits from")}</span>
             <span className="fw-medium text-iron-800">{period.start}</span>
           </div>
           <span className="d-flex flex-row align-items-center flex-grow-1" aria-hidden="true">
@@ -98,14 +99,14 @@ export default function ChangePlanDrawer({ handleClose, drawerData }) {
             <span className="rounded-circle bg-iron-800 flex-shrink-0" style={{ width: "0.375rem", height: "0.375rem" }} />
           </span>
           <div className="d-flex flex-column align-items-end">
-            <span className="font-size-xs fw-medium text-iron-500">Covered until</span>
+            <span className="font-size-xs fw-medium text-iron-500"><T>Covered until</T></span>
             <span className="fw-semibold text-iron-800">{period.end}</span>
           </div>
         </div>
 
         {(gains.length > 0 || keeps.length > 0) && (
           <div className="d-flex flex-column gap-2">
-            <span className="font-size-xs fw-medium text-iron-500">{isRenew ? "Your limits stay the same" : "What you gain"}</span>
+            <span className="font-size-xs fw-medium text-iron-500">{isRenew ? tr("Your limits stay the same") : tr("What you gain")}</span>
             <ul className="list-unstyled m-0 d-flex flex-column gap-2">
               {(isRenew ? keeps : gains).map((feature) => (
                 <li key={feature.key} className="d-flex flex-row align-items-center gap-2 font-size-xs" style={{ minWidth: 0 }}>
@@ -130,12 +131,12 @@ export default function ChangePlanDrawer({ handleClose, drawerData }) {
           <span className={`d-inline-grid flex-shrink-0 rounded-circle transition-all ${methodId ? "primary-background text-white" : "bg-iron-200 text-iron-600"}`} style={STEP_DOT}>
             {methodId ? <Check size={9} strokeWidth={3} /> : "1"}
           </span>
-          Pay with
+          <T>Pay with</T>
         </legend>
         {isLoading ? (
           <RectangleSkeleton height="3rem" />
         ) : paymentMethods.length === 0 ? (
-          <span className="text-iron-500 font-size-xs">No payment method is available for your country yet. Contact support to change your plan.</span>
+          <span className="text-iron-500 font-size-xs"><T>No payment method is available for your country yet. Contact support to change your plan.</T></span>
         ) : (
           <div className="d-grid gap-2" style={{ gridTemplateColumns: "repeat(auto-fill, minmax(10rem, 1fr))" }} role="radiogroup">
             {paymentMethods.map((method) => {
@@ -184,7 +185,7 @@ export default function ChangePlanDrawer({ handleClose, drawerData }) {
           <span className={`d-inline-grid flex-shrink-0 rounded-circle transition-all ${paymentReady ? "primary-background text-white" : "bg-iron-200 text-iron-600"}`} style={STEP_DOT}>
             {paymentReady ? <Check size={9} strokeWidth={3} /> : "2"}
           </span>
-          Mobile money number
+          <T>Mobile money number</T>
         </span>
         <span className="d-flex flex-row align-items-center gap-2 px-2 rounded-3 bg-white border-iron-200 hover-border-primary-200 transition-all" style={SOLID_BORDER}>
           <Smartphone size={14} className="text-iron-400 flex-shrink-0" aria-hidden="true" />
@@ -209,7 +210,7 @@ export default function ChangePlanDrawer({ handleClose, drawerData }) {
           <span>{formatMoney(plan?.price, plan?.currency)}</span>
         </div>
         <div className="d-flex flex-row justify-content-between align-items-baseline">
-          <span className="fw-semibold text-iron-800">Total due today</span>
+          <span className="fw-semibold text-iron-800"><T>Total due today</T></span>
           <span className="font-size-md fw-semibold text-iron-800 text-nowrap">{formatMoney(plan?.price, plan?.currency)}</span>
         </div>
         <span className="d-flex flex-row align-items-center gap-1 text-iron-500" style={{ fontSize: "0.75rem" }}>
@@ -223,7 +224,7 @@ export default function ChangePlanDrawer({ handleClose, drawerData }) {
 
       <div className="drawer-footer border-top px-2 py-2" style={ironBorder(200)}>
         <Button variant="secondary" onClick={() => handleClose?.()} disabled={isPending}>
-          Cancel
+          <T>Cancel</T>
         </Button>
         <Button onClick={handleConfirm} loading={isPending}>
           {`Pay ${formatMoney(plan?.price, plan?.currency)}`}

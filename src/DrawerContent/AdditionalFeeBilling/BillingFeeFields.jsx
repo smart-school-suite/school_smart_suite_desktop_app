@@ -23,6 +23,7 @@ import {
   formatMoney,
   toCents,
 } from "../../utils/finance/additionalFeePayment";
+import T, { tr } from "../../i18n/T";
 
 /*
  * The fee form shared by the single and bulk billing drawers.
@@ -325,10 +326,10 @@ export function BillingFeeFields({ form, amountLabel = "Amount" }) {
 
   return (
     <section className="d-flex flex-column gap-2">
-      <span className={SECTION_HEADING_CLASS}>Fee</span>
+      <span className={SECTION_HEADING_CLASS}><T>Fee</T></span>
 
       <div className="d-flex flex-column gap-1">
-        <label htmlFor="category" className="font-size-sm">Category</label>
+        <label htmlFor="category" className="font-size-sm"><T>Category</T></label>
         <CustomDropdown
           className="h-auto"
           data={categories}
@@ -341,11 +342,11 @@ export function BillingFeeFields({ form, amountLabel = "Amount" }) {
           error={categoryError}
           errorMessage="Category is required"
           showFeedback={false}
-          placeholder="Select a category"
+          placeholder={tr("Select a category")}
           value={selectedCategory}
         />
         {categorySuggestions.length > 0 && (
-          <div className="d-flex flex-row flex-wrap gap-1" role="group" aria-label="Suggested categories">
+          <div className="d-flex flex-row flex-wrap gap-1" role="group" aria-label={tr("Suggested categories")}>
             {categorySuggestions.map((item) => {
               const active = selectedCategory?.id === item.id;
               return (
@@ -378,10 +379,10 @@ export function BillingFeeFields({ form, amountLabel = "Amount" }) {
           type="number"
           validationSchema={schemas.amount}
           InputGroupText={currency}
-          placeholder="Enter amount"
+          placeholder={tr("Enter amount")}
         />
         {amountSuggestions.length > 0 && (
-          <div className="d-flex flex-row flex-wrap gap-1" role="group" aria-label="Suggested amounts">
+          <div className="d-flex flex-row flex-wrap gap-1" role="group" aria-label={tr("Suggested amounts")}>
             {amountSuggestions.map((value) => {
               const active = hasAmount && toCents(amount) === toCents(value);
               return (
@@ -402,7 +403,7 @@ export function BillingFeeFields({ form, amountLabel = "Amount" }) {
 
       <div className="d-flex flex-column gap-1">
         <label htmlFor="due_date" className="font-size-sm">
-          Due Date <span className="text-iron-400">(optional)</span>
+          <T>Due Date</T> <span className="text-iron-400">(optional)</span>
         </label>
         <DateInput
           className="h-auto"
@@ -413,14 +414,14 @@ export function BillingFeeFields({ form, amountLabel = "Amount" }) {
           onChange={(value) => setField("due_date", value || "")}
           onValidationChange={onDateValid}
         />
-        <div className="d-flex flex-row flex-wrap gap-1" role="group" aria-label="Suggested due dates">
+        <div className="d-flex flex-row flex-wrap gap-1" role="group" aria-label={tr("Suggested due dates")}>
           <button
             type="button"
             aria-pressed={!dueDate}
             onClick={() => pickDue("")}
             className={chipClassName(!dueDate)}
           >
-            Default
+            <T>Default</T>
           </button>
           {dueSuggestions.map((option) => {
             const active = dueDate === option.value;
@@ -448,18 +449,18 @@ export function BillingFeeFields({ form, amountLabel = "Amount" }) {
       </div>
 
       <div className="d-flex flex-column gap-1">
-        <label htmlFor="reason" className="font-size-sm">Reason</label>
+        <label htmlFor="reason" className="font-size-sm"><T>Reason</T></label>
         <TextAreaInput
           className="h-auto"
           rows={3}
-          placeholder="Write a short reason for the charge"
+          placeholder={tr("Write a short reason for the charge")}
           onChange={(value) => setField("reason", value)}
           onValidationChange={onReasonValid}
           validationSchema={schemas.reason}
           value={formData.reason}
         />
         {reasonSuggestions.length > 0 && (
-          <div className="d-flex flex-row flex-wrap gap-1" role="group" aria-label="Suggested reasons">
+          <div className="d-flex flex-row flex-wrap gap-1" role="group" aria-label={tr("Suggested reasons")}>
             {reasonSuggestions.map((text) => {
               const active = reason === text;
               return (

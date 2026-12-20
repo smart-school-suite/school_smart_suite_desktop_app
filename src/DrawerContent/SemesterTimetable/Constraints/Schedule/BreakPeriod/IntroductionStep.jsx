@@ -14,6 +14,7 @@ import {
 import ToastSuccess from "../../../../../components/Toast/ToastSuccess";
 import { setBreakPeriodMode } from "../../../../../Slices/SemesterTimetable/semesterTimetableSlice";
 import { BREAK_MODE, breakMode } from "../../../../../utils/semesterTimetable/breakMode";
+import T, { tr } from "../../../../../i18n/T";
 
 const WITHOUT_BREAK = [
   { time: "10:00", label: "Chemistry" },
@@ -54,8 +55,8 @@ function IntroductionStep({ nextStep, handleClose }) {
 
   return (
     <WizardStep
-      title="Does your school have break periods?"
-      description="Break periods are optional. A break is a block of the school day where no class can be placed; without one, classes follow each other back to back."
+      title={tr("Does your school have break periods?")}
+      description={tr("Break periods are optional. A break is a block of the school day where no class can be placed; without one, classes follow each other back to back.")}
       footer={
         <WizardFooter
           nextDisabled
@@ -69,29 +70,29 @@ function IntroductionStep({ nextStep, handleClose }) {
         />
       }
     >
-      <Section label="Choose one">
+      <Section label={tr("Choose one")}>
         <div className="cw-choices">
           <ChoiceCard
             icon="lucide:coffee"
-            title="Yes, we have breaks"
+            title={tr("Yes, we have breaks")}
             text="Set a default break, days without one and any further breaks such as lunch."
             onClick={useBreaks}
             emphasis={mode === BREAK_MODE.BREAKS}
           />
           <ChoiceCard
             icon="lucide:arrow-right-to-line"
-            title="No break periods"
+            title={tr("No break periods")}
             text="Classes follow each other through the day. You can add breaks later."
             onClick={skipBreaks}
             emphasis={mode === BREAK_MODE.NONE}
           />
         </div>
         {mode === BREAK_MODE.BREAKS && (
-          <Note>Choosing "No break periods" removes the breaks you have set.</Note>
+          <Note><T>Choosing "No break periods" removes the breaks you have set.</T></Note>
         )}
       </Section>
 
-      <Section label="How it works">
+      <Section label={tr("How it works")}>
         <Panel>
           <PointList
             items={[
@@ -104,14 +105,14 @@ function IntroductionStep({ nextStep, handleClose }) {
         </Panel>
       </Section>
 
-      <Section label="Effect on a school day">
+      <Section label={tr("Effect on a school day")}>
         <div className="cw-samples">
           <SampleDay caption="Without a break" rows={WITHOUT_BREAK} />
           <SampleDay caption="With a 12:00 break" rows={WITH_BREAK} />
         </div>
       </Section>
 
-      <Section label="If you have breaks, you will set up">
+      <Section label={tr("If you have breaks, you will set up")}>
         <Outline
           items={[
             {

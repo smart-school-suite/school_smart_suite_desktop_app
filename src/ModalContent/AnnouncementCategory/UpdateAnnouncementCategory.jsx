@@ -5,6 +5,7 @@ import FormErrorBanner from "../../components/errors/FormErrorBanner";
 import { useFormError } from "../../hooks/form/useFormError";
 import { RichTextEditor } from "../../components/FormComponents/RichTextEditor/RichTextEditor";
 import Button from "../../components/Buttons/Button";
+import T, { tr } from "../../i18n/T";
 function UpdateAnnouncementCategory({ handleClose, rowData }) {
   const { id:categoryId } = rowData;
   const [formData, setFormData] = useState({
@@ -27,7 +28,7 @@ function UpdateAnnouncementCategory({ handleClose, rowData }) {
         <div className="d-flex flex-row align-items-center">
           <div className="block">
             <div className="d-flex flex-row align-items-center justify-content-between mb-3">
-              <h5 className="m-0">Update Category</h5>
+              <h5 className="m-0"><T>Update Category</T></h5>
               <span
                 className="m-0"
                 onClick={() => {
@@ -38,26 +39,26 @@ function UpdateAnnouncementCategory({ handleClose, rowData }) {
               </span>
             </div>
             <span className="gainsboro-color font-size-sm">
-              Lorem ipsum dolor sit amet consectetur adipisicing elit. Autem
-              harum nesciunt sunt
+              <T>Lorem ipsum dolor sit amet consectetur adipisicing elit. Autem
+              harum nesciunt sunt</T>
             </span>
           </div>
         </div>
         <div className="my-1">
-          <label htmlFor="">Title</label>
+          <label htmlFor=""><T>Title</T></label>
           <input
             type="text"
             className="form-control"
             name="name"
-            placeholder="Enter Announcement Title"
+            placeholder={tr("Enter Announcement Title")}
             onChange={(e) => handleInputChange("name", e.target.value)}
           />
         </div>
         <div className="my-1">
-          <label htmlFor="">Description</label>
+          <label htmlFor=""><T>Description</T></label>
           <RichTextEditor
             value={formData.description}
-            placeholder="Enter Description"
+            placeholder={tr("Enter Description")}
             optional
             onChange={(value) => handleInputChange("description", value)}
           />
@@ -76,7 +77,7 @@ function UpdateAnnouncementCategory({ handleClose, rowData }) {
             }}
             loading={isPending}
           >
-            Update Category
+            <T>Update Category</T>
           </Button>
         </div>
       </div>

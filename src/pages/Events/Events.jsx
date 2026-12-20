@@ -30,6 +30,7 @@ import UpdateEventContent from "../../ModalContent/Events/UpdateEventContent";
 import { schoolEventColDefs } from "../../utils/table/colDefs/schoolEvent/eventCategoryColDefs";
 import Button from "../../components/Buttons/Button";
 import { MODAL_SIZE } from "@/constants/ui";
+import T, { tr } from "../../i18n/T";
 // What each tab says when it has no events, and what to do next.
 const EMPTY_COPY = {
   all: {
@@ -72,7 +73,7 @@ const EMPTY_COPY = {
 function CreateEventButton({ label }) {
   return (
     <DrawerTrigger
-      title="Create School Event"
+      title={tr("Create School Event")}
       placement="right"
       drawerChildren={CreateEventWizzard}
       closeOnOutsideClick={false}
@@ -95,14 +96,14 @@ function EventsFallback({ status, error, onRetry }) {
     return (
       <EmptyState
         mascot="error"
-        title="We couldn't load your events"
+        title={tr("We couldn't load your events")}
         description={
           serverError?.description ??
           "Something went wrong while fetching school events. Check your connection and try again."
         }
         actions={
           <Button icon={RotateCcw} onClick={onRetry}>
-            Try Again
+            <T>Try Again</T>
           </Button>
         }
       />
@@ -285,7 +286,7 @@ export function ActionComponent(props) {
       >
         {isDraft ? (
           <ActionMenuItem
-            label="Edit & Publish Draft"
+            label={tr("Edit & Publish Draft")}
             Icon={FilePen}
             onClick={() =>
               handleShowDrawer(CreateEventWizzard, {
@@ -297,7 +298,7 @@ export function ActionComponent(props) {
           />
         ) : (
           <ActionMenuItem
-            label="Update Content"
+            label={tr("Update Content")}
             Icon={FilePen}
             onClick={() =>
               handleShowDrawer(UpdateEventContent, {
@@ -310,7 +311,7 @@ export function ActionComponent(props) {
         )}
         <HorizontalLine />
         <ActionMenuItem
-          label="Event Details"
+          label={tr("Event Details")}
           Icon={ReceiptText}
           onClick={() =>
             handleShowDrawer(SchoolEventDetails, {
@@ -322,7 +323,7 @@ export function ActionComponent(props) {
         />
         <HorizontalLine />
         <ActionMenuItem
-          label="Delete Event"
+          label={tr("Delete Event")}
           danger
           Icon={Trash2}
           onClick={() => handleShowModal(DeleteEvent)}

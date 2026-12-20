@@ -31,6 +31,7 @@ import ImageCarousel from "../../../components/image/ImageCarousel";
 import { orderImageItems } from "../../../components/FormComponents/MultiImageUploader";
 import { validateEventAudience } from "./EventAudience";
 import Button from "../../../components/Buttons/Button";
+import T, { tr } from "../../../i18n/T";
 // What an event still needs before it can be published, with the step to fix it.
 const CONTENT_STEP = 0;
 const INVITEES_STEP = 2;
@@ -103,7 +104,7 @@ function PublishChecklist({ missing, onFix }) {
               </AnimatePresence>
             </div>
             <span className="text-iron-400" style={{ fontSize: "0.72rem" }}>
-              You can still save this as a draft from the header and finish it later.
+              <T>You can still save this as a draft from the header and finish it later.</T>
             </span>
           </div>
         </motion.div>
@@ -156,7 +157,7 @@ function EventReview({
     handleServerError,
     clearFormError,
   } = useFormError(
-    isDraftEdit ? "Failed To Publish School Event" : "Failed To Create School Event",
+    isDraftEdit ? tr("Failed To Publish School Event") : tr("Failed To Create School Event"),
   );
   const publishedAtRef = useRef();
   const content = moduleState?.content;
@@ -231,7 +232,7 @@ function EventReview({
       <div className="d-flex flex-row justify-content-between px-2 pt-2 ">
         <div className="d-flex flex-column font-size-sm">
           <span className="fw-medium text-capitalize">
-            Review Your School Event
+            <T>Review Your School Event</T>
           </span>
           <p className="text-iron-400">
             {canPublish
@@ -244,7 +245,7 @@ function EventReview({
           <span>{currentStep}</span>
           <span>of</span>
           <span>{fullStep}</span>
-          <span>Completed</span>
+          <span><T>Completed</T></span>
         </div>
       </div>
       <div
@@ -259,7 +260,7 @@ function EventReview({
         />
         <div className="d-flex flex-column gap-3 pt-2 px-2 font-size-sm">
           <div className="d-flex flex-column gap-1">
-            <span>Event Preview</span>
+            <span><T>Event Preview</T></span>
             <div
               className="card border-none border p-2 d-flex flex-column gap-3"
               style={{ borderRadius: "0.85rem" }}
@@ -302,7 +303,7 @@ function EventReview({
               <HorizontalDashedLine dashed={false} color="#ccc" thickness={0.2} />
               <div className="d-flex flex-column gap-2">
                 <p className="text-iron-400 fw-light m-0">
-                  {content?.description?.value || <NotSet label="No description yet" />}
+                  {content?.description?.value || <NotSet label={tr("No description yet")} />}
                 </p>
                 <div className="d-flex flex-row align-items-center flex-wrap gap-2">
                   {content?.tags?.value?.map((tag) => (
@@ -348,7 +349,7 @@ function EventReview({
                         .map((type) => AUDIENCE_LABELS[type])
                         .join(", ")
                     ) : (
-                      <NotSet label="No invitees yet" />
+                      <NotSet label={tr("No invitees yet")} />
                     )}
                   </span>
                 </div>
@@ -360,21 +361,21 @@ function EventReview({
                   onClick={() => handleNavigate(2)}
                   disabled={isPending}
                 >
-                  Edit Invitees
+                  <T>Edit Invitees</T>
                 </Button>
                 <Button
                   variant="secondary"
                   onClick={() => handleNavigate(1)}
                   disabled={isPending}
                 >
-                  Edit Images
+                  <T>Edit Images</T>
                 </Button>
                 <Button
                   variant="secondary"
                   onClick={() => handleNavigate(0)}
                   disabled={isPending}
                 >
-                  Edit Content
+                  <T>Edit Content</T>
                 </Button>
               </div>
             </div>
@@ -383,7 +384,7 @@ function EventReview({
           <PublishChecklist missing={missing} onFix={handleNavigate} />
 
           <div className="d-flex flex-column gap-1">
-            <span>Publication</span>
+            <span><T>Publication</T></span>
             <div className="d-flex flex-row align-items-center gap-2">
               {PUBLICATION_OPTIONS.map((option) => {
                 const isSelected = publication?.type === option.type;
@@ -418,7 +419,7 @@ function EventReview({
           </div>
           {publication?.type === "scheduled" && (
             <div className="d-flex flex-column gap-1">
-              <span>Publication Date & Time</span>
+              <span><T>Publication Date & Time</T></span>
               <DateTimeInput
                 onChange={(value) =>
                   dispatch(setPublicationValue({ field: "value", value }))
@@ -446,7 +447,7 @@ function EventReview({
           <HorizontalDashedLine dashed={false} color="#ccc" thickness={0.5} />
           <div className="d-flex flex-row align-items-center justify-content-between p-2">
             <Button variant="ghost" onClick={() => previousStep()} disabled={isPending}>
-              <span>Back To Invitees</span>
+              <span><T>Back To Invitees</T></span>
             </Button>
             <Button
               onClick={() => handleSubmit()}

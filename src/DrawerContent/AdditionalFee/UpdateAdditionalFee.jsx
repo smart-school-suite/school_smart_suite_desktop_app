@@ -32,6 +32,7 @@ import {
   statusAfter,
   toCents,
 } from "../../utils/finance/additionalFeePayment";
+import T, { tr } from "../../i18n/T";
 
 /*
  * Same layout and spacing as the Pay drawers:
@@ -314,7 +315,7 @@ function UpdateAdditionalFee({ handleClose, drawerData }) {
         />
         <div className="d-flex flex-column gap-3">
           <section className="d-flex flex-column gap-2">
-            <span className={SECTION_HEADING_CLASS}>Updating</span>
+            <span className={SECTION_HEADING_CLASS}><T>Updating</T></span>
             <div className="border rounded-3 d-flex flex-column">
               <div className="d-flex flex-row align-items-center gap-2 p-2 border-bottom">
                 <ProfileAvatar
@@ -332,11 +333,11 @@ function UpdateAdditionalFee({ handleClose, drawerData }) {
                 {status && <Badge status={status} />}
               </div>
               <div className="d-flex flex-column gap-2 p-2">
-                <SummaryRow label="Category">{currentCategory || "—"}</SummaryRow>
-                <SummaryRow label="Due date">{formatDate(currentDueDate)}</SummaryRow>
-                <SummaryRow label="Fee amount">{money(currentAmount)}</SummaryRow>
-                <SummaryRow label="Paid">{money(paid)}</SummaryRow>
-                <SummaryRow label="Balance" strong>{money(balance)}</SummaryRow>
+                <SummaryRow label={tr("Category")}>{currentCategory || "—"}</SummaryRow>
+                <SummaryRow label={tr("Due date")}>{formatDate(currentDueDate)}</SummaryRow>
+                <SummaryRow label={tr("Fee amount")}>{money(currentAmount)}</SummaryRow>
+                <SummaryRow label={tr("Paid")}>{money(paid)}</SummaryRow>
+                <SummaryRow label={tr("Balance")} strong>{money(balance)}</SummaryRow>
               </div>
             </div>
             <div
@@ -347,10 +348,10 @@ function UpdateAdditionalFee({ handleClose, drawerData }) {
           </section>
 
           <section className="d-flex flex-column gap-2">
-            <span className={SECTION_HEADING_CLASS}>Changes</span>
+            <span className={SECTION_HEADING_CLASS}><T>Changes</T></span>
 
             {locks.amount ? (
-              <LockedField label="Amount" value={money(currentAmount)} why={locks.amount} />
+              <LockedField label={tr("Amount")} value={money(currentAmount)} why={locks.amount} />
             ) : (
               <div className="d-flex flex-column gap-1">
                 <label htmlFor="amount" className="font-size-sm">
@@ -371,7 +372,7 @@ function UpdateAdditionalFee({ handleClose, drawerData }) {
                   InputGroupText={currency}
                 />
                 {amountSuggestions.length > 0 && (
-                  <div className="d-flex flex-row flex-wrap gap-1" role="group" aria-label="Suggested amounts">
+                  <div className="d-flex flex-row flex-wrap gap-1" role="group" aria-label={tr("Suggested amounts")}>
                     {amountSuggestions.map((option) => {
                       const active = amountChanged && toCents(newAmount) === toCents(option.value);
                       return (
@@ -393,11 +394,11 @@ function UpdateAdditionalFee({ handleClose, drawerData }) {
             )}
 
             {locks.category ? (
-              <LockedField label="Category" value={currentCategory || "—"} why={locks.category} />
+              <LockedField label={tr("Category")} value={currentCategory || "—"} why={locks.category} />
             ) : (
               <div className="d-flex flex-column gap-1">
                 <label htmlFor="category" className="font-size-sm">
-                  Category <span className="text-iron-400">(optional)</span>
+                  <T>Category</T> <span className="text-iron-400">(optional)</span>
                 </label>
                 <CustomDropdown
                   className="h-auto"
@@ -416,11 +417,11 @@ function UpdateAdditionalFee({ handleClose, drawerData }) {
             )}
 
             {locks.due_date ? (
-              <LockedField label="Due Date" value={formatDate(currentDueDate)} why={locks.due_date} />
+              <LockedField label={tr("Due Date")} value={formatDate(currentDueDate)} why={locks.due_date} />
             ) : (
               <div className="d-flex flex-column gap-1">
                 <label htmlFor="due_date" className="font-size-sm">
-                  Due Date <span className="text-iron-400">(optional)</span>
+                  <T>Due Date</T> <span className="text-iron-400">(optional)</span>
                 </label>
                 <DateInput
                   className="h-auto"
@@ -431,7 +432,7 @@ function UpdateAdditionalFee({ handleClose, drawerData }) {
                   onChange={(value) => setField("due_date", value || "")}
                   onValidationChange={onDateValid}
                 />
-                <div className="d-flex flex-row flex-wrap gap-1" role="group" aria-label="Suggested due dates">
+                <div className="d-flex flex-row flex-wrap gap-1" role="group" aria-label={tr("Suggested due dates")}>
                   {dueSuggestions.map((option) => {
                     const active = dueDate === option.value;
                     return (
@@ -455,7 +456,7 @@ function UpdateAdditionalFee({ handleClose, drawerData }) {
 
             <div className="d-flex flex-column gap-1">
               <label htmlFor="reason" className="font-size-sm">
-                Reason <span className="text-iron-400">(optional)</span>
+                <T>Reason</T> <span className="text-iron-400">(optional)</span>
               </label>
               <TextAreaInput
                 className="h-auto"
@@ -467,7 +468,7 @@ function UpdateAdditionalFee({ handleClose, drawerData }) {
                 onValidationChange={onReasonValid}
               />
               {reasonSuggestions.length > 0 && (
-                <div className="d-flex flex-row flex-wrap gap-1" role="group" aria-label="Suggested reasons">
+                <div className="d-flex flex-row flex-wrap gap-1" role="group" aria-label={tr("Suggested reasons")}>
                   {reasonSuggestions.map((text) => {
                     const active = reason === text;
                     return (
@@ -488,17 +489,17 @@ function UpdateAdditionalFee({ handleClose, drawerData }) {
             </div>
 
             <div className="d-flex flex-column gap-2 border-top pt-2">
-              <SummaryRow label="Changing">
+              <SummaryRow label={tr("Changing")}>
                 {changes.length > 0 ? changes.join(", ") : "Nothing yet"}
               </SummaryRow>
               {amountChanged && (
                 <>
-                  <SummaryRow label="New balance" strong>
+                  <SummaryRow label={tr("New balance")} strong>
                     <span className="text-iron-400 text-decoration-line-through fw-normal">{money(balance)}</span>{" "}
                     {money(finalBalance)}
                   </SummaryRow>
                   {finalStatus !== status && (
-                    <SummaryRow label="New status">
+                    <SummaryRow label={tr("New status")}>
                       <Badge status={finalStatus} />
                     </SummaryRow>
                   )}
@@ -513,10 +514,10 @@ function UpdateAdditionalFee({ handleClose, drawerData }) {
           <HorizontalDashedLine dashed={false} color="#ccc" thickness={0.5} />
           <div className="d-flex flex-row align-items-center justify-content-between p-2">
             <Button variant="ghost" onClick={() => handleClose()}>
-              Cancel
+              <T>Cancel</T>
             </Button>
             <Button onClick={handleUpdate} loading={isPending}>
-              Update Fee
+              <T>Update Fee</T>
             </Button>
           </div>
         </div>

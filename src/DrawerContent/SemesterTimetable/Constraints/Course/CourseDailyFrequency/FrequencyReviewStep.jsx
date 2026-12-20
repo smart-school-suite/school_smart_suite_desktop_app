@@ -7,6 +7,7 @@ import { setCourseFrequencyEnabled } from "../../../../../Slices/SemesterTimetab
 import CourseFrequencyRow from "./CourseFrequencyRow";
 import { FrequencyLegend } from "./FrequencyCells";
 import { formatPeriods, isValidFrequency, maxFor, useCourseFrequency } from "./courseFrequency";
+import T, { tr } from "../../../../../i18n/T";
 
 function FrequencyReviewStep({ handleClose, previousStep, goToStep }) {
   const dispatch = useDispatch();
@@ -27,7 +28,7 @@ function FrequencyReviewStep({ handleClose, previousStep, goToStep }) {
     dispatch(setCourseFrequencyEnabled(true));
     handleClose();
     toast.custom(
-      <ToastSuccess title="Configuration Successful" description="Course daily frequency will be applied the next time you generate." />,
+      <ToastSuccess title={tr("Configuration Successful")} description={tr("Course daily frequency will be applied the next time you generate.")} />,
     );
   };
 
@@ -38,8 +39,8 @@ function FrequencyReviewStep({ handleClose, previousStep, goToStep }) {
 
   return (
     <WizardStep
-      title="Review course daily frequency"
-      description="Every course with the most periods it can get in a day."
+      title={tr("Review course daily frequency")}
+      description={tr("Every course with the most periods it can get in a day.")}
       footer={
         <WizardFooter
           onBack={previousStep}
@@ -62,10 +63,10 @@ function FrequencyReviewStep({ handleClose, previousStep, goToStep }) {
       </Section>
 
       <Section
-        label="Courses"
+        label={tr("Courses")}
         action={
           <Button variant="link" icon="lucide:pencil" onClick={() => goToStep("FREQUENCY_COURSES")}>
-            Edit courses
+            <T>Edit courses</T>
           </Button>
         }
       >
@@ -88,7 +89,7 @@ function FrequencyReviewStep({ handleClose, previousStep, goToStep }) {
       {limits.enabled && (
         <Section>
           <Button variant="ghost" size="sm" icon="lucide:power" onClick={turnOff}>
-            Stop limiting course frequency
+            <T>Stop limiting course frequency</T>
           </Button>
         </Section>
       )}

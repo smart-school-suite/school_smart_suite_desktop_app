@@ -8,14 +8,11 @@ import {
 import { RichTextEditor } from "../../components/FormComponents/RichTextEditor/RichTextEditor";
 import { useUpdateAdditionalFeeCategory } from "../../hooks/additionalFee/useUpdateAdditionalFeeCategory";
 import { useFormError } from "../../hooks/form/useFormError";
+import T from "../../i18n/T";
 import {
   hasNonEmptyValue,
   optionalValidateObject,
 } from "../../utils/functions";
-import {
-  textareaSchema,
-  titleSchema
-} from "../../utils/validation";
 function UpdateAdditionalFeeCategory({ handleClose, drawerData }) {
   const { id: categoryId, title, description } = drawerData;
   const { mutate: updateCategory, isPending } =
@@ -59,7 +56,7 @@ function UpdateAdditionalFeeCategory({ handleClose, drawerData }) {
         <div className="d-flex flex-column gap-4">
           <div>
             <label htmlFor="departmentName" className="font-size-sm">
-              Category Name
+              <T>Category Name</T>
             </label>
             <TextInput
               onChange={(value) =>
@@ -82,7 +79,7 @@ function UpdateAdditionalFeeCategory({ handleClose, drawerData }) {
           </div>
           <div>
             <label htmlFor="description" className="font-size-sm">
-              Category Description
+              <T>Category Description</T>
             </label>
             <RichTextEditor
               onChange={(value) =>
@@ -110,9 +107,9 @@ function UpdateAdditionalFeeCategory({ handleClose, drawerData }) {
           <HorizontalDashedLine dashed={false} color="#ccc" thickness={0.5} />
           <div className="d-flex flex-row align-items-center justify-content-between p-2">
             <Button variant="ghost" onClick={() => handleClose()}>
-              Cancel
+              <T>Cancel</T>
             </Button>
-            <Button onClick={() => handleUpdate()} loading={isPending}>Update Category</Button>
+            <Button onClick={() => handleUpdate()} loading={isPending}><T>Update Category</T></Button>
           </div>
         </div>
       </div>

@@ -1,6 +1,7 @@
 import { formatLimit, usageStatus } from "../../utils/subscription/planDisplay";
 import { PANEL, StatusLabel } from "./BillingParts";
 import { MeterRow } from "./UsageMeter";
+import { tr } from "../../i18n/T";
 
 const TH = "px-2 py-2 bg-iron-100 border-bottom font-size-xs fw-medium text-iron-500 text-nowrap";
 const TD = "px-2 py-2 border-bottom align-middle font-size-sm";
@@ -62,7 +63,7 @@ function UsageRow({ row, nextPlan, last }) {
         {isBoolean ? (
           <span className="text-iron-500">{row.enabled ? "Included in your plan" : "Not in your plan"}</span>
         ) : (
-          <MeterRow percent={row.unlimited ? 0 : row.percent} status={row.unlimited ? "unlimited" : row.status} label={`${row.name} usage`} />
+          <MeterRow percent={row.unlimited ? 0 : row.percent} status={row.unlimited ? "unlimited" : row.status} label={tr("{{name}} usage", { name: row.name })} />
         )}
       </td>
       <td className={`${td} text-iron-700`}>

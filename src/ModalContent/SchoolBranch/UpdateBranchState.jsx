@@ -10,6 +10,7 @@ import { nameSchema } from "../../utils/validation";
 import FormErrorBanner from "../../components/errors/FormErrorBanner";
 import { useFormError } from "../../hooks/form/useFormError";
 import Button from "../../components/Buttons/Button";
+import T, { tr } from "../../i18n/T";
 function UpdateSchoolBranchState({ handleClose }) {
   const [formData, setFormData] = useState({
     state: "",
@@ -44,7 +45,7 @@ function UpdateSchoolBranchState({ handleClose }) {
       <div>
         <div className="block">
           <div className="d-flex flex-row align-items-center justify-content-between mb-3">
-            <span className="m-0">Update state</span>
+            <span className="m-0"><T>Update state</T></span>
             <span
               className="m-0"
               onClick={() => {
@@ -56,7 +57,7 @@ function UpdateSchoolBranchState({ handleClose }) {
           </div>
         </div>
         <div className="my-1">
-          <label htmlFor="state" className="font-size-sm">State/Region</label>
+          <label htmlFor="state" className="font-size-sm"><T>State/Region</T></label>
           <TextInput 
             onChange={(value) => handleStateChange('state', value, setFormData)}
             onValidationChange={(value) => handleStateChange('state', value, setIsValid)}
@@ -71,7 +72,7 @@ function UpdateSchoolBranchState({ handleClose }) {
             })}
             value={formData.state}
             type="text"
-            placeholder="Enter State Name"
+            placeholder={tr("Enter State Name")}
           />
         </div>
         <FormErrorBanner
@@ -88,7 +89,7 @@ function UpdateSchoolBranchState({ handleClose }) {
           }}
           loading={isPending}
         >
-          Update state
+          <T>Update state</T>
         </Button>
       </div>
     </>

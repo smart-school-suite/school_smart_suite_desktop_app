@@ -6,6 +6,7 @@ import toast from "react-hot-toast";
 import { deleteSemesterTimetableVersion } from "../../services/semesterTimetable";
 import { setTimetableVersion } from "../../Slices/SemesterTimetable/semesterTimetableSlice";
 import { VERSION_CONSTRAINTS_KEY } from "./useVersionConstraints";
+import { tr } from "../../i18n/T";
 
 export const useDeleteSemesterTimetableVersion = () => {
   const queryClient = useQueryClient();
@@ -23,7 +24,7 @@ export const useDeleteSemesterTimetableVersion = () => {
       toast.custom(
         <ToastSuccess
           title={"Timetable Version Deleted"}
-          description={`${version.label} and its settings were deleted.`}
+          description={tr("{{label}} and its settings were deleted.", { label: version.label })}
         />,
       );
     },

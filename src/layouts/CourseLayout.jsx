@@ -10,6 +10,7 @@ import CreateCourse from "../DrawerContent/Course/CreateCourse";
 import CreateJointCourse from "../DrawerContent/JointCourse/CreateJointCourse";
 import { CourseIcon } from "../icons/Icons";
 import { COURSE_IMPORT_TRIGGER_MAP } from "../utils/maps/course/courseImportTriggerMap";
+import T, { tr } from "../i18n/T";
 function CourseLayout() {
   const darkMode = useSelector((state) => state.theme.darkMode);
   const navigate = useNavigate();
@@ -49,31 +50,31 @@ function CourseLayout() {
               >
                 <CourseIcon />
               </div>
-              <span className="font-size-sm fw-semibold">Manage Courses</span>
+              <span className="font-size-sm fw-semibold"><T>Manage Courses</T></span>
             </div>
             <div className="d-flex flex-row align-items-center gap-2">
               <JobPopOver category={"Course"} />
               {ImportTrigger && <ImportTrigger />}
               {location.pathname === sideBarData[0].path ? (
                 <DrawerTrigger
-                  title="Create Course"
+                  title={tr("Create Course")}
                   placement="right"
                   drawerChildren={CreateCourse}
                   size={DRAWER_SIZE.MD}
                 >
                   <Button className="text-capitalize">
-                    <span>create course</span>
+                    <span><T>create course</T></span>
                   </Button>
                 </DrawerTrigger>
               ) : location.pathname === sideBarData[1].path ? (
                 <DrawerTrigger
-                  title="Create Joint Course"
+                  title={tr("Create Joint Course")}
                   placement="right"
                   drawerChildren={CreateJointCourse}
                   size="lg"
                 >
                   <Button className="text-capitalize">
-                    <span>Create Joint Course</span>
+                    <span><T>Create Joint Course</T></span>
                   </Button>
                 </DrawerTrigger>
               ) : null}
@@ -94,7 +95,7 @@ function CourseLayout() {
                     }`}
                   >
                     <div className="d-flex flex-row align-items-center gap-1">
-                      <span>{tab.title}</span>
+                      <span><T>{tab.title}</T></span>
                     </div>
                   </button>
                   <div

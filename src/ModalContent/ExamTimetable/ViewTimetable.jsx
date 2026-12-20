@@ -3,6 +3,7 @@ import { SingleSpinner } from "../../components/Spinners/Spinners";
 import { useGetExamTimetable } from "../../hooks/examTimetable/useGetExamTimetable";
 import { formatDate } from "../../utils/functions";
 import { useSelector } from "react-redux";
+import T from "../../i18n/T";
 function ViewTimetable({ handleClose, rowData }){
    const {id:examId} = rowData;
    const darkMode = useSelector((state) => state.theme.darkMode);
@@ -13,7 +14,7 @@ function ViewTimetable({ handleClose, rowData }){
     return(
         <>
           <div className="d-flex flex-row align-items-center justify-content-between mb-4">
-                 <span>Generate Timetable</span>
+                 <span><T>Generate Timetable</T></span>
                  <span
                    onClick={() => {
                      handleClose();
@@ -26,8 +27,8 @@ function ViewTimetable({ handleClose, rowData }){
           <table className={`${darkMode ? 'table-dark' : null} table-responsive table`}>
             <thead className="grades-thead">
               <tr>
-                <th className="font-size-sm" >Day</th>
-                <th className="font-size-sm">Courses</th>
+                <th className="font-size-sm" ><T>Day</T></th>
+                <th className="font-size-sm"><T>Courses</T></th>
               </tr>
             </thead>
             <tbody>
@@ -51,7 +52,7 @@ function ViewTimetable({ handleClose, rowData }){
                               </div>
                           ))
                         ) : (
-                          <span>No courses scheduled</span>
+                          <span><T>No courses scheduled</T></span>
                         )}
                       </div>
                     </td>

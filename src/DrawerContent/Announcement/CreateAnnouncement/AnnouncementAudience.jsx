@@ -16,6 +16,7 @@ import { ModalButton } from "../../../components/DataTableComponents/ActionCompo
 import AnnouncementDiscardWarning from "../../../ModalContent/Announcement/AnnouncementDiscardWarning";
 import Button, { CloseButton } from "../../../components/Buttons/Button";
 import { MODAL_SIZE } from "@/constants/ui";
+import T, { tr } from "../../../i18n/T";
 export const tokens = {
   blue: "#0EA7E9",
   blueTint: "#EAF7FD",
@@ -239,7 +240,7 @@ export function AudienceCard({
                 color: tokens.inkFaint,
               }}
             >
-              <span>Select Audience Before Configuring Target</span>
+              <span><T>Select Audience Before Configuring Target</T></span>
             </div>
           )}
         </div>
@@ -375,7 +376,7 @@ function AnnouncementAudience({
       {isTargetingActive ? (
         <>
           <div className="d-flex flex-row align-items-center justify-content-between border-bottom p-2 font-size-sm">
-            <span className="fw-medium">Create Announcement</span>
+            <span className="fw-medium"><T>Create Announcement</T></span>
             {isDirty ? (
               <ModalButton
                 action={{
@@ -390,7 +391,7 @@ function AnnouncementAudience({
               </ModalButton>
             ) : (
               <CloseButton
-                aria-label="Close drawer"
+                aria-label={tr("Close drawer")}
                 onClick={() => {
                   handleClose();
                 }}
@@ -398,9 +399,9 @@ function AnnouncementAudience({
             )}
           </div>
           <div className="d-flex flex-column px-2 pt-2 font-size-sm">
-            <span className="fw-medium">Audience Targeting</span>
+            <span className="fw-medium"><T>Audience Targeting</T></span>
             <p className="text-iron-400">
-              Choose the group of people this announcement should be visible to.
+              <T>Choose the group of people this announcement should be visible to.</T>
             </p>
           </div>
           <div
@@ -423,7 +424,7 @@ function AnnouncementAudience({
                     dispatch(resetTargetingContext());
                   }}
                 >
-                  <span>Back To Audience</span>
+                  <span><T>Back To Audience</T></span>
                 </Button>
               </div>
             </div>
@@ -432,7 +433,7 @@ function AnnouncementAudience({
       ) : (
         <>
           <div className="d-flex flex-row align-items-center justify-content-between border-bottom p-2 font-size-sm">
-            <span className="fw-medium">Create Announcement</span>
+            <span className="fw-medium"><T>Create Announcement</T></span>
             {isDirty ? (
               <ModalButton
                 action={{
@@ -447,7 +448,7 @@ function AnnouncementAudience({
               </ModalButton>
             ) : (
               <CloseButton
-                aria-label="Close drawer"
+                aria-label={tr("Close drawer")}
                 onClick={() => {
                   handleClose();
                 }}
@@ -460,7 +461,7 @@ function AnnouncementAudience({
                 <div className="d-flex flex-row align-items-center justify-content-between">
                   <span className="fw-semibold">{error?.title}</span>
                   <CloseButton
-                    aria-label="Close drawer"
+                    aria-label={tr("Close drawer")}
                     onClick={() => {
                       setError(null);
                     }}
@@ -476,10 +477,10 @@ function AnnouncementAudience({
           )}
           <div className="d-flex flex-row align-items-center justify-content-between font-size-sm px-2 pt-2">
             <div className="d-flex flex-column">
-              <span className="fw-medium">Announcement Audience</span>
+              <span className="fw-medium"><T>Announcement Audience</T></span>
               <p className="text-iron-400">
-                Choose the group of people this announcement should be visible
-                to.
+                <T>Choose the group of people this announcement should be visible
+                to.</T>
               </p>
             </div>
             <div className="d-flex flex-row align-items-center gap-1 fw-semibold text-capitalize">
@@ -487,7 +488,7 @@ function AnnouncementAudience({
               <span>{currentStep}</span>
               <span>of</span>
               <span>{fullStep}</span>
-              <span>Completed</span>
+              <span><T>Completed</T></span>
             </div>
           </div>
 
@@ -503,7 +504,7 @@ function AnnouncementAudience({
             >
               <div
                 role="group"
-                aria-label="Select Target Audiences"
+                aria-label={tr("Select Target Audiences")}
                 style={{
                   display: "flex",
                   flexDirection: "column",
@@ -560,10 +561,10 @@ function AnnouncementAudience({
               />
               <div className="d-flex flex-row align-items-center justify-content-between p-2">
                 <Button variant="ghost" onClick={() => previousStep()}>
-                  <span>Back To Content</span>
+                  <span><T>Back To Content</T></span>
                 </Button>
                 <Button onClick={() => handleNext()}>
-                  Next
+                  <T>Next</T>
                 </Button>
               </div>
             </div>

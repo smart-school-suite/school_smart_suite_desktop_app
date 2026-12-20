@@ -1,3 +1,4 @@
+import { tr } from "../../i18n/T";
 import * as Yup from "yup";
 
 export const phoneValidationSchema = (options) => {
@@ -13,7 +14,11 @@ export const phoneValidationSchema = (options) => {
     `^(${prefixPattern})\\d{${length - prefixes[0].length}}$`,
   );
 
-  const defaultErrorMessage = `Phone number must start with one of ${prefixes.map((p) => `'${p}'`).join(", ")} and be ${length} digits long.`;
+  const defaultErrorMessage = () =>
+    tr("Phone number must start with one of {{prefixes}} and be {{length}} digits long.", {
+      prefixes: prefixes.map((p) => `'${p}'`).join(", "),
+      length,
+    });
 
   let schema = Yup.string().matches(
     finalRegex,
@@ -111,9 +116,9 @@ export const addressSchema = ({
     .trim()
     .min(
       min,
-      messages.min || `Address must be at least ${min} characters long.`
+      messages.min || (() => tr("Address must be at least {{min}} characters long.", { min }))
     )
-    .max(max, messages.max || `Address cannot be more than ${max} characters.`)
+    .max(max, messages.max || (() => tr("Address cannot be more than {{max}} characters.", { max })))
     .test(
       "valid-address",
       messages.invalid ||

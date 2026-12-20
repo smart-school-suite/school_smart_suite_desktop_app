@@ -10,6 +10,7 @@ import {
   setInitialData,
   updateScore,
 } from "../../Slices/examEvaluation/examEvaluationSlice";
+import { tr } from "../../i18n/T";
 
 function AddExamScores({ handleClose, rowData }) {
   const dispatch = useDispatch();
@@ -58,7 +59,7 @@ function AddExamScores({ handleClose, rowData }) {
 
   return (
     <ScoreEntryDialog
-      title="Evaluate Exam Candidate"
+      title={tr("Evaluate Exam Candidate")}
       rowData={rowData}
       isLoading={entry.isLoading}
       error={entry.error}

@@ -29,6 +29,7 @@ import {
 import { JOINT_COURSE_SLOT_STEPS } from "../../../../utils/steps/jointCourseTimetable/jointCourseSlotSteps";
 import { dayLabel, formatDuration, sortDays } from "../../../../utils/semesterTimetable/timeUtils";
 import SlotSummary from "../components/SlotSummary";
+import T, { tr } from "../../../../i18n/T";
 
 function ReviewTimetableSlots({ previousStep, goToStep, handleClose, drawerData }) {
   const dispatch = useDispatch();
@@ -90,13 +91,13 @@ function ReviewTimetableSlots({ previousStep, goToStep, handleClose, drawerData 
 
   return (
     <WizardStep
-      title="Review and save"
-      description="Check every slot before saving. When you save, all slots are checked together against the lecturer's classes, hall bookings and other timetables, and saved together or not at all."
+      title={tr("Review and save")}
+      description={tr("Check every slot before saving. When you save, all slots are checked together against the lecturer's classes, hall bookings and other timetables, and saved together or not at all.")}
       footer={
         <WizardFooter
           onBack={previousStep}
           onNext={handleSave}
-          nextLabel={save.isPending ? "Saving…" : "Save timetable"}
+          nextLabel={save.isPending ? tr("Saving…") : tr("Save timetable")}
           nextIcon={save.isPending ? null : "lucide:check"}
           nextDisabled={nextDisabled}
           hint={
@@ -111,7 +112,7 @@ function ReviewTimetableSlots({ previousStep, goToStep, handleClose, drawerData 
     >
       {slots.length === 0 ? (
         <EmptyState
-          title="Nothing to review"
+          title={tr("Nothing to review")}
           text="Go back and add the teaching days and slots for this course."
         />
       ) : (
@@ -148,7 +149,7 @@ function ReviewTimetableSlots({ previousStep, goToStep, handleClose, drawerData 
                 <span className="fw-semibold">
                   {blocking} slot{blocking === 1 ? " needs" : "s need"} attention
                 </span>
-                <span>Missing times or halls, overlaps and conflicts are listed under each slot.</span>
+                <span><T>Missing times or halls, overlaps and conflicts are listed under each slot.</T></span>
               </div>
             </div>
           )}

@@ -1,5 +1,6 @@
 import { forwardRef, useEffect, useImperativeHandle, useState } from "react";
 import { useSelector } from "react-redux";
+import { tr } from "../../../i18n/T";
 
 export const InputGroup = forwardRef(
   (
@@ -91,7 +92,7 @@ export const InputGroup = forwardRef(
     const feedbackContent =
       isInputTouched && inputError
         ? inputError
-        : isInputTouched && !inputError && inputValue && "Looks Good!";
+        : isInputTouched && !inputError && inputValue && tr("Looks Good!");
 
     const feedbackClasses = [
       "transition-all font-size-sm",

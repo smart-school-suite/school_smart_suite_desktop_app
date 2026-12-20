@@ -28,6 +28,7 @@ import { useGetSchoolAcademicYearCreationOptions } from "../../hooks/academicYea
 import { useDebounce } from "../../hooks/common/useDebounce";
 import { useFormError } from "../../hooks/form/useFormError";
 import Button from "../../components/Buttons/Button";
+import T, { tr } from "../../i18n/T";
 const STEPS = ["Year & specialty", "Dates"];
 
 const SOURCE_LABEL = {
@@ -54,7 +55,7 @@ function YearChoice({ year, selected, added, total, onSelect }) {
     >
       <span className="d-flex align-items-center justify-content-between gap-2 w-100">
         <span className="fw-medium">{year.name}</span>
-        <Badge variant={year.current ? BADGE_VARIANT.SUCCESS : BADGE_VARIANT.PRIMARY} label={year.current ? "Current" : "Next"} showIcon={false} />
+        <Badge variant={year.current ? BADGE_VARIANT.SUCCESS : BADGE_VARIANT.PRIMARY} label={year.current ? tr("Current") : tr("Next")} showIcon={false} />
       </span>
       <span className="font-size-xs text-iron-500">
         {added} of {total} specialties added
@@ -100,7 +101,7 @@ function SpecialtyCard({ specialty, entry, selected, onSelect }) {
           <div className="d-flex flex-column overflow-hidden">
             <div className="d-flex align-items-center gap-2 flex-wrap">
               <span className={`fw-semibold ${disabled ? "text-iron-500" : ""}`}>{specialty.specialty_name}</span>
-              {taken && <Badge variant={BADGE_VARIANT.SUCCESS} label="Added" showIcon={false} />}
+              {taken && <Badge variant={BADGE_VARIANT.SUCCESS} label={tr("Added")} showIcon={false} />}
             </div>
             <div className="d-flex align-items-center text-iron-400 font-size-xs overflow-hidden">
               <span className="text-nowrap">{specialty.level_name ?? "-"}</span>
@@ -287,7 +288,7 @@ function CreateAcademicYear({ handleClose }) {
                 <>
                   <div className="d-flex align-items-center gap-2">
                     <div className="flex-grow-1">
-                      <SearchInput placeholder="Search specialty, level or department..." value={query} onChange={setQuery} />
+                      <SearchInput placeholder={tr("Search specialty, level or department...")} value={query} onChange={setQuery} />
                     </div>
                   </div>
                   {visibleSpecialties.length ? (
@@ -303,11 +304,11 @@ function CreateAcademicYear({ handleClose }) {
                   ) : (
                     <EmptyState
                       mascot="notFound"
-                      title="No matching specialties"
+                      title={tr("No matching specialties")}
                       description={`Nothing matches "${debouncedQuery}".`}
                       height="30dvh"
                       mascotHeight="6rem"
-                      actions={<Button variant="secondary" icon={SearchX} onClick={() => setQuery("")}>Clear search</Button>}
+                      actions={<Button variant="secondary" icon={SearchX} onClick={() => setQuery("")}><T>Clear search</T></Button>}
                     />
                   )}
                   <Button
@@ -316,17 +317,17 @@ function CreateAcademicYear({ handleClose }) {
                     onClick={() => goTo("/specialties")}
                   >
                     <Plus size={13} strokeWidth={1.75} />
-                    Can't find it? Create a specialty
+                    <T>Can't find it? Create a specialty</T>
                   </Button>
                 </>
               ) : (
                 <EmptyState
                   mascot="empty"
-                  title="No specialties yet"
-                  description="Academic years belong to a specialty."
+                  title={tr("No specialties yet")}
+                  description={tr("Academic years belong to a specialty.")}
                   height="40dvh"
                   mascotHeight="7rem"
-                  actions={<Button icon={Plus} onClick={() => goTo("/specialties")}>Create a specialty</Button>}
+                  actions={<Button icon={Plus} onClick={() => goTo("/specialties")}><T>Create a specialty</T></Button>}
                 />
               )}
             </div>
@@ -334,7 +335,7 @@ function CreateAcademicYear({ handleClose }) {
         )}
 
         {step === 2 && ready && (
-          <FlowStep number={2} total={STEPS.length} title="Dates" context={`${year.name} · ${specialty.label}`}>
+          <FlowStep number={2} total={STEPS.length} title={tr("Dates")} context={`${year.name} · ${specialty.label}`}>
             <div className="d-flex flex-column gap-2">
               <SuggestionChip
                 suggestion={suggestion}
@@ -357,7 +358,7 @@ function CreateAcademicYear({ handleClose }) {
                 end={safeRange.end_date}
                 points={safeRangePoints(safeRange, `Any time in ${year.year_start} – ${year.year_end}`)}
               />
-              {startsInPast && <FlowNote>Already started? That's fine.</FlowNote>}
+              {startsInPast && <FlowNote><T>Already started? That's fine.</T></FlowNote>}
             </div>
           </FlowStep>
         )}

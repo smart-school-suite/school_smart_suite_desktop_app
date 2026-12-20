@@ -5,6 +5,7 @@ import { TimeInput } from "../../../components/FormComponents/InputComponents";
 import { useFormError } from "../../../hooks/form/useFormError";
 import { useUpdateSetting } from "../../../hooks/schoolBranchSetting/useUpdateSetting";
 import Button, { CloseButton } from "../../../components/Buttons/Button";
+import T, { tr } from "../../../i18n/T";
 // Edits a 24-hour HH:MM time setting. The API also checks that the school
 // day opens before it closes; that error is shown in the banner.
 function SchoolDayTimeSetting({ handleClose = () => {}, rowData, title, label }) {
@@ -94,9 +95,9 @@ function SchoolDayTimeSetting({ handleClose = () => {}, rowData, title, label })
             onClick={handleClose}
             disabled={isPending}
           >
-            Cancel
+            <T>Cancel</T>
           </Button>
-          <Button className="w-50" onClick={handleUpdate} loading={isPending}>Save Changes</Button>
+          <Button className="w-50" onClick={handleUpdate} loading={isPending}><T>Save Changes</T></Button>
         </div>
       </div>
     </div>
@@ -104,11 +105,11 @@ function SchoolDayTimeSetting({ handleClose = () => {}, rowData, title, label })
 }
 
 export const SchoolDayStartSetting = (props) => (
-  <SchoolDayTimeSetting {...props} title="School Day Opening Time" label="Opening Time" />
+  <SchoolDayTimeSetting {...props} title={tr("School Day Opening Time")} label={tr("Opening Time")} />
 );
 
 export const SchoolDayEndSetting = (props) => (
-  <SchoolDayTimeSetting {...props} title="School Day Closing Time" label="Closing Time" />
+  <SchoolDayTimeSetting {...props} title={tr("School Day Closing Time")} label={tr("Closing Time")} />
 );
 
 export default SchoolDayTimeSetting;

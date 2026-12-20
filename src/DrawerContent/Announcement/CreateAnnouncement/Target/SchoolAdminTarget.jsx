@@ -2,6 +2,7 @@ import { useDispatch, useSelector } from "react-redux";
 import { MultiSelectAccordion } from "../../../../components/Accordion/MultiSelectAccordion";
 import { useGetSchoolAdminAudience } from "../../../../hooks/Audience/useGetSchoolAdminAudience";
 import { setTargetIndividuals as setAnnouncementTargetIndividuals } from "../../../../Slices/announcement/announcementSlice";
+import { tr } from "../../../../i18n/T";
 // The selector and actions default to the create announcement flow; other
 // flows (e.g. school events) pass their own to reuse this picker.
 function SchoolAdminTarget({
@@ -20,8 +21,8 @@ function SchoolAdminTarget({
       <div className="d-flex flex-column gap-3 font-size-sm px-2 pt-2">
         <MultiSelectAccordion
           intialState={true}
-          label="School Admin"
-          placeholder="Select Individual School Admins"
+          label={tr("School Admin")}
+          placeholder={tr("Select Individual School Admins")}
           searchPlaceholder="Search School Admin"
           items={schoolAdminAudience?.data || []}
           selectedIds={moduleState.individualIds}

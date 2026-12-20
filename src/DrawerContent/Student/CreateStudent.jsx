@@ -24,6 +24,7 @@ import { useCreateStudent } from "../../hooks/student/useCreateStudent";
 import { useGetStudentCreationOptions } from "../../hooks/student/useGetStudentCreationOptions";
 import Button from "../../components/Buttons/Button";
 import "../../styles/formLayout.css";
+import T, { tr } from "../../i18n/T";
 
 /*
  * Add students in two steps: pick the specialty they are admitted into,
@@ -190,7 +191,7 @@ function BatchTiles({ items, value, onChange, disabled }) {
             <Layers size={15} strokeWidth={1.75} className={`flex-shrink-0 ${active ? "text-primary-600" : "text-iron-400"}`} />
             <span className="d-flex flex-column overflow-hidden">
               <span className={`fw-medium text-truncate ${active ? "text-primary-600" : ""}`}>{item.name}</span>
-              {index === 0 && <span className="font-size-xs text-iron-400">Newest</span>}
+              {index === 0 && <span className="font-size-xs text-iron-400"><T>Newest</T></span>}
             </span>
             {active && <Check size={14} strokeWidth={2} className="text-primary-600 ms-auto flex-shrink-0" />}
           </button>
@@ -212,7 +213,7 @@ function AddedList({ students, open, onToggle }) {
       >
         <span className="d-flex align-items-center gap-1">
           <Check size={13} strokeWidth={1.75} className="text-fern-600" />
-          Added now <span className="fw-semibold text-iron-700">{studentsLabel(students.length)}</span>
+          <T>Added now</T> <span className="fw-semibold text-iron-700">{studentsLabel(students.length)}</span>
         </span>
         <ChevronDown size={14} className={open ? "rotate-180" : ""} />
       </button>
@@ -459,12 +460,12 @@ function CreateStudent({ handleClose }) {
           <FlowStep
             number={1}
             total={STEPS.length}
-            title="Which specialty are they joining?"
+            title={tr("Which specialty are they joining?")}
             tip="Add several students to one specialty in a row."
           >
             {specialties.length ? (
               <div className="d-flex flex-column gap-2">
-                <SearchInput placeholder="Search specialty, level or department..." value={query} onChange={setQuery} />
+                <SearchInput placeholder={tr("Search specialty, level or department...")} value={query} onChange={setQuery} />
                 {visibleSpecialties.length ? (
                   visibleSpecialties.map((item) => (
                     <SpecialtyCard
@@ -480,26 +481,26 @@ function CreateStudent({ handleClose }) {
                 ) : (
                   <EmptyState
                     mascot="notFound"
-                    title="No matching specialties"
+                    title={tr("No matching specialties")}
                     description={`Nothing matches "${debouncedQuery}".`}
                     height="30dvh"
                     mascotHeight="6rem"
-                    actions={<Button variant="secondary" icon={SearchX} onClick={() => setQuery("")}>Clear search</Button>}
+                    actions={<Button variant="secondary" icon={SearchX} onClick={() => setQuery("")}><T>Clear search</T></Button>}
                   />
                 )}
                 <Button variant="link" className="align-self-start" onClick={() => goTo("/specialties")}>
                   <Plus size={13} strokeWidth={1.75} />
-                  Can't find it? Create a specialty
+                  <T>Can't find it? Create a specialty</T>
                 </Button>
               </div>
             ) : (
               <EmptyState
                 mascot="empty"
-                title="No active specialties"
-                description="Students are admitted into a specialty."
+                title={tr("No active specialties")}
+                description={tr("Students are admitted into a specialty.")}
                 height="40dvh"
                 mascotHeight="7rem"
-                actions={<Button icon={Plus} onClick={() => goTo("/specialties")}>Create a specialty</Button>}
+                actions={<Button icon={Plus} onClick={() => goTo("/specialties")}><T>Create a specialty</T></Button>}
               />
             )}
           </FlowStep>
@@ -509,7 +510,7 @@ function CreateStudent({ handleClose }) {
           <FlowStep
             number={2}
             total={STEPS.length}
-            title={addedHere.length ? "Next student" : "Student"}
+            title={addedHere.length ? tr("Next student") : tr("Student")}
             context={[specialty.specialty_name, specialty.level_name].filter(Boolean).join(" · ")}
           >
             <div className="d-flex flex-column gap-3">
@@ -517,10 +518,10 @@ function CreateStudent({ handleClose }) {
 
               <div key={formKey} className="form-layout gap-3">
                 <div className="form-layout__section gap-2">
-                  <span className="form-layout__heading mb-0">Student</span>
+                  <span className="form-layout__heading mb-0"><T>Student</T></span>
                   <div className="d-flex gap-2">
                     <div className="w-50">
-                      <Field label="First name">
+                      <Field label={tr("First name")}>
                         <TextInput
                           ref={firstNameRef}
                           placeholder="e.g. Jane"
@@ -532,7 +533,7 @@ function CreateStudent({ handleClose }) {
                       </Field>
                     </div>
                     <div className="w-50">
-                      <Field label="Last name">
+                      <Field label={tr("Last name")}>
                         <TextInput
                           ref={lastNameRef}
                           placeholder="e.g. Doe"
@@ -544,7 +545,7 @@ function CreateStudent({ handleClose }) {
                       </Field>
                     </div>
                   </div>
-                  <Field label="Full name" optional>
+                  <Field label={tr("Full name")} optional>
                     <TextInput
                       ref={nameRef}
                       placeholder={autoName || "First and last name"}
@@ -562,8 +563,8 @@ function CreateStudent({ handleClose }) {
                 </div>
 
                 <div className="form-layout__section gap-2">
-                  <span className="form-layout__heading mb-0">Contact</span>
-                  <Field label="Email">
+                  <span className="form-layout__heading mb-0"><T>Contact</T></span>
+                  <Field label={tr("Email")}>
                     <TextInput
                       ref={emailRef}
                       type="email"
@@ -581,7 +582,7 @@ function CreateStudent({ handleClose }) {
                       onPick={(value) => update("email", value)}
                     />
                   </Field>
-                  <Field label="Matricule" optional>
+                  <Field label={tr("Matricule")} optional>
                     <TextInput
                       ref={matriculeRef}
                       placeholder="e.g. UB26S001"
@@ -594,7 +595,7 @@ function CreateStudent({ handleClose }) {
                 </div>
 
                 <div className="form-layout__section gap-2">
-                  <span className="form-layout__heading mb-0">Admission</span>
+                  <span className="form-layout__heading mb-0"><T>Admission</T></span>
                   <div className="border rounded-3 d-flex flex-column">
                     <div className="d-flex align-items-center gap-2 p-2 border-bottom bg-primary-50 rounded-top-3">
                       <div
@@ -604,7 +605,7 @@ function CreateStudent({ handleClose }) {
                         <GraduationCap size={16} />
                       </div>
                       <div className="d-flex flex-column overflow-hidden flex-grow-1">
-                        <span className="font-size-xs text-iron-500">Admitting into</span>
+                        <span className="font-size-xs text-iron-500"><T>Admitting into</T></span>
                         <span className="fw-semibold text-truncate">
                           {[specialty.specialty_name, specialty.level_name].filter(Boolean).join(" · ")}
                         </span>
@@ -618,25 +619,25 @@ function CreateStudent({ handleClose }) {
                         </span>
                       </div>
                       <Button variant="link" className="flex-shrink-0" onClick={() => setStep(1)} disabled={isPending}>
-                        Change
+                        <T>Change</T>
                       </Button>
                     </div>
                     <div className="d-flex flex-column gap-3 p-2">
-                      <Field label="Gender">
+                      <Field label={tr("Gender")}>
                         <GenderTiles items={genders} value={genderId} onChange={(id) => updateShared("gender_id", id)} disabled={isPending} />
                       </Field>
-                      <Field label="Intake batch">
+                      <Field label={tr("Intake batch")}>
                         {batches.length ? (
                           <BatchTiles items={batches} value={batchId} onChange={(id) => updateShared("batch_id", id)} disabled={isPending} />
                         ) : (
                           <Button variant="link" className="align-self-start" onClick={() => goTo("/student-batches")}>
                             <Plus size={13} strokeWidth={1.75} />
-                            No batches yet. Create one
+                            <T>No batches yet. Create one</T>
                           </Button>
                         )}
                       </Field>
                       {sources.length > 0 && (
-                        <Field label="How did they hear about the school?" optional>
+                        <Field label={tr("How did they hear about the school?")} optional>
                           <ChoiceChips
                             items={sources}
                             value={shared.source_id}
@@ -653,7 +654,7 @@ function CreateStudent({ handleClose }) {
                 <div className="form-layout__section gap-2">
                   <span className="form-layout__heading mb-0 d-flex align-items-center gap-1">
                     <Users size={13} strokeWidth={1.75} />
-                    Guardian
+                    <T>Guardian</T>
                   </span>
                   <CustomDropdown
                     ref={guardianRef}
@@ -670,10 +671,10 @@ function CreateStudent({ handleClose }) {
                     onError={setGuardianError}
                     error={guardianError}
                     errorMessage="Guardian required"
-                    placeholder="Search guardian by name"
+                    placeholder={tr("Search guardian by name")}
                     value={student.guardian}
                   />
-                  <Field label="Relationship to the student">
+                  <Field label={tr("Relationship to the student")}>
                     <ChoiceChips
                       items={relationships}
                       value={student.relationship_id}
@@ -683,7 +684,7 @@ function CreateStudent({ handleClose }) {
                   </Field>
                   <Button variant="link" className="align-self-start" onClick={() => goTo("/parents")}>
                     <Plus size={13} strokeWidth={1.75} />
-                    New guardian
+                    <T>New guardian</T>
                   </Button>
                 </div>
 
@@ -701,7 +702,7 @@ function CreateStudent({ handleClose }) {
         onBack={goBack}
         secondaryLabel={step === 2 ? "Save & add another" : null}
         onSecondary={() => submit(true)}
-        primaryLabel={step === 1 ? "Next" : canFinish ? "Done" : addedHere.length ? "Save & finish" : "Add student"}
+        primaryLabel={step === 1 ? "Next" : canFinish ? "Done" : addedHere.length ? tr("Save & finish") : tr("Add student")}
         onPrimary={goNext}
         canContinue={canContinue}
         canSecondary={step === 2 && Boolean(specialty) && fieldsOk && !isPending}

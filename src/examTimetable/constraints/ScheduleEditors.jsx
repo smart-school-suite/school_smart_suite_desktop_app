@@ -6,6 +6,7 @@ import { makeExamConstraintEditor } from "./ExamConstraintWizard";
 import { EntitySelect, ExamDateSelect, formatExamDate, MinutesInput, SetupNotice, TimeRange } from "./fields";
 import { useKindState, useTimetableKind } from "../TimetableKindContext";
 import Button from "../../components/Buttons/Button";
+import { tr } from "../../i18n/T";
 const useConstraint = (key) => useKindState((state) => state.constraints?.[key]);
 
 /* -------------------------------------------------------------------------- */
@@ -255,8 +256,8 @@ function Stepper({ value, onChange, min = 0, max = 10, label }) {
         size="sm"
         icon="lucide:minus"
         onClick={() => onChange(Math.max(min, Number(value) - 1))}
-        aria-label={`Fewer ${label}`}
-        title={`Fewer ${label}`}
+        aria-label={tr("Fewer {{label}}", { label })}
+        title={tr("Fewer {{label}}", { label })}
       />
       <span className="fw-semibold tabular-nums" style={{ minWidth: "1.5rem", textAlign: "center" }}>{value}</span>
       <Button
@@ -264,8 +265,8 @@ function Stepper({ value, onChange, min = 0, max = 10, label }) {
         size="sm"
         icon="lucide:plus"
         onClick={() => onChange(Math.min(max, Number(value) + 1))}
-        aria-label={`More ${label}`}
-        title={`More ${label}`}
+        aria-label={tr("More {{label}}", { label })}
+        title={tr("More {{label}}", { label })}
       />
     </div>
   );

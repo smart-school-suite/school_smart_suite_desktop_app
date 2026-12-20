@@ -9,6 +9,7 @@ import { saveSemesterTimetableVersionConstraints } from "../../services/semester
 import { setTimetableVersion } from "../../Slices/SemesterTimetable/semesterTimetableSlice";
 import { constraintSnapshot } from "../../utils/semesterTimetable/constraintConfig";
 import { SECTION_HEADING_CLASS } from "../../utils/finance/additionalFeePayment";
+import { tr } from "../../i18n/T";
 
 const EMPTY = "empty";
 const CURRENT = "current";
@@ -86,7 +87,7 @@ export default function NewVersionDialog({ versions = [], handleClose }) {
   return (
     <ConfirmDialog
       icon={Layers}
-      title={`New version · Version ${nextNumber}`}
+      title={tr("New version · Version {{nextNumber}}", { nextNumber })}
       description="Each version keeps its own constraint settings, so you always know which settings produced a timetable. Choose what the new version starts with."
       confirmLabel="Create version"
       onConfirm={create}
@@ -111,7 +112,7 @@ export default function NewVersionDialog({ versions = [], handleClose }) {
               selected={source === version.id}
               disabled={configured.length === 0}
               onClick={() => setSource(version.id)}
-              title={`Copy ${version.label}'s settings`}
+              title={tr("Copy {{label}}'s settings", { label: version.label })}
               meta={
                 configured.length
                   ? `${plural(configured.length, "constraint")} set${version.id === timetableVersion?.id ? " · the version you are viewing" : ""}`

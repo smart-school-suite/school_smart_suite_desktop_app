@@ -1,6 +1,7 @@
 import React, { forwardRef, useCallback, useEffect, useImperativeHandle, useState } from "react";
 import InputMask from "react-input-mask";
 import { useSelector } from "react-redux";
+import { tr } from "../../../i18n/T";
 
 /** Empty, or only the mask's placeholders ("____-__-__"). */
 const isBlankDate = (value) => !value || !String(value).replace(/[_-]/g, "");
@@ -44,7 +45,7 @@ function DateInputComponent(
         onValidationChange?.(true);
         return true;
       } catch (err) {
-        setInputError(err.message || "Invalid date");
+        setInputError(tr(err.message || "Invalid date"));
         onValidationChange?.(false);
         return false;
       }
@@ -119,7 +120,7 @@ function DateInputComponent(
     isInputTouched && inputError
       ? inputError
       : isInputTouched && !inputError && displayValue
-        ? "Looks Good!"
+        ? tr("Looks Good!")
         : "";
 
   const feedbackClasses = [

@@ -20,6 +20,7 @@ import { NotFoundError } from "../../components/errors/Error";
 import FormErrorBanner from "../../components/errors/FormErrorBanner";
 import { useFormError } from "../../hooks/form/useFormError";
 import Button from "../../components/Buttons/Button";
+import T from "../../i18n/T";
 function AutoGenResitExamTimetable({ handleClose, rowData }) {
   const darkMode = useSelector((state) => state.theme.darkMode);
   const [isActive, setIsActive] = useState("timetableConfig");
@@ -107,7 +108,7 @@ function TimetableConfig({
   return (
     <>
       <div className="d-flex flex-row align-items-center justify-content-between mb-3">
-        <span className="m-0">Timetable Configuration</span>
+        <span className="m-0"><T>Timetable Configuration</T></span>
         <span
           className="m-0"
           onClick={() => {
@@ -142,7 +143,7 @@ function TimetableConfig({
       <div className="d-flex flex-row align-items-center gap-2">
         <div className="w-50">
           <label htmlFor="minDailyCourseRefs" className="font-size-sm">
-            Min Daily Courses
+            <T>Min Daily Courses</T>
           </label>
           <NumberInput
             placeholder={"Enter Minimum Daily Courses"}
@@ -169,7 +170,7 @@ function TimetableConfig({
         </div>
         <div className="w-50">
           <label htmlFor="maxDailyCourseRefs" className="font-size-sm">
-            Max Daily Courses
+            <T>Max Daily Courses</T>
           </label>
           <NumberInput
             placeholder={"Enter Maximum Daily Courses"}
@@ -197,7 +198,7 @@ function TimetableConfig({
       </div>
       <div>
         <label htmlFor="courseLengthRef" className="font-size-sm">
-          Course Length
+          <T>Course Length</T>
         </label>
         <InputGroup
           InputGroupText="min"
@@ -241,7 +242,7 @@ function TimetableConfig({
             handleToggleActive("timetablePreview");
           }}
         >
-          Generate Timetable
+          <T>Generate Timetable</T>
         </Button>
       </div>
     </>
@@ -284,7 +285,7 @@ function TimetablePreview({
   return (
     <>
       <div className="d-flex flex-row align-items-center justify-content-between mb-3">
-        <span className="m-0">Timetable Preview</span>
+        <span className="m-0"><T>Timetable Preview</T></span>
         <span
           className="m-0"
           onClick={() => {
@@ -316,7 +317,7 @@ function TimetablePreview({
               onClick={() => handleGenerateTimetable()}
               disabled={isGenerating || isCreating}
             >
-              Regenerate
+              <T>Regenerate</T>
             </Button>
             <Button
               disabled={isGenerating}
@@ -341,7 +342,7 @@ function TimetablePreview({
               }}
               loading={isCreating}
             >
-              <span>Create Timetable</span>
+              <span><T>Create Timetable</T></span>
             </Button>
           </div>
           <div
@@ -356,8 +357,8 @@ function TimetablePreview({
             >
               <thead>
                 <tr>
-                  <th className="font-size-sm">Day</th>
-                  <th className="font-size-sm">Courses</th>
+                  <th className="font-size-sm"><T>Day</T></th>
+                  <th className="font-size-sm"><T>Courses</T></th>
                 </tr>
               </thead>
               <tbody>
@@ -408,7 +409,7 @@ function TimetablePreview({
               onClick={() => handleToggleActive("timetableConfig")}
               disabled={isGenerating || isCreating}
             >
-              Back
+              <T>Back</T>
             </Button>
           </div>
         </div>

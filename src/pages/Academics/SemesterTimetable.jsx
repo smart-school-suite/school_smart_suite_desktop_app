@@ -5,6 +5,7 @@ import ConstraintVersionWrapper from "../../components/SemesterTimetable/Semeste
 import { useSyncSelectedTimetableVersion } from "../../hooks/semesterTimetable/useSyncSelectedTimetableVersion";
 import { useVersionConstraintSync } from "../../hooks/semesterTimetable/useVersionConstraints";
 import { useTimetableGenerationEvents } from "../../hooks/semesterTimetable/useTimetableGenerationEvents";
+import T from "../../i18n/T";
 function SemesterTimetable() {
   const selectedVersionId = useSelector(
     (state) => state.semesterTimetable.timetableVersion?.id ?? null,
@@ -24,7 +25,7 @@ function SemesterTimetable() {
                 strokeWidth={1.5}
               />
             </div>
-            <span className="fw-semibold font-size-sm">Manage Semester Timetable</span>
+            <span className="fw-semibold font-size-sm"><T>Manage Semester Timetable</T></span>
           </div>
         </div>
         <div

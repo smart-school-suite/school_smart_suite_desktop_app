@@ -1,7 +1,10 @@
 import { Icon } from "@iconify/react";
 import { useSelector } from "react-redux";
 import TextDisplay from "../TextComponents/TextDisplay";
+import { tr } from "../../i18n/T";
 import { X } from "lucide-react";
+
+const tx = (value) => (typeof value === "string" ? tr(value) : value);
 function ToastWarning({ title, description, closeToast }) {
   const darkMode = useSelector((state) => state.theme.darkMode);
   return (
@@ -19,7 +22,7 @@ function ToastWarning({ title, description, closeToast }) {
                 <span>
                   <Icon icon="oui:generate" />
                 </span>
-                <span className="fw-bolder">{title}</span>
+                <span className="fw-bolder">{tx(title)}</span>
               </div>
               {closeToast && (
                 <button
@@ -33,7 +36,7 @@ function ToastWarning({ title, description, closeToast }) {
               )}
             </div>
             <div className="font-size-sm fw-light">
-              <TextDisplay content={description} maxLength={70} />
+              <TextDisplay content={tx(description)} maxLength={70} />
             </div>
           </div>
         </div>

@@ -27,6 +27,7 @@ import { TableFilterLayout } from "../../components/TableFilters/TableFilterPane
 import { useTableFilters } from "../../components/TableFilters/useTableFilters";
 import Button from "../../components/Buttons/Button";
 import { MODAL_SIZE } from "@/constants/ui";
+import T, { tr } from "../../i18n/T";
 function SpecialtyHall() {
   const { data: specialties, isLoading, error } = useGetSpecialties();
   const dispatch = useDispatch();
@@ -88,12 +89,12 @@ function SpecialtyHall() {
               </p>
               <div className="d-flex align-items-center gap-2">
                 <DrawerTrigger
-                  title="Create Specialty"
+                  title={tr("Create Specialty")}
                   placement="right"
                   drawerChildren={CreateSpecialty}
                 >
                   <Button className="text-capitalize">
-                    <span>Create Specialty</span>
+                    <span><T>Create Specialty</T></span>
                   </Button>
                 </DrawerTrigger>
               </div>
@@ -111,20 +112,20 @@ function SpecialtyHall() {
                 className="mb-3"
               />
               <h5 className="fw-semibold font-size-md mb-1">
-                No Specialties Found
+                <T>No Specialties Found</T>
               </h5>
               <p className="text-muted font-size-sm mb-3 max-w-400">
-                There are currently no specialty records available. Get started
-                by creating your first specialty.
+                <T>There are currently no specialty records available. Get started
+                by creating your first specialty.</T>
               </p>
               <div className="d-flex align-items-center gap-2">
                 <DrawerTrigger
-                  title="Create Specialty"
+                  title={tr("Create Specialty")}
                   placement="right"
                   drawerChildren={CreateSpecialty}
                 >
                   <Button className="text-capitalize">
-                    <span>Create Specialty</span>
+                    <span><T>Create Specialty</T></span>
                   </Button>
                 </DrawerTrigger>
               </div>
@@ -246,7 +247,7 @@ export function ActionComponent(props) {
         >
           <div>
             <div className="px-2 d-flex flex-row align-items-center w-100 font-size-sm  justify-content-between">
-              <span>Assign Hall</span>
+              <span><T>Assign Hall</T></span>
               <CirclePlus size={16} strokeWidth={1.5} />
             </div>
           </div>
@@ -266,7 +267,7 @@ export function ActionComponent(props) {
         >
           <div>
             <div className="px-2 d-flex flex-row align-items-center w-100 font-size-sm  justify-content-between">
-              <span>View assignments</span>
+              <span><T>View assignments</T></span>
               <Eye size={16} strokeWidth={1.5} />
             </div>
           </div>
@@ -286,7 +287,7 @@ export function ActionComponent(props) {
         >
           <div>
             <div className="px-2 d-flex flex-row align-items-center w-100 font-size-sm  justify-content-between">
-              <span>Remove Assigned Hall</span>
+              <span><T>Remove Assigned Hall</T></span>
               <CircleMinus size={16} strokeWidth={1.5} />
             </div>
           </div>
@@ -306,7 +307,7 @@ export function ActionComponent(props) {
         >
           <div>
             <div className="px-2 d-flex flex-row align-items-center w-100 font-size-sm  justify-content-between">
-              <span>Remove All Assigned Halls</span>
+              <span><T>Remove All Assigned Halls</T></span>
               <ListX size={16} strokeWidth={1.5} />
             </div>
           </div>

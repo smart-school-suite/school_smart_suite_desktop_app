@@ -3,6 +3,7 @@ import { Note, Section, WizardFooter, WizardStep } from "../../../../../componen
 import { setTeacherHoursMax } from "../../../../../Slices/SemesterTimetable/semesterTimetableSlice";
 import LimitInput from "../../Schedule/DailyClassLimit/LimitInput";
 import { formatHours, isValidHours, teachersAtLimit, useTeacherHours } from "./teacherHours";
+import { tr } from "../../../../../i18n/T";
 
 export function HoursDefaultStep({ config, nextStep, previousStep }) {
   const dispatch = useDispatch();
@@ -14,15 +15,15 @@ export function HoursDefaultStep({ config, nextStep, previousStep }) {
 
   return (
     <WizardStep
-      title={`Maximum hours ${config.per}`}
-      description="For every teacher of this timetable."
+      title={tr("Maximum hours {{per}}", { per: config.per })}
+      description={tr("For every teacher of this timetable.")}
       footer={
         <WizardFooter onBack={previousStep} onNext={nextStep} nextDisabled={!isValidHours(max)} hint="Set the maximum" />
       }
     >
       <Section>
         <LimitInput
-          label={isDaily ? "Daily limit" : "Weekly limit"}
+          label={isDaily ? tr("Daily limit") : tr("Weekly limit")}
           scope="For all teachers"
           unit={`hours ${config.per}`}
           value={max}

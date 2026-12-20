@@ -36,6 +36,7 @@ import { TableFilterLayout } from "../../components/TableFilters/TableFilterPane
 import { useTableFilters } from "../../components/TableFilters/useTableFilters";
 import Button from "../../components/Buttons/Button";
 import { MODAL_SIZE } from "@/constants/ui";
+import T, { tr } from "../../i18n/T";
 function RegistrationFees() {
   const { data: registrationFees, isLoading, error, refetch, isFetching } = useGetRegistrationFees();
   const navigate = useNavigate();
@@ -89,12 +90,12 @@ function RegistrationFees() {
           ) : memoizedRowData.length === 0 ? (
             <EmptyState
               mascot="sad"
-              title="No registration fees yet"
-              description="A registration fee is billed to each student when they are admitted. Add students to bill their registration fees."
+              title={tr("No registration fees yet")}
+              description={tr("A registration fee is billed to each student when they are admitted. Add students to bill their registration fees.")}
               height="100%"
               mascotHeight="6rem"
               actions={
-                <Button icon={Users} onClick={() => navigate("/students")}>Go to students</Button>
+                <Button icon={Users} onClick={() => navigate("/students")}><T>Go to students</T></Button>
               }
             />
           ) : (
@@ -123,7 +124,7 @@ function RegistrationFees() {
                       key="bulk-actions-toast"
                       anchorRef={tableWrapperRef}
                       rowCount={rowCount}
-                      label={rowCount === 1 ? "Registration Fee Selected" : "Registration Fees Selected"}
+                      label={rowCount === 1 ? tr("Registration Fee Selected") : tr("Registration Fees Selected")}
                       resetAll={handleResetSelections}
                       dropDownItems={
                         <DropdownItems
@@ -234,7 +235,7 @@ export function ActionComponent(props) {
         >
           <div>
             <div className="px-2 d-flex flex-row align-items-center w-100 font-size-sm  justify-content-between">
-              <span>Pay Fees</span>
+              <span><T>Pay Fees</T></span>
               <Banknote size={16} strokeWidth={1.5} />
             </div>
           </div>
@@ -252,7 +253,7 @@ export function ActionComponent(props) {
         >
           <div>
             <div className="px-2 d-flex flex-row align-items-center w-100 font-size-sm  justify-content-between">
-              <span>Fee Details</span>
+              <span><T>Fee Details</T></span>
               <ReceiptText size={16} strokeWidth={1.5} />
             </div>
           </div>
@@ -272,7 +273,7 @@ export function ActionComponent(props) {
         >
           <div>
             <div className="px-2 d-flex flex-row align-items-center w-100 font-size-sm  justify-content-between">
-              <span>Delete Fee</span>
+              <span><T>Delete Fee</T></span>
               <Trash2 size={16} strokeWidth={1.5} />
             </div>
           </div>
@@ -317,7 +318,7 @@ function ActionButtons({ selectedRegistrationFee, resetAll }) {
   return (
     <>
       <DrawerTrigger
-        title="Pay Registration Fees"
+        title={tr("Pay Registration Fees")}
         placement="right"
         drawerChildren={BulkPayRegistrationFees}
         showHeader={true}
@@ -439,7 +440,7 @@ function DropdownItems({
         }
       >
         <div className="py-2 px-1 rounded-1 d-flex flex-row justify-content-between hover-text-primary-400 text-color">
-          <span className="font-size-sm">Pay All</span>
+          <span className="font-size-sm"><T>Pay All</T></span>
           <CreateIcon />
         </div>
       </DropDownMenuItem>
@@ -455,7 +456,7 @@ function DropdownItems({
         }
       >
         <div className="py-2 px-1 rounded-1 d-flex flex-row justify-content-between hover-text-red-400 text-color">
-          <span className="font-size-sm">Delete All</span>
+          <span className="font-size-sm"><T>Delete All</T></span>
           <DeleteIcon />
         </div>
       </DropDownMenuItem>

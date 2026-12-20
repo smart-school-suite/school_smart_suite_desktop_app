@@ -32,6 +32,7 @@ import BulkDeleteExam from "../../ModalContent/Exams/BulkDeleteExam";
 import DeleteExam from "../../ModalContent/Exams/DeleteExam";
 import { examColDefs } from "../../utils/table/colDefs/exam/examColDefs";
 import { MODAL_SIZE } from "@/constants/ui";
+import T, { tr } from "../../i18n/T";
 function Exam() {
   const { data: exams, isLoading, error } = useGetExams();
   const tableWrapperRef = useRef(null);
@@ -82,17 +83,17 @@ function Exam() {
               >
                 <ExamIcon />
               </div>
-              <span className="fw-semibold font-size-sm">Manage Exams</span>
+              <span className="fw-semibold font-size-sm"><T>Manage Exams</T></span>
             </div>
             <div className="d-flex flex-row align-items-center gap-2">
               <JobPopOver category={"Exam"} />
               <ModalButton>
                 <Button variant="secondary" iconRight="tabler:arrow-down">
-                  Import
+                  <T>Import</T>
                 </Button>
               </ModalButton>
               <DrawerTrigger
-                title="Create Exam"
+                title={tr("Create Exam")}
                 placement="right"
                 drawerChildren={CreateExamWizzard}
                 showHeader={false}
@@ -100,7 +101,7 @@ function Exam() {
                 size="lg"
               >
                 <Button className="text-capitalize">
-                  <span>Create Exam</span>
+                  <span><T>Create Exam</T></span>
                 </Button>
               </DrawerTrigger>
             </div>
@@ -127,22 +128,22 @@ function Exam() {
                 className="mb-3"
               />
               <h5 className="fw-semibold font-size-md mb-1">
-                No Exams Available
+                <T>No Exams Available</T>
               </h5>
               <p className="text-muted font-size-sm mb-3 max-w-400">
-                No exam records were found in the system. Create a new exam or
-                import data to get started.
+                <T>No exam records were found in the system. Create a new exam or
+                import data to get started.</T>
               </p>
               <div className="d-flex align-items-center gap-2">
                 <DrawerTrigger
-                  title="Create Exam"
+                  title={tr("Create Exam")}
                   placement="right"
                   drawerChildren={CreateExamWizzard}
                   showHeader={false}
                   closeOnOutsideClick={false}
                 >
                   <Button className="text-capitalize">
-                    <span>Create Exam</span>
+                    <span><T>Create Exam</T></span>
                   </Button>
                 </DrawerTrigger>
               </div>
@@ -173,7 +174,7 @@ function Exam() {
                     anchorRef={tableWrapperRef}
                     rowCount={rowCount}
                     label={`${
-                      rowCount > 0 ? "Exam Selected" : "Exams Selected"
+                      rowCount > 0 ? tr("Exam Selected") : tr("Exams Selected")
                     }`}
                     resetAll={handleResetSelections}
                     dropDownItems={
@@ -290,7 +291,7 @@ export function ActionComponent(props) {
         >
           <div>
             <div className="px-2 d-flex flex-row align-items-center w-100 font-size-sm  justify-content-between">
-              <span>Update Exam</span>
+              <span><T>Update Exam</T></span>
               <FilePen size={16} strokeWidth={1.5} />
             </div>
           </div>
@@ -311,7 +312,7 @@ export function ActionComponent(props) {
         >
           <div>
             <div className="px-2 d-flex flex-row align-items-center w-100 font-size-sm  justify-content-between">
-              <span>Exam Details</span>
+              <span><T>Exam Details</T></span>
               <ReceiptText size={16} strokeWidth={1.5} />
             </div>
           </div>
@@ -332,7 +333,7 @@ export function ActionComponent(props) {
         >
           <div>
             <div className="px-2 d-flex flex-row align-items-center w-100 font-size-sm  justify-content-between">
-              <span>Configure Grade Scale</span>
+              <span><T>Configure Grade Scale</T></span>
               <FileSliders size={16} strokeWidth={1.5} />
             </div>
           </div>
@@ -352,7 +353,7 @@ export function ActionComponent(props) {
         >
           <div>
             <div className="px-2 d-flex flex-row align-items-center w-100 font-size-sm  justify-content-between">
-              <span>Delete Exam</span>
+              <span><T>Delete Exam</T></span>
               <Trash2 size={16} strokeWidth={1.5} />
             </div>
           </div>
@@ -505,7 +506,7 @@ function DropdownItems({ selectedExams, resetAll, onModalStateChange }) {
         }
       >
         <div className="py-2 px-1 rounded-1 d-flex flex-row justify-content-between hover-text-primary-400 text-color">
-          <span className="font-size-sm">Add Grade Scale</span>
+          <span className="font-size-sm"><T>Add Grade Scale</T></span>
           <CreateIcon />
         </div>
       </DropDownMenuItem>
@@ -521,7 +522,7 @@ function DropdownItems({ selectedExams, resetAll, onModalStateChange }) {
         }
       >
         <div className="py-2 px-1 rounded-1 d-flex flex-row justify-content-between hover-text-primary-400 text-color">
-          <span className="font-size-sm">Delete All</span>
+          <span className="font-size-sm"><T>Delete All</T></span>
           <DeleteIcon />
         </div>
       </DropDownMenuItem>

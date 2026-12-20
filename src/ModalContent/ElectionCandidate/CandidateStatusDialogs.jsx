@@ -7,6 +7,7 @@ import { useBulkReinstateCandidates } from "../../hooks/electionCandidate/useBul
 import { useDisqualifyCandidate } from "../../hooks/electionCandidate/useDisqualifyCandidate";
 import { useReinstateCandidate } from "../../hooks/electionCandidate/useReinstateCandidate";
 import { useFormError } from "../../hooks/form/useFormError";
+import T, { tr } from "../../i18n/T";
 
 const selectionOf = ({ rowData, bulkData }) =>
   Array.isArray(bulkData) && bulkData.length ? bulkData : rowData?.selectedCandidates ?? (rowData ? [rowData] : []);
@@ -24,7 +25,7 @@ function CandidateDialog({ action, rowData, bulkData, handleClose, resetAll }) {
   const single = disqualify ? disqualifyOne : reinstateOne;
   const bulk = disqualify ? disqualifyMany : reinstateMany;
   const { formError, errorBannerRef, handleServerError, clearFormError } = useFormError(
-    disqualify ? "Failed To Disqualify Candidate" : "Failed To Reinstate Candidate",
+    disqualify ? tr("Failed To Disqualify Candidate") : tr("Failed To Reinstate Candidate"),
   );
 
   const confirm = () => {
@@ -42,13 +43,13 @@ function CandidateDialog({ action, rowData, bulkData, handleClose, resetAll }) {
   return (
     <ConfirmDialog
       icon={disqualify ? ShieldOff : Undo2}
-      title={`${disqualify ? "Disqualify" : "Reinstate"} ${isBulk ? `${items.length} candidates` : "candidate"}`}
+      title={`${disqualify ? tr("Disqualify") : tr("Reinstate")} ${isBulk ? `${items.length} candidates` : "candidate"}`}
       description={
         disqualify
           ? "Disqualified candidates are removed from the ballot and cannot win. Votes they already received stay recorded."
           : "The candidate returns to the ballot and can receive votes again."
       }
-      confirmLabel={disqualify ? "Disqualify" : "Reinstate"}
+      confirmLabel={disqualify ? tr("Disqualify") : tr("Reinstate")}
       tone={disqualify ? "danger" : "primary"}
       onConfirm={confirm}
       onCancel={handleClose}
@@ -63,8 +64,8 @@ function CandidateDialog({ action, rowData, bulkData, handleClose, resetAll }) {
       )}
       {disqualify && (
         <div className="d-flex flex-column gap-1">
-          <label className="font-size-sm fw-medium">Reason</label>
-          <TextAreaInput value={reason} onChange={setReason} onValidationChange={() => {}} rows={3} placeholder="Why the candidate is disqualified" />
+          <label className="font-size-sm fw-medium"><T>Reason</T></label>
+          <TextAreaInput value={reason} onChange={setReason} onValidationChange={() => {}} rows={3} placeholder={tr("Why the candidate is disqualified")} />
         </div>
       )}
     </ConfirmDialog>

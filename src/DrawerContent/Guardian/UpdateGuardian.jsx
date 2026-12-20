@@ -22,6 +22,7 @@ import HorizontalDashedLine from "../../components/DashedLine/HorizonetalDashedL
 import FormErrorBanner from "../../components/errors/FormErrorBanner";
 import { useFormError } from "../../hooks/form/useFormError";
 import Button from "../../components/Buttons/Button";
+import T, { tr } from "../../i18n/T";
 function UpdateGuardian({ handleClose, drawerData }) {
   const { id: parentId } = drawerData;
   const {
@@ -136,7 +137,7 @@ function UpdateGuardian({ handleClose, drawerData }) {
             </div>
             <div className="w-100">
               <label htmlFor="contactOne" className="font-size-sm">
-                Contact
+                <T>Contact</T>
               </label>
               <PhoneNumberInput
                 onChange={(value) =>
@@ -155,7 +156,7 @@ function UpdateGuardian({ handleClose, drawerData }) {
             <div className="d-flex flex-row align-items-center gap-2 w-100">
               <div className="w-100">
                 <label htmlFor="address" className="font-size-sm">
-                  Address
+                  <T>Address</T>
                 </label>
                 <TextInput
                   type="address"
@@ -174,7 +175,7 @@ function UpdateGuardian({ handleClose, drawerData }) {
             </div>
             <div>
               <label htmlFor="preferredContactMethod" className="font-size-sm">
-                Preferred Contact Method
+                <T>Preferred Contact Method</T>
               </label>
               <CustomDropdown
                 data={contactMethod}
@@ -188,14 +189,14 @@ function UpdateGuardian({ handleClose, drawerData }) {
                     setFormData,
                   )
                 }
-                placeholder="Select Preferred Contact Method"
+                placeholder={tr("Select Preferred Contact Method")}
                 value={formData.preferred_contact_method}
                 optional={true}
               />
             </div>
             <div>
               <label htmlFor="preferredLanguage" className="font-size-sm">
-                Preferred Language of Communication
+                <T>Preferred Language of Communication</T>
               </label>
               <CustomDropdown
                 data={languages}
@@ -205,7 +206,7 @@ function UpdateGuardian({ handleClose, drawerData }) {
                 onSelect={(value) =>
                   handleStateChange("preferred_language", value, setFormData)
                 }
-                placeholder="Select Preferred Language"
+                placeholder={tr("Select Preferred Language")}
                 optional={true}
                 value={formData.preferred_language}
               />
@@ -218,9 +219,9 @@ function UpdateGuardian({ handleClose, drawerData }) {
           <HorizontalDashedLine dashed={false} color="#ccc" thickness={0.5} />
           <div className="d-flex flex-row align-items-center justify-content-between p-2">
             <Button variant="ghost" onClick={() => handleClose()}>
-              Cancel
+              <T>Cancel</T>
             </Button>
-            <Button onClick={() => handleSubmit()} loading={isPending}>Create Guardian</Button>
+            <Button onClick={() => handleSubmit()} loading={isPending}><T>Create Guardian</T></Button>
           </div>
         </div>
       </div>

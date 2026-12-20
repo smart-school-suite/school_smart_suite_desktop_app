@@ -15,6 +15,7 @@ import { TimeRangeInput } from "../../../../../../components/FormComponents/Inpu
 import { timeRangeSchema } from "../../../../../../utils/validation";
 import { parse, format, differenceInMinutes } from "date-fns";
 import Button from "../../../../../../components/Buttons/Button";
+import T, { tr } from "../../../../../../i18n/T";
 function ConfigureFreePeriodsStep({
   handleClose,
   nextStep,
@@ -92,7 +93,7 @@ function ConfigureFreePeriodsStep({
     <>
       <div className="px-2 d-flex flex-column gap-3">
         <div className="d-flex flex-row align-items-center justify-content-between">
-          <span className="fw-semibold">Configure Requested Free Periods</span>
+          <span className="fw-semibold"><T>Configure Requested Free Periods</T></span>
           <span
             onClick={() => {
               handleClose();
@@ -152,7 +153,7 @@ function ConfigureFreePeriodsStep({
                       );
                     }}
                   >
-                    Add Free Period
+                    <T>Add Free Period</T>
                   </Button>
                   <Button
                     variant="secondary"
@@ -164,7 +165,7 @@ function ConfigureFreePeriodsStep({
                       }))
                     }}
                   >
-                    Remove All
+                    <T>Remove All</T>
                   </Button>
                 </div>
                 <div
@@ -179,8 +180,8 @@ function ConfigureFreePeriodsStep({
                           <Button
                             variant="ghost"
                             icon={<Icon icon="material-symbols:cancel-outline-rounded" width={20} height={20} />}
-                            aria-label="Remove"
-                            title="Remove"
+                            aria-label={tr("Remove")}
+                            title={tr("Remove")}
                             onClick={() => {
                               dispatch(
                                 removeRequestedFreePeriodSlot({
@@ -275,7 +276,7 @@ function ConfigureFreePeriodsStep({
                 </div>
                 <div>
                   <div className="font-size-sm d-flex flex-column  align-items-center">
-                    <span>No free periods configured.</span>
+                    <span><T>No free periods configured.</T></span>
                     <p className="text-muted">
                       Add free periods for {day} by clicking the time slots
                       below.
@@ -294,7 +295,7 @@ function ConfigureFreePeriodsStep({
                         width="16"
                         height="16"
                       />
-                      <span>Add Free Period</span>
+                      <span><T>Add Free Period</T></span>
                     </Button>
                   </div>
                 </div>
@@ -306,23 +307,23 @@ function ConfigureFreePeriodsStep({
           className="card rounded-4 d-flex flex-column gap-2 font-size-sm bg-white"
           style={{ padding: "0.7rem" }}
         >
-          <span>Summary</span>
+          <span><T>Summary</T></span>
           <div className="d-flex flex-row align-items-center justify-content-between">
             <div className="d-flex flex-row align-items-center gap-2">
               <Icon icon="mingcute:time-line" width={16} height={16} />
-              <span className="fw-semibold">Total Hours</span>
+              <span className="fw-semibold"><T>Total Hours</T></span>
             </div>
             <span className="fw-semibold">
-              <NumberFlow value={calculateTotalHours()} /> Hours
+              <NumberFlow value={calculateTotalHours()} /> <T>Hours</T>
             </span>
           </div>
           <div className="d-flex flex-row align-items-center justify-content-between">
             <div className="d-flex flex-row align-items-center gap-2">
               <Icon icon="lucide:calendar-days" width={16} height={16} />
-              <span className="fw-semibold">Total Free Periods</span>
+              <span className="fw-semibold"><T>Total Free Periods</T></span>
             </div>
             <span className="fw-semibold">
-              <NumberFlow value={currentDayData?.slots?.length || 0} /> Slots
+              <NumberFlow value={currentDayData?.slots?.length || 0} /> <T>Slots</T>
             </span>
           </div>
         </div>
@@ -332,12 +333,12 @@ function ConfigureFreePeriodsStep({
               <span>
                 <Icon icon="material-symbols:arrow-back-rounded" />
               </span>
-              <span>Back</span>
+              <span><T>Back</T></span>
             </Button>
           </div>
           <div>
             <Button onClick={nextStep}>
-              Next Step
+              <T>Next Step</T>
             </Button>
           </div>
         </div>

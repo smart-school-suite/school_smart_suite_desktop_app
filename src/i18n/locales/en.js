@@ -14,6 +14,8 @@ const en = {
     },
   },
   nav: {},
+  pages: {},
+  dashboard: {},
   settings: {
     tabs: {
       general: "General Settings",
