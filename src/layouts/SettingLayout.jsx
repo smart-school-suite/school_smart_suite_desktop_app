@@ -1,40 +1,42 @@
 import { Icon } from "@iconify/react";
 import { motion } from "framer-motion";
+import { useTranslation } from "react-i18next";
 import { useSelector } from "react-redux";
 import { Outlet, useLocation, useNavigate } from "react-router-dom";
 function SetttingLayout() {
   const darkMode = useSelector((state) => state.theme.darkMode);
   const location = useLocation();
   const navigate = useNavigate();
+  const { t } = useTranslation();
   const sideBarData = [
     {
       id: 1,
-      title: "General Settings",
+      title: t("tabs.general", { ns: "settings" }),
       path: "/settings/general-settings",
     },
     {
       id: 2,
-      title: "Display",
+      title: t("tabs.display", { ns: "settings" }),
       path: "/settings/display",
     },
     {
       id: 3,
-      title: "Profile",
+      title: t("tabs.profile", { ns: "settings" }),
       path: "/settings/profile",
     },
     {
       id: 5,
-      title: "School",
+      title: t("tabs.school", { ns: "settings" }),
       path: "/settings/school",
     },
     {
       id: 6,
-      title: "Subscriptions",
+      title: t("tabs.subscriptions", { ns: "settings" }),
       path: "/settings/subscription",
     },
     {
       id: 8,
-      title: "App Configurations",
+      title: t("tabs.appConfigurations", { ns: "settings" }),
       path: "/settings/app-settings",
     },
   ];
@@ -55,7 +57,7 @@ function SetttingLayout() {
                 <Icon icon="lsicon:setting-outline" />
               </div>
               <div className="d-flex flex-column">
-                <span className="fw-semibold font-size-sm">Settings</span>
+                <span className="fw-semibold font-size-sm">{t("settings")}</span>
               </div>
             </div>
           </div>

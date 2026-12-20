@@ -46,6 +46,7 @@ import specialtyTimetableReducer from "../Slices/Asynslices/SpecialtyTimetableSl
 import studentScoreReducer from "../Slices/Asynslices/StudentScoreSlice";
 import pricingReducer from "../Slices/Asynslices/subcriptionPricingSlice";
 import themeReducer from "../Slices/Asynslices/ThemeSlice";
+import languageReducer from "../Slices/Asynslices/LanguageSlice";
 import timetableReducer from "../Slices/Asynslices/TimetableSlice";
 import electionApplicationReducer from "../Slices/election/electionApplicationSlice";
 import electionCandidateReducer from "../Slices/election/electionCandidateSlice";
@@ -132,6 +133,7 @@ const rootReducer = combineReducers({
   tableFilters: persistReducer({ key: "tableFilters", storage }, tableFiltersReducer),
   auth: persistReducer({ key: "auth", storage }, authReducer),
   theme: persistReducer(themePersistConfig, themeReducer),
+  language: persistReducer({ key: "language", storage }, languageReducer),
   pricing: pricingReducer,
   timetable: persistReducer({ key: "timetable", storage}, timetableReducer),
   examtimetable: examtimetableReducer,

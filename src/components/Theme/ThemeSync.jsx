@@ -1,5 +1,6 @@
 import { useEffect, useRef } from "react";
 import toast from "react-hot-toast";
+import { useTranslation } from "react-i18next";
 import { useDispatch, useSelector } from "react-redux";
 import useNow from "../../hooks/ui/useNow";
 import useSystemDarkMode from "../../hooks/ui/useSystemDarkMode";
@@ -9,6 +10,7 @@ import { resolveDarkMode } from "../../utils/theme/themeSchedule";
 export default function ThemeSync() {
   const theme = useSelector((state) => state.theme);
   const dispatch = useDispatch();
+  const { t } = useTranslation("settings");
   const now = useNow(30000);
   const systemDark = useSystemDarkMode();
   const lastSource = useRef(null);
@@ -26,16 +28,14 @@ export default function ThemeSync() {
     if (automatic && theme.notifyOnAutoSwitch) {
       const message =
         source === "schedule"
-          ? targetDark
-            ? "Dark mode turned on as scheduled"
-            : "Light mode is back as scheduled"
-          : `Matched your system: ${targetDark ? "dark" : "light"} mode`;
+          ? t(targetDark ? "display.toastScheduleDark" : "display.toastScheduleLight")
+          : t("display.toastSystem", { theme: t(targetDark ? "display.status.dark" : "display.status.light") });
       toast(message, {
         icon: targetDark ? "🌙" : "☀️",
       });
     }
     lastSource.current = source;
-  }, [targetDark, theme.darkMode, source, theme.notifyOnAutoSwitch, dispatch]);
+  }, [targetDark, theme.darkMode, source, theme.notifyOnAutoSwitch, dispatch, t]);
 
   useEffect(() => {
     const root = document.documentElement;

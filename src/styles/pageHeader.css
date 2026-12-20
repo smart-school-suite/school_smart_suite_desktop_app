@@ -9,6 +9,7 @@
 :root {
   --app-gutter: 0.75rem;
   --app-head-height: 3rem;
+  --app-head-inset: calc(var(--app-gutter) + 1rem);
   --app-line: #eceef1;
   --app-head-bg: #ffffff;
 }
@@ -43,18 +44,18 @@
   justify-content: space-between;
   gap: 1rem;
   min-height: var(--app-head-height);
-  padding: 0.375rem var(--app-gutter);
+  padding: 0.375rem var(--app-gutter) 0.375rem var(--app-head-inset);
 }
 
 /* Header with a title row and a tab strip: the title row gets the bar height,
    the tabs sit directly on the bottom border. */
 .page-head:not(.page-head--bar) > :first-child {
   min-height: var(--app-head-height);
-  padding: 0.375rem var(--app-gutter);
+  padding: 0.375rem var(--app-gutter) 0.375rem var(--app-head-inset);
 }
 
 .page-head__tabs {
-  padding: 0 var(--app-gutter);
+  padding: 0 var(--app-gutter) 0 var(--app-head-inset);
   margin-bottom: -1px;
 }
 
