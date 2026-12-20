@@ -6,14 +6,15 @@ import { useFormError } from "../hooks/form/useFormError";
 import { parseServerError } from "../utils/functions";
 import { useTimetableKind } from "./TimetableKindContext";
 import Button from "../components/Buttons/Button";
+import T, { tr } from "../i18n/T";
 const CLASH = {
-  invigilator: { icon: User, label: "Invigilator clash" },
-  hall: { icon: Building2, label: "Hall clash" },
-  students: { icon: Users, label: "Student clash" },
+  invigilator: { icon: User, get label() { return tr("Invigilator clash"); } },
+  hall: { icon: Building2, get label() { return tr("Hall clash"); } },
+  students: { icon: Users, get label() { return tr("Student clash"); } },
 };
 const AGAINST = {
-  this_timetable: "Within this timetable",
-  active_timetable: "With another active exam or resit timetable",
+  get this_timetable() { return tr("Within this timetable"); },
+  get active_timetable() { return tr("With another active exam or resit timetable"); },
 };
 
 /**
@@ -29,7 +30,7 @@ function ActivateExamTimetableVersion({ handleClose, version }) {
 
   const result = check.data?.data;
   const conflicts = activate.error?.response?.data?.errors?.conflicts ?? result?.conflicts ?? [];
-  const checkError = check.isError ? parseServerError(check.error, "Can't Activate This Version") : null;
+  const checkError = check.isError ? parseServerError(check.error, tr("Can't Activate This Version")) : null;
   const canActivate = !!result?.can_activate && conflicts.length === 0;
 
   const handleActivate = () => {
@@ -44,7 +45,7 @@ function ActivateExamTimetableVersion({ handleClose, version }) {
           <CalendarCheck size={16} />
           <span className="fw-semibold">Activate {version?.label ?? "version"}</span>
         </div>
-        <button onClick={handleClose} className="border-none bg-transparent p-0 d-grid" style={{ width: "2rem", height: "2rem", placeItems: "center" }} aria-label="Close">
+        <button onClick={handleClose} className="border-none bg-transparent p-0 d-grid" style={{ width: "2rem", height: "2rem", placeItems: "center" }} aria-label={tr("Close")}>
           <CircleX size={16} />
         </button>
       </div>
@@ -73,14 +74,14 @@ function ActivateExamTimetableVersion({ handleClose, version }) {
               {kind.copy.activeDescription}
             </span>
             <div className="d-flex align-items-center gap-2 border rounded-3 bg-iron-50 px-2 py-2">
-              <VersionBox label={result?.replaces?.label ?? "None"} caption={result?.replaces ? "Currently active" : "Nothing active yet"} muted />
+              <VersionBox label={result?.replaces?.label ?? tr("None")} caption={result?.replaces ? tr("Currently active") : tr("Nothing active yet")} muted />
               <ArrowRight size={14} className="text-iron-400 flex-shrink-0" />
               <VersionBox label={version?.label} caption={`${result?.session_count ?? 0} ${kind.noun}s`} />
             </div>
             {conflicts.length === 0 ? (
               <div className="d-flex align-items-center gap-2 bg-fern-50 text-fern-700 rounded-3 px-2 py-1">
                 <CircleCheckBig size={14} />
-                <span>No clashes with other exam or resit timetables. Ready to activate.</span>
+                <span><T>No clashes with other exam or resit timetables. Ready to activate.</T></span>
               </div>
             ) : (
               <ConflictList conflicts={conflicts} />
@@ -90,9 +91,9 @@ function ActivateExamTimetableVersion({ handleClose, version }) {
       </div>
 
       <div className="d-flex flex-row align-items-center justify-content-end gap-2 border-top px-3 py-2">
-        <Button variant="secondary" size="sm" onClick={handleClose}>Cancel</Button>
+        <Button variant="secondary" size="sm" onClick={handleClose}><T>Cancel</T></Button>
         <Button disabled={!canActivate} loading={activate.isPending} onClick={handleActivate}>
-          Activate timetable
+          <T>Activate timetable</T>
         </Button>
       </div>
     </div>

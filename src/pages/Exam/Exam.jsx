@@ -33,6 +33,7 @@ import DeleteExam from "../../ModalContent/Exams/DeleteExam";
 import { examColDefs } from "../../utils/table/colDefs/exam/examColDefs";
 import { MODAL_SIZE } from "@/constants/ui";
 import T, { tr } from "../../i18n/T";
+import { translateServer } from "../../i18n/serverText";
 function Exam() {
   const { data: exams, isLoading, error } = useGetExams();
   const tableWrapperRef = useRef(null);
@@ -112,8 +113,8 @@ function Exam() {
             </div>
           ) : error ? (
             <NotFoundError
-              title={error?.response?.data?.errors?.title}
-              description={error?.response?.data?.errors?.description}
+              title={translateServer(error?.response?.data?.errors?.title)}
+              description={translateServer(error?.response?.data?.errors?.description)}
             ></NotFoundError>
           ) : memoizedRowData.length === 0 ? (
             <div className="d-flex flex-column align-items-center justify-content-center flex-grow-1 w-100 py-5 text-center my-auto">

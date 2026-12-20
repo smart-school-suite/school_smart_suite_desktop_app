@@ -12,6 +12,7 @@ import {
 } from "../Slices/ExamTimetable/examTimetableSlice";
 import { resitTimetableActions } from "../Slices/ResitTimetable/resitTimetableSlice";
 import { ExamDropdown, ResitExamDropdown } from "./OwnerDropdown";
+import { tr } from "../i18n/T";
 
 /**
  * A timetable of exams: the exam timetable or the resit timetable. Both use
@@ -39,26 +40,25 @@ export const EXAM_TIMETABLE_KIND = Object.freeze({
   OwnerDropdown: ExamDropdown,
   events: { channel: "examTimetable", eventName: "examTimetable.generation" },
   copy: {
-    selectOwner: "Select an exam from the dropdown above to get started.",
-    setupFirst: "Something needs to be set up first, such as exam candidates, exam halls or invigilators. Open the list to see what to fix.",
-    period: "Exam period",
-    periodMissing: "Set on the exam",
-    activeDescription: "Students, invigilators and admins will see this version as the exam timetable. Its halls and invigilators become busy for other exams.",
+    get selectOwner() { return tr("Select an exam from the dropdown above to get started."); },
+    get setupFirst() { return tr("Something needs to be set up first, such as exam candidates, exam halls or invigilators. Open the list to see what to fix."); },
+    get period() { return tr("Exam period"); },
+    get periodMissing() { return tr("Set on the exam"); },
+    get activeDescription() { return tr("Students, invigilators and admins will see this version as the exam timetable. Its halls and invigilators become busy for other exams."); },
     candidates: "candidates",
   },
   joint: {
     // Joint exams get their time on their own page; generation waits for it.
     needsTime: true,
     path: "/exam/joint-course-timetable",
-    pageName: "Joint Course Timetable",
-    rowLabel: "Joint courses",
-    title: "Courses examined with other specialties",
-    description:
-      "A course several specialties take is examined once, at the same time for all of them. Its time is set on the Joint Course Timetable page and this timetable places it exactly there, so it can't be changed here.",
-    emptyTitle: "No joint courses",
-    emptyText: "This exam has no course shared with other specialties, so there is nothing to wait for.",
-    fixedBy: "Fixed by the Joint Course Timetable",
-    requestNote: "Joint courses are not listed: their exam time is set on the Joint Course Timetable page.",
+    get pageName() { return tr("Joint Course Timetable"); },
+    get rowLabel() { return tr("Joint courses"); },
+    get title() { return tr("Courses examined with other specialties"); },
+    get description() { return tr("A course several specialties take is examined once, at the same time for all of them. Its time is set on the Joint Course Timetable page and this timetable places it exactly there, so it can't be changed here."); },
+    get emptyTitle() { return tr("No joint courses"); },
+    get emptyText() { return tr("This exam has no course shared with other specialties, so there is nothing to wait for."); },
+    get fixedBy() { return tr("Fixed by the Joint Course Timetable"); },
+    get requestNote() { return tr("Joint courses are not listed: their exam time is set on the Joint Course Timetable page."); },
     gridBadge: "joint",
   },
 });
@@ -84,27 +84,25 @@ export const RESIT_TIMETABLE_KIND = Object.freeze({
   OwnerDropdown: ResitExamDropdown,
   events: { channel: "resitTimetable", eventName: "resitTimetable.generation" },
   copy: {
-    selectOwner: "Select a resit exam from the dropdown above to get started.",
-    setupFirst: "Something needs to be set up first, such as resit candidates, exam halls or resit invigilators. Open the list to see what to fix.",
-    period: "Resit period",
-    periodMissing: "Set on the resit exam",
-    activeDescription:
-      "Students, invigilators and admins will see this version as the resit timetable. Its halls, invigilators and candidates become busy for exams and other resits.",
+    get selectOwner() { return tr("Select a resit exam from the dropdown above to get started."); },
+    get setupFirst() { return tr("Something needs to be set up first, such as resit candidates, exam halls or resit invigilators. Open the list to see what to fix."); },
+    get period() { return tr("Resit period"); },
+    get periodMissing() { return tr("Set on the resit exam"); },
+    get activeDescription() { return tr("Students, invigilators and admins will see this version as the resit timetable. Its halls, invigilators and candidates become busy for exams and other resits."); },
     candidates: "resit candidates",
   },
   joint: {
     // Joint resits get their time on the resit joint course timetable; generation waits for it.
     needsTime: true,
     path: "/resit/joint-course-timetable",
-    pageName: "Resit Joint Course Timetable",
-    rowLabel: "Joint resits",
-    title: "Courses resat with other specialties",
-    description:
-      "A course students of several specialties resit is sat once, at the same time for all of them. Its time is set on the Resit Joint Course Timetable page and this timetable places it exactly there, so it can't be changed here.",
-    emptyTitle: "No joint resits",
-    emptyText: "No course of this resit exam is resat by another specialty, so there is nothing to wait for.",
-    fixedBy: "Fixed by the Resit Joint Course Timetable",
-    requestNote: "Joint resits are not listed: their time is set on the Resit Joint Course Timetable page.",
+    get pageName() { return tr("Resit Joint Course Timetable"); },
+    get rowLabel() { return tr("Joint resits"); },
+    get title() { return tr("Courses resat with other specialties"); },
+    get description() { return tr("A course students of several specialties resit is sat once, at the same time for all of them. Its time is set on the Resit Joint Course Timetable page and this timetable places it exactly there, so it can't be changed here."); },
+    get emptyTitle() { return tr("No joint resits"); },
+    get emptyText() { return tr("No course of this resit exam is resat by another specialty, so there is nothing to wait for."); },
+    get fixedBy() { return tr("Fixed by the Resit Joint Course Timetable"); },
+    get requestNote() { return tr("Joint resits are not listed: their time is set on the Resit Joint Course Timetable page."); },
     gridBadge: "joint",
   },
 });

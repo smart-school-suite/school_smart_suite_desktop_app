@@ -9,6 +9,7 @@ import { Icon } from "@iconify/react";
 import { RESULT, RESULT_LABEL } from "@/constants";
 import NumberFlow from "@number-flow/react";
 import T from "../../i18n/T";
+import { translateServer } from "../../i18n/serverText";
 function ResitExamScoreDetails({ drawerData, handleClose }) {
   const { id: candidateId } = drawerData;
   const { data: resitScores, isLoading, error } = useGetResitScoresByCandidateId(candidateId);
@@ -28,8 +29,8 @@ function ResitExamScoreDetails({ drawerData, handleClose }) {
           </div>
         ) : error ? (
           <NotFoundError
-            title={error?.response?.data?.errors?.title}
-            description={error?.response?.data?.errors?.description}
+            title={translateServer(error?.response?.data?.errors?.title)}
+            description={translateServer(error?.response?.data?.errors?.description)}
           ></NotFoundError>
         ) : (
           <>

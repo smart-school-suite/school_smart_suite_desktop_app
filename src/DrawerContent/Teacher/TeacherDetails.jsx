@@ -8,6 +8,7 @@ import { useGetTeacherDetails } from "../../hooks/teacher/useGetTeacherDetails";
 import { formatDate } from "../../utils/functions";
 import Button from "../../components/Buttons/Button";
 import T from "../../i18n/T";
+import { translateServer } from "../../i18n/serverText";
 function TeacherDetails({ drawerData, handleClose }) {
   const { id: teacherId } = drawerData;
   const { data: details, isLoading, error } = useGetTeacherDetails(teacherId);
@@ -61,8 +62,8 @@ function TeacherDetails({ drawerData, handleClose }) {
           </div>
         ) : error ? (
           <NotFoundError
-            title={error?.response?.data?.errors?.title}
-            description={error?.response?.data?.errors?.description}
+            title={translateServer(error?.response?.data?.errors?.title)}
+            description={translateServer(error?.response?.data?.errors?.description)}
           ></NotFoundError>
         ) : (
           <div className="d-flex flex-column">

@@ -1,4 +1,5 @@
 import { Icon } from "@iconify/react";
+import T from "../../i18n/T";
 function BreakPeriodCard({ slot }) {
   return (
     <>
@@ -12,7 +13,7 @@ function BreakPeriodCard({ slot }) {
         <div className="d-flex flex-column gap-1">
           <div className="d-flex flex-row align-items-center gap-2">
             <Icon icon="ion:restaurant-outline" width="16" height="16" />
-            <span className="fw-semibold">Break Period</span>
+            <span className="fw-semibold"><T>Break Period</T></span>
           </div>
           <div className="d-flex flex-row align-items-center gap-1 opacity-0">
             <div className="d-flex flex-row align-items-center gap-2">

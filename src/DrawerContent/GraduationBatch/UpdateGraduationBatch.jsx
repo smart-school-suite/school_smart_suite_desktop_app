@@ -19,7 +19,8 @@ import FormErrorBanner from "../../components/errors/FormErrorBanner";
 import { useFormError } from "../../hooks/form/useFormError";
 import { RichTextEditor } from "../../components/FormComponents/RichTextEditor/RichTextEditor";
 import Button from "../../components/Buttons/Button";
-import T from "../../i18n/T";
+import T, { tr } from "../../i18n/T";
+import { translateServer } from "../../i18n/serverText";
 function UpdateGraduationBatch({ drawerData = {}, handleClose = () => {} }) {
   const batchId = drawerData?.id;
   const {
@@ -122,9 +123,9 @@ function UpdateGraduationBatch({ drawerData = {}, handleClose = () => {} }) {
           <RectangleSkeleton />
         ) : error ? (
           <NotFoundError
-            title={error?.response?.data?.errors?.title || "Graduation Batch Not Found"}
+            title={translateServer(error?.response?.data?.errors?.title) || tr("Graduation Batch Not Found")}
             description={
-              error?.response?.data?.errors?.description ||
+              translateServer(error?.response?.data?.errors?.description) ||
               "Unable to load graduation batch details. Please try again."
             }
           />

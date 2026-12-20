@@ -23,6 +23,7 @@ import FormErrorBanner from "../../components/errors/FormErrorBanner";
 import { useFormError } from "../../hooks/form/useFormError";
 import Button from "../../components/Buttons/Button";
 import T, { tr } from "../../i18n/T";
+import { translateServer } from "../../i18n/serverText";
 function UpdateGuardian({ handleClose, drawerData }) {
   const { id: parentId } = drawerData;
   const {
@@ -107,9 +108,9 @@ function UpdateGuardian({ handleClose, drawerData }) {
           </div>
         ) : parentDetailsError ? (
           <NotFoundError
-            title={parentDetailsError?.response?.data?.errors?.title}
+            title={translateServer(parentDetailsError?.response?.data?.errors?.title)}
             description={
-              parentDetailsError?.response?.data?.errors?.description
+              translateServer(parentDetailsError?.response?.data?.errors?.description)
             }
           ></NotFoundError>
         ) : (

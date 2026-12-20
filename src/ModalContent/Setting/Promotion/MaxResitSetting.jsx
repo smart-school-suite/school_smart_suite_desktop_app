@@ -11,6 +11,7 @@ import FormErrorBanner from "../../../components/errors/FormErrorBanner";
 import { useFormError } from "../../../hooks/form/useFormError";
 import Button, { CloseButton } from "../../../components/Buttons/Button";
 import T, { tr } from "../../../i18n/T";
+import { translateServer } from "../../../i18n/serverText";
 function AllowedLetterGradeSetting({ handleClose = () => {}, drawerData }) {
   const {
     data: letterGrades,
@@ -216,11 +217,11 @@ function AllowedLetterGradeSetting({ handleClose = () => {}, drawerData }) {
             ) : letterGradesError ? (
               <NotFoundError
                 title={
-                  letterGradesError?.response?.data?.errors?.title ??
+                  translateServer(letterGradesError?.response?.data?.errors?.title) ??
                   "An Error Occurred"
                 }
                 description={
-                  letterGradesError?.response?.data?.errors?.description ??
+                  translateServer(letterGradesError?.response?.data?.errors?.description) ??
                   "Unable to load letter grades."
                 }
               />

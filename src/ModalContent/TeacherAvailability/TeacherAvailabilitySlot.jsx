@@ -11,6 +11,7 @@ import { groupAndFormatSlots } from "../../utils/time/time";
 import InstructorAvailabilitySchedule from "../../components/Schedule/InstructorAvailabilitySchedule";
 import Button from "../../components/Buttons/Button";
 import T from "../../i18n/T";
+import { translateServer } from "../../i18n/serverText";
 function TeacherAvailabilitySlot({ drawerData, handleClose }) {
   const {
     data: slots,
@@ -28,8 +29,8 @@ function TeacherAvailabilitySlot({ drawerData, handleClose }) {
           <RectangleSkeleton />
         ) : error ? (
           <NotFoundError
-            title={error?.response?.data?.errors?.title}
-            description={error?.response?.data?.errors?.description}
+            title={translateServer(error?.response?.data?.errors?.title)}
+            description={translateServer(error?.response?.data?.errors?.description)}
           ></NotFoundError>
         ) : (
           <>

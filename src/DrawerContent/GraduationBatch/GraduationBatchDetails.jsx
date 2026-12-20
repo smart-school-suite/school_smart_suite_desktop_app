@@ -8,7 +8,8 @@ import { formatDate, formatNumber } from "../../utils/functions";
 
 
 import Button from "../../components/Buttons/Button";
-import T from "../../i18n/T";
+import T, { tr } from "../../i18n/T";
+import { translateServer } from "../../i18n/serverText";
 const count = (value) => formatNumber(Number(value ?? 0));
 const when = (value, fallback = "-") => (value ? formatDate(value) : fallback);
 
@@ -80,8 +81,8 @@ function GraduationBatchDetails({ drawerData, handleClose }) {
         </div>
       ) : error ? (
         <NotFoundError
-          title={error?.response?.data?.errors?.title ?? "Graduation Batch Not Found"}
-          description={error?.response?.data?.errors?.description ?? "Unable to load graduation batch details. Please try again."}
+          title={translateServer(error?.response?.data?.errors?.title) ?? tr("Graduation Batch Not Found")}
+          description={translateServer(error?.response?.data?.errors?.description) ?? tr("Unable to load graduation batch details. Please try again.")}
         />
       ) : (
         batch && (

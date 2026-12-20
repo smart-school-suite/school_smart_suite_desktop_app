@@ -1,7 +1,8 @@
 import { AnimatePresence, motion } from "framer-motion";
 import { X } from "lucide-react";
 import { forwardRef } from "react";
-import T from "../../i18n/T";
+import { tr } from "../../i18n/T";
+import { translateServer } from "../../i18n/serverText";
 
 // Inline form error, shaped like parseServerError's output: { title, messages }
 const FormErrorBanner = forwardRef(function FormErrorBanner(
@@ -21,11 +22,11 @@ const FormErrorBanner = forwardRef(function FormErrorBanner(
           role="alert"
         >
           <div className="d-flex flex-column gap-1">
-            <p className="m-0 fw-medium"><T>{error.title}</T></p>
+            <p className="m-0 fw-medium">{translateServer(error.title)}</p>
             {error.messages?.length > 0 && (
               <ul className="m-0 ps-3">
                 {error.messages.map((msg, i) => (
-                  <li key={i}>{msg}</li>
+                  <li key={i}>{translateServer(msg)}</li>
                 ))}
               </ul>
             )}
@@ -35,7 +36,7 @@ const FormErrorBanner = forwardRef(function FormErrorBanner(
               type="button"
               className="border-none bg-none p-0 text-red-700"
               onClick={onDismiss}
-              aria-label="Dismiss error"
+              aria-label={tr("Dismiss error")}
             >
               <X size={16} />
             </button>

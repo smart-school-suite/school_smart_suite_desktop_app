@@ -9,6 +9,7 @@ import { useGetAssignedHalls } from "../../hooks/specialtyHall/useGetAssignedHal
 import { SpecialtyIcon } from "../../icons/Icons";
 import Button from "../../components/Buttons/Button";
 import T from "../../i18n/T";
+import { translateServer } from "../../i18n/serverText";
 function ViewAssignedHall({ handleClose = () => {}, drawerData }) {
   const specialtyId = drawerData?.id;
 
@@ -115,11 +116,11 @@ function ViewAssignedHall({ handleClose = () => {}, drawerData }) {
             ) : assignedHallError ? (
               <NotFoundError
                 title={
-                  assignedHallError?.response?.data?.errors?.title ??
+                  translateServer(assignedHallError?.response?.data?.errors?.title) ??
                   "An Error Occurred"
                 }
                 description={
-                  assignedHallError?.response?.data?.errors?.description ??
+                  translateServer(assignedHallError?.response?.data?.errors?.description) ??
                   "Unable to load assigned halls."
                 }
               />

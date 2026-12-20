@@ -134,7 +134,7 @@ export default function InstructorAvailabilitySchedule({
                     borderLeft: i === 0 ? "none" : "1px solid var(--as-line-soft)",
                   }}
                 >
-                  {DAY_SHORT[day]}
+                  {tr(DAY_SHORT[day])}
                 </div>
               ))}
             </div>
@@ -311,7 +311,7 @@ export default function InstructorAvailabilitySchedule({
               display: "inline-block",
             }}
           />
-          Available window
+          <T>Available window</T>
         </div>
       </div>
     </div>

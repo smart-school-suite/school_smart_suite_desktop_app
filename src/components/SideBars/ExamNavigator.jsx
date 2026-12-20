@@ -9,6 +9,8 @@ import {
   examMatches,
   groupExamsByYearAndSemester,
 } from "../../utils/invigilator/invigilatorFilters";
+import { translateServer } from "../../i18n/serverText";
+import { tr } from "../../i18n/T";
 
 const collapse = {
   initial: { height: 0, opacity: 0 },
@@ -154,7 +156,7 @@ function ExamNavigator({ selectedExam, onSelect, title, description, useExams = 
             [...Array(6)].map((_, index) => <div key={index} className="ctl-skeleton" />)
           ) : error ? (
             <p className="ctl-empty ctl-empty--error">
-              {error?.response?.data?.errors?.description ?? "Could not load exams."}
+              {translateServer(error?.response?.data?.errors?.description) ?? tr("Could not load exams.")}
             </p>
           ) : all.length === 0 ? (
             <p className="ctl-empty">No exams have been created yet.</p>

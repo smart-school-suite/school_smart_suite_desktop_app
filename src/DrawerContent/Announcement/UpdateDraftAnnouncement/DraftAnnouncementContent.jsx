@@ -34,6 +34,7 @@ import Button, { CloseButton } from "../../../components/Buttons/Button";
 import { NotFoundError } from "../../../components/errors/Error";
 import { MODAL_SIZE } from "@/constants/ui";
 import T, { tr } from "../../../i18n/T";
+import { translateServer } from "../../../i18n/serverText";
 function DraftAnnouncementContent({
   handleClose,
   currentStep,
@@ -156,8 +157,8 @@ function DraftAnnouncementContent({
       ) : announcementError ? (
         <div className="drawer-content px-2 pt-2">
           <NotFoundError
-            title={announcementError?.response?.data?.errors?.title}
-            description={announcementError?.response?.data?.errors?.description}
+            title={translateServer(announcementError?.response?.data?.errors?.title)}
+            description={translateServer(announcementError?.response?.data?.errors?.description)}
           />
         </div>
       ) : (

@@ -5,6 +5,7 @@ import ChipRow from "./ChipRow";
 import TeacherAvatar from "./TeacherAvatar";
 import { htmlToPlainText } from "../../utils/richText/richText";
 import { chipTone } from "../../utils/color/chipTone";
+import T, { tr } from "../../i18n/T";
 
 // A readable tone of the type's own colour: a very light shade behind deep
 // text (7:1). The school's colours are used as they are only when they
@@ -27,7 +28,7 @@ export function CourseTeacher({ course }) {
     return (
       <div className="d-flex flex-row align-items-center gap-2">
         <div className="course-card__avatar-empty" aria-hidden="true" />
-        <span className="font-size-xs text-iron-400">No teacher assigned</span>
+        <span className="font-size-xs text-iron-400"><T>No teacher assigned</T></span>
       </div>
     );
   }
@@ -85,7 +86,7 @@ export default function CourseCard({ course, selected = false, onSelect, disable
       <div className="d-flex flex-column gap-1">
         <div className="d-flex flex-row align-items-start justify-content-between gap-2">
           <span className="fw-semibold line-clamp-2" title={course?.course_title}>
-            {course?.course_title ?? "Untitled course"}
+            {course?.course_title ?? tr("Untitled course")}
           </span>
           {selectable && selected ? (
             <CircleCheck size={18} className="text-primary-500 flex-shrink-0" />
@@ -104,14 +105,14 @@ export default function CourseCard({ course, selected = false, onSelect, disable
         className="font-size-xs text-iron-600 m-0 line-clamp-2 course-card__description"
         title={htmlToPlainText(course?.description) || undefined}
       >
-        {htmlToPlainText(course?.description) || <span className="text-iron-400">No description</span>}
+        {htmlToPlainText(course?.description) || <span className="text-iron-400"><T>No description</T></span>}
       </p>
 
       {typeChips(course).length > 0 ? (
-        <ChipRow items={typeChips(course)} label="Course types" />
+        <ChipRow items={typeChips(course)} label={tr("Course types")} />
       ) : (
         <div className="teacher-card__chips align-items-center">
-          <span className="font-size-xs text-iron-400">No course type</span>
+          <span className="font-size-xs text-iron-400"><T>No course type</T></span>
         </div>
       )}
 

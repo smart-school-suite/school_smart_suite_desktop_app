@@ -4,8 +4,8 @@ import { useTimetableKind } from "./TimetableKindContext";
 import { tr } from "../i18n/T";
 
 const SOURCE_LABELS = {
-  course_requested_slot: "Requested time",
-  requested_assignment: "Requested assignment",
+  get course_requested_slot() { return tr("Requested time"); },
+  get requested_assignment() { return tr("Requested assignment"); },
 };
 
 /**
@@ -31,7 +31,7 @@ function ExamSessionCard({ slot }) {
     >
       <div className="d-flex flex-column gap-1">
         <div className="d-flex flex-row align-items-start justify-content-between gap-2">
-          <span className="fw-semibold">{slot?.course_title ?? "Course"}</span>
+          <span className="fw-semibold">{slot?.course_title ?? tr("Course")}</span>
           <div className="d-flex flex-row gap-1 flex-shrink-0">
             {joint && (
               <span
@@ -75,10 +75,10 @@ function ExamSessionCard({ slot }) {
         ))}
       </div>
 
-      <div className="d-flex flex-row align-items-center gap-1 flex-wrap" title="Invigilators never invigilate a course they teach.">
+      <div className="d-flex flex-row align-items-center gap-1 flex-wrap" title={tr("Invigilators never invigilate a course they teach.")}>
         <img src="./images/user.png" alt="" style={{ width: "1.75rem", height: "1.75rem" }} />
         <span className="text-truncate">
-          {invigilators.length ? invigilators.map((person) => person.name ?? "Invigilator").join(", ") : "No invigilator"}
+          {invigilators.length ? invigilators.map((person) => person.name ?? "Invigilator").join(", ") : tr("No invigilator")}
         </span>
       </div>
 

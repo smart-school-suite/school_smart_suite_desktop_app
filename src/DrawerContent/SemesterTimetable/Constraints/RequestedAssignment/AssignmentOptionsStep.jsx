@@ -12,6 +12,7 @@ import { allRequests, REQUEST_CONSTRAINTS, requestEntryOf, requestsForDay, timeO
 import { dayLabel, dayShortLabel, formatTime, sortDays } from "../../../../utils/semesterTimetable/timeUtils";
 import { availabilityPayload, usePeriodDurationId } from "../RequestedSlots/availability";
 import T, { tr } from "../../../../i18n/T";
+import { translateServer } from "../../../../i18n/serverText";
 
 const config = REQUEST_CONSTRAINTS.requested_assignments;
 const FIVE_MINUTES = 5 * 60 * 1000;
@@ -142,8 +143,8 @@ function AssignmentOptionsStep({ nextStep, previousStep }) {
     content = (
       <EmptyState
         icon="lucide:circle-alert"
-        title={options.error?.response?.data?.errors?.title ?? "Lessons couldn't be loaded"}
-        text={options.error?.response?.data?.errors?.description ?? "Check your connection and try again."}
+        title={translateServer(options.error?.response?.data?.errors?.title) ?? tr("Lessons couldn't be loaded")}
+        text={translateServer(options.error?.response?.data?.errors?.description) ?? tr("Check your connection and try again.")}
       />
     );
   } else if (listed.length === 0) {

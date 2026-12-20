@@ -7,6 +7,7 @@ import "../../styles/jointCourseSlots.css";
 import { formatExamDate, SetupNotice, useJointCourseReadiness } from "./fields";
 import { useTimetableKind } from "../TimetableKindContext";
 import Button from "../../components/Buttons/Button";
+import T, { tr } from "../../i18n/T";
 /**
  * Read-only view of the exam's joint courses. Their times are set on the Joint
  * Course Timetable page; this timetable places them there, and generation waits
@@ -43,8 +44,8 @@ function JointCoursesPanel({ handleClose, constraint }) {
         <Stats
           items={[
             { label: kind.joint.rowLabel, value: joint.length },
-            { label: "Time set", value: scheduled.length },
-            { label: "Waiting", value: unscheduled.length },
+            { label: tr("Time set"), value: scheduled.length },
+            { label: tr("Waiting"), value: unscheduled.length },
           ]}
         />
 
@@ -61,15 +62,15 @@ function JointCoursesPanel({ handleClose, constraint }) {
         <div className="cw-header__top">
           <div className="cw-header__titles">
             <div className="cw-eyebrow font-size-xs">
-              <span>{constraint?.category ?? "Courses"}</span>
+              <span>{constraint?.category ?? tr("Courses")}</span>
               <span className="cw-eyebrow__sep" aria-hidden="true" />
               <span className="cw-type d-inline-flex align-items-center gap-1">
-                <Lock size={11} /> Read only
+                <Lock size={11} /> <T>Read only</T>
               </span>
             </div>
             <h2 className="cw-title font-size-sm fw-medium">{constraint?.name ?? kind.joint.rowLabel}</h2>
           </div>
-          <Button variant="ghost" onClick={handleClose} aria-label="Close">
+          <Button variant="ghost" onClick={handleClose} aria-label={tr("Close")}>
             <Icon icon="lucide:x" width={18} height={18} />
           </Button>
         </div>
@@ -98,7 +99,7 @@ function ConfigureFallback({ courses, allMissing, onConfigure }) {
     <div className="d-flex flex-column align-items-center text-center gap-2 border rounded-3 bg-white p-3">
       <img src="/sss-maskot/timetable.png" alt="" aria-hidden="true" style={{ height: "140px", width: "140px", objectFit: "contain" }} />
       <span className="fw-semibold">
-        {allMissing ? "Set the joint course exam times first" : `${courses.length} joint course${courses.length === 1 ? " still needs" : "s still need"} a time`}
+        {allMissing ? tr("Set the joint course exam times first") : `${courses.length} joint course${courses.length === 1 ? " still needs" : "s still need"} a time`}
       </span>
       <span className="font-size-sm text-iron-500" style={{ maxWidth: "28rem" }}>
         This {kind.noun} timetable can't be generated until every joint course has its time. Configure{" "}
@@ -136,7 +137,7 @@ function Schedules({ courses }) {
                   <span className="cw-option__title">
                     <TimeSpan start={course.joint.slot.start_time} end={course.joint.slot.end_time} />
                   </span>
-                  <Badge variant={BADGE_VARIANT.SUCCESS}>Time set</Badge>
+                  <Badge variant={BADGE_VARIANT.SUCCESS}><T>Time set</T></Badge>
                 </div>
                 <div className="d-flex flex-column">
                   <span className="fw-semibold text-truncate">{course.course_title}</span>

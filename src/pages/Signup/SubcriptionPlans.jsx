@@ -12,6 +12,7 @@ import PlanLimitsDrawer from "../../DrawerContent/Subscription/PlanLimitsDrawer"
 import { SALES_CONTACT_URL, SIGNUP_PROMISES, toSignupPlans } from "../../utils/subscription/planDisplay";
 import { DRAWER_SIZE } from "@/constants/ui";
 import { tr } from "../../i18n/T";
+import { translateServer } from "../../i18n/serverText";
 
 const PROMISE_ICONS = { lock: Lock, zap: Zap, headset: Headset };
 
@@ -55,8 +56,8 @@ function SubcriptionPlan() {
           </div>
         ) : error ? (
           <NotFoundError
-            title={error?.response?.data?.errors?.title}
-            description={error?.response?.data?.errors?.description}
+            title={translateServer(error?.response?.data?.errors?.title)}
+            description={translateServer(error?.response?.data?.errors?.description)}
           />
         ) : (
           <>

@@ -9,6 +9,7 @@ import { Icon } from "@iconify/react";
 import {  RESULT, RESULT_LABEL } from "@/constants";
 import NumberFlow from "@number-flow/react";
 import T from "../../i18n/T";
+import { translateServer } from "../../i18n/serverText";
 function CaScoreDetails({ drawerData }) {
   const { id: candidateId } = drawerData;
   const { data: caScores, isLoading, error } = useGetCaScores(candidateId);
@@ -28,8 +29,8 @@ function CaScoreDetails({ drawerData }) {
           </div>
         ) : error ? (
           <NotFoundError
-            title={error?.response?.data?.errors?.title}
-            description={error?.response?.data?.errors?.description}
+            title={translateServer(error?.response?.data?.errors?.title)}
+            description={translateServer(error?.response?.data?.errors?.description)}
           ></NotFoundError>
         ) : (
           <>

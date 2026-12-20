@@ -22,6 +22,7 @@ import {
 } from "../../utils/functions";
 import Button from "../../components/Buttons/Button";
 import T from "../../i18n/T";
+import { translateServer } from "../../i18n/serverText";
 function UpdateHall({ handleClose, drawerData }) {
   const { id: hallId } = drawerData;
   const {
@@ -105,8 +106,8 @@ function UpdateHall({ handleClose, drawerData }) {
           </div>
         ) : hallDetailError ? (
           <NotFoundError
-            title={hallDetailError?.response?.data?.errors?.title}
-            description={hallDetailError?.response?.data?.errors?.description}
+            title={translateServer(hallDetailError?.response?.data?.errors?.title)}
+            description={translateServer(hallDetailError?.response?.data?.errors?.description)}
           ></NotFoundError>
         ) : (
           <>

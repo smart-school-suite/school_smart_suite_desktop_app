@@ -12,6 +12,8 @@ import { HEAD_ACTION, HEAD_ACTION_SIZE, headActionTone } from "../NavBars/headAc
 import NotificationItem, { NOTIF_MOTION } from "./NotificationItem";
 import Button from "../Buttons/Button";
 import { DRAWER_SIZE } from "@/constants/ui";
+import { translateServer } from "../../i18n/serverText";
+import { tr } from "../../i18n/T";
 const CONFIRM_RESET_MS = 3000;
 
 /** Current time, refreshed every minute while `active`, so "5 min ago" stays right. */
@@ -26,7 +28,7 @@ function useNow(active) {
   return now;
 }
 
-const serverMessage = (error) => error?.response?.data?.message || "Check your connection and try again.";
+const serverMessage = (error) => translateServer(error?.response?.data?.message) || tr("Check your connection and try again.");
 
 /**
  * Header bell with an unread badge. It opens a right-hand drawer listing

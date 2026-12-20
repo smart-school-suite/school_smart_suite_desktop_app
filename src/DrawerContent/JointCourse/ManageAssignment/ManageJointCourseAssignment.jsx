@@ -14,6 +14,7 @@ import TeacherAvatar from "./TeacherAvatar";
 import TeacherPicker from "./TeacherPicker";
 import Button from "../../../components/Buttons/Button";
 import T, { tr } from "../../../i18n/T";
+import { translateServer } from "../../../i18n/serverText";
 const VIEW = { OVERVIEW: "overview", SELECT: "select" };
 
 const slide = (direction) => ({
@@ -96,11 +97,11 @@ function ManageJointCourseAssignment({ handleClose, drawerData }) {
                 <Icon icon="lucide:circle-alert" width={22} height={22} />
               </span>
               <span className="fw-semibold">
-                {error?.response?.data?.errors?.title ??
+                {translateServer(error?.response?.data?.errors?.title) ??
                   "Couldn't load this course's assignment"}
               </span>
               <p className="jca-muted mb-0">
-                {error?.response?.data?.errors?.description ??
+                {translateServer(error?.response?.data?.errors?.description) ??
                   "Check your connection and try again."}
               </p>
               <button type="button" onClick={() => refetch()}>

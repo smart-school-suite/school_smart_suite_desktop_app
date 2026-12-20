@@ -2,14 +2,14 @@ import { motion } from "framer-motion";
 import { useSelector } from "react-redux";
 import { Outlet, useNavigate } from "react-router-dom";
 import { CourseIcon } from "../icons/Icons";
-import T from "../i18n/T";
+import T, { tr } from "../i18n/T";
 const EXAM_TABS = [
   {
-    title: "Exam Timetable",
+    get title() { return tr("Exam Timetable"); },
     path: "/exam-timetable",
   },
   {
-    title: "Joint Course Timetable",
+    get title() { return tr("Joint Course Timetable"); },
     path: "/exam/joint-course-timetable",
   },
   // {
@@ -19,7 +19,7 @@ const EXAM_TABS = [
 ];
 
 function ExamTimetableLayout() {
-  return <TimetablePageLayout heading="Manage Exam Timetable" tabs={EXAM_TABS} />;
+  return <TimetablePageLayout heading={tr("Manage Exam Timetable")} tabs={EXAM_TABS} />;
 }
 
 /** Page head with a title and tabs above the routed timetable page; shared by the exam and resit timetables. */

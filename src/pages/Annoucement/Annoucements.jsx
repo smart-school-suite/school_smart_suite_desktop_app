@@ -32,6 +32,7 @@ import { announcementColDefs } from "../../utils/table/colDefs/announcement/anno
 import BulkActionsToast from "../../components/Toast/BulkActionsToast";
 import { MODAL_SIZE } from "@/constants/ui";
 import T from "../../i18n/T";
+import { translateServer } from "../../i18n/serverText";
 function Annoucements() {
   const {
     data: announcement,
@@ -75,8 +76,8 @@ function Annoucements() {
             <RectangleSkeleton width="100%" height="100%" />
           ) : error ? (
             <NotFoundError
-              title={error?.response?.data?.errors?.title}
-              description={error?.response?.data?.errors?.description}
+              title={translateServer(error?.response?.data?.errors?.title)}
+              description={translateServer(error?.response?.data?.errors?.description)}
             ></NotFoundError>
           ) : (
             <>

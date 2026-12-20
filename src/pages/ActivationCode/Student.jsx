@@ -8,6 +8,7 @@ import { studentActivationCodeColDefs } from "../../utils/table/colDefs/activati
 import TableToolbar from "../../components/TableFilters/TableToolbar";
 import { TableFilterLayout } from "../../components/TableFilters/TableFilterPanel";
 import { useTableFilters } from "../../components/TableFilters/useTableFilters";
+import { translateServer } from "../../i18n/serverText";
 function Student() {
   const {
     data: studentActivationStatus,
@@ -34,8 +35,8 @@ function Student() {
             <RectangleSkeleton width="100%" height="100%" />
           ) : error ? (
             <NotFoundError
-              title={error?.response?.data?.errors?.title}
-              description={error?.response?.data?.errors?.description}
+              title={translateServer(error?.response?.data?.errors?.title)}
+              description={translateServer(error?.response?.data?.errors?.description)}
             ></NotFoundError>
           ) : (
             <>

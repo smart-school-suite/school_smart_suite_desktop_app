@@ -24,19 +24,19 @@ function OperationalPeriodConfigure({ setup }) {
 
   return (
     <>
-      <Section label="Daily exam hours" hint="No exam starts before or ends after these times.">
+      <Section label={tr("Daily exam hours")} hint={tr("No exam starts before or ends after these times.")}>
         <TimeRange
           start={op.start_time}
           end={op.end_time}
           onStart={(value) => patch({ start_time: value })}
           onEnd={(value) => patch({ end_time: value })}
         />
-        {hours !== null && <Stats items={[{ label: "Exam hours a day", value: (hours / 60).toFixed(hours % 60 ? 1 : 0), unit: "h" }]} />}
+        {hours !== null && <Stats items={[{ label: tr("Exam hours a day"), value: (hours / 60).toFixed(hours % 60 ? 1 : 0), unit: "h" }]} />}
       </Section>
 
       <Section
-        label="Dates without exams"
-        hint="Holidays or days the halls are not available. Tap a date to exclude it."
+        label={tr("Dates without exams")}
+        hint={tr("Holidays or days the halls are not available. Tap a date to exclude it.")}
       >
         <SetupNotice {...setup} />
         <div className="d-flex flex-row flex-wrap gap-1">
@@ -49,7 +49,7 @@ function OperationalPeriodConfigure({ setup }) {
                 className={`cw-day ${excluded ? "" : "is-selected"}`}
                 style={{ width: "auto", padding: "0.25rem 0.5rem" }}
                 aria-pressed={!excluded}
-                title={excluded ? "No exams on this date" : "Exams can take place"}
+                title={excluded ? tr("No exams on this date") : tr("Exams can take place")}
                 onClick={() =>
                   patch({ date_exclusions: excluded ? exclusions.filter((item) => item !== date) : [...exclusions, date] })
                 }
@@ -62,20 +62,20 @@ function OperationalPeriodConfigure({ setup }) {
       </Section>
 
       <Section
-        label="Different hours on some dates"
-        hint="For example a half day."
+        label={tr("Different hours on some dates")}
+        hint={tr("For example a half day.")}
         action={
           <Button
             variant="link"
             icon="lucide:plus"
             onClick={() => patch({ date_exceptions: [...exceptions, { date: null, start_time: op.start_time, end_time: op.end_time }] })}
           >
-            Add date
+            <T>Add date</T>
           </Button>
         }
       >
         {exceptions.length === 0 ? (
-          <span className="text-iron-500 font-size-xs">Every date uses the daily exam hours.</span>
+          <span className="text-iron-500 font-size-xs"><T>Every date uses the daily exam hours.</T></span>
         ) : (
           exceptions.map((exception, index) => {
             const update = (changes) =>
@@ -95,8 +95,8 @@ function OperationalPeriodConfigure({ setup }) {
                     danger
                     icon="lucide:trash-2"
                     onClick={() => patch({ date_exceptions: exceptions.filter((_, i) => i !== index) })}
-                    aria-label="Remove"
-                    title="Remove"
+                    aria-label={tr("Remove")}
+                    title={tr("Remove")}
                   />
                 </div>
                 <TimeRange
@@ -115,18 +115,18 @@ function OperationalPeriodConfigure({ setup }) {
 }
 
 export const OperationalPeriodEditor = makeExamConstraintEditor({
-  configureTitle: "Exam hours",
-  configureDescription: "Set when exams can take place each day of the exam period.",
+  get configureTitle() { return tr("Exam hours"); },
+  get configureDescription() { return tr("Set when exams can take place each day of the exam period."); },
   points: [
-    { title: "Daily hours", text: "Every exam is placed between the start and end time." },
-    { title: "Excluded dates", text: "No exam is placed on a date you exclude." },
-    { title: "Date exceptions", text: "Some dates can have shorter or longer hours." },
+    { get title() { return tr("Daily hours"); }, get text() { return tr("Every exam is placed between the start and end time."); } },
+    { get title() { return tr("Excluded dates"); }, get text() { return tr("No exam is placed on a date you exclude."); } },
+    { get title() { return tr("Date exceptions"); }, get text() { return tr("Some dates can have shorter or longer hours."); } },
   ],
   Configure: OperationalPeriodConfigure,
   summary: (constraints) => {
     const op = constraints.operational_period;
     return [
-      { label: "Every date", value: `${op.start_time} – ${op.end_time}` },
+      { label: tr("Every date"), value: `${op.start_time} – ${op.end_time}` },
       ...(op.date_exceptions ?? []).filter((item) => item.date).map((item) => ({
         label: formatExamDate(item.date),
         value: `${item.start_time} – ${item.end_time}`,
@@ -157,7 +157,7 @@ function SessionDurationConfigure({ setup }) {
 
   return (
     <>
-      <Section label="Every exam lasts">
+      <Section label={tr("Every exam lasts")}>
         <div className="row g-2">
           {DURATIONS.map((minutes) => (
             <div key={minutes} className="col-4">
@@ -170,21 +170,21 @@ function SessionDurationConfigure({ setup }) {
           ))}
         </div>
         <div className="d-flex flex-column gap-1 mt-2" style={{ width: "12rem" }}>
-          <span className="text-iron-500 font-size-xs">Or another length, in minutes</span>
+          <span className="text-iron-500 font-size-xs"><T>Or another length, in minutes</T></span>
           <MinutesInput value={duration.duration} onChange={(value) => patch({ duration: value })} />
         </div>
       </Section>
 
       <Section
-        label="Courses with a different length"
-        hint="For example a practical exam."
+        label={tr("Courses with a different length")}
+        hint={tr("For example a practical exam.")}
         action={
           <Button
             variant="link"
             icon="lucide:plus"
             onClick={() => patch({ course_exceptions: [...exceptions, { course_id: null, duration: duration.duration }] })}
           >
-            Add course
+            <T>Add course</T>
           </Button>
         }
       >
@@ -196,7 +196,7 @@ function SessionDurationConfigure({ setup }) {
             <div key={index} className="d-flex flex-row align-items-center gap-2 mb-2">
               <EntitySelect
                 value={exception.course_id}
-                placeholder="Course"
+                placeholder={tr("Course")}
                 onChange={(courseId) => update({ course_id: courseId })}
                 options={setup.courses.map((course) => ({
                   value: course.course_id,
@@ -213,8 +213,8 @@ function SessionDurationConfigure({ setup }) {
                 danger
                 icon="lucide:trash-2"
                 onClick={() => patch({ course_exceptions: exceptions.filter((_, i) => i !== index) })}
-                aria-label="Remove"
-                title="Remove"
+                aria-label={tr("Remove")}
+                title={tr("Remove")}
               />
             </div>
           );
@@ -225,18 +225,18 @@ function SessionDurationConfigure({ setup }) {
 }
 
 export const SessionDurationEditor = makeExamConstraintEditor({
-  configureTitle: "Exam length",
-  configureDescription: "Choose how long an exam lasts, with exceptions for some courses.",
+  get configureTitle() { return tr("Exam length"); },
+  get configureDescription() { return tr("Choose how long an exam lasts, with exceptions for some courses."); },
   points: [
-    { title: "One length for every exam", text: "Each course's exam session lasts this long." },
-    { title: "Course exceptions", text: "Longer or shorter exams for specific courses." },
+    { get title() { return tr("One length for every exam"); }, get text() { return tr("Each course's exam session lasts this long."); } },
+    { get title() { return tr("Course exceptions"); }, get text() { return tr("Longer or shorter exams for specific courses."); } },
   ],
   Configure: SessionDurationConfigure,
   summary: (constraints, setup) => {
     const duration = constraints.session_duration;
     const name = (id) => setup.courses.find((course) => course.course_id === id)?.course_title ?? "Course";
     return [
-      { label: "Every exam", value: duration.duration ? durationLabel(Number(duration.duration)) : "Not set" },
+      { label: tr("Every exam"), value: duration.duration ? durationLabel(Number(duration.duration)) : tr("Not set") },
       ...(duration.course_exceptions ?? [])
         .filter((item) => item.course_id)
         .map((item) => ({ label: name(item.course_id), value: durationLabel(Number(item.duration) || 0) })),
@@ -281,33 +281,33 @@ function DailyLoadConfigure({ setup }) {
 
   return (
     <>
-      <Section label="Limit exams per day">
+      <Section label={tr("Limit exams per day")}>
         <label className="d-flex flex-row align-items-center gap-2 mb-0">
-          <Switch checked={!!load.enabled} onChange={(checked) => patch({ enabled: checked })} aria-label="Limit exams per day" />
-          <span>{load.enabled ? "Students sit a limited number of exams a day" : "No limit"}</span>
+          <Switch checked={!!load.enabled} onChange={(checked) => patch({ enabled: checked })} aria-label={tr("Limit exams per day")} />
+          <span>{load.enabled ? tr("Students sit a limited number of exams a day") : tr("No limit")}</span>
         </label>
       </Section>
 
       {load.enabled && (
         <>
-          <Section label="Every date">
+          <Section label={tr("Every date")}>
             <div className="d-flex flex-row gap-4">
               <div className="d-flex flex-column gap-1">
-                <span className="text-iron-500 font-size-xs">At most</span>
+                <span className="text-iron-500 font-size-xs"><T>At most</T></span>
                 <Stepper label="exams" value={load.max_sessions} min={1} onChange={(value) => patch({ max_sessions: value, min_sessions: Math.min(load.min_sessions, value) })} />
               </div>
               <div className="d-flex flex-column gap-1">
-                <span className="text-iron-500 font-size-xs">At least (on days with exams)</span>
+                <span className="text-iron-500 font-size-xs"><T>At least (on days with exams)</T></span>
                 <Stepper label="exams" value={load.min_sessions} max={load.max_sessions} onChange={(value) => patch({ min_sessions: value })} />
               </div>
             </div>
             <Note>
-              The scheduler keeps every date within this range when it can. A date that has to go over it is reported as a request not honoured.
+              <T>The scheduler keeps every date within this range when it can. A date that has to go over it is reported as a request not honoured.</T>
             </Note>
           </Section>
 
           <Section
-            label="Different limits on some dates"
+            label={tr("Different limits on some dates")}
             action={
               <Button
                 variant="link"
@@ -316,7 +316,7 @@ function DailyLoadConfigure({ setup }) {
                   patch({ date_exceptions: [...exceptions, { date: null, max_sessions: load.max_sessions, min_sessions: 0 }] })
                 }
               >
-                Add date
+                <T>Add date</T>
               </Button>
             }
           >
@@ -334,8 +334,8 @@ function DailyLoadConfigure({ setup }) {
                     danger
                     icon="lucide:trash-2"
                     onClick={() => patch({ date_exceptions: exceptions.filter((_, i) => i !== index) })}
-                    aria-label="Remove"
-                    title="Remove"
+                    aria-label={tr("Remove")}
+                    title={tr("Remove")}
                   />
                 </div>
               );
@@ -348,20 +348,20 @@ function DailyLoadConfigure({ setup }) {
 }
 
 export const DailyLoadEditor = makeExamConstraintEditor({
-  configureTitle: "Exams per day",
-  configureDescription: "Limit how many exams the students sit in one day.",
+  get configureTitle() { return tr("Exams per day"); },
+  get configureDescription() { return tr("Limit how many exams the students sit in one day."); },
   points: [
-    { title: "Maximum", text: "Dates are filled up to the maximum before more exams go on a date." },
-    { title: "Minimum", text: "Days that have exams get at least this many, grouping exams together." },
-    { title: "Spreading", text: "Without a limit, exams are spread over the whole exam period." },
+    { get title() { return tr("Maximum"); }, get text() { return tr("Dates are filled up to the maximum before more exams go on a date."); } },
+    { get title() { return tr("Minimum"); }, get text() { return tr("Days that have exams get at least this many, grouping exams together."); } },
+    { get title() { return tr("Spreading"); }, get text() { return tr("Without a limit, exams are spread over the whole exam period."); } },
   ],
-  emptyText: "No daily limit: exams are spread over the exam period.",
+  get emptyText() { return tr("No daily limit: exams are spread over the exam period."); },
   Configure: DailyLoadConfigure,
   summary: (constraints) => {
     const load = constraints.student_daily_load_range;
     if (!load?.enabled) return [];
     return [
-      { label: "Every date", value: `${load.min_sessions} to ${load.max_sessions} exam(s)` },
+      { label: tr("Every date"), value: `${load.min_sessions} to ${load.max_sessions} exam(s)` },
       ...(load.date_exceptions ?? []).filter((item) => item.date).map((item) => ({
         label: formatExamDate(item.date),
         value: `at most ${item.max_sessions}`,
@@ -383,38 +383,38 @@ function InvigilationConfigure({ setup }) {
   const candidates = setup.setup?.exam?.candidate_count ?? 0;
 
   return (
-    <Section label="One invigilator for every" hint="Each hall always gets at least one invigilator.">
+    <Section label={tr("One invigilator for every")} hint={tr("Each hall always gets at least one invigilator.")}>
       <div className="row g-2">
         {RATIOS.map((value) => (
           <div key={value ?? "hall"} className="col-6">
             <OptionTile
               selected={(ratio ?? null) === value}
               onClick={() => dispatch(kind.actions.setConstraint({ key: "candidates_per_invigilator", value }))}
-              title={value ? `${value} candidates` : "Hall (one per hall)"}
+              title={value ? `${value} candidates` : tr("Hall (one per hall)")}
               meta={value && candidates ? `${Math.ceil(candidates / value)} for ${candidates} candidates` : undefined}
             />
           </div>
         ))}
       </div>
-      <Note>Nobody invigilates an exam for a course they teach. That rule is always applied.</Note>
+      <Note><T>Nobody invigilates an exam for a course they teach. That rule is always applied.</T></Note>
     </Section>
   );
 }
 
 export const InvigilationEditor = makeExamConstraintEditor({
-  configureTitle: "Invigilators per hall",
+  get configureTitle() { return tr("Invigilators per hall"); },
   points: [
-    { title: "Per hall", text: "Every hall used by an exam gets its own invigilators." },
-    { title: "Never their own course", text: "Teachers are never given the exam of a course they teach." },
-    { title: "Fair load", text: "Whoever has invigilated least is picked first." },
+    { get title() { return tr("Per hall"); }, get text() { return tr("Every hall used by an exam gets its own invigilators."); } },
+    { get title() { return tr("Never their own course"); }, get text() { return tr("Teachers are never given the exam of a course they teach."); } },
+    { get title() { return tr("Fair load"); }, get text() { return tr("Whoever has invigilated least is picked first."); } },
   ],
   Configure: InvigilationConfigure,
   summary: (constraints) => [
     {
-      label: "Invigilators",
+      label: tr("Invigilators"),
       value: Number(constraints.candidates_per_invigilator) > 0
-        ? `One per ${constraints.candidates_per_invigilator} candidates`
-        : "One per hall",
+        ? tr("One per {{count}} candidates", { count: constraints.candidates_per_invigilator })
+        : tr("One per hall"),
     },
   ],
 });

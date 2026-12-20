@@ -9,6 +9,7 @@ import { setPurchaseCodeContext } from "../../Slices/activationCode/activationCo
 import { useDispatch } from "react-redux";
 import Button from "../../components/Buttons/Button";
 import T, { tr } from "../../i18n/T";
+import { translateServer } from "../../i18n/serverText";
 function PurchaseActivationCode({
   handleClose,
   nextStep,
@@ -122,9 +123,9 @@ function PurchaseActivationCode({
             ))
           ) : error ? (
             <NotFoundError
-              title={error?.response?.data?.errors?.title || "Error Loading Data"}
+              title={translateServer(error?.response?.data?.errors?.title) || tr("Error Loading Data")}
               description={
-                error?.response?.data?.errors?.description ||
+                translateServer(error?.response?.data?.errors?.description) ||
                 "Failed to fetch activation code types."
               }
             />

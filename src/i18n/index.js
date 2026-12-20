@@ -9,7 +9,7 @@ i18n.use(initReactI18next).init({
   lng: DEFAULT_LANGUAGE,
   fallbackLng: DEFAULT_LANGUAGE,
   defaultNS: "common",
-  ns: ["common", "nav", "settings", "pages", "dashboard"],
+  ns: ["common", "nav", "settings", "pages", "dashboard", "server"],
   interpolation: { escapeValue: false },
   returnEmptyString: false,
   nsSeparator: false,

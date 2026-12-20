@@ -4,6 +4,7 @@ import RectangleSkeleton from "../../components/SkeletonPageLoader/RectangularSk
 import { Icon } from "@iconify/react";
 import { formatISODate } from "../../utils/functions";
 import T from "../../i18n/T";
+import { translateServer } from "../../i18n/serverText";
 function AnnouncementDetails({ handleClose, rowData }) {
   const { id: announcementId } = rowData;
   const {
@@ -33,8 +34,8 @@ function AnnouncementDetails({ handleClose, rowData }) {
         </div>
       ) : error ? (
         <NotFoundError
-          title={error?.response?.data?.errors?.title}
-          description={error?.response?.data?.errors?.description}
+          title={translateServer(error?.response?.data?.errors?.title)}
+          description={translateServer(error?.response?.data?.errors?.description)}
         ></NotFoundError>
       ) : (
         <>

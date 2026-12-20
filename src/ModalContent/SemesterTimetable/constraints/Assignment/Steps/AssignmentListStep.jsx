@@ -19,6 +19,7 @@ import CustomDropdown from "../../../../../components/Dropdowns/Dropdowns";
 import { useGetTeachersSemesterId } from "../../../../../hooks/semesterTimetableHelper/useGetTeachersSemesterId";
 import Button from "../../../../../components/Buttons/Button";
 import T, { tr } from "../../../../../i18n/T";
+import { translateServer } from "../../../../../i18n/serverText";
 function AssignmentListStep({
   handleClose,
   nextStep,
@@ -478,10 +479,10 @@ function SelectCourseStep({
                       }}
                     />
                     <span className="fw-semibold font-size-sm">
-                      {error?.response?.data?.errors?.title}
+                      {translateServer(error?.response?.data?.errors?.title)}
                     </span>
                     <p className="text-muted font-size-sm mb-0">
-                      {error?.response?.data?.errors?.description}
+                      {translateServer(error?.response?.data?.errors?.description)}
                     </p>
                   </div>
                 </div>

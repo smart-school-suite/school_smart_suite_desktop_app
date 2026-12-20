@@ -9,6 +9,7 @@ import { formatDate, formatNumber } from "../../utils/functions";
 
 import Button from "../../components/Buttons/Button";
 import T, { tr } from "../../i18n/T";
+import { translateServer } from "../../i18n/serverText";
 const when = (value, fallback = "-") => (value ? formatDate(value) : fallback);
 
 function detailRows(resit, currency) {
@@ -70,8 +71,8 @@ function ResitDetails({ drawerData, handleClose }) {
         </div>
       ) : error ? (
         <NotFoundError
-          title={error?.response?.data?.errors?.title}
-          description={error?.response?.data?.errors?.description}
+          title={translateServer(error?.response?.data?.errors?.title)}
+          description={translateServer(error?.response?.data?.errors?.description)}
         />
       ) : (
         resit && (

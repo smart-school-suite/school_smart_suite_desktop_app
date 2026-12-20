@@ -42,6 +42,7 @@ import DrawerTrigger from "../../components/drawer/DrawerTrigger";
 import { useGetTeachers } from "../../hooks/teacher/useGetTeachers";
 import { teacherColDefs } from "../../utils/table/colDefs/teachers/teacherColDefs";
 import T, { tr } from "../../i18n/T";
+import { translateServer } from "../../i18n/serverText";
 function Teachers() {
   const tableWrapperRef = useRef(null);
   const { data: teachers, isLoading, error } = useGetTeachers();
@@ -93,11 +94,11 @@ function Teachers() {
                 className="mb-3"
               />
               <h5 className="fw-semibold font-size-md mb-1">
-                {error?.response?.data?.errors?.title ??
+                {translateServer(error?.response?.data?.errors?.title) ??
                   "Unable to Load Teachers"}
               </h5>
               <p className="text-muted font-size-sm mb-3 max-w-400">
-                {error?.response?.data?.errors?.description ??
+                {translateServer(error?.response?.data?.errors?.description) ??
                   "Something went wrong while fetching the teacher data. Please try again or create a new teacher."}
               </p>
               <div className="d-flex align-items-center gap-2">

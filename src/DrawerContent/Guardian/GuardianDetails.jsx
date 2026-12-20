@@ -10,6 +10,7 @@ import { assetUrl } from "../../utils/assets";
 import { SECTION_HEADING_CLASS } from "../../utils/finance/additionalFeePayment";
 import { Row, formatDate } from "../Finance/FeeTransactionDetails";
 import T, { tr } from "../../i18n/T";
+import { translateServer } from "../../i18n/serverText";
 
 const show = (value) => (value === null || value === undefined || value === "" ? "—" : value);
 const capitalize = (value) =>
@@ -133,8 +134,8 @@ function GuardianDetails({ handleClose, drawerData }) {
           <DetailsSkeleton />
         ) : error ? (
           <NotFoundError
-            title={error?.response?.data?.errors?.title}
-            description={error?.response?.data?.errors?.description}
+            title={translateServer(error?.response?.data?.errors?.title)}
+            description={translateServer(error?.response?.data?.errors?.description)}
           />
         ) : (
           <div className="d-flex flex-column gap-3">

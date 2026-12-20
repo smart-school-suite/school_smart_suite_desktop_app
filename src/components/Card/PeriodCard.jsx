@@ -1,6 +1,7 @@
 import { Icon } from "@iconify/react";
 import { Users } from "lucide-react";
 import { isJointSlot } from "../../utils/semesterTimetable/timetableSlots";
+import T, { tr } from "../../i18n/T";
 
 // One lesson in the generated semester timetable. Joint courses (shared with
 // other specialties and fixed before generation) get a tinted card, a badge
@@ -36,9 +37,9 @@ function PeriodCard({ slot, action = null, children = null, style }) {
               <span
                 className="d-inline-flex align-items-center gap-1 rounded-pill px-2 font-size-xs text-nowrap bg-white text-primary-700"
                 style={{ border: "1px solid var(--primary-color-200)" }}
-                title="Shared with other specialties. Its time is set on the joint course timetable page."
+                title={tr("Shared with other specialties. Its time is set on the joint course timetable page.")}
               >
-                <Users size={11} /> Joint course
+                <Users size={11} /> <T>Joint course</T>
               </span>
             )}
             {action}
@@ -71,8 +72,8 @@ function PeriodCard({ slot, action = null, children = null, style }) {
             title={sharedLabels.join("\n") || undefined}
           >
             {sharedLabels.length
-              ? `Shared with ${sharedLabels.join(", ")}`
-              : "Shared with other specialties"}
+              ? tr("Shared with {{labels}}", { labels: sharedLabels.join(", ") })
+              : tr("Shared with other specialties")}
           </span>
         )}
       </div>

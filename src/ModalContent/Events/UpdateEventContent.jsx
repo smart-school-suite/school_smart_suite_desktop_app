@@ -41,6 +41,7 @@ import { RichTextEditor } from "../../components/FormComponents/RichTextEditor/R
 import Button from "../../components/Buttons/Button";
 import { MODAL_SIZE } from "@/constants/ui";
 import T, { tr } from "../../i18n/T";
+import { translateServer } from "../../i18n/serverText";
 /** Drawer for updating a school event's content and images. */
 function UpdateEventContent({ drawerData, handleClose }) {
   const { id: schoolEventId } = drawerData;
@@ -225,8 +226,8 @@ function UpdateEventContent({ drawerData, handleClose }) {
       ) : eventError ? (
         <div className="drawer-content px-2 pt-3">
           <NotFoundError
-            title={eventError?.response?.data?.errors?.title}
-            description={eventError?.response?.data?.errors?.description}
+            title={translateServer(eventError?.response?.data?.errors?.title)}
+            description={translateServer(eventError?.response?.data?.errors?.description)}
           />
         </div>
       ) : (

@@ -34,6 +34,7 @@ import DeleteAdditionalFees from "../../ModalContent/AdditionalFees/DeleteAdditi
 import { additionalFeeColDefs } from "../../utils/table/colDefs/finance/additionalFeeColDefs";
 import { MODAL_SIZE } from "@/constants/ui";
 import T from "../../i18n/T";
+import { translateServer } from "../../i18n/serverText";
 function AdditionalFees() {
   const { data: additionalFee, isLoading, error } = useGetAdditionalFees();
   const tableRef = useRef();
@@ -74,8 +75,8 @@ function AdditionalFees() {
             <RectangleSkeleton width="100%" height="100%" />
           ) : error ? (
             <NotFoundError
-              title={error?.response?.data?.errors?.title}
-              description={error?.response?.data?.errors?.description}
+              title={translateServer(error?.response?.data?.errors?.title)}
+              description={translateServer(error?.response?.data?.errors?.description)}
             ></NotFoundError>
           ) : (
             <>

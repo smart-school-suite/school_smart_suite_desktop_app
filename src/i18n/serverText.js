@@ -1,0 +1,60 @@
+import i18n from "./index";
+
+const SERVER_NS = "server";
+const patternCache = new Map();
+
+const escapeRegExp = (value) => value.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+
+const patternsFor = (language) => {
+  if (patternCache.has(language)) return patternCache.get(language);
+  const bundle = i18n.getResourceBundle(language, SERVER_NS) ?? {};
+  const patterns = Object.keys(bundle)
+    .filter((key) => key.includes("{{"))
+    .map((key) => {
+      const names = [];
+      const source = key
+        .split(/(\{\{\w+\}\})/)
+        .map((part) => {
+          const match = part.match(/^\{\{(\w+)\}\}$/);
+          if (!match) return escapeRegExp(part);
+          names.push(match[1]);
+          return "(.+?)";
+        })
+        .join("");
+      return { key, names, regex: new RegExp(`^${source}$`, "s") };
+    })
+    .sort((a, b) => b.key.length - a.key.length);
+  patternCache.set(language, patterns);
+  return patterns;
+};
+
+const lookup = (text, language) =>
+  i18n.t(text, { ns: [SERVER_NS, "pages"], keySeparator: false, lng: language });
+
+export function translateServer(text) {
+  if (typeof text !== "string" || !text.trim()) return text;
+  const language = i18n.language;
+  if (!i18n.hasResourceBundle(language, SERVER_NS)) return lookup(text, language);
+  const trimmed = text.trim();
+  if (i18n.exists(trimmed, { ns: [SERVER_NS, "pages"], keySeparator: false, lng: language })) {
+    return lookup(trimmed, language);
+  }
+  for (const { key, names, regex } of patternsFor(language)) {
+    const match = trimmed.match(regex);
+    if (!match) continue;
+    const values = Object.fromEntries(
+      names.map((name, index) => [name, translateServer(match[index + 1])]),
+    );
+    return i18n.t(key, { ns: SERVER_NS, keySeparator: false, lng: language, ...values });
+  }
+  return text;
+}
+
+export const translateServerError = (error) =>
+  error
+    ? {
+        ...error,
+        title: translateServer(error.title),
+        messages: error.messages?.map(translateServer),
+      }
+    : error;

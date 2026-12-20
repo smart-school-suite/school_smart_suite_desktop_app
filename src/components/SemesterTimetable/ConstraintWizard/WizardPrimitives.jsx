@@ -4,6 +4,7 @@ import { Fragment, useId } from "react";
 import { daysOfWeek } from "../../../data/data";
 import { dayLabel, dayShortLabel, formatDuration, formatTime, minutesBetween } from "../../../utils/semesterTimetable/timeUtils";
 import Button from "../../Buttons/Button";
+import T, { tr } from "../../../i18n/T";
 export function WizardStep({ title, description, children, footer }) {
   return (
     <div className="cw-step">
@@ -35,7 +36,7 @@ export function WizardFooter({
         {onBack && (
           <Button variant="ghost" onClick={onBack}>
             <Icon icon="lucide:arrow-left" width={16} height={16} />
-            <span>Back</span>
+            <span><T>Back</T></span>
           </Button>
         )}
       </div>
@@ -165,7 +166,7 @@ export function Stats({ items }) {
 }
 
 /** "8:00 AM – 5:00 PM" with an optional duration. */
-export function TimeSpan({ start, end, showDuration = true, emptyLabel = "Not set" }) {
+export function TimeSpan({ start, end, showDuration = true, emptyLabel = tr("Not set") }) {
   const minutes = minutesBetween(start, end);
   if (!start && !end) {
     return <span className="cw-timespan is-empty">{emptyLabel}</span>;
@@ -218,7 +219,7 @@ export function DayPicker({
   selected = [],
   onToggle,
   available,
-  disabledReason = "Not an operating day",
+  disabledReason = tr("Not an operating day"),
   lockedDays = {},
 }) {
   const allowed = available

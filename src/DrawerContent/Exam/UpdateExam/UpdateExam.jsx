@@ -23,6 +23,7 @@ import { boundsFor, dateError } from "../../../utils/updateRules/dateRules";
 
 import Button from "../../../components/Buttons/Button";
 import T, { tr } from "../../../i18n/T";
+import { translateServer } from "../../../i18n/serverText";
 const FIELD_LABELS = {
   school_year_id: "Academic year",
   exam_type_id: "Exam type",
@@ -328,8 +329,8 @@ function UpdateExam({ handleClose, drawerData }) {
           mascot="error"
           height="100%"
           mascotHeight="7rem"
-          title={error?.response?.data?.errors?.title ?? "This exam could not be loaded"}
-          description={error?.response?.data?.errors?.description ?? "Check your connection and try again."}
+          title={translateServer(error?.response?.data?.errors?.title) ?? tr("This exam could not be loaded")}
+          description={translateServer(error?.response?.data?.errors?.description) ?? tr("Check your connection and try again.")}
         />
       </div>
     );

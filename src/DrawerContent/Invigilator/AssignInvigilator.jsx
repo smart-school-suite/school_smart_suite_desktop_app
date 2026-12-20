@@ -17,6 +17,7 @@ import FormErrorBanner from "../../components/errors/FormErrorBanner";
 import { useFormError } from "../../hooks/form/useFormError";
 import Button, { CloseButton } from "../../components/Buttons/Button";
 import T, { tr } from "../../i18n/T";
+import { translateServer } from "../../i18n/serverText";
 /**
  * Assigns teachers and school admins to supervise an exam. The resit
  * invigilator page passes its own `usePotential` and `useAssign` hooks and
@@ -113,9 +114,9 @@ function AssignInvigilator({ handleClose, drawerData }) {
           ))
         ) : error ? (
           <NotFoundError
-            title={error?.response?.data?.errors?.title || "Error"}
+            title={translateServer(error?.response?.data?.errors?.title) || tr("Error")}
             description={
-              error?.response?.data?.errors?.description ||
+              translateServer(error?.response?.data?.errors?.description) ||
               "Something went wrong"
             }
           />

@@ -8,6 +8,7 @@ import TableToolbar from "../../components/TableFilters/TableToolbar";
 import { TableFilterLayout } from "../../components/TableFilters/TableFilterPanel";
 import { useTableFilters } from "../../components/TableFilters/useTableFilters";
 import { NotFoundError } from "../../components/errors/Error";
+import { translateServer } from "../../i18n/serverText";
 function ActivationCode() {
   const { data: activationCodes, isLoading, error } = useGetActivationCodes();
   const tableRef = useRef();
@@ -30,8 +31,8 @@ function ActivationCode() {
             <RectangleSkeleton width="100%" height="100%" />
           ) : error ? (
             <NotFoundError
-              title={error?.response?.data?.errors?.title}
-              description={error?.response?.data?.errors?.description}
+              title={translateServer(error?.response?.data?.errors?.title)}
+              description={translateServer(error?.response?.data?.errors?.description)}
             ></NotFoundError>
           ) : (
             <>

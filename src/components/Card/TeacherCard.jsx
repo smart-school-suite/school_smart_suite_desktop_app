@@ -4,6 +4,7 @@ import { ModalButton } from "../DataTableComponents/ActionComponent";
 import ChipRow from "./ChipRow";
 import TeacherAvatar from "./TeacherAvatar";
 import Button from "../Buttons/Button";
+import T, { tr } from "../../i18n/T";
 const unique = (values) => [...new Set(values.filter(Boolean))];
 
 // The details dialog renders inside the card's React tree, so its clicks and
@@ -62,7 +63,7 @@ export default function TeacherCard({
       <div className="d-flex flex-row align-items-center gap-2">
         <TeacherAvatar teacher={teacher} />
         <div className="d-flex flex-column flex-grow-1" style={{ minWidth: 0 }}>
-          <span className="fw-semibold text-truncate">{teacher?.name ?? "Unnamed teacher"}</span>
+          <span className="fw-semibold text-truncate">{teacher?.name ?? tr("Unnamed teacher")}</span>
           {teacher?.username && (
             <span className="text-iron-500 font-size-xs text-truncate">
               @{teacher.username}
@@ -78,28 +79,28 @@ export default function TeacherCard({
       <div className="teacher-card__divider" />
 
       <div className="d-flex flex-column gap-1">
-        <span className="teacher-card__label">Qualifications</span>
+        <span className="teacher-card__label"><T>Qualifications</T></span>
         {degrees.length > 0 ? (
           <>
-            <ChipRow items={degrees} variant="primary" label="Qualifications" />
+            <ChipRow items={degrees} variant="primary" label={tr("Qualifications")} />
             <span
               className="font-size-xs text-iron-600 text-truncate"
               title={fields.join(" · ")}
             >
-              {fields.length > 0 ? fields.join(" · ") : "Field of study not recorded"}
+              {fields.length > 0 ? fields.join(" · ") : tr("Field of study not recorded")}
             </span>
           </>
         ) : (
-          <span className="font-size-xs text-iron-400">No qualifications recorded</span>
+          <span className="font-size-xs text-iron-400"><T>No qualifications recorded</T></span>
         )}
       </div>
 
       <div className="d-flex flex-column gap-1">
-        <span className="teacher-card__label">Teaching levels</span>
+        <span className="teacher-card__label"><T>Teaching levels</T></span>
         {levels.length > 0 ? (
-          <ChipRow items={levels} variant="neutral" label="Teaching levels" />
+          <ChipRow items={levels} variant="neutral" label={tr("Teaching levels")} />
         ) : (
-          <span className="font-size-xs text-iron-400">No teaching levels set</span>
+          <span className="font-size-xs text-iron-400"><T>No teaching levels set</T></span>
         )}
       </div>
 
@@ -114,7 +115,7 @@ export default function TeacherCard({
                 classname="w-100"
               >
                 <Button variant="secondary" size="lg" shape="pill" block>
-                  View details
+                  <T>View details</T>
                 </Button>
               </ModalButton>
             </div>

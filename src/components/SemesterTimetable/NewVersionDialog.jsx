@@ -88,21 +88,21 @@ export default function NewVersionDialog({ versions = [], handleClose }) {
     <ConfirmDialog
       icon={Layers}
       title={tr("New version · Version {{nextNumber}}", { nextNumber })}
-      description="Each version keeps its own constraint settings, so you always know which settings produced a timetable. Choose what the new version starts with."
-      confirmLabel="Create version"
+      description={tr("Each version keeps its own constraint settings, so you always know which settings produced a timetable. Choose what the new version starts with.")}
+      confirmLabel={tr("Create version")}
       onConfirm={create}
       onCancel={handleClose}
       isPending={isPending || saving}
       cancelDisabled={isPending || saving}
     >
       <div className="d-flex flex-column gap-2">
-        <span className={SECTION_HEADING_CLASS}>Start with</span>
+        <span className={SECTION_HEADING_CLASS}><T>Start with</T></span>
         <div className="d-flex flex-column gap-2" style={{ maxHeight: "16rem", overflowY: "auto" }}>
           {offerCurrent && (
             <SourceTile
               selected={source === CURRENT}
               onClick={() => setSource(CURRENT)}
-              title="The current settings"
+              title={tr("The current settings")}
               meta={`${plural(live.configured.length, "constraint")} set`}
             />
           )}
@@ -116,15 +116,15 @@ export default function NewVersionDialog({ versions = [], handleClose }) {
               meta={
                 configured.length
                   ? `${plural(configured.length, "constraint")} set${version.id === timetableVersion?.id ? " · the version you are viewing" : ""}`
-                  : "No settings saved"
+                  : tr("No settings saved")
               }
             />
           ))}
           <SourceTile
             selected={source === EMPTY}
             onClick={() => setSource(EMPTY)}
-            title="Start empty"
-            meta="Configure every constraint from scratch."
+            title={tr("Start empty")}
+            meta={tr("Configure every constraint from scratch.")}
           />
         </div>
       </div>

@@ -1,3 +1,4 @@
+import { translateServer } from "../../../i18n/serverText";
 // Pure helpers for the timetable resolution drawer. They read the shape
 // returned by GET semester-timetable/version/{id}/solutions:
 //   { version, summary, days[{ day, day_label, issue_count, problems[] }], setup_problems[] }
@@ -60,10 +61,10 @@ export const toApplyPayload = (selection, problems) =>
 
 export const apiError = (error) => ({
   title:
-    error?.response?.data?.errors?.title ??
+    translateServer(error?.response?.data?.errors?.title) ??
     (error?.response ? "Could not apply solutions" : "Connection problem"),
   description:
-    error?.response?.data?.errors?.description ??
+    translateServer(error?.response?.data?.errors?.description) ??
     (error?.response
       ? "Something went wrong while applying the chosen solutions."
       : "We could not reach the server. Check your connection and try again."),

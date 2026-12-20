@@ -49,7 +49,7 @@ const collapse = {
 function ConstraintVersionWrapper() {
   const semesterTimetable = useSelector((state) => state.semesterTimetable);
   return (
-    <aside className="ctl" aria-label="Timetable versions and constraints">
+    <aside className="ctl" aria-label={tr("Timetable versions and constraints")}>
       <div className="ctl-top">
         <CreateVersion semesterTimetable={semesterTimetable} />
       </div>
@@ -92,7 +92,7 @@ function VersionList({ semesterTimetable }) {
         onClick={() => setOpen((value) => !value)}
         aria-expanded={open}
       >
-        <span className="ctl-group__title">Versions</span>
+        <span className="ctl-group__title"><T>Versions</T></span>
         {list.length > 0 && <span className="ctl-group__count">{list.length}</span>}
         <Icon
           icon="lucide:chevron-down"
@@ -111,12 +111,12 @@ function VersionList({ semesterTimetable }) {
               ))
             ) : versionsError ? (
               <p className="ctl-empty ctl-empty--error">
-                Could not load versions.
+                <T>Could not load versions.</T>
               </p>
             ) : !semesterTimetable?.schoolSemester ? (
-              <p className="ctl-empty">Select a semester to see its versions.</p>
+              <p className="ctl-empty"><T>Select a semester to see its versions.</T></p>
             ) : list.length === 0 ? (
-              <p className="ctl-empty">No versions yet. Create one above.</p>
+              <p className="ctl-empty"><T>No versions yet. Create one above.</T></p>
             ) : (
               <ul className="ctl-list">
                 {list.map((version) => {
@@ -139,7 +139,7 @@ function VersionList({ semesterTimetable }) {
                         onClick={() => dispatch(setTimetableVersion(version))}
                         title={
                           changed
-                            ? "Settings changed since this timetable was generated"
+                            ? tr("Settings changed since this timetable was generated")
                             : undefined
                         }
                       >
@@ -151,7 +151,7 @@ function VersionList({ semesterTimetable }) {
                             </span>
                           )}
                           {changed && (
-                            <span className="ctl-tag ctl-tag--warn">Edited</span>
+                            <span className="ctl-tag ctl-tag--warn"><T>Edited</T></span>
                           )}
                           {isGenerating && (
                             <Icon
@@ -159,19 +159,19 @@ function VersionList({ semesterTimetable }) {
                               width={14}
                               height={14}
                               className="ctl-spin"
-                              aria-label="Generating"
+                              aria-label={tr("Generating")}
                             />
                           )}
                           {version.is_active ? (
                             <span
                               className="ctl-tag ctl-tag--active"
-                              title="The timetable students and teachers see"
+                              title={tr("The timetable students and teachers see")}
                             >
-                              Active
+                              <T>Active</T>
                             </span>
                           ) : (
                             version.is_latest && (
-                              <span className="ctl-tag ctl-tag--latest">Latest</span>
+                              <span className="ctl-tag ctl-tag--latest"><T>Latest</T></span>
                             )
                           )}
                         </span>
@@ -221,9 +221,9 @@ function CreateVersion({ semesterTimetable }) {
     if (!schoolSemester) {
       toast.custom(
         <ToastWarning
-          title={"Semester Required"}
+          title={tr("Semester Required")}
           description={
-            "You Must Select A semester before you can create timetable versions"
+            tr("You Must Select A semester before you can create timetable versions")
           }
         />,
       );
@@ -235,7 +235,7 @@ function CreateVersion({ semesterTimetable }) {
     <>
       <Button variant="secondary" block onClick={handleCreateVersion}>
         <Icon icon="lucide:layers" width={16} height={16} />
-        <span>New version</span>
+        <span><T>New version</T></span>
         <Icon icon="lucide:plus" width={16} height={16} className="ctl-new__plus" />
       </Button>
       <CustomModal
@@ -264,20 +264,20 @@ const JOINT_COURSES_KEY = "required_joint_course_periods";
 /** Read-only joint courses: how many, and whether any still need a time. */
 function JointCoursesTag({ summary }) {
   if (!summary.course_count) {
-    return <span className="ctl-tag ctl-tag--readonly" title="No joint courses this semester">None</span>;
+    return <span className="ctl-tag ctl-tag--readonly" title={tr("No joint courses this semester")}><T>None</T></span>;
   }
   if (summary.not_configured_count) {
     return (
       <span
         className="ctl-tag ctl-tag--warn"
-        title="Set their times on the joint course timetable before generating"
+        title={tr("Set their times on the joint course timetable before generating")}
       >
         {summary.not_configured_count} need a time
       </span>
     );
   }
   return (
-    <span className="ctl-tag ctl-tag--readonly" title="Placed in the timetable as they are">
+    <span className="ctl-tag ctl-tag--readonly" title={tr("Placed in the timetable as they are")}>
       {summary.course_count} fixed
     </span>
   );
@@ -426,7 +426,7 @@ function ConstraintNavigator() {
           active={t.visible}
           closeToast={close}
           action={{
-            label: "Undo",
+            label: tr("Undo"),
             seconds: 8,
             onClick: () => {
               close();
@@ -444,8 +444,8 @@ function ConstraintNavigator() {
     const previous = store.getState().semesterTimetable[entry.group]?.[entry.field];
     dispatch(clearConstraint(constraint.key));
     offerUndo({
-      title: "Constraint Removed",
-      description: `${constraint.name} is no longer configured.`,
+      title: tr("Constraint Removed"),
+      description: tr("{{name}} is no longer configured.", { name: constraint.name }),
       undo: () => dispatch(restoreConstraint({ key: constraint.key, value: previous })),
     });
   };
@@ -454,7 +454,7 @@ function ConstraintNavigator() {
     const { hard_constraints, soft_constraints } = store.getState().semesterTimetable;
     dispatch(clearAllConstraints());
     offerUndo({
-      title: "Constraints Cleared",
+      title: tr("Constraints Cleared"),
       description: `All constraint settings were removed${settings.version ? ` from ${settings.version.label}` : ""}.`,
       undo: () => dispatch(loadConstraints({ hard_constraints, soft_constraints })),
     });
@@ -466,7 +466,7 @@ function ConstraintNavigator() {
   return (
     <section className="ctl-group ctl-group--constraints">
       <div className="ctl-group__head" role="presentation">
-        <span className="ctl-group__title">Constraints</span>
+        <span className="ctl-group__title"><T>Constraints</T></span>
         {totalConstraints > 0 && (
           <span className="ctl-group__count">
             {configured.size > 0
@@ -478,10 +478,10 @@ function ConstraintNavigator() {
           <button
             type="button"
             className="ctl-head-action"
-            title="Remove every constraint setting (you can undo)"
+            title={tr("Remove every constraint setting (you can undo)")}
             onClick={clearAll}
           >
-            Clear all
+            <T>Clear all</T>
           </button>
         )}
       </div>
@@ -499,18 +499,18 @@ function ConstraintNavigator() {
           <input
             type="search"
             className="ctl-search__input"
-            placeholder="Find a constraint"
+            placeholder={tr("Find a constraint")}
             value={query}
             onChange={(event) => setQuery(event.target.value)}
             onKeyDown={(event) => event.key === "Escape" && setQuery("")}
-            aria-label="Find a constraint"
+            aria-label={tr("Find a constraint")}
           />
           {query && (
             <button
               type="button"
               className="ctl-search__clear"
               onClick={() => setQuery("")}
-              aria-label="Clear search"
+              aria-label={tr("Clear search")}
             >
               <Icon icon="lucide:x" width={14} height={14} />
             </button>
@@ -521,7 +521,7 @@ function ConstraintNavigator() {
       {disabled && !isLoading && !error && (
         <div className="ctl-notice">
           <Icon icon="lucide:info" width={14} height={14} />
-          <span>Select a semester to configure its constraints.</span>
+          <span><T>Select a semester to configure its constraints.</T></span>
         </div>
       )}
 
@@ -532,13 +532,13 @@ function ConstraintNavigator() {
           ))
         ) : error ? (
           <p className="ctl-empty ctl-empty--error">
-            Could not load constraints.
+            <T>Could not load constraints.</T>
           </p>
         ) : filtered.length === 0 ? (
           <p className="ctl-empty">
             {normalisedQuery
-              ? `No constraints match “${query.trim()}”.`
-              : "No constraints available."}
+              ? tr("No constraints match “{{query}}”.", { query: query.trim() })
+              : tr("No constraints available.")}
           </p>
         ) : (
           filtered.map((category) => {
@@ -599,7 +599,7 @@ function ConstraintNavigator() {
                                 title={
                                   ready
                                     ? constraint.description || constraint.name
-                                    : "This constraint can't be configured yet"
+                                    : tr("This constraint can't be configured yet")
                                 }
                               >
                                 <span
@@ -614,14 +614,14 @@ function ConstraintNavigator() {
                                 </span>
                                 <span className="ctl-item__meta">
                                   {!ready ? (
-                                    <span className="ctl-tag ctl-tag--soon">Soon</span>
+                                    <span className="ctl-tag ctl-tag--soon"><T>Soon</T></span>
                                   ) : (
                                     <>
                                       {constraint.key === JOINT_COURSES_KEY && jointSummary && (
                                         <JointCoursesTag summary={jointSummary} />
                                       )}
                                       {OPTIONAL_CONSTRAINTS.has(constraint.key) && (
-                                        <span className="ctl-tag ctl-tag--optional">Optional</span>
+                                        <span className="ctl-tag ctl-tag--optional"><T>Optional</T></span>
                                       )}
                                       {tag && (
                                         <span className={`ctl-tag ctl-tag--${tag}`}>
@@ -725,7 +725,7 @@ function VersionSettingsNotice({ settings }) {
             className="ctl-link"
             onClick={() => dispatch(loadConstraints(generated))}
           >
-            Restore the settings it was generated with
+            <T>Restore the settings it was generated with</T>
           </button>
         </span>
       </div>
@@ -736,7 +736,7 @@ function VersionSettingsNotice({ settings }) {
     <div className="ctl-notice">
       <Icon icon="lucide:layers" width={14} height={14} />
       <span>
-        Settings of <strong className="fw-semibold">{version.label}</strong>
+        <T>Settings of</T> <strong className="fw-semibold">{version.label}</strong>
         {generated
           ? " · the timetable shown was generated with them."
           : " · saved with this version as you edit."}

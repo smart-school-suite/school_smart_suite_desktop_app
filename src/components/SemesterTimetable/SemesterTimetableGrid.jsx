@@ -55,6 +55,7 @@ import RectangleSkeleton from "../SkeletonPageLoader/RectangularSkeleton";
 import { SingleSpinner } from "../Spinners/Spinners";
 import Button from "../Buttons/Button";
 import { DRAWER_SIZE } from "@/constants/ui";
+import T, { tr } from "../../i18n/T";
 // `progress` is the latest realtime event for the selected version (or null).
 // What is rendered is decided by the version's scheduler_status alone, so a
 // missing or late event can never leave the page in the wrong state.
@@ -73,8 +74,8 @@ function TimetableGridWrapper({ progress = null }) {
       return (
         <StatusMessage
           image="./sss-maskot/timetable.png"
-          title="Ready To Generate Timetable ?"
-          description="Select a semester from the dropdown above to get started."
+          title={tr("Ready To Generate Timetable ?")}
+          description={tr("Select a semester from the dropdown above to get started.")}
         />
       );
     }
@@ -93,18 +94,18 @@ function TimetableGridWrapper({ progress = null }) {
         return (
           <StatusMessage
             image="./sss-maskot/error.png"
-            title="Timetable Generation Failed"
-            description="Please click on the button below to view the list of errors"
+            title={tr("Timetable Generation Failed")}
+            description={tr("Please click on the button below to view the list of errors")}
           >
             <div className="d-flex flex-row align-items-center gap-2">
-              <GenerateButton label="Try Again" variant="outline" />
+              <GenerateButton label={tr("Try Again")} variant="outline" />
               <DrawerTrigger
-                title={"Timetable review"}
+                title={tr("Timetable review")}
                 size={DRAWER_SIZE.LG}
                 drawerChildren={SemesterTimetableError}
               >
                 <Button>
-                  View and Fix Errors
+                  <T>View and Fix Errors</T>
                 </Button>
               </DrawerTrigger>
             </div>
@@ -114,18 +115,18 @@ function TimetableGridWrapper({ progress = null }) {
         return (
           <StatusMessage
             image="./sss-maskot/error.png"
-            title="Timetable Generation Failed"
-            description="Something went wrong while generating the timetable. Consider the diagnostic report to identify and resolve constraint conflicts, then try again."
+            title={tr("Timetable Generation Failed")}
+            description={tr("Something went wrong while generating the timetable. Consider the diagnostic report to identify and resolve constraint conflicts, then try again.")}
           >
             <div className="d-flex flex-row align-items-center gap-2">
-              <GenerateButton label="Try Again" variant="outline" />
+              <GenerateButton label={tr("Try Again")} variant="outline" />
               <DrawerTrigger
-                title={"Timetable review"}
+                title={tr("Timetable review")}
                 size={DRAWER_SIZE.LG}
                 drawerChildren={SemesterTimetableError}
               >
                 <Button>
-                  View and Fix Errors
+                  <T>View and Fix Errors</T>
                 </Button>
               </DrawerTrigger>
             </div>
@@ -211,7 +212,7 @@ function useStartGeneration() {
     if (missingJoint > 0) {
       toast.custom(
         <ToastWarning
-          title={"Joint Courses Need A Time"}
+          title={tr("Joint Courses Need A Time")}
           description={`${missingJoint} joint course${missingJoint === 1 ? "" : "s"} of this semester ${missingJoint === 1 ? "has" : "have"} no time yet. Set ${missingJoint === 1 ? "it" : "them"} on the joint course timetable, then generate.`}
         />,
       );
@@ -239,12 +240,12 @@ function useStartGeneration() {
   };
 }
 
-function GenerateButton({ label = "Generate Timetable", variant = "primary" }) {
+function GenerateButton({ label = tr("Generate Timetable"), variant = "primary" }) {
   const { start, isPending, isConfigured } = useStartGeneration();
   if (!isConfigured) return null;
   return (
     <Button variant={variant === "outline" ? "outline" : "pressable"} onClick={start} disabled={isPending}>
-      {isPending ? "Starting..." : label}
+      {isPending ? tr("Starting...") : label}
     </Button>
   );
 }
@@ -269,8 +270,8 @@ function GenerationProgress({ version, progress }) {
     return (
       <StatusMessage
         image="./sss-maskot/error.png"
-        title="This Is Taking Longer Than Expected"
-        description="We haven't received an update for this timetable in a while. The generation may have stopped. You can check again or start a new generation."
+        title={tr("This Is Taking Longer Than Expected")}
+        description={tr("We haven't received an update for this timetable in a while. The generation may have stopped. You can check again or start a new generation.")}
       >
         <div className="d-flex flex-row gap-2">
           <Button
@@ -281,9 +282,9 @@ function GenerationProgress({ version, progress }) {
               })
             }
           >
-            Check Again
+            <T>Check Again</T>
           </Button>
-          <GenerateButton label="Generate Again" />
+          <GenerateButton label={tr("Generate Again")} />
         </div>
       </StatusMessage>
     );
@@ -291,8 +292,8 @@ function GenerationProgress({ version, progress }) {
 
   const percentage = progress?.percentage ?? 0;
   const details = progress?.isFinal
-    ? "Finalizing timetable..."
-    : progress?.details || "Generating timetable...";
+    ? tr("Finalizing timetable...")
+    : progress?.details || tr("Generating timetable...");
 
   return (
     <>
@@ -336,22 +337,22 @@ function TimetableGridPlaceholder() {
   const { isConfigured } = useStartGeneration();
   const { data: jointCourses } = useSemesterJointCourses(semesterTimetable.schoolSemester?.id);
 
-  const range = (start, end) => (start && end ? `${start} – ${end}` : "Not set");
+  const range = (start, end) => (start && end ? `${start} – ${end}` : tr("Not set"));
   const jointSummary = jointCourses?.data?.summary;
   const duration = hardConstraints?.schedule_period_duration_minutes?.duration_minutes;
   const rows = [
     {
-      label: "Teaching hours",
+      label: tr("Teaching hours"),
       value: range(hardConstraints?.operational_period?.start_time?.value, hardConstraints?.operational_period?.end_time?.value),
       onEdit: editable("operational_period"),
     },
     {
-      label: "Period length",
-      value: duration ? `${duration} minutes` : "Not set",
+      label: tr("Period length"),
+      value: duration ? `${duration} minutes` : tr("Not set"),
       onEdit: editable("schedule_period_duration_minutes"),
     },
     {
-      label: "Breaks",
+      label: tr("Breaks"),
       value: describeBreaks(hardConstraints?.break_period),
       onEdit: editable("break_period"),
     },
@@ -359,9 +360,9 @@ function TimetableGridPlaceholder() {
     ...(jointSummary?.course_count
       ? [
           {
-            label: "Joint courses",
+            label: tr("Joint courses"),
             value: jointSummary.not_configured_count
-              ? `${jointSummary.not_configured_count} of ${jointSummary.course_count} need a time`
+              ? tr("{{missing}} of {{total}} need a time", { missing: jointSummary.not_configured_count, total: jointSummary.course_count })
               : `${jointSummary.course_count} fixed`,
             onEdit: editable("required_joint_course_periods"),
           },
@@ -373,22 +374,22 @@ function TimetableGridPlaceholder() {
     <div className="d-flex flex-grow-1 align-items-center justify-content-center w-100">
       <div className="d-flex flex-column align-items-center gap-3" style={{ width: "min(30rem, 100%)" }}>
         <div className="d-flex flex-column align-items-center gap-1 text-center">
-          <span className="fw-semibold">{isConfigured ? "Ready to generate" : "Set up the timetable"}</span>
+          <span className="fw-semibold">{isConfigured ? tr("Ready to generate") : tr("Set up the timetable")}</span>
           <span className="font-size-sm text-iron-500">
             {isConfigured
-              ? "The timetable will be generated with these settings. Click one to change it."
-              : "Click a setting to configure it."}
+              ? tr("The timetable will be generated with these settings. Click one to change it.")
+              : tr("Click a setting to configure it.")}
           </span>
         </div>
         <ConstraintSummary rows={rows} />
         <span className="font-size-xs text-iron-500 text-center">
           {jointSummary?.not_configured_count
-            ? "Set the missing joint course times on the joint course timetable before generating."
+            ? tr("Set the missing joint course times on the joint course timetable before generating.")
             : isConfigured
-              ? "The other constraints are in the list on the left."
+              ? tr("The other constraints are in the list on the left.")
               : breaksIncomplete(hardConstraints?.break_period)
-              ? "Finish the break times, or choose \"No break periods\" in Breaks."
-              : "Set the teaching hours and period length to generate the timetable. Breaks are optional."}
+              ? tr("Finish the break times, or choose \"No break periods\" in Breaks.")
+              : tr("Set the teaching hours and period length to generate the timetable. Breaks are optional.")}
         </span>
         <GenerateButton />
       </div>
@@ -609,7 +610,7 @@ function SemesterDropdown({
           </span>
           <span className="d-flex flex-column flex-grow-1" style={{ minWidth: 0 }}>
             {isSchoolSemesterLoading && !selected ? (
-              <span className="text-iron-500">Loading semesters…</span>
+              <span className="text-iron-500"><T>Loading semesters…</T></span>
             ) : buttonLabel ? (
               <span className="text-truncate">{buttonLabel(selected)}</span>
             ) : selected ? (
@@ -623,9 +624,9 @@ function SemesterDropdown({
               </>
             ) : (
               <>
-                <span className="fw-medium text-iron-700">Select a semester</span>
+                <span className="fw-medium text-iron-700"><T>Select a semester</T></span>
                 <span className="font-size-xs text-iron-500">
-                  Choose which semester's timetable to work on
+                  <T>Choose which semester's timetable to work on</T>
                 </span>
               </>
             )}
@@ -662,7 +663,7 @@ function SemesterDropdown({
                   <input
                     type="search"
                     className="rounded-3 form-control font-size-sm"
-                    placeholder="Search Semester"
+                    placeholder={tr("Search Semester")}
                     value={query}
                     onChange={(e) => setQuery(e.target.value)}
                     autoFocus
@@ -674,13 +675,13 @@ function SemesterDropdown({
                   style={{ maxHeight: "280px", overflowY: "auto" }}
                 >
                   {isSchoolSemesterLoading ? (
-                    <span className="font-size-sm">Loading...</span>
+                    <span className="font-size-sm"><T>Loading...</T></span>
                   ) : schoolSemesterError ? (
                     <span className="font-size-sm text-danger">
-                      Error loading semesters
+                      <T>Error loading semesters</T>
                     </span>
                   ) : filteredSemesters.length === 0 ? (
-                    <span className="font-size-sm">No semesters found</span>
+                    <span className="font-size-sm"><T>No semesters found</T></span>
                   ) : (
                     filteredSemesters.map((semester, index) => {
                       const lastItem = index === filteredSemesters.length - 1;

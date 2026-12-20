@@ -10,6 +10,7 @@ import FormErrorBanner from "../../components/errors/FormErrorBanner";
 import { useFormError } from "../../hooks/form/useFormError";
 import Button from "../../components/Buttons/Button";
 import T from "../../i18n/T";
+import { translateServer } from "../../i18n/serverText";
 function BulkAddExamGrading({ handleClose, resetAll, bulkData }) {
   const gradeConfigRef = useRef();
   const [errors, setErrors] = useState({
@@ -67,8 +68,8 @@ function BulkAddExamGrading({ handleClose, resetAll, bulkData }) {
         </div>
       ) : error ? (
         <NotFoundError
-          title={error?.response?.data?.errors?.title}
-          description={error?.response?.data?.errors?.description}
+          title={translateServer(error?.response?.data?.errors?.title)}
+          description={translateServer(error?.response?.data?.errors?.description)}
         ></NotFoundError>
       ) : (
         <>

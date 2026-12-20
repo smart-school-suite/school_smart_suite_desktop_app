@@ -10,6 +10,7 @@ import FormErrorBanner from "../../../components/errors/FormErrorBanner";
 import { useFormError } from "../../../hooks/form/useFormError";
 import Button from "../../../components/Buttons/Button";
 import T from "../../../i18n/T";
+import { translateServer } from "../../../i18n/serverText";
 function UpdateAllowedGrades({ handleClose, rowData }) {
   const { formError, errorBannerRef, setClientError, handleServerError, clearFormError } =
     useFormError("Failed To Update Allowed Grades");
@@ -87,12 +88,12 @@ function UpdateAllowedGrades({ handleClose, rowData }) {
       ) : settingDetailsError || letterGradesError ? (
         <NotFoundError
           title={
-            letterGradesError?.response?.data?.errors?.title ||
-            settingDetailsError?.response?.data?.errors?.title
+            translateServer(letterGradesError?.response?.data?.errors?.title) ||
+            translateServer(settingDetailsError?.response?.data?.errors?.title)
           }
           description={
-            letterGradesError?.response?.data?.errors?.description ||
-            settingDetailsError?.response?.data?.errors?.description
+            translateServer(letterGradesError?.response?.data?.errors?.description) ||
+            translateServer(settingDetailsError?.response?.data?.errors?.description)
           }
         ></NotFoundError>
       ) : (

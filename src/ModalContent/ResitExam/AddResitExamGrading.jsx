@@ -11,6 +11,7 @@ import FormErrorBanner from "../../components/errors/FormErrorBanner";
 import { useFormError } from "../../hooks/form/useFormError";
 import Button from "../../components/Buttons/Button";
 import T from "../../i18n/T";
+import { translateServer } from "../../i18n/serverText";
 function ResitExamGrading({ handleClose, rowData }) {
   const { formError, errorBannerRef, setClientError, handleServerError, clearFormError } =
     useFormError();
@@ -61,8 +62,8 @@ function ResitExamGrading({ handleClose, rowData }) {
         </div>
       ) : error ? (
         <NotFoundError
-          title={error?.response?.data?.errors?.title}
-          description={error?.response?.data?.errors?.description}
+          title={translateServer(error?.response?.data?.errors?.title)}
+          description={translateServer(error?.response?.data?.errors?.description)}
         ></NotFoundError>
       ) : (
         <div className="modalContainer">

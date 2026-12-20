@@ -11,6 +11,7 @@ import { useFormError } from "../../hooks/form/useFormError";
 import RichTextContent from "../../components/TextComponents/RichTextContent";
 import Button, { CloseButton } from "../../components/Buttons/Button";
 import T, { tr } from "../../i18n/T";
+import { translateServer } from "../../i18n/serverText";
 function AssignTeacherSpecialty({ handleClose, rowData }) {
   const {
     data: specialty,
@@ -228,10 +229,10 @@ function AssignTeacherSpecialty({ handleClose, rowData }) {
               ) : teachersError ? (
                 <NotFoundError
                   title={
-                    teachersError?.response?.data?.errors?.title || "Error"
+                    translateServer(teachersError?.response?.data?.errors?.title) || tr("Error")
                   }
                   description={
-                    teachersError?.response?.data?.errors?.description ||
+                    translateServer(teachersError?.response?.data?.errors?.description) ||
                     "Something went wrong"
                   }
                 />

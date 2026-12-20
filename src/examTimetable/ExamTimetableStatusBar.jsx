@@ -12,6 +12,7 @@ import ActivateExamTimetableVersion from "./ActivateExamTimetableVersion";
 import DiagnosticWrapper from "./DiagnosticWrapper";
 import { useKindState, useTimetableKind } from "./TimetableKindContext";
 import Button from "../components/Buttons/Button";
+import T, { tr } from "../i18n/T";
 /** Pinned under a generated exam timetable: its state, whether it is active, and how to activate it. */
 function ExamTimetableStatusBar({ examCount }) {
   const kind = useTimetableKind();
@@ -27,20 +28,20 @@ function ExamTimetableStatusBar({ examCount }) {
   const warnings = solutions?.data?.summary?.warning_count;
 
   const activation = (() => {
-    if (isActiveLoading) return { variant: BADGE_VARIANT.NEUTRAL, icon: "lucide:circle-dot", text: "Checking activation…" };
+    if (isActiveLoading) return { variant: BADGE_VARIANT.NEUTRAL, icon: "lucide:circle-dot", text: tr("Checking activation…") };
     if (isActive) return { variant: BADGE_VARIANT.SUCCESS, icon: "lucide:calendar-check", text: `Active ${kind.noun} timetable` };
-    if (examEnded) return { variant: BADGE_VARIANT.NEUTRAL, icon: "lucide:calendar-x", text: `${kind.Noun} has ended` };
-    if (activeVersion) return { variant: BADGE_VARIANT.NEUTRAL, icon: "lucide:circle-dot", text: `Not active · ${activeVersion.label} is active` };
-    return { variant: BADGE_VARIANT.WARNING, icon: "lucide:circle-dot", text: `Not active · no ${kind.noun} timetable is active yet` };
+    if (examEnded) return { variant: BADGE_VARIANT.NEUTRAL, icon: "lucide:calendar-x", text: kind.id === "exam" ? tr("Exam has ended") : tr("Resit has ended") };
+    if (activeVersion) return { variant: BADGE_VARIANT.NEUTRAL, icon: "lucide:circle-dot", text: tr("Not active · {{label}} is active", { label: activeVersion.label }) };
+    return { variant: BADGE_VARIANT.WARNING, icon: "lucide:circle-dot", text: kind.id === "exam" ? tr("Not active · no exam timetable is active yet") : tr("Not active · no resit timetable is active yet") };
   })();
 
   const hint = isActive
-    ? `${version?.label} is the ${kind.noun} timetable in use; its halls and invigilators are reserved.`
+    ? kind.id === "exam" ? tr("{{label}} is the exam timetable in use; its halls and invigilators are reserved.", { label: version?.label }) : tr("{{label}} is the resit timetable in use; its halls and invigilators are reserved.", { label: version?.label })
     : examEnded
-      ? `Timetables of an ended ${kind.noun} can no longer be activated.`
+      ? kind.id === "exam" ? tr("Timetables of an ended exam can no longer be activated.") : tr("Timetables of an ended resit can no longer be activated.")
       : activeVersion
         ? `Activate ${version?.label} to replace ${activeVersion.label}.`
-        : `Activate ${version?.label} to publish it and reserve its halls and invigilators.`;
+        : tr("Activate {{label}} to publish it and reserve its halls and invigilators.", { label: version?.label });
 
   return (
     <div className="d-flex flex-row align-items-center justify-content-between gap-3 border rounded-3 bg-white px-3 py-2 font-size-sm w-100 flex-shrink-0">
@@ -49,10 +50,10 @@ function ExamTimetableStatusBar({ examCount }) {
           <span className="fw-semibold">{version?.label}</span>
           {isPartial ? (
             <Badge variant={BADGE_VARIANT.WARNING} icon="lucide:circle-alert">
-              {warnings != null ? `${warnings} ${warnings === 1 ? "request" : "requests"} not honoured` : "Some requests not honoured"}
+              {warnings != null ? `${warnings} ${warnings === 1 ? "request" : "requests"} not honoured` : tr("Some requests not honoured")}
             </Badge>
           ) : (
-            <Badge variant={BADGE_VARIANT.SUCCESS} icon="lucide:circle-check-big">All rules respected</Badge>
+            <Badge variant={BADGE_VARIANT.SUCCESS} icon="lucide:circle-check-big"><T>All rules respected</T></Badge>
           )}
           <AnimatePresence mode="wait" initial={false}>
             <motion.span key={activation.text} initial={{ opacity: 0, y: 3 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -3 }} transition={{ duration: 0.15 }}>
@@ -70,8 +71,8 @@ function ExamTimetableStatusBar({ examCount }) {
 
       <div className="d-flex align-items-center gap-2 flex-shrink-0">
         {isPartial && (
-          <DrawerTrigger title="Problems & solutions" drawerChildren={DiagnosticWrapper}>
-            <Button variant="secondary" size="sm" className="text-nowrap">Review requests</Button>
+          <DrawerTrigger title={tr("Problems & solutions")} drawerChildren={DiagnosticWrapper}>
+            <Button variant="secondary" size="sm" className="text-nowrap"><T>Review requests</T></Button>
           </DrawerTrigger>
         )}
         {!isActive && !examEnded && (
@@ -82,7 +83,7 @@ function ExamTimetableStatusBar({ examCount }) {
             onClick={() => setShowActivate(true)}
           >
             <CalendarCheck size={14} />
-            {activeVersion ? "Activate & replace" : "Activate version"}
+            {activeVersion ? tr("Activate & replace") : tr("Activate version")}
           </Button>
         )}
       </div>

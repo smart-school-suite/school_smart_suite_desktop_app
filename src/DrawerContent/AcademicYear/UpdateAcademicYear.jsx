@@ -23,6 +23,7 @@ import { formatScheduleDate } from "../../utils/feeSchedule/scheduleRules";
 
 import Button from "../../components/Buttons/Button";
 import T, { tr } from "../../i18n/T";
+import { translateServer } from "../../i18n/serverText";
 const DEPENDENTS = [
   { key: "students", label: "Students", icon: GraduationCap },
   { key: "tuition_fees", label: "Tuition records", icon: Wallet, hintKey: "paid_tuition_fees", hint: (n) => `${n} with payments` },
@@ -266,8 +267,8 @@ function UpdateAcademicYear({ handleClose, drawerData }) {
           mascot="error"
           height="100%"
           mascotHeight="7rem"
-          title={error?.response?.data?.errors?.title ?? "This academic year could not be loaded"}
-          description={error?.response?.data?.errors?.description ?? "Check your connection and try again."}
+          title={translateServer(error?.response?.data?.errors?.title) ?? tr("This academic year could not be loaded")}
+          description={translateServer(error?.response?.data?.errors?.description) ?? tr("Check your connection and try again.")}
         />
       </div>
     );

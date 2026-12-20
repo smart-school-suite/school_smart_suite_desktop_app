@@ -24,6 +24,7 @@ import { NotFoundError } from "../../components/errors/Error";
 import { useGetPromotionRecords } from "../../hooks/promotionRecord/useGetPromotionRecords";
 import promotionRecordColDefs from "../../utils/table/colDefs/promotion/promotionRecordColDefs";
 import T, { tr } from "../../i18n/T";
+import { translateServer } from "../../i18n/serverText";
 function StudentPromotionRecord() {
   const { data: records, isLoading, error } = useGetPromotionRecords();
   const tableRef = useRef(null);
@@ -64,8 +65,8 @@ function StudentPromotionRecord() {
             <RectangleSkeleton width="100%" height="100%" />
           ) : error ? (
             <NotFoundError
-              title={error?.response?.data?.errors?.title}
-              description={error?.response?.data?.errors?.description}
+              title={translateServer(error?.response?.data?.errors?.title)}
+              description={translateServer(error?.response?.data?.errors?.description)}
             ></NotFoundError>
           ) : (
             <>

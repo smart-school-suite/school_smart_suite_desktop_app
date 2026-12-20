@@ -7,6 +7,7 @@ import { NumberInput } from "../../../components/FormComponents/InputComponents"
 import { useEffect, useState } from "react";
 import { numberSchema } from "../../../utils/validation";
 import T from "../../../i18n/T";
+import { translateServer } from "../../../i18n/serverText";
 function UpdateLevelResitFee({ handleClose, rowData }) {
   const { id: schoolBranchSettingId } = rowData;
   const {
@@ -76,12 +77,12 @@ function UpdateLevelResitFee({ handleClose, rowData }) {
       ) : settingDetailError || levelError ? (
         <NotFoundError
           title={
-            settingDetailError?.response?.data?.errors?.title ||
-            levelError?.response?.data?.errors?.title
+            translateServer(settingDetailError?.response?.data?.errors?.title) ||
+            translateServer(levelError?.response?.data?.errors?.title)
           }
           description={
-            settingDetailError?.response?.data?.errors?.description ||
-            levelError?.response?.data?.errors?.description
+            translateServer(settingDetailError?.response?.data?.errors?.description) ||
+            translateServer(levelError?.response?.data?.errors?.description)
           }
         ></NotFoundError>
       ) : (

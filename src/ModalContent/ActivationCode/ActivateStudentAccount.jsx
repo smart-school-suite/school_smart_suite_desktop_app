@@ -13,6 +13,7 @@ import { Row, formatDate } from "../../DrawerContent/Finance/FeeTransactionDetai
 import { Notice } from "../AdditionalFees/DeleteFeeParts";
 import { ActivationHistory, DAY, PersonCard } from "./ActivationParts";
 import T, { tr } from "../../i18n/T";
+import { translateServer } from "../../i18n/serverText";
 
 /*
  * Activates a student account for the student's school academic year.
@@ -99,7 +100,7 @@ function ActivateStudentAccount({ rowData, handleClose }) {
           </div>
         ) : error ? (
           <Notice>
-            {error?.response?.data?.errors?.description ||
+            {translateServer(error?.response?.data?.errors?.description) ||
               "Could not check this student's academic year. Close and try again."}
           </Notice>
         ) : (

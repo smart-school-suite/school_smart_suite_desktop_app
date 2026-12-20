@@ -11,6 +11,7 @@ import FormErrorBanner from "../../components/errors/FormErrorBanner";
 import { useFormError } from "../../hooks/form/useFormError";
 import Button from "../../components/Buttons/Button";
 import T, { tr } from "../../i18n/T";
+import { translateServer } from "../../i18n/serverText";
 function ManageTeacherSpecialtyPreference({ rowData, handleClose }) {
   const darkMode = useSelector((state) => state.theme.darkMode);
   const [toggle, setToggle] = useState({
@@ -173,8 +174,8 @@ function AddablePreferences({ teacherId }) {
         </div>
       ) : specialtyError ? (
         <NotFoundError
-          title={specialtyError?.response?.data?.errors?.title}
-          description={specialtyError?.response?.data?.errors?.description}
+          title={translateServer(specialtyError?.response?.data?.errors?.title)}
+          description={translateServer(specialtyError?.response?.data?.errors?.description)}
         ></NotFoundError>
       ) : (
         <>
@@ -371,8 +372,8 @@ function RemovablePreferences({ teacherId }) {
         </div>
       ) : preferenceError ? (
         <NotFoundError
-          title={preferenceError?.response?.data?.errors?.title}
-          description={preferenceError?.response?.data?.errors?.description}
+          title={translateServer(preferenceError?.response?.data?.errors?.title)}
+          description={translateServer(preferenceError?.response?.data?.errors?.description)}
         ></NotFoundError>
       ) : (
         <>
@@ -520,8 +521,8 @@ function AddedPreferences({ teacherId }) {
         </div>
       ) : preferenceError ? (
         <NotFoundError
-          title={preferenceError?.response?.data?.errors?.title}
-          description={preferenceError?.response?.data?.errors?.description}
+          title={translateServer(preferenceError?.response?.data?.errors?.title)}
+          description={translateServer(preferenceError?.response?.data?.errors?.description)}
         ></NotFoundError>
       ) : (
         <>

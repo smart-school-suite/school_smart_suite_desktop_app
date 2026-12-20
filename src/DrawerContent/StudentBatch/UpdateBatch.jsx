@@ -20,6 +20,7 @@ import {
   textareaSchema,
 } from "../../utils/validation";
 import T from "../../i18n/T";
+import { translateServer } from "../../i18n/serverText";
 function UpdateBatch({ handleClose, drawerData }) {
   const { id: batchId } = drawerData;
   const { mutate: updateBatch, isPending } = useUpdateBatch(handleClose);
@@ -86,8 +87,8 @@ function UpdateBatch({ handleClose, drawerData }) {
           </div>
         ) : error ? (
           <NotFoundError
-            title={error?.response?.data?.errors?.title}
-            description={error?.response?.data?.errors?.description}
+            title={translateServer(error?.response?.data?.errors?.title)}
+            description={translateServer(error?.response?.data?.errors?.description)}
           ></NotFoundError>
         ) : (
           <div className="d-flex flex-column gap-3">

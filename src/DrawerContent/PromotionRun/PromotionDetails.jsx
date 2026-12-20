@@ -6,6 +6,7 @@ import { useGetPromotionRunDetails } from "../../hooks/promotionRun/useGetPromot
 import { formatDate, formatNumber } from "../../utils/functions";
 import Button from "../../components/Buttons/Button";
 import T, { tr } from "../../i18n/T";
+import { translateServer } from "../../i18n/serverText";
 const count = (value) => formatNumber(Number(value ?? 0));
 const dateOr = (value, fallback) => (value ? formatDate(value) : fallback);
 const day = (value) =>
@@ -55,8 +56,8 @@ function PromotionDetails({ drawerData, handleClose }) {
         </div>
       ) : error ? (
         <NotFoundError
-          title={error?.response?.data?.errors?.title}
-          description={error?.response?.data?.errors?.description}
+          title={translateServer(error?.response?.data?.errors?.title)}
+          description={translateServer(error?.response?.data?.errors?.description)}
         />
       ) : (
         run && (

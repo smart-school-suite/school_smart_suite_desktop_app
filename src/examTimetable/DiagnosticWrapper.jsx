@@ -1,13 +1,14 @@
 import { useDispatch } from "react-redux";
 import { TimetableResolution } from "../DrawerContent/SemesterTimetable/Error/SemesterTimetableError";
 import { useKindState, useTimetableKind } from "./TimetableKindContext";
+import { tr } from "../i18n/T";
 
 // The exam API groups problems by date ("general" when not tied to one);
 // the shared drawer reads days, so dates are presented as its days.
 const withDayLabel = (item) => ({
   ...item,
   day: item.date ?? "general",
-  day_label: item.date_label ?? "Whole exam period",
+  day_label: item.date_label ?? tr("Whole exam period"),
 });
 
 export const normalizeExamSolutions = (insight) =>

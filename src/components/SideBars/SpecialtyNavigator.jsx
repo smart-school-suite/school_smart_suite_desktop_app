@@ -3,6 +3,7 @@ import { AnimatePresence, motion } from "framer-motion";
 import { useMemo, useState } from "react";
 import { useGetLevelSpecialties } from "../../hooks/specialty/useGetLevelSpecialties";
 import "../../styles/constraintWizard.css";
+import { translateServer } from "../../i18n/serverText";
 
 const collapse = {
   initial: { height: 0, opacity: 0 },
@@ -128,7 +129,7 @@ function SpecialtyNavigator({ specialty, setSpecialty, title, description }) {
             ))
           ) : error ? (
             <p className="ctl-empty ctl-empty--error">
-              {error?.response?.data?.errors?.description ??
+              {translateServer(error?.response?.data?.errors?.description) ??
                 "Could not load specialties."}
             </p>
           ) : filtered.length === 0 ? (

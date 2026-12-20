@@ -13,6 +13,7 @@ import { activationCodePaymentMethodComp } from "../../constants/activationCodeP
 import FormErrorBanner from "../../components/errors/FormErrorBanner";
 import { useFormError } from "../../hooks/form/useFormError";
 import T from "../../i18n/T";
+import { translateServer } from "../../i18n/serverText";
 function PurchaseActivationCode({ handleClose }) {
   const {
     data: activationCodeType,
@@ -127,12 +128,12 @@ function PurchaseActivationCode({ handleClose }) {
         ) : paymentMethodError || activationCodeTypeError ? (
           <NotFoundError
             title={
-              activationCodeTypeError?.response?.data?.errors?.title ||
-              paymentMethodError?.response?.data?.errors?.title
+              translateServer(activationCodeTypeError?.response?.data?.errors?.title) ||
+              translateServer(paymentMethodError?.response?.data?.errors?.title)
             }
             description={
-              activationCodeTypeError?.response?.data?.errors?.description ||
-              paymentMethodError?.response?.data?.errors?.description
+              translateServer(activationCodeTypeError?.response?.data?.errors?.description) ||
+              translateServer(paymentMethodError?.response?.data?.errors?.description)
             }
           ></NotFoundError>
         ) : (

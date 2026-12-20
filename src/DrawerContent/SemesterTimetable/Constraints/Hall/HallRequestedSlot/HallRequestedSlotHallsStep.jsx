@@ -12,6 +12,7 @@ import { setRequestHalls } from "../../../../../Slices/SemesterTimetable/semeste
 import { REQUEST_CONSTRAINTS, requestEntryOf } from "../../../../../utils/semesterTimetable/requestedSlots";
 import { isEmptyListError } from "../../../../../utils/teacher/teacherFilters";
 import T, { tr } from "../../../../../i18n/T";
+import { translateServer } from "../../../../../i18n/serverText";
 
 const config = REQUEST_CONSTRAINTS.hall_requested_time_windows;
 const MASCOT_HEIGHT = "6rem";
@@ -80,8 +81,8 @@ function HallRequestedSlotHallsStep({ nextStep, previousStep }) {
         mascot="error"
         height="100%"
         mascotHeight={MASCOT_HEIGHT}
-        title={query.error?.response?.data?.errors?.title || "Unable to load halls"}
-        description={query.error?.response?.data?.errors?.description || "Something went wrong while loading the halls."}
+        title={translateServer(query.error?.response?.data?.errors?.title) || tr("Unable to load halls")}
+        description={translateServer(query.error?.response?.data?.errors?.description) || tr("Something went wrong while loading the halls.")}
       />
     );
   } else if (halls.length === 0) {

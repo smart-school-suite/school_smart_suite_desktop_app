@@ -7,6 +7,8 @@ import { isRange } from "../../utils/examTimetable/buildRequest";
 import { describeError } from "../../utils/jointCourseTimetable/recommendSlot";
 import { formatDuration } from "../../utils/semesterTimetable/timeUtils";
 import Button from "../../components/Buttons/Button";
+import { translateServer } from "../../i18n/serverText";
+import { tr } from "../../i18n/T";
 const DURATIONS = [60, 90, 120, 150, 180, 240];
 
 const selectedCard = (isSelected) =>
@@ -86,7 +88,7 @@ function ChooseDurationStep({ nextStep, drawerData }) {
           <div className="jcs-alert jcs-alert--danger" role="alert">
             <Icon icon="lucide:circle-x" width={18} height={18} className="jcs-alert__icon" />
             <div className="d-flex flex-column gap-1">
-              <span className="fw-semibold">{generate.error?.response?.data?.errors?.title ?? "Couldn't find free times"}</span>
+              <span className="fw-semibold">{translateServer(generate.error?.response?.data?.errors?.title) ?? tr("Couldn't find free times")}</span>
               <span>{describeError(generate.error, "Something went wrong. Try again.")}</span>
             </div>
           </div>

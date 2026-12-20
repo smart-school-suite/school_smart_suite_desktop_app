@@ -18,6 +18,8 @@ import {
 } from "../../utils/course/courseFilters";
 import { isEmptyListError } from "../../utils/teacher/teacherFilters";
 import Button from "../../components/Buttons/Button";
+import { translateServer } from "../../i18n/serverText";
+import { tr } from "../../i18n/T";
 const MASCOT_HEIGHT = "7rem";
 
 function CourseAction({ course, specialtyId }) {
@@ -96,9 +98,9 @@ function TeacherCourse() {
           mascot="error"
           height="100%"
           mascotHeight={MASCOT_HEIGHT}
-          title={error?.response?.data?.errors?.title || "Unable to load courses"}
+          title={translateServer(error?.response?.data?.errors?.title) || tr("Unable to load courses")}
           description={
-            error?.response?.data?.errors?.description ||
+            translateServer(error?.response?.data?.errors?.description) ||
             "Something went wrong while loading the courses for this specialty."
           }
         />
