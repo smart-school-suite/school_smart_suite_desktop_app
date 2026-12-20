@@ -9,6 +9,7 @@ import {
   CircleCheckBig,
   ExternalLink,
   Lock,
+  Search,
   ShieldCheck,
   Sparkles,
   TriangleAlert,
@@ -36,9 +37,10 @@ import {
   toApplyPayload,
 } from "./resolutionModel";
 
-import { describeConnected, fixesText, friendly, groupOptions, kindOfIssue, wordOption } from "./solutionWording";
+import { describeConnected, fixesText, friendly, groupOptions, kindOfIssue, matchesQuery, wordOption } from "./solutionWording";
 
 import Button from "../../../components/Buttons/Button";
+import SearchInput from "../../../components/FormComponents/InputComponents/SearchInput";
 import T, { tr } from "../../../i18n/T";
 
 const EASE = [0.32, 0.72, 0, 1];
@@ -108,6 +110,7 @@ export function TimetableResolution({ version, query, apply, onOpenVersion, hand
 
   const [selection, setSelection] = useState({});
   const [dayFilter, setDayFilter] = useState("all");
+  const [search, setSearch] = useState("");
   const [view, setView] = useState("review"); // review | confirm | result
   // One problem open at a time.
   const [openId, setOpenId] = useState(null);
@@ -181,7 +184,14 @@ export function TimetableResolution({ version, query, apply, onOpenVersion, hand
     );
   }
 
-  const visibleDays = days.filter((day) => dayFilter === "all" || day.day === dayFilter);
+  // Search narrows each day's problems; the day tabs keep every day (with its
+  // match count) so the selected day never changes under the user.
+  const matchedDays = search.trim()
+    ? days.map((day) => ({ ...day, problems: (day.problems ?? []).filter((problem) => matchesQuery(problem, search)) }))
+    : days;
+  const visibleDays = matchedDays.filter(
+    (day) => (dayFilter === "all" || day.day === dayFilter) && day.problems?.length,
+  );
 
   return (
     <AnimatePresence mode="wait" initial={false}>
@@ -193,13 +203,29 @@ export function TimetableResolution({ version, query, apply, onOpenVersion, hand
             {problems.length > 0 && (
               <>
                 <Toolbar
-                  days={days}
+                  days={matchedDays}
                   dayFilter={dayFilter}
                   onDayFilter={setDayFilter}
                   canRecommend={selectedCount < solvableCount}
                   onRecommend={selectRecommended}
+                  query={search}
+                  onQuery={setSearch}
+                  issueCount={problems.reduce((sum, problem) => sum + (problem.issues?.length ?? 0), 0)}
                 />
                 <div className="d-flex flex-column gap-3 px-2 pt-1 pb-3">
+                  {visibleDays.length === 0 && (
+                    <div className="d-flex flex-column align-items-start gap-1 py-3">
+                      <span className="fw-medium">{tr("No problems match “{{query}}”", { query: search.trim() })}</span>
+                      <span className="font-size-xs text-iron-500">
+                        {dayFilter !== "all" && matchedDays.some((day) => day.problems?.length)
+                          ? tr("Other days have matches. Choose All to see them.")
+                          : tr("Try a teacher, course, hall or problem name.")}
+                      </span>
+                      <Button variant="link" size="sm" className="px-0 font-size-xs" onClick={() => setSearch("")}>
+                        <T>Clear search</T>
+                      </Button>
+                    </div>
+                  )}
                   {visibleDays.map((day) => (
                     <section key={day.day} aria-label={day.day_label}>
                       {dayFilter === "all" && (
@@ -319,35 +345,35 @@ function SummaryHeader({ insight, version, isFetching, problems = [] }) {
   const status = overallStatus(insight);
   const blocking = summary.blocking_count ?? 0;
   const warnings = summary.warning_count ?? 0;
-  // The counts are issues (one per request the scheduler could not honour);
-  // the list below groups connected issues into one problem. Say so when the
-  // two differ, so "4 warnings" next to "2" in the day tabs needs no guessing.
-  const listedIssues = problems.reduce((sum, problem) => sum + (problem.issues?.length ?? 0), 0);
-  const grouped = problems.length > 0 && problems.length < listedIssues;
+  // Warnings count issues (one per request not honoured); problems group
+  // connected issues, which is what the day tabs count.
+  const message =
+    status.label === "Usable"
+      ? tr("Your timetable is usable, but some scheduling requests were not honoured.")
+      : summary.message;
 
   return (
-    <header className="d-flex flex-column px-2 pt-2 pb-1">
+    <header className="d-flex flex-column px-2 pt-2" style={{ lineHeight: 1.35 }}>
       <span className="font-size-xs text-iron-500 d-flex align-items-center gap-2">
         {insight?.version?.label ?? version?.label ?? "Timetable version"}
         {isFetching && <span className="spinner-border text-iron-400" style={spinner("0.6rem")} aria-label={tr("Refreshing")} />}
       </span>
-      <div className="d-flex align-items-baseline flex-wrap column-gap-2 mt-1">
+      <div className="d-flex align-items-baseline flex-wrap column-gap-2">
         <span className={`fw-semibold ${TONE_TEXT[status.tone]}`} style={{ fontSize: "1rem" }}>
           {status.label}
         </span>
         {(blocking > 0 || warnings > 0) && (
-          <span className="font-size-xs text-iron-500 tabular-nums">
-            {blocking} blocking · {warnings} {warnings === 1 ? "warning" : "warnings"}
-            {grouped && ` in ${problems.length} ${problems.length === 1 ? "problem" : "problems"}`}
-          </span>
+          <Meta
+            className="tabular-nums"
+            items={[
+              `${blocking} blocking`,
+              `${warnings} ${warnings === 1 ? "warning" : "warnings"}`,
+              problems.length > 0 && `${problems.length} ${problems.length === 1 ? "problem" : "problems"}`,
+            ]}
+          />
         )}
       </div>
-      {summary.message && (
-        <p className="m-0 mt-1 font-size-xs text-iron-600" style={{ maxWidth: "36rem" }}>
-          {summary.message}
-          {grouped && " Connected requests are grouped into one problem."}
-        </p>
-      )}
+      {message && <p className="m-0 font-size-xs text-iron-600" style={{ maxWidth: "36rem" }}>{message}</p>}
     </header>
   );
 }
@@ -393,53 +419,155 @@ export function SetupProblems({ problems, onNavigate }) {
 /* Toolbar: day filter + recommended                                   */
 /* ------------------------------------------------------------------ */
 
-function Toolbar({ days, dayFilter, onDayFilter, canRecommend, onRecommend }) {
+// From this many issues the search field is shown open; below it the icon
+// keeps the toolbar quiet. Presentation only: search works either way.
+const SEARCH_OPEN_FROM = 8;
+
+/**
+ * Sticky navigation for the issue list: day tabs, search and Select
+ * recommended. It sticks to the top of the drawer's scroll area (directly
+ * under the drawer header, which sits outside it) while the summary scrolls
+ * away. A hairline appears only once it is stuck, so nothing shifts.
+ */
+function Toolbar({ days, dayFilter, onDayFilter, canRecommend, onRecommend, query, onQuery, issueCount }) {
+  const ref = useRef(null);
+  const sentinel = useRef(null);
+  const searchButton = useRef(null);
+  const [stuck, setStuck] = useState(false);
+  const [searchOpen, setSearchOpen] = useState(false);
+  const prominent = issueCount >= SEARCH_OPEN_FROM;
+  const showSearch = prominent || searchOpen || Boolean(query);
+  const searchId = "tr-problem-search";
+
   const total = days.reduce((sum, d) => sum + (d.problems?.length ?? 0), 0);
   const tabs = [{ day: "all", day_label: "All", count: total }, ...days.map((d) => ({ ...d, count: d.problems?.length ?? 0 }))];
 
+  // Stuck once the sentinel above the toolbar has scrolled out of the drawer.
+  useEffect(() => {
+    const scroller = ref.current?.parentElement;
+    if (!scroller || !sentinel.current) return undefined;
+    const observer = new IntersectionObserver(([entry]) => setStuck(!entry.isIntersecting), { root: scroller });
+    observer.observe(sentinel.current);
+    return () => observer.disconnect();
+  }, []);
+
+  // Keep focused and scrolled-to rows clear of the toolbar, whatever its height.
+  useEffect(() => {
+    const scroller = ref.current?.parentElement;
+    if (!scroller || !ref.current) return undefined;
+    const resize = new ResizeObserver(() => {
+      scroller.style.scrollPaddingTop = `${ref.current.offsetHeight + 8}px`;
+    });
+    resize.observe(ref.current);
+    return () => {
+      resize.disconnect();
+      scroller.style.scrollPaddingTop = "";
+    };
+  }, []);
+
+  const closeSearch = () => {
+    onQuery("");
+    setSearchOpen(false);
+    requestAnimationFrame(() => searchButton.current?.focus());
+  };
+
   return (
-    <div className="sticky-top bg-white d-flex flex-wrap align-items-center justify-content-between gap-2 px-2 pt-2 pb-2">
-      <div className="d-flex gap-1 bg-iron-100 rounded-3 p-1 over-flow-x-auto" role="tablist" aria-label={tr("Filter problems by day")}>
-        {tabs.map((tab) => {
-          const active = dayFilter === tab.day;
-          return (
-            <button
-              key={tab.day}
-              type="button"
-              role="tab"
-              aria-selected={active}
-              onClick={() => onDayFilter(tab.day)}
-              title={`${tab.count} ${tab.count === 1 ? "problem" : "problems"}`}
-              className={`position-relative border-none bg-none rounded-2 font-size-sm text-nowrap ${active ? "fw-medium" : "text-iron-500"}`}
-              style={{ height: "2rem", paddingInline: "0.75rem" }}
-            >
-              {active && (
-                <motion.span
-                  layoutId="tr-day-pill"
-                  className="position-absolute top-0 start-0 w-100 h-100 bg-white rounded-2 shadow-sm"
-                  transition={{ duration: 0.22, ease: EASE }}
-                />
-              )}
-              <span className="position-relative">
-                {tab.day_label}{" "}
-                <span className={`font-size-xs tabular-nums ${active ? "text-iron-500" : "text-iron-400"}`}>{tab.count}</span>
-              </span>
-            </button>
-          );
-        })}
-      </div>
-      <Button
-        variant="link"
-        size="sm"
-        icon={Sparkles}
-        className="flex-shrink-0 font-size-xs"
-        disabled={!canRecommend}
-        onClick={onRecommend}
-        title={tr("Select the recommended solution for every problem that has none. Nothing is applied until you review and confirm.")}
+    <>
+      <div ref={sentinel} aria-hidden="true" style={{ height: 1, marginBottom: -1 }} />
+      <div
+        ref={ref}
+        className="sticky-top bg-white d-flex flex-wrap align-items-center column-gap-3 row-gap-2 px-2 py-2"
+        // Always 1px so sticking never shifts content; coloured only once stuck.
+        style={{ borderBottom: `1px solid ${stuck ? "var(--bs-border-color)" : "transparent"}` }}
       >
-        <T>Select recommended</T>
-      </Button>
-    </div>
+        <div className="d-flex gap-1 bg-iron-100 rounded-3 p-1 over-flow-x-auto" role="tablist" aria-label={tr("Filter problems by day")} style={{ maxWidth: "100%" }}>
+          {tabs.map((tab) => {
+            const active = dayFilter === tab.day;
+            return (
+              <button
+                key={tab.day}
+                type="button"
+                role="tab"
+                aria-selected={active}
+                onClick={() => onDayFilter(tab.day)}
+                title={`${tab.count} ${tab.count === 1 ? "problem" : "problems"}`}
+                className={`position-relative border-none bg-none rounded-2 font-size-sm text-nowrap ${active ? "fw-medium" : "text-iron-500"}`}
+                style={{ height: "2rem", paddingInline: "0.75rem" }}
+              >
+                {active && (
+                  <motion.span
+                    layoutId="tr-day-pill"
+                    className="position-absolute top-0 start-0 w-100 h-100 bg-white rounded-2 shadow-sm"
+                    transition={{ duration: 0.22, ease: EASE }}
+                  />
+                )}
+                <span className="position-relative">
+                  {tab.day_label}{" "}
+                  <span className={`font-size-xs tabular-nums ${active ? "text-iron-500" : "text-iron-400"}`}>{tab.count}</span>
+                </span>
+              </button>
+            );
+          })}
+        </div>
+
+        <div
+          className="d-flex align-items-center gap-2 justify-content-end"
+          // With search open, a fixed basis (not the field's max width) decides
+          // whether it shares the row with the tabs or wraps below them.
+          style={{ flex: showSearch ? "1 1 22rem" : "1 1 auto", minWidth: 0 }}
+        >
+          {showSearch ? (
+            <div
+              // A modest basis decides whether it fits beside the tabs; it then
+              // grows into the free space.
+              style={{ flex: "1 1 12rem", minWidth: "10rem", maxWidth: "20rem" }}
+              onKeyDown={(event) => {
+                // Escape on an empty field folds it back into the icon.
+                if (event.key === "Escape" && !query && !prominent) {
+                  event.stopPropagation();
+                  closeSearch();
+                }
+              }}
+            >
+              <SearchInput
+                id={searchId}
+                size="sm"
+                value={query}
+                onChange={onQuery}
+                placeholder={tr("Search teachers, courses or problems…")}
+                enableShortcut={false}
+                autoFocus={searchOpen && !query}
+              />
+            </div>
+          ) : (
+            <button
+              ref={searchButton}
+              type="button"
+              className="d-inline-flex align-items-center justify-content-center border-none bg-none rounded-2 text-iron-500 hover-bg-iron-50"
+              style={{ width: "2rem", height: "2rem" }}
+              onClick={() => setSearchOpen(true)}
+              aria-label={tr("Search problems")}
+              aria-controls={searchId}
+              aria-expanded={false}
+              title={tr("Search problems")}
+            >
+              <Search size={16} aria-hidden="true" />
+            </button>
+          )}
+          <Button
+            variant="link"
+            size="sm"
+            icon={Sparkles}
+            className="flex-shrink-0 font-size-xs"
+            disabled={!canRecommend}
+            onClick={onRecommend}
+            title={tr("Select the recommended solution for every problem that has none. Nothing is applied until you review and confirm.")}
+          >
+            <T>Select recommended</T>
+          </Button>
+        </div>
+      </div>
+    </>
   );
 }
 

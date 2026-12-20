@@ -241,3 +241,42 @@ export const groupOptions = (options = []) => {
   const grouped = groups.some((group) => group.entries.length > 1);
   return grouped ? { grouped, groups } : { grouped, groups: [{ decision: null, entries: worded }] };
 };
+
+/* ------------------------------------------------------------------ */
+/* Search                                                              */
+/* ------------------------------------------------------------------ */
+
+// Everything a problem says about itself: its titles and description, the
+// kinds of request involved, each issue's reasons, time and the teachers,
+// courses and halls it affects. Solutions are left out on purpose, so a
+// search for a teacher finds their problems, not every swap proposing them.
+const problemText = (problem) => {
+  const issues = problem?.issues ?? [];
+  const conflict = issues.length > 1 ? describeConnected(problem) : null;
+  return [
+    problem?.title,
+    problem?.description,
+    problem?.day_label,
+    conflict?.heading,
+    conflict?.subject,
+    ...issues.flatMap((issue) => [
+      issue.title,
+      friendly(issue.title),
+      kindOfIssue(issue)?.label,
+      issue.time,
+      ...(issue.reasons ?? []),
+      ...(issue.affected ?? []).flatMap((item) => [item.name, item.code]),
+    ]),
+  ]
+    .filter(Boolean)
+    .join(" ")
+    .toLowerCase();
+};
+
+/** Whether a problem matches every word of the query ("ndi tuesday"). */
+export const matchesQuery = (problem, query) => {
+  const words = (query ?? "").toLowerCase().split(/\s+/).filter(Boolean);
+  if (!words.length) return true;
+  const text = problemText(problem);
+  return words.every((word) => text.includes(word));
+};
