@@ -5519,6 +5519,18 @@ textarea::-webkit-scrollbar-thumb:hover {
 [data-bs-theme="dark"] .hover-bg-iron-50:hover {
   background-color: var(--surface-hover);
 }
+[data-bs-theme="dark"] .teacher-qualification-chip {
+  background: var(--surface-hover);
+  color: var(--text-secondary);
+}
+[data-bs-theme="dark"] .hover-bg-iron-100:hover {
+  background-color: var(--surface-hover);
+}
+/* Light iron borders used without .border (e.g. border-1 border-solid). */
+[data-bs-theme="dark"] .border-iron-100,
+[data-bs-theme="dark"] .border-iron-200 {
+  border-color: var(--line);
+}
 /* Unchecked radios and checkboxes: an outline, not a filled dot that reads as checked. */
 [data-bs-theme="dark"] .form-check-input:not(:checked) {
   background-color: transparent;

@@ -42,8 +42,7 @@ function SelectHall({ handleClose, rowData, onConfirm }) {
   return (
     <div className="w-100 font-size-sm">
       <div
-        className="border-bottom rounded-top-4 p-2 d-flex flex-row align-items-center justify-content-between"
-        style={{ background: "#f9f9f9" }}
+        className="border-bottom rounded-top-4 p-2 d-flex flex-row align-items-center justify-content-between bg-iron-50"
       >
         <span className="fw-semibold"><T>Select a hall</T></span>
         <button

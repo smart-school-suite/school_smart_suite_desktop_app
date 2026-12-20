@@ -633,3 +633,40 @@
 .jcs-overview__slots li:last-child {
   border-bottom: 0;
 }
+
+/* Dark theme ----------------------------------------------------------------- */
+/* Inside the drawers the wizard's dark .cw tokens already apply; these cover
+   the hard-coded danger colours and the workspace overview, which sets its
+   own tokens outside .cw. */
+
+[data-bs-theme="dark"] .jcs-overview {
+  --cw-ink: var(--text-primary);
+  --cw-ink-3: var(--text-muted);
+  --cw-line: var(--line);
+  --cw-subtle: var(--surface-raised);
+  --cw-warn-ink: #fbbf24;
+  --cw-warn-weak: rgba(245, 158, 11, 0.12);
+  --cw-danger: var(--red-300);
+  background: var(--surface-card);
+}
+[data-bs-theme="dark"] .jcs-alert--danger,
+[data-bs-theme="dark"] .jcs-rec--danger,
+[data-bs-theme="dark"] .jcs-preview__block.is-conflict {
+  background: rgba(240, 68, 56, 0.14);
+  color: var(--red-300);
+}
+[data-bs-theme="dark"] .jcs-preview__block.is-conflict {
+  box-shadow: inset 0 0 0 1px rgba(240, 68, 56, 0.45);
+}
+[data-bs-theme="dark"] .jcs-message--danger,
+[data-bs-theme="dark"] .jcs-summary__hall.is-missing,
+[data-bs-theme="dark"] .jcs-field-hint--danger {
+  color: var(--red-300);
+}
+[data-bs-theme="dark"] .jcs-slot.is-conflict,
+[data-bs-theme="dark"] .jcs-slot.is-invalid {
+  border-color: rgba(240, 68, 56, 0.45);
+}
+[data-bs-theme="dark"] .jcs-slot:focus-within {
+  box-shadow: none;
+}
