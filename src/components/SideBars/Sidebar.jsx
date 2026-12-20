@@ -19,6 +19,7 @@ import {
   Settings,
 } from "lucide-react";
 import { useCallback, useEffect, useState } from "react";
+import { useTranslation } from "react-i18next";
 import { useSelector } from "react-redux";
 import { NavLink, useLocation, useNavigate } from "react-router-dom";
 import useScreenSize from "../../hooks/ui/useScreenSize";
@@ -99,7 +100,8 @@ function Sidebar() {
 export default Sidebar;
 
 function SidebarEdgeToggle({ collapsed, onToggle, darkMode }) {
-  const label = collapsed ? "Expand sidebar" : "Collapse sidebar";
+  const { t } = useTranslation();
+  const label = t(collapsed ? "expandSidebar" : "collapseSidebar");
   const Icon = collapsed ? ChevronRight : ChevronLeft;
   return (
     <button
@@ -140,6 +142,7 @@ function SidebarHead({ rail }) {
 }
 
 function SideBarLg({ darkMode, onCollapse }) {
+  const { t } = useTranslation();
   const { pathname } = useLocation();
   const navigate = useNavigate();
   const tone = sidebarTone(darkMode);
@@ -188,7 +191,7 @@ function SideBarLg({ darkMode, onCollapse }) {
                     {...ICON_PROPS}
                     className={`app-sidebar__icon ${isActive ? tone.iconActive : tone.icon}`}
                   />
-                  <span className="flex-grow-1 text-truncate">{group.title}</span>
+                  <span className="flex-grow-1 text-truncate">{t(group.title, { ns: "nav" })}</span>
                   {hasMenu && (
                     <ChevronDown
                       size={14}
@@ -219,7 +222,7 @@ function SideBarLg({ darkMode, onCollapse }) {
                               }`
                             }
                           >
-                            {item.title}
+                            {t(item.title, { ns: "nav" })}
                           </NavLink>
                         </li>
                       ))}
@@ -242,14 +245,14 @@ function SideBarLg({ darkMode, onCollapse }) {
             {...ICON_PROPS}
             className={`app-sidebar__icon ${settingsActive ? tone.iconActive : tone.icon}`}
           />
-          <span className="flex-grow-1 text-truncate">Settings</span>
+          <span className="flex-grow-1 text-truncate">{t("settings")}</span>
         </button>
         <ModalButton
           action={{ modalContent: Logout }}
           classname={`${ROW_CLASS} ${tone.danger}`}
         >
           <LogOut {...ICON_PROPS} className={`app-sidebar__icon ${tone.icon}`} />
-          <span className="flex-grow-1 text-truncate">Log out</span>
+          <span className="flex-grow-1 text-truncate">{t("logOut")}</span>
         </ModalButton>
       </div>
     </SidebarShell>
@@ -257,6 +260,7 @@ function SideBarLg({ darkMode, onCollapse }) {
 }
 
 function SideBarSm({ darkMode, onExpand }) {
+  const { t } = useTranslation();
   const navigate = useNavigate();
   const { pathname } = useLocation();
   const tone = sidebarTone(darkMode);
@@ -282,8 +286,8 @@ function SideBarSm({ darkMode, onExpand }) {
           type="button"
           className={`${RAIL_ITEM_CLASS} ${settingsActive ? tone.selected : tone.railIdle}`}
           onClick={() => navigate("/settings/general-settings")}
-          aria-label="Settings"
-          title="Settings"
+          aria-label={t("settings")}
+          title={t("settings")}
         >
           <Settings {...ICON_PROPS} />
         </button>
@@ -299,6 +303,7 @@ function SideBarSm({ darkMode, onExpand }) {
 }
 
 function SideBarSmTab({ items, darkMode }) {
+  const { t } = useTranslation("nav");
   const navigate = useNavigate();
   const { pathname } = useLocation();
   const [isOpen, setIsOpen] = useState(false);
@@ -342,8 +347,8 @@ function SideBarSmTab({ items, darkMode }) {
         ref={refs.setReference}
         {...getReferenceProps()}
         className={`${RAIL_ITEM_CLASS} ${highlighted ? tone.selected : tone.railIdle}`}
-        aria-label={items.title}
-        title={items.title}
+        aria-label={t(items.title)}
+        title={t(items.title)}
         onClick={handleTriggerClick}
       >
         <MainIcon size={16} strokeWidth={isActive ? 2 : 1.6} />
@@ -368,7 +373,7 @@ function SideBarSmTab({ items, darkMode }) {
                 <span
                   className={`d-block px-2 pt-1 pb-1-5 font-size-xs fw-semibold text-uppercase tracking-wider ${tone.muted}`}
                 >
-                  {items.title}
+                  {t(items.title)}
                 </span>
                 {items.menuItems.map((item) => {
                   const SubMenuIcon = item.icon;
@@ -392,7 +397,7 @@ function SideBarSmTab({ items, darkMode }) {
                           className={`app-sidebar__icon ${itemActive ? "" : tone.icon}`}
                         />
                       )}
-                      <span>{item.title}</span>
+                      <span>{t(item.title)}</span>
                     </button>
                   );
                 })}
