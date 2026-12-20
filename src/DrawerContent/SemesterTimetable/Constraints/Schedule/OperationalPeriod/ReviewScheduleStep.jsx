@@ -11,6 +11,7 @@ import {
 } from "../../../../../utils/semesterTimetable/timeUtils";
 
 import Button from "../../../../../components/Buttons/Button";
+import T, { tr } from "../../../../../i18n/T";
 function ReviewScheduleStep({ handleClose, nextStep, previousStep, goToStep }) {
   const dispatch = useDispatch();
   const operationalPeriod = useSelector(
@@ -33,19 +34,19 @@ function ReviewScheduleStep({ handleClose, nextStep, previousStep, goToStep }) {
 
   return (
     <WizardStep
-      title="Review your weekly schedule"
-      description="Check the days and hours below before continuing."
+      title={tr("Review your weekly schedule")}
+      description={tr("Check the days and hours below before continuing.")}
       footer={<WizardFooter onBack={previousStep} />}
     >
       <Section
-        label="Operating days"
+        label={tr("Operating days")}
         action={
           <Button
             variant="link"
             icon="lucide:pencil"
             onClick={() => goToStep("DEFAULT_OPERATIONAL_PERIOD")}
           >
-            Edit hours
+            <T>Edit hours</T>
           </Button>
         }
       >
@@ -69,8 +70,8 @@ function ReviewScheduleStep({ handleClose, nextStep, previousStep, goToStep }) {
                         }),
                       )
                     }
-                    aria-label="Remove day"
-                    title="Remove day"
+                    aria-label={tr("Remove day")}
+                    title={tr("Remove day")}
                   />
                 }
               >
@@ -80,13 +81,13 @@ function ReviewScheduleStep({ handleClose, nextStep, previousStep, goToStep }) {
           </DayList>
         ) : (
           <EmptyState
-            title="No operating days"
+            title={tr("No operating days")}
             text="Go back and select the days your institution holds classes."
           />
         )}
       </Section>
 
-      <Section label="Weekly totals">
+      <Section label={tr("Weekly totals")}>
         <Stats
           items={[
             { label: "Operating days", value: opDays.length },
@@ -99,17 +100,17 @@ function ReviewScheduleStep({ handleClose, nextStep, previousStep, goToStep }) {
         />
       </Section>
 
-      <Section label="Do all operating days follow the same hours?">
+      <Section label={tr("Do all operating days follow the same hours?")}>
         <div className="cw-choices">
           <ChoiceCard
             icon="lucide:calendar-check"
-            title="Yes, use the same hours every day"
+            title={tr("Yes, use the same hours every day")}
             text={`Every operating day runs ${formatTime(start)} – ${formatTime(end)}. Finish setup.`}
             onClick={finish}
           />
           <ChoiceCard
             icon="lucide:calendar-cog"
-            title="No, some days are different"
+            title={tr("No, some days are different")}
             text="Pick the days that open or close at other times."
             onClick={nextStep}
           />

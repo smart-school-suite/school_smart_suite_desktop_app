@@ -16,6 +16,7 @@ import {
     optionalValidateObject,
 } from "../../utils/functions";
 import Button from "../../components/Buttons/Button";
+import T from "../../i18n/T";
 function UpdateSchoolAdmin({ handleClose, drawerData }) {
   const { id: schoolAdminId } = drawerData;
   const {
@@ -109,7 +110,7 @@ function UpdateSchoolAdmin({ handleClose, drawerData }) {
             <div className="d-flex flex-column gap-3">
               <div>
                 <label htmlFor="firstname" className="font-size-sm">
-                  First Name
+                  <T>First Name</T>
                 </label>
                 <TextInput
                   onChange={(value) => {
@@ -132,7 +133,7 @@ function UpdateSchoolAdmin({ handleClose, drawerData }) {
               </div>
               <div>
                 <label htmlFor="lastname" className="font-size-sm">
-                  Last Name
+                  <T>Last Name</T>
                 </label>
                 <TextInput
                   onChange={(value) => {
@@ -155,7 +156,7 @@ function UpdateSchoolAdmin({ handleClose, drawerData }) {
               </div>
               <div>
                 <label htmlFor="fullnames" className="font-size-sm">
-                  Full Names
+                  <T>Full Names</T>
                 </label>
                 <TextInput
                   onChange={(value) => {
@@ -178,7 +179,7 @@ function UpdateSchoolAdmin({ handleClose, drawerData }) {
               </div>
               <div>
                 <label htmlFor="email" className="font-size-sm">
-                  Email
+                  <T>Email</T>
                 </label>
                 <TextInput
                   onChange={(value) => {
@@ -203,7 +204,7 @@ function UpdateSchoolAdmin({ handleClose, drawerData }) {
           <HorizontalDashedLine dashed={false} color="#ccc" thickness={0.5} />
           <div className="d-flex flex-row align-items-center justify-content-between p-2">
             <Button variant="ghost" onClick={() => handleClose()}>
-              Close
+              <T>Close</T>
             </Button>
             <Button
               onClick={() => {
@@ -211,7 +212,7 @@ function UpdateSchoolAdmin({ handleClose, drawerData }) {
               }}
               loading={isPending}
             >
-              Update School Admin
+              <T>Update School Admin</T>
             </Button>
           </div>
         </div>

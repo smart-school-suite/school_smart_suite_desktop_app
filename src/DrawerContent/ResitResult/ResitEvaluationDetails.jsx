@@ -8,6 +8,7 @@ import RectangleSkeleton from "../../components/SkeletonPageLoader/RectangularSk
 import { useDebounce } from "../../hooks/common/useDebounce";
 import { useGetResitResultProgress } from "../../hooks/resitResult/useGetResitResultProgress";
 import Button from "../../components/Buttons/Button";
+import T, { tr } from "../../i18n/T";
 const TABS = [
   { key: "not_evaluated_students", label: "Not evaluated" },
   { key: "evaluated_students", label: "Evaluated" },
@@ -89,7 +90,7 @@ function ResitEvaluationDetails({ drawerData, handleClose }) {
           <div className="d-flex flex-column pt-2">
             {students.length >= SEARCH_FROM && (
               <div className="py-2">
-                <SearchInput placeholder="Search by name or username" value={search} onChange={(value) => setSearch(value ?? "")} enableShortcut={false} />
+                <SearchInput placeholder={tr("Search by name or username")} value={search} onChange={(value) => setSearch(value ?? "")} enableShortcut={false} />
               </div>
             )}
             {students.length === 0 ? (
@@ -97,17 +98,17 @@ function ResitEvaluationDetails({ drawerData, handleClose }) {
                 mascot="empty"
                 height="14rem"
                 mascotHeight="6rem"
-                title={tab === "not_evaluated_students" ? "Everyone is evaluated" : "No one evaluated yet"}
-                description={tab === "not_evaluated_students" ? "Every candidate has a recorded resit score." : "No resit scores have been recorded for this exam yet."}
+                title={tab === "not_evaluated_students" ? tr("Everyone is evaluated") : tr("No one evaluated yet")}
+                description={tab === "not_evaluated_students" ? tr("Every candidate has a recorded resit score.") : tr("No resit scores have been recorded for this exam yet.")}
               />
             ) : visible.length === 0 ? (
               <EmptyState
                 mascot="notFound"
                 height="12rem"
                 mascotHeight="5rem"
-                title="No matching candidates"
-                description="No candidate's name or username matches your search."
-                actions={<Button variant="secondary" onClick={() => setSearch("")}>Clear search</Button>}
+                title={tr("No matching candidates")}
+                description={tr("No candidate's name or username matches your search.")}
+                actions={<Button variant="secondary" onClick={() => setSearch("")}><T>Clear search</T></Button>}
               />
             ) : (
               visible.map((student) => (
@@ -133,7 +134,7 @@ function ResitEvaluationDetails({ drawerData, handleClose }) {
           <HorizontalDashedLine dashed={false} color="#ccc" thickness={0.5} />
           <div className="d-flex flex-row align-items-center p-2">
             <Button variant="ghost" onClick={() => handleClose?.()}>
-              Close
+              <T>Close</T>
             </Button>
           </div>
         </div>

@@ -23,6 +23,7 @@ import HorizontalDashedLine from "../../components/DashedLine/HorizonetalDashedL
 import FormErrorBanner from "../../components/errors/FormErrorBanner";
 import { useFormError } from "../../hooks/form/useFormError";
 import Button from "../../components/Buttons/Button";
+import T, { tr } from "../../i18n/T";
 function UpdateStudent({ drawerData, handleClose }) {
   const { id: studentId } = drawerData;
   const {
@@ -164,7 +165,7 @@ function UpdateStudent({ drawerData, handleClose }) {
               <div className="d-flex flex-row align-items-center gap-2">
                 <div className="w-50">
                   <label htmlFor="firstName" className="font-size-sm fw-medium">
-                    First Name
+                    <T>First Name</T>
                   </label>
                   <TextInput
                     onChange={(value) =>
@@ -187,7 +188,7 @@ function UpdateStudent({ drawerData, handleClose }) {
                 </div>
                 <div className="w-50">
                   <label htmlFor="lastName" className="font-size-sm fw-medium">
-                    Last Name
+                    <T>Last Name</T>
                   </label>
                   <TextInput
                     onChange={(value) =>
@@ -211,7 +212,7 @@ function UpdateStudent({ drawerData, handleClose }) {
               </div>
               <div>
                 <label htmlFor="firstName" className="font-size-sm fw-medium">
-                  Full Names
+                  <T>Full Names</T>
                 </label>
                 <TextInput
                   onChange={(value) =>
@@ -234,7 +235,7 @@ function UpdateStudent({ drawerData, handleClose }) {
               </div>
               <div>
                 <label htmlFor="email" className="font-size-sm fw-medium">
-                  Email
+                  <T>Email</T>
                 </label>
                 <TextInput
                   onChange={(value) =>
@@ -252,7 +253,7 @@ function UpdateStudent({ drawerData, handleClose }) {
               </div>
               <div>
                 <label htmlFor="matricule" className="font-size-sm fw-medium">
-                  Matricule <span className="text-iron-400 fw-normal">(optional)</span>
+                  <T>Matricule</T> <span className="text-iron-400 fw-normal">(optional)</span>
                 </label>
                 <TextInput
                   onChange={(value) =>
@@ -266,7 +267,7 @@ function UpdateStudent({ drawerData, handleClose }) {
               <div className="d-flex flex-row align-items-center gap-2 w-100">
                 <div className="w-50">
                   <label htmlFor="gender" className="font-size-sm fw-medium">
-                    Gender
+                    <T>Gender</T>
                   </label>
                   <CustomDropdown
                     data={gender?.data || []}
@@ -282,7 +283,7 @@ function UpdateStudent({ drawerData, handleClose }) {
                     isLoading={isGenderLoading}
                     errorMessage="Gender Required"
                     error={errors.gender}
-                    placeholder="Select Gender"
+                    placeholder={tr("Select Gender")}
                     value={formData.gender}
                     optional={true}
                   />
@@ -292,7 +293,7 @@ function UpdateStudent({ drawerData, handleClose }) {
                     htmlFor="studentSource"
                     className="font-size-sm fw-medium"
                   >
-                    Student Source <span className="text-iron-400 fw-normal">(optional)</span>
+                    <T>Student Source</T> <span className="text-iron-400 fw-normal">(optional)</span>
                   </label>
                   <CustomDropdown
                     data={studentSource?.data || []}
@@ -308,7 +309,7 @@ function UpdateStudent({ drawerData, handleClose }) {
                     isLoading={isStudentSourceLoading}
                     errorMessage="Student Source Required"
                     error={errors.student_source}
-                    placeholder="Select Student Source"
+                    placeholder={tr("Select Student Source")}
                     optional={true}
                     value={formData.student_source}
                   />
@@ -320,7 +321,7 @@ function UpdateStudent({ drawerData, handleClose }) {
                     htmlFor="studentBatch"
                     className="font-size-sm fw-medium"
                   >
-                    Student Batch
+                    <T>Student Batch</T>
                   </label>
                   <CustomDropdown
                     data={studentBatch?.data || []}
@@ -331,7 +332,7 @@ function UpdateStudent({ drawerData, handleClose }) {
                     onSelect={(value) =>
                       handleStateChange("student_batch_id", value, setFormData)
                     }
-                    placeholder="Select Student Batch"
+                    placeholder={tr("Select Student Batch")}
                     error={errors.student_batch_id}
                     onError={(value) =>
                       handleStateChange("student_batch_id", value, setErrors)
@@ -343,7 +344,7 @@ function UpdateStudent({ drawerData, handleClose }) {
                 </div>
                 <div className="w-50">
                   <label htmlFor="specialty" className="font-size-sm fw-medium">
-                    Specialty
+                    <T>Specialty</T>
                   </label>
                   <CustomDropdown
                     data={specialties?.data || []}
@@ -359,7 +360,7 @@ function UpdateStudent({ drawerData, handleClose }) {
                     }
                     error={errors.specialty_id}
                     errorMessage="Specialty Required"
-                    placeholder="Select Specialty"
+                    placeholder={tr("Select Specialty")}
                     optional={true}
                     value={formData.specialty_id}
                   />
@@ -368,7 +369,7 @@ function UpdateStudent({ drawerData, handleClose }) {
               <div className="d-flex flex-row align-items-center gap-2 w-100">
                 <div className="my-1 w-50">
                   <label htmlFor="guardian" className="font-size-sm fw-medium">
-                    Select Guardian
+                    <T>Select Guardian</T>
                   </label>
                   <CustomDropdown
                     data={parents?.data || []}
@@ -383,14 +384,14 @@ function UpdateStudent({ drawerData, handleClose }) {
                     onError={(value) =>
                       handleStateChange("guardian_id", value, setErrors)
                     }
-                    placeholder="Select Guardian"
+                    placeholder={tr("Select Guardian")}
                     value={formData.guardian_id}
                     optional={true}
                   />
                 </div>
                 <div className="my-1 w-50">
                   <label htmlFor="guardian" className="font-size-sm fw-medium">
-                    Select Relationship
+                    <T>Select Relationship</T>
                   </label>
                   <CustomDropdown
                     data={relationships?.data || []}
@@ -405,7 +406,7 @@ function UpdateStudent({ drawerData, handleClose }) {
                     onError={(value) =>
                       handleStateChange("relationship", value, setErrors)
                     }
-                    placeholder="Select Relationship"
+                    placeholder={tr("Select Relationship")}
                     value={formData.relationship}
                     optional={true}
                   />
@@ -422,9 +423,9 @@ function UpdateStudent({ drawerData, handleClose }) {
               />
               <div className="d-flex flex-row align-items-center justify-content-between p-2">
                 <Button variant="ghost" onClick={() => handleClose()}>
-                  Cancel
+                  <T>Cancel</T>
                 </Button>
-                <Button onClick={() => handleUpdateStudent()} loading={isPending}>Update Student</Button>
+                <Button onClick={() => handleUpdateStudent()} loading={isPending}><T>Update Student</T></Button>
               </div>
             </div>
           </div>

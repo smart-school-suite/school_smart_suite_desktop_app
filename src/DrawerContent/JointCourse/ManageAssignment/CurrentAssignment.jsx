@@ -2,6 +2,7 @@ import { Icon } from "@iconify/react";
 import "../../../styles/jointCourseAssignment.css";
 import TeacherAvatar from "./TeacherAvatar";
 import Button from "../../../components/Buttons/Button";
+import T from "../../../i18n/T";
 function CurrentAssignment({ teacher, onChange, onAssign, justUpdatedId }) {
   if (!teacher) {
     return (
@@ -18,19 +19,19 @@ function CurrentAssignment({ teacher, onChange, onAssign, justUpdatedId }) {
 
         <div className="d-flex flex-column gap-1">
           <span className="fw-semibold text-iron-800 font-size-sm">
-            No teacher assigned yet
+            <T>No teacher assigned yet</T>
           </span>
           <p
             className="text-iron-500 font-size-xs mb-0 px-2"
             style={{ lineHeight: "1.4" }}
           >
-            Assign the teacher responsible for this joint course. Its weekly
-            times can only be set once it has one.
+            <T>Assign the teacher responsible for this joint course. Its weekly
+            times can only be set once it has one.</T>
           </p>
         </div>
 
         <Button className="mt-1" onClick={onAssign}>
-          Assign Teacher
+          <T>Assign Teacher</T>
         </Button>
       </div>
     );
@@ -51,7 +52,7 @@ function CurrentAssignment({ teacher, onChange, onAssign, justUpdatedId }) {
             </div>
             <Button shape="pill" variant="secondary" block onClick={onChange}>
               <Icon icon="lucide:repeat-2" width={16} height={16} />
-              <span>Change Teacher</span>
+              <span><T>Change Teacher</T></span>
             </Button>
           </div>
         </div>

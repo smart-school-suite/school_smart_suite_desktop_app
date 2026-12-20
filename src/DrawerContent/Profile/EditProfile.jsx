@@ -15,6 +15,7 @@ import { useFormError } from "../../hooks/form/useFormError";
 import { useUpdateSchoolAdminProfile } from "../../hooks/schoolAdmin/useUpdateSchoolAdminProfile";
 import { normalizeUsername } from "../../utils/profile/usernameRules";
 import Button from "../../components/Buttons/Button";
+import T, { tr } from "../../i18n/T";
 const DRAWER_SLIDE_MS = 380;
 
 export const PROFILE_FIELDS = ["name", "first_name", "last_name", "username", "email", "phone", "address"];
@@ -120,50 +121,50 @@ export default function EditProfile({ handleClose, drawerData }) {
             size="4.5rem"
           />
           <div className="d-flex flex-column">
-            <span className="fw-semibold">Profile photo</span>
+            <span className="fw-semibold"><T>Profile photo</T></span>
             <span className="text-iron-500 font-size-xs">
-              {photo.hasPhoto ? "Click the photo to view, change or remove it." : "Click the camera to add a photo."}
+              {photo.hasPhoto ? tr("Click the photo to view, change or remove it.") : tr("Click the camera to add a photo.")}
             </span>
           </div>
         </div>
 
         <FormErrorBanner ref={errorBannerRef} error={formError} onDismiss={clearFormError} />
 
-        <Section title="Personal details">
-          <Field field="name" label="Full name">
+        <Section title={tr("Personal details")}>
+          <Field field="name" label={tr("Full name")}>
             <TextInput
               value={formData.name}
               onChange={setField("name")}
               validationSchema={SCHEMAS.name}
               onValidationChange={setFieldValidity("name")}
-              placeholder="Your full name"
+              placeholder={tr("Your full name")}
             />
           </Field>
           <div className="d-flex flex-row gap-3">
             <div className="flex-grow-1">
-              <Field field="first_name" label="First name">
+              <Field field="first_name" label={tr("First name")}>
                 <TextInput
                   value={formData.first_name}
                   onChange={setField("first_name")}
                   validationSchema={SCHEMAS.first_name}
                   onValidationChange={setFieldValidity("first_name")}
-                  placeholder="First name"
+                  placeholder={tr("First name")}
                 />
               </Field>
             </div>
             <div className="flex-grow-1">
-              <Field field="last_name" label="Last name">
+              <Field field="last_name" label={tr("Last name")}>
                 <TextInput
                   value={formData.last_name}
                   onChange={setField("last_name")}
                   validationSchema={SCHEMAS.last_name}
                   onValidationChange={setFieldValidity("last_name")}
-                  placeholder="Last name"
+                  placeholder={tr("Last name")}
                 />
               </Field>
             </div>
           </div>
-          <Field field="username" label="Username" hint="People in your school can find you by this name.">
+          <Field field="username" label={tr("Username")} hint="People in your school can find you by this name.">
             <UsernameInput
               value={formData.username}
               currentUsername={initial.username}
@@ -173,8 +174,8 @@ export default function EditProfile({ handleClose, drawerData }) {
           </Field>
         </Section>
 
-        <Section title="Contact details">
-          <Field field="email" label="Email">
+        <Section title={tr("Contact details")}>
+          <Field field="email" label={tr("Email")}>
             <TextInput
               type="email"
               value={formData.email}
@@ -184,7 +185,7 @@ export default function EditProfile({ handleClose, drawerData }) {
               placeholder="you@school.com"
             />
           </Field>
-          <Field field="phone" label="Phone number">
+          <Field field="phone" label={tr("Phone number")}>
             <TextInput
               type="tel"
               value={formData.phone}
@@ -196,14 +197,14 @@ export default function EditProfile({ handleClose, drawerData }) {
           </Field>
         </Section>
 
-        <Section title="Location">
-          <Field field="address" label="Address">
+        <Section title={tr("Location")}>
+          <Field field="address" label={tr("Address")}>
             <TextInput
               value={formData.address}
               onChange={setField("address")}
               validationSchema={SCHEMAS.address}
               onValidationChange={setFieldValidity("address")}
-              placeholder="Street, city"
+              placeholder={tr("Street, city")}
             />
           </Field>
         </Section>
@@ -216,10 +217,10 @@ export default function EditProfile({ handleClose, drawerData }) {
             : `${changedFields.length} ${changedFields.length === 1 ? "change" : "changes"} to save`}
         </span>
         <Button variant="secondary" onClick={handleClose} disabled={isPending}>
-          Cancel
+          <T>Cancel</T>
         </Button>
         <Button onClick={save} disabled={!canSave} loading={isPending}>
-          Save changes
+          <T>Save changes</T>
         </Button>
       </div>
       {photo.elements}

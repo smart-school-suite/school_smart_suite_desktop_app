@@ -6,6 +6,7 @@ import { usePurchaseActivationCode } from "../../hooks/activationCode/usePurchas
 import FormErrorBanner from "../../components/errors/FormErrorBanner";
 import { useFormError } from "../../hooks/form/useFormError";
 import Button from "../../components/Buttons/Button";
+import T from "../../i18n/T";
 function OrangePaymentMethod({
   selectedMethod,
   paymentMethod,
@@ -59,11 +60,11 @@ function OrangePaymentMethod({
     <>
       <div className="d-flex flex-column gap-1">
         <span className="font-size-sm gainsboro-color">
-            Orange Mobile Money
+            <T>Orange Mobile Money</T>
           </span>
         <div>
           <div className="d-flex flex-column gap-1">
-            <span className="font-size-sm">Orange Mobile Money Number</span>
+            <span className="font-size-sm"><T>Orange Mobile Money Number</T></span>
             <PhoneNumberInput
               onChange={(value) =>
                 handleStateChange("phone_number", value, setFormData)

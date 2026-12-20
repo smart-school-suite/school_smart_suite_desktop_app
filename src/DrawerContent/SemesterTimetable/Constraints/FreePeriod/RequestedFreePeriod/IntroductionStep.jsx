@@ -1,5 +1,6 @@
 import { Section, WizardFooter, WizardStep } from "../../../../../components/SemesterTimetable/ConstraintWizard/WizardPrimitives";
 import FreePeriodPlayground from "./FreePeriodPlayground";
+import { tr } from "../../../../../i18n/T";
 
 /**
  * Overview: a week to play with, so the effect of a free period (and when
@@ -8,7 +9,7 @@ import FreePeriodPlayground from "./FreePeriodPlayground";
 function IntroductionStep({ nextStep }) {
   return (
     <WizardStep
-      title="See what a free period does"
+      title={tr("See what a free period does")}
       footer={<WizardFooter onNext={nextStep} nextLabel="Get started" />}
     >
       <Section>

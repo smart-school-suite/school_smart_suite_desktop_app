@@ -6,6 +6,7 @@ import { useGetSpecialtyDetails } from "../../hooks/specialty/useGetSpecialtyDet
 import { formatDate, formatNumber } from "../../utils/functions";
 import RichTextContent from "../../components/TextComponents/RichTextContent";
 import Button from "../../components/Buttons/Button";
+import T from "../../i18n/T";
 function SpecialtyDetails({ handleClose, drawerData }) {
   const currency = useSelector((state) => state.auth.user);
   const specialtyId = drawerData.id;
@@ -42,7 +43,7 @@ function SpecialtyDetails({ handleClose, drawerData }) {
               <div className="d-flex align-items-center justify-content-between my-1 w-100">
                 <div className=" py-2 d-flex flex-column">
                   <span className="text-iron-500">
-                    Specialty Name
+                    <T>Specialty Name</T>
                   </span>
                   <span>
                     {specialtyDetails?.data?.specialty_name}
@@ -53,7 +54,7 @@ function SpecialtyDetails({ handleClose, drawerData }) {
               <div className="d-flex align-items-center justify-content-between my-1 w-100">
                 <div className=" py-2 d-flex flex-column">
                   <span className="text-iron-500">
-                    Registration Fee
+                    <T>Registration Fee</T>
                   </span>
                   <span>
                     {formatNumber(
@@ -67,7 +68,7 @@ function SpecialtyDetails({ handleClose, drawerData }) {
               <div className="d-flex align-items-center justify-content-between my-1 w-100">
                 <div className=" py-2 d-flex flex-column">
                   <span className="text-iron-500">
-                    Tuition Fee
+                    <T>Tuition Fee</T>
                   </span>
                   <span>
                     {formatNumber(
@@ -81,7 +82,7 @@ function SpecialtyDetails({ handleClose, drawerData }) {
               <div className="d-flex align-items-center justify-content-between my-1 w-100">
                 <div className=" py-2 d-flex flex-column">
                   <span className="text-iron-500">
-                    Department Name
+                    <T>Department Name</T>
                   </span>
                   <span>
                     {specialtyDetails?.data?.department.department_name}
@@ -92,7 +93,7 @@ function SpecialtyDetails({ handleClose, drawerData }) {
               <div className="d-flex align-items-center justify-content-between my-1 w-100">
                 <div className=" py-2 d-flex flex-column">
                   <span className="text-iron-500">
-                    Level Name
+                    <T>Level Name</T>
                   </span>
                   <span>
                     {specialtyDetails?.data?.level.name}
@@ -103,7 +104,7 @@ function SpecialtyDetails({ handleClose, drawerData }) {
               <div className="d-flex align-items-center justify-content-between my-1 w-100">
                 <div className=" py-2 d-flex flex-column">
                   <span className="text-iron-500">
-                    Level Number
+                    <T>Level Number</T>
                   </span>
                   <span>
                     {specialtyDetails?.data?.level.level}
@@ -114,7 +115,7 @@ function SpecialtyDetails({ handleClose, drawerData }) {
               <div className="d-flex align-items-center justify-content-between my-1 w-100">
                 <div className=" py-2 d-flex flex-column">
                   <span className="text-iron-500">
-                    Description
+                    <T>Description</T>
                   </span>
                   <RichTextContent content={specialtyDetails?.data?.description} />
                 </div>
@@ -123,7 +124,7 @@ function SpecialtyDetails({ handleClose, drawerData }) {
               <div className="d-flex align-items-center justify-content-between my-1 w-100">
                 <div className=" py-2 d-flex flex-column">
                   <span className="text-iron-500">
-                    Updated At
+                    <T>Updated At</T>
                   </span>
                   <span>
                     {formatDate(specialtyDetails?.data?.updated_at)}
@@ -134,7 +135,7 @@ function SpecialtyDetails({ handleClose, drawerData }) {
                <div className="d-flex align-items-center justify-content-between my-1 w-100">
                 <div className=" py-2 d-flex flex-column">
                   <span className="text-iron-500">
-                    Created At
+                    <T>Created At</T>
                   </span>
                   <span>
                     {formatDate(specialtyDetails?.data?.created_at)}
@@ -151,7 +152,7 @@ function SpecialtyDetails({ handleClose, drawerData }) {
                 />
                 <div className="d-flex flex-row align-items-center justify-content-between py-3 px-2">
                   <Button variant="ghost" onClick={() => handleClose()}>
-                    Cancel
+                    <T>Cancel</T>
                   </Button>
                 </div>
               </div>

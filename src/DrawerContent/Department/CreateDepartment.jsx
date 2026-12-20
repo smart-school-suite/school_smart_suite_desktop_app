@@ -13,6 +13,7 @@ import { useCreateDepartment } from "../../hooks/department/useCreateDepartment"
 import { useFormError } from "../../hooks/form/useFormError";
 import { allFieldsValid } from "../../utils/functions";
 import Button from "../../components/Buttons/Button";
+import T from "../../i18n/T";
 function CreateDepartment({ handleClose }) {
   const departmentNameRef = useRef();
   const descriptionRef = useRef();
@@ -64,7 +65,7 @@ function CreateDepartment({ handleClose }) {
         />
         <div>
           <label htmlFor="departmentName" className="font-size-sm">
-            Department Name
+            <T>Department Name</T>
           </label>
           <TextInput
             placeholder={"e.g Engineering Department"}
@@ -90,7 +91,7 @@ function CreateDepartment({ handleClose }) {
         </div>
         <div>
           <label htmlFor="description" className="font-size-sm">
-            Department Description
+            <T>Department Description</T>
           </label>
           <RichTextEditor
             placeholder={`Write a short description of ${formData.department_name}`}
@@ -120,9 +121,9 @@ function CreateDepartment({ handleClose }) {
           <HorizontalDashedLine dashed={false} color="#ccc" thickness={0.5} />
           <div className="d-flex flex-row align-items-center justify-content-between p-2">
             <Button variant="ghost" onClick={() => handleClose()}>
-              Cancel
+              <T>Cancel</T>
             </Button>
-            <Button onClick={() => handleSubmit()} loading={isPending}>Create Department</Button>
+            <Button onClick={() => handleSubmit()} loading={isPending}><T>Create Department</T></Button>
           </div>
         </div>
       </div>

@@ -6,6 +6,7 @@ import { useUpdateSetting } from "../../../hooks/schoolBranchSetting/useUpdateSe
 import FormErrorBanner from "../../../components/errors/FormErrorBanner";
 import { useFormError } from "../../../hooks/form/useFormError";
 import Button, { CloseButton } from "../../../components/Buttons/Button";
+import T from "../../../i18n/T";
 const toLevelIds = (raw) => {
   let parsed = raw;
   if (typeof raw === "string") {
@@ -141,7 +142,7 @@ function AutoCreateLevelsSetting({
             onClick={handleClose}
             disabled={isPending}
           >
-            Cancel
+            <T>Cancel</T>
           </Button>
           <Button
             className="w-50"
@@ -149,7 +150,7 @@ function AutoCreateLevelsSetting({
             disabled={isLoading || !!levelError}
             loading={isPending}
           >
-            Save Changes
+            <T>Save Changes</T>
           </Button>
         </div>
       </div>

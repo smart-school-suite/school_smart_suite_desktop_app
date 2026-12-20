@@ -6,6 +6,7 @@ import { useUpdateSetting } from "../../../hooks/schoolBranchSetting/useUpdateSe
 import FormErrorBanner from "../../../components/errors/FormErrorBanner";
 import { useFormError } from "../../../hooks/form/useFormError";
 import Button, { CloseButton } from "../../../components/Buttons/Button";
+import T, { tr } from "../../../i18n/T";
 function GeneralGraduationFeeSetting({ handleClose, rowData }) {
   const { mutate: updateSetting, isPending } = useUpdateSetting(handleClose);
   const { formError, errorBannerRef, handleServerError, clearFormError } =
@@ -63,7 +64,7 @@ function GeneralGraduationFeeSetting({ handleClose, rowData }) {
           <div className="d-flex flex-row align-items-center justify-content-between">
             <div>
               <span className="font-size-sm fw-semibold">
-                General Graduation Fee
+                <T>General Graduation Fee</T>
               </span>
             </div>
             <CloseButton onClick={handleClose} disabled={isPending} />
@@ -84,9 +85,9 @@ function GeneralGraduationFeeSetting({ handleClose, rowData }) {
           )}
 
           <div className="d-flex flex-column gap-1">
-            <span className="fw-medium">Graduation Fee</span>
+            <span className="fw-medium"><T>Graduation Fee</T></span>
             <NumberInput
-              placeholder="E.g. 5000, 10000, 25000"
+              placeholder={tr("E.g. 5000, 10000, 25000")}
               onChange={(value) => {
                 setGraduationFee(value);
                 if (error) setError(null);
@@ -118,9 +119,9 @@ function GeneralGraduationFeeSetting({ handleClose, rowData }) {
               onClick={handleClose}
               disabled={isPending}
             >
-              Cancel
+              <T>Cancel</T>
             </Button>
-            <Button className="w-50" onClick={handleUpdate} loading={isPending}>Save Changes</Button>
+            <Button className="w-50" onClick={handleUpdate} loading={isPending}><T>Save Changes</T></Button>
           </div>
         </div>
       </div>

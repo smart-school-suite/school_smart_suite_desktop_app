@@ -13,6 +13,7 @@ import {
 } from "../../utils/file/importSpreadsheet";
 
 import Button from "../../components/Buttons/Button";
+import T, { tr } from "../../i18n/T";
 /** First non-empty value of each column, shown next to it so it is recognisable. */
 const sampleValues = (sheet) => {
   const samples = {};
@@ -73,7 +74,7 @@ export default function ImportColumnMatch({ wizard, module }) {
     <div className="d-flex flex-column gap-3">
       <div className="d-flex flex-row align-items-start justify-content-between gap-3">
         <div className="d-flex flex-column gap-1">
-          <span className="fw-semibold">Match the columns of your file</span>
+          <span className="fw-semibold"><T>Match the columns of your file</T></span>
           <span className="text-iron-500">
             {autoMatched > 0 && autoMatched === total
               ? `All ${total} fields were matched for you. Check them, then review the rows.`
@@ -87,9 +88,9 @@ export default function ImportColumnMatch({ wizard, module }) {
           size="sm"
           className="flex-shrink-0"
           onClick={wizard.rematch}
-          title="Match the columns again from their names"
+          title={tr("Match the columns again from their names")}
         >
-          <RotateCcw size={13} /> Match again
+          <RotateCcw size={13} /> <T>Match again</T>
         </Button>
       </div>
 
@@ -120,7 +121,7 @@ export default function ImportColumnMatch({ wizard, module }) {
           mascot={onlyAttention && !words.length ? "empty" : "notFound"}
           height="14rem"
           mascotHeight="6rem"
-          title={onlyAttention && !words.length ? "Nothing needs attention" : "No field matches your search"}
+          title={onlyAttention && !words.length ? tr("Nothing needs attention") : tr("No field matches your search")}
           description={onlyAttention && !words.length ? "Every required field has a column." : `Nothing matches "${debouncedQuery}".`}
           actions={
             <Button
@@ -130,14 +131,14 @@ export default function ImportColumnMatch({ wizard, module }) {
                 setOnlyAttention(false);
               }}
             >
-              Show all fields
+              <T>Show all fields</T>
             </Button>
           }
         />
       ) : (
         <>
           {requiredFields.length > 0 && (
-            <FieldSection title="Required" hint="These must have a column.">
+            <FieldSection title={tr("Required")} hint="These must have a column.">
               {requiredFields.map((field) => (
                 <FieldRow key={field.program_name} field={field} entry={wizard.mapping.standardFields?.[field.program_name]} headers={headers} samples={samples} usage={usage} onChange={(header) => wizard.setField(field.program_name, header)} />
               ))}
@@ -149,7 +150,7 @@ export default function ImportColumnMatch({ wizard, module }) {
           ))}
 
           {optionalFields.length > 0 && (
-            <FieldSection title="Optional" hint="Leave a field without a column to skip it.">
+            <FieldSection title={tr("Optional")} hint="Leave a field without a column to skip it.">
               {optionalFields.map((field) => (
                 <FieldRow key={field.program_name} field={field} entry={wizard.mapping.standardFields?.[field.program_name]} headers={headers} samples={samples} usage={usage} onChange={(header) => wizard.setField(field.program_name, header)} />
               ))}
@@ -201,16 +202,16 @@ function FieldStatus({ required, value, auto }) {
     return (
       <span className="d-flex flex-row align-items-center gap-1 text-fern-600 font-size-xs">
         {auto ? <Sparkles size={12} /> : <CircleCheck size={12} />}
-        {auto ? "Matched automatically" : "Matched"}
+        {auto ? tr("Matched automatically") : tr("Matched")}
       </span>
     );
   }
   return required ? (
     <span className="d-flex flex-row align-items-center gap-1 text-red-600 font-size-xs">
-      <CircleAlert size={12} /> Choose a column
+      <CircleAlert size={12} /> <T>Choose a column</T>
     </span>
   ) : (
-    <span className="text-iron-500 font-size-xs">Not imported</span>
+    <span className="text-iron-500 font-size-xs"><T>Not imported</T></span>
   );
 }
 
@@ -268,7 +269,7 @@ function GroupCard({ group, wizard, headers, samples, usage, hasProblem }) {
           disabled={instances.length >= max}
           title={instances.length >= max ? `At most ${max} sets` : `Add a set of ${group.label} columns`}
         >
-          <Plus size={13} /> Add set
+          <Plus size={13} /> <T>Add set</T>
         </Button>
       </div>
 
@@ -283,7 +284,7 @@ function GroupCard({ group, wizard, headers, samples, usage, hasProblem }) {
                 danger
                 onClick={() => wizard.removeGroupInstance(group.program_name, instance.id)}
               >
-                <Trash2 size={12} /> Remove set
+                <Trash2 size={12} /> <T>Remove set</T>
               </Button>
             )}
           </div>

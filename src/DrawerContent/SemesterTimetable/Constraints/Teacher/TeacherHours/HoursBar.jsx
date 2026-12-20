@@ -1,4 +1,5 @@
 import { formatHours, isValidHours } from "./teacherHours";
+import T from "../../../../../i18n/T";
 
 /**
  * A teacher's week against their maximum: hours already taught elsewhere,
@@ -38,11 +39,11 @@ export function HoursLegend() {
     <span className="cw-legend">
       <span className="cw-legend__item">
         <span className="cw-hours__swatch is-busy" aria-hidden="true" />
-        Taught elsewhere
+        <T>Taught elsewhere</T>
       </span>
       <span className="cw-legend__item">
         <span className="cw-hours__swatch is-left" aria-hidden="true" />
-        Left for this timetable
+        <T>Left for this timetable</T>
       </span>
     </span>
   );

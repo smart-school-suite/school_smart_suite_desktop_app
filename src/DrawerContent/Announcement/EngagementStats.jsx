@@ -8,6 +8,7 @@ import SearchInput from "../../components/FormComponents/InputComponents/SearchI
 import { formatNumber, isLastElement } from "../../utils/functions";
 import { Fragment } from "react";
 import Button from "../../components/Buttons/Button";
+import T, { tr } from "../../i18n/T";
 function EngagementStats({ drawerData, handleClose }) {
   const { id: announcementId } = drawerData;
   const {
@@ -105,7 +106,7 @@ function EngagementStats({ drawerData, handleClose }) {
                   style={{ height: "14dvh", borderRadius: "0.8rem" }}
                 >
                   <div className="d-flex flex-row align-items-center justify-content-between fw-medium">
-                    <span className="fw-light">Reached</span>
+                    <span className="fw-light"><T>Reached</T></span>
                     <span
                       style={{ width: " 1.8rem", height: "1.8rem" }}
                       className="d-flex flex-row align-items-center justify-content-center rounded-circle primary-background-100 text-primary-500"
@@ -125,7 +126,7 @@ function EngagementStats({ drawerData, handleClose }) {
                   style={{ height: "14dvh", borderRadius: "0.8rem" }}
                 >
                   <div className="d-flex flex-row align-items-center justify-content-between fw-medium">
-                    <span className="fw-light">Viewed</span>
+                    <span className="fw-light"><T>Viewed</T></span>
                     <span
                       style={{ width: " 1.8rem", height: "1.8rem" }}
                       className="d-flex flex-row align-items-center justify-content-center rounded-circle primary-background-100 text-primary-500"
@@ -145,7 +146,7 @@ function EngagementStats({ drawerData, handleClose }) {
                   style={{ height: "14dvh", borderRadius: "0.8rem" }}
                 >
                   <div className="d-flex flex-row align-items-center justify-content-between fw-medium">
-                    <span className="fw-light">Not Viewed</span>
+                    <span className="fw-light"><T>Not Viewed</T></span>
                     <span
                       className="d-flex flex-row align-items-center justify-content-center rounded-circle primary-background-100 text-primary-500"
                       style={{ width: " 1.8rem", height: "1.8rem" }}
@@ -163,13 +164,13 @@ function EngagementStats({ drawerData, handleClose }) {
 
               <div className="d-flex flex-column gap-2 px-2 mb-3">
                 <span className="text-iron-400 fw-light">
-                  Audience Breakdown
+                  <T>Audience Breakdown</T>
                 </span>
                 <div className="d-flex flex-column gap-3">
                   <div className="d-flex flex-column gap-1">
                     <div className="d-flex flex-row justify-content-between">
                       <div className="d-flex flex-row align-items-center gap-2">
-                        <span className="fw-medium">Students</span>
+                        <span className="fw-medium"><T>Students</T></span>
                         <Dot size={12} />
                         <span className="fw-light">
                           {formatNumber(stats?.data?.student_stats?.total)}
@@ -193,7 +194,7 @@ function EngagementStats({ drawerData, handleClose }) {
                   <div className="d-flex flex-column gap-1">
                     <div className="d-flex flex-row justify-content-between">
                       <div className="d-flex flex-row align-items-center gap-2">
-                        <span className="fw-medium">Teachers</span>
+                        <span className="fw-medium"><T>Teachers</T></span>
                         <Dot size={12} />
                         <span className="fw-light">
                           {formatNumber(stats?.data?.teacher_stats?.total)}
@@ -217,7 +218,7 @@ function EngagementStats({ drawerData, handleClose }) {
                   <div className="d-flex flex-column gap-1">
                     <div className="d-flex flex-row justify-content-between">
                       <div className="d-flex flex-row align-items-center gap-2">
-                        <span className="fw-medium">Admins</span>
+                        <span className="fw-medium"><T>Admins</T></span>
                         <Dot size={12} />
                         <span className="fw-light">
                           {formatNumber(stats?.data?.admin_stats?.total)}
@@ -247,9 +248,9 @@ function EngagementStats({ drawerData, handleClose }) {
               />
 
               <div className="d-flex flex-column gap-2 px-2">
-                <span className="text-iron-400 fw-light">Recipients</span>
+                <span className="text-iron-400 fw-light"><T>Recipients</T></span>
                 <div className="d-flex flex-column gap-3">
-                  <SearchInput placeholder="Search recipients..." />
+                  <SearchInput placeholder={tr("Search recipients...")} />
                   <div className="d-flex flex-column gap-3">
                     {stats?.data?.recipients?.map((r, index) => (
                       <Fragment>
@@ -299,7 +300,7 @@ function EngagementStats({ drawerData, handleClose }) {
                             >
                               <div className="d-flex flex-row align-items-center gap-1">
                                  <Check size={12} />
-                                 <span>Viewed</span>
+                                 <span><T>Viewed</T></span>
                               </div>
                               <Dot size={12} />
                               <span>2 Hours Ago</span>
@@ -315,7 +316,7 @@ function EngagementStats({ drawerData, handleClose }) {
                               <span>
                                 <Clock size={12} />
                               </span>
-                              Not Viewed
+                              <T>Not Viewed</T>
                             </span>
                           )}
                         </div>
@@ -342,7 +343,7 @@ function EngagementStats({ drawerData, handleClose }) {
               />
               <div className="d-flex flex-row align-items-center justify-content-between p-2">
                 <Button variant="ghost" onClick={() => handleClose()}>
-                  Cancel
+                  <T>Cancel</T>
                 </Button>
               </div>
             </div>

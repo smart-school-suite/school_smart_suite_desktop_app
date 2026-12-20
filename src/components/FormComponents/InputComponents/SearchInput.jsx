@@ -1,6 +1,7 @@
 import { formatForDisplay, useHotkey } from "@tanstack/react-hotkeys";
 import { Search, X } from "lucide-react";
 import { useEffect, useId, useRef, useState } from "react";
+import { tr } from "../../../i18n/T";
 
 /**
  * SearchInput
@@ -13,7 +14,7 @@ import { useEffect, useId, useRef, useState } from "react";
  *
  * Example:
  *   <SearchInput
- *     placeholder="Search icons..."
+ *     placeholder={tr("Search icons...")}
  *     resultCount={1780}
  *     resultLabel="icons"
  *     value={query}
@@ -250,7 +251,7 @@ export default function SearchInput({
           type="button"
           className="search-input__clear"
           onClick={handleClear}
-          aria-label="Clear search"
+          aria-label={tr("Clear search")}
         >
           <X size={14} />
         </button>

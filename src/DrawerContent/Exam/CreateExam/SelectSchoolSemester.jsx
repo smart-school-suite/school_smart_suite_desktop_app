@@ -22,6 +22,7 @@ import {
 } from "../../../utils/exam/examCreation";
 import { formatScheduleDate } from "../../../utils/feeSchedule/scheduleRules";
 import Button, { CloseButton } from "../../../components/Buttons/Button";
+import T, { tr } from "../../../i18n/T";
 const GROUPS = [
   { key: "recommended", title: "Recommended", hint: "The next semester of each academic year that still needs exams." },
   { key: "available", title: "Other semesters", hint: "You can create exams here too." },
@@ -76,7 +77,7 @@ export function IssueNote({ issue, onAction }) {
         <span className="fw-semibold text-old-lace-700">{issue.title}</span>
         <span className="text-iron-700">{issue.message}</span>
         <span className="text-iron-700">
-          <span className="fw-medium">Next step:</span> {issue.next_step}
+          <span className="fw-medium"><T>Next step:</T></span> {issue.next_step}
         </span>
         <IssueAction action={issue.action} onAction={onAction} />
       </div>
@@ -125,7 +126,7 @@ function SemesterCard({ semester, selected, onSelect, onAction }) {
               {semester.recommended && (
                 <Badge variant="primary">
                   <span className="d-inline-flex align-items-center gap-1">
-                    <Sparkles size={11} /> Recommended
+                    <Sparkles size={11} /> <T>Recommended</T>
                   </span>
                 </Badge>
               )}
@@ -253,7 +254,7 @@ function SelectSchoolSemester({ handleClose, nextStep, fullStep, currentStep }) 
       return (
         <EmptyState
           mascot="sad"
-          title="No school semesters yet"
+          title={tr("No school semesters yet")}
           description={
             summary?.findings?.[0]
               ? `${summary.findings[0].text} ${summary.findings[0].next_step}`
@@ -263,9 +264,9 @@ function SelectSchoolSemester({ handleClose, nextStep, fullStep, currentStep }) 
           mascotHeight="7rem"
           actions={
             summary?.findings?.[0]?.action === "create_academic_year" ? (
-              <Button icon={CalendarPlus} onClick={() => goTo("/academic-year")}>Create an academic year</Button>
+              <Button icon={CalendarPlus} onClick={() => goTo("/academic-year")}><T>Create an academic year</T></Button>
             ) : (
-              <Button icon={CalendarPlus} onClick={goToSemesters}>Create semesters</Button>
+              <Button icon={CalendarPlus} onClick={goToSemesters}><T>Create semesters</T></Button>
             )
           }
         />
@@ -275,11 +276,11 @@ function SelectSchoolSemester({ handleClose, nextStep, fullStep, currentStep }) 
       return (
         <EmptyState
           mascot="notFound"
-          title="No matching semesters"
+          title={tr("No matching semesters")}
           description={`Nothing matches "${debouncedQuery}".`}
           height="40dvh"
           mascotHeight="6rem"
-          actions={<Button variant="secondary" icon={SearchX} onClick={() => setQuery("")}>Clear search</Button>}
+          actions={<Button variant="secondary" icon={SearchX} onClick={() => setQuery("")}><T>Clear search</T></Button>}
         />
       );
     }
@@ -305,17 +306,17 @@ function SelectSchoolSemester({ handleClose, nextStep, fullStep, currentStep }) 
   return (
     <>
       <div className="d-flex flex-row align-items-center justify-content-between border-bottom p-2 font-size-sm">
-        <span className="fw-medium">Create Exam</span>
-        <CloseButton aria-label="Close drawer" onClick={close} />
+        <span className="fw-medium"><T>Create Exam</T></span>
+        <CloseButton aria-label={tr("Close drawer")} onClick={close} />
       </div>
       <div className="drawer-content px-2 font-size-sm pt-2 pb-5">
         <FormErrorBanner error={stepError} onDismiss={() => setStepError(null)} />
         <div className="d-flex flex-column gap-3">
           <div className="d-flex flex-row align-items-start justify-content-between gap-2">
             <div className="d-flex flex-column">
-              <span className="fw-semibold">Which semester is the exam for?</span>
+              <span className="fw-semibold"><T>Which semester is the exam for?</T></span>
               <span className="font-size-xs text-iron-400">
-                The exam takes the semester's academic year and must fall within its dates.
+                <T>The exam takes the semester's academic year and must fall within its dates.</T>
               </span>
             </div>
             <span className="text-end fw-medium text-capitalize text-nowrap">{`step ${currentStep} of ${fullStep}`}</span>
@@ -324,7 +325,7 @@ function SelectSchoolSemester({ handleClose, nextStep, fullStep, currentStep }) 
           <div className="d-flex flex-row align-items-center gap-2">
             <div className="flex-grow-1">
               <SearchInput
-                placeholder="Search semester, specialty, level or year..."
+                placeholder={tr("Search semester, specialty, level or year...")}
                 value={query}
                 onChange={setQuery}
                 disabled={isLoading || !!error || semesters.length === 0}
@@ -344,7 +345,7 @@ function SelectSchoolSemester({ handleClose, nextStep, fullStep, currentStep }) 
           <HorizontalDashedLine dashed={false} color="#ccc" thickness={0.5} />
           <div className="d-flex flex-row align-items-center justify-content-end p-2">
             <Button onClick={handleNext} disabled={isLoading || !!error || !selectedId}>
-              Next
+              <T>Next</T>
             </Button>
           </div>
         </div>

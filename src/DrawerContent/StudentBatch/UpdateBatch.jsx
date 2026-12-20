@@ -19,6 +19,7 @@ import {
   nameSchema,
   textareaSchema,
 } from "../../utils/validation";
+import T from "../../i18n/T";
 function UpdateBatch({ handleClose, drawerData }) {
   const { id: batchId } = drawerData;
   const { mutate: updateBatch, isPending } = useUpdateBatch(handleClose);
@@ -92,7 +93,7 @@ function UpdateBatch({ handleClose, drawerData }) {
           <div className="d-flex flex-column gap-3">
             <div>
               <label htmlFor="batchTitle" className="font-size-sm">
-                Batch Title
+                <T>Batch Title</T>
               </label>
               <TextInput
                 onChange={(value) =>
@@ -115,7 +116,7 @@ function UpdateBatch({ handleClose, drawerData }) {
             </div>
             <div>
               <label htmlFor="description" className="font-size-sm">
-                Description
+                <T>Description</T>
               </label>
               <RichTextEditor
                 onChange={(value) =>
@@ -144,9 +145,9 @@ function UpdateBatch({ handleClose, drawerData }) {
           <HorizontalDashedLine dashed={false} color="#ccc" thickness={0.5} />
           <div className="d-flex flex-row align-items-center justify-content-between p-2">
             <Button variant="ghost" onClick={() => handleClose()}>
-              Cancel
+              <T>Cancel</T>
             </Button>
-            <Button onClick={() => handleUpdateStudentBatch()} loading={isPending}>Update Batch</Button>
+            <Button onClick={() => handleUpdateStudentBatch()} loading={isPending}><T>Update Batch</T></Button>
           </div>
         </div>
       </div>

@@ -1,6 +1,7 @@
 import { forwardRef, useImperativeHandle, useState } from "react";
 import InputMask from "react-input-mask";
 import { useSelector } from "react-redux";
+import T, { tr } from "../../../i18n/T";
 
 export const TimeRangeInput = forwardRef(
   (
@@ -49,7 +50,7 @@ export const TimeRangeInput = forwardRef(
       } catch (err) {
         setErrors((prev) => ({
           ...prev,
-          start_time: err.message || "Invalid start time",
+          start_time: tr(err.message || "Invalid start time"),
         }));
         onStartTimeValidationChange?.(false);
         return false;
@@ -138,14 +139,14 @@ export const TimeRangeInput = forwardRef(
       touched[field] && errors[field]
         ? errors[field]
         : touched[field] && !errors[field] && times[field]
-          ? "Looks Good!"
+          ? tr("Looks Good!")
           : "";
 
     return (
       <div className="d-flex flex-row align-items-center gap-2 w-100">
         <div className="w-50 d-flex flex-column" style={{ height: "9dvh" }}>
           <label htmlFor="startTime" className="font-size-sm">
-            Start Time
+            <T>Start Time</T>
           </label>
           <InputMask
             mask="99:99"
@@ -175,7 +176,7 @@ export const TimeRangeInput = forwardRef(
           style={{ height: "9dvh" }}
         >
           <label htmlFor="endTime" className="font-size-sm">
-            End Time
+            <T>End Time</T>
           </label>
           <InputMask
             mask="99:99"

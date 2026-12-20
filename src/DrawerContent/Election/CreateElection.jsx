@@ -23,6 +23,7 @@ import ElectionDetailsForm, {
 } from "./ElectionDetailsForm";
 
 import Button from "../../components/Buttons/Button";
+import T, { tr } from "../../i18n/T";
 const STEPS = [
   { step: "details", label: "Details" },
   { step: "voters", label: "Voters" },
@@ -56,7 +57,7 @@ function ReviewStep({ details, participants }) {
   const candidates = describeAudience(participants?.candidates);
   return (
     <div className="bg-white border rounded-4 px-3 py-2 d-flex flex-column">
-      <ReviewRow icon={Settings2} label="Election">
+      <ReviewRow icon={Settings2} label={tr("Election")}>
         <span className="fw-semibold">
           {details.title || `${details.election_type?.election_title ?? "Election"} ${details.system_academic_year?.name ?? ""}`}
         </span>
@@ -65,18 +66,18 @@ function ReviewStep({ details, participants }) {
         </span>
       </ReviewRow>
       <HorizontalDashedLine dashed={false} color="#eee" thickness={0.5} />
-      <ReviewRow icon={CalendarRange} label="Schedule">
+      <ReviewRow icon={CalendarRange} label={tr("Schedule")}>
         <span>Applications · {formatElectionDateTime(details.application_start)} → {formatElectionDateTime(details.application_end)}</span>
         <span>Voting · {formatElectionDateTime(details.voting_start)} → {formatElectionDateTime(details.voting_end)}</span>
       </ReviewRow>
       <HorizontalDashedLine dashed={false} color="#eee" thickness={0.5} />
-      <ReviewRow icon={Vote} label="Voters">
+      <ReviewRow icon={Vote} label={tr("Voters")}>
         {voters.map((line) => <span key={line}>{line}</span>)}
       </ReviewRow>
       <HorizontalDashedLine dashed={false} color="#eee" thickness={0.5} />
-      <ReviewRow icon={GraduationCap} label="Candidates">
+      <ReviewRow icon={GraduationCap} label={tr("Candidates")}>
         {candidates.map((line) => <span key={line}>{line}</span>)}
-        {participants?.mustBeVoter && <span className="text-iron-500">Candidates must also be voters</span>}
+        {participants?.mustBeVoter && <span className="text-iron-500"><T>Candidates must also be voters</T></span>}
         <span className="text-iron-500">
           Up to {details.max_applications_per_participant || 1} position(s) per applicant
           {details.allow_candidate_self_vote ? "" : " · no self-votes"}
@@ -193,13 +194,13 @@ function CreateElection({ handleClose }) {
               onClick={() => (stepIndex === 0 ? handleClose?.() : goTo(stepIndex - 1))}
               disabled={inTargeting}
             >
-              {stepIndex === 0 ? "Cancel" : "Back"}
+              {stepIndex === 0 ? tr("Cancel") : tr("Back")}
             </Button>
             {step.step === "review" ? (
-              <Button onClick={handleCreate} loading={isPending}>Save Draft Election</Button>
+              <Button onClick={handleCreate} loading={isPending}><T>Save Draft Election</T></Button>
             ) : (
               <Button onClick={handleNext} disabled={inTargeting}>
-                Next
+                <T>Next</T>
               </Button>
             )}
           </div>

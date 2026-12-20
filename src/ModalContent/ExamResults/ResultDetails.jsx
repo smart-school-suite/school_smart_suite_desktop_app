@@ -5,6 +5,7 @@ import { useSelector } from "react-redux";
 import RectangleSkeleton from "../../components/SkeletonPageLoader/RectangularSkeleton";
 import { NotFoundError } from "../../components/errors/Error";
 import { useMaxGpa } from "../../hooks/schoolBranchSetting/useMaxGpa";
+import T from "../../i18n/T";
 function ExamResultDetails({ handleClose, rowData }) {
   const { id: resultId } = rowData;
   const darkMode = useSelector((state) => state.theme.darkMode);
@@ -17,7 +18,7 @@ function ExamResultDetails({ handleClose, rowData }) {
   return (
     <>
       <div className="d-flex flex-row align-items-center justify-content-between mb-3 px-2">
-        <span className="m-0">Exam Result Details</span>
+        <span className="m-0"><T>Exam Result Details</T></span>
         <span
           className="m-0"
           onClick={() => {
@@ -103,21 +104,21 @@ function ExamResultDetails({ handleClose, rowData }) {
           </div>
           <div className="d-flex flex-row align-items-center w-100 justify-content-between mt-3">
             <div className="d-flex flex-column align-items-center primary-color-dark border-end w-25">
-              <span className="font-size-sm fw-light">Total Score</span>
+              <span className="font-size-sm fw-light"><T>Total Score</T></span>
               <span className="fw-bold">{resultDetails.data.total_score}</span>
             </div>
             <div className="d-flex flex-column align-items-center primary-color-dark border-end w-25">
-              <span className="font-size-sm fw-light">GPA</span>
+              <span className="font-size-sm fw-light"><T>GPA</T></span>
               <span className="fw-bold">{resultDetails.data.gpa}</span>
             </div>
             <div className="d-flex flex-column align-items-center primary-color-dark border-end w-25">
-              <span className="font-size-sm fw-light">Exam Status</span>
+              <span className="font-size-sm fw-light"><T>Exam Status</T></span>
               <span className="fw-bold text-capitalize">
                 {resultDetails.data.exam_status}
               </span>
             </div>
             <div className="d-flex flex-column align-items-center primary-color-dark w-25">
-              <span className="font-size-sm fw-light">Courses Sat</span>
+              <span className="font-size-sm fw-light"><T>Courses Sat</T></span>
               <span className="fw-bold">
                 {JSON.parse(resultDetails.data.score_details).length}
               </span>

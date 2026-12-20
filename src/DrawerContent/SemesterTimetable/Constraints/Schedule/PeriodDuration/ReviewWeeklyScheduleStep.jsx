@@ -12,6 +12,7 @@ import {
 import ToastSuccess from "../../../../../components/Toast/ToastSuccess";
 import { estimatePeriodsForDay } from "../../../../../utils/semesterTimetable/periodEstimates";
 import { resolveScheduleDays } from "../../../../../utils/semesterTimetable/timeUtils";
+import { tr } from "../../../../../i18n/T";
 
 function ReviewWeeklyScheduleStep({ handleClose, nextStep, previousStep }) {
   const { hard_constraints: hardConstraints } = useSelector(
@@ -46,11 +47,11 @@ function ReviewWeeklyScheduleStep({ handleClose, nextStep, previousStep }) {
 
   return (
     <WizardStep
-      title="Period length across the week"
+      title={tr("Period length across the week")}
       description={`Every day currently uses ${pD}-minute periods.`}
       footer={<WizardFooter onBack={previousStep} />}
     >
-      <Section label="Summary">
+      <Section label={tr("Summary")}>
         <Stats
           items={[
             { label: "Default duration", value: pD, unit: "min" },
@@ -63,7 +64,7 @@ function ReviewWeeklyScheduleStep({ handleClose, nextStep, previousStep }) {
         />
       </Section>
 
-      <Section label="Weekly grid">
+      <Section label={tr("Weekly grid")}>
         <DayList>
           {perDay.map(({ day, periods }) => (
             <DayRow
@@ -82,19 +83,19 @@ function ReviewWeeklyScheduleStep({ handleClose, nextStep, previousStep }) {
       </Section>
 
       <Section
-        label="Do any days use a different length?"
+        label={tr("Do any days use a different length?")}
         hint="For example longer practical sessions or shorter activity days."
       >
         <div className="cw-choices">
           <ChoiceCard
             icon="lucide:calendar-check"
-            title="No, every day uses the same length"
+            title={tr("No, every day uses the same length")}
             text={`Apply ${pD}-minute periods to all days and finish.`}
             onClick={finish}
           />
           <ChoiceCard
             icon="lucide:calendar-cog"
-            title="Yes, some days are different"
+            title={tr("Yes, some days are different")}
             text="Set a custom period length for selected days."
             onClick={nextStep}
           />

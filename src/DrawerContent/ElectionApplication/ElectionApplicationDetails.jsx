@@ -3,6 +3,7 @@ import ParticipantIdentity from "../../components/Election/ParticipantIdentity";
 import {
   formatElectionDateTime,
 } from "../../utils/election/electionDisplay";
+import { tr } from "../../i18n/T";
 
 function Block({ label, children }) {
   return (
@@ -24,14 +25,14 @@ function ElectionApplicationDetails({ drawerData: application }) {
         trailing={<Badge status={application?.application_status} context={BADGE_CONTEXT.ELECTION_APPLICATION} />}
       />
       <div className="d-flex flex-column">
-        <Block label="Election">{application?.election_title}</Block>
-        <Block label="Position">{application?.position?.name}</Block>
-        <Block label="Manifesto">{application?.manifesto}</Block>
-        <Block label="Personal vision">{application?.personal_vision}</Block>
-        <Block label="Commitment statement">{application?.commitment_statement}</Block>
-        {application?.review_remarks && <Block label="Review remarks">{application.review_remarks}</Block>}
-        <Block label="Submitted">{formatElectionDateTime(application?.created_at)}</Block>
-        {application?.reviewed_at && <Block label="Reviewed">{formatElectionDateTime(application.reviewed_at)}</Block>}
+        <Block label={tr("Election")}>{application?.election_title}</Block>
+        <Block label={tr("Position")}>{application?.position?.name}</Block>
+        <Block label={tr("Manifesto")}>{application?.manifesto}</Block>
+        <Block label={tr("Personal vision")}>{application?.personal_vision}</Block>
+        <Block label={tr("Commitment statement")}>{application?.commitment_statement}</Block>
+        {application?.review_remarks && <Block label={tr("Review remarks")}>{application.review_remarks}</Block>}
+        <Block label={tr("Submitted")}>{formatElectionDateTime(application?.created_at)}</Block>
+        {application?.reviewed_at && <Block label={tr("Reviewed")}>{formatElectionDateTime(application.reviewed_at)}</Block>}
       </div>
     </div>
   );

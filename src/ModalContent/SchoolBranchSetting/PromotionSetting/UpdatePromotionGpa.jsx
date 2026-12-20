@@ -10,6 +10,7 @@ import {
 import FormErrorBanner from "../../../components/errors/FormErrorBanner";
 import { useFormError } from "../../../hooks/form/useFormError";
 import Button from "../../../components/Buttons/Button";
+import T from "../../../i18n/T";
 function UpdatePromotionGpa({handleClose, rowData }){
   const { formError, errorBannerRef, setClientError, handleServerError, clearFormError } =
     useFormError("Failed To Update Promotion Gpa");
@@ -43,7 +44,7 @@ function UpdatePromotionGpa({handleClose, rowData }){
      return (
         <>
               <div className="d-flex flex-row align-items-center justify-content-between mb-3 w-100">
-        <span className="m-0">Update Max Carry Over</span>
+        <span className="m-0"><T>Update Max Carry Over</T></span>
         <span
           className="m-0"
           onClick={() => {
@@ -55,7 +56,7 @@ function UpdatePromotionGpa({handleClose, rowData }){
       </div>
       <div className="w-100">
         <label htmlFor="maxCarryOvers" className="font-size-sm">
-          Max Carry Over
+          <T>Max Carry Over</T>
         </label>
         <TextInput
           placeholder={rowData.value}
@@ -91,7 +92,7 @@ function UpdatePromotionGpa({handleClose, rowData }){
         }}
         loading={isPending}
       >
-        Update Promotion GPA
+        <T>Update Promotion GPA</T>
       </Button>
         </>
      )

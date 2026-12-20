@@ -8,6 +8,7 @@ import SearchInput from "../../components/FormComponents/InputComponents/SearchI
 import { useGetAssignedHalls } from "../../hooks/specialtyHall/useGetAssignedHalls";
 import { SpecialtyIcon } from "../../icons/Icons";
 import Button from "../../components/Buttons/Button";
+import T from "../../i18n/T";
 function ViewAssignedHall({ handleClose = () => {}, drawerData }) {
   const specialtyId = drawerData?.id;
 
@@ -87,7 +88,7 @@ function ViewAssignedHall({ handleClose = () => {}, drawerData }) {
       >
         <div className="d-flex flex-column gap-3 font-size-sm">
           <div className="d-flex flex-row align-items-center justify-content-between">
-            <span className="text-iron-400 fw-light">Assigned Halls</span>
+            <span className="text-iron-400 fw-light"><T>Assigned Halls</T></span>
             <span className="text-iron-400 font-size-sm">
               Total: {filteredHalls.length}
             </span>
@@ -136,7 +137,7 @@ function ViewAssignedHall({ handleClose = () => {}, drawerData }) {
                       }}
                     />
                     <span className="fw-semibold font-size-sm">
-                      No matching halls found
+                      <T>No matching halls found</T>
                     </span>
                     <p className="text-muted font-size-sm mb-2">
                       No assigned halls found matching &quot;
@@ -144,7 +145,7 @@ function ViewAssignedHall({ handleClose = () => {}, drawerData }) {
                       searching by location or capacity.
                     </p>
                     <Button variant="link" onClick={() => setSearchTerm("")}>
-                      Clear Search
+                      <T>Clear Search</T>
                     </Button>
                   </div>
                 ) : (
@@ -160,10 +161,10 @@ function ViewAssignedHall({ handleClose = () => {}, drawerData }) {
                       }}
                     />
                     <span className="fw-semibold font-size-sm">
-                      No Assigned Halls Found
+                      <T>No Assigned Halls Found</T>
                     </span>
                     <p className="text-muted font-size-sm mb-0">
-                      There are currently no halls assigned to this specialty.
+                      <T>There are currently no halls assigned to this specialty.</T>
                     </p>
                   </div>
                 )}
@@ -246,7 +247,7 @@ function ViewAssignedHall({ handleClose = () => {}, drawerData }) {
               className="border-none bg-none text-muted"
               onClick={handleClose}
             >
-              Close
+              <T>Close</T>
             </button>
           </div>
         </div>

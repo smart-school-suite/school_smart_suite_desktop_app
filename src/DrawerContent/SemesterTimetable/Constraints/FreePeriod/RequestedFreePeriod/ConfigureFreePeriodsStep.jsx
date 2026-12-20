@@ -11,6 +11,7 @@ import {
 import { dayLayoutFor } from "../../../../../utils/semesterTimetable/periodEstimates";
 import { dayLabel, dayShortLabel, formatTime, fromMinutes, sortDays } from "../../../../../utils/semesterTimetable/timeUtils";
 import Button from "../../../../../components/Buttons/Button";
+import T, { tr } from "../../../../../i18n/T";
 
 /**
  * Free periods are picked, never typed: each day's periods are laid out from
@@ -79,7 +80,7 @@ function ConfigureFreePeriodsStep({ nextStep, previousStep }) {
       }
     >
       {days.length === 0 ? (
-        <EmptyState title="No days selected" text="Go back and choose the days that should include free periods." />
+        <EmptyState title={tr("No days selected")} text="Go back and choose the days that should include free periods." />
       ) : (
         <>
           <SegmentedTabs
@@ -111,7 +112,7 @@ function ConfigureFreePeriodsStep({ nextStep, previousStep }) {
                       icon="lucide:rotate-ccw"
                       onClick={() => dispatch(removeAllRequestedFreePeriodSlotsByDay({ day }))}
                     >
-                      Clear day
+                      <T>Clear day</T>
                     </Button>
                   )
                 }
@@ -132,7 +133,7 @@ function ConfigureFreePeriodsStep({ nextStep, previousStep }) {
             )}
 
             {stray.length > 0 && (
-              <Section label="No longer match a period" hint="These would be skipped. Remove them or pick a period above.">
+              <Section label={tr("No longer match a period")} hint="These would be skipped. Remove them or pick a period above.">
                 <ul className="cw-periods" role="list">
                   {stray.map((slot) => (
                     <li key={slot.id} className="cw-period cw-period--stray">
@@ -147,8 +148,8 @@ function ConfigureFreePeriodsStep({ nextStep, previousStep }) {
                         danger
                         icon="lucide:x"
                         onClick={() => dispatch(removeRequestedFreePeriodSlot({ day, slotId: slot.id }))}
-                        aria-label="Remove"
-                        title="Remove"
+                        aria-label={tr("Remove")}
+                        title={tr("Remove")}
                       />
                     </li>
                   ))}

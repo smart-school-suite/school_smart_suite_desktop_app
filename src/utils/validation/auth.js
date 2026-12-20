@@ -1,3 +1,4 @@
+import { tr } from "../../i18n/T";
 import * as Yup from "yup";
 
 export const passwordSchema = ({ min = 8, messages = {} } = {}) => {
@@ -5,7 +6,7 @@ export const passwordSchema = ({ min = 8, messages = {} } = {}) => {
     .required(messages.required || "Password is required.")
     .min(
       min,
-      messages.min || `Password must be at least ${min} characters long.`,
+      messages.min || (() => tr("Password must be at least {{min}} characters long.", { min })),
     );
 };
 

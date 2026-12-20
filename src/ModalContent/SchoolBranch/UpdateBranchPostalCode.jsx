@@ -10,6 +10,7 @@ import { nameSchema } from "../../utils/validation";
 import FormErrorBanner from "../../components/errors/FormErrorBanner";
 import { useFormError } from "../../hooks/form/useFormError";
 import Button from "../../components/Buttons/Button";
+import T, { tr } from "../../i18n/T";
 function UpdateBranchPostalCode({ handleClose }){
    const [formData, setFormData] = useState({
     postal_code: "",
@@ -44,7 +45,7 @@ function UpdateBranchPostalCode({ handleClose }){
            <div>
         <div className="block">
           <div className="d-flex flex-row align-items-center justify-content-between mb-3">
-            <span className="m-0">Update name</span>
+            <span className="m-0"><T>Update name</T></span>
             <span
               className="m-0"
               onClick={() => {
@@ -56,7 +57,7 @@ function UpdateBranchPostalCode({ handleClose }){
           </div>
         </div>
         <div className="my-1">
-          <label htmlFor="postCode" className="font-size-sm">Postal code</label>
+          <label htmlFor="postCode" className="font-size-sm"><T>Postal code</T></label>
           <TextInput 
             onChange={(value) => handleStateChange('postal_code', value, setFormData)}
             onValidationChange={(value) => handleStateChange('postal_code', value, setIsInvalid)}
@@ -71,7 +72,7 @@ function UpdateBranchPostalCode({ handleClose }){
             })}
             value={formData.postal_code}
             type="text"
-            placeholder="Enter Postal Code"
+            placeholder={tr("Enter Postal Code")}
           />
         </div>
         <FormErrorBanner
@@ -88,7 +89,7 @@ function UpdateBranchPostalCode({ handleClose }){
           }}
           loading={isPending}
         >
-          Update Code
+          <T>Update Code</T>
         </Button>
       </div>
      </>

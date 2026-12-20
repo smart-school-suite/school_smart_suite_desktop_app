@@ -18,6 +18,7 @@ import { allFieldsValid } from "../../utils/functions";
 import FormErrorBanner from "../../components/errors/FormErrorBanner";
 import { useFormError } from "../../hooks/form/useFormError";
 import Button from "../../components/Buttons/Button";
+import T from "../../i18n/T";
 function TriggerPromotionRun({ drawerData = {}, handleClose = () => {} }) {
   const { mutate: triggerPromotionRun, isPending = false } =
     useTriggerPromotionRun(handleClose) || {};
@@ -155,9 +156,9 @@ function TriggerPromotionRun({ drawerData = {}, handleClose = () => {} }) {
         <div className="d-flex flex-column gap-4">
           <div className="d-flex flex-column gap-2">
             <div className="d-flex flex-column">
-              <span className="fw-medium">Execution method</span>
+              <span className="fw-medium"><T>Execution method</T></span>
               <span className="fw-light">
-                How would you like to start this promotion run?
+                <T>How would you like to start this promotion run?</T>
               </span>
             </div>
             <div className="d-flex flex-column gap-3">
@@ -184,9 +185,9 @@ function TriggerPromotionRun({ drawerData = {}, handleClose = () => {} }) {
                       <Zap size={20} strokeWidth={1.5} />
                     </div>
                     <div className="d-flex flex-column">
-                      <span>Run immediately</span>
+                      <span><T>Run immediately</T></span>
                       <span className="fw-light">
-                        Start evaluation and promotion processing now.
+                        <T>Start evaluation and promotion processing now.</T>
                       </span>
                     </div>
                   </div>
@@ -232,9 +233,9 @@ function TriggerPromotionRun({ drawerData = {}, handleClose = () => {} }) {
                         <CalendarClock size={20} strokeWidth={1.5} />
                       </div>
                       <div className="d-flex flex-column">
-                        <span className="fw-medium">Schedule for later</span>
+                        <span className="fw-medium"><T>Schedule for later</T></span>
                         <span className="text-iron-500 fw-light">
-                          Set a future date and time for execution.
+                          <T>Set a future date and time for execution.</T>
                         </span>
                       </div>
                     </div>
@@ -266,7 +267,7 @@ function TriggerPromotionRun({ drawerData = {}, handleClose = () => {} }) {
                       className="overflow-hidden"
                     >
                       <div className="d-flex flex-column gap-1 pt-2">
-                        <span>Publication Date & Time</span>
+                        <span><T>Publication Date & Time</T></span>
                         <DateTimeInput
                           onChange={(value) =>
                             handleStateChange(
@@ -296,8 +297,8 @@ function TriggerPromotionRun({ drawerData = {}, handleClose = () => {} }) {
                         <div className="d-flex flex-row align-items-center gap-1 text-iron-500">
                           <Info size={16} />
                           <span className="fw-light">
-                            The run will be queued for the selected date and time
-                            using the school's configured time zone.
+                            <T>The run will be queued for the selected date and time
+                            using the school's configured time zone.</T>
                           </span>
                         </div>
                       </div>
@@ -311,34 +312,34 @@ function TriggerPromotionRun({ drawerData = {}, handleClose = () => {} }) {
           <HorizontalDashedLine dashed={false} color="#ccc" thickness={0.4} />
 
           <div className="d-flex flex-column gap-2">
-            <span className="fw-medium">Promotion scope</span>
+            <span className="fw-medium"><T>Promotion scope</T></span>
             <div className="card border-none border rounded-4 p-2">
               <div className="d-flex flex-column gap-3">
                 <div className="d-flex flex-row align-items-center justify-content-between">
-                  <span className="fw-light text-iron-500">Academic Year</span>
+                  <span className="fw-light text-iron-500"><T>Academic Year</T></span>
                   <span className="fw-medium">
                     {drawerData?.academic_year || "N/A"}
                   </span>
                 </div>
                 <div className="d-flex flex-row align-items-center justify-content-between">
                   <span className="fw-light text-iron-500">
-                    Processing order
+                    <T>Processing order</T>
                   </span>
-                  <span className="fw-medium">Highest level first</span>
+                  <span className="fw-medium"><T>Highest level first</T></span>
                 </div>
                 <div className="d-flex flex-row align-items-center justify-content-between">
                   <span className="fw-light text-iron-500">
-                    Promotion rules
+                    <T>Promotion rules</T>
                   </span>
-                  <span className="fw-medium">Configured rules</span>
+                  <span className="fw-medium"><T>Configured rules</T></span>
                 </div>
               </div>
             </div>
             <div className="d-flex flex-row align-items-center gap-2">
               <Info size={16} />
               <span className="fw-light">
-                The system evaluates students against configured rules. Students
-                who need an administrative decision can be flagged for review.
+                <T>The system evaluates students against configured rules. Students
+                who need an administrative decision can be flagged for review.</T>
               </span>
             </div>
           </div>
@@ -350,7 +351,7 @@ function TriggerPromotionRun({ drawerData = {}, handleClose = () => {} }) {
           <HorizontalDashedLine dashed={false} color="#ccc" thickness={0.5} />
           <div className="d-flex flex-row align-items-center justify-content-between py-2 px-2">
             <Button variant="ghost" onClick={() => handleClose?.()}>
-              Close
+              <T>Close</T>
             </Button>
             <Button loading={isPending} onClick={handleSubmit}>
               {getButtonText()}

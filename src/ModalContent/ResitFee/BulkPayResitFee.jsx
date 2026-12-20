@@ -10,6 +10,7 @@ import { allFieldsValid } from "../../utils/functions";
 import FormErrorBanner from "../../components/errors/FormErrorBanner";
 import { useFormError } from "../../hooks/form/useFormError";
 import Button from "../../components/Buttons/Button";
+import T, { tr } from "../../i18n/T";
 function BulkPayResitFee({ handleClose, bulkData, resetAll }) {
   const amountRef = useRef();
   const methodRef = useRef();
@@ -72,7 +73,7 @@ function BulkPayResitFee({ handleClose, bulkData, resetAll }) {
         <div>
           <div className="block">
             <div className="d-flex flex-row align-items-center justify-content-between mb-3">
-              <span>Make Resit Fee Payment</span>
+              <span><T>Make Resit Fee Payment</T></span>
               <span
                 className="m-0"
                 onClick={() => {
@@ -84,7 +85,7 @@ function BulkPayResitFee({ handleClose, bulkData, resetAll }) {
             </div>
           </div>
           <div>
-            <label htmlFor="amount" className="font-size-sm">Amount</label>
+            <label htmlFor="amount" className="font-size-sm"><T>Amount</T></label>
             <InputGroup 
                onChange={(value) => handleStateChange("amount", value, setFormData)}
                onValidationChange={(value) => handleStateChange("amount", value, setIsValid)}
@@ -105,7 +106,7 @@ function BulkPayResitFee({ handleClose, bulkData, resetAll }) {
             />
           </div>
           <div>
-            <label htmlFor="paymentMethod" className="font-size-sm">Payment Method</label>
+            <label htmlFor="paymentMethod" className="font-size-sm"><T>Payment Method</T></label>
             <CustomDropdown
               data={paymentMethods}
               valueKey={["value"]}
@@ -117,7 +118,7 @@ function BulkPayResitFee({ handleClose, bulkData, resetAll }) {
               }
               error={errors.payment_method}
               errorMessage="Payment Method Required"
-              placeholder="Select Payment Method"
+              placeholder={tr("Select Payment Method")}
               ref={methodRef}
             />
           </div>
@@ -128,7 +129,7 @@ function BulkPayResitFee({ handleClose, bulkData, resetAll }) {
             className="mt-3 mb-0"
           />
           <div className="mt-3 d-flex gap-2">
-            <Button block onClick={handleSubmit} loading={isPending}>Make Payment</Button>
+            <Button block onClick={handleSubmit} loading={isPending}><T>Make Payment</T></Button>
           </div>
         </div>
       </span>

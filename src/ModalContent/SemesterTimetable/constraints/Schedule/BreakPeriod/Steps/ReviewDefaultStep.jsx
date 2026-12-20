@@ -6,6 +6,7 @@ import ToastSuccess from "../../../../../../components/Toast/ToastSuccess";
 import VerticalDashedLine from "../../../../../../components/DashedLine/VerticalDashedLine";
 import { parse, format, differenceInMinutes } from "date-fns";
 import Button from "../../../../../../components/Buttons/Button";
+import T from "../../../../../../i18n/T";
 function ReviewDefaultStep({
   handleClose,
   nextStep,
@@ -54,7 +55,7 @@ function ReviewDefaultStep({
     <>
       <div className="d-flex flex-column gap-2">
         <div className="d-flex flex-row align-items-center justify-content-between">
-          <span className="fw-semibold">Review Default Schedule</span>
+          <span className="fw-semibold"><T>Review Default Schedule</T></span>
           <span
             onClick={() => {
               handleClose();
@@ -71,8 +72,8 @@ function ReviewDefaultStep({
           <div className="d-flex flex-column gap-3">
             <div className="font-size-sm d-flex flex-row align-items-center justify-content-between">
               <p style={{ width: "500px" }}>
-                Here's how the break period will be applied across your
-                operating days.
+                <T>Here's how the break period will be applied across your
+                operating days.</T>
               </p>
               <p className="text-capitalize">
                 step {currentStep} of {fullStep} completed
@@ -80,7 +81,7 @@ function ReviewDefaultStep({
             </div>
             <div className="card font-size-sm rounded-4 p-2 d-flex flex-column gap-2 text-capitalize">
               <div className="d-flex flex-row align-items-center justify-content-between">
-                <span className="fw-semibold">Break Policy Summary</span>
+                <span className="fw-semibold"><T>Break Policy Summary</T></span>
               </div>
               <div className="d-flex flex-row align-items-end justify-content-between">
                 <div className="d-flex flex-column gap-2 justify-content-center ">
@@ -107,14 +108,14 @@ function ReviewDefaultStep({
             </div>
             <div className="card p-2 rounded-4 d-flex flex-column gap-2">
               <div>
-                <span className="font-size-sm fw-semibold">Current Policy</span>
+                <span className="font-size-sm fw-semibold"><T>Current Policy</T></span>
               </div>
               <div className="d-flex flex-column font-size-sm">
                 <ul>
-                  <li>All operating days use the same break period</li>
-                  <li>Students receive a consistent lunch schedule</li>
+                  <li><T>All operating days use the same break period</T></li>
+                  <li><T>Students receive a consistent lunch schedule</T></li>
                   <li>
-                    The timetable generator will reserve this time automatically
+                    <T>The timetable generator will reserve this time automatically</T>
                   </li>
                 </ul>
               </div>
@@ -122,22 +123,22 @@ function ReviewDefaultStep({
             <div className="card p-2 rounded-4 d-flex flex-column gap-2">
               <div className="d-flex flex-column gap-1 font-size-sm">
                 <span>
-                  Some schools use different break policies for specific days.
+                  <T>Some schools use different break policies for specific days.</T>
                 </span>
-                <span>For example:</span>
+                <span><T>For example:</T></span>
               </div>
               <div className="d-flex flex-column font-size-sm">
                 <ul>
-                  <li>No break on certain days</li>
-                  <li>Different break times on Fridays</li>
-                  <li>Special schedules for selected days</li>
+                  <li><T>No break on certain days</T></li>
+                  <li><T>Different break times on Fridays</T></li>
+                  <li><T>Special schedules for selected days</T></li>
                 </ul>
               </div>
             </div>
           </div>
         </div>
         <div className="d-flex flex-column">
-          <p className="font-size-sm fw-medium">Do Any Days Need Exceptions?</p>
+          <p className="font-size-sm fw-medium"><T>Do Any Days Need Exceptions?</T></p>
           <div className="d-flex flex-row align-items-center w-100 gap-4">
             <button
               className="d-flex flex-row align-items-center justify-content-between w-100 border-none bg-transparent"
@@ -155,10 +156,10 @@ function ReviewDefaultStep({
             >
               <div className="d-flex flex-column font-size-sm text-start">
                 <span className="fw-semibold">
-                  All Days Follow This Schedule
+                  <T>All Days Follow This Schedule</T>
                 </span>
                 <span>
-                  Use the same break period across all operating days.
+                  <T>Use the same break period across all operating days.</T>
                 </span>
               </div>
               <div>
@@ -175,10 +176,10 @@ function ReviewDefaultStep({
               onClick={nextStep}
             >
               <div className="d-flex flex-column font-size-sm text-start">
-                <span className="fw-semibold">Some Days Are Different</span>
+                <span className="fw-semibold"><T>Some Days Are Different</T></span>
                 <span>
-                  Configure days without breaks or days with custom break
-                  periods.
+                  <T>Configure days without breaks or days with custom break
+                  periods.</T>
                 </span>
               </div>
               <div>
@@ -198,7 +199,7 @@ function ReviewDefaultStep({
               <span>
                 <Icon icon="material-symbols:arrow-back-rounded" />
               </span>
-              <span>Back</span>
+              <span><T>Back</T></span>
             </Button>
           </div>
         </div>

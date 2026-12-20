@@ -8,6 +8,7 @@ import {
   MIN_SLOT_MINUTES,
 } from "../../../../utils/jointCourseTimetable/slotValidation";
 import { dayLabel } from "../../../../utils/semesterTimetable/timeUtils";
+import T from "../../../../i18n/T";
 
 const DISPLAY_KEY = ["name", "meta"];
 const VALUE_KEY = ["id"];
@@ -64,7 +65,7 @@ function HallSelect({ courseId, teacherId, slot, periodMinutes, onSelect }) {
 
   return (
     <div className="jcs-hall d-flex flex-column gap-1">
-      <span className="jcs-label">Hall</span>
+      <span className="jcs-label"><T>Hall</T></span>
       <CustomDropdown
         data={halls}
         displayKey={DISPLAY_KEY}

@@ -9,6 +9,7 @@ import {
 } from "../../../../Slices/SemesterTimetable/semesterTimetableSlice";
 import { useDispatch, useSelector } from "react-redux";
 import { timeRangeSchema } from "../../../../utils/validation";
+import T from "../../../../i18n/T";
 function BreakPeriod({ handleClose }) {
   const daysOfWeekRef = useRef();
   const breakPeriodState = useSelector(
@@ -19,7 +20,7 @@ function BreakPeriod({ handleClose }) {
     <>
       <div className="d-flex flex-column gap-3">
         <div className="d-flex flex-row align-items-center justify-content-between w-100">
-          <span className="m-0">Break Period</span>
+          <span className="m-0"><T>Break Period</T></span>
           <span
             className="m-0"
             onClick={() => {
@@ -63,7 +64,7 @@ function BreakPeriod({ handleClose }) {
           </div>
           <div>
             <label htmlFor="operationalDays" className="font-size-sm">
-              No Break Days
+              <T>No Break Days</T>
             </label>
             <MultiSelectDropdown
               data={daysOfWeek || []}
@@ -90,7 +91,7 @@ function BreakPeriod({ handleClose }) {
           </div>
           <div>
             <label htmlFor="breakPeriodDaysException" className="font-size-sm">
-              Break Period Days Exception (optional)
+              <T>Break Period Days Exception (optional)</T>
             </label>
             {breakPeriodState.day_exceptions.map((exception) => (
               <div className="d-flex flex-row align-items-center justify-content-between">

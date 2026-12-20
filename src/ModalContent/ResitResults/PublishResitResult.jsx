@@ -5,6 +5,7 @@ import { DateTimeInput } from "../../components/FormComponents/InputComponents";
 import ConfirmDialog from "../../components/Modals/ConfirmDialog";
 import { useFormError } from "../../hooks/form/useFormError";
 import { usePublishResitResult } from "../../hooks/resitResult/usePublishResitResult";
+import T, { tr } from "../../i18n/T";
 
 const MODES = [
   { value: "active", label: "Publish now", hint: "Students see their results right away.", icon: Zap },
@@ -38,14 +39,14 @@ function PublishResitResult({ handleClose, rowData }) {
 
   return (
     <ConfirmDialog
-      title={rescheduling ? "Reschedule Resit Results" : "Publish Resit Results"}
+      title={rescheduling ? tr("Reschedule Resit Results") : tr("Publish Resit Results")}
       icon={Megaphone}
       description={
         ready
           ? `Results of ${rowData?.exam_name ?? "this resit exam"} for ${rowData?.total_candidates ?? 0} candidates will be released to students. Once released, they stay published.`
           : `${pending} ${pending === 1 ? "candidate has" : "candidates have"} not been evaluated yet. Evaluate every candidate before publishing.`
       }
-      confirmLabel={scheduled ? "Schedule" : "Publish"}
+      confirmLabel={scheduled ? tr("Schedule") : tr("Publish")}
       onConfirm={handleConfirm}
       onCancel={handleClose}
       isPending={isPending}
@@ -56,8 +57,8 @@ function PublishResitResult({ handleClose, rowData }) {
     >
       {ready && (
         <div className="d-flex flex-column gap-2 pt-1">
-          <span className="font-size-sm fw-semibold">When should students see them?</span>
-          <div className="row g-2" role="radiogroup" aria-label="When to publish">
+          <span className="font-size-sm fw-semibold"><T>When should students see them?</T></span>
+          <div className="row g-2" role="radiogroup" aria-label={tr("When to publish")}>
             {MODES.map((option) => {
               const selected = mode === option.value;
               const OptionIcon = option.icon;
@@ -84,7 +85,7 @@ function PublishResitResult({ handleClose, rowData }) {
           </div>
           {scheduled && (
             <div className="d-flex flex-column gap-1">
-              <label className="font-size-sm m-0">Publish at</label>
+              <label className="font-size-sm m-0"><T>Publish at</T></label>
               <DateTimeInput
                 value={publishAt}
                 onChange={setPublishAt}

@@ -17,6 +17,7 @@ import {  EXPORT_FORMAT, EXPORT_LABEL } from "@/constants";
 import FormErrorBanner from "../../components/errors/FormErrorBanner";
 import { useFormError } from "../../hooks/form/useFormError";
 import Button from "../../components/Buttons/Button";
+import T from "../../i18n/T";
 function SortableColumnItem({ column }) {
   const {
     attributes,
@@ -130,7 +131,7 @@ function ExportTeacher({ handleClose, rowData }) {
     <>
       <div className="d-flex flex-column font-size-sm">
         <div className="d-flex flex-row align-items-center justify-content-between px-1">
-          <span className="fw-bold">Export Teachers</span>
+          <span className="fw-bold"><T>Export Teachers</T></span>
           <button
             onClick={() => handleClose()}
             className="border-none bg-transparent"
@@ -145,9 +146,9 @@ function ExportTeacher({ handleClose, rowData }) {
           >
             <div>
               <div>
-                <span className="fw-bold">Export Scope</span>
+                <span className="fw-bold"><T>Export Scope</T></span>
                 <p className="text-muted">
-                  Select which records should be included in this export.
+                  <T>Select which records should be included in this export.</T>
                 </p>
               </div>
               <div className="d-flex flex-column gap-2">
@@ -156,12 +157,12 @@ function ExportTeacher({ handleClose, rowData }) {
                   onClick={() => setScope("all")}
                 >
                   <div className="d-flex flex-row align-items-center justify-content-between">
-                    <span className="fw-semibold">All Records</span>
+                    <span className="fw-semibold"><T>All Records</T></span>
                     <span>{allTableData.length} rows </span>
                   </div>
                   <div>
                     <p className="m-0">
-                      Export every record matching the current filters.
+                      <T>Export every record matching the current filters.</T>
                     </p>
                   </div>
                 </div>
@@ -170,12 +171,12 @@ function ExportTeacher({ handleClose, rowData }) {
                   onClick={() => setScope("current")}
                 >
                   <div className="d-flex flex-row align-items-center justify-content-between">
-                    <span className="fw-semibold">Current Page</span>
+                    <span className="fw-semibold"><T>Current Page</T></span>
                     <span>{currentPageRows.length} rows </span>
                   </div>
                   <div>
                     <p className="m-0">
-                      Export only the records visible on this page.
+                      <T>Export only the records visible on this page.</T>
                     </p>
                   </div>
                 </div>
@@ -184,12 +185,12 @@ function ExportTeacher({ handleClose, rowData }) {
                   onClick={() => setScope("selected")}
                 >
                   <div className="d-flex flex-row align-items-center justify-content-between">
-                    <span className="fw-semibold">Selected Rows </span>
+                    <span className="fw-semibold"><T>Selected Rows</T> </span>
                     <span>{selectedRows.length} selected</span>
                   </div>
                   <div>
                     <p className="m-0">
-                      Export only the rows you've selected in the table.
+                      <T>Export only the rows you've selected in the table.</T>
                     </p>
                   </div>
                 </div>
@@ -198,12 +199,12 @@ function ExportTeacher({ handleClose, rowData }) {
                   onClick={() => setScope("filtered")}
                 >
                   <div className="d-flex flex-row align-items-center justify-content-between">
-                    <span className="fw-semibold">Filtered  Rows </span>
+                    <span className="fw-semibold"><T>Filtered  Rows</T> </span>
                     <span>{filteredTableData.length} Rows</span>
                   </div>
                   <div>
                     <p className="m-0">
-                      Export only the rows you've filtered in the table.
+                      <T>Export only the rows you've filtered in the table.</T>
                     </p>
                   </div>
                 </div>
@@ -211,7 +212,7 @@ function ExportTeacher({ handleClose, rowData }) {
             </div>
 
             <div className="d-flex flex-column gap-2">
-              <span className="fw-bold">Format</span>
+              <span className="fw-bold"><T>Format</T></span>
               <div className="d-flex flex-row align-items-center flex-wrap gap-2">
                 <div
                   className={`card p-2 rounded-4 d-flex flex-column gap-2 pointer-cursor ${format === EXPORT_FORMAT.PDF ? "border-primary" : ""}`}
@@ -229,7 +230,7 @@ function ExportTeacher({ handleClose, rowData }) {
                     <span>{EXPORT_LABEL.PDF}</span>
                   </div>
                   <div>
-                    <p className="text-center m-0">Print-ready report (.pdf)</p>
+                    <p className="text-center m-0"><T>Print-ready report (.pdf)</T></p>
                   </div>
                 </div>
                 <div
@@ -245,10 +246,10 @@ function ExportTeacher({ handleClose, rowData }) {
                         height={20}
                       />
                     </span>
-                    <span>Excel</span>
+                    <span><T>Excel</T></span>
                   </div>
                   <div>
-                    <p className="text-center m-0">Editable workbook (.xlsx)</p>
+                    <p className="text-center m-0"><T>Editable workbook (.xlsx)</T></p>
                   </div>
                 </div>
                 <div
@@ -267,7 +268,7 @@ function ExportTeacher({ handleClose, rowData }) {
                     <span className="fw-bold">{EXPORT_LABEL.CSV}</span>
                   </div>
                   <div className="d-flex flex-column align-items-center">
-                    <p className="text-center m-0">Raw data file</p>
+                    <p className="text-center m-0"><T>Raw data file</T></p>
                     <span> (.csv) </span>
                   </div>
                 </div>
@@ -275,7 +276,7 @@ function ExportTeacher({ handleClose, rowData }) {
             </div>
 
             <div className="d-flex flex-column gap-2">
-              <span className="fw-bold">Columns</span>
+              <span className="fw-bold"><T>Columns</T></span>
               <div className="d-flex flex-column gap-4">
                 <input
                   type="search"
@@ -321,7 +322,7 @@ function ExportTeacher({ handleClose, rowData }) {
             </div>
 
             <div className="d-flex flex-column gap-2">
-              <span className="fw-bold">Reorder Columns</span>
+              <span className="fw-bold"><T>Reorder Columns</T></span>
               <div className="d-flex flex-column gap-3">
                 <DndContext
                   collisionDetection={closestCenter}
@@ -346,17 +347,17 @@ function ExportTeacher({ handleClose, rowData }) {
             style={{ width: "50%", maxHeight: "70dvh", height: "auto" }}
             className="d-flex flex-column justify-content-start"
           >
-            <span className="text-center fw-bold">Live Preview</span>
+            <span className="text-center fw-bold"><T>Live Preview</T></span>
             {format === "pdf" && (
               <div className="pdf-preview-doc p-2">
                 <div className="d-flex justify-content-between align-items-start border-bottom pb-2 mb-3">
                   <div>
-                    <div className="fw-semibold ">Teacher Records</div>
+                    <div className="fw-semibold "><T>Teacher Records</T></div>
                     <small className="text-muted">
                       Generated · {new Date().toLocaleDateString()}
                     </small>
                   </div>
-                  <span className="badge primary-background">PDF</span>
+                  <span className="badge primary-background"><T>PDF</T></span>
                 </div>
                 <div
                   className="border rounded font-size-sm overflow-auto width-auto"
@@ -394,7 +395,7 @@ function ExportTeacher({ handleClose, rowData }) {
                 </div>
                 <div className="d-flex justify-content-between mt-2">
                   <small className="text-muted">
-                    Confidential — internal use only
+                    <T>Confidential — internal use only</T>
                   </small>
                   <small className="text-muted">
                     Page 1 of {Math.ceil(getPreviewRows().length / 50)}
@@ -466,10 +467,10 @@ function ExportTeacher({ handleClose, rowData }) {
         />
         <div className="d-flex flex-row align-items-center gap-2 mt-3">
           <Button shape="pill" variant="secondary" className="w-50" onClick={() => handleClose()}>
-            Cancel
+            <T>Cancel</T>
           </Button>
           <Button shape="pill" className="w-50" onClick={() => handleGenerate()}>
-            Generate
+            <T>Generate</T>
           </Button>
         </div>
       </div>

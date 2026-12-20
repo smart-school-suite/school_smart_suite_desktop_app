@@ -3,6 +3,7 @@ import { useState } from "react";
 import { TextAreaInput } from "../../components/FormComponents/InputComponents";
 import { useMarkStudentAsDropout } from "../../hooks/student/useMarkStudentAsDropout";
 import StudentActionDialog from "./StudentActionDialog";
+import T, { tr } from "../../i18n/T";
 
 export const DROPOUT_OUTCOMES = [
   { tone: "lose", text: "They leave the Students list and appear on the Drop-outs page." },
@@ -18,10 +19,10 @@ function MarkAsDropout({ handleClose, rowData }) {
   return (
     <StudentActionDialog
       students={[rowData]}
-      title="Mark as drop-out"
+      title={tr("Mark as drop-out")}
       icon={UserRoundArrowLeft}
       tone="danger"
-      description="Use this when the student has left the school. Nothing is deleted."
+      description={tr("Use this when the student has left the school. Nothing is deleted.")}
       outcomes={DROPOUT_OUTCOMES}
       confirmLabel="Mark as drop-out"
       errorTitle="Failed To Mark As Drop-out"
@@ -31,14 +32,14 @@ function MarkAsDropout({ handleClose, rowData }) {
     >
       <div className="d-flex flex-column gap-1">
         <label className="font-size-xs fw-medium text-iron-500">
-          Reason <span className="fw-light">(optional)</span>
+          <T>Reason</T> <span className="fw-light">(optional)</span>
         </label>
         <TextAreaInput
           value={reason}
           onChange={setReason}
           onValidationChange={() => {}}
           rows={2}
-          placeholder="E.g. transferred to another school"
+          placeholder={tr("E.g. transferred to another school")}
         />
       </div>
     </StudentActionDialog>

@@ -2,6 +2,7 @@ import { useDeleteAnnouncementTag } from "../../hooks/announcement/useDeleteAnno
 import FormErrorBanner from "../../components/errors/FormErrorBanner";
 import { useFormError } from "../../hooks/form/useFormError";
 import Button from "../../components/Buttons/Button";
+import T from "../../i18n/T";
 function DeleteAnnouncementTag({ handleClose, rowData }) {
   const { id: tagId } = rowData;
   const { mutate: deleteTag, isPending } = useDeleteAnnouncementTag();
@@ -14,10 +15,10 @@ function DeleteAnnouncementTag({ handleClose, rowData }) {
   return (
     <>
       <div className="w-100">
-        <h4 className="fw-semibold">Are you Absolutely sure ?</h4>
+        <h4 className="fw-semibold"><T>Are you Absolutely sure ?</T></h4>
         <p className="my-3" style={{ fontSize: "0.85rem" }}>
-          This action cannot be undone. This will Permanently delete This
-          account and remove this account data from our servers
+          <T>This action cannot be undone. This will Permanently delete This
+          account and remove this account data from our servers</T>
         </p>
         <FormErrorBanner
           ref={errorBannerRef}
@@ -34,7 +35,7 @@ function DeleteAnnouncementTag({ handleClose, rowData }) {
                 handleClose();
               }}
             >
-              Cancel
+              <T>Cancel</T>
             </Button>
             <Button
               className="w-50"
@@ -43,7 +44,7 @@ function DeleteAnnouncementTag({ handleClose, rowData }) {
               }}
               loading={isPending}
             >
-              Yes, Delete
+              <T>Yes, Delete</T>
             </Button>
           </div>
         </div>

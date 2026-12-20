@@ -3,6 +3,7 @@ import { NotFoundError } from "../../components/errors/Error";
 import RectangleSkeleton from "../../components/SkeletonPageLoader/RectangularSkeleton";
 import { Icon } from "@iconify/react";
 import { formatISODate } from "../../utils/functions";
+import T from "../../i18n/T";
 function AnnouncementDetails({ handleClose, rowData }) {
   const { id: announcementId } = rowData;
   const {
@@ -14,7 +15,7 @@ function AnnouncementDetails({ handleClose, rowData }) {
     <>
       <div className="d-flex flex-row align-items-center">
         <div className="d-flex flex-row align-items-center justify-content-between mb-3 w-100">
-          <span className="m-0">Announcement Details</span>
+          <span className="m-0"><T>Announcement Details</T></span>
           <span
             className="m-0"
             onClick={() => {
@@ -64,7 +65,7 @@ function AnnouncementDetails({ handleClose, rowData }) {
           <div className="d-flex flex-column gap-2">
             <div>
               <div className="d-flex flex-column gap-1 font-size-sm">
-                <span>Title</span>
+                <span><T>Title</T></span>
                 <span className="fw-semibold">
                   {announcementDetails.data.title}
                 </span>
@@ -72,7 +73,7 @@ function AnnouncementDetails({ handleClose, rowData }) {
             </div>
             <hr />
             <div className="d-flex flex-column gap-1 font-size-sm">
-              <span>Category</span>
+              <span><T>Category</T></span>
               <span className="fw-semibold">
                 {announcementDetails.data.announcement_category.name}
               </span>
@@ -80,7 +81,7 @@ function AnnouncementDetails({ handleClose, rowData }) {
             <hr />
             <div>
               <div className="d-flex flex-column gap-1 font-size-sm">
-                <span>Content</span>
+                <span><T>Content</T></span>
                 <span className="fw-semibold">
                   {announcementDetails.data.content}
                 </span>
@@ -101,7 +102,7 @@ function AnnouncementDetails({ handleClose, rowData }) {
             <hr />
             <div>
               <div className="d-flex flex-column font-size-sm">
-                <span>Published At</span>
+                <span><T>Published At</T></span>
                 <span className="fw-semibold">
                   {announcementDetails.data.published_at ? formatISODate(announcementDetails.data.published_at) : "N/A"}
                 </span>
@@ -110,7 +111,7 @@ function AnnouncementDetails({ handleClose, rowData }) {
             <hr />
             <div>
               <div className="d-flex flex-column font-size-sm">
-                <span>Published At</span>
+                <span><T>Published At</T></span>
                 <span className="fw-semibold">
                   {announcementDetails.data.expires_at ? formatISODate(announcementDetails.data.expires_at) : "N/A"}
                 </span>

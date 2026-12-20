@@ -2,6 +2,7 @@ import FormErrorBanner from "../../components/errors/FormErrorBanner";
 import { useBulkActivateCourse } from "../../hooks/course/useBulkActivateCourse";
 import { useFormError } from "../../hooks/form/useFormError";
 import Button, { CloseButton } from "../../components/Buttons/Button";
+import T from "../../i18n/T";
 function BulkActivateCourse({ handleClose, rowData, bulkData, resetAll }) {
   // The dropdown passes rowData.selectedCourses; the toast icon (ModalButton) passes bulkData.
   const selectedCourses = rowData?.selectedCourses ?? bulkData ?? [];
@@ -30,7 +31,7 @@ function BulkActivateCourse({ handleClose, rowData, bulkData, resetAll }) {
         >
           <div className="d-flex flex-row align-items-center justify-content-between">
             <div>
-              <span className="font-size-sm fw-semibold">Activate Course</span>
+              <span className="font-size-sm fw-semibold"><T>Activate Course</T></span>
             </div>
             <CloseButton onClick={() => handleClose()} />
           </div>
@@ -42,16 +43,16 @@ function BulkActivateCourse({ handleClose, rowData, bulkData, resetAll }) {
           className="mb-2"
         />
         <div className="px-1 d-flex flex-column gap-2 font-size-sm pt-3">
-          <span className="fw-semibold">Are you Absolutely sure ?</span>
+          <span className="fw-semibold"><T>Are you Absolutely sure ?</T></span>
           <p>
-            The selected courses become active and can be scheduled and examined again.
+            <T>The selected courses become active and can be scheduled and examined again.</T>
           </p>
         </div>
 
         <div className="mt-auto border-top p-2" style={{ height: "8dvh" }}>
           <div className="d-flex flex-row align-items-center justify-content-end gap-2 w-100">
             <Button variant="secondary" className="w-50" onClick={handleClose}>
-              Cancel
+              <T>Cancel</T>
             </Button>
             <Button
               className="w-50"
@@ -61,7 +62,7 @@ function BulkActivateCourse({ handleClose, rowData, bulkData, resetAll }) {
               }}
               loading={isPending}
             >
-              Yes, Activate All
+              <T>Yes, Activate All</T>
             </Button>
           </div>
         </div>

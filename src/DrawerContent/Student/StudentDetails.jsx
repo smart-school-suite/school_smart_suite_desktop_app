@@ -10,6 +10,7 @@ import { DAY } from "../../ModalContent/ActivationCode/ActivationParts";
 import { assetUrl } from "../../utils/assets";
 import { SECTION_HEADING_CLASS } from "../../utils/finance/additionalFeePayment";
 import { Row, formatDate } from "../Finance/FeeTransactionDetails";
+import T, { tr } from "../../i18n/T";
 
 // Activation (sub_status) in the words the activation code pages use.
 const ACTIVATION_LABEL = {
@@ -128,40 +129,40 @@ function StudentDetails({ handleClose, drawerData }) {
                       <Badge status={s.sub_status} label={ACTIVATION_LABEL[s.sub_status]} />
                     )}
                     {Boolean(s.dropout_status) && (
-                      <Badge status="dropout" label="Drop-out" variant={BADGE_VARIANT.DANGER} />
+                      <Badge status="dropout" label={tr("Drop-out")} variant={BADGE_VARIANT.DANGER} />
                     )}
                   </div>
                 </div>
               </div>
               <div className="d-flex flex-row border-top">
-                <Fact label="Matricule" value={s.matricule} />
-                <Fact label="Level" value={level} />
-                <Fact label="Batch" value={s.student_batch?.name} last />
+                <Fact label={tr("Matricule")} value={s.matricule} />
+                <Fact label={tr("Level")} value={level} />
+                <Fact label={tr("Batch")} value={s.student_batch?.name} last />
               </div>
             </section>
 
-            <Section title="Academic">
+            <Section title={tr("Academic")}>
               <div className="border rounded-3 d-flex flex-column gap-2 p-2">
-                <Row label="Specialty">{show(specialty?.specialty_name)}</Row>
-                <Row label="Department">{show(specialty?.department?.department_name)}</Row>
-                <Row label="Fee payment">
+                <Row label={tr("Specialty")}>{show(specialty?.specialty_name)}</Row>
+                <Row label={tr("Department")}>{show(specialty?.department?.department_name)}</Row>
+                <Row label={tr("Fee payment")}>
                   {show(PAYMENT_FORMAT_LABEL[s.payment_format] ?? s.payment_format)}
                 </Row>
-                <Row label="Admitted">{formatDate(s.created_at, DAY)}</Row>
-                <Row label="Heard about us">{show(s.student_source?.name)}</Row>
+                <Row label={tr("Admitted")}>{formatDate(s.created_at, DAY)}</Row>
+                <Row label={tr("Heard about us")}>{show(s.student_source?.name)}</Row>
               </div>
             </Section>
 
-            <Section title="Personal">
+            <Section title={tr("Personal")}>
               <div className="border rounded-3 d-flex flex-column gap-2 p-2">
-                <Row label="Email">{show(s.email)}</Row>
-                <Row label="Phone">{show(s.phone)}</Row>
-                <Row label="Gender">{show(s.gender?.name)}</Row>
-                <Row label="Date of birth">{birthday(s.DOB)}</Row>
+                <Row label={tr("Email")}>{show(s.email)}</Row>
+                <Row label={tr("Phone")}>{show(s.phone)}</Row>
+                <Row label={tr("Gender")}>{show(s.gender?.name)}</Row>
+                <Row label={tr("Date of birth")}>{birthday(s.DOB)}</Row>
               </div>
             </Section>
 
-            <Section title="Guardian">
+            <Section title={tr("Guardian")}>
               {guardian ? (
                 <div className="border rounded-3 d-flex flex-column">
                   <div className="d-flex flex-row align-items-center gap-2 p-2 border-bottom">
@@ -190,7 +191,7 @@ function StudentDetails({ handleClose, drawerData }) {
                 </div>
               ) : (
                 <span className="border rounded-3 p-2 text-iron-500">
-                  No guardian linked to this student.
+                  <T>No guardian linked to this student.</T>
                 </span>
               )}
             </Section>
@@ -200,7 +201,7 @@ function StudentDetails({ handleClose, drawerData }) {
       <div className="drawer-footer font-size-sm">
         <div className="d-flex flex-row align-items-center justify-content-end w-100 p-2 border-top">
           <Button variant="ghost" onClick={() => handleClose?.()}>
-            Close
+            <T>Close</T>
           </Button>
         </div>
       </div>

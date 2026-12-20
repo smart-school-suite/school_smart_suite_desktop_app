@@ -1,5 +1,6 @@
 import { forwardRef, useCallback, useEffect, useImperativeHandle, useState } from "react";
 import { useSelector } from "react-redux";
+import { tr } from "../../../i18n/T";
 
 export const TextAreaInput = forwardRef(
   (
@@ -46,7 +47,7 @@ export const TextAreaInput = forwardRef(
           onValidationChange?.(true);
           return true;
         } catch (err) {
-          setInputError(err.message || "Invalid input");
+          setInputError(tr(err.message || "Invalid input"));
           onValidationChange?.(false);
           return false;
         }
@@ -111,7 +112,7 @@ export const TextAreaInput = forwardRef(
       isInputTouched && inputError
         ? inputError
         : isInputTouched && !inputError && inputValue
-          ? "Looks Good!"
+          ? tr("Looks Good!")
           : "";
 
     const feedbackClasses = [

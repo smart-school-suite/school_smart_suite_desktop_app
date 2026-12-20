@@ -7,6 +7,7 @@ import FormErrorBanner from "../../components/errors/FormErrorBanner";
 import { useFormError } from "../../hooks/form/useFormError";
 import { useChangeSchoolAdminPassword } from "../../hooks/schoolAdmin/useChangeSchoolAdminPassword";
 import Button from "../../components/Buttons/Button";
+import T, { tr } from "../../i18n/T";
 const MIN_LENGTH = 8;
 const EMPTY = { current_password: "", new_password: "", new_password_confirmation: "" };
 
@@ -82,7 +83,7 @@ export default function ChangePassword({ handleClose }) {
           <span>Use at least {MIN_LENGTH} characters. A mix of letters, numbers and symbols is harder to guess.</span>
         </div>
 
-        <Field label="Current password">
+        <Field label={tr("Current password")}>
           <TextInput
             ref={refs.current_password}
             type={type}
@@ -90,11 +91,11 @@ export default function ChangePassword({ handleClose }) {
             onChange={setField("current_password")}
             onValidationChange={ignoreValidity}
             validationSchema={schemas.current_password}
-            placeholder="Your current password"
+            placeholder={tr("Your current password")}
           />
         </Field>
 
-        <Field label="New password" hint={`At least ${MIN_LENGTH} characters.`}>
+        <Field label={tr("New password")} hint={`At least ${MIN_LENGTH} characters.`}>
           <TextInput
             ref={refs.new_password}
             type={type}
@@ -102,11 +103,11 @@ export default function ChangePassword({ handleClose }) {
             onChange={setField("new_password")}
             onValidationChange={ignoreValidity}
             validationSchema={schemas.new_password}
-            placeholder="A new password"
+            placeholder={tr("A new password")}
           />
         </Field>
 
-        <Field label="Confirm new password">
+        <Field label={tr("Confirm new password")}>
           <TextInput
             ref={refs.new_password_confirmation}
             type={type}
@@ -114,7 +115,7 @@ export default function ChangePassword({ handleClose }) {
             onChange={setField("new_password_confirmation")}
             onValidationChange={ignoreValidity}
             validationSchema={schemas.new_password_confirmation}
-            placeholder="Type the new password again"
+            placeholder={tr("Type the new password again")}
           />
         </Field>
 
@@ -125,7 +126,7 @@ export default function ChangePassword({ handleClose }) {
             checked={showPasswords}
             onChange={(event) => setShowPasswords(event.target.checked)}
           />
-          Show passwords
+          <T>Show passwords</T>
         </label>
 
         <button type="submit" className="d-none" aria-hidden="true" tabIndex={-1} />
@@ -133,9 +134,9 @@ export default function ChangePassword({ handleClose }) {
 
       <div className="drawer-footer border-top px-3 py-2">
         <Button variant="secondary" onClick={handleClose} disabled={isPending}>
-          Cancel
+          <T>Cancel</T>
         </Button>
-        <Button loading={isPending} onClick={save} disabled={isPending}>Change password</Button>
+        <Button loading={isPending} onClick={save} disabled={isPending}><T>Change password</T></Button>
       </div>
     </div>
   );

@@ -16,6 +16,7 @@ import HorizontalDashedLine from "../../components/DashedLine/HorizonetalDashedL
 import FormErrorBanner from "../../components/errors/FormErrorBanner";
 import { useFormError } from "../../hooks/form/useFormError";
 import Button from "../../components/Buttons/Button";
+import T from "../../i18n/T";
 function UpdateResitExam({ drawerData, handleClose }) {
   const { id: examId } = drawerData;
   const [isValid, setIsValid] = useState({
@@ -84,7 +85,7 @@ function UpdateResitExam({ drawerData, handleClose }) {
         />
         <div>
           <label htmlFor="weightedMark" className="font-size-sm">
-            Exam Score
+            <T>Exam Score</T>
           </label>
           <NumberInput
             onChange={(value) =>
@@ -113,9 +114,9 @@ function UpdateResitExam({ drawerData, handleClose }) {
           <HorizontalDashedLine dashed={false} color="#ccc" thickness={0.5} />
           <div className="d-flex flex-row align-items-center justify-content-between p-2">
             <Button variant="ghost" onClick={() => handleClose()}>
-              Cancel
+              <T>Cancel</T>
             </Button>
-            <Button onClick={() => handleExamUpdate()} loading={isPending}>Update Resit Exam</Button>
+            <Button onClick={() => handleExamUpdate()} loading={isPending}><T>Update Resit Exam</T></Button>
           </div>
         </div>
       </div>

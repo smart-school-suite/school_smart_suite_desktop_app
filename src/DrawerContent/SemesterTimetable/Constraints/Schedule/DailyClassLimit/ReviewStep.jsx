@@ -6,6 +6,7 @@ import { setDailyClassLimitsEnabled } from "../../../../../Slices/SemesterTimeta
 import { isValidLimit, useSchoolDays } from "./dailyClassLimits";
 import { anyShort, CellLegend, WeekPreview } from "./PeriodCells";
 import Button from "../../../../../components/Buttons/Button";
+import T, { tr } from "../../../../../i18n/T";
 function ReviewStep({ handleClose, previousStep, goToStep }) {
   const dispatch = useDispatch();
   const { limits, rows } = useSchoolDays();
@@ -15,7 +16,7 @@ function ReviewStep({ handleClose, previousStep, goToStep }) {
     dispatch(setDailyClassLimitsEnabled(true));
     handleClose();
     toast.custom(
-      <ToastSuccess title="Configuration Successful" description="Classes per day will be applied the next time you generate." />,
+      <ToastSuccess title={tr("Configuration Successful")} description={tr("Classes per day will be applied the next time you generate.")} />,
     );
   };
 
@@ -26,8 +27,8 @@ function ReviewStep({ handleClose, previousStep, goToStep }) {
 
   return (
     <WizardStep
-      title="Review classes per day"
-      description="Every day with its limits."
+      title={tr("Review classes per day")}
+      description={tr("Every day with its limits.")}
       footer={
         <WizardFooter
           onBack={previousStep}
@@ -40,10 +41,10 @@ function ReviewStep({ handleClose, previousStep, goToStep }) {
       }
     >
       <Section
-        label="Your week"
+        label={tr("Your week")}
         action={
           <Button variant="link" icon="lucide:pencil" onClick={() => goToStep("CUSTOM_CLASS_LIMIT_DAYS")}>
-            Edit days
+            <T>Edit days</T>
           </Button>
         }
       >
@@ -56,7 +57,7 @@ function ReviewStep({ handleClose, previousStep, goToStep }) {
       {limits.enabled && (
         <Section>
           <Button variant="ghost" size="sm" icon="lucide:power" onClick={turnOff}>
-            Stop limiting classes per day
+            <T>Stop limiting classes per day</T>
           </Button>
         </Section>
       )}

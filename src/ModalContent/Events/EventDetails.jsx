@@ -3,6 +3,7 @@ import { Icon } from "@iconify/react";
 import RectangleSkeleton from "../../components/SkeletonPageLoader/RectangularSkeleton";
 import { formatISODate } from "../../utils/functions";
 import RichTextContent from "../../components/TextComponents/RichTextContent";
+import T from "../../i18n/T";
 function EventDetails({ handleClose, rowData }) {
   const { id: schoolEventId } = rowData;
   const {
@@ -16,7 +17,7 @@ function EventDetails({ handleClose, rowData }) {
         className="d-flex flex-row align-items-center justify-content-between w-100"
         style={{ height: "5%" }}
       >
-        <span className="m-0">Event Details</span>
+        <span className="m-0"><T>Event Details</T></span>
         <span
           className="m-0"
           onClick={() => {
@@ -96,14 +97,14 @@ function EventDetails({ handleClose, rowData }) {
             <div>
             <span className="font-size-xs gainsboro-color">system info</span>
               <div className="d-flex flex-column gap-1">
-                <span className="font-size-sm">Created At</span>
+                <span className="font-size-sm"><T>Created At</T></span>
                 <span className="font-size-sm">
                   {formatISODate(eventDetails.data.created_at)}
                 </span>
               </div>
               <hr />
               <div className="d-flex flex-column gap-1">
-                <span className="font-size-sm">Updated At</span>
+                <span className="font-size-sm"><T>Updated At</T></span>
                 <span className="font-size-sm">
                   {formatISODate(eventDetails.data.updated_at)}
                 </span>

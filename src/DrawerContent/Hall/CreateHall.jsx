@@ -15,6 +15,7 @@ import { useCreateHall } from "../../hooks/hall/useCreateHall";
 import { useGetHallTypes } from "../../hooks/hall/useGetHallTypes";
 import { allFieldsValid } from "../../utils/functions";
 import Button from "../../components/Buttons/Button";
+import T from "../../i18n/T";
 function CreateHall({ handleClose }) {
   const { mutate: createHall, isPending } = useCreateHall(handleClose);
   const { formError, errorBannerRef, setClientError, handleServerError, clearFormError } =
@@ -92,7 +93,7 @@ function CreateHall({ handleClose }) {
         <div className="d-flex flex-column gap-3">
           <div>
             <label htmlFor="courseTitle" className="font-size-sm">
-              Hall Name
+              <T>Hall Name</T>
             </label>
             <TextInput
               placeholder={"e.g Amphitheater hall"}
@@ -118,7 +119,7 @@ function CreateHall({ handleClose }) {
           </div>
           <div>
             <label htmlFor="hallLocation" className="font-size-sm">
-              Hall Location
+              <T>Hall Location</T>
             </label>
             <TextInput
               placeholder={"e.g Block C"}
@@ -144,7 +145,7 @@ function CreateHall({ handleClose }) {
           </div>
           <div>
             <label htmlFor="hallCapacity" className="font-size-sm">
-              Hall Capacity
+              <T>Hall Capacity</T>
             </label>
             <NumberInput
               placeholder={"e.g 100"}
@@ -170,7 +171,7 @@ function CreateHall({ handleClose }) {
           </div>
           <div>
             <label htmlFor="hallType" className="font-size-sm">
-              Hall Type
+              <T>Hall Type</T>
             </label>
             <MultiSelectDropdown
               data={hallTypes?.data || []}
@@ -197,9 +198,9 @@ function CreateHall({ handleClose }) {
           <HorizontalDashedLine dashed={false} color="#ccc" thickness={0.5} />
           <div className="d-flex flex-row align-items-center justify-content-between p-2">
             <Button variant="ghost" onClick={() => handleClose()}>
-              Cancel
+              <T>Cancel</T>
             </Button>
-            <Button onClick={() => handleSubmit()} loading={isPending}>Create Hall</Button>
+            <Button onClick={() => handleSubmit()} loading={isPending}><T>Create Hall</T></Button>
           </div>
         </div>
       </div>

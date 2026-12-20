@@ -15,6 +15,7 @@ import {
 import { dayShortLabel, formatTime } from "../../../../utils/semesterTimetable/timeUtils";
 import SlotCard from "../components/SlotCard";
 import Button from "../../../../components/Buttons/Button";
+import T, { tr } from "../../../../i18n/T";
 /** Minutes until the proposal expires, refreshed every 15 seconds. */
 const useMinutesLeft = (expiresAt) => {
   const [now, setNow] = useState(() => Date.now());
@@ -39,7 +40,7 @@ function PickSlotsStep({ nextStep, previousStep, drawerData }) {
   if (!proposal) {
     return (
       <WizardStep footer={<WizardFooter onBack={previousStep} />}>
-        <EmptyState title="No slots yet" text="Go back, choose the days and duration, and find free slots." />
+        <EmptyState title={tr("No slots yet")} text="Go back, choose the days and duration, and find free slots." />
       </WizardStep>
     );
   }
@@ -60,7 +61,7 @@ function PickSlotsStep({ nextStep, previousStep, drawerData }) {
             <div className="d-flex flex-row align-items-center gap-3" style={{ minWidth: 0 }}>
               <Button variant="ghost" onClick={previousStep}>
                 <ArrowLeft size={16} />
-                <span>Back</span>
+                <span><T>Back</T></span>
               </Button>
               <div className="d-flex flex-column" style={{ minWidth: 0 }}>
                 <span className="fw-semibold">
@@ -79,10 +80,10 @@ function PickSlotsStep({ nextStep, previousStep, drawerData }) {
             </div>
             <div className="d-flex flex-row align-items-center gap-2 flex-shrink-0">
               {ready && (
-                <span className="rounded-pill px-2 font-size-xs fw-medium bg-fern-50 text-fern-700">Ready</span>
+                <span className="rounded-pill px-2 font-size-xs fw-medium bg-fern-50 text-fern-700"><T>Ready</T></span>
               )}
               <Button onClick={nextStep} disabled={!ready}>
-                <span>Review selection</span>
+                <span><T>Review selection</T></span>
                 <ArrowRight size={16} />
               </Button>
             </div>
@@ -99,7 +100,7 @@ function PickSlotsStep({ nextStep, previousStep, drawerData }) {
           <Chip tone={picks.length ? (missingHall ? "selected" : "ready") : "muted"}>
             {picks.length} of {maxPicks} selected
           </Chip>
-          <Chip title="From App Configuration · Timetable Settings">
+          <Chip title={tr("From App Configuration · Timetable Settings")}>
             Teacher preferences {proposal.teacher_preference}
           </Chip>
           {minutesLeft !== null && (
@@ -113,10 +114,10 @@ function PickSlotsStep({ nextStep, previousStep, drawerData }) {
           <div className="jcs-alert jcs-alert--warn mb-3" role="alert">
             <Icon icon="lucide:timer-off" width={18} height={18} className="jcs-alert__icon" />
             <div className="d-flex flex-column gap-1">
-              <span className="fw-semibold">These slots have expired</span>
-              <span>Free times can change, so find them again before saving. Your picks will be cleared.</span>
+              <span className="fw-semibold"><T>These slots have expired</T></span>
+              <span><T>Free times can change, so find them again before saving. Your picks will be cleared.</T></span>
               <Button variant="link" icon="lucide:refresh-cw" onClick={() => runGenerate()}>
-                {generate.isPending ? "Finding free slots…" : "Find free slots again"}
+                {generate.isPending ? tr("Finding free slots…") : tr("Find free slots again")}
               </Button>
             </div>
           </div>
@@ -151,7 +152,7 @@ function PickSlotsStep({ nextStep, previousStep, drawerData }) {
                     className="d-inline-flex align-items-center gap-1 border-0 bg-transparent font-size-xs text-iron-600 hover-text-primary"
                     onClick={() => runGenerate()}
                   >
-                    <RefreshCw size={12} /> {generate.isPending ? "Finding…" : "Find again"}
+                    <RefreshCw size={12} /> {generate.isPending ? tr("Finding…") : tr("Find again")}
                   </button>
                 )}
               </div>

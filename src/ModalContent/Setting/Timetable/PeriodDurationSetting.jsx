@@ -5,6 +5,7 @@ import { useGetSemesterTimetablePeriods } from "../../../hooks/semesterTimetable
 import FormErrorBanner from "../../../components/errors/FormErrorBanner";
 import { useFormError } from "../../../hooks/form/useFormError";
 import Button, { CloseButton } from "../../../components/Buttons/Button";
+import T, { tr } from "../../../i18n/T";
 function PeriodDurationSetting({ handleClose = () => {}, rowData }) {
   const {
     data: periods,
@@ -74,7 +75,7 @@ function PeriodDurationSetting({ handleClose = () => {}, rowData }) {
         >
           <div className="d-flex flex-row align-items-center justify-content-between">
             <div>
-              <span className="font-size-sm fw-semibold">Period Duration</span>
+              <span className="font-size-sm fw-semibold"><T>Period Duration</T></span>
             </div>
             <CloseButton onClick={handleClose} disabled={isPending} />
           </div>
@@ -98,7 +99,7 @@ function PeriodDurationSetting({ handleClose = () => {}, rowData }) {
               htmlFor="periodDurationSelect"
               className="font-size-sm fw-medium"
             >
-              Period Duration
+              <T>Period Duration</T>
             </label>
             <CustomDropdown
               data={
@@ -118,7 +119,7 @@ function PeriodDurationSetting({ handleClose = () => {}, rowData }) {
               displayKey={["name", "minutes"]}
               valueKey={["id"]}
               direction="up"
-              placeholder="Select Period Duration"
+              placeholder={tr("Select Period Duration")}
               error={durationError}
               errorMessage="Period Duration Required"
               onError={(msg) => setDurationError(msg)}
@@ -136,9 +137,9 @@ function PeriodDurationSetting({ handleClose = () => {}, rowData }) {
               onClick={handleClose}
               disabled={isPending}
             >
-              Cancel
+              <T>Cancel</T>
             </Button>
-            <Button className="w-50" onClick={handleUpdate} loading={isPending}>Save Changes</Button>
+            <Button className="w-50" onClick={handleUpdate} loading={isPending}><T>Save Changes</T></Button>
           </div>
         </div>
       </div>

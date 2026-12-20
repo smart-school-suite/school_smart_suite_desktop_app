@@ -3,6 +3,7 @@ import { Dot } from "lucide-react";
 import ChipRow from "../../components/Card/ChipRow";
 import { CourseIcon } from "../../icons/Icons";
 import { htmlToPlainText } from "../../utils/richText/richText";
+import { tr } from "../../i18n/T";
 
 // Compact course header shared by the course assignment drawers.
 export default function CourseSummary({ course }) {
@@ -37,7 +38,7 @@ export default function CourseSummary({ course }) {
           {htmlToPlainText(course.description)}
         </p>
       )}
-      {types.length > 0 && <ChipRow items={types} label="Course types" />}
+      {types.length > 0 && <ChipRow items={types} label={tr("Course types")} />}
     </div>
   );
 }

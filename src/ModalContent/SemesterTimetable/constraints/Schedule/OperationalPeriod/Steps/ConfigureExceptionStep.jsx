@@ -10,6 +10,7 @@ import VerticalDashedLine from "../../../../../../components/DashedLine/Vertical
 import { parse, differenceInMinutes } from "date-fns";
 import { timeRangeSchema } from "../../../../../../utils/validation";
 import Button from "../../../../../../components/Buttons/Button";
+import T from "../../../../../../i18n/T";
 function ConfigureExceptionStep({
   handleClose,
   nextStep,
@@ -43,7 +44,7 @@ function ConfigureExceptionStep({
     <>
       <div className="px-2 d-flex flex-column gap-4">
         <div className="d-flex flex-row align-items-center justify-content-between">
-          <span className="fw-semibold">Configure Custom Operating Days</span>
+          <span className="fw-semibold"><T>Configure Custom Operating Days</T></span>
           <span
             onClick={() => {
               handleClose();
@@ -54,7 +55,7 @@ function ConfigureExceptionStep({
         </div>
         <div className="font-size-sm d-flex flex-row align-items-center justify-content-between">
           <p style={{ width: "500px" }}>
-            Adjust the operating hours for the days you selected.
+            <T>Adjust the operating hours for the days you selected.</T>
           </p>
           <p className="text-capitalize">
             step {currentStep} of {fullStep} completed
@@ -146,12 +147,12 @@ function ConfigureExceptionStep({
               <span>
                 <Icon icon="material-symbols:arrow-back-rounded" />
               </span>
-              <span>Back</span>
+              <span><T>Back</T></span>
             </Button>
           </div>
           <div>
             <Button onClick={nextStep}>
-              Next Step
+              <T>Next Step</T>
             </Button>
           </div>
         </div>

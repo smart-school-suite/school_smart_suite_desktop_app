@@ -1,3 +1,4 @@
+import { tr } from "../../i18n/T";
 import * as Yup from "yup";
 
 export const courseCodeSchema = ({
@@ -10,11 +11,11 @@ export const courseCodeSchema = ({
     .trim()
     .min(
       min,
-      messages.min || `Course code must be at least ${min} characters long.`,
+      messages.min || (() => tr("Course code must be at least {{min}} characters long.", { min })),
     )
     .max(
       max,
-      messages.max || `Course code cannot be more than ${max} characters.`,
+      messages.max || (() => tr("Course code cannot be more than {{max}} characters.", { max })),
     )
     .matches(
       /^[A-Za-z0-9]+$/, // letters & numbers only, any order
@@ -40,8 +41,8 @@ export const promoCodeSchema = ({
   let schema = Yup.string()
     .trim()
     .uppercase()
-    .min(min, messages.min || `Promo code must be at least ${min} characters.`)
-    .max(max, messages.max || `Promo code cannot exceed ${max} characters.`)
+    .min(min, messages.min || (() => tr("Promo code must be at least {{min}} characters.", { min })))
+    .max(max, messages.max || (() => tr("Promo code cannot exceed {{max}} characters.", { max })))
     .matches(
       /^[A-Z0-9]*$/,
       messages.invalid || "Promo code can only contain letters and numbers.",

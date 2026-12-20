@@ -5,6 +5,7 @@ import { TextAreaInput } from "../../components/FormComponents/InputComponents";
 import ConfirmDialog from "../../components/Modals/ConfirmDialog";
 import { useFormError } from "../../hooks/form/useFormError";
 import { useBulkPromotionDecision } from "../../hooks/promotionRecord/useBulkPromotionDecision";
+import T, { tr } from "../../i18n/T";
 
 /**
  * The selected records, whichever way the dialog was opened: the toast's
@@ -80,7 +81,7 @@ export default function PromotionRecordBulkConfirm({
           <ChipRow
             items={eligible.map((record) => ({ key: record.id, label: studentLabel(record) }))}
             variant="primary"
-            label="Affected students"
+            label={tr("Affected students")}
           />
         )}
         {skipped.length > 0 && (
@@ -101,13 +102,13 @@ export default function PromotionRecordBulkConfirm({
         )}
         {eligible.length > 0 && (
           <div className="d-flex flex-column gap-1 font-size-sm">
-            <span className="fw-medium">Note (Optional)</span>
+            <span className="fw-medium"><T>Note (Optional)</T></span>
             <TextAreaInput
               rows={3}
               value={note}
               onChange={(value) => setNote(value ?? "")}
               onValidationChange={(valid) => setNoteValid(valid)}
-              placeholder="Saved on every affected record, e.g. why this decision was made"
+              placeholder={tr("Saved on every affected record, e.g. why this decision was made")}
               validationSchema={textareaSchema({ required: false })}
               optional
             />

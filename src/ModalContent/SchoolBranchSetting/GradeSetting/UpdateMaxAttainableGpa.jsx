@@ -10,6 +10,7 @@ import {
 import FormErrorBanner from "../../../components/errors/FormErrorBanner";
 import { useFormError } from "../../../hooks/form/useFormError";
 import Button from "../../../components/Buttons/Button";
+import T from "../../../i18n/T";
 function UpdateMaxAttainableGpa({ handleClose, rowData }){
   const { formError, errorBannerRef, setClientError, handleServerError, clearFormError } =
     useFormError("Failed To Update Max Attainable Gpa");
@@ -43,7 +44,7 @@ function UpdateMaxAttainableGpa({ handleClose, rowData }){
      return (
         <>
               <div className="d-flex flex-row align-items-center justify-content-between mb-3 w-100">
-        <span className="m-0">Update Max Attainable Gpa</span>
+        <span className="m-0"><T>Update Max Attainable Gpa</T></span>
         <span
           className="m-0"
           onClick={() => {
@@ -55,7 +56,7 @@ function UpdateMaxAttainableGpa({ handleClose, rowData }){
       </div>
       <div className="w-100">
         <label htmlFor="maxAttainableGpa" className="font-size-sm">
-          Max Attainable GPA
+          <T>Max Attainable GPA</T>
         </label>
         <TextInput
           placeholder={rowData.value}
@@ -91,7 +92,7 @@ function UpdateMaxAttainableGpa({ handleClose, rowData }){
         }}
         loading={isPending}
       >
-        Update Max Attainable GPA
+        <T>Update Max Attainable GPA</T>
       </Button>
         </>
      )

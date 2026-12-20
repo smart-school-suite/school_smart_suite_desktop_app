@@ -7,6 +7,7 @@ import {
   sortDays,
   toMinutes,
 } from "../../../../utils/semesterTimetable/timeUtils";
+import { tr } from "../../../../i18n/T";
 
 const DEFAULT_START = 8 * 60;
 const DEFAULT_END = 17 * 60;
@@ -30,7 +31,7 @@ function TimetablePreview({ days, slots, checks, onSelect }) {
   const position = (minutes) => `${((minutes - start) / span) * 100}%`;
 
   return (
-    <div className="jcs-preview" aria-label="Week preview">
+    <div className="jcs-preview" aria-label={tr("Week preview")}>
       <div className="jcs-preview__axis" aria-hidden="true">
         {hours.map((minutes) => (
           <span key={minutes} style={{ top: position(minutes) }}>

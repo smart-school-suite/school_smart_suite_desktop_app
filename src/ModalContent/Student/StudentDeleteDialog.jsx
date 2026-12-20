@@ -4,6 +4,7 @@ import ConfirmDialog from "../../components/Modals/ConfirmDialog";
 import { useFormError } from "../../hooks/form/useFormError";
 import { useCheckStudentDeletion } from "../../hooks/student/useCheckStudentDeletion";
 import { Outcomes, plural, SelectedStudents, studentName } from "./StudentActionDialog";
+import T, { tr } from "../../i18n/T";
 
 const blockerText = (blockers) =>
   blockers.map(({ label, count }) => plural(count, label)).join(", ");
@@ -15,7 +16,7 @@ function Checking() {
   return (
     <div className="d-flex flex-row align-items-center gap-2 border rounded-3 p-2 text-iron-500">
       <span className="spinner-border spinner-border-sm flex-shrink-0" style={{ width: 14, height: 14, borderWidth: 2 }} />
-      <span>Checking for payments, results and other records…</span>
+      <span><T>Checking for payments, results and other records…</T></span>
     </div>
   );
 }
@@ -40,7 +41,7 @@ export default function StudentDeleteDialog({ students, onDelete, isPending, han
   const ids = students.map((student) => student.id);
   const { data: check, isLoading, isError } = useCheckStudentDeletion(ids);
   const { formError, errorBannerRef, handleServerError, clearFormError } = useFormError(
-    students.length === 1 ? "Failed To Delete Student" : "Failed To Delete Students",
+    students.length === 1 ? tr("Failed To Delete Student") : tr("Failed To Delete Students"),
   );
 
   const single = students.length === 1;
@@ -59,7 +60,7 @@ export default function StudentDeleteDialog({ students, onDelete, isPending, han
 
   let description;
   if (isLoading) {
-    description = single ? "Checking whether this student can be deleted." : "Checking which students can be deleted.";
+    description = single ? tr("Checking whether this student can be deleted.") : tr("Checking which students can be deleted.");
   } else if (isError) {
     description = "We couldn't check their records. Students with payments, results or other history can't be deleted; you'll be told if that's the case.";
   } else if (single) {
@@ -71,19 +72,19 @@ export default function StudentDeleteDialog({ students, onDelete, isPending, han
       description = "None of these students can be deleted because the school already holds records for them.";
     } else {
       description = `${deletable.length} of ${plural(results.length, "student")} can be deleted. ${
-        blocked.length ? "The others already have records and are kept." : "None of them have history yet."
+        blocked.length ? tr("The others already have records and are kept.") : tr("None of them have history yet.")
       } This can't be undone.`;
     }
   }
 
   return (
     <ConfirmDialog
-      title={single ? "Delete student" : "Delete students"}
+      title={single ? tr("Delete student") : tr("Delete students")}
       icon={Trash2}
       tone="danger"
       description={description}
       confirmLabel={!single && idsToDelete.length ? `Delete ${plural(idsToDelete.length, "student")}` : "Delete"}
-      cancelLabel={check && !deletable.length ? "Close" : "Cancel"}
+      cancelLabel={check && !deletable.length ? tr("Close") : tr("Cancel")}
       onConfirm={handleConfirm}
       onCancel={handleClose}
       isPending={isPending}
@@ -99,7 +100,7 @@ export default function StudentDeleteDialog({ students, onDelete, isPending, han
 
       {check && single && blocked.length > 0 && (
         <Outcomes
-          title="Records that keep this student"
+          title={tr("Records that keep this student")}
           items={blocked[0].blockers.map(({ label, count }) => ({ tone: "keep", text: plural(count, label) }))}
         />
       )}
@@ -109,7 +110,7 @@ export default function StudentDeleteDialog({ students, onDelete, isPending, han
           <span className="font-size-xs fw-medium text-iron-500">Will be deleted · {deletable.length}</span>
           <ChipRow
             items={deletable.map((student) => ({ key: student.id, label: student.name }))}
-            label="Students that will be deleted"
+            label={tr("Students that will be deleted")}
           />
         </div>
       )}
@@ -127,7 +128,7 @@ export default function StudentDeleteDialog({ students, onDelete, isPending, han
 
       {(isError || deletable.length > 0) && (
         <Outcomes
-          title={single ? "Removed with the student" : "Removed with each deleted student"}
+          title={single ? tr("Removed with the student") : tr("Removed with each deleted student")}
           items={removes.map((text) => ({ tone: "lose", text }))}
         />
       )}

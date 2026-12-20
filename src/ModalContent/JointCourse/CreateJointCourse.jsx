@@ -22,6 +22,7 @@ import FormErrorBanner from "../../components/errors/FormErrorBanner";
 import { useFormError } from "../../hooks/form/useFormError";
 import { RichTextEditor } from "../../components/FormComponents/RichTextEditor/RichTextEditor";
 import Button from "../../components/Buttons/Button";
+import T, { tr } from "../../i18n/T";
 function CreateJointCourse({ handleClose }) {
   const courseCodeRef = useRef();
   const courseTitleRef = useRef();
@@ -107,7 +108,7 @@ function CreateJointCourse({ handleClose }) {
     <>
       <div className="w-100">
         <div className="d-flex flex-row align-items-center justify-content-between mb-3 w-100">
-          <span className="m-0">Create Joint Course</span>
+          <span className="m-0"><T>Create Joint Course</T></span>
           <span
             className="m-0"
             onClick={() => {
@@ -120,7 +121,7 @@ function CreateJointCourse({ handleClose }) {
         <div>
           <div>
             <label htmlFor="courseTitle" className="font-size-sm">
-              Course Title
+              <T>Course Title</T>
             </label>
             <TextInput
               placeholder={"e.g Engineering Mathematics"}
@@ -147,7 +148,7 @@ function CreateJointCourse({ handleClose }) {
           <div className="d-flex flex-row align-items-center gap-2 w-100">
             <div className="w-50">
               <label htmlFor="courseCode" className="font-size-sm">
-                Course Code
+                <T>Course Code</T>
               </label>
               <TextInput
                 placeholder={"e.g SWE005"}
@@ -173,7 +174,7 @@ function CreateJointCourse({ handleClose }) {
             </div>
             <div className="w-50">
               <label htmlFor="courseCredit" className="font-size-sm">
-                Course Credit
+                <T>Course Credit</T>
               </label>
               <NumberInput
                 placeholder={"e.g 2 Credit"}
@@ -201,7 +202,7 @@ function CreateJointCourse({ handleClose }) {
           </div>
           <div>
             <label htmlFor="hallType" className="font-size-sm">
-              Course Type
+              <T>Course Type</T>
             </label>
             <MultiSelectDropdown
               data={courseTypes?.data || []}
@@ -223,7 +224,7 @@ function CreateJointCourse({ handleClose }) {
           </div>
           <div>
             <label htmlFor="semester" className="font-size-sm">
-              Semester
+              <T>Semester</T>
             </label>
             <CustomDropdown
               data={semesters?.data || []}
@@ -239,7 +240,7 @@ function CreateJointCourse({ handleClose }) {
               onError={(msg) =>
                 handleStateChange("semester_id", msg, setErrors)
               }
-              placeholder="Select Semester"
+              placeholder={tr("Select Semester")}
               optional={false}
               ref={semesterRef}
               value={formData.semester_id}
@@ -247,7 +248,7 @@ function CreateJointCourse({ handleClose }) {
           </div>
           <div>
             <label htmlFor="specialty" className="font-size-sm">
-              Specialty
+              <T>Specialty</T>
             </label>
             <MultiSelectDropdown
               data={specialty?.data || []}
@@ -269,7 +270,7 @@ function CreateJointCourse({ handleClose }) {
           </div>
           <div>
             <label htmlFor="courseDescription" className="font-size-sm">
-              Course Description
+              <T>Course Description</T>
             </label>
             <RichTextEditor
               onChange={(value) =>
@@ -312,7 +313,7 @@ function CreateJointCourse({ handleClose }) {
               }}
               loading={isPending}
             >
-              Create Course
+              <T>Create Course</T>
             </Button>
           </div>
         </div>

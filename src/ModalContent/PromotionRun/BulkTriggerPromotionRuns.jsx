@@ -4,6 +4,7 @@ import { dateTimeValidationSchema } from "../../utils/validation";
 import { DateTimeInput } from "../../components/FormComponents/InputComponents";
 import { useBulkPromotionRunAction } from "../../hooks/promotionRun/useBulkPromotionRunAction";
 import PromotionRunBulkConfirm, { selectedPromotionRuns } from "./PromotionRunBulkConfirm";
+import T, { tr } from "../../i18n/T";
 
 const MODES = [
   { value: "active", label: "Run now", hint: "Queue every run immediately.", icon: Zap },
@@ -23,10 +24,10 @@ function BulkTriggerPromotionRuns({ handleClose, rowData, bulkData, resetAll }) 
     <PromotionRunBulkConfirm
       runs={runs}
       action="trigger"
-      title="Trigger Promotion Runs"
+      title={tr("Trigger Promotion Runs")}
       icon={Play}
-      description="Each run evaluates its students against the promotion rules and records who is promoted, retained or needs review."
-      confirmLabel={scheduled ? "Schedule" : "Run"}
+      description={tr("Each run evaluates its students against the promotion rules and records who is promoted, retained or needs review.")}
+      confirmLabel={scheduled ? tr("Schedule") : tr("Run")}
       errorTitle="Failed To Trigger Promotion Runs"
       mutate={mutate}
       isPending={isPending}
@@ -39,8 +40,8 @@ function BulkTriggerPromotionRuns({ handleClose, rowData, bulkData, resetAll }) 
       })}
     >
       <div className="d-flex flex-column gap-2 pt-1">
-        <span className="font-size-sm fw-semibold">When should they run?</span>
-        <div className="row g-2" role="radiogroup" aria-label="When to run">
+        <span className="font-size-sm fw-semibold"><T>When should they run?</T></span>
+        <div className="row g-2" role="radiogroup" aria-label={tr("When to run")}>
           {MODES.map((option) => {
             const selected = mode === option.value;
             const OptionIcon = option.icon;
@@ -67,7 +68,7 @@ function BulkTriggerPromotionRuns({ handleClose, rowData, bulkData, resetAll }) 
         </div>
         {scheduled && (
           <div className="d-flex flex-column gap-1">
-            <label className="font-size-sm m-0">Start at</label>
+            <label className="font-size-sm m-0"><T>Start at</T></label>
             <DateTimeInput
               value={startAt}
               onChange={setStartAt}

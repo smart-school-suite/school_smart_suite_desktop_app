@@ -18,6 +18,7 @@ import { useFormError } from "../../../hooks/form/useFormError";
 import Button, { CloseButton } from "../../../components/Buttons/Button";
 import { MODAL_SIZE } from "@/constants/ui";
 import { parseLabelColor } from "@/utils/announcement/labelColor";
+import T, { tr } from "../../../i18n/T";
 function DraftAnnouncementReview({
   handleClose,
   currentStep,
@@ -85,7 +86,7 @@ function DraftAnnouncementReview({
   return (
     <>
       <div className="d-flex flex-row align-items-center justify-content-between border-bottom p-2 font-size-sm">
-        <span className="fw-medium">Create Announcement</span>
+        <span className="fw-medium"><T>Create Announcement</T></span>
         {moduleState.isDirty ? (
           <ModalButton
             action={{
@@ -103,7 +104,7 @@ function DraftAnnouncementReview({
           </ModalButton>
         ) : (
           <CloseButton
-            aria-label="Close drawer"
+            aria-label={tr("Close drawer")}
             onClick={() => {
               handleClose();
             }}
@@ -114,10 +115,10 @@ function DraftAnnouncementReview({
       <div className="d-flex flex-row justify-content-between px-2 pt-2 ">
         <div className="d-flex flex-column font-size-sm">
           <span className="fw-medium text-capitalize">
-            Review Your Announcement
+            <T>Review Your Announcement</T>
           </span>
           <p className="text-iron-400">
-            Everything looks ready. Review the details below before publishing.
+            <T>Everything looks ready. Review the details below before publishing.</T>
           </p>
         </div>
         <div className="d-flex flex-row align-items-center gap-1 fw-semibold text-capitalize font-size-sm">
@@ -125,7 +126,7 @@ function DraftAnnouncementReview({
           <span>{currentStep}</span>
           <span>of</span>
           <span>{fullStep}</span>
-          <span>Completed</span>
+          <span><T>Completed</T></span>
         </div>
       </div>
       <div
@@ -140,7 +141,7 @@ function DraftAnnouncementReview({
         />
         <div className="d-flex flex-column gap-3 pt-2 px-2 font-size-sm">
           <div className="d-flex flex-column gap-1">
-            <span>Announcement Preview</span>
+            <span><T>Announcement Preview</T></span>
             <div
               className="card border-none border p-2 d-flex flex-column gap-3"
               style={{ borderRadius: "0.85rem" }}
@@ -207,14 +208,14 @@ function DraftAnnouncementReview({
               />
               <div className="d-flex flex-row align-items-center justify-content-end">
                 <Button variant="secondary" onClick={() => handleNavigate(0)}>
-                  Edit
+                  <T>Edit</T>
                 </Button>
               </div>
             </div>
           </div>
 
           <div className="d-flex flex-column gap-1">
-            <span>Publication</span>
+            <span><T>Publication</T></span>
             <div className="d-flex flex-row align-items-center gap-2">
               <motion.div
                 whileHover={{ scale: 1.01 }}
@@ -235,7 +236,7 @@ function DraftAnnouncementReview({
                   )
                 }
               >
-                <span>Publish Immediately</span>
+                <span><T>Publish Immediately</T></span>
                 <p
                   className={`p-0 m-0 mt-auto transition-all hover-text-primary-500
                      ${
@@ -244,8 +245,8 @@ function DraftAnnouncementReview({
                          : "text-iron-400"
                      }`}
                 >
-                  The Announcement Will Become Visible As Soon As it is
-                  published
+                  <T>The Announcement Will Become Visible As Soon As it is
+                  published</T>
                 </p>
               </motion.div>
               <motion.div
@@ -267,7 +268,7 @@ function DraftAnnouncementReview({
                   )
                 }
               >
-                <span>Shedule For Later</span>
+                <span><T>Shedule For Later</T></span>
                 <p
                   className={`p-0 m-0 mt-auto transition-all hover-text-primary-500
                      ${
@@ -276,14 +277,14 @@ function DraftAnnouncementReview({
                          : "text-iron-400"
                      }`}
                 >
-                  Choose A Date and time for the publication
+                  <T>Choose A Date and time for the publication</T>
                 </p>
               </motion.div>
             </div>
           </div>
           {moduleState?.publication?.type === "scheduled" && (
             <div className="d-flex flex-column gap-1">
-              <span>Publication Date & Time</span>
+              <span><T>Publication Date & Time</T></span>
               <DateTimeInput
                 onChange={(value) =>
                   dispatch(
@@ -321,10 +322,10 @@ function DraftAnnouncementReview({
           <HorizontalDashedLine dashed={false} color="#ccc" thickness={0.5} />
           <div className="d-flex flex-row align-items-center justify-content-between p-2">
             <Button variant="ghost" onClick={() => previousStep()} disabled={isPending}>
-              <span>Back To Audience</span>
+              <span><T>Back To Audience</T></span>
             </Button>
             {moduleState.isDirty && (
-              <Button onClick={() => handleUpdate()} loading={isPending}>Update Draft</Button>
+              <Button onClick={() => handleUpdate()} loading={isPending}><T>Update Draft</T></Button>
             )}
           </div>
         </div>

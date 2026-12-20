@@ -4,6 +4,7 @@ import { useFormError } from "../../hooks/form/useFormError";
 import Button, { CloseButton } from "../../components/Buttons/Button";
 import { Badge } from "../../components/Renderer/badges";
 import { Notice } from "./DeleteFeeParts";
+import T, { tr } from "../../i18n/T";
 
 /**
  * Students billed under a category keep a link to it, so the API refuses to
@@ -32,7 +33,7 @@ function DeleteCategory({ handleClose, rowData }) {
         className="border-bottom rounded-top-4 p-2 d-flex flex-row align-items-center justify-content-between"
         style={{ background: "#f9f9f9" }}
       >
-        <span className="font-size-sm fw-semibold">Delete Fee Category</span>
+        <span className="font-size-sm fw-semibold"><T>Delete Fee Category</T></span>
         <CloseButton onClick={() => handleClose()} />
       </div>
       <div className="d-flex flex-column gap-2 p-2">
@@ -60,15 +61,15 @@ function DeleteCategory({ handleClose, rowData }) {
           </Notice>
         ) : (
           <>
-            <span className="font-size-sm fw-semibold">What happens when you delete it</span>
+            <span className="font-size-sm fw-semibold"><T>What happens when you delete it</T></span>
             <ul className="d-flex flex-column gap-1 font-size-sm m-0 ps-3">
-              <li>The category disappears from the category list and from the billing drawers.</li>
-              <li>Fee imports that name this category will be rejected.</li>
+              <li><T>The category disappears from the category list and from the billing drawers.</T></li>
+              <li><T>Fee imports that name this category will be rejected.</T></li>
               <li>
                 This can&apos;t be undone. To use it again, create the category again.
               </li>
               {!hasCount && (
-                <li>If students were billed under it, the delete will be refused.</li>
+                <li><T>If students were billed under it, the delete will be refused.</T></li>
               )}
             </ul>
           </>
@@ -76,7 +77,7 @@ function DeleteCategory({ handleClose, rowData }) {
       </div>
       <div className="border-top p-2 d-flex flex-row align-items-center gap-2">
         <Button variant="secondary" className="w-50" onClick={handleClose}>
-          Cancel
+          <T>Cancel</T>
         </Button>
         <Button
           danger
@@ -85,7 +86,7 @@ function DeleteCategory({ handleClose, rowData }) {
           loading={isPending}
           disabled={inUse}
         >
-          {inUse ? "Can't Delete" : "Delete Category"}
+          {inUse ? tr("Can't Delete") : tr("Delete Category")}
         </Button>
       </div>
     </div>

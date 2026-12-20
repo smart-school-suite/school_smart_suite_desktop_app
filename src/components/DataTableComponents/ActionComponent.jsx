@@ -11,6 +11,7 @@ import React, { useEffect, useState } from "react";
 import { useSelector } from "react-redux";
 import { CSSTransition } from "react-transition-group";
 import CustomModal from "../Modals/Modal";
+import { tr } from "../../i18n/T";
 function ActionButtonDropdown({ children, style, buttonContent }) {
   const [isToggled, setIsToggeled] = useState(false);
   const darkMode = useSelector((state) => state.theme.darkMode);
@@ -63,7 +64,7 @@ function ActionButtonDropdown({ children, style, buttonContent }) {
             alignItems: "center",
             justifyContent: "center",
           }}
-          aria-label="Row actions"
+          aria-label={tr("Row actions")}
         >
           <EllipsisVertical size={20} strokeWidth={1.75} />
         </button>

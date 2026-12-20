@@ -20,6 +20,7 @@ import {
   useGetSchoolBranchCreationOptions,
 } from "../../hooks/schoolBranch/useSchoolBranchCreation";
 import { formatNumber } from "../../utils/functions";
+import T, { tr } from "../../i18n/T";
 
 const STEPS = ["Branch", "Admin", "Subscription"];
 const ignore = () => {};
@@ -222,9 +223,9 @@ function CreateSchoolBranch({ handleClose }) {
         <FormErrorBanner ref={errorBannerRef} error={formError} onDismiss={clearFormError} />
 
         {step === 1 && (
-          <FlowStep number={1} total={STEPS.length} title="Branch" context={schoolName} tip={`It joins ${schoolName}.`}>
+          <FlowStep number={1} total={STEPS.length} title={tr("Branch")} context={schoolName} tip={`It joins ${schoolName}.`}>
             <div key="branch" className="d-flex flex-column gap-3">
-              <Field label="Branch name">
+              <Field label={tr("Branch name")}>
                 <TextInput
                   ref={(el) => (refs.branch.current[0] = el)}
                   placeholder="e.g. Town Campus"
@@ -233,11 +234,11 @@ function CreateSchoolBranch({ handleClose }) {
                   onValidationChange={ignore}
                   validationSchema={schemas.name}
                 />
-                {nameTaken && <FlowNote>This school already has a branch with this name.</FlowNote>}
+                {nameTaken && <FlowNote><T>This school already has a branch with this name.</T></FlowNote>}
               </Field>
               <div className="d-flex gap-2">
                 <div className="w-50">
-                  <Field label="Short name">
+                  <Field label={tr("Short name")}>
                     <TextInput
                       ref={(el) => (refs.branch.current[1] = el)}
                       placeholder="e.g. TC"
@@ -249,7 +250,7 @@ function CreateSchoolBranch({ handleClose }) {
                   </Field>
                 </div>
                 <div className="w-50">
-                  <Field label="City" optional>
+                  <Field label={tr("City")} optional>
                     <TextInput
                       ref={(el) => (refs.branch.current[2] = el)}
                       placeholder="e.g. Buea"
@@ -261,17 +262,17 @@ function CreateSchoolBranch({ handleClose }) {
                   </Field>
                 </div>
               </div>
-              <Field label="Address" optional>
+              <Field label={tr("Address")} optional>
                 <TextInput
                   ref={(el) => (refs.branch.current[3] = el)}
-                  placeholder="Street, area"
+                  placeholder={tr("Street, area")}
                   value={branch.address}
                   onChange={updateBranch("address")}
                   onValidationChange={ignore}
                   validationSchema={schemas.address}
                 />
               </Field>
-              <Field label="Branch email" optional>
+              <Field label={tr("Branch email")} optional>
                 <TextInput
                   ref={(el) => (refs.branch.current[4] = el)}
                   placeholder="campus@school.cm"
@@ -286,11 +287,11 @@ function CreateSchoolBranch({ handleClose }) {
         )}
 
         {step === 2 && (
-          <FlowStep number={2} total={STEPS.length} title="Admin" context={branch.name} tip="They'll run the new branch.">
+          <FlowStep number={2} total={STEPS.length} title={tr("Admin")} context={branch.name} tip="They'll run the new branch.">
             <div key="admin" className="d-flex flex-column gap-3">
               <div className="d-flex gap-2">
                 <div className="w-50">
-                  <Field label="First name">
+                  <Field label={tr("First name")}>
                     <TextInput
                       ref={(el) => (refs.admin.current[0] = el)}
                       placeholder="e.g. Ada"
@@ -302,7 +303,7 @@ function CreateSchoolBranch({ handleClose }) {
                   </Field>
                 </div>
                 <div className="w-50">
-                  <Field label="Last name">
+                  <Field label={tr("Last name")}>
                     <TextInput
                       ref={(el) => (refs.admin.current[1] = el)}
                       placeholder="e.g. Ndip"
@@ -314,7 +315,7 @@ function CreateSchoolBranch({ handleClose }) {
                   </Field>
                 </div>
               </div>
-              <Field label="Email">
+              <Field label={tr("Email")}>
                 <TextInput
                   ref={(el) => (refs.admin.current[2] = el)}
                   placeholder="admin@school.cm"
@@ -324,28 +325,28 @@ function CreateSchoolBranch({ handleClose }) {
                   validationSchema={schemas.adminEmail}
                 />
               </Field>
-              <Field label="Password">
+              <Field label={tr("Password")}>
                 <TextInput
                   ref={(el) => (refs.admin.current[3] = el)}
                   type="password"
-                  placeholder="At least 8 characters"
+                  placeholder={tr("At least 8 characters")}
                   value={admin.password}
                   onChange={updateAdmin("password")}
                   onValidationChange={ignore}
                   validationSchema={schemas.password}
                 />
               </Field>
-              <FlowNote>They sign in with this email and password.</FlowNote>
+              <FlowNote><T>They sign in with this email and password.</T></FlowNote>
             </div>
           </FlowStep>
         )}
 
         {step === 3 && (
-          <FlowStep number={3} total={STEPS.length} title="Subscription" context={branch.name}>
+          <FlowStep number={3} total={STEPS.length} title={tr("Subscription")} context={branch.name}>
             <div className="d-flex flex-column gap-3">
               <ChoiceCard
                 icon={Link2}
-                title="Share current subscription"
+                title={tr("Share current subscription")}
                 selected={mode === "shared"}
                 disabled={!shared?.available}
                 onSelect={() => setMode("shared")}
@@ -363,7 +364,7 @@ function CreateSchoolBranch({ handleClose }) {
               </ChoiceCard>
               <ChoiceCard
                 icon={CreditCard}
-                title="Its own plan"
+                title={tr("Its own plan")}
                 detail="Pay for a separate plan for this branch."
                 selected={mode === "new"}
                 onSelect={() => setMode("new")}
@@ -371,7 +372,7 @@ function CreateSchoolBranch({ handleClose }) {
 
               {mode === "new" && (
                 <div className="d-flex flex-column gap-3">
-                  <FlowTip>Pick a plan, then how to pay.</FlowTip>
+                  <FlowTip><T>Pick a plan, then how to pay.</T></FlowTip>
                   {plansQuery.isLoading ? (
                     <RectangleSkeleton width="100%" height="5rem" />
                   ) : plansQuery.error ? (
@@ -385,7 +386,7 @@ function CreateSchoolBranch({ handleClose }) {
                   )}
                   {plan && (
                     <div className="d-flex flex-column gap-2">
-                      <span className="fw-medium">Pay with</span>
+                      <span className="fw-medium"><T>Pay with</T></span>
                       <div className="d-flex flex-wrap gap-2">
                         {methods.map((item) => (
                           <button

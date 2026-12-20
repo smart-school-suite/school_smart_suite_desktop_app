@@ -2,6 +2,7 @@ import { Check } from "lucide-react";
 import { useClientSearch } from "../../hooks/common/useClientSearch";
 import SearchInput from "../FormComponents/InputComponents/SearchInput";
 import { operatorFor } from "./filterEngine";
+import T, { tr } from "../../i18n/T";
 
 /**
  * Value editor for one condition. Picks the right control from the column
@@ -34,8 +35,8 @@ function ConditionValueInput({ column, match, value, onChange, autoFocus }) {
           type={inputType}
           className="form-control form-control-sm"
           value={range.from ?? ""}
-          placeholder="From"
-          aria-label="From"
+          placeholder={tr("From")}
+          aria-label={tr("From")}
           autoFocus={autoFocus}
           onChange={(event) => onChange({ ...range, from: event.target.value })}
         />
@@ -44,8 +45,8 @@ function ConditionValueInput({ column, match, value, onChange, autoFocus }) {
           type={inputType}
           className="form-control form-control-sm"
           value={range.to ?? ""}
-          placeholder="To"
-          aria-label="To"
+          placeholder={tr("To")}
+          aria-label={tr("To")}
           onChange={(event) => onChange({ ...range, to: event.target.value })}
         />
       </div>
@@ -58,7 +59,7 @@ function ConditionValueInput({ column, match, value, onChange, autoFocus }) {
       className="form-control form-control-sm"
       value={typeof value === "object" && value !== null ? "" : (value ?? "")}
       placeholder={type === "text" ? "Value" : undefined}
-      aria-label="Value"
+      aria-label={tr("Value")}
       autoFocus={autoFocus}
       onChange={(event) => onChange(event.target.value)}
     />
@@ -70,7 +71,7 @@ function MultiValuePicker({ options, value, onChange }) {
   const visible = optionSearch.results;
 
   if (!options.length) {
-    return <p className="tf-muted mb-0">No values to choose from.</p>;
+    return <p className="tf-muted mb-0"><T>No values to choose from.</T></p>;
   }
 
   const toggle = (option) =>
@@ -85,7 +86,7 @@ function MultiValuePicker({ options, value, onChange }) {
       {options.length > 8 && (
         <SearchInput
           size="sm"
-          placeholder="Find a value"
+          placeholder={tr("Find a value")}
           value={optionSearch.query}
           onChange={optionSearch.setQuery}
           enableShortcut={false}

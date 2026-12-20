@@ -10,6 +10,7 @@ import {
   setTargetIndividuals,
   setTargetSelection,
 } from "../../../../Slices/announcement/draftAnnouncementSlice";
+import T, { tr } from "../../../../i18n/T";
 function TeacherTarget() {
   const dispatch = useDispatch();
   const moduleState = useSelector(
@@ -29,8 +30,8 @@ function TeacherTarget() {
       <div className="d-flex flex-column gap-3 font-size-sm px-2 pt-2">
         <MultiSelectAccordion
           intialState={true}
-          label="Department"
-          placeholder="Select Teacher By Department"
+          label={tr("Department")}
+          placeholder={tr("Select Teacher By Department")}
           searchPlaceholder="Search Department"
           items={dTeacherAudience?.data || []}
           selectedIds={moduleState.criteria.departmentIds.map(
@@ -64,15 +65,15 @@ function TeacherTarget() {
                     fontSize: 11.5,
                   }}
                 >
-                  Teachers
+                  <T>Teachers</T>
                 </span>
               </div>
             </div>
           )}
         />
         <MultiSelectAccordion
-          label="Level"
-          placeholder="Select Teacher By Level"
+          label={tr("Level")}
+          placeholder={tr("Select Teacher By Level")}
           searchPlaceholder="Search Level"
           items={lTeacherAudience?.data || []}
           selectedIds={moduleState.criteria.levelIds.map(
@@ -110,7 +111,7 @@ function TeacherTarget() {
                     fontSize: 11.5,
                   }}
                 >
-                  Teachers
+                  <T>Teachers</T>
                 </span>
               </div>
             </div>
@@ -118,8 +119,8 @@ function TeacherTarget() {
         }
         />
         <MultiSelectAccordion
-          label="Specialty"
-          placeholder="Select Teacher By Specialty"
+          label={tr("Specialty")}
+          placeholder={tr("Select Teacher By Specialty")}
           searchPlaceholder="Search Specialty"
           items={sTeacherAudience?.data || []}
           selectedIds={moduleState.criteria.specialtyIds.map((items) => items.id)}
@@ -157,7 +158,7 @@ function TeacherTarget() {
                     fontSize: 11.5,
                   }}
                 >
-                  Teachers
+                  <T>Teachers</T>
                 </span>
               </div>
             </div>
@@ -165,8 +166,8 @@ function TeacherTarget() {
         )}
         />
         <MultiSelectAccordion
-          label="Teacher"
-          placeholder="Select Individual Teachers"
+          label={tr("Teacher")}
+          placeholder={tr("Select Individual Teachers")}
           searchPlaceholder="Search Teacher"
           items={teacherAudience?.data || []}
           selectedIds={moduleState.individualIds}

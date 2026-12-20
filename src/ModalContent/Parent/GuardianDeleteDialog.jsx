@@ -3,6 +3,7 @@ import ChipRow from "../../components/Card/ChipRow";
 import ConfirmDialog from "../../components/Modals/ConfirmDialog";
 import { useFormError } from "../../hooks/form/useFormError";
 import { Outcomes, plural } from "../Student/StudentActionDialog";
+import { tr } from "../../i18n/T";
 
 const studentName = (student) =>
   student?.name || [student?.first_name, student?.last_name].filter(Boolean).join(" ") || "Student";
@@ -40,7 +41,7 @@ function BlockedGuardian({ guardian }) {
 export default function GuardianDeleteDialog({ guardians, onDelete, isPending, handleClose }) {
   const single = guardians.length === 1;
   const { formError, errorBannerRef, handleServerError, clearFormError } = useFormError(
-    single ? "Failed To Delete Guardian" : "Failed To Delete Guardians",
+    single ? tr("Failed To Delete Guardian") : tr("Failed To Delete Guardians"),
   );
   const linked = (guardian) => (guardian.student ?? []).length > 0;
   const deletable = guardians.filter((guardian) => !linked(guardian));
@@ -68,12 +69,12 @@ export default function GuardianDeleteDialog({ guardians, onDelete, isPending, h
 
   return (
     <ConfirmDialog
-      title={single ? "Delete guardian" : "Delete guardians"}
+      title={single ? tr("Delete guardian") : tr("Delete guardians")}
       icon={Trash2}
       tone="danger"
       description={description}
       confirmLabel={!single && deletable.length ? `Delete ${plural(deletable.length, "guardian")}` : "Delete"}
-      cancelLabel={deletable.length ? "Cancel" : "Close"}
+      cancelLabel={deletable.length ? tr("Cancel") : tr("Close")}
       onConfirm={handleConfirm}
       onCancel={handleClose}
       isPending={isPending}
@@ -90,7 +91,7 @@ export default function GuardianDeleteDialog({ guardians, onDelete, isPending, h
           </span>
           <ChipRow
             items={blocked[0].student.map((student) => ({ key: student.id, label: studentName(student) }))}
-            label="Linked students"
+            label={tr("Linked students")}
           />
         </div>
       )}
@@ -100,7 +101,7 @@ export default function GuardianDeleteDialog({ guardians, onDelete, isPending, h
           <span className="font-size-xs fw-medium text-iron-500">Will be deleted · {deletable.length}</span>
           <ChipRow
             items={deletable.map((guardian) => ({ key: guardian.id, label: guardianName(guardian) }))}
-            label="Guardians that will be deleted"
+            label={tr("Guardians that will be deleted")}
           />
         </div>
       )}
@@ -117,7 +118,7 @@ export default function GuardianDeleteDialog({ guardians, onDelete, isPending, h
       )}
 
       {deletable.length > 0 && (
-        <Outcomes title={single ? "Removed" : "Removed for each deleted guardian"} items={REMOVED} />
+        <Outcomes title={single ? tr("Removed") : tr("Removed for each deleted guardian")} items={REMOVED} />
       )}
 
       {blocked.length > 0 && <span className="font-size-xs text-iron-500">{howToUnblock(single)}</span>}

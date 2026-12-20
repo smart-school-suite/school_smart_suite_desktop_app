@@ -1,6 +1,7 @@
 import { Badge, BADGE_VARIANT } from "@/components/Renderer/badges";
 import { DayList, DayRow } from "../../../../../components/SemesterTimetable/ConstraintWizard/WizardPrimitives";
 import { dayCells, dayFit, formatLimits, isValidLimit } from "./dailyClassLimits";
+import T from "../../../../../i18n/T";
 
 const CELL_LABEL = {
   least: "Class",
@@ -51,7 +52,7 @@ export const anyShort = (rows) => rows.some((row) => dayFit(row).short > 0);
 
 /** What a day's limits do to it, in two words. */
 export function FitTag({ row }) {
-  if (!isValidLimit(row)) return <Badge variant={BADGE_VARIANT.NEUTRAL}>Not set</Badge>;
+  if (!isValidLimit(row)) return <Badge variant={BADGE_VARIANT.NEUTRAL}><T>Not set</T></Badge>;
   const { short, free } = dayFit(row);
   if (short) return <Badge variant={BADGE_VARIANT.DANGER}>{short} short</Badge>;
   if (free) return <span className="cw-muted font-size-xs">{free} free</span>;
@@ -69,7 +70,7 @@ export function WeekPreview({ rows }) {
           badge={
             <>
               <FitTag row={row} />
-              {row.isCustom && <Badge variant={BADGE_VARIANT.PRIMARY}>Own</Badge>}
+              {row.isCustom && <Badge variant={BADGE_VARIANT.PRIMARY}><T>Own</T></Badge>}
             </>
           }
         >

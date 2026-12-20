@@ -11,6 +11,7 @@ import { resetCreateExamState, setCreateExamValue } from "../../../Slices/exam/e
 import { formatScheduleDate } from "../../../utils/feeSchedule/scheduleRules";
 import { IssueNote } from "./SelectSchoolSemester";
 import Button, { CloseButton } from "../../../components/Buttons/Button";
+import T, { tr } from "../../../i18n/T";
 const TYPE_LABEL = { ca: "Continuous Assessment", exam: "Semester Exam" };
 
 /** The semester chosen in step 1, as a header for the next steps. */
@@ -26,7 +27,7 @@ export function SelectedSemester({ semester, currentStep, fullStep }) {
           <CalendarRange size={16} />
         </div>
         <div className="d-flex flex-column" style={{ minWidth: 0 }}>
-          <small className="text-muted">Selected semester</small>
+          <small className="text-muted"><T>Selected semester</T></small>
           <span className="fw-semibold text-truncate">
             {semester?.name} · {year.name}
           </span>
@@ -79,11 +80,11 @@ function ExamTypeCard({ type, selected, onSelect, onAction, onPickCa }) {
             <div className="d-flex flex-row align-items-center gap-2 flex-wrap">
               <span className={`fw-semibold ${disabled ? "text-iron-500" : ""}`}>{type.name}</span>
               {type.created ? (
-                <Badge variant="success">Created</Badge>
+                <Badge variant="success"><T>Created</T></Badge>
               ) : type.recommended ? (
                 <Badge variant="primary">
                   <span className="d-inline-flex align-items-center gap-1">
-                    <Sparkles size={11} /> Recommended
+                    <Sparkles size={11} /> <T>Recommended</T>
                   </span>
                 </Badge>
               ) : null}
@@ -109,7 +110,7 @@ function ExamTypeCard({ type, selected, onSelect, onAction, onPickCa }) {
               className="border-none bg-none p-0 d-inline-flex align-items-center gap-1 fw-semibold text-primary-600 font-size-xs align-self-start"
               onClick={() => onPickCa(type.issue.data.exam_type_id)}
             >
-              Create the CA instead <ArrowRight size={12} />
+              <T>Create the CA instead</T> <ArrowRight size={12} />
             </button>
           )}
         </>
@@ -156,9 +157,9 @@ function SelectExamType({ handleClose, nextStep, previousStep, fullStep, current
   return (
     <>
       <div className="d-flex flex-row align-items-center justify-content-between border-bottom p-2 font-size-sm">
-        <span className="fw-medium">Create Exam</span>
+        <span className="fw-medium"><T>Create Exam</T></span>
         <CloseButton
-          aria-label="Close drawer"
+          aria-label={tr("Close drawer")}
           onClick={() => {
             dispatch(resetCreateExamState());
             handleClose();
@@ -171,16 +172,16 @@ function SelectExamType({ handleClose, nextStep, previousStep, fullStep, current
           <SelectedSemester semester={semester} currentStep={currentStep} fullStep={fullStep} />
           <HorizontalDashedLine dashed={false} color="#ccc" thickness={0.2} />
           <div className="d-flex flex-column">
-            <span className="fw-semibold">Which exam do you want to create?</span>
+            <span className="fw-semibold"><T>Which exam do you want to create?</T></span>
             <span className="font-size-xs text-iron-400">
-              Each is created once for the academic year. The semester exam needs its CA first.
+              <T>Each is created once for the academic year. The semester exam needs its CA first.</T>
             </span>
           </div>
           {types.length === 0 ? (
             <EmptyState
               mascot="sad"
-              title="No exam types for this semester"
-              description="No CA or exam types are set up for this semester. Go back and pick another semester."
+              title={tr("No exam types for this semester")}
+              description={tr("No CA or exam types are set up for this semester. Go back and pick another semester.")}
               height="40dvh"
               mascotHeight="6rem"
             />
@@ -203,10 +204,10 @@ function SelectExamType({ handleClose, nextStep, previousStep, fullStep, current
           <HorizontalDashedLine dashed={false} color="#ccc" thickness={0.5} />
           <div className="d-flex flex-row align-items-center justify-content-between p-2">
             <Button variant="ghost" onClick={previousStep}>
-              Back (select semester)
+              <T>Back (select semester)</T>
             </Button>
             <Button onClick={handleNext} disabled={!selectedId}>
-              Next
+              <T>Next</T>
             </Button>
           </div>
         </div>

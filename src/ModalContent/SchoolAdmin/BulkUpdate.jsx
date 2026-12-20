@@ -6,6 +6,7 @@ import ToastSuccess from "../../components/Toast/ToastSuccess";
 import FormErrorBanner from "../../components/errors/FormErrorBanner";
 import { useFormError } from "../../hooks/form/useFormError";
 import Button from "../../components/Buttons/Button";
+import T, { tr } from "../../i18n/T";
 function BulkUpdate({ handleClose, data }) {
   const { formError, errorBannerRef, setClientError, clearFormError } =
     useFormError("Failed To Bulk Update");
@@ -54,7 +55,7 @@ function BulkUpdate({ handleClose, data }) {
         <div className="d-flex flex-row align-items-center">
           <div className="block">
             <div className="d-flex flex-row align-items-center justify-content-between mb-3">
-              <h5 className="m-0">Bulk Update School Admin</h5>
+              <h5 className="m-0"><T>Bulk Update School Admin</T></h5>
               <span
                 className="m-0"
                 onClick={() => {
@@ -65,13 +66,13 @@ function BulkUpdate({ handleClose, data }) {
               </span>
             </div>
             <span className="gainsboro-color font-size-sm">
-              Lorem ipsum dolor sit amet consectetur adipisicing elit. Autem
-              harum nesciunt sunt
+              <T>Lorem ipsum dolor sit amet consectetur adipisicing elit. Autem
+              harum nesciunt sunt</T>
             </span>
           </div>
         </div>
         <div className="my-1">
-          <label htmlFor="email">E-mail</label>
+          <label htmlFor="email"><T>E-mail</T></label>
           <input
             type="email"
             className="form-control"
@@ -81,31 +82,31 @@ function BulkUpdate({ handleClose, data }) {
           />
         </div>
         <div className="my-1">
-          <label htmlFor="firstName">First Name</label>
+          <label htmlFor="firstName"><T>First Name</T></label>
           <input
             type="text"
             className="form-control"
-            placeholder="Jhone"
+            placeholder={tr("Jhone")}
             name="first_name"
             onChange={(e) => handleInputChange("first_name", e.target.value)}
           />
         </div>
         <div className="my-1">
-          <label htmlFor="lastName">Last Name</label>
+          <label htmlFor="lastName"><T>Last Name</T></label>
           <input
             type="text"
             className="form-control"
-            placeholder="Doe"
+            placeholder={tr("Doe")}
             name="last_name"
             onChange={(e) => handleInputChange("last_name", e.target.value)}
           />
         </div>
         <div className="my-1">
-          <label htmlFor="fullNames">Full Names</label>
+          <label htmlFor="fullNames"><T>Full Names</T></label>
           <input
             type="text"
             className="form-control"
-            placeholder="Jhone Doe"
+            placeholder={tr("Jhone Doe")}
             name="name"
             onChange={(e) => handleInputChange("name", e.target.value)}
           />
@@ -117,7 +118,7 @@ function BulkUpdate({ handleClose, data }) {
           className="mb-2"
         />
         <div className="mt-2">
-          <Button block onClick={handleBulkUpdate} loading={isUpdating}>Update All School Admin</Button>
+          <Button block onClick={handleBulkUpdate} loading={isUpdating}><T>Update All School Admin</T></Button>
         </div>
       </div>
     </>

@@ -2,6 +2,7 @@ import { Check, Info, Minus } from "lucide-react";
 import ChipRow from "../../components/Card/ChipRow";
 import ConfirmDialog from "../../components/Modals/ConfirmDialog";
 import { useFormError } from "../../hooks/form/useFormError";
+import { tr } from "../../i18n/T";
 
 /**
  * The students a student action applies to, whichever way its modal was
@@ -34,7 +35,7 @@ const OUTCOME_ICONS = {
  * What an action does, one line each: what the student loses, what is kept
  * and anything else worth knowing.
  *
- *   <Outcomes title="What happens" items={[{ tone: "lose", text: "…" }]} />
+ *   <Outcomes title={tr("What happens")} items={[{ tone: "lose", text: "…" }]} />
  */
 export function Outcomes({ title, items }) {
   return (
@@ -117,7 +118,7 @@ export default function StudentActionDialog({
       onDismissError={clearFormError}
     >
       <SelectedStudents students={students} />
-      <Outcomes title="What happens" items={outcomes} />
+      <Outcomes title={tr("What happens")} items={outcomes} />
       {children}
     </ConfirmDialog>
   );

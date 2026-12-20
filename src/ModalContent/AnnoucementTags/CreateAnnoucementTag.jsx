@@ -4,6 +4,7 @@ import { useState } from "react";
 import FormErrorBanner from "../../components/errors/FormErrorBanner";
 import { useFormError } from "../../hooks/form/useFormError";
 import Button from "../../components/Buttons/Button";
+import T, { tr } from "../../i18n/T";
 function CreateAnnouncementTag({ handleClose, rowData }) {
   const [formData, setFormData] = useState({
     name: "",
@@ -24,7 +25,7 @@ function CreateAnnouncementTag({ handleClose, rowData }) {
         <div className="d-flex flex-row align-items-center">
           <div className="block">
             <div className="d-flex flex-row align-items-center justify-content-between mb-3">
-              <h5 className="m-0">Create Announcement Tag</h5>
+              <h5 className="m-0"><T>Create Announcement Tag</T></h5>
               <span
                 className="m-0"
                 onClick={() => {
@@ -35,18 +36,18 @@ function CreateAnnouncementTag({ handleClose, rowData }) {
               </span>
             </div>
             <span className="gainsboro-color font-size-sm">
-              Lorem ipsum dolor sit amet consectetur adipisicing elit. Autem
-              harum nesciunt sunt
+              <T>Lorem ipsum dolor sit amet consectetur adipisicing elit. Autem
+              harum nesciunt sunt</T>
             </span>
           </div>
         </div>
         <div className="my-1">
-          <label htmlFor="">Title</label>
+          <label htmlFor=""><T>Title</T></label>
           <input
             type="text"
             className="form-control"
             name="name"
-            placeholder="Enter Announcement Tag Name"
+            placeholder={tr("Enter Announcement Tag Name")}
             onChange={(e) => handleInputChange("name", e.target.value)}
           />
         </div>
@@ -64,7 +65,7 @@ function CreateAnnouncementTag({ handleClose, rowData }) {
             }}
             loading={isPending}
           >
-            Create Tag
+            <T>Create Tag</T>
           </Button>
         </div>
       </div>

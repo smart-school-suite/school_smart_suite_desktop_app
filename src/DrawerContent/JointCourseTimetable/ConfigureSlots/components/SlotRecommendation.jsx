@@ -2,6 +2,7 @@ import { Icon } from "@iconify/react";
 import { AnimatePresence, motion } from "framer-motion";
 import { TimeSpan } from "../../../../components/SemesterTimetable/ConstraintWizard/WizardPrimitives";
 import Button from "../../../../components/Buttons/Button";
+import T, { tr } from "../../../../i18n/T";
 const reveal = {
   initial: { height: 0, opacity: 0 },
   animate: { height: "auto", opacity: 1 },
@@ -20,7 +21,7 @@ function SlotRecommendation({ entry, onAccept, onRecalculate, onDismiss, onSelec
     return (
       <div className="jcs-rec jcs-rec--muted">
         <Icon icon="lucide:loader-circle" width={16} height={16} className="ctl-spin" />
-        <span>Looking for a time when the lecturer and a hall are both free…</span>
+        <span><T>Looking for a time when the lecturer and a hall are both free…</T></span>
       </div>
     );
   }
@@ -35,10 +36,10 @@ function SlotRecommendation({ entry, onAccept, onRecalculate, onDismiss, onSelec
         />
         <span className="flex-grow-1">{entry.message}</span>
         <Button variant="link" onClick={onRecalculate}>
-          Try again
+          <T>Try again</T>
         </Button>
         <Button variant="ghost" size="sm" onClick={onDismiss}>
-          Dismiss
+          <T>Dismiss</T>
         </Button>
       </div>
     );
@@ -52,7 +53,7 @@ function SlotRecommendation({ entry, onAccept, onRecalculate, onDismiss, onSelec
       <div className="d-flex flex-row align-items-start gap-2">
         <Icon icon="lucide:sparkles" width={16} height={16} className="jcs-rec__icon" />
         <div className="d-flex flex-column gap-1 flex-grow-1">
-          <span className="jcs-rec__eyebrow">Suggested slot · not applied yet</span>
+          <span className="jcs-rec__eyebrow"><T>Suggested slot · not applied yet</T></span>
           <span className="d-flex flex-row flex-wrap align-items-center gap-2 fw-medium">
             <TimeSpan start={option.start_time} end={option.end_time} />
             <span className="jcs-dot" aria-hidden="true" />
@@ -71,7 +72,7 @@ function SlotRecommendation({ entry, onAccept, onRecalculate, onDismiss, onSelec
                 <button
                   type="button"
                   className="jcs-alt"
-                  title="Show this option as the suggestion"
+                  title={tr("Show this option as the suggestion")}
                   onClick={() => onSelect(index)}
                 >
                   <TimeSpan start={item.start_time} end={item.end_time} showDuration={false} />
@@ -90,7 +91,7 @@ function SlotRecommendation({ entry, onAccept, onRecalculate, onDismiss, onSelec
       <div className="jcs-rec__actions">
         <Button size="sm" onClick={onAccept}>
           <Icon icon="lucide:check" width={14} height={14} />
-          <span>Use this slot</span>
+          <span><T>Use this slot</T></span>
         </Button>
         {alternatives > 0 && (
           <Button variant="link" onClick={onToggleAlternatives}>
@@ -101,10 +102,10 @@ function SlotRecommendation({ entry, onAccept, onRecalculate, onDismiss, onSelec
         )}
         <Button variant="link" onClick={onRecalculate}>
           <Icon icon="lucide:refresh-cw" width={14} height={14} />
-          <span>Recalculate</span>
+          <span><T>Recalculate</T></span>
         </Button>
         <Button variant="ghost" size="sm" className="ms-auto" onClick={onDismiss}>
-          Dismiss
+          <T>Dismiss</T>
         </Button>
       </div>
     </div>

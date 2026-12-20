@@ -10,6 +10,7 @@ import { useUpdateSetting } from "../../../hooks/schoolBranchSetting/useUpdateSe
 import FormErrorBanner from "../../../components/errors/FormErrorBanner";
 import { useFormError } from "../../../hooks/form/useFormError";
 import Button, { CloseButton } from "../../../components/Buttons/Button";
+import T, { tr } from "../../../i18n/T";
 function LevelResitBillingFeeSetting({ handleClose = () => {}, drawerData }) {
   const {
     data: levels,
@@ -134,8 +135,8 @@ function LevelResitBillingFeeSetting({ handleClose = () => {}, drawerData }) {
   return (
     <>
       <div className="d-flex flex-row align-items-center justify-content-between border-bottom pb-2 font-size-sm p-2">
-        <span className="fw-medium">Level Resit Billing Settings</span>
-        <CloseButton aria-label="Close drawer" onClick={handleClose} />
+        <span className="fw-medium"><T>Level Resit Billing Settings</T></span>
+        <CloseButton aria-label={tr("Close drawer")} onClick={handleClose} />
       </div>
 
       <div className="drawer-content pt-3 font-size-sm ps-2">
@@ -207,9 +208,9 @@ function LevelResitBillingFeeSetting({ handleClose = () => {}, drawerData }) {
           <HorizontalDashedLine dashed={false} color="#ccc" thickness={0.5} />
           <div className="d-flex flex-row align-items-center justify-content-between p-2">
             <Button variant="ghost" onClick={handleClose}>
-              Cancel
+              <T>Cancel</T>
             </Button>
-            <Button onClick={handleUpdate} loading={isPending}>Save Changes</Button>
+            <Button onClick={handleUpdate} loading={isPending}><T>Save Changes</T></Button>
           </div>
         </div>
       </div>

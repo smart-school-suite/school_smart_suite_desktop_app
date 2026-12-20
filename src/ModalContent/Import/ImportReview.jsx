@@ -6,6 +6,7 @@ import Table from "../../components/Tables/Tables";
 import { useDebounce } from "../../hooks/common/useDebounce";
 import { reviewRows, rowMatches, splitColumns } from "../../utils/file/importSpreadsheet";
 import Button from "../../components/Buttons/Button";
+import T, { tr } from "../../i18n/T";
 const STATUS = {
   ready: { label: "Ready", dot: "bg-fern-500", text: "text-fern-700" },
   warning: { label: "Missing optional", dot: "bg-old-lace-500", text: "text-old-lace-800" },
@@ -156,7 +157,7 @@ export default function ImportReview({ wizard, module }) {
         </span>
       </div>
 
-      <div className="d-flex flex-row flex-wrap gap-2" role="tablist" aria-label="Filter rows by status">
+      <div className="d-flex flex-row flex-wrap gap-2" role="tablist" aria-label={tr("Filter rows by status")}>
         {filters.map(({ key, label, count, icon: FilterIcon }) => (
           <button
             key={key}
@@ -192,7 +193,7 @@ export default function ImportReview({ wizard, module }) {
             mascot="notFound"
             height="16rem"
             mascotHeight="6rem"
-            title="No rows to show"
+            title={tr("No rows to show")}
             description={debouncedQuery ? `No row matches "${debouncedQuery}".` : "No row has this status."}
             actions={
               <Button
@@ -202,7 +203,7 @@ export default function ImportReview({ wizard, module }) {
                   setFilter("all");
                 }}
               >
-                Show all rows
+                <T>Show all rows</T>
               </Button>
             }
           />

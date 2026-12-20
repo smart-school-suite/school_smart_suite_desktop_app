@@ -5,6 +5,7 @@ import { NumberInput, TextInput } from "../../components/FormComponents/InputCom
 import Switch from "../../components/FormComponents/InputComponents/Switch";
 import { useGetElectionTypes } from "../../hooks/electionType/useGetElectionTypes";
 import { RichTextEditor } from "../../components/FormComponents/RichTextEditor/RichTextEditor";
+import T, { tr } from "../../i18n/T";
 
 export const positionFromRole = (role) => ({
   name: role?.name ?? "",
@@ -64,7 +65,7 @@ const PositionForm = forwardRef(function PositionForm({ value, onChange }, ref) 
   return (
     <div className="d-flex flex-column gap-4">
       <div className="d-flex flex-column gap-3">
-        <Field label="Position name">
+        <Field label={tr("Position name")}>
           <TextInput
             ref={nameRef}
             value={value.name}
@@ -74,14 +75,14 @@ const PositionForm = forwardRef(function PositionForm({ value, onChange }, ref) 
             validationSchema={nameSchema({ required: true, messages: { required: "Position name required" } })}
           />
         </Field>
-        <Field label="Election type">
+        <Field label={tr("Election type")}>
           <CustomDropdown
             ref={typeRef}
             data={types?.data ?? []}
             isLoading={isLoading}
             displayKey={["election_title"]}
             valueKey={["id"]}
-            placeholder="Select election type"
+            placeholder={tr("Select election type")}
             value={value.election_type}
             onSelect={(next) => set("election_type", next)}
             error={typeError}
@@ -90,14 +91,14 @@ const PositionForm = forwardRef(function PositionForm({ value, onChange }, ref) 
             dropdownWidth="100%"
           />
         </Field>
-        <Field label="Seats" hint="How many people hold this position at the same time (e.g. 2 senators).">
+        <Field label={tr("Seats")} hint="How many people hold this position at the same time (e.g. 2 senators).">
           <NumberInput value={value.seats} onChange={(next) => set("seats", next)} onValidationChange={() => {}} />
         </Field>
-        <Field label="Description">
+        <Field label={tr("Description")}>
           <RichTextEditor
             ref={descriptionRef}
             value={value.description}
-            placeholder="Responsibilities of this position"
+            placeholder={tr("Responsibilities of this position")}
             onChange={(next) => set("description", next)}
             onValidationChange={(ok) => setValidity((prev) => ({ ...prev, description: ok }))}
             validationSchema={textareaSchema({ required: true, messages: { required: "Description required" } })}
@@ -107,9 +108,9 @@ const PositionForm = forwardRef(function PositionForm({ value, onChange }, ref) 
 
       <div className="d-flex flex-column gap-3">
         <span className="text-iron-500 font-size-xs fw-semibold text-uppercase" style={{ letterSpacing: "0.04em" }}>
-          Office term
+          <T>Office term</T>
         </span>
-        <Field label="Tenure length (academic years)" hint="Tenure ends with the holder's real academic-year end date.">
+        <Field label={tr("Tenure length (academic years)")} hint="Tenure ends with the holder's real academic-year end date.">
           <NumberInput
             value={value.duration_academic_years}
             onChange={(next) => set("duration_academic_years", next)}
@@ -118,13 +119,13 @@ const PositionForm = forwardRef(function PositionForm({ value, onChange }, ref) 
         </Field>
         <div className="d-flex flex-row align-items-center justify-content-between gap-3 border rounded-3 p-2">
           <div className="d-flex flex-column">
-            <span className="font-size-sm fw-medium">Allow re-election</span>
-            <span className="text-iron-400 font-size-xs">Former holders may stand for this position again.</span>
+            <span className="font-size-sm fw-medium"><T>Allow re-election</T></span>
+            <span className="text-iron-400 font-size-xs"><T>Former holders may stand for this position again.</T></span>
           </div>
-          <Switch checked={Boolean(value.allow_reelection)} onChange={(checked) => set("allow_reelection", checked)} aria-label="Allow re-election" />
+          <Switch checked={Boolean(value.allow_reelection)} onChange={(checked) => set("allow_reelection", checked)} aria-label={tr("Allow re-election")} />
         </div>
         {value.allow_reelection && (
-          <Field label="Maximum terms" hint="Leave empty for no limit.">
+          <Field label={tr("Maximum terms")} hint="Leave empty for no limit.">
             <NumberInput value={value.maximum_terms} optional onChange={(next) => set("maximum_terms", next)} onValidationChange={() => {}} />
           </Field>
         )}

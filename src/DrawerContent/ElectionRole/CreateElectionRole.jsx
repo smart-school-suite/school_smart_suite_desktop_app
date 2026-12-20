@@ -5,6 +5,7 @@ import { useCreateElectionRole } from "../../hooks/electionRole/useCreateElectio
 import { useFormError } from "../../hooks/form/useFormError";
 import PositionForm, { positionFromRole, positionToPayload } from "./PositionForm";
 import Button from "../../components/Buttons/Button";
+import T from "../../i18n/T";
 function CreateElectionRole({ handleClose, drawerData }) {
   const [form, setForm] = useState(() => positionFromRole({ election_type: drawerData?.electionType }));
   const formRef = useRef();
@@ -31,8 +32,8 @@ function CreateElectionRole({ handleClose, drawerData }) {
         <div className="d-flex flex-column w-100">
           <HorizontalDashedLine dashed={false} color="#ccc" thickness={0.5} />
           <div className="d-flex flex-row align-items-center justify-content-between p-2">
-            <Button variant="ghost" onClick={() => handleClose?.()}>Cancel</Button>
-            <Button onClick={handleSubmit} loading={isPending}>Create Position</Button>
+            <Button variant="ghost" onClick={() => handleClose?.()}><T>Cancel</T></Button>
+            <Button onClick={handleSubmit} loading={isPending}><T>Create Position</T></Button>
           </div>
         </div>
       </div>

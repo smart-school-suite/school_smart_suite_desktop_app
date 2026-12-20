@@ -7,6 +7,7 @@ import { setDefaultPeriodDuration } from "../../../../../../Slices/SemesterTimet
 import VerticalDashedLine from "../../../../../../components/DashedLine/VerticalDashedLine";
 import { pdSampleLesson } from "../../../../../../data/data";
 import Button from "../../../../../../components/Buttons/Button";
+import T from "../../../../../../i18n/T";
 function DefaultDurationStep({
   handleClose,
   nextStep,
@@ -25,7 +26,7 @@ function DefaultDurationStep({
     <>
       <div className="px-2 d-flex flex-column gap-3">
         <div className="d-flex flex-row align-items-center justify-content-between">
-          <span className="fw-semibold">Default Period Duration</span>
+          <span className="fw-semibold"><T>Default Period Duration</T></span>
           <span
             onClick={() => {
               handleClose();
@@ -38,8 +39,8 @@ function DefaultDurationStep({
           <div className="d-flex flex-column gap-3">
             <div className="font-size-sm d-flex flex-row align-items-center justify-content-between">
               <p style={{ width: "450px" }}>
-                Choose the standard duration that will be used for teaching
-                periods.
+                <T>Choose the standard duration that will be used for teaching
+                periods.</T>
               </p>
               <p className="text-capitalize">
                 step {currentStep} of {fullStep} completed
@@ -48,20 +49,20 @@ function DefaultDurationStep({
             <div className="card p-2 rounded-4 d-flex flex-column gap-2">
               <div>
                 <span className="font-size-sm fw-semibold">
-                  Teaching Period Policy
+                  <T>Teaching Period Policy</T>
                 </span>
               </div>
               <div className="d-flex flex-column font-size-sm">
                 <ul>
                   <li>
-                    This duration will be applied to all teaching periods unless
-                    a specific day is configured differently.
+                    <T>This duration will be applied to all teaching periods unless
+                    a specific day is configured differently.</T>
                   </li>
                 </ul>
               </div>
             </div>
             <div className="d-flex flex-column gap-2">
-              <span className="font-size-sm">Select Period Duration</span>
+              <span className="font-size-sm"><T>Select Period Duration</T></span>
               <div className="d-flex flex-row flex-wrap gap-2">
                 {isLoading ? (
                   [...Array(4)].map((_, index) => (
@@ -130,13 +131,13 @@ function DefaultDurationStep({
               </div>
             </div>
             <div className="card p-2 rounded-4 d-flex flex-column gap-2 font-size-sm">
-              <span className="font-size-sm fw-semibold">Daily Impact</span>
+              <span className="font-size-sm fw-semibold"><T>Daily Impact</T></span>
               <div className="d-flex flex-row justify-content-between">
-                <span>Estimated Number of sessions</span>
+                <span><T>Estimated Number of sessions</T></span>
                 <span className="fw-semibold">6</span>
               </div>
               <div className="d-flex flex-row justify-content-between">
-                <span>Operational Period</span>
+                <span><T>Operational Period</T></span>
                 <span className="fw-semibold">6</span>
               </div>
             </div>
@@ -144,7 +145,7 @@ function DefaultDurationStep({
               <div className="card p-2 rounded-4 d-flex flex-column gap-2">
                 <div>
                   <span className="font-size-sm fw-semibold">
-                    Sample Lesson
+                    <T>Sample Lesson</T>
                   </span>
                 </div>
                 <div className="d-flex flex-row align-items-end justify-content-between font-size-sm">
@@ -175,20 +176,20 @@ function DefaultDurationStep({
             {pD && (
               <div className=" p-2 rounded-4 d-flex flex-column gap-2">
                 <div>
-                  <span className="font-size-sm fw-semibold">Summary</span>
+                  <span className="font-size-sm fw-semibold"><T>Summary</T></span>
                 </div>
                 <div className="d-flex flex-column font-size-sm">
                   <ul className="d-flex flex-column gap-2">
                     <li>
                       <div className="d-flex flex-row align-items-center gap-2">
-                        <span>Duration</span>
+                        <span><T>Duration</T></span>
                         <span className="fw-medium">{pD} Min</span>
                       </div>
                     </li>
                     <li>
                       <div className="d-flex flex-row align-items-center gap-2">
-                        <span>Applied To</span>
-                        <span className="fw-medium">All Teaching Periods</span>
+                        <span><T>Applied To</T></span>
+                        <span className="fw-medium"><T>All Teaching Periods</T></span>
                       </div>
                     </li>
                   </ul>
@@ -203,12 +204,12 @@ function DefaultDurationStep({
               <span>
                 <Icon icon="material-symbols:arrow-back-rounded" />
               </span>
-              <span>Back</span>
+              <span><T>Back</T></span>
             </Button>
           </div>
           <div>
             <Button onClick={nextStep}>
-              Review Weekly Schedule
+              <T>Review Weekly Schedule</T>
             </Button>
           </div>
         </div>

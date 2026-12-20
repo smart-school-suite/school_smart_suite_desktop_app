@@ -2,6 +2,7 @@ import { Icon } from "@iconify/react";
 import React, { forwardRef, useEffect, useImperativeHandle, useRef, useState } from "react";
 import { useSelector } from "react-redux";
 import { caretAfterDigits, digitsBefore, formatPhone, normalizePhone, splitPhone } from "../../../utils/phone/phoneMask";
+import { tr } from "../../../i18n/T";
 
 /**
  * A Cameroon phone number: shown as 677-123-456, reported to onChange as the
@@ -137,7 +138,7 @@ function PhoneNumberInputComponent(
             isTouched && error ? "is-invalid" : ""
           } ${showValid ? "is-valid" : ""}`}
           placeholder={placeholder}
-          aria-label="Phone number"
+          aria-label={tr("Phone number")}
           aria-describedby="basic-addon1"
           value={formatted}
           onChange={handleInputChange}

@@ -5,6 +5,7 @@ import { useUpdateSetting } from "../../../hooks/schoolBranchSetting/useUpdateSe
 import FormErrorBanner from "../../../components/errors/FormErrorBanner";
 import { useFormError } from "../../../hooks/form/useFormError";
 import Button, { CloseButton } from "../../../components/Buttons/Button";
+import T, { tr } from "../../../i18n/T";
 function LevelStartSetting({ handleClose = () => {}, rowData }){
   const {
     data: levelTypes,
@@ -75,7 +76,7 @@ function LevelStartSetting({ handleClose = () => {}, rowData }){
         >
           <div className="d-flex flex-row align-items-center justify-content-between">
             <div>
-              <span className="font-size-sm fw-semibold">Period Duration</span>
+              <span className="font-size-sm fw-semibold"><T>Period Duration</T></span>
             </div>
             <CloseButton onClick={handleClose} disabled={isPending} />
           </div>
@@ -99,7 +100,7 @@ function LevelStartSetting({ handleClose = () => {}, rowData }){
               htmlFor="periodDurationSelect"
               className="font-size-sm fw-medium"
             >
-              Level Start
+              <T>Level Start</T>
             </label>
             <CustomDropdown
               data={
@@ -118,7 +119,7 @@ function LevelStartSetting({ handleClose = () => {}, rowData }){
               displayKey={["name", "description"]}
               valueKey={["id"]}
               direction="up"
-              placeholder="Select Start Level"
+              placeholder={tr("Select Start Level")}
               error={levelStartError}
               errorMessage="Level Start Required"
               onError={(msg) => setLevelStartError(msg)}
@@ -136,9 +137,9 @@ function LevelStartSetting({ handleClose = () => {}, rowData }){
               onClick={handleClose}
               disabled={isPending}
             >
-              Cancel
+              <T>Cancel</T>
             </Button>
-            <Button className="w-50" onClick={handleUpdate} loading={isPending}>Save Changes</Button>
+            <Button className="w-50" onClick={handleUpdate} loading={isPending}><T>Save Changes</T></Button>
           </div>
         </div>
       </div>

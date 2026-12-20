@@ -7,6 +7,7 @@ import { useApprovePromotion } from "../../hooks/promotionRecord/useApprovePromo
 import FormErrorBanner from "../../components/errors/FormErrorBanner";
 import { useFormError } from "../../hooks/form/useFormError";
 import Button from "../../components/Buttons/Button";
+import T from "../../i18n/T";
 function ApprovePromotion({ drawerData = {}, handleClose = () => {} }) {
   const { mutate: approvePromotion, isPending = false } =
     useApprovePromotion(handleClose) || {};
@@ -73,7 +74,7 @@ function ApprovePromotion({ drawerData = {}, handleClose = () => {} }) {
           )}
 
           <div className="d-flex flex-column gap-1">
-            <span className="fw-medium">Student</span>
+            <span className="fw-medium"><T>Student</T></span>
             <div className="d-flex flex-row align-items-center gap-2">
               <div
                 style={{
@@ -112,13 +113,13 @@ function ApprovePromotion({ drawerData = {}, handleClose = () => {} }) {
           <HorizontalDashedLine dashed={false} color="#ccc" thickness={0.3} />
 
           <div className="d-flex flex-column gap-1">
-            <span className="fw-medium">Promotion Decision</span>
+            <span className="fw-medium"><T>Promotion Decision</T></span>
             <div className="card border-none border p-2 rounded-3">
               <div className="d-flex flex-column gap-4">
                 <div className="d-flex flex-row align-items-center justify-content-between">
                   <div className="d-flex flex-column gap-1">
                     <span className="text-iron-500 fw-light">
-                      Current Level
+                      <T>Current Level</T>
                     </span>
                     <div className="d-flex flex-column">
                       <span className="fw-medium">
@@ -134,7 +135,7 @@ function ApprovePromotion({ drawerData = {}, handleClose = () => {} }) {
                   </div>
                   <ArrowRight size={16} strokeWidth={1.5} />
                   <div className="d-flex flex-column gap-1">
-                    <span className="text-iron-500 fw-light">Next Level</span>
+                    <span className="text-iron-500 fw-light"><T>Next Level</T></span>
                     <div className="d-flex flex-column align-items-start">
                       <span className="fw-medium">
                         {drawerData?.to_spec_name || "N/A"}
@@ -151,7 +152,7 @@ function ApprovePromotion({ drawerData = {}, handleClose = () => {} }) {
                 <div className="d-flex flex-row align-items-center gap-1 text-iron-500">
                   <Info size={16} strokeWidth={1.5} />
                   <span className="fw-light">
-                    This approval confirms the proposed promotion for the selected student.
+                    <T>This approval confirms the proposed promotion for the selected student.</T>
                   </span>
                 </div>
               </div>
@@ -159,7 +160,7 @@ function ApprovePromotion({ drawerData = {}, handleClose = () => {} }) {
           </div>
 
           <div className="d-flex flex-column gap-1">
-            <span className="fw-medium">Administrative Notes (Optional)</span>
+            <span className="fw-medium"><T>Administrative Notes (Optional)</T></span>
             <TextAreaInput
               onChange={(value) =>
                 handleStateChange("admin_notes", value, setFormData)
@@ -185,9 +186,9 @@ function ApprovePromotion({ drawerData = {}, handleClose = () => {} }) {
           <HorizontalDashedLine dashed={false} color="#ccc" thickness={0.5} />
           <div className="d-flex flex-row align-items-center justify-content-between py-2 px-2">
             <Button variant="ghost" onClick={() => handleClose?.()} disabled={isPending}>
-              Close
+              <T>Close</T>
             </Button>
-            <Button onClick={handleApprovePromotion} loading={isPending}>Approve Promotion Run</Button>
+            <Button onClick={handleApprovePromotion} loading={isPending}><T>Approve Promotion Run</T></Button>
           </div>
         </div>
       </div>

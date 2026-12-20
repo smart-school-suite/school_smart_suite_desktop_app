@@ -6,6 +6,7 @@ import { useFormError } from "../../hooks/form/useFormError";
 import Button, { CloseButton } from "../../components/Buttons/Button";
 import { formatMoney } from "../../utils/finance/additionalFeePayment";
 import { DeleteConsequences, FeeRow, Notice, paidOn } from "./DeleteFeeParts";
+import T from "../../i18n/T";
 
 /*
  * Fees with payments can't be deleted (the API refuses the whole batch), so
@@ -38,7 +39,7 @@ function BulkDeleteAdditionalFee({ handleClose, resetAll, bulkData }) {
   return (
     <div className="w-100 d-flex flex-column">
       <div className="border-bottom rounded-top-4 p-2 d-flex flex-row align-items-center justify-content-between" style={{ background: "#f9f9f9" }}>
-        <span className="font-size-sm fw-semibold">Delete Additional Fees</span>
+        <span className="font-size-sm fw-semibold"><T>Delete Additional Fees</T></span>
         <CloseButton onClick={() => handleClose()} />
       </div>
       <div className="d-flex flex-column gap-2 p-2">
@@ -54,7 +55,7 @@ function BulkDeleteAdditionalFee({ handleClose, resetAll, bulkData }) {
               {plural(deletable.length, "fee")} · {plural(studentCount, "student")}
             </span>
             <span className="text-iron-500">
-              Total <span className="fw-semibold text-body">{money(total)}</span>
+              <T>Total</T> <span className="fw-semibold text-body">{money(total)}</span>
             </span>
           </div>
           <div className="overflow-auto" style={{ maxHeight: "16rem" }}>
@@ -78,14 +79,14 @@ function BulkDeleteAdditionalFee({ handleClose, resetAll, bulkData }) {
         )}
         {deletable.length > 0 && (
           <>
-            <span className="font-size-sm fw-semibold">What happens when you delete them</span>
+            <span className="font-size-sm fw-semibold"><T>What happens when you delete them</T></span>
             <DeleteConsequences count={deletable.length} />
           </>
         )}
       </div>
       <div className="border-top p-2 d-flex flex-row align-items-center gap-2">
         <Button variant="secondary" className="w-50" onClick={handleClose}>
-          Cancel
+          <T>Cancel</T>
         </Button>
         <Button
           danger

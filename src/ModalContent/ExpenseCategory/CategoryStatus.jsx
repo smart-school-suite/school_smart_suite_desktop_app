@@ -4,6 +4,7 @@ import { Badge } from "../../components/Renderer/badges";
 import { useSetExpenseCategoryStatus } from "../../hooks/expenseCategory/useSetExpenseCategoryStatus";
 import { useFormError } from "../../hooks/form/useFormError";
 import { htmlToPlainText } from "../../utils/richText/richText";
+import T from "../../i18n/T";
 
 /**
  * Activate or deactivate expense categories, single or bulk. Deactivating
@@ -73,7 +74,7 @@ function CategoryStatusModal({ status, categories, handleClose, resetAll }) {
         />
         <div className="border rounded-3 d-flex flex-column">
           {list.length === 0 && (
-            <span className="p-2 font-size-sm text-iron-500">No categories selected.</span>
+            <span className="p-2 font-size-sm text-iron-500"><T>No categories selected.</T></span>
           )}
           {shown.map((item, index) => {
             const unchanged = (item.status ?? "active") === status;
@@ -105,7 +106,7 @@ function CategoryStatusModal({ status, categories, handleClose, resetAll }) {
         </div>
         {count > 0 ? (
           <>
-            <span className="font-size-sm fw-semibold">What happens</span>
+            <span className="font-size-sm fw-semibold"><T>What happens</T></span>
             <ul className="d-flex flex-column gap-1 font-size-sm m-0 ps-3">
               {copy.consequences(count).map((line) => (
                 <li key={line}>{line}</li>
@@ -123,7 +124,7 @@ function CategoryStatusModal({ status, categories, handleClose, resetAll }) {
       </div>
       <div className="border-top p-2 d-flex flex-row align-items-center gap-2">
         <Button variant="secondary" className="w-50" onClick={handleClose}>
-          Cancel
+          <T>Cancel</T>
         </Button>
         <Button
           danger={status === "inactive"}

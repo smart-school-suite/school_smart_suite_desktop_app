@@ -10,6 +10,7 @@ import ClassCountInput from "./ClassCountInput";
 import { formatLimits, isValidLimit, useSchoolDays } from "./dailyClassLimits";
 import { anyShort, CellLegend, FitTag, PeriodCells } from "./PeriodCells";
 import Button from "../../../../../components/Buttons/Button";
+import { tr } from "../../../../../i18n/T";
 
 function CustomLimitDaysStep({ nextStep, previousStep }) {
   const dispatch = useDispatch();
@@ -22,8 +23,8 @@ function CustomLimitDaysStep({ nextStep, previousStep }) {
 
   return (
     <WizardStep
-      title="Days with different limits"
-      description="Optional. Pick a day, like a short Friday, to give it its own limits."
+      title={tr("Days with different limits")}
+      description={tr("Optional. Pick a day, like a short Friday, to give it its own limits.")}
       footer={
         <WizardFooter
           onBack={previousStep}
@@ -34,7 +35,7 @@ function CustomLimitDaysStep({ nextStep, previousStep }) {
         />
       }
     >
-      <Section label="Days" hint={`Other days keep ${formatLimits(limits)}`}>
+      <Section label={tr("Days")} hint={`Other days keep ${formatLimits(limits)}`}>
         <DayPicker
           selected={selectedDays}
           available={days}
@@ -45,7 +46,7 @@ function CustomLimitDaysStep({ nextStep, previousStep }) {
       </Section>
 
       {ownRows.length > 0 && (
-        <Section label="Their limits" action={<CellLegend short={anyShort(ownRows)} />}>
+        <Section label={tr("Their limits")} action={<CellLegend short={anyShort(ownRows)} />}>
           <DayList>
             {ownRows.map((row) => (
               <DayRow

@@ -7,6 +7,7 @@ import ToastSuccess from "../../../../../components/Toast/ToastSuccess";
 import { dayLayoutFor } from "../../../../../utils/semesterTimetable/periodEstimates";
 import { dayLabel, dayShortLabel, fromMinutes, sortDays } from "../../../../../utils/semesterTimetable/timeUtils";
 import Button from "../../../../../components/Buttons/Button";
+import T, { tr } from "../../../../../i18n/T";
 
 const ALL = "all";
 
@@ -39,7 +40,7 @@ function ReviewStep({ handleClose, previousStep, goToStep }) {
 
   const save = () => {
     handleClose();
-    toast.custom(<ToastSuccess title="Free periods saved" description="They will be applied the next time you generate." />);
+    toast.custom(<ToastSuccess title={tr("Free periods saved")} description={tr("They will be applied the next time you generate.")} />);
   };
 
   return (
@@ -51,10 +52,10 @@ function ReviewStep({ handleClose, previousStep, goToStep }) {
       {days.length === 0 ? (
         <EmptyState
           icon="lucide:calendar-x-2"
-          title="No free periods yet"
+          title={tr("No free periods yet")}
           action={
             <Button variant="secondary" onClick={() => goToStep("CONFIGURE_FREE_PERIOD")}>
-              Pick free periods
+              <T>Pick free periods</T>
             </Button>
           }
         />
@@ -74,7 +75,7 @@ function ReviewStep({ handleClose, previousStep, goToStep }) {
               label={`${placed} free ${placed === 1 ? "period" : "periods"} on ${days.length} ${days.length === 1 ? "day" : "days"}`}
               action={
                 <Button variant="ghost" size="sm" icon="lucide:pencil" onClick={() => goToStep("CONFIGURE_FREE_PERIOD")}>
-                  Change periods
+                  <T>Change periods</T>
                 </Button>
               }
             >

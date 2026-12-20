@@ -2,6 +2,7 @@ import { Icon } from "@iconify/react";
 import { SingleSpinner } from "../../components/Spinners/Spinners";
 import { useGetSchoolAdminDetails } from "../../hooks/schoolAdmin/useGetSchoolAdminDetails";
 import { formatDate } from "../../utils/functions";
+import T from "../../i18n/T";
 const SchoolAdminDetails = ({  rowData, handleClose }) => {
   const { id:schoolAdminId } = rowData;
   const { data:schoolAdminDetails, isFetching} = useGetSchoolAdminDetails(schoolAdminId);
@@ -12,7 +13,7 @@ const SchoolAdminDetails = ({  rowData, handleClose }) => {
     <>
        <div>
         <div className="d-flex flex-row align-items-center justify-content-between mb-3 w-100">
-            <span>School Admin Details</span>
+            <span><T>School Admin Details</T></span>
             <span
               className="m-0"
               onClick={() => {
@@ -28,75 +29,75 @@ const SchoolAdminDetails = ({  rowData, handleClose }) => {
               </div>
          </div> 
          <div className="d-flex flex-column gap-2">
-          <span className="font-size-sm">Account Details</span>
+          <span className="font-size-sm"><T>Account Details</T></span>
           <div>
             <div className="d-flex flex-column font-size-sm">
-              <span className="fw-medium">Full Names</span>
+              <span className="fw-medium"><T>Full Names</T></span>
               <span className="fw-light gainsboro-color">{schoolAdminDetails?.data?.name || "N/A"}</span>
             </div>
             <hr />
           </div>
           <div>
             <div className="d-flex flex-column font-size-sm">
-              <span className="fw-medium">First Name</span>
+              <span className="fw-medium"><T>First Name</T></span>
               <span className="fw-light gainsboro-color">{schoolAdminDetails?.data?.first_name || "N/A"}</span>
             </div>
             <hr />
           </div>
           <div>
             <div className="d-flex flex-column font-size-sm">
-              <span className="fw-medium">Last Name</span>
+              <span className="fw-medium"><T>Last Name</T></span>
               <span className="fw-light gainsboro-color">{schoolAdminDetails?.data?.last_name || "N/A"}</span>
             </div>
             <hr />
           </div>
           <div>
             <div className="d-flex flex-column font-size-sm">
-              <span className="fw-medium">Email</span>
+              <span className="fw-medium"><T>Email</T></span>
               <span className="fw-light gainsboro-color">{schoolAdminDetails?.data?.email || "N/A"}</span>
             </div>
             <hr />
           </div>
            <div>
             <div className="d-flex flex-column font-size-sm">
-              <span className="fw-medium">Contact One</span>
+              <span className="fw-medium"><T>Contact One</T></span>
               <span className="fw-light gainsboro-color">{schoolAdminDetails?.data?.phone_one || "N/A"}</span>
             </div>
             <hr />
           </div>
            <div>
             <div className="d-flex flex-column font-size-sm">
-              <span className="fw-medium">Contact Two</span>
+              <span className="fw-medium"><T>Contact Two</T></span>
               <span className="fw-light gainsboro-color">{schoolAdminDetails?.data?.phone_two || "N/A"}</span>
             </div>
           </div>
          </div>
          <div className="d-flex flex-column gap-2">
-           <span className="font-size-sm my-2">Personal Details</span>
+           <span className="font-size-sm my-2"><T>Personal Details</T></span>
            <div>
             <div className="d-flex flex-column font-size-sm">
-              <span className="fw-medium">Date Of Birth</span>
+              <span className="fw-medium"><T>Date Of Birth</T></span>
               <span className="fw-light gainsboro-color">{formatDate(schoolAdminDetails?.data?.date_of_birth) || "N/A"}</span>
             </div>
             <hr />
           </div>
           <div>
             <div className="d-flex flex-column font-size-sm">
-              <span className="fw-medium">Address</span>
+              <span className="fw-medium"><T>Address</T></span>
               <span className="fw-light gainsboro-color">{schoolAdminDetails?.data?.address || "N/A"}</span>
             </div>
             <hr />
           </div>
           <div>
             <div className="d-flex flex-column font-size-sm">
-              <span className="fw-medium">Cultural Background</span>
+              <span className="fw-medium"><T>Cultural Background</T></span>
               <span className="fw-light gainsboro-color">{schoolAdminDetails?.data?.cultural_background || "N/A"}</span>
             </div>
             <hr />
           </div>
           <div>
             <div className="d-flex flex-column font-size-sm">
-              <span className="fw-medium">Cultural Background</span>
+              <span className="fw-medium"><T>Cultural Background</T></span>
               <span className="fw-light gainsboro-color">{schoolAdminDetails?.data?.cultural_background || "N/A"}</span>
             </div>
           </div>

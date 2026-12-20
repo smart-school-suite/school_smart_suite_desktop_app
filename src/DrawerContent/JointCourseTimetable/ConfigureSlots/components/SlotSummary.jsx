@@ -4,6 +4,7 @@ import { TimeSpan } from "../../../../components/SemesterTimetable/ConstraintWiz
 import { SLOT_STATUS } from "../../../../utils/jointCourseTimetable/slotValidation";
 import { ORIGIN_LABELS } from "./TimetableSlotCard";
 import Button from "../../../../components/Buttons/Button";
+import T from "../../../../i18n/T";
 /** Read-only row for the review step, with the slot's issues underneath. */
 function SlotSummary({ slot, number, check, serverConflicts = [], onEdit }) {
   const issues = [
@@ -30,7 +31,7 @@ function SlotSummary({ slot, number, check, serverConflicts = [], onEdit }) {
         <Badge status={serverConflicts.length ? SLOT_STATUS.CONFLICT : check.status} context={BADGE_CONTEXT.SLOT_CHECK} showIcon={false} />
         <Button variant="link" onClick={onEdit}>
           <Icon icon="lucide:pencil" width={14} height={14} />
-          <span>Edit</span>
+          <span><T>Edit</T></span>
         </Button>
       </div>
       {(issues.length > 0 || notes.length > 0) && (

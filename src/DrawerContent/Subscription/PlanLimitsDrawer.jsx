@@ -1,5 +1,6 @@
 import { ArrowDown, Check, Minus, TrendingUp } from "lucide-react";
 import { formatLimit, formatMoney } from "../../utils/subscription/planDisplay";
+import { tr } from "../../i18n/T";
 
 const changeLook = (baseline, monochrome) => ({
   up: { icon: TrendingUp, className: monochrome ? "text-iron-800" : "text-primary-600", label: `More than ${baseline}` },
@@ -11,7 +12,7 @@ const changeLook = (baseline, monochrome) => ({
 /**
  * Drawer with every limit of one plan, compared with a baseline plan.
  *
- *   <DrawerTrigger drawerChildren={PlanLimitsDrawer} title="Growth Plan limits"
+ *   <DrawerTrigger drawerChildren={PlanLimitsDrawer} title={tr("Growth Plan limits")}
  *     drawerData={{ plan, baseline: "your plan", monochrome: true }} />
  *
  * `baseline` names what the plan is compared with (default "your plan");

@@ -3,6 +3,7 @@ import { useState } from "react";
 import ConfirmDialog from "../../../components/Modals/ConfirmDialog";
 import { useFormError } from "../../../hooks/form/useFormError";
 import { useUpdateSetting } from "../../../hooks/schoolBranchSetting/useUpdateSetting";
+import T, { tr } from "../../../i18n/T";
 
 export const MAX_SEMESTER_CHOICES = [1, 2, 3, 4, 5];
 
@@ -23,7 +24,7 @@ function MaxSemestersSetting({ handleClose, rowData }) {
 
   return (
     <ConfirmDialog
-      title="Number of Semesters"
+      title={tr("Number of Semesters")}
       icon={CalendarRange}
       confirmLabel="Save"
       onConfirm={save}
@@ -36,8 +37,8 @@ function MaxSemestersSetting({ handleClose, rowData }) {
       onDismissError={clearFormError}
     >
       <div className="d-flex flex-column gap-2">
-        <span className="text-iron-600">Semesters per academic year</span>
-        <div className="semester-count-choices d-grid gap-2" role="radiogroup" aria-label="Semesters per academic year">
+        <span className="text-iron-600"><T>Semesters per academic year</T></span>
+        <div className="semester-count-choices d-grid gap-2" role="radiogroup" aria-label={tr("Semesters per academic year")}>
           {MAX_SEMESTER_CHOICES.map((choice) => (
             <button
               key={choice}
@@ -54,7 +55,7 @@ function MaxSemestersSetting({ handleClose, rowData }) {
             </button>
           ))}
         </div>
-        <span className="font-size-xs text-iron-500">Most schools use 2.</span>
+        <span className="font-size-xs text-iron-500"><T>Most schools use 2.</T></span>
       </div>
     </ConfirmDialog>
   );

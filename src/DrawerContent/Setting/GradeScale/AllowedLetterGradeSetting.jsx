@@ -10,6 +10,7 @@ import { isLastElement } from "../../../utils/functions";
 import FormErrorBanner from "../../../components/errors/FormErrorBanner";
 import { useFormError } from "../../../hooks/form/useFormError";
 import Button, { CloseButton } from "../../../components/Buttons/Button";
+import T, { tr } from "../../../i18n/T";
 function AllowedLetterGradeSetting({ handleClose = () => {}, drawerData }) {
   const {
     data: letterGrades,
@@ -130,12 +131,12 @@ function AllowedLetterGradeSetting({ handleClose = () => {}, drawerData }) {
     <>
       <div className="d-flex flex-column gap-3 pt-2  mb-2">
         <div className="d-flex flex-row align-items-center justify-content-between border-bottom pb-2 font-size-sm px-2">
-          <span className="fw-medium">Allowed Letter Grades</span>
-          <CloseButton aria-label="Close drawer" onClick={handleClose} />
+          <span className="fw-medium"><T>Allowed Letter Grades</T></span>
+          <CloseButton aria-label={tr("Close drawer")} onClick={handleClose} />
         </div>
         <div className="px-2">
           <SearchInput
-            placeholder="Search Letter Grade..."
+            placeholder={tr("Search Letter Grade...")}
             value={searchTerm}
             onChange={(val) => setSearchTerm(val ?? "")}
             hotkey="Ctrl+K"
@@ -152,9 +153,9 @@ function AllowedLetterGradeSetting({ handleClose = () => {}, drawerData }) {
         />
         <div className="d-flex flex-column gap-3 font-size-sm  px-2">
           <div className="d-flex flex-row align-items-center justify-content-between">
-            <span className="text-iron-400 fw-light">Grades</span>
+            <span className="text-iron-400 fw-light"><T>Grades</T></span>
             <div className="d-flex align-items-center gap-2">
-              <span className="font-size-sm">Select All</span>
+              <span className="font-size-sm"><T>Select All</T></span>
               <div>
                 <Check
                   checked={areAllGradesSelected}
@@ -200,24 +201,24 @@ function AllowedLetterGradeSetting({ handleClose = () => {}, drawerData }) {
                 {debouncedSearchTerm ? (
                   <div className="d-flex flex-column align-items-center gap-2 text-center my-3">
                     <span className="fw-semibold font-size-sm">
-                      No matching letter grades found
+                      <T>No matching letter grades found</T>
                     </span>
                     <p className="text-muted font-size-sm mb-2">
                       No grades found matching &quot;{debouncedSearchTerm}
                       &quot;.
                     </p>
                     <Button variant="link" onClick={() => setSearchTerm("")}>
-                      Clear Search
+                      <T>Clear Search</T>
                     </Button>
                   </div>
                 ) : (
                   <div className="d-flex flex-column align-items-center gap-2 text-center my-3">
                     <span className="fw-semibold font-size-sm">
-                      No Letter Grades Available
+                      <T>No Letter Grades Available</T>
                     </span>
                     <p className="text-muted font-size-sm mb-0">
-                      There are currently no letter grades configured in the
-                      system.
+                      <T>There are currently no letter grades configured in the
+                      system.</T>
                     </p>
                   </div>
                 )}
@@ -270,9 +271,9 @@ function AllowedLetterGradeSetting({ handleClose = () => {}, drawerData }) {
           <HorizontalDashedLine dashed={false} color="#ccc" thickness={0.5} />
           <div className="d-flex flex-row align-items-center justify-content-between p-2">
             <Button variant="ghost" onClick={handleClose}>
-              Cancel
+              <T>Cancel</T>
             </Button>
-            <Button onClick={handleSave} loading={isPending}>Save Changes</Button>
+            <Button onClick={handleSave} loading={isPending}><T>Save Changes</T></Button>
           </div>
         </div>
       </div>

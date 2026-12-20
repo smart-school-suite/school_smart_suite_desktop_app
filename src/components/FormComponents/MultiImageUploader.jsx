@@ -35,6 +35,7 @@ import {
   useSortable,
 } from "@dnd-kit/sortable";
 import { CSS } from "@dnd-kit/utilities";
+import T, { tr } from "../../i18n/T";
 
 const tokens = {
   blue: "#0EA7E9",
@@ -307,7 +308,7 @@ function ImageTile({
               }}
             >
               <Star size={10} fill="#fff" />
-              Cover
+              <T>Cover</T>
             </motion.span>
           )}
           {isNew && !isRemoved && (
@@ -325,7 +326,7 @@ function ImageTile({
                 color: tokens.ink,
               }}
             >
-              New
+              <T>New</T>
             </motion.span>
           )}
         </AnimatePresence>
@@ -343,14 +344,14 @@ function ImageTile({
             transition={spring}
           >
             {!isCover && onMakeCover && (
-              <TileButton label="Set as cover" onClick={onMakeCover}>
+              <TileButton label={tr("Set as cover")} onClick={onMakeCover}>
                 <Star size={13} />
               </TileButton>
             )}
-            <TileButton label="Preview image" onClick={onPreview}>
+            <TileButton label={tr("Preview image")} onClick={onPreview}>
               <Expand size={13} />
             </TileButton>
-            <TileButton label="Remove image" onClick={onRemove} danger>
+            <TileButton label={tr("Remove image")} onClick={onRemove} danger>
               <Trash2 size={13} />
             </TileButton>
           </motion.div>
@@ -366,8 +367,8 @@ function ImageTile({
             {...dragHandle.attributes}
             onKeyDown={dragHandle.onKeyDown}
             onClick={(e) => e.stopPropagation()}
-            aria-label="Reorder image: press space, then use the arrow keys"
-            title="Drag to reorder"
+            aria-label={tr("Reorder image: press space, then use the arrow keys")}
+            title={tr("Drag to reorder")}
             initial={{ opacity: 0, scale: 0.8 }}
             animate={{ opacity: 1, scale: 1 }}
             exit={{ opacity: 0, scale: 0.8 }}
@@ -420,7 +421,7 @@ function ImageTile({
               className="fw-medium"
               style={{ fontSize: "0.72rem", color: tokens.ink }}
             >
-              Will be removed
+              <T>Will be removed</T>
             </span>
             <motion.button
               type="button"
@@ -439,7 +440,7 @@ function ImageTile({
               }}
             >
               <RotateCcw size={12} />
-              Undo
+              <T>Undo</T>
             </motion.button>
           </motion.div>
         )}
@@ -578,7 +579,7 @@ function Lightbox({ items, index, onIndexChange, onClose }) {
           key="lightbox"
           role="dialog"
           aria-modal="true"
-          aria-label="Image preview"
+          aria-label={tr("Image preview")}
           className="position-fixed top-0 start-0 w-100 h-100 d-flex align-items-center justify-content-center"
           style={{
             zIndex: 20000,
@@ -592,7 +593,7 @@ function Lightbox({ items, index, onIndexChange, onClose }) {
         >
           <motion.button
             type="button"
-            aria-label="Close preview"
+            aria-label={tr("Close preview")}
             onClick={onClose}
             whileHover={{ scale: 1.08, rotate: 90 }}
             whileTap={{ scale: 0.92 }}
@@ -1004,7 +1005,7 @@ export default function MultiImageUploader({
                 "Drop to add images"
               ) : (
                 <>
-                  <span style={{ color: tokens.blue }}>Click to browse</span> or
+                  <span style={{ color: tokens.blue }}><T>Click to browse</T></span> or
                   drag and drop images
                 </>
               )}
@@ -1052,7 +1053,7 @@ export default function MultiImageUploader({
               <span className="flex-grow-1">{notice.message}</span>
               <button
                 type="button"
-                aria-label="Dismiss"
+                aria-label={tr("Dismiss")}
                 className="border-0 bg-transparent p-0 d-grid"
                 style={{ color: tokens.red, cursor: "pointer" }}
                 onClick={() =>
@@ -1111,7 +1112,7 @@ export default function MultiImageUploader({
       )}
       {tiles.length > 1 && onOrderChange && (
         <span className="text-iron-400" style={{ fontSize: "0.72rem" }}>
-          Drag images to reorder them, or use the star to choose the cover.
+          <T>Drag images to reorder them, or use the star to choose the cover.</T>
         </span>
       )}
 

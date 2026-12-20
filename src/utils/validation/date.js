@@ -1,3 +1,4 @@
+import { tr } from "../../i18n/T";
 import * as Yup from "yup";
 import { formatBoundDate, isValidMySQLDate } from "./helpers";
 
@@ -45,7 +46,9 @@ export const dateValidationSchema = ({
   if (min?.date) {
     schema = schema.test(
       "is-on-or-after-min",
-      messages.min || `Must be on or after ${min.date}${min.reason ? `: ${min.reason}` : ""}.`,
+      messages.min || (() => (min.reason
+          ? tr("Must be on or after {{date}}: {{reason}}.", { date: min.date, reason: min.reason })
+          : tr("Must be on or after {{date}}.", { date: min.date }))),
       (val) => !val || val >= min.date,
     );
   }
@@ -53,7 +56,9 @@ export const dateValidationSchema = ({
   if (max?.date) {
     schema = schema.test(
       "is-on-or-before-max",
-      messages.max || `Must be on or before ${max.date}${max.reason ? `: ${max.reason}` : ""}.`,
+      messages.max || (() => (max.reason
+          ? tr("Must be on or before {{date}}: {{reason}}.", { date: max.date, reason: max.reason })
+          : tr("Must be on or before {{date}}.", { date: max.date }))),
       (val) => !val || val <= max.date,
     );
   }

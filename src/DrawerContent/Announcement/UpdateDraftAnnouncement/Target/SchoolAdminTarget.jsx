@@ -2,6 +2,7 @@ import { MultiSelectAccordion } from "../../../../components/Accordion/MultiSele
 import { useGetSchoolAdminAudience } from "../../../../hooks/Audience/useGetSchoolAdminAudience";
 import { useDispatch, useSelector } from "react-redux";
 import { setTargetIndividuals } from "../../../../Slices/announcement/draftAnnouncementSlice";
+import { tr } from "../../../../i18n/T";
 function SchoolAdminTarget() {
   const dispatch = useDispatch();
   const moduleState = useSelector(
@@ -15,8 +16,8 @@ function SchoolAdminTarget() {
       <div className="d-flex flex-column gap-3 font-size-sm px-2 pt-2">
         <MultiSelectAccordion
           intialState={true}
-          label="School Admin"
-          placeholder="Select Individual School Admins"
+          label={tr("School Admin")}
+          placeholder={tr("Select Individual School Admins")}
           searchPlaceholder="Search School Admin"
           items={schoolAdminAudience?.data || []}
           selectedIds={moduleState.individualIds}

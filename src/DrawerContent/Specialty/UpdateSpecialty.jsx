@@ -25,6 +25,7 @@ import {
 } from "../../utils/functions";
 import { RichTextEditor } from "../../components/FormComponents/RichTextEditor/RichTextEditor";
 import Button from "../../components/Buttons/Button";
+import T from "../../i18n/T";
 function UpdateSpecialty({ handleClose, drawerData }) {
   const { id: specialtyId } = drawerData;
   const {
@@ -156,7 +157,7 @@ function UpdateSpecialty({ handleClose, drawerData }) {
               <div className="d-flex flex-column gap-3">
                 <div>
                   <label htmlFor="specialtyName" className="font-size-sm">
-                    Specialty Name
+                    <T>Specialty Name</T>
                   </label>
                   <TextInput
                     value={formData.specialty_name}
@@ -184,7 +185,7 @@ function UpdateSpecialty({ handleClose, drawerData }) {
                 <div className="d-flex flex-row align-items-center gap-2 w-100">
                   <div className="w-50">
                     <label htmlFor="registrationFees" className="font-size-sm">
-                      Registration Fees
+                      <T>Registration Fees</T>
                     </label>
                     <InputGroup
                       onChange={(value) =>
@@ -219,7 +220,7 @@ function UpdateSpecialty({ handleClose, drawerData }) {
                   </div>
                   <div className="w-50">
                     <label htmlFor="schoolFees" className="font-size-sm">
-                      School Fees
+                      <T>School Fees</T>
                     </label>
                     <InputGroup
                       onChange={(value) =>
@@ -247,7 +248,7 @@ function UpdateSpecialty({ handleClose, drawerData }) {
                 </div>
                 <div>
                   <label htmlFor="departmentName" className="font-size-sm">
-                    Department Name
+                    <T>Department Name</T>
                   </label>
                   <CustomDropdown
                     data={departments?.data || []}
@@ -265,7 +266,7 @@ function UpdateSpecialty({ handleClose, drawerData }) {
                 </div>
                 <div>
                   <label htmlFor="level" className="font-size-sm">
-                    Level
+                    <T>Level</T>
                   </label>
                   <CustomDropdown
                     data={educationLevels?.data || []}
@@ -286,7 +287,7 @@ function UpdateSpecialty({ handleClose, drawerData }) {
                     htmlFor="specialtyDescription"
                     className="font-size-sm"
                   >
-                    Specialty Description
+                    <T>Specialty Description</T>
                   </label>
                   <RichTextEditor
                     onValidationChange={(value) =>
@@ -319,9 +320,9 @@ function UpdateSpecialty({ handleClose, drawerData }) {
                 />
                 <div className="d-flex flex-row align-items-center justify-content-between p-2">
                   <Button variant="ghost" onClick={() => handleClose()}>
-                    Cancel
+                    <T>Cancel</T>
                   </Button>
-                  <Button onClick={() => handleSpecialtyUpdate()} loading={isPending}>Update Specialty</Button>
+                  <Button onClick={() => handleSpecialtyUpdate()} loading={isPending}><T>Update Specialty</T></Button>
                 </div>
               </div>
             </div>

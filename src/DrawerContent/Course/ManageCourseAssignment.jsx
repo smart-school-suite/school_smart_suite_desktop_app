@@ -16,6 +16,7 @@ import { useRemoveAssignedTeacherCourse } from "../../hooks/teacherCourse/useRem
 import CourseSummary from "./CourseSummary";
 import { htmlToPlainText } from "../../utils/richText/richText";
 import Button from "../../components/Buttons/Button";
+import T, { tr } from "../../i18n/T";
 const ACTIONS = [
   {
     id: "update",
@@ -52,12 +53,12 @@ function ManageCourseAssignment({ handleClose, drawerData }) {
       <div className="d-flex flex-column gap-3 pt-2 px-2 pb-2 flex-shrink-0 font-size-sm">
         <CourseSummary course={drawerData} />
         <div className="d-flex flex-column gap-1">
-          <span className="teacher-card__label">Current teacher</span>
+          <span className="teacher-card__label"><T>Current teacher</T></span>
           <CourseTeacher course={drawerData} />
         </div>
         <div className="d-flex flex-column gap-1">
-          <span className="teacher-card__label">Choose action</span>
-          <div className="d-flex flex-row gap-2" role="radiogroup" aria-label="Choose action">
+          <span className="teacher-card__label"><T>Choose action</T></span>
+          <div className="d-flex flex-row gap-2" role="radiogroup" aria-label={tr("Choose action")}>
             {ACTIONS.map((item) => {
               const Icon = item.icon;
               const active = action === item.id;
@@ -98,9 +99,9 @@ function ManageCourseAssignment({ handleClose, drawerData }) {
           <div className="drawer-content px-2" />
           <Footer>
             <Button variant="ghost" onClick={() => handleClose?.()}>
-              Cancel
+              <T>Cancel</T>
             </Button>
-            <span className="text-iron-400">Choose an action to continue</span>
+            <span className="text-iron-400"><T>Choose an action to continue</T></span>
           </Footer>
         </>
       )}
@@ -149,7 +150,7 @@ function ChangeTeacher({ drawerData, handleClose }) {
               navigate("/teacher-specialty");
             }}
           >
-            Assign Teachers To Specialty
+            <T>Assign Teachers To Specialty</T>
           </Button>
         ),
       }
@@ -173,7 +174,7 @@ function ChangeTeacher({ drawerData, handleClose }) {
       {candidates.length > 0 && (
         <div className="d-flex flex-column gap-2 px-2 pb-2 flex-shrink-0 font-size-sm">
           <SearchInput
-            placeholder="Search by name, qualification or level"
+            placeholder={tr("Search by name, qualification or level")}
             value={search}
             onChange={(value) => setSearch(value ?? "")}
             enableShortcut={false}
@@ -206,7 +207,7 @@ function ChangeTeacher({ drawerData, handleClose }) {
       </div>
       <Footer>
         <Button variant="ghost" onClick={() => handleClose?.()}>
-          Cancel
+          <T>Cancel</T>
         </Button>
         <Button
           className="text-truncate"
@@ -254,7 +255,7 @@ function RemoveAssignment({ drawerData, handleClose, onBack }) {
           <div className="d-flex flex-column gap-2 rounded-3 bg-iron-50 p-3 font-size-sm">
             <span className="fw-semibold">Remove {currentTeacher.name} from this course?</span>
             <span className="text-iron-500">
-              The course will show as <span className="fw-medium">Unassigned</span> until you
+              <T>The course will show as</T> <span className="fw-medium"><T>Unassigned</T></span> until you
               assign another teacher. {currentTeacher.name} stays in the specialty and keeps
               their other courses.
             </span>
@@ -264,14 +265,14 @@ function RemoveAssignment({ drawerData, handleClose, onBack }) {
             mascot="notFound"
             height="100%"
             mascotHeight="6rem"
-            title="No teacher to remove"
-            description="This course has no assigned teacher."
+            title={tr("No teacher to remove")}
+            description={tr("This course has no assigned teacher.")}
           />
         )}
       </div>
       <Footer>
         <Button variant="ghost" onClick={onBack} disabled={isPending}>
-          Back
+          <T>Back</T>
         </Button>
         <Button
           danger
@@ -279,7 +280,7 @@ function RemoveAssignment({ drawerData, handleClose, onBack }) {
           disabled={!currentTeacher}
           loading={isPending}
         >
-          Remove Assignment
+          <T>Remove Assignment</T>
         </Button>
       </Footer>
     </>

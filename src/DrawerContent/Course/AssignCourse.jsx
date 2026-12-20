@@ -10,6 +10,7 @@ import { useAssignTeacherCourse } from "../../hooks/teacherCourse/useAssignTeach
 import CourseSummary from "./CourseSummary";
 import { useSpecialtyTeachersEmptyState } from "../../hooks/teacher/useSpecialtyTeachersEmptyState";
 import Button from "../../components/Buttons/Button";
+import T, { tr } from "../../i18n/T";
 function AssignCourse({ handleClose, drawerData }) {
   const specialtyId = drawerData?.specialtyId;
   const { data, isLoading, error } = useGetTeacherBySpecialty(specialtyId);
@@ -50,7 +51,7 @@ function AssignCourse({ handleClose, drawerData }) {
       <div className="d-flex flex-column gap-3 pt-2 px-2 pb-2 flex-shrink-0">
         <CourseSummary course={drawerData} />
         <SearchInput
-          placeholder="Search by name, qualification or level"
+          placeholder={tr("Search by name, qualification or level")}
           value={search}
           onChange={(value) => setSearch(value ?? "")}
           enableShortcut={false}
@@ -92,7 +93,7 @@ function AssignCourse({ handleClose, drawerData }) {
           <HorizontalDashedLine dashed={false} color="#ccc" thickness={0.5} />
           <div className="d-flex flex-row align-items-center justify-content-between gap-2 p-2">
             <Button variant="ghost" onClick={() => handleClose?.()}>
-              Cancel
+              <T>Cancel</T>
             </Button>
             <Button
               className="text-truncate"

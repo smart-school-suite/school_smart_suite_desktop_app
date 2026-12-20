@@ -3,6 +3,7 @@ import { Fragment } from "react";
 import RectangleSkeleton from "../../components/SkeletonPageLoader/RectangularSkeleton";
 import { useGetJobErrors } from "../../hooks/job/useGetJobErrors";
 import { CloseButton } from "../../components/Buttons/Button";
+import T, { tr } from "../../i18n/T";
 /** Colours per reason, so the kind of problem reads at a glance. */
 const REASON_STYLE = {
   already_exists: { background: "#eef4ff", color: "#2f5bd3" },
@@ -15,7 +16,7 @@ const REASON_STYLE = {
 };
 
 const rowsLabel = (group) =>
-  `${group.count === 1 ? "Row" : "Rows"} ${group.row_ranges}`;
+  `${group.count === 1 ? tr("Row") : tr("Rows")} ${group.row_ranges}`;
 
 /**
  * The problems of a finished job, one card per reason: "Rows 2–21 · Already
@@ -55,7 +56,7 @@ function JobError({ handleClose, rowData }) {
           ))
         ) : isError ? (
           <span className="text-muted py-4 text-center">
-            The issues could not be loaded. Please try again.
+            <T>The issues could not be loaded. Please try again.</T>
           </span>
         ) : (
           <>
@@ -115,7 +116,7 @@ function JobError({ handleClose, rowData }) {
 
             {!report?.error_message && groups.length === 0 && (
               <span className="text-muted py-4 text-center">
-                This job has no issues.
+                <T>This job has no issues.</T>
               </span>
             )}
           </>

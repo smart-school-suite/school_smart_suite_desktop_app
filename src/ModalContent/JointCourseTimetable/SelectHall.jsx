@@ -3,6 +3,7 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { durationLabel, hallSummary } from "../../DrawerContent/JointCourseTimetable/GenerateSlots/components/slotLabels";
 import { formatTime } from "../../utils/semesterTimetable/timeUtils";
 import Button from "../../components/Buttons/Button";
+import T, { tr } from "../../i18n/T";
 /**
  * "Select a hall" for one selected joint course teaching period. Opened in
  * CustomModal from the generate slots drawer.
@@ -44,13 +45,13 @@ function SelectHall({ handleClose, rowData, onConfirm }) {
         className="border-bottom rounded-top-4 p-2 d-flex flex-row align-items-center justify-content-between"
         style={{ background: "#f9f9f9" }}
       >
-        <span className="fw-semibold">Select a hall</span>
+        <span className="fw-semibold"><T>Select a hall</T></span>
         <button
           type="button"
           onClick={handleClose}
           className="border-none bg-transparent p-0"
           style={{ width: "2rem", height: "2rem", display: "grid", placeItems: "center", cursor: "pointer" }}
-          aria-label="Close"
+          aria-label={tr("Close")}
         >
           <CircleX size={16} />
         </button>
@@ -70,7 +71,7 @@ function SelectHall({ handleClose, rowData, onConfirm }) {
         </div>
 
         <div className="d-flex flex-row align-items-baseline justify-content-between">
-          <span className="fw-semibold">Available halls</span>
+          <span className="fw-semibold"><T>Available halls</T></span>
           <span className="font-size-xs text-iron-500">
             {halls.length} hall{halls.length === 1 ? "" : "s"} available
           </span>
@@ -82,10 +83,10 @@ function SelectHall({ handleClose, rowData, onConfirm }) {
             ref={searchRef}
             type="search"
             className="form-control font-size-sm rounded-3 ps-5"
-            placeholder="Search halls by name"
+            placeholder={tr("Search halls by name")}
             value={query}
             onChange={(event) => setQuery(event.target.value)}
-            aria-label="Search halls"
+            aria-label={tr("Search halls")}
           />
         </div>
 
@@ -93,7 +94,7 @@ function SelectHall({ handleClose, rowData, onConfirm }) {
           className="d-flex flex-column gap-2 scroll-bar-sm"
           style={{ maxHeight: "40dvh", overflowY: "auto" }}
           role="radiogroup"
-          aria-label="Halls"
+          aria-label={tr("Halls")}
         >
           {filtered.length === 0 ? (
             <span className="text-iron-500 text-center py-4">
@@ -117,7 +118,7 @@ function SelectHall({ handleClose, rowData, onConfirm }) {
                     <span className="fw-semibold">{hall.name}</span>
                     {hall.recommended ? (
                       <span className="rounded-pill px-2 font-size-xs fw-medium bg-primary-50 text-primary-700" style={{ border: "1px solid var(--primary-color-200)" }}>
-                        Recommended
+                        <T>Recommended</T>
                       </span>
                     ) : (
                       <input type="radio" className="form-check-input m-0 pe-none" checked={isChosen} readOnly tabIndex={-1} />
@@ -128,7 +129,7 @@ function SelectHall({ handleClose, rowData, onConfirm }) {
                   </span>
                   {isChosen && (
                     <span className="d-inline-flex align-items-center gap-1 font-size-xs fw-medium text-primary-700">
-                      <CircleCheck size={13} /> Selected
+                      <CircleCheck size={13} /> <T>Selected</T>
                     </span>
                   )}
                 </button>
@@ -141,10 +142,10 @@ function SelectHall({ handleClose, rowData, onConfirm }) {
       <div className="border-top p-2 mt-1">
         <div className="d-flex flex-row align-items-center justify-content-end gap-2 w-100">
           <Button variant="secondary" className="w-50" onClick={handleClose}>
-            Cancel
+            <T>Cancel</T>
           </Button>
           <Button className="w-50" disabled={!chosenHall} onClick={() => onConfirm(chosenHall)}>
-            Confirm hall
+            <T>Confirm hall</T>
           </Button>
         </div>
       </div>

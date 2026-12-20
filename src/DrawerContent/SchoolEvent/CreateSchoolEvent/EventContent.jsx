@@ -30,6 +30,7 @@ import {
 import { RichTextEditor } from "../../../components/FormComponents/RichTextEditor/RichTextEditor";
 import "../../../styles/formLayout.css";
 import Button from "../../../components/Buttons/Button";
+import T, { tr } from "../../../i18n/T";
 export const MAX_EVENT_IMAGES = 5;
 export const MAX_EVENT_IMAGE_SIZE = 2 * 1024 * 1024;
 const EVENT_IMAGE_TYPES = ["image/jpeg", "image/png", "image/webp"];
@@ -71,7 +72,7 @@ export function EventImagesField({
 }) {
   return (
     <MultiImageUploader
-      label="Event Images"
+      label={tr("Event Images")}
       existingImages={existingImages.map((image) => ({
         id: image.id,
         url: eventImageUrl(image.object_key),
@@ -164,9 +165,9 @@ function EventContent({
       />
       <div className="d-flex flex-row align-items-center justify-content-between font-size-sm px-2 pt-2">
         <div className="d-flex flex-column">
-          <span className="fw-medium">Event content</span>
+          <span className="fw-medium"><T>Event content</T></span>
           <p className="text-iron-400">
-            Give your event a clear identity, schedule and venue.
+            <T>Give your event a clear identity, schedule and venue.</T>
           </p>
         </div>
         <div className="d-flex flex-row align-items-center gap-1 fw-semibold text-capitalize">
@@ -174,7 +175,7 @@ function EventContent({
           <span>{currentStep}</span>
           <span>of</span>
           <span>{fullStep}</span>
-          <span>Completed</span>
+          <span><T>Completed</T></span>
         </div>
       </div>
       <div
@@ -189,9 +190,9 @@ function EventContent({
         />
         <div className="form-layout">
           <div className="form-layout__section">
-            <span className="form-layout__heading">Event Details</span>
+            <span className="form-layout__heading"><T>Event Details</T></span>
             <div className="d-flex flex-column gap-1">
-              <span className="fw-medium">Category</span>
+              <span className="fw-medium"><T>Category</T></span>
               <CustomDropdown
                 data={category?.data || []}
                 displayKey={["name"]}
@@ -202,7 +203,7 @@ function EventContent({
                     value: category?.data?.find((g) => g.id === value.id) || {},
                   })
                 }
-                placeholder="Select Event Category"
+                placeholder={tr("Select Event Category")}
                 error={moduleState?.content?.category?.error}
                 isLoading={isCategoryLoading}
                 errorMessage="Event Category Required"
@@ -212,7 +213,7 @@ function EventContent({
               />
             </div>
             <div className="d-flex flex-column gap-1">
-              <span className="fw-medium">Tags</span>
+              <span className="fw-medium"><T>Tags</T></span>
               <MultiSelectDropdown
                 data={tags?.data || []}
                 displayKey={["name"]}
@@ -242,7 +243,7 @@ function EventContent({
               />
             </div>
             <div className="d-flex flex-column gap-1">
-              <span className="fw-medium">Title</span>
+              <span className="fw-medium"><T>Title</T></span>
               <TextInput
                 onChange={(value) => setField("title", { value })}
                 onValidationChange={(isValid) => setField("title", { isValid })}
@@ -262,7 +263,7 @@ function EventContent({
               />
             </div>
             <div className="d-flex flex-column gap-1">
-              <span className="fw-medium">Description</span>
+              <span className="fw-medium"><T>Description</T></span>
               <RichTextEditor
                 onChange={(value) => setField("description", { value })}
                 onValidationChange={(isValid) =>
@@ -285,7 +286,7 @@ function EventContent({
             </div>
           </div>
           <div className="form-layout__section">
-            <span className="form-layout__heading">Schedule</span>
+            <span className="form-layout__heading"><T>Schedule</T></span>
             <DateTimeRangeInput
               startValue={moduleState?.content?.start_date?.value}
               endValue={moduleState?.content?.end_date?.value}
@@ -308,9 +309,9 @@ function EventContent({
             />
           </div>
           <div className="form-layout__section">
-            <span className="form-layout__heading">Location & Organizer</span>
+            <span className="form-layout__heading"><T>Location & Organizer</T></span>
             <div className="d-flex flex-column gap-1">
-              <span className="fw-medium">Location</span>
+              <span className="fw-medium"><T>Location</T></span>
               <TextInput
                 onChange={(value) => setField("location", { value })}
                 onValidationChange={(isValid) => setField("location", { isValid })}
@@ -330,7 +331,7 @@ function EventContent({
               />
             </div>
             <div className="d-flex flex-column gap-1">
-              <span className="fw-medium">Organizer</span>
+              <span className="fw-medium"><T>Organizer</T></span>
               <TextInput
                 onChange={(value) => setField("organizer", { value })}
                 onValidationChange={(isValid) =>
@@ -364,7 +365,7 @@ function EventContent({
               imageOrder={imageOrder}
             />
             <Button onClick={() => handleNext()}>
-              Next
+              <T>Next</T>
             </Button>
           </div>
         </div>

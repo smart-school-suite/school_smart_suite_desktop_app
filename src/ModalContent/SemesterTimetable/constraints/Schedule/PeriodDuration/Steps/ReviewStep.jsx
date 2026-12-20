@@ -8,6 +8,7 @@ import { daysOfWeek } from "../../../../../../data/data";
 import toast from "react-hot-toast";
 import ToastSuccess from "../../../../../../components/Toast/ToastSuccess";
 import Button from "../../../../../../components/Buttons/Button";
+import T from "../../../../../../i18n/T";
 function ReviewStep({
   handleClose,
   nextStep,
@@ -37,7 +38,7 @@ function ReviewStep({
     <>
       <div className="px-2 d-flex flex-column gap-3">
         <div className="d-flex flex-row align-items-center justify-content-between">
-          <span className="fw-semibold">Review Period Duration Policy</span>
+          <span className="fw-semibold"><T>Review Period Duration Policy</T></span>
           <span
             onClick={() => {
               handleClose();
@@ -53,15 +54,15 @@ function ReviewStep({
           <div className="d-flex flex-column gap-3">
             <div className="font-size-sm d-flex flex-row align-items-center justify-content-between">
               <p style={{ width: "450px" }}>
-                Review your period duration configuration before applying it to
-                timetable generation.
+                <T>Review your period duration configuration before applying it to
+                timetable generation.</T>
               </p>
               <p className="text-capitalize">
                 step {currentStep} of {fullStep} completed
               </p>
             </div>
             <div className="card p-2 rounded-4 d-flex flex-column gap-2 font-size-sm">
-              <span className="fw-semibold">Weekly Grid</span>
+              <span className="fw-semibold"><T>Weekly Grid</T></span>
               <div className="d-flex flex-column gap-3">
                 {opDays.length >= 1
                   ? opDays.map((opDay, index) => (
@@ -91,7 +92,7 @@ function ReviewStep({
             </div>
             <div className="d-flex flex-column gap-1">
               <span className="font-size-sm fw-semibold">
-                Custom Duration Summary
+                <T>Custom Duration Summary</T>
               </span>
               <div className="d-flex flex-column gap-2">
                 {cPds.length >= 1 &&
@@ -110,7 +111,7 @@ function ReviewStep({
                               color: "#ff690c",
                             }}
                           >
-                            Custom
+                            <T>Custom</T>
                           </button>
                         </div>
                         <div className="d-flex flex-row gap-2 align-items-center font-size-sm mt-auto">
@@ -163,18 +164,18 @@ function ReviewStep({
             <div className="card p-2 rounded-4 d-flex flex-column gap-2">
               <div>
                 <span className="font-size-sm fw-semibold">
-                  Scheduling Impact
+                  <T>Scheduling Impact</T>
                 </span>
               </div>
               <div>
                 <div className="font-size-sm">
                   <ul className="d-flex flex-column gap-2">
-                    <li>Most days will use 90-minute periods</li>
-                    <li>Tuesday will contain fewer, longer lessons</li>
-                    <li>Friday will contain more, shorter lessons</li>
+                    <li><T>Most days will use 90-minute periods</T></li>
+                    <li><T>Tuesday will contain fewer, longer lessons</T></li>
+                    <li><T>Friday will contain more, shorter lessons</T></li>
                     <li>
-                      The timetable grid will automatically adapt to each
-                      configured duration
+                      <T>The timetable grid will automatically adapt to each
+                      configured duration</T>
                     </li>
                   </ul>
                 </div>
@@ -183,24 +184,24 @@ function ReviewStep({
             <div className="card p-2 rounded-4 d-flex flex-column gap-2">
               <div>
                 <span className="font-size-sm fw-semibold">
-                  Duration Policy Summary
+                  <T>Duration Policy Summary</T>
                 </span>
               </div>
               <div className="d-flex flex-column gap-2 font-size-sm">
                 <div className="d-flex flex-row align-items-center justify-content-between">
-                  <span>Default Duration</span>
+                  <span><T>Default Duration</T></span>
                   <span className="fw-semibold">90 Minutes</span>
                 </div>
                 <div className="d-flex flex-row align-items-center justify-content-between">
-                  <span>Custom Duration Days</span>
+                  <span><T>Custom Duration Days</T></span>
                   <span className="fw-semibold">2</span>
                 </div>
                 <div className="d-flex flex-row align-items-center justify-content-between">
-                  <span>Longest Duration</span>
+                  <span><T>Longest Duration</T></span>
                   <span className="fw-semibold">120 Minutes</span>
                 </div>
                 <div className="d-flex flex-row align-items-center justify-content-between">
-                  <span>Shortest Duration</span>
+                  <span><T>Shortest Duration</T></span>
                   <span className="fw-semibold">60 Minutes</span>
                 </div>
               </div>
@@ -213,7 +214,7 @@ function ReviewStep({
               <span>
                 <Icon icon="material-symbols:arrow-back-rounded" />
               </span>
-              <span>Back</span>
+              <span><T>Back</T></span>
             </Button>
           </div>
           <div>
@@ -230,7 +231,7 @@ function ReviewStep({
                 );
               }}
             >
-              Save Period Policy
+              <T>Save Period Policy</T>
             </Button>
           </div>
         </div>

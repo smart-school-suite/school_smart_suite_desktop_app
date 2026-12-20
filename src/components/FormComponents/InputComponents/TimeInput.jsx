@@ -1,6 +1,7 @@
 import { forwardRef, useEffect, useImperativeHandle, useState } from "react";
 import InputMask from "react-input-mask";
 import { useSelector } from "react-redux";
+import { tr } from "../../../i18n/T";
 
 export const TimeInput = forwardRef(function TimeInput(
   {
@@ -94,7 +95,7 @@ export const TimeInput = forwardRef(function TimeInput(
     isInputTouched && inputError
       ? inputError
       : isInputTouched && !inputError && displayValue !== ""
-        ? "Looks Good!"
+        ? tr("Looks Good!")
         : null;
 
   const feedbackClasses = [
