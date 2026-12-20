@@ -21,6 +21,7 @@ import FormErrorBanner from "../../components/errors/FormErrorBanner";
 import { useFormError } from "../../hooks/form/useFormError";
 import Button from "../../components/Buttons/Button";
 import T from "../../i18n/T";
+import { translateServer } from "../../i18n/serverText";
 function AutoGenResitExamTimetable({ handleClose, rowData }) {
   const darkMode = useSelector((state) => state.theme.darkMode);
   const [isActive, setIsActive] = useState("timetableConfig");
@@ -299,8 +300,8 @@ function TimetablePreview({
         <RectangleSkeleton height="70dvh" width="100%" />
       ) : generateError ? (
         <NotFoundError
-          title={generateError?.response?.data?.errors?.title}
-          description={generateError?.response?.data?.errors?.description}
+          title={translateServer(generateError?.response?.data?.errors?.title)}
+          description={translateServer(generateError?.response?.data?.errors?.description)}
         ></NotFoundError>
       ) : (
         <div>

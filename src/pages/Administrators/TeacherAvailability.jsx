@@ -14,6 +14,7 @@ import TableToolbar from "../../components/TableFilters/TableToolbar";
 import { TableFilterLayout } from "../../components/TableFilters/TableFilterPanel";
 import { useTableFilters } from "../../components/TableFilters/useTableFilters";
 import T from "../../i18n/T";
+import { translateServer } from "../../i18n/serverText";
 function TeacherAvailability() {
   const { data: availability, isLoading, error } = useGetTeacherAvailability();
   const dispatch = useDispatch();
@@ -67,11 +68,11 @@ function TeacherAvailability() {
                 className="mb-3"
               />
               <h5 className="fw-semibold font-size-md mb-1">
-                {error?.response?.data?.errors?.title ??
+                {translateServer(error?.response?.data?.errors?.title) ??
                   "Unable to Load Teacher Time Preferences"}
               </h5>
               <p className="text-muted font-size-sm mb-3 max-w-400">
-                {error?.response?.data?.errors?.description ??
+                {translateServer(error?.response?.data?.errors?.description) ??
                   "Something went wrong while fetching the teacher time preference data. Please try again or create a new teacher time preference."}
               </p>
             </div>

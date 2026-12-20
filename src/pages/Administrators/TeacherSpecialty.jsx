@@ -12,6 +12,8 @@ import { useDebounce } from "../../hooks/common/useDebounce";
 import { useGetTeacherBySpecialty } from "../../hooks/teacher/useGetTeacherBySpecialty";
 import { filterTeachers, isEmptyListError } from "../../utils/teacher/teacherFilters";
 import Button from "../../components/Buttons/Button";
+import { translateServer } from "../../i18n/serverText";
+import { tr } from "../../i18n/T";
 const MASCOT_HEIGHT = "7rem";
 
 function AssignTeacherTrigger({ specialtyId, children }) {
@@ -83,9 +85,9 @@ function TeacherSpecialty() {
           mascot="error"
           height="100%"
           mascotHeight={MASCOT_HEIGHT}
-          title={teacherError?.response?.data?.errors?.title || "Unable to load teachers"}
+          title={translateServer(teacherError?.response?.data?.errors?.title) || tr("Unable to load teachers")}
           description={
-            teacherError?.response?.data?.errors?.description ||
+            translateServer(teacherError?.response?.data?.errors?.description) ||
             "Something went wrong while loading the teachers for this specialty."
           }
         />

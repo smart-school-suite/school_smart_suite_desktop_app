@@ -9,6 +9,7 @@ import { useGetAnnouncementReadUnreadList } from "../../hooks/announcement/useGe
 import { formatISODate } from "../../utils/functions";
 import { useSelector } from "react-redux";
 import T from "../../i18n/T";
+import { translateServer } from "../../i18n/serverText";
 function AnnouncementEngagementStats({ handleClose, rowData }) {
   const { id: announcementId } = rowData;
   const [tab, setTab] = useState("overview");
@@ -85,8 +86,8 @@ function Overview({ announcementId }) {
         </div>
       ) : error ? (
         <NotFoundError
-          title={error?.response?.data?.errors?.title}
-          description={error?.response?.data?.errors?.description}
+          title={translateServer(error?.response?.data?.errors?.title)}
+          description={translateServer(error?.response?.data?.errors?.description)}
         ></NotFoundError>
       ) : (
         <div className="container">
@@ -194,8 +195,8 @@ function ViewersSummary({ announcementId }) {
            </div>
         ) : error ?  (
            <NotFoundError
-          title={error?.response?.data?.errors?.title}
-          description={error?.response?.data?.errors?.description}
+          title={translateServer(error?.response?.data?.errors?.title)}
+          description={translateServer(error?.response?.data?.errors?.description)}
         ></NotFoundError>
         ) : (
            <div className="modal-content-container">

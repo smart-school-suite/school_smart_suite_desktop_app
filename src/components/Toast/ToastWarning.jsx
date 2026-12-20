@@ -1,10 +1,10 @@
 import { Icon } from "@iconify/react";
 import { useSelector } from "react-redux";
 import TextDisplay from "../TextComponents/TextDisplay";
-import { tr } from "../../i18n/T";
+import { translateServer } from "../../i18n/serverText";
 import { X } from "lucide-react";
 
-const tx = (value) => (typeof value === "string" ? tr(value) : value);
+const tx = (value) => (typeof value === "string" ? translateServer(value) : value);
 function ToastWarning({ title, description, closeToast }) {
   const darkMode = useSelector((state) => state.theme.darkMode);
   return (

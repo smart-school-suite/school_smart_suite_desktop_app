@@ -36,6 +36,7 @@ import DrawerTrigger from "../../components/drawer/DrawerTrigger";
 import { useGetHalls } from "../../hooks/hall/useGetHalls";
 import { hallColDefs } from "../../utils/table/colDefs/hall/hallColDefs";
 import T, { tr } from "../../i18n/T";
+import { translateServer } from "../../i18n/serverText";
 function Hall() {
   const { data: halls, isLoading, error } = useGetHalls();
   const tableRef = useRef();
@@ -85,10 +86,10 @@ function Hall() {
                 className="mb-3"
               />
               <h5 className="fw-semibold font-size-md mb-1">
-                {error?.response?.data?.errors?.title ?? "Unable to Load Halls"}
+                {translateServer(error?.response?.data?.errors?.title) ?? tr("Unable to Load Halls")}
               </h5>
               <p className="text-muted font-size-sm mb-3 max-w-400">
-                {error?.response?.data?.errors?.description ??
+                {translateServer(error?.response?.data?.errors?.description) ??
                   "Something went wrong while fetching the hall data. Please try again or create a new hall."}
               </p>
               <div className="d-flex align-items-center gap-2">

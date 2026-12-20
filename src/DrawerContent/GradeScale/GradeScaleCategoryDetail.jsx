@@ -5,6 +5,7 @@ import { useGetGradeScaleDetails } from "../../hooks/gradeScale/useGetGradeScale
 import { formatDate } from "../../utils/functions";
 import Button from "../../components/Buttons/Button";
 import T, { tr } from "../../i18n/T";
+import { translateServer } from "../../i18n/serverText";
 function GradeScaleCategoryDetail({ handleClose, drawerData }) {
   const {
     data: details,
@@ -30,8 +31,8 @@ function GradeScaleCategoryDetail({ handleClose, drawerData }) {
           </div>
         ) : error ? (
           <NotFoundError
-            title={error?.response?.data?.errors?.title}
-            description={error?.response?.data?.errors?.description}
+            title={translateServer(error?.response?.data?.errors?.title)}
+            description={translateServer(error?.response?.data?.errors?.description)}
           ></NotFoundError>
         ) : (
           <>

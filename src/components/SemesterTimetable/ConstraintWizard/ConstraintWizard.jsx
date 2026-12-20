@@ -3,6 +3,7 @@ import { useCallback, useState } from "react";
 import "../../../styles/constraintWizard.css";
 import ImportSteps from "../../Import/ImportSteps";
 import Button from "../../Buttons/Button";
+import { tr } from "../../../i18n/T";
 /**
  * Shared frame for every semester-timetable constraint drawer.
  *
@@ -69,13 +70,13 @@ function ConstraintWizard({
             <h2 className="cw-title">{heading}</h2>
             {meta && <div className="cw-header__meta">{meta}</div>}
           </div>
-          <Button variant="ghost" size="sm" icon="lucide:x" onClick={handleClose} aria-label="Close" />
+          <Button variant="ghost" size="sm" icon="lucide:x" onClick={handleClose} aria-label={tr("Close")} />
         </div>
 
       </header>
 
       <ImportSteps
-        ariaLabel="Steps"
+        ariaLabel={tr("Steps")}
         steps={flow.map((entry) => ({ step: entry.step, label: stepTitle(entry) }))}
         stepIndex={stepIndex}
         canJumpTo={(index) => index <= furthestIndex}

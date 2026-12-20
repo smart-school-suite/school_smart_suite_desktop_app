@@ -12,6 +12,7 @@ import FormErrorBanner from "../../components/errors/FormErrorBanner";
 import { useFormError } from "../../hooks/form/useFormError";
 import Button from "../../components/Buttons/Button";
 import T from "../../i18n/T";
+import { translateServer } from "../../i18n/serverText";
 function RemoveAssignedHall({ drawerData, handleClose = () => {} }) {
   const specialtyId = drawerData?.id;
 
@@ -196,11 +197,11 @@ function RemoveAssignedHall({ drawerData, handleClose = () => {} }) {
             ) : assignedHallError ? (
               <NotFoundError
                 title={
-                  assignedHallError?.response?.data?.errors?.title ??
+                  translateServer(assignedHallError?.response?.data?.errors?.title) ??
                   "An Error Occurred"
                 }
                 description={
-                  assignedHallError?.response?.data?.errors?.description ??
+                  translateServer(assignedHallError?.response?.data?.errors?.description) ??
                   "Unable to load assigned halls."
                 }
               />

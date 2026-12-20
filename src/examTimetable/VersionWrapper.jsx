@@ -56,7 +56,7 @@ function VersionList() {
   return (
     <section className="ctl-group ctl-group--versions">
       <button type="button" className="ctl-group__head" onClick={() => setOpen((value) => !value)} aria-expanded={open}>
-        <span className="ctl-group__title">Versions</span>
+        <span className="ctl-group__title"><T>Versions</T></span>
         {list.length > 0 && <span className="ctl-group__count">{list.length}</span>}
         <Icon icon="lucide:chevron-down" width={14} height={14} className={`ctl-group__chev ${open ? "is-open" : ""}`} />
       </button>
@@ -67,11 +67,11 @@ function VersionList() {
             {isLoading ? (
               [...Array(4)].map((_, index) => <div key={index} className="ctl-skeleton" />)
             ) : error ? (
-              <p className="ctl-empty ctl-empty--error">Could not load versions.</p>
+              <p className="ctl-empty ctl-empty--error"><T>Could not load versions.</T></p>
             ) : !exam ? (
               <p className="ctl-empty">Select {kind.id === "exam" ? "an exam" : "a resit exam"} to see its versions.</p>
             ) : list.length === 0 ? (
-              <p className="ctl-empty">No versions yet. Create one above, or generate.</p>
+              <p className="ctl-empty"><T>No versions yet. Create one above, or generate.</T></p>
             ) : (
               <ul className="ctl-list">
                 {list.map((version) => {
@@ -87,9 +87,9 @@ function VersionList() {
                         <span className="ctl-item__label">{version.label}</span>
                         <span className="ctl-item__meta">
                           {version.scheduler_status === SCHEDULER_STATUS.GENERATING && (
-                            <Icon icon="lucide:loader-circle" width={14} height={14} className="ctl-spin" aria-label="Generating" />
+                            <Icon icon="lucide:loader-circle" width={14} height={14} className="ctl-spin" aria-label={tr("Generating")} />
                           )}
-                          {version.is_latest && <span className="ctl-tag ctl-tag--latest">Latest</span>}
+                          {version.is_latest && <span className="ctl-tag ctl-tag--latest"><T>Latest</T></span>}
                         </span>
                       </button>
                     </li>
@@ -111,7 +111,7 @@ function CreateVersion() {
 
   const create = () => {
     if (!exam) {
-      toast.custom(<ToastWarning title={kind.id === "exam" ? "Exam Required" : "Resit Exam Required"} description={`Select ${kind.id === "exam" ? "an exam" : "a resit exam"} before creating timetable versions.`} />);
+      toast.custom(<ToastWarning title={kind.id === "exam" ? tr("Exam Required") : tr("Resit Exam Required")} description={`Select ${kind.id === "exam" ? "an exam" : "a resit exam"} before creating timetable versions.`} />);
       return;
     }
     if (!isPending) mutate({ [kind.ownerKey]: exam.id });
@@ -120,7 +120,7 @@ function CreateVersion() {
   return (
     <Button variant="secondary" block disabled={isPending} onClick={create}>
       <Icon icon={isPending ? "lucide:loader-circle" : "lucide:layers"} width={16} height={16} className={isPending ? "ctl-spin" : undefined} />
-      <span>{isPending ? "Creating version…" : "New version"}</span>
+      <span>{isPending ? tr("Creating version…") : tr("New version")}</span>
       <Icon icon="lucide:plus" width={16} height={16} className="ctl-new__plus" />
     </Button>
   );
@@ -175,7 +175,7 @@ function ConstraintNavigator() {
   return (
     <section className="ctl-group ctl-group--constraints">
       <div className="ctl-group__head" role="presentation">
-        <span className="ctl-group__title">Constraints</span>
+        <span className="ctl-group__title"><T>Constraints</T></span>
         {total > 0 && <span className="ctl-group__count">{total}</span>}
       </div>
 
@@ -185,14 +185,14 @@ function ConstraintNavigator() {
           <input
             type="search"
             className="ctl-search__input"
-            placeholder="Find a constraint"
+            placeholder={tr("Find a constraint")}
             value={query}
             onChange={(event) => setQuery(event.target.value)}
             onKeyDown={(event) => event.key === "Escape" && setQuery("")}
-            aria-label="Find a constraint"
+            aria-label={tr("Find a constraint")}
           />
           {query && (
-            <button type="button" className="ctl-search__clear" onClick={() => setQuery("")} aria-label="Clear search">
+            <button type="button" className="ctl-search__clear" onClick={() => setQuery("")} aria-label={tr("Clear search")}>
               <Icon icon="lucide:x" width={14} height={14} />
             </button>
           )}
@@ -210,9 +210,9 @@ function ConstraintNavigator() {
         {isLoading ? (
           [...Array(5)].map((_, index) => <div key={index} className="ctl-skeleton" />)
         ) : error ? (
-          <p className="ctl-empty ctl-empty--error">Could not load constraints.</p>
+          <p className="ctl-empty ctl-empty--error"><T>Could not load constraints.</T></p>
         ) : filtered.length === 0 ? (
-          <p className="ctl-empty">{normalised ? `No constraints match “${query.trim()}”.` : "No constraints available."}</p>
+          <p className="ctl-empty">{normalised ? `No constraints match “${query.trim()}”.` : tr("No constraints available.")}</p>
         ) : (
           filtered.map((category) => {
             const isOpen = Boolean(normalised) || openIds.has(category.id);
@@ -246,7 +246,7 @@ function ConstraintNavigator() {
                                 onClick={() => setActive({ ...constraint, category: category.category })}
                                 title={
                                   !ready
-                                    ? "This constraint can't be configured yet"
+                                    ? tr("This constraint can't be configured yet")
                                     : readOnly
                                       ? `Read only. ${waiting ? `${waiting} joint course(s) have no exam time yet, so generation is blocked.` : `${jointReadiness.scheduled.length} ${kind.joint.rowLabel.toLowerCase()} with a fixed time.`}`
                                       : constraint.description || constraint.name
@@ -257,9 +257,9 @@ function ConstraintNavigator() {
                                   {waiting > 0 && <span className="ctl-tag ctl-tag--warn">{waiting} to set</span>}
                                   {count > 0 && <span className="ctl-tag ctl-tag--latest">{count}</span>}
                                   {!ready ? (
-                                    <span className="ctl-tag ctl-tag--soon">Soon</span>
+                                    <span className="ctl-tag ctl-tag--soon"><T>Soon</T></span>
                                   ) : readOnly ? (
-                                    <span className="ctl-tag ctl-tag--readonly" aria-label="Read only">
+                                    <span className="ctl-tag ctl-tag--readonly" aria-label={tr("Read only")}>
                                       <Icon icon="lucide:lock" width={10} height={10} />
                                     </span>
                                   ) : (

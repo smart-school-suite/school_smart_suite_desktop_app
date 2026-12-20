@@ -1,4 +1,5 @@
 import { daysOfWeek } from "../../data/data";
+import { tr } from "../../i18n/T";
 
 const TIME_PATTERN = /^([01]\d|2[0-3]):([0-5]\d)$/;
 
@@ -64,8 +65,10 @@ export const sortDays = (days = []) =>
   );
 
 export const dayLabel = (day) =>
-  daysOfWeek.find((item) => item.value === String(day).toLowerCase())?.label ??
-  String(day);
+  tr(
+    daysOfWeek.find((item) => item.value === String(day).toLowerCase())?.label ??
+      String(day),
+  );
 
 export const dayShortLabel = (day) => dayLabel(day).slice(0, 3);
 

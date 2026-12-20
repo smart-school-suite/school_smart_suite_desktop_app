@@ -33,6 +33,7 @@ import { NotFoundError } from "../../components/errors/Error";
 import { useGetPromotionRuns } from "../../hooks/promotionRun/useGetPromotionRuns";
 import promotionRunColDefs from "../../utils/table/colDefs/promotion/promotionRunColDefs";
 import T, { tr } from "../../i18n/T";
+import { translateServer } from "../../i18n/serverText";
 function PromotionRun() {
   const { data: promotionRuns, isLoading, error } = useGetPromotionRuns();
   const tableRef = useRef(null);
@@ -67,8 +68,8 @@ function PromotionRun() {
             <RectangleSkeleton width="100%" height="100%" />
           ) : error ? (
             <NotFoundError
-              title={error?.response?.data?.errors?.title}
-              description={error?.response?.data?.errors?.description}
+              title={translateServer(error?.response?.data?.errors?.title)}
+              description={translateServer(error?.response?.data?.errors?.description)}
             ></NotFoundError>
           ) : (
             <>

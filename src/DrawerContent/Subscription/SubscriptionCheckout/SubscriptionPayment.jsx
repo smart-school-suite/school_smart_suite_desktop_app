@@ -11,6 +11,7 @@ import { formatNumber } from "../../../utils/functions";
 import { PAYMENT_MAP } from "../../../utils/maps/paymentMethod/paymentMethodMap";
 import { MODAL_SIZE } from "@/constants/ui";
 import T from "../../../i18n/T";
+import { translateServer } from "../../../i18n/serverText";
 function SubscriptionPayment({
   handleClose,
   nextStep,
@@ -57,8 +58,8 @@ function SubscriptionPayment({
             ))
           ) : error ? (
             <NotFoundError
-              title={error?.response?.data?.errors?.title}
-              description={error?.response?.data?.errors?.description}
+              title={translateServer(error?.response?.data?.errors?.title)}
+              description={translateServer(error?.response?.data?.errors?.description)}
             ></NotFoundError>
           ) : (
             methods?.data?.map((c) => (

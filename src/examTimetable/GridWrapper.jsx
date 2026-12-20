@@ -37,7 +37,7 @@ function GridWrapper({ progress = null }) {
       return (
         <StatusMessage
           image="./sss-maskot/timetable.png"
-          title={`Ready To Generate ${kind.id === "exam" ? "An Exam" : "A Resit"} Timetable?`}
+          title={`Ready To Generate ${kind.id === "exam" ? tr("An Exam") : tr("A Resit")} Timetable?`}
           description={kind.copy.selectOwner}
         />
       );
@@ -88,9 +88,9 @@ export default GridWrapper;
 function ProblemActions() {
   return (
     <div className="d-flex flex-row align-items-center gap-2">
-      <GenerateButton label="Try Again" variant="outline" />
-      <DrawerTrigger title="Problems & solutions" drawerChildren={DiagnosticWrapper}>
-        <Button>View and Fix Problems</Button>
+      <GenerateButton label={tr("Try Again")} variant="outline" />
+      <DrawerTrigger title={tr("Problems & solutions")} drawerChildren={DiagnosticWrapper}>
+        <Button><T>View and Fix Problems</T></Button>
       </DrawerTrigger>
     </div>
   );
@@ -136,17 +136,17 @@ function useStartGeneration() {
   const unscheduled = kind.joint.needsTime ? readiness.unscheduled : [];
   const isSetupLoading = readiness.isLoading;
   const blockedReason = unscheduled.length
-    ? `Set the exam time of ${unscheduled.map((course) => course.course_title).join(", ")} on the ${kind.joint.pageName} page first.`
+    ? tr("Set the exam time of {{courses}} on the {{page}} page first.", { courses: unscheduled.map((course) => course.course_title).join(", "), page: kind.joint.pageName })
     : null;
 
   const start = () => {
     if (isPending || !exam || isSetupLoading) return;
     if (blockedReason) {
-      toast.custom(<ToastWarning title="Joint Courses Need A Time" description={blockedReason} />);
+      toast.custom(<ToastWarning title={tr("Joint Courses Need A Time")} description={blockedReason} />);
       return;
     }
     if (problems.length) {
-      toast.custom(<ToastWarning title="Check The Constraints" description={problems[0].text} />);
+      toast.custom(<ToastWarning title={tr("Check The Constraints")} description={problems[0].text} />);
       return;
     }
     mutate(buildGenerateRequest(exam, timetableVersion, constraints, kind.ownerKey), {
@@ -171,7 +171,7 @@ function GenerateButton({ label, variant = "primary" }) {
       disabled={isPending || isSetupLoading || Boolean(blockedReason)}
       title={blockedReason ?? undefined}
     >
-      {isPending ? "Starting..." : label}
+      {isPending ? tr("Starting...") : label}
     </Button>
   );
 }
@@ -194,7 +194,7 @@ function GenerationProgress({ version, progress }) {
     return (
       <StatusMessage
         image="./sss-maskot/error.png"
-        title="This Is Taking Longer Than Expected"
+        title={tr("This Is Taking Longer Than Expected")}
         description={tr("We haven't received an update for this {{noun}} timetable in a while. The generation may have stopped.", { noun: kind.noun })}
       >
         <div className="d-flex flex-row gap-2">
@@ -202,9 +202,9 @@ function GenerationProgress({ version, progress }) {
             variant="secondary"
             onClick={() => queryClient.invalidateQueries({ queryKey: [kind.keys.versions] })}
           >
-            Check Again
+            <T>Check Again</T>
           </Button>
-          <GenerateButton label="Generate Again" />
+          <GenerateButton label={tr("Generate Again")} />
         </div>
       </StatusMessage>
     );
@@ -260,15 +260,15 @@ function ConfigurationSummary() {
     {
       label: kind.copy.period,
       value: exam?.start_date && exam?.end_date ? `${formatExamDate(exam.start_date?.slice(0, 10))} – ${formatExamDate(exam.end_date?.slice(0, 10))}` : kind.copy.periodMissing,
-      hint: "Set on the exam itself",
+      hint: tr("Set on the exam itself"),
     },
     {
-      label: "Exam hours",
+      label: tr("Exam hours"),
       value: `${op.start_time} – ${op.end_time}${op.date_exclusions.length ? ` · ${op.date_exclusions.length} date(s) excluded` : ""}`,
       onEdit: editable("operational_period"),
     },
     {
-      label: "Exam length",
+      label: tr("Exam length"),
       value: `${constraints.session_duration.duration} minutes${constraints.session_duration.course_exceptions.length ? ` · ${constraints.session_duration.course_exceptions.length} exception(s)` : ""}`,
       onEdit: editable("session_duration"),
     },
@@ -276,7 +276,7 @@ function ConfigurationSummary() {
       label: kind.joint.rowLabel,
       value: kind.joint.needsTime
         ? joint.length ? `${scheduled.length} of ${joint.length} time(s) set` : "None"
-        : joint.length ? `${joint.length} at another specialty's time` : "None",
+        : joint.length ? tr("{{count}} at another specialty's time", { count: joint.length }) : tr("None"),
       onEdit: editable("required_joint_course_periods"),
     },
   ];
@@ -285,7 +285,7 @@ function ConfigurationSummary() {
     <div className="d-flex flex-grow-1 align-items-center justify-content-center w-100">
       <div className="d-flex flex-column align-items-center gap-3" style={{ width: "min(30rem, 100%)" }}>
         <div className="d-flex flex-column align-items-center gap-1 text-center">
-          <span className="fw-semibold">Ready to generate</span>
+          <span className="fw-semibold"><T>Ready to generate</T></span>
           <span className="font-size-sm text-iron-500">The {kind.noun} timetable will be generated with these settings. Click one to change it.</span>
         </div>
         <ConstraintSummary rows={rows} />
@@ -293,7 +293,7 @@ function ConfigurationSummary() {
           <div className="jcs-alert w-100 mb-0" role="alert" style={{ background: "#fdf3e3", color: "#9a5b0b" }}>
             <Icon icon="lucide:clock-alert" width={18} height={18} className="jcs-alert__icon" />
             <div className="d-flex flex-column gap-1">
-              <span className="fw-semibold">Joint courses need a time before generating</span>
+              <span className="fw-semibold"><T>Joint courses need a time before generating</T></span>
               <span>
                 {unscheduled.map((course) => course.course_title).join(", ")} {unscheduled.length === 1 ? "is" : "are"} shared with
                 other specialties and {unscheduled.length === 1 ? "has" : "have"} no exam time yet.
@@ -309,7 +309,7 @@ function ConfigurationSummary() {
           <span className="font-size-xs text-old-lace-700 text-center">{problems[0].text}</span>
         )}
         <span className="font-size-xs text-iron-500 text-center">
-          The other constraints are in the list on the left. Nobody invigilates a course they teach.
+          <T>The other constraints are in the list on the left. Nobody invigilates a course they teach.</T>
         </span>
         <GenerateButton />
       </div>
@@ -350,7 +350,7 @@ function TimetableGrid() {
                   )}
                 </div>
                 {slots.length === 0 ? (
-                  <span className="font-size-sm text-iron-400">No exam on this date.</span>
+                  <span className="font-size-sm text-iron-400"><T>No exam on this date.</T></span>
                 ) : (
                   <div className="d-flex flex-row align-items-stretch gap-2 flex-wrap">
                     {slots.map((slot) => (

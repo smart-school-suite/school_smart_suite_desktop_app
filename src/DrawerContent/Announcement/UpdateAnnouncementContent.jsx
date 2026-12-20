@@ -36,6 +36,7 @@ import { useFormError } from "../../hooks/form/useFormError";
 import Button, { CloseButton } from "../../components/Buttons/Button";
 import { MODAL_SIZE } from "@/constants/ui";
 import T, { tr } from "../../i18n/T";
+import { translateServer } from "../../i18n/serverText";
 function UpdateAnnouncementContent({ drawerData, handleClose }) {
   const { id: announcementId } = drawerData;
   const dispatch = useDispatch();
@@ -150,8 +151,8 @@ function UpdateAnnouncementContent({ drawerData, handleClose }) {
       ) : announcementError ? (
         <div className="drawer-content px-2 pt-2">
           <NotFoundError
-            title={announcementError?.response?.data?.errors?.title}
-            description={announcementError?.response?.data?.errors?.description}
+            title={translateServer(announcementError?.response?.data?.errors?.title)}
+            description={translateServer(announcementError?.response?.data?.errors?.description)}
           />
         </div>
       ) : (

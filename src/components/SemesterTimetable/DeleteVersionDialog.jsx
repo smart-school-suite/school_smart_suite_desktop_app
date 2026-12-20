@@ -9,10 +9,10 @@ import { tr } from "../../i18n/T";
 /** Why a version can't be deleted, or null when it can. */
 export const versionDeleteBlocker = (version) => {
   if (version?.is_active) {
-    return `${version.label} is the timetable students and teachers see. Activate another version first, then delete this one.`;
+    return tr("{{label}} is the timetable students and teachers see. Activate another version first, then delete this one.", { label: version.label });
   }
   if (isGenerating(version)) {
-    return `${version.label} is still being generated. Wait for generation to finish, then delete it.`;
+    return tr("{{label}} is still being generated. Wait for generation to finish, then delete it.", { label: version.label });
   }
   return null;
 };
@@ -30,13 +30,13 @@ export default function DeleteVersionDialog({ version, configuredCount = 0, hand
           tone: "lose",
           text: configuredCount
             ? `Its constraint settings (${plural(configuredCount, "constraint")} set) are deleted.`
-            : "Its constraint settings are deleted.",
+            : tr("Its constraint settings are deleted."),
         },
         ...(hasGeneratedTimetable(version) || version?.scheduler_status === SCHEDULER_STATUS.FAILED
-          ? [{ tone: "lose", text: "Its generated timetable, problems and suggested fixes are deleted." }]
+          ? [{ tone: "lose", text: tr("Its generated timetable, problems and suggested fixes are deleted.") }]
           : []),
-        { tone: "keep", text: "Other versions and the published timetable are not affected." },
-        ...(viewing ? [{ tone: "info", text: "You are viewing it: the latest remaining version opens instead." }] : []),
+        { tone: "keep", text: tr("Other versions and the published timetable are not affected.") },
+        ...(viewing ? [{ tone: "info", text: tr("You are viewing it: the latest remaining version opens instead.") }] : []),
       ];
 
   return (
@@ -44,15 +44,15 @@ export default function DeleteVersionDialog({ version, configuredCount = 0, hand
       icon={Trash2}
       tone="danger"
       title={tr("Delete {{label}}", { label: version?.label })}
-      description={blocker ? "This version can't be deleted right now." : "This can't be undone."}
-      confirmLabel="Delete version"
+      description={blocker ? tr("This version can't be deleted right now.") : tr("This can't be undone.")}
+      confirmLabel={tr("Delete version")}
       onConfirm={() => deleteVersion(version, { onSuccess: () => handleClose?.() })}
       onCancel={handleClose}
       isPending={isPending}
       confirmDisabled={Boolean(blocker)}
       cancelDisabled={isPending}
     >
-      <Outcomes title={blocker ? null : "What happens"} items={items} />
+      <Outcomes title={blocker ? null : tr("What happens")} items={items} />
     </ConfirmDialog>
   );
 }

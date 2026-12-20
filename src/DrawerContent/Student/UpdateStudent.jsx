@@ -24,6 +24,7 @@ import FormErrorBanner from "../../components/errors/FormErrorBanner";
 import { useFormError } from "../../hooks/form/useFormError";
 import Button from "../../components/Buttons/Button";
 import T, { tr } from "../../i18n/T";
+import { translateServer } from "../../i18n/serverText";
 function UpdateStudent({ drawerData, handleClose }) {
   const { id: studentId } = drawerData;
   const {
@@ -146,8 +147,8 @@ function UpdateStudent({ drawerData, handleClose }) {
         </div>
       ) : studentDetailError ? (
         <NotFoundError
-          title={studentDetailError?.response?.data?.errors?.title}
-          description={studentDetailError?.response?.data?.errors?.description}
+          title={translateServer(studentDetailError?.response?.data?.errors?.title)}
+          description={translateServer(studentDetailError?.response?.data?.errors?.description)}
         ></NotFoundError>
       ) : (
         <div

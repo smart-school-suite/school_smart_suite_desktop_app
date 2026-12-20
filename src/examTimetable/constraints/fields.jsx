@@ -10,11 +10,15 @@ import {
 import { TimeField } from "../../components/SemesterTimetable/ConstraintWizard/WizardPrimitives";
 import { isTime } from "../../utils/examTimetable/buildRequest";
 import { useKindState, useTimetableKind } from "../TimetableKindContext";
+import { tr } from "../../i18n/T";
+import { translateServer } from "../../i18n/serverText";
+import { fr as frLocale } from "date-fns/locale";
+import i18n from "../../i18n";
 
 export const formatExamDate = (date, pattern = "EEE d MMM") => {
   if (!date) return "—";
   try {
-    return format(parseISO(date), pattern);
+    return format(parseISO(date), pattern, i18n.language === "fr" ? { locale: frLocale } : undefined);
   } catch {
     return date;
   }
@@ -108,7 +112,7 @@ export function MultiPicker({ values, onChange, options, placeholder, dropdownWi
 }
 
 /** One of the exam's dates. Dates in `exclude` (other than the current value) are not offered. */
-export function ExamDateSelect({ value, onChange, dates, exclude = [], placeholder = "Choose a date", width }) {
+export function ExamDateSelect({ value, onChange, dates, exclude = [], placeholder = tr("Choose a date"), width }) {
   const options = dates
     .filter((date) => date === value || !exclude.includes(date))
     .map((date) => ({ value: date, label: formatExamDate(date, "EEEE d MMMM") }));
@@ -168,7 +172,7 @@ export function SetupNotice({ isLoading, error, exam }) {
   if (error)
     return (
       <p className="text-red-700 mb-0">
-        {error?.response?.data?.errors?.description ?? `Could not load the ${kind.noun}'s courses, halls and invigilators.`}
+        {translateServer(error?.response?.data?.errors?.description) ?? (kind.id === "exam" ? tr("Could not load the exam's courses, halls and invigilators.") : tr("Could not load the resit's courses, halls and invigilators."))}
       </p>
     );
   return null;

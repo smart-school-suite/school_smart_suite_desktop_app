@@ -6,6 +6,7 @@ import RectangleSkeleton from "../../components/SkeletonPageLoader/RectangularSk
 import { NotFoundError } from "../../components/errors/Error";
 import { useMaxGpa } from "../../hooks/schoolBranchSetting/useMaxGpa";
 import T from "../../i18n/T";
+import { translateServer } from "../../i18n/serverText";
 function ExamResultDetails({ handleClose, rowData }) {
   const { id: resultId } = rowData;
   const darkMode = useSelector((state) => state.theme.darkMode);
@@ -32,8 +33,8 @@ function ExamResultDetails({ handleClose, rowData }) {
         <RectangleSkeleton height="70dvh" width="100%" />
       ) : error ? (
         <NotFoundError
-          title={generateError?.response?.data?.errors?.title}
-          description={generateError?.response?.data?.errors?.description}
+          title={translateServer(generateError?.response?.data?.errors?.title)}
+          description={translateServer(generateError?.response?.data?.errors?.description)}
         ></NotFoundError>
       ) : (
         <div>

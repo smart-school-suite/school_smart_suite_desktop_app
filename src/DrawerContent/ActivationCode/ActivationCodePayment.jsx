@@ -11,6 +11,7 @@ import { ACTIVATION_CODE_PAYMENT_MAP } from "../../utils/maps/paymentMethod/acti
 import CustomModal from "../../components/Modals/Modal";
 import { MODAL_SIZE } from "@/constants/ui";
 import T from "../../i18n/T";
+import { translateServer } from "../../i18n/serverText";
 function ActivationCodePayment({
   handleClose,
   previousStep,
@@ -51,8 +52,8 @@ function ActivationCodePayment({
             ))
           ) : error ? (
             <NotFoundError
-              title={error?.response?.data?.errors?.title}
-              description={error?.response?.data?.errors?.description}
+              title={translateServer(error?.response?.data?.errors?.title)}
+              description={translateServer(error?.response?.data?.errors?.description)}
             ></NotFoundError>
           ) : (
             methods?.data?.map((c) => (

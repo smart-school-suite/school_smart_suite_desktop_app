@@ -7,6 +7,7 @@ import { useGetSchoolAdminDetails } from "../../hooks/schoolAdmin/useGetSchoolAd
 import { formatDate } from "../../utils/functions";
 import Button from "../../components/Buttons/Button";
 import T from "../../i18n/T";
+import { translateServer } from "../../i18n/serverText";
 function SchoolAdminDetails({ handleClose, drawerData }) {
   const { id: schoolAdminId } = drawerData;
   const {
@@ -64,8 +65,8 @@ function SchoolAdminDetails({ handleClose, drawerData }) {
           </div>
         ) : error ? (
           <NotFoundError
-            title={error?.response?.data?.errors?.title}
-            description={error?.response?.data?.errors?.description}
+            title={translateServer(error?.response?.data?.errors?.title)}
+            description={translateServer(error?.response?.data?.errors?.description)}
           ></NotFoundError>
         ) : (
           <div className="d-flex flex-column">

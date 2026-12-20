@@ -1,5 +1,6 @@
 import { format, formatDistanceToNowStrict, isValid, parseISO } from "date-fns";
 import { BADGE_CONTEXT, resolveBadgeConfig } from "@/components/Renderer/badges";
+import { translateServer } from "../../i18n/serverText";
 
 export const ELECTION_STATUS_DESCRIPTION = {
   draft:
@@ -112,8 +113,8 @@ export const nextMilestone = (election) => {
 
 // Server errors arrive as { response: { data: { errors: { title, description } } } }.
 export const serverErrorCopy = (error, fallbackTitle, fallbackDescription) => ({
-  title: error?.response?.data?.errors?.title || fallbackTitle,
-  description: error?.response?.data?.errors?.description || fallbackDescription,
+  title: translateServer(error?.response?.data?.errors?.title) || fallbackTitle,
+  description: translateServer(error?.response?.data?.errors?.description) || fallbackDescription,
 });
 
 // Search: every word of the query must appear in one of the given fields.

@@ -3,6 +3,7 @@ import {
   getJointCourseRecommendedSlots,
 } from "../../services/jointCourseTimetable";
 import { dayLabel, formatDuration, toMinutes } from "../semesterTimetable/timeUtils";
+import { translateServer } from "../../i18n/serverText";
 
 /*
  * Builds slot recommendations from the existing API. The server knows lecturer,
@@ -20,8 +21,8 @@ const overlaps = (a, b) =>
 
 /** Server errors arrive as { errors: { title, description } }. */
 export const describeError = (error, fallback) =>
-  error?.response?.data?.errors?.description ??
-  error?.response?.data?.message ??
+  translateServer(error?.response?.data?.errors?.description) ??
+  translateServer(error?.response?.data?.message) ??
   fallback;
 
 const explain = ({ hall, mostFree, day, minutes, lecturerName }) => {

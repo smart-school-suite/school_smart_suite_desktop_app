@@ -1,3 +1,4 @@
+import { translateServerError } from "../i18n/serverText";
 
 const DEFAULT_ERROR_TITLE = "Something went wrong. Please try again.";
 
@@ -10,7 +11,7 @@ const DEFAULT_ERROR_TITLE = "Something went wrong. Please try again.";
  *  - Generic error:     { message, errors: null }
  * plus network failures where there is no response at all.
  */
-export const parseServerError = (error, fallbackTitle = DEFAULT_ERROR_TITLE) => {
+const readServerError = (error, fallbackTitle) => {
   // Request never reached the server (offline, CORS, timeout)
   if (error && !error.response) {
     return {
@@ -41,6 +42,9 @@ export const parseServerError = (error, fallbackTitle = DEFAULT_ERROR_TITLE) => 
     messages: fieldMessages,
   };
 };
+
+export const parseServerError = (error, fallbackTitle = DEFAULT_ERROR_TITLE) =>
+  translateServerError(readServerError(error, fallbackTitle));
 function CleanArrayData(dataArray, keys, filterFn) {
     return dataArray
         .filter(filterFn || (() => true))

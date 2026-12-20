@@ -46,6 +46,7 @@ import { useTableFilters } from "../../components/TableFilters/useTableFilters";
 import Button from "../../components/Buttons/Button";
 import { MODAL_SIZE } from "@/constants/ui";
 import T, { tr } from "../../i18n/T";
+import { translateServer } from "../../i18n/serverText";
 function Parents() {
   const { data: guardians, isLoading, error } = useGetAllParents();
   const tableRef = useRef();
@@ -136,8 +137,8 @@ function Parents() {
             </div>
           ) : error ? (
             <NotFoundError
-              title={error?.response?.data?.errors?.title}
-              description={error?.response?.data?.errors?.description}
+              title={translateServer(error?.response?.data?.errors?.title)}
+              description={translateServer(error?.response?.data?.errors?.description)}
             ></NotFoundError>
           ) : memoizedRowData.length === 0 ? (
             <div className="d-flex flex-column align-items-center justify-content-center flex-grow-1 w-100 py-5 text-center my-auto">

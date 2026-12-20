@@ -1,6 +1,7 @@
 import { Badge, APP_STATUS } from "@/components/Renderer/badges";
 import { CircleCheck, Dot, MapPin, Users } from "lucide-react";
 import ChipRow from "./ChipRow";
+import T, { tr } from "../../i18n/T";
 
 /**
  * Fixed-size hall summary: name, status, capacity, location and hall types,
@@ -38,7 +39,7 @@ export default function HallCard({ hall, selected = false, onSelect, disabled = 
       <div className="d-flex flex-column gap-1">
         <div className="d-flex flex-row align-items-start justify-content-between gap-2">
           <span className="fw-semibold line-clamp-2" title={hall?.name}>
-            {hall?.name ?? "Unnamed hall"}
+            {hall?.name ?? tr("Unnamed hall")}
           </span>
           {selectable && selected ? (
             <CircleCheck size={18} className="text-primary-500 flex-shrink-0" />
@@ -51,18 +52,18 @@ export default function HallCard({ hall, selected = false, onSelect, disabled = 
           <span>{hall?.capacity ?? "-"} seats</span>
           <Dot size={14} />
           <MapPin size={12} className="me-1" />
-          <span className="text-truncate">{hall?.location || "No location"}</span>
+          <span className="text-truncate">{hall?.location || tr("No location")}</span>
         </div>
       </div>
 
       <div className="teacher-card__divider" />
 
       <div className="d-flex flex-column gap-1">
-        <span className="teacher-card__label">Hall types</span>
+        <span className="teacher-card__label"><T>Hall types</T></span>
         {types.length > 0 ? (
-          <ChipRow items={types} variant="neutral" label="Hall types" />
+          <ChipRow items={types} variant="neutral" label={tr("Hall types")} />
         ) : (
-          <span className="font-size-xs text-iron-400">No hall type</span>
+          <span className="font-size-xs text-iron-400"><T>No hall type</T></span>
         )}
       </div>
 

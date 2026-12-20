@@ -1,6 +1,7 @@
 import EmptyState from "../../components/errors/EmptyState";
 import { isEmptyListError } from "../../utils/teacher/teacherFilters";
 import { tr } from "../../i18n/T";
+import { translateServer } from "../../i18n/serverText";
 
 /** The installment plans could not be loaded, or none are active. */
 export function InstallmentsUnavailable({ error }) {
@@ -22,8 +23,8 @@ export function InstallmentsUnavailable({ error }) {
       mascot="error"
       height="100%"
       mascotHeight="7rem"
-      title={error?.response?.data?.errors?.title ?? "Installment plans could not be loaded"}
-      description={error?.response?.data?.errors?.description ?? "Check your connection and try again."}
+      title={translateServer(error?.response?.data?.errors?.title) ?? tr("Installment plans could not be loaded")}
+      description={translateServer(error?.response?.data?.errors?.description) ?? tr("Check your connection and try again.")}
     />
   );
 }
@@ -35,8 +36,8 @@ export function ScheduleUnavailable({ error }) {
       mascot="error"
       height="100%"
       mascotHeight="7rem"
-      title={error?.response?.data?.errors?.title ?? "This schedule could not be loaded"}
-      description={error?.response?.data?.errors?.description ?? "Check your connection and try again."}
+      title={translateServer(error?.response?.data?.errors?.title) ?? tr("This schedule could not be loaded")}
+      description={translateServer(error?.response?.data?.errors?.description) ?? tr("Check your connection and try again.")}
     />
   );
 }

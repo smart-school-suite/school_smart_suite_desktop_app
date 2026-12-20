@@ -11,6 +11,7 @@ import FormErrorBanner from "../../components/errors/FormErrorBanner";
 import { useFormError } from "../../hooks/form/useFormError";
 import Button from "../../components/Buttons/Button";
 import T, { tr } from "../../i18n/T";
+import { translateServer } from "../../i18n/serverText";
 function ManageSpecialtyHall({ handleClose, rowData }) {
   const darkMode = useSelector((state) => state.theme.darkMode);
   const [toggle, setToggle] = useState({
@@ -173,8 +174,8 @@ function AssignableHall({ specialtyId }) {
         </div>
       ) : assignableHallError ? (
         <NotFoundError
-          title={assignableHallError?.response?.data?.errors?.title}
-          description={assignableHallError?.response?.data?.errors?.description}
+          title={translateServer(assignableHallError?.response?.data?.errors?.title)}
+          description={translateServer(assignableHallError?.response?.data?.errors?.description)}
         ></NotFoundError>
       ) : (
         <>
@@ -414,8 +415,8 @@ function RemovableAssignedHall({ specialtyId }) {
         </div>
       ) : assignedHallError ? (
         <NotFoundError
-          title={assignedHallError?.response?.data?.errors?.title}
-          description={assignedHallError?.response?.data?.errors?.description}
+          title={translateServer(assignedHallError?.response?.data?.errors?.title)}
+          description={translateServer(assignedHallError?.response?.data?.errors?.description)}
         ></NotFoundError>
       ) : (
         <>
@@ -605,8 +606,8 @@ function AssignedHall({ specialtyId }) {
         </div>
       ) : assignedHallError ? (
         <NotFoundError
-          title={assignedHallError?.response?.data?.errors?.title}
-          description={assignedHallError?.response?.data?.errors?.description}
+          title={translateServer(assignedHallError?.response?.data?.errors?.title)}
+          description={translateServer(assignedHallError?.response?.data?.errors?.description)}
         ></NotFoundError>
       ) : (
         <>

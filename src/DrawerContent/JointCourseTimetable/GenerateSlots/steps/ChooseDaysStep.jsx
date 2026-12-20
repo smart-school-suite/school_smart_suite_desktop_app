@@ -20,6 +20,7 @@ import {
 } from "../../../../utils/semesterTimetable/timeUtils";
 import Button from "../../../../components/Buttons/Button";
 import T, { tr } from "../../../../i18n/T";
+import { translateServer } from "../../../../i18n/serverText";
 const COURSE_ASSIGNMENT_PATH = "/joint-course";
 // Dropdown option meaning "use the default duration chosen above".
 const SAME_DURATION = "same";
@@ -117,7 +118,7 @@ function ChooseDaysStep({ nextStep, handleClose, drawerData }) {
             />
             <div className="d-flex flex-column gap-1">
               <span className="fw-semibold">
-                {generate.error?.response?.data?.errors?.title ??
+                {translateServer(generate.error?.response?.data?.errors?.title) ??
                   "Couldn't find free slots"}
               </span>
               <span>

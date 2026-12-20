@@ -35,6 +35,7 @@ import { useFormError } from "../../../hooks/form/useFormError";
 import Button, { CloseButton } from "../../../components/Buttons/Button";
 import { MODAL_SIZE } from "@/constants/ui";
 import T, { tr } from "../../../i18n/T";
+import { translateServer } from "../../../i18n/serverText";
 function GradeList({
   handleClose,
   nextStep,
@@ -266,8 +267,8 @@ function GradeList({
             ) : error ? (
               <>
                 <NotFoundError
-                  title={error?.response?.data?.errors?.title}
-                  description={error?.response?.data?.errors?.description}
+                  title={translateServer(error?.response?.data?.errors?.title)}
+                  description={translateServer(error?.response?.data?.errors?.description)}
                 ></NotFoundError>
               </>
             ) : (

@@ -11,6 +11,7 @@ import RectangleSkeleton from "../../../components/SkeletonPageLoader/Rectangula
 import { NotFoundError } from "../../../components/errors/Error";
 import { EventWizardContext } from "./EventWizardSteps";
 import { getMissingForPublish } from "./EventReview";
+import { translateServer } from "../../../i18n/serverText";
 
 /**
  * Create school event drawer. Opened with a draft event as `drawerData`, the same
@@ -78,8 +79,8 @@ function CreateEventWizzard({ handleClose, drawerData }) {
       <div className="drawer-content px-2 pt-3 font-size-sm">
         {draftError ? (
           <NotFoundError
-            title={draftError?.response?.data?.errors?.title}
-            description={draftError?.response?.data?.errors?.description}
+            title={translateServer(draftError?.response?.data?.errors?.title)}
+            description={translateServer(draftError?.response?.data?.errors?.description)}
           />
         ) : (
           <div className="d-flex flex-column gap-2">

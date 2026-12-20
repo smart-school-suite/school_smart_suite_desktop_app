@@ -1,5 +1,6 @@
 import frForms from "./frForms";
 import frToasts from "./frToasts";
+import frServer from "./frServer";
 
 const fr = {
   common: {
@@ -429,6 +430,7 @@ const fr = {
       toastSystem: "Aligné sur votre système : mode {{theme}}",
     },
   },
+  server: frServer,
 };
 
 export default fr;

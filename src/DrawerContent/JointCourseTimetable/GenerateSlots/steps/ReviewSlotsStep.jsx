@@ -16,6 +16,7 @@ import { sortPicks } from "../../../../utils/jointCourseTimetable/slotPicks";
 import { dayLabel, formatDuration } from "../../../../utils/semesterTimetable/timeUtils";
 import Button from "../../../../components/Buttons/Button";
 import { tr } from "../../../../i18n/T";
+import { translateServer } from "../../../../i18n/serverText";
 const DAY_ORDER = daysOfWeek.map((day) => day.value);
 
 // A pick in the shape PeriodCard reads, shown as a plain course card.
@@ -57,7 +58,7 @@ function ReviewSlotsStep({ previousStep, handleNavigate, handleClose, drawerData
           }));
           setSaveError({
             expired: status === 404,
-            title: error?.response?.data?.errors?.title ?? "Couldn't save the slots",
+            title: translateServer(error?.response?.data?.errors?.title) ?? tr("Couldn't save the slots"),
             description: describeError(error, "Something went wrong. Try again."),
             conflicts,
           });

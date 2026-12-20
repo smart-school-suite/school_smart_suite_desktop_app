@@ -14,6 +14,7 @@ import CourseFrequencyRow from "./CourseFrequencyRow";
 import FrequencyCells from "./FrequencyCells";
 import { formatPeriods, isValidFrequency, maxFor, useCourseFrequency } from "./courseFrequency";
 import T, { tr } from "../../../../../i18n/T";
+import { translateServer } from "../../../../../i18n/serverText";
 
 const MASCOT_HEIGHT = "6rem";
 
@@ -46,8 +47,8 @@ function FrequencyCoursesStep({ nextStep, previousStep }) {
         mascot="error"
         height="100%"
         mascotHeight={MASCOT_HEIGHT}
-        title={query.error?.response?.data?.errors?.title || "Unable to load courses"}
-        description={query.error?.response?.data?.errors?.description || "Something went wrong while loading the courses."}
+        title={translateServer(query.error?.response?.data?.errors?.title) || tr("Unable to load courses")}
+        description={translateServer(query.error?.response?.data?.errors?.description) || tr("Something went wrong while loading the courses.")}
       />
     );
   } else if (courses.length === 0) {

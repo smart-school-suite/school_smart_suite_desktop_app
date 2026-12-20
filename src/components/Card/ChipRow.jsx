@@ -1,4 +1,5 @@
 import Popover from "../Popover/Popover";
+import { tr } from "../../i18n/T";
 
 // Chips shown before the rest collapse into a "+N" chip, so cards keep the
 // same height however many items they hold.
@@ -26,7 +27,7 @@ function Chip({ item, variant, full = false }) {
 /**
  * One line of chips; extra items open in a popover from a "+N" chip.
  *
- *   <ChipRow items={["PhD", "MSc"]} variant="primary" label="Qualifications" />
+ *   <ChipRow items={["PhD", "MSc"]} variant="primary" label={tr("Qualifications")} />
  */
 export default function ChipRow({ items, variant = "neutral", label, max = MAX_CHIPS }) {
   const all = items.map(normalise);
@@ -41,7 +42,7 @@ export default function ChipRow({ items, variant = "neutral", label, max = MAX_C
         <Popover
           trigger={`+${hidden.length}`}
           triggerClassName="teacher-card__chip teacher-card__chip--more"
-          ariaLabel={`Show all ${all.length} ${label.toLowerCase()}`}
+          ariaLabel={tr("Show all {{count}} {{label}}", { count: all.length, label: label.toLowerCase() })}
         >
           <div className="d-flex flex-column gap-2">
             <span className="teacher-card__label">

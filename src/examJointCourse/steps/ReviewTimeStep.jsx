@@ -13,6 +13,8 @@ import { useJointCourseKind } from "../jointCourseKinds";
 import { describeError } from "../../utils/jointCourseTimetable/recommendSlot";
 import { formatDuration } from "../../utils/semesterTimetable/timeUtils";
 import Button from "../../components/Buttons/Button";
+import { translateServer } from "../../i18n/serverText";
+import { tr } from "../../i18n/T";
 const PICK_STEP_INDEX = 1;
 
 function ReviewTimeStep({ previousStep, handleNavigate, handleClose, drawerData }) {
@@ -38,7 +40,7 @@ function ReviewTimeStep({ previousStep, handleNavigate, handleClose, drawerData 
         onError: (error) =>
           setSaveError({
             expired: error?.response?.status === 404,
-            title: error?.response?.data?.errors?.title ?? "Couldn't save the time",
+            title: translateServer(error?.response?.data?.errors?.title) ?? tr("Couldn't save the time"),
             description: describeError(error, "Something went wrong. Try again."),
             conflicts: error?.response?.data?.errors?.conflicts ?? [],
           }),

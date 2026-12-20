@@ -4,6 +4,7 @@ import { Check, ChevronDown, ClipboardList } from "lucide-react";
 import { Fragment, useMemo, useState } from "react";
 import { useGetExams } from "../hooks/exam/useGetExams";
 import { useGetAllResitExams } from "../hooks/resitExam/useGetResitExams";
+import T, { tr } from "../i18n/T";
 
 const STATUS_TONE = {
   upcoming: "bg-primary-50 text-primary-700",
@@ -98,7 +99,7 @@ export function TimetableOwnerDropdown({ value, onChange, items, isLoading, erro
               <input type="search" className="rounded-3 form-control font-size-sm" placeholder={labels.search} value={query} onChange={(event) => setQuery(event.target.value)} autoFocus />
               <div className="d-flex flex-column gap-1" style={{ maxHeight: "280px", overflowY: "auto" }}>
                 {isLoading ? (
-                  <span className="font-size-sm">Loading...</span>
+                  <span className="font-size-sm"><T>Loading...</T></span>
                 ) : error ? (
                   <span className="font-size-sm text-danger">{labels.error}</span>
                 ) : filtered.length === 0 ? (
@@ -145,12 +146,12 @@ export function TimetableOwnerDropdown({ value, onChange, items, isLoading, erro
 }
 
 const EXAM_LABELS = {
-  loading: "Loading exams…",
-  placeholder: "Select an exam",
-  hint: "Choose which exam's timetable to work on",
-  search: "Search exam",
-  error: "Error loading exams",
-  empty: "No exams found",
+  get loading() { return tr("Loading exams…"); },
+  get placeholder() { return tr("Select an exam"); },
+  get hint() { return tr("Choose which exam's timetable to work on"); },
+  get search() { return tr("Search exam"); },
+  get error() { return tr("Error loading exams"); },
+  get empty() { return tr("No exams found"); },
   describe: (exam) => examItem(exam),
 };
 
@@ -183,7 +184,7 @@ export const normalizeResitExam = (resitExam) => {
   const end = resitExam.end_date?.slice(0, 10);
   return {
     id: resitExam.id,
-    exam_name: resitExam.exam_name ?? examType?.exam_name ?? "Resit exam",
+    exam_name: resitExam.exam_name ?? examType?.exam_name ?? tr("Resit exam"),
     specialty_name: resitExam.specialty_name ?? specialty?.specialty_name,
     level_name: resitExam.level_name ?? specialty?.level?.name,
     school_year: resitExam.school_year_name ?? systemYear?.name,
@@ -197,12 +198,12 @@ export const normalizeResitExam = (resitExam) => {
 };
 
 const RESIT_LABELS = {
-  loading: "Loading resit exams…",
-  placeholder: "Select a resit exam",
-  hint: "Choose which resit exam's timetable to work on",
-  search: "Search resit exam",
-  error: "Error loading resit exams",
-  empty: "No resit exams found",
+  get loading() { return tr("Loading resit exams…"); },
+  get placeholder() { return tr("Select a resit exam"); },
+  get hint() { return tr("Choose which resit exam's timetable to work on"); },
+  get search() { return tr("Search resit exam"); },
+  get error() { return tr("Error loading resit exams"); },
+  get empty() { return tr("No resit exams found"); },
   describe: (exam) => examItem(exam),
 };
 

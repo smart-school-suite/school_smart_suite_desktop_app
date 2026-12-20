@@ -16,6 +16,7 @@ import { PLAN_PROMISES, SALES_CONTACT_URL, formatDate, formatMoney } from "../..
 import Button from "../../components/Buttons/Button";
 import { DRAWER_SIZE } from "@/constants/ui";
 import T, { tr } from "../../i18n/T";
+import { translateServer } from "../../i18n/serverText";
 const TABS = [
   { id: "plans", label: "Plans" },
   { id: "usage", label: "Usage & limits" },
@@ -54,8 +55,8 @@ function Subscriptions() {
               mascot="error"
               height="60dvh"
               mascotHeight="7rem"
-              title={error?.response?.data?.errors?.title ?? "We couldn't load your plans"}
-              description={error?.response?.data?.errors?.description ?? "Check your connection and try again."}
+              title={translateServer(error?.response?.data?.errors?.title) ?? tr("We couldn't load your plans")}
+              description={translateServer(error?.response?.data?.errors?.description) ?? tr("Check your connection and try again.")}
               actions={
                 <Button onClick={() => refetch()}><T>Try again</T></Button>
               }

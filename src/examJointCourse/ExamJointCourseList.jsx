@@ -5,6 +5,7 @@ import { formatExamDate } from "../examTimetable/constraints/fields";
 import { useJointCourseKind, useJointCourseState } from "./jointCourseKinds";
 import Button from "../components/Buttons/Button";
 import "../styles/constraintWizard.css";
+import { translateServer } from "../i18n/serverText";
 
 const matches = (course, query) =>
   !query ||
@@ -83,7 +84,7 @@ function ExamJointCourseList() {
           ) : isLoading ? (
             [...Array(5)].map((_, index) => <div key={index} className="ctl-skeleton" />)
           ) : error ? (
-            <p className="ctl-empty ctl-empty--error">{error?.response?.data?.errors?.description ?? copy.loadError}</p>
+            <p className="ctl-empty ctl-empty--error">{translateServer(error?.response?.data?.errors?.description) ?? copy.loadError}</p>
           ) : courses.length === 0 ? (
             <p className="ctl-empty">{summary?.message}</p>
           ) : filtered.length === 0 ? (

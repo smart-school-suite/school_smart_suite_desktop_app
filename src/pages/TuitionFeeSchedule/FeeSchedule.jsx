@@ -23,6 +23,7 @@ import DeleteFeeScheduleSlot from "../../ModalContent/FeeSchedule/DeleteFeeSched
 import FeeScheduleSlots from "../../ModalContent/FeeSchedule/FeeScheduleSlots";
 import { tuitionFeeScheduleColDefs } from "../../utils/table/colDefs/tuitionfee/tuitionFeeScheduleColDefs";
 import { tr } from "../../i18n/T";
+import { translateServer } from "../../i18n/serverText";
 function FeeSchedule() {
   const { data: feeSchedule, isLoading, error } = useGetFeeSchedule();
   const tableRef = useRef();
@@ -49,8 +50,8 @@ function FeeSchedule() {
             <RectangleSkeleton width="100%" height="100%" />
           ) : error ? (
             <NotFoundError
-              title={error?.response?.data?.errors?.title}
-              description={error?.response?.data?.errors?.description}
+              title={translateServer(error?.response?.data?.errors?.title)}
+              description={translateServer(error?.response?.data?.errors?.description)}
             ></NotFoundError>
           ) : (
             <>
@@ -58,7 +59,7 @@ function FeeSchedule() {
                 <TableToolbar
                   filters={filters}
                   tableRef={tableRef}
-                  searchPlaceholder="Search Schedule"
+                  searchPlaceholder={tr("Search Schedule")}
                   onReset={handleResetFilters}
                 />
                 <TableFilterLayout
@@ -150,7 +151,7 @@ export function ActionComponent(props) {
   return (
     <>
       <ActionButtonDropdown
-        buttonContent={"Edit Actions"}
+        buttonContent={tr("Edit Actions")}
         style={
           "tableActionButton primary-background text-white font-size-sm px-2"
         }
@@ -160,7 +161,7 @@ export function ActionComponent(props) {
             label={tr("Edit Schedule")}
             icon={<FilePen size={16} strokeWidth={1.5} />}
             onClick={() =>
-              handleShowDrawer(UpdateFeeSchedule, { title: "Edit Payment Schedule" })
+              handleShowDrawer(UpdateFeeSchedule, { title: tr("Edit Payment Schedule") })
             }
           />
         ) : (
@@ -168,7 +169,7 @@ export function ActionComponent(props) {
             label={tr("Configure Schedule")}
             icon={<CalendarCog size={16} strokeWidth={1.5} />}
             onClick={() =>
-              handleShowDrawer(CreateFeeSchedule, { title: "Configure Payment Schedule", size:"lg" })
+              handleShowDrawer(CreateFeeSchedule, { title: tr("Configure Payment Schedule"), size:"lg" })
             }
           />
         )}

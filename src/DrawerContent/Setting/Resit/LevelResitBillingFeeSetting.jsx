@@ -11,6 +11,7 @@ import FormErrorBanner from "../../../components/errors/FormErrorBanner";
 import { useFormError } from "../../../hooks/form/useFormError";
 import Button, { CloseButton } from "../../../components/Buttons/Button";
 import T, { tr } from "../../../i18n/T";
+import { translateServer } from "../../../i18n/serverText";
 function LevelResitBillingFeeSetting({ handleClose = () => {}, drawerData }) {
   const {
     data: levels,
@@ -163,10 +164,10 @@ function LevelResitBillingFeeSetting({ handleClose = () => {}, drawerData }) {
           ) : levelError ? (
             <NotFoundError
               title={
-                levelError?.response?.data?.errors?.title ?? "An Error Occurred"
+                translateServer(levelError?.response?.data?.errors?.title) ?? tr("An Error Occurred")
               }
               description={
-                levelError?.response?.data?.errors?.description ??
+                translateServer(levelError?.response?.data?.errors?.description) ??
                 "Unable to load levels."
               }
             />

@@ -1,12 +1,13 @@
 import { Icon } from "@iconify/react";
+import { tr } from "../../i18n/T";
 
 // Footer for TeacherCard: how many courses and specialties a teacher has.
 export default function TeacherStats({ teacher }) {
   const stats = [
-    { icon: "ion:book-outline", label: "Courses", value: teacher?.num_assigned_courses },
+    { icon: "ion:book-outline", label: tr("Courses"), value: teacher?.num_assigned_courses },
     {
       icon: "material-symbols:grid-on-outline",
-      label: "Specialties",
+      label: tr("Specialties"),
       value: teacher?.num_assigned_specialties,
     },
   ];

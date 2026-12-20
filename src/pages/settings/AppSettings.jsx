@@ -12,6 +12,8 @@ import { useUpdateSetting } from "../../hooks/schoolBranchSetting/useUpdateSetti
 import { isLastElement } from "../../utils/functions";
 import { settingMap } from "../../utils/maps/setting/settingMap";
 import { MODAL_SIZE } from "@/constants/ui";
+import { translateServer } from "../../i18n/serverText";
+import { tr } from "../../i18n/T";
 
 function AppSettings() {
   const {
@@ -116,10 +118,10 @@ function AppSettings() {
         ) : error ? (
           <NotFoundError
             title={
-              error?.response?.data?.errors?.title || "Error loading settings"
+              translateServer(error?.response?.data?.errors?.title) || tr("Error loading settings")
             }
             description={
-              error?.response?.data?.errors?.description ||
+              translateServer(error?.response?.data?.errors?.description) ||
               error?.message ||
               "Something went wrong while fetching school branch settings."
             }

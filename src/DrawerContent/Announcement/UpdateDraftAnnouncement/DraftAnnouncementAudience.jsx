@@ -17,6 +17,7 @@ import UpdateDraftDiscardWarning from "../../../ModalContent/Announcement/Update
 import Button, { CloseButton } from "../../../components/Buttons/Button";
 import { MODAL_SIZE } from "@/constants/ui";
 import T, { tr } from "../../../i18n/T";
+import { translateServer } from "../../../i18n/serverText";
 const tokens = {
   blue: "#0EA7E9",
   blueTint: "#EAF7FD",
@@ -525,9 +526,9 @@ function DraftAnnouncementAudience({
                   ))
                 ) : summaryError ? (
                   <NotFoundError
-                    title={summaryError?.response?.data?.errors?.title}
+                    title={translateServer(summaryError?.response?.data?.errors?.title)}
                     description={
-                      summaryError?.response?.data?.errors?.description
+                      translateServer(summaryError?.response?.data?.errors?.description)
                     }
                   ></NotFoundError>
                 ) : (

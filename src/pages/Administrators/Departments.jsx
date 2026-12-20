@@ -42,6 +42,7 @@ import { DEPARTMENT_COLUMNS } from "../../utils/department/departmentColumns";
 import { departmentColDefs } from "../../utils/table/colDefs/department/departmentColDefs";
 import { departmentImportColDefs } from "../../utils/table/colDefs/department/departmentImportColDefs";
 import T, { tr } from "../../i18n/T";
+import { translateServer } from "../../i18n/serverText";
 function Departments() {
   const tableRef = useRef();
   const tableWrapperRef = useRef(null);
@@ -146,11 +147,11 @@ function Departments() {
                 className="mb-3"
               />
               <h5 className="fw-semibold font-size-md mb-1">
-                {error?.response?.data?.errors?.title ??
+                {translateServer(error?.response?.data?.errors?.title) ??
                   "Unable to Load Departments"}
               </h5>
               <p className="text-muted font-size-sm mb-3 max-w-400">
-                {error?.response?.data?.errors?.description ??
+                {translateServer(error?.response?.data?.errors?.description) ??
                   "Something went wrong while fetching the department data. Please try again or create a new department."}
               </p>
               <div className="d-flex align-items-center gap-2">

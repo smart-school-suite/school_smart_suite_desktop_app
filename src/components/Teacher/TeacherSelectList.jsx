@@ -5,6 +5,8 @@ import EmptyState from "../errors/EmptyState";
 import RectangleSkeleton from "../SkeletonPageLoader/RectangularSkeleton";
 import { filterTeachers, isEmptyListError } from "../../utils/teacher/teacherFilters";
 import Button from "../Buttons/Button";
+import { translateServer } from "../../i18n/serverText";
+import { tr } from "../../i18n/T";
 const MASCOT_HEIGHT = "6rem";
 
 /**
@@ -50,9 +52,9 @@ export default function TeacherSelectList({
         mascot="error"
         height="100%"
         mascotHeight={MASCOT_HEIGHT}
-        title={error?.response?.data?.errors?.title || "Unable to load teachers"}
+        title={translateServer(error?.response?.data?.errors?.title) || tr("Unable to load teachers")}
         description={
-          error?.response?.data?.errors?.description ||
+          translateServer(error?.response?.data?.errors?.description) ||
           "Something went wrong while loading the teachers."
         }
       />

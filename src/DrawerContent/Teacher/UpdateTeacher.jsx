@@ -37,6 +37,7 @@ import {
   titleSchema,
 } from "../../utils/validation";
 import T, { tr } from "../../i18n/T";
+import { translateServer } from "../../i18n/serverText";
 const qInstance = {
   qualification_id: "",
   field_of_study: "",
@@ -143,8 +144,8 @@ function UpdateTeacher({ drawerData, handleClose }) {
   if (error) {
     return (
       <NotFoundError
-        title={error?.response?.data?.errors?.title}
-        description={error?.response?.data?.errors?.description}
+        title={translateServer(error?.response?.data?.errors?.title)}
+        description={translateServer(error?.response?.data?.errors?.description)}
       />
     );
   }

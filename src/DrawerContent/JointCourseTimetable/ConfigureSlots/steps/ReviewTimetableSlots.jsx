@@ -30,6 +30,7 @@ import { JOINT_COURSE_SLOT_STEPS } from "../../../../utils/steps/jointCourseTime
 import { dayLabel, formatDuration, sortDays } from "../../../../utils/semesterTimetable/timeUtils";
 import SlotSummary from "../components/SlotSummary";
 import T, { tr } from "../../../../i18n/T";
+import { translateServer } from "../../../../i18n/serverText";
 
 function ReviewTimetableSlots({ previousStep, goToStep, handleClose, drawerData }) {
   const dispatch = useDispatch();
@@ -79,7 +80,7 @@ function ReviewTimetableSlots({ previousStep, goToStep, handleClose, drawerData 
             setServerConflicts(byId);
           }
           setSaveError({
-            title: error?.response?.data?.errors?.title ?? "Couldn't save the times",
+            title: translateServer(error?.response?.data?.errors?.title) ?? tr("Couldn't save the times"),
             description: describeError(error, "Something went wrong. Try again."),
           });
         },

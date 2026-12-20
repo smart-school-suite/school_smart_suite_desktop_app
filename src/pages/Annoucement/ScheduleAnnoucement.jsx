@@ -30,7 +30,8 @@ import { TableFilterLayout } from "../../components/TableFilters/TableFilterPane
 import { useTableFilters } from "../../components/TableFilters/useTableFilters";
 import BulkActionsToast from "../../components/Toast/BulkActionsToast";
 import { MODAL_SIZE } from "@/constants/ui";
-import T from "../../i18n/T";
+import T, { tr } from "../../i18n/T";
+import { translateServer } from "../../i18n/serverText";
 function ScheduleAnnouncement() {
   const {
     data: announcement,
@@ -75,8 +76,8 @@ function ScheduleAnnouncement() {
             <RectangleSkeleton width="100%" height="100%" />
           ) : error ? (
             <NotFoundError
-              title={error?.response?.data?.errors?.title}
-              description={error?.response?.data?.errors?.description}
+              title={translateServer(error?.response?.data?.errors?.title)}
+              description={translateServer(error?.response?.data?.errors?.description)}
             ></NotFoundError>
           ) : (
             <>
@@ -84,7 +85,7 @@ function ScheduleAnnouncement() {
                 <TableToolbar
                   filters={filters}
                   tableRef={tableRef}
-                  searchPlaceholder="Search Announcement"
+                  searchPlaceholder={tr("Search Announcement")}
                   onReset={handleResetSelections}
                 />
                 <TableFilterLayout
@@ -106,9 +107,9 @@ function ScheduleAnnouncement() {
                       anchorRef={tableWrapperRef}
                       label={`${
                         rowCount >= 1
-                          ? "Announcement Selected"
+                          ? tr("Announcement Selected")
                           : rowCount >= 2
-                            ? "Announcements Selected"
+                            ? tr("Announcements Selected")
                             : null
                       }`}
                       resetAll={handleResetSelections}
@@ -203,7 +204,7 @@ export function ActionComponent(props) {
   return (
     <>
       <ActionButtonDropdown
-        buttonContent={"Edit Actions"}
+        buttonContent={tr("Edit Actions")}
         style={
           "tableActionButton primary-background text-white font-size-sm px-2"
         }
@@ -214,7 +215,7 @@ export function ActionComponent(props) {
           }
           onClick={() =>
             handleShowDrawer(UpdateAnnouncementContent, {
-              title: "Update Announcement Content",
+              title: tr("Update Announcement Content"),
               closeOnOutsideClick: true,
               showHeader: false,
             })
@@ -234,7 +235,7 @@ export function ActionComponent(props) {
           }
           onClick={() =>
             handleShowDrawer(AnnouncementDetails, {
-              title: "Announcement Details",
+              title: tr("Announcement Details"),
               closeOnOutsideClick: true,
               showHeader: true,
             })
@@ -254,7 +255,7 @@ export function ActionComponent(props) {
           }
           onClick={() =>
             handleShowDrawer(EngagementStats, {
-              title: "Announcement Engagement Statistics",
+              title: tr("Announcement Engagement Statistics"),
               closeOnOutsideClick: false,
               showHeader: false,
             })
@@ -332,7 +333,7 @@ function ActionButtons({ selectedAnnouncements, resetAll }) {
         bulkData={selectedAnnouncements}
         resetAll={resetAll}
       >
-        <CustomTooltip tooltipText={"Delete All"}>
+        <CustomTooltip tooltipText={tr("Delete All")}>
           <span className="pointer-cursor">
             <Icon icon="iconamoon:trash-thin" width="24" height="24" />
           </span>

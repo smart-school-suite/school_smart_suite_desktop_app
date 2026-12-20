@@ -28,7 +28,8 @@ import { ExamIcon } from "../../icons/Icons";
 import DeleteResitExam from "../../ModalContent/ResitExam/DeleteResitExam";
 import { resitExamColDefs } from "../../utils/table/colDefs/resit/resitExamColDefs";
 import { MODAL_SIZE } from "@/constants/ui";
-import T from "../../i18n/T";
+import T, { tr } from "../../i18n/T";
+import { translateServer } from "../../i18n/serverText";
 function ResitExam() {
   const { data: resitExams, isLoading, error } = useGetAllResitExams();
   const darkMode = useSelector((state) => state.theme.darkMode);
@@ -67,8 +68,8 @@ function ResitExam() {
           <RectangleSkeleton width="100%" height="100%" speed={1} />
         ) : error ? (
           <NotFoundError
-            title={error?.response?.data?.errors?.title}
-            description={error?.response?.data?.errors?.description}
+            title={translateServer(error?.response?.data?.errors?.title)}
+            description={translateServer(error?.response?.data?.errors?.description)}
           ></NotFoundError>
         ) : memoizedRowData.length === 0 ? (
           <div className="d-flex flex-column align-items-center justify-content-center flex-grow-1 w-100 py-5 text-center my-auto">

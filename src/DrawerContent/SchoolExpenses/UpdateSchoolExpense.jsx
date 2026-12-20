@@ -25,6 +25,7 @@ import { useFormError } from "../../hooks/form/useFormError";
 import { RichTextEditor } from "../../components/FormComponents/RichTextEditor/RichTextEditor";
 import Button from "../../components/Buttons/Button";
 import T from "../../i18n/T";
+import { translateServer } from "../../i18n/serverText";
 function UpdateSchoolExpense({ handleClose, drawerData }) {
   const { id: expenseId } = drawerData;
   const currencyState = useSelector((state) => state.auth.user);
@@ -108,8 +109,8 @@ function UpdateSchoolExpense({ handleClose, drawerData }) {
           </div>
         ) : error ? (
           <NotFoundError
-            title={error?.response?.data?.errors?.title}
-            description={error?.response?.data?.errors?.description}
+            title={translateServer(error?.response?.data?.errors?.title)}
+            description={translateServer(error?.response?.data?.errors?.description)}
           ></NotFoundError>
         ) : (
           <div className="d-flex flex-column gap-3">

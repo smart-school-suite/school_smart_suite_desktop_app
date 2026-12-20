@@ -24,9 +24,9 @@ export function makeExamConstraintEditor(editor) {
     <WizardStep
       title={drawerData.constraint?.name}
       description={drawerData.constraint?.description}
-      footer={<WizardFooter onNext={nextStep} nextLabel="Get started" />}
+      footer={<WizardFooter onNext={nextStep} nextLabel={tr("Get started")} />}
     >
-      <Section label="How the scheduler uses it">
+      <Section label={tr("How the scheduler uses it")}>
         <Panel>
           <PointList items={editor.points} />
         </Panel>
@@ -38,9 +38,9 @@ export function makeExamConstraintEditor(editor) {
     const setup = useExamSetup();
     return (
       <WizardStep
-        title={editor.configureTitle ?? "Configure"}
+        title={editor.configureTitle ?? tr("Configure")}
         description={editor.configureDescription}
-        footer={<WizardFooter onBack={previousStep} onNext={nextStep} nextLabel="Review" />}
+        footer={<WizardFooter onBack={previousStep} onNext={nextStep} nextLabel={tr("Review")} />}
       >
         <editor.Configure setup={setup} constraint={drawerData.constraint} />
       </WizardStep>
@@ -56,9 +56,9 @@ export function makeExamConstraintEditor(editor) {
 
     return (
       <WizardStep
-        title="Review"
+        title={tr("Review")}
         description={tr("These settings are sent with the next generation of the {{noun}} timetable.", { noun: kind.noun })}
-        footer={<WizardFooter onBack={previousStep} onNext={handleClose} nextLabel="Done" nextIcon="lucide:check" />}
+        footer={<WizardFooter onBack={previousStep} onNext={handleClose} nextLabel={tr("Done")} nextIcon="lucide:check" />}
       >
         {problems.length > 0 && (
           <Section>
@@ -67,9 +67,9 @@ export function makeExamConstraintEditor(editor) {
             ))}
           </Section>
         )}
-        <Section label="Summary">
+        <Section label={tr("Summary")}>
           {rows.length === 0 ? (
-            <EmptyState icon="lucide:list" title="Nothing set" text={editor.emptyText ?? "The scheduler uses its defaults."} />
+            <EmptyState icon="lucide:list" title={tr("Nothing set")} text={editor.emptyText ?? tr("The scheduler uses its defaults.")} />
           ) : (
             <DayList>
               {rows.map((row, index) => (
@@ -86,9 +86,9 @@ export function makeExamConstraintEditor(editor) {
   };
 
   const flow = [
-    { step: "INTRO", label: "What it does", component: Intro },
-    { step: "CONFIGURE", label: editor.configureTitle ?? "Configure", component: Configure },
-    { step: "REVIEW", label: "Review", component: Review },
+    { step: "INTRO", label: tr("What it does"), component: Intro },
+    { step: "CONFIGURE", label: editor.configureTitle ?? tr("Configure"), component: Configure },
+    { step: "REVIEW", label: tr("Review"), component: Review },
   ];
 
   return function ExamConstraintEditor({ handleClose, constraint }) {

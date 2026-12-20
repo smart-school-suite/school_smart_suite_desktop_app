@@ -12,6 +12,7 @@ import ImageCarousel from "../../components/image/ImageCarousel";
 import RichTextContent from "../../components/TextComponents/RichTextContent";
 import Button from "../../components/Buttons/Button";
 import T, { tr } from "../../i18n/T";
+import { translateServer } from "../../i18n/serverText";
 // Show the time as it was entered (the API's wall-clock time), not shifted to
 // the viewer's timezone: drop any timezone suffix before parsing.
 const formatDateTime = (value, pattern = "MMM d, yyyy h:mm a") => {
@@ -68,8 +69,8 @@ function SchoolEventDetails({ handleClose, drawerData }) {
           </div>
         ) : error ? (
           <NotFoundError
-            title={error?.response?.data?.errors?.title}
-            description={error?.response?.data?.errors?.description}
+            title={translateServer(error?.response?.data?.errors?.title)}
+            description={translateServer(error?.response?.data?.errors?.description)}
           />
         ) : (
           <div className="d-flex flex-column gap-3">

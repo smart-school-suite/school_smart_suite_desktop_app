@@ -10,6 +10,7 @@ import {
 import { formatNumber } from "../../utils/functions";
 import { CloseButton } from "../../components/Buttons/Button";
 import T, { tr } from "../../i18n/T";
+import { translateServer } from "../../i18n/serverText";
 /** Read-only view of a payment schedule: each installment's due date, share and amount. */
 function FeeScheduleSlots({ handleClose, rowData: schedule }) {
   const currency =
@@ -47,11 +48,11 @@ function FeeScheduleSlots({ handleClose, rowData: schedule }) {
             height="14rem"
             mascotHeight="6rem"
             title={
-              error?.response?.data?.errors?.title ??
+              translateServer(error?.response?.data?.errors?.title) ??
               "This schedule could not be loaded"
             }
             description={
-              error?.response?.data?.errors?.description ??
+              translateServer(error?.response?.data?.errors?.description) ??
               "Check your connection and try again."
             }
           />

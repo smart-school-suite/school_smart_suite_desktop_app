@@ -20,6 +20,7 @@ import {
 import { RichTextEditor } from "../../components/FormComponents/RichTextEditor/RichTextEditor";
 import Button from "../../components/Buttons/Button";
 import T from "../../i18n/T";
+import { translateServer } from "../../i18n/serverText";
 function UpdateDepartment({ handleClose, drawerData }) {
   const { mutate: updateDepartment, isPending } =
     useUpdateDepartment(handleClose);
@@ -101,9 +102,9 @@ function UpdateDepartment({ handleClose, drawerData }) {
           </div>
         ) : departmentDetailsError ? (
           <NotFoundError
-            title={departmentDetailsError?.response?.data?.errors?.title}
+            title={translateServer(departmentDetailsError?.response?.data?.errors?.title)}
             description={
-              departmentDetailsError?.response?.data?.errors?.description
+              translateServer(departmentDetailsError?.response?.data?.errors?.description)
             }
           ></NotFoundError>
         ) : (

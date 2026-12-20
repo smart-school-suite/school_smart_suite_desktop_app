@@ -6,7 +6,8 @@ import { useUpdateSetting } from "../../../hooks/schoolBranchSetting/useUpdateSe
 import FormErrorBanner from "../../../components/errors/FormErrorBanner";
 import { useFormError } from "../../../hooks/form/useFormError";
 import Button, { CloseButton } from "../../../components/Buttons/Button";
-import T from "../../../i18n/T";
+import T, { tr } from "../../../i18n/T";
+import { translateServer } from "../../../i18n/serverText";
 const toLevelIds = (raw) => {
   let parsed = raw;
   if (typeof raw === "string") {
@@ -111,8 +112,8 @@ function AutoCreateLevelsSetting({
           [...Array(4)].map((_, i) => <RectangleSkeleton key={i} width="100%" height="4dvh" />)
         ) : levelError ? (
           <NotFoundError
-            title={levelError?.response?.data?.errors?.title ?? "Error loading levels"}
-            description={levelError?.response?.data?.errors?.description ?? "Unable to load levels."}
+            title={translateServer(levelError?.response?.data?.errors?.title) ?? tr("Error loading levels")}
+            description={translateServer(levelError?.response?.data?.errors?.description) ?? tr("Unable to load levels.")}
           />
         ) : (
           levelList.map((l) => (

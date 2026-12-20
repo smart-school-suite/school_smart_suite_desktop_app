@@ -5,6 +5,7 @@ import { makeExamConstraintEditor } from "./ExamConstraintWizard";
 import { EntitySelect, ExamDateSelect, formatExamDate, MultiPicker, SetupNotice, TimeInput, TimeRange, useExamSetup } from "./fields";
 import { useKindState, useTimetableKind } from "../TimetableKindContext";
 import Button from "../../components/Buttons/Button";
+import T, { tr } from "../../i18n/T";
 /** Exam length of a course from the session duration constraint. */
 const courseDuration = (constraints, courseId) => {
   const duration = constraints.session_duration;
@@ -30,7 +31,7 @@ function makeRequestEditor(config) {
     const options = {
       course_id: setup.courses.map((course) => ({ value: course.course_id, label: course.course_title, disabled: course.is_joint, joint: course.is_joint })),
       hall_id: setup.halls.map((hall) => ({ value: hall.hall_id, label: `${hall.hall_name} (${hall.capacity} seats)` })),
-      invigilator_id: setup.invigilators.map((person) => ({ value: person.invigilator_id, label: person.name ?? "Invigilator" })),
+      invigilator_id: setup.invigilators.map((person) => ({ value: person.invigilator_id, label: person.name ?? tr("Invigilator") })),
     }[config.field];
 
     const addRow = () =>
@@ -57,12 +58,12 @@ function makeRequestEditor(config) {
           label={config.listLabel}
           action={
             <Button variant="link" icon="lucide:plus" onClick={addRow}>
-              Add request
+              <T>Add request</T>
             </Button>
           }
         >
           {rows.length === 0 ? (
-            <EmptyState icon="lucide:calendar-plus" title="No requests yet" text={config.emptyText} />
+            <EmptyState icon="lucide:calendar-plus" title={tr("No requests yet")} text={config.emptyText} />
           ) : (
             rows.map((row) => {
               const isCourse = config.field === "course_id";
@@ -91,15 +92,15 @@ function makeRequestEditor(config) {
                       danger
                       icon="lucide:trash-2"
                       onClick={() => dispatch(kind.actions.removeRequest({ key: config.key, id: row.id }))}
-                      aria-label="Remove request"
-                      title="Remove request"
+                      aria-label={tr("Remove request")}
+                      title={tr("Remove request")}
                     />
                   </div>
                   <ExamDateSelect value={row.date} dates={setup.dates} onChange={(date) => update(row.id, { date })} />
                   {isCourse ? (
                     <div className="d-flex flex-row align-items-start gap-3">
                       <div style={{ width: "10rem" }}>
-                        <span className="font-size-xs text-iron-500">Starts at</span>
+                        <span className="font-size-xs text-iron-500"><T>Starts at</T></span>
                         <TimeInput
                           value={row.start_time}
                           onChange={(value) =>
@@ -108,7 +109,7 @@ function makeRequestEditor(config) {
                         />
                       </div>
                       <div className="d-flex flex-column">
-                        <span className="font-size-xs text-iron-500">Ends at</span>
+                        <span className="font-size-xs text-iron-500"><T>Ends at</T></span>
                         <span className="fw-semibold tabular-nums" style={{ lineHeight: "2.4rem" }}>{row.end_time ?? "—"}</span>
                       </div>
                       {minutes && <span className="font-size-xs text-iron-500 mt-4">This exam lasts {minutes} minutes.</span>}
@@ -124,23 +125,23 @@ function makeRequestEditor(config) {
                   {config.assignment && (
                     <>
                       <div className="d-flex flex-column gap-1">
-                        <span className="font-size-xs fw-medium">Halls (optional)</span>
+                        <span className="font-size-xs fw-medium"><T>Halls (optional)</T></span>
                         <MultiPicker
-                          placeholder="The scheduler chooses"
+                          placeholder={tr("The scheduler chooses")}
                           options={setup.halls.map((hall) => ({ value: hall.hall_id, label: `${hall.hall_name} · ${hall.capacity} seats` }))}
                           values={row.hall_ids ?? []}
                           onChange={(hallIds) => update(row.id, { hall_ids: hallIds })}
                         />
                       </div>
                       <div className="d-flex flex-column gap-1">
-                        <span className="font-size-xs fw-medium">Invigilators (optional)</span>
+                        <span className="font-size-xs fw-medium"><T>Invigilators (optional)</T></span>
                         <MultiPicker
                           key={`${row.id}-${row.course_id}`}
-                          placeholder="The scheduler chooses"
+                          placeholder={tr("The scheduler chooses")}
                           // A course's own teachers are never offered as its invigilators.
                           options={setup.invigilators
                             .filter((person) => !teachers.has(person.invigilator_id))
-                            .map((person) => ({ value: person.invigilator_id, label: person.name ?? "Invigilator" }))}
+                            .map((person) => ({ value: person.invigilator_id, label: person.name ?? tr("Invigilator") }))}
                           values={row.invigilator_ids ?? []}
                           onChange={(invigilatorIds) => update(row.id, { invigilator_ids: invigilatorIds })}
                         />
@@ -176,7 +177,7 @@ function makeRequestEditor(config) {
       }[config.field];
       return (constraints[config.key] ?? []).map((row) => ({
         label: names(row[config.field]) ?? `No ${config.placeholder.toLowerCase()} chosen`,
-        value: row.date ? `${formatExamDate(row.date)} · ${row.start_time} – ${row.end_time}` : "No date chosen",
+        value: row.date ? `${formatExamDate(row.date)} · ${row.start_time} – ${row.end_time}` : tr("No date chosen"),
       }));
     },
   });
@@ -185,14 +186,14 @@ function makeRequestEditor(config) {
 export const CourseRequestedSlotEditor = makeRequestEditor({
   key: "course_requested_slot",
   field: "course_id",
-  placeholder: "Course",
-  title: "Requested exam times",
-  listLabel: "Courses at a fixed time",
-  description: "Put a course's exam at a date and time you choose.",
-  emptyText: "Every course's exam is placed by the scheduler.",
+  get placeholder() { return tr("Course"); },
+  get title() { return tr("Requested exam times"); },
+  get listLabel() { return tr("Courses at a fixed time"); },
+  get description() { return tr("Put a course's exam at a date and time you choose."); },
+  get emptyText() { return tr("Every course's exam is placed by the scheduler."); },
   points: [
-    { title: "Placed first", text: "Requested times are placed before the other exams." },
-    { title: "Checked", text: "A request that clashes or has no free hall or invigilator is reported with solutions." },
+    { get title() { return tr("Placed first"); }, get text() { return tr("Requested times are placed before the other exams."); } },
+    { get title() { return tr("Checked"); }, get text() { return tr("A request that clashes or has no free hall or invigilator is reported with solutions."); } },
   ],
 });
 
@@ -200,42 +201,42 @@ export const RequestedAssignmentEditor = makeRequestEditor({
   key: "requested_assignment",
   field: "course_id",
   assignment: true,
-  placeholder: "Course",
-  title: "Requested assignments",
-  listLabel: "Courses with a fixed time, halls and invigilators",
-  description: "Choose the time, and optionally the halls and invigilators, of a course's exam.",
-  emptyText: "No exam has a fixed assignment.",
+  get placeholder() { return tr("Course"); },
+  get title() { return tr("Requested assignments"); },
+  get listLabel() { return tr("Courses with a fixed time, halls and invigilators"); },
+  get description() { return tr("Choose the time, and optionally the halls and invigilators, of a course's exam."); },
+  get emptyText() { return tr("No exam has a fixed assignment."); },
   points: [
-    { title: "Exact assignment", text: "The exam uses the halls and invigilators you name; missing seats or invigilators are added." },
-    { title: "No own-course invigilation", text: "Teachers of the course can't be picked as its invigilators." },
+    { get title() { return tr("Exact assignment"); }, get text() { return tr("The exam uses the halls and invigilators you name; missing seats or invigilators are added."); } },
+    { get title() { return tr("No own-course invigilation"); }, get text() { return tr("Teachers of the course can't be picked as its invigilators."); } },
   ],
 });
 
 export const HallRequestedSlotEditor = makeRequestEditor({
   key: "hall_requested_slot",
   field: "hall_id",
-  placeholder: "Hall",
-  title: "Hall requests",
-  listLabel: "Halls to use at a time",
-  description: "Ask for a hall to be used by the exam taking place at a time.",
-  emptyText: "Halls are chosen by the scheduler.",
+  get placeholder() { return tr("Hall"); },
+  get title() { return tr("Hall requests"); },
+  get listLabel() { return tr("Halls to use at a time"); },
+  get description() { return tr("Ask for a hall to be used by the exam taking place at a time."); },
+  get emptyText() { return tr("Halls are chosen by the scheduler."); },
   points: [
-    { title: "A preference", text: "The exam at that time uses the hall first, when it is free." },
-    { title: "Needs an exam then", text: "If no exam takes place at that time, the request is reported." },
+    { get title() { return tr("A preference"); }, get text() { return tr("The exam at that time uses the hall first, when it is free."); } },
+    { get title() { return tr("Needs an exam then"); }, get text() { return tr("If no exam takes place at that time, the request is reported."); } },
   ],
 });
 
 export const InvigilatorRequestedSlotEditor = makeRequestEditor({
   key: "invigilator_requested_slot",
   field: "invigilator_id",
-  placeholder: "Invigilator",
-  title: "Invigilator requests",
-  listLabel: "Invigilators to use at a time",
-  description: "Ask for someone to invigilate the exam taking place at a time.",
-  emptyText: "Invigilators are chosen by the scheduler.",
+  get placeholder() { return tr("Invigilator"); },
+  get title() { return tr("Invigilator requests"); },
+  get listLabel() { return tr("Invigilators to use at a time"); },
+  get description() { return tr("Ask for someone to invigilate the exam taking place at a time."); },
+  get emptyText() { return tr("Invigilators are chosen by the scheduler."); },
   points: [
-    { title: "A preference", text: "They are picked first for the exam at that time." },
-    { title: "Never their own course", text: "A teacher is never given the exam of a course they teach." },
+    { get title() { return tr("A preference"); }, get text() { return tr("They are picked first for the exam at that time."); } },
+    { get title() { return tr("Never their own course"); }, get text() { return tr("A teacher is never given the exam of a course they teach."); } },
   ],
 });
 

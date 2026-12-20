@@ -15,6 +15,7 @@ import DrawerTrigger from "../drawer/DrawerTrigger";
 import CustomModal from "../Modals/Modal";
 import Button from "../Buttons/Button";
 import { DRAWER_SIZE } from "@/constants/ui";
+import T, { tr } from "../../i18n/T";
 /**
  * Pinned under a generated timetable: what state the version is in, whether
  * it is the active timetable for the semester, and how to activate it.
@@ -37,20 +38,20 @@ function TimetableStatusBar({ slotCount }) {
   const warnings = solutions?.data?.summary?.warning_count;
 
   const activation = (() => {
-    if (isActiveLoading) return { variant: BADGE_VARIANT.NEUTRAL, icon: "lucide:circle-dot", text: "Checking activation…" };
-    if (isActive) return { variant: BADGE_VARIANT.SUCCESS, icon: "lucide:calendar-check", text: "Active timetable" };
-    if (semesterEnded) return { variant: BADGE_VARIANT.NEUTRAL, icon: "lucide:calendar-x", text: "Semester has ended" };
-    if (activeVersion) return { variant: BADGE_VARIANT.NEUTRAL, icon: "lucide:circle-dot", text: `Not active · ${activeVersion.label} is active` };
-    return { variant: BADGE_VARIANT.WARNING, icon: "lucide:circle-dot", text: "Not active · no timetable is active yet" };
+    if (isActiveLoading) return { variant: BADGE_VARIANT.NEUTRAL, icon: "lucide:circle-dot", text: tr("Checking activation…") };
+    if (isActive) return { variant: BADGE_VARIANT.SUCCESS, icon: "lucide:calendar-check", text: tr("Active timetable") };
+    if (semesterEnded) return { variant: BADGE_VARIANT.NEUTRAL, icon: "lucide:calendar-x", text: tr("Semester has ended") };
+    if (activeVersion) return { variant: BADGE_VARIANT.NEUTRAL, icon: "lucide:circle-dot", text: tr("Not active · {{label}} is active", { label: activeVersion.label }) };
+    return { variant: BADGE_VARIANT.WARNING, icon: "lucide:circle-dot", text: tr("Not active · no timetable is active yet") };
   })();
 
   const hint = isActive
-    ? `${version?.label} is the timetable students and teachers see.`
+    ? tr("{{label}} is the timetable students and teachers see.", { label: version?.label })
     : semesterEnded
-      ? "Timetables for an ended semester can no longer be activated."
+      ? tr("Timetables for an ended semester can no longer be activated.")
       : activeVersion
-        ? `Activate ${version?.label} to replace ${activeVersion.label} as the published timetable.`
-        : `Activate ${version?.label} to publish it to students and teachers.`;
+        ? tr("Activate {{label}} to replace {{active}} as the published timetable.", { label: version?.label, active: activeVersion.label })
+        : tr("Activate {{label}} to publish it to students and teachers.", { label: version?.label });
 
   return (
     <div className="d-flex flex-row align-items-center justify-content-between gap-3 border rounded-3 bg-white px-3 py-2 font-size-sm w-100 flex-shrink-0">
@@ -59,10 +60,10 @@ function TimetableStatusBar({ slotCount }) {
           <span className="fw-semibold">{version?.label}</span>
           {isPartial ? (
             <Badge variant={BADGE_VARIANT.WARNING} icon="lucide:circle-alert">
-              {warnings != null ? `${warnings} ${warnings === 1 ? "request" : "requests"} not honoured` : "Some requests not honoured"}
+              {warnings != null ? `${warnings} ${warnings === 1 ? "request" : "requests"} not honoured` : tr("Some requests not honoured")}
             </Badge>
           ) : (
-            <Badge variant={BADGE_VARIANT.SUCCESS} icon="lucide:circle-check-big">All rules respected</Badge>
+            <Badge variant={BADGE_VARIANT.SUCCESS} icon="lucide:circle-check-big"><T>All rules respected</T></Badge>
           )}
           <AnimatePresence mode="wait" initial={false}>
             <motion.span
@@ -86,9 +87,9 @@ function TimetableStatusBar({ slotCount }) {
 
       <div className="d-flex align-items-center gap-2 flex-shrink-0">
         {isPartial && (
-          <DrawerTrigger title="Timetable review" size={DRAWER_SIZE.LG} drawerChildren={SemesterTimetableError}>
+          <DrawerTrigger title={tr("Timetable review")} size={DRAWER_SIZE.LG} drawerChildren={SemesterTimetableError}>
             <Button variant="secondary" size="sm" className="text-nowrap">
-              Review requests
+              <T>Review requests</T>
             </Button>
           </DrawerTrigger>
         )}
@@ -100,7 +101,7 @@ function TimetableStatusBar({ slotCount }) {
             onClick={() => setShowActivate(true)}
           >
             <CalendarCheck size={14} />
-            {activeVersion ? "Activate & replace" : "Activate version"}
+            {activeVersion ? tr("Activate & replace") : tr("Activate version")}
           </Button>
         )}
       </div>

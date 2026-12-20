@@ -27,6 +27,7 @@ import {
   textareaSchema,
 } from "../../utils/validation";
 import T, { tr } from "../../i18n/T";
+import { translateServer } from "../../i18n/serverText";
 function UpdateJointCourse({ handleClose, drawerData }) {
   const { id: courseId } = drawerData;
   const {
@@ -151,14 +152,14 @@ function UpdateJointCourse({ handleClose, drawerData }) {
         ) : courseDetailError || specialtyError || semesterError ? (
           <NotFoundError
             title={
-              specialtyError?.response?.data?.errors?.title ||
-              semesterError?.response?.data?.errors?.title ||
-              courseDetailError?.response?.data?.errors?.title
+              translateServer(specialtyError?.response?.data?.errors?.title) ||
+              translateServer(semesterError?.response?.data?.errors?.title) ||
+              translateServer(courseDetailError?.response?.data?.errors?.title)
             }
             description={
-              specialtyError?.response?.data?.errors?.description ||
-              semesterError?.response?.data?.errors?.description ||
-              courseDetailError?.response?.data?.errors?.description
+              translateServer(specialtyError?.response?.data?.errors?.description) ||
+              translateServer(semesterError?.response?.data?.errors?.description) ||
+              translateServer(courseDetailError?.response?.data?.errors?.description)
             }
           ></NotFoundError>
         ) : (

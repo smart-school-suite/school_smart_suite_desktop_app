@@ -12,6 +12,7 @@ import { Row, formatDate } from "../../DrawerContent/Finance/FeeTransactionDetai
 import { Notice } from "../AdditionalFees/DeleteFeeParts";
 import { ActivationHistory, DAY, PersonCard } from "./ActivationParts";
 import T, { tr } from "../../i18n/T";
+import { translateServer } from "../../i18n/serverText";
 
 /*
  * Activates a teacher account. Unlike students, teachers are not tied to an
@@ -69,7 +70,7 @@ function ActivateTeacherAccount({ rowData, handleClose }) {
           </div>
         ) : error ? (
           <Notice>
-            {error?.response?.data?.errors?.description ||
+            {translateServer(error?.response?.data?.errors?.description) ||
               "Could not check this teacher's subscription. Close and try again."}
           </Notice>
         ) : (

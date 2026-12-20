@@ -21,6 +21,7 @@ import { useFormError } from "../../../hooks/form/useFormError";
 import { EventWizardHeader } from "../../../ModalContent/Events/CreateEvent";
 import Button from "../../../components/Buttons/Button";
 import T, { tr } from "../../../i18n/T";
+import { translateServer } from "../../../i18n/serverText";
 const selectEventTargeting = (state) =>
   state.schoolEvent.createEvent.audience.targeting;
 
@@ -231,8 +232,8 @@ function EventAudience({
               ))
             ) : summaryError ? (
               <NotFoundError
-                title={summaryError?.response?.data?.errors?.title}
-                description={summaryError?.response?.data?.errors?.description}
+                title={translateServer(summaryError?.response?.data?.errors?.title)}
+                description={translateServer(summaryError?.response?.data?.errors?.description)}
               ></NotFoundError>
             ) : (
               audiences.map((a) => (

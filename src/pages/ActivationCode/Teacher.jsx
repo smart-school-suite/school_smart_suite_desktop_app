@@ -8,6 +8,7 @@ import { useTableFilters } from "../../components/TableFilters/useTableFilters";
 import Table from "../../components/Tables/Tables";
 import { useGetTeacherActivationCodeStatus } from "../../hooks/activationCode/useGetTeacherActivationCodeStatus";
 import { teacherActivationCodeColDefs } from "../../utils/table/colDefs/activationCode/teacherActivationCodeColDefs";
+import { translateServer } from "../../i18n/serverText";
 function Teacher() {
   const {
     data: teacherActivationStatus,
@@ -33,8 +34,8 @@ function Teacher() {
             <RectangleSkeleton width="100%" height="100%" />
           ) : error ? (
             <NotFoundError
-              title={error?.response?.data?.errors?.title}
-              description={error?.response?.data?.errors?.description}
+              title={translateServer(error?.response?.data?.errors?.title)}
+              description={translateServer(error?.response?.data?.errors?.description)}
             ></NotFoundError>
           ) : (
             <>

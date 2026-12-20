@@ -29,6 +29,7 @@ import { useGetSchoolSemesters } from "../../hooks/schoolSemester/useGetSchoolSe
 import { SemesterIcon } from "../../icons/Icons";
 import { semesterColDefs } from "../../utils/table/colDefs/semester/semesterColDefs";
 import T, { tr } from "../../i18n/T";
+import { translateServer } from "../../i18n/serverText";
 function Semester() {
   const tableWrapperRef = useRef(null);
   const { data: schoolSemesters, isLoading, error } = useGetSchoolSemesters();
@@ -116,11 +117,11 @@ function Semester() {
                 className="mb-3"
               />
               <h5 className="fw-semibold font-size-md mb-1">
-                {error?.response?.data?.errors?.title ??
+                {translateServer(error?.response?.data?.errors?.title) ??
                   "Unable to Load Semesters"}
               </h5>
               <p className="text-muted font-size-sm mb-3 max-w-400">
-                {error?.response?.data?.errors?.description ??
+                {translateServer(error?.response?.data?.errors?.description) ??
                   "Something went wrong while fetching the semester data. Please try again or create a new semester."}
               </p>
               <div className="d-flex align-items-center gap-2">

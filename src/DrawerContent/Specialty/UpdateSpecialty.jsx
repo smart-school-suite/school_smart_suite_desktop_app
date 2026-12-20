@@ -26,6 +26,7 @@ import {
 import { RichTextEditor } from "../../components/FormComponents/RichTextEditor/RichTextEditor";
 import Button from "../../components/Buttons/Button";
 import T from "../../i18n/T";
+import { translateServer } from "../../i18n/serverText";
 function UpdateSpecialty({ handleClose, drawerData }) {
   const { id: specialtyId } = drawerData;
   const {
@@ -135,14 +136,14 @@ function UpdateSpecialty({ handleClose, drawerData }) {
         ) : specialtyError || levelError || departmentError ? (
           <NotFoundError
             title={
-              specialtyError?.response?.data?.errors?.title ||
-              levelError?.response?.data?.errors?.title ||
-              departmentError?.response?.data?.errors?.title
+              translateServer(specialtyError?.response?.data?.errors?.title) ||
+              translateServer(levelError?.response?.data?.errors?.title) ||
+              translateServer(departmentError?.response?.data?.errors?.title)
             }
             description={
-              specialtyError?.response?.data?.errors?.description ||
-              levelError?.response?.data?.errors?.description ||
-              departmentError?.response?.data?.errors?.description
+              translateServer(specialtyError?.response?.data?.errors?.description) ||
+              translateServer(levelError?.response?.data?.errors?.description) ||
+              translateServer(departmentError?.response?.data?.errors?.description)
             }
           ></NotFoundError>
         ) : (

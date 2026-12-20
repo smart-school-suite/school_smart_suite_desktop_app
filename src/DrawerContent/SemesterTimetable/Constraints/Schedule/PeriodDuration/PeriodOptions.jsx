@@ -5,6 +5,7 @@ import {
 } from "../../../../../components/SemesterTimetable/ConstraintWizard/WizardPrimitives";
 import { useGetSemesterTimetablePeriods } from "../../../../../hooks/semesterTimetable/useSemesterTimetablePeriodDuration";
 import { tr } from "../../../../../i18n/T";
+import { translateServer } from "../../../../../i18n/serverText";
 
 /**
  * Period lengths offered by the API, rendered as radio tiles.
@@ -32,10 +33,10 @@ function PeriodOptions({ value, onSelect, compact = false }) {
       <EmptyState
         icon="lucide:circle-alert"
         title={
-          error?.response?.data?.errors?.title ?? "Could not load period lengths"
+          translateServer(error?.response?.data?.errors?.title) ?? tr("Could not load period lengths")
         }
         text={
-          error?.response?.data?.errors?.description ??
+          translateServer(error?.response?.data?.errors?.description) ??
           "Check your connection and reopen this drawer."
         }
       />

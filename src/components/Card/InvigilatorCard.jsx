@@ -1,10 +1,11 @@
 import { Mail, Phone } from "lucide-react";
 import "../../styles/invigilator.css";
 import TeacherAvatar from "./TeacherAvatar";
+import { tr } from "../../i18n/T";
 
 const ROLE_LABEL = {
-  teacher: "Teacher",
-  school_admin: "School admin",
+  get teacher() { return tr("Teacher"); },
+  get school_admin() { return tr("School admin"); },
 };
 
 function ContactRow({ icon: IconComponent, value, href, empty }) {
@@ -37,7 +38,7 @@ export default function InvigilatorCard({ invigilator, children }) {
         <TeacherAvatar teacher={invigilator} />
         <div className="d-flex flex-column flex-grow-1" style={{ minWidth: 0 }}>
           <span className="fw-semibold text-truncate" title={invigilator?.name}>
-            {invigilator?.name ?? "Unnamed invigilator"}
+            {invigilator?.name ?? tr("Unnamed invigilator")}
           </span>
           {invigilator?.username && (
             <span className="text-iron-500 font-size-xs text-truncate">
@@ -65,13 +66,13 @@ export default function InvigilatorCard({ invigilator, children }) {
           icon={Mail}
           value={invigilator?.email}
           href={`mailto:${invigilator?.email}`}
-          empty="No email recorded"
+          empty={tr("No email recorded")}
         />
         <ContactRow
           icon={Phone}
           value={invigilator?.phone}
           href={`tel:${invigilator?.phone}`}
-          empty="No phone recorded"
+          empty={tr("No phone recorded")}
         />
       </div>
 

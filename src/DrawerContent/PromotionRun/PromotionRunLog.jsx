@@ -13,6 +13,7 @@ import { isEmptyListError } from "../../utils/teacher/teacherFilters";
 
 import Button from "../../components/Buttons/Button";
 import T, { tr } from "../../i18n/T";
+import { translateServer } from "../../i18n/serverText";
 const COUNTS = [
   { key: "total", label: "Students" },
   { key: "promoted", label: "Promoted" },
@@ -234,16 +235,16 @@ function PromotionRunLog({ drawerData, handleClose }) {
                 mascot="empty"
                 height="16rem"
                 mascotHeight="6rem"
-                title={error?.response?.data?.errors?.title ?? "No log yet"}
-                description={error?.response?.data?.errors?.description ?? "This run has not run yet."}
+                title={translateServer(error?.response?.data?.errors?.title) ?? tr("No log yet")}
+                description={translateServer(error?.response?.data?.errors?.description) ?? tr("This run has not run yet.")}
               />
             ) : (
               <EmptyState
                 mascot="error"
                 height="16rem"
                 mascotHeight="6rem"
-                title={error?.response?.data?.errors?.title ?? "The log could not be loaded"}
-                description={error?.response?.data?.errors?.description ?? "Check your connection and try again."}
+                title={translateServer(error?.response?.data?.errors?.title) ?? tr("The log could not be loaded")}
+                description={translateServer(error?.response?.data?.errors?.description) ?? tr("Check your connection and try again.")}
               />
             )
           ) : (

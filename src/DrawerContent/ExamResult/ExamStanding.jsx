@@ -7,6 +7,7 @@ import RectangleSkeleton from "../../components/SkeletonPageLoader/RectangularSk
 import { useGetExamStanding } from "../../hooks/examResult/useGetExamStanding";
 import Button from "../../components/Buttons/Button";
 import T from "../../i18n/T";
+import { translateServer } from "../../i18n/serverText";
 const GRID_COLUMNS = "2.5fr 1fr 1fr 1fr 1fr";
 
 function ExamStanding({ drawerData, handleClose }) {
@@ -111,8 +112,8 @@ function ExamStanding({ drawerData, handleClose }) {
             </div>
           ) : error ? (
             <NotFoundError
-              title={error?.response?.data?.errors?.title}
-              description={error?.response?.data?.errors?.description}
+              title={translateServer(error?.response?.data?.errors?.title)}
+              description={translateServer(error?.response?.data?.errors?.description)}
             />
           ) : filteredStandings.length > 0 ? (
             /* Standings List */

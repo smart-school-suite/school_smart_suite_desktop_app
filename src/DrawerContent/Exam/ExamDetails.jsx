@@ -15,6 +15,7 @@ import { format, parseISO } from "date-fns";
 import { getDayWindow, getTimeRemaining } from "../../utils/time/date";
 import Button from "../../components/Buttons/Button";
 import T from "../../i18n/T";
+import { translateServer } from "../../i18n/serverText";
 function ExamDetails({ drawerData, handleClose }) {
   const { id: examId } = drawerData;
   const { data: examDetails, isLoading, error } = useGetExamDetails(examId);
@@ -37,8 +38,8 @@ function ExamDetails({ drawerData, handleClose }) {
           </div>
         ) : error ? (
           <NotFoundError
-            title={error?.response?.data?.errors?.title}
-            description={error?.response?.data?.errors?.description}
+            title={translateServer(error?.response?.data?.errors?.title)}
+            description={translateServer(error?.response?.data?.errors?.description)}
           ></NotFoundError>
         ) : (
           <>

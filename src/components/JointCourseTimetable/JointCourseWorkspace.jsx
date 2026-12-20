@@ -9,6 +9,7 @@ import TermDropdown from "./TermDropdown";
 import Button from "../Buttons/Button";
 import "../../styles/jointCourseSlots.css";
 import { DRAWER_SIZE } from "@/constants/ui";
+import T, { tr } from "../../i18n/T";
 
 function JointCourseWorkspace() {
   const dispatch = useDispatch();
@@ -31,15 +32,15 @@ function JointCourseWorkspace() {
         <Placeholder
           text={
             term
-              ? "Select a joint course from the list to see and set its weekly slots."
-              : "Choose an academic year and semester to see its joint courses."
+              ? tr("Select a joint course from the list to see and set its weekly slots.")
+              : tr("Choose an academic year and semester to see its joint courses.")
           }
         />
       ) : (course.slots ?? []).length > 0 ? (
         <SavedSlots course={course} />
       ) : (
-        <Placeholder text="This joint course has no slots yet. Generate them to find free times for its lecturer and halls.">
-          <GenerateButton course={course} label="Generate" />
+        <Placeholder text={tr("This joint course has no slots yet. Generate them to find free times for its lecturer and halls.")}>
+          <GenerateButton course={course} label={tr("Generate")} />
         </Placeholder>
       )}
     </div>
@@ -87,12 +88,12 @@ function SavedSlots({ course }) {
     <section className="w-100 d-flex flex-column gap-3 pt-2 flex-grow-1" style={{ minHeight: 0 }}>
       <div className="d-flex flex-row align-items-center justify-content-between gap-2">
         <div className="d-flex flex-column">
-          <span className="fw-semibold">Weekly slots</span>
+          <span className="fw-semibold"><T>Weekly slots</T></span>
           <span className="text-iron-500 font-size-xs">
             {course.slots.length} slot{course.slots.length === 1 ? "" : "s"} · {formatDuration(weeklyMinutes)} a week
           </span>
         </div>
-        <GenerateButton course={course} label="Generate again" outline />
+        <GenerateButton course={course} label={tr("Generate again")} outline />
       </div>
       <div className="timetable-grid-container d-flex flex-column gap-4 flex-grow-1" style={{ minHeight: 0, maxHeight: "none" }}>
         {days.map((day) => {
@@ -129,7 +130,7 @@ function SlotCard({ course, slot, number }) {
             className={`rounded-pill px-2 py-1 font-size-xs fw-medium flex-shrink-0 ${
               first ? "bg-primary-50 text-primary-500" : "bg-iron-100 text-iron-500"
             }`}
-            title={first ? "First slot of the day" : undefined}
+            title={first ? tr("First slot of the day") : undefined}
           >
             Slot {number}
           </span>

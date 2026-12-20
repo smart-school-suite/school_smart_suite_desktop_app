@@ -21,9 +21,9 @@ function FreePeriodCard({ slot }) {
       <div className="d-flex flex-column gap-1">
         <div className="d-flex flex-row align-items-center gap-2">
           <Coffee size={15} aria-hidden="true" />
-          <span className="fw-semibold">Free period</span>
+          <span className="fw-semibold"><T>Free period</T></span>
         </div>
-        <span className="text-iron-500">No class</span>
+        <span className="text-iron-500"><T>No class</T></span>
       </div>
       {/* Keeps the card as tall as a lesson card, which has a teacher row here. */}
       <div aria-hidden="true" style={{ height: "1.75rem" }} />

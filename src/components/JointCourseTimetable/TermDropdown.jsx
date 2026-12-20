@@ -14,17 +14,18 @@ import { AnimatePresence, motion } from "framer-motion";
 import { CalendarDays, ChevronDown } from "lucide-react";
 import { Fragment, useEffect, useMemo, useState } from "react";
 import { useGetJointCourseTerms } from "../../hooks/jointCourseTimetable/useGetJointCourseTerms";
+import T, { tr } from "../../i18n/T";
 
 const semesterTermMeta = (term) =>
   term.joint_course_count === 0
-    ? "No joint courses"
-    : `${term.configured_count} of ${term.joint_course_count} joint courses set`;
+    ? tr("No joint courses")
+    : tr("{{configured}} of {{total}} joint courses set", { configured: term.configured_count, total: term.joint_course_count });
 
 const SEMESTER_TEXT = {
-  title: "Select academic year and semester",
-  hint: "Choose which term's joint courses to schedule",
-  search: "Search academic year or semester",
-  empty: "No academic years found",
+  get title() { return tr("Select academic year and semester"); },
+  get hint() { return tr("Choose which term's joint courses to schedule"); },
+  get search() { return tr("Search academic year or semester"); },
+  get empty() { return tr("No academic years found"); },
 };
 
 // The exam joint course page reuses this dropdown with its own terms query
@@ -110,7 +111,7 @@ function TermDropdown({ value, onChange, termsQuery, text = SEMESTER_TEXT, meta 
         </span>
         <span className="d-flex flex-column flex-grow-1" style={{ minWidth: 0 }}>
           {isLoading && !value ? (
-            <span className="text-iron-500">Loading academic years…</span>
+            <span className="text-iron-500"><T>Loading academic years…</T></span>
           ) : value ? (
             <>
               <span className="fw-medium text-truncate text-capitalize">{value.label}</span>
@@ -163,9 +164,9 @@ function TermDropdown({ value, onChange, termsQuery, text = SEMESTER_TEXT, meta 
               />
               <div className="d-flex flex-column gap-1" style={{ maxHeight: "280px", overflowY: "auto" }}>
                 {isLoading ? (
-                  <span className="font-size-sm">Loading...</span>
+                  <span className="font-size-sm"><T>Loading...</T></span>
                 ) : error ? (
-                  <span className="font-size-sm text-danger">Error loading academic years</span>
+                  <span className="font-size-sm text-danger"><T>Error loading academic years</T></span>
                 ) : filtered.length === 0 ? (
                   <span className="font-size-sm">{query ? `Nothing matches "${query}"` : text.empty ?? SEMESTER_TEXT.empty}</span>
                 ) : (
