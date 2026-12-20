@@ -22,6 +22,7 @@ import { examTimetableConstraintMap } from "./constraints/constraintMap";
 import { useKindState, useTimetableKind } from "./TimetableKindContext";
 import Button from "../components/Buttons/Button";
 import { DRAWER_SIZE } from "@/constants/ui";
+import { tr } from "../i18n/T";
 // `progress` is the latest realtime event for the selected version (or null).
 // What is shown is decided by the version's scheduler_status alone.
 function GridWrapper({ progress = null }) {
@@ -51,7 +52,7 @@ function GridWrapper({ progress = null }) {
         return (
           <StatusMessage
             image="./sss-maskot/error.png"
-            title={`${kind.Noun} Timetable Generation Could Not Start`}
+            title={tr("{{Noun}} Timetable Generation Could Not Start", { Noun: kind.Noun })}
             description={kind.copy.setupFirst}
           >
             <ProblemActions />
@@ -61,8 +62,8 @@ function GridWrapper({ progress = null }) {
         return (
           <StatusMessage
             image="./sss-maskot/error.png"
-            title={`The ${kind.Noun} Timetable Is Not Complete`}
-            description={`Some ${kind.noun}s could not be placed. Each problem comes with suggested solutions, checked by generating again.`}
+            title={tr("The {{Noun}} Timetable Is Not Complete", { Noun: kind.Noun })}
+            description={tr("Some {{noun}}s could not be placed. Each problem comes with suggested solutions, checked by generating again.", { noun: kind.noun })}
           >
             <ProblemActions />
           </StatusMessage>
@@ -194,7 +195,7 @@ function GenerationProgress({ version, progress }) {
       <StatusMessage
         image="./sss-maskot/error.png"
         title="This Is Taking Longer Than Expected"
-        description={`We haven't received an update for this ${kind.noun} timetable in a while. The generation may have stopped.`}
+        description={tr("We haven't received an update for this {{noun}} timetable in a while. The generation may have stopped.", { noun: kind.noun })}
       >
         <div className="d-flex flex-row gap-2">
           <Button

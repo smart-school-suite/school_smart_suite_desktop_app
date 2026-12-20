@@ -3,6 +3,7 @@ import { save } from "@tauri-apps/plugin-dialog";
 import { writeFile } from "@tauri-apps/plugin-fs";
 import toast from "react-hot-toast";
 import { buildImportTemplateCsv } from "./importTemplate";
+import { tr } from "../../i18n/T";
 
 /**
  * Save raw bytes to disk. In the desktop app this opens the native "Save As"
@@ -86,10 +87,10 @@ const reportTemplateSave = async (saveAction) => {
   try {
     const result = await saveAction();
     if (result.success && result.path) {
-      toast.success(`Template saved to ${result.path}`);
+      toast.success(tr("Template saved to {{path}}", { path: result.path }));
     }
   } catch (error) {
     console.error("Template download failed:", error);
-    toast.error("Could not download the template. Please try again.");
+    toast.error(tr("Could not download the template. Please try again."));
   }
 };

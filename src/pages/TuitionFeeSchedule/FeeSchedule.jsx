@@ -22,6 +22,7 @@ import { useGetFeeSchedule } from "../../hooks/feeSchedule/useGetFeeSchedule";
 import DeleteFeeScheduleSlot from "../../ModalContent/FeeSchedule/DeleteFeeSchedule";
 import FeeScheduleSlots from "../../ModalContent/FeeSchedule/FeeScheduleSlots";
 import { tuitionFeeScheduleColDefs } from "../../utils/table/colDefs/tuitionfee/tuitionFeeScheduleColDefs";
+import { tr } from "../../i18n/T";
 function FeeSchedule() {
   const { data: feeSchedule, isLoading, error } = useGetFeeSchedule();
   const tableRef = useRef();
@@ -156,7 +157,7 @@ export function ActionComponent(props) {
       >
         {rowData?.config_status ? (
           <MenuItem
-            label="Edit Schedule"
+            label={tr("Edit Schedule")}
             icon={<FilePen size={16} strokeWidth={1.5} />}
             onClick={() =>
               handleShowDrawer(UpdateFeeSchedule, { title: "Edit Payment Schedule" })
@@ -164,7 +165,7 @@ export function ActionComponent(props) {
           />
         ) : (
           <MenuItem
-            label="Configure Schedule"
+            label={tr("Configure Schedule")}
             icon={<CalendarCog size={16} strokeWidth={1.5} />}
             onClick={() =>
               handleShowDrawer(CreateFeeSchedule, { title: "Configure Payment Schedule", size:"lg" })
@@ -173,13 +174,13 @@ export function ActionComponent(props) {
         )}
         <HorizontalLine />
         <MenuItem
-          label="View Schedule"
+          label={tr("View Schedule")}
           icon={<CalendarDays size={16} strokeWidth={1.5} />}
           onClick={() => handleShowModal(FeeScheduleSlots, { size: MODAL_SIZE.MD })}
         />
         <HorizontalLine />
         <MenuItem
-          label="Delete Schedule"
+          label={tr("Delete Schedule")}
           danger
           icon={<Trash2 size={16} strokeWidth={1.5} />}
           onClick={() => handleShowModal(DeleteFeeScheduleSlot, { size: MODAL_SIZE.MD })}

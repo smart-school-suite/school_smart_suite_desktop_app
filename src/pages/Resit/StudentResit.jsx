@@ -79,10 +79,10 @@ function StudentResit() {
               className="mb-3"
             />
             <h5 className="fw-semibold font-size-md mb-1">
-              No Resits Available
+              <T>No Resits Available</T>
             </h5>
             <p className="text-muted font-size-sm mb-3 max-w-400">
-              No resit records were found in the system.
+              <T>No resit records were found in the system.</T>
             </p>
           </div>
         ) : (
@@ -137,7 +137,7 @@ function StudentResit() {
                       anchorRef={tableWrapperRef}
                       rowCount={rowCount}
                       label={
-                        rowCount > 0 ? "Resit Selected" : "Resits Selected"
+                        rowCount > 0 ? tr("Resit Selected") : tr("Resits Selected")
                       }
                       resetAll={handleResetSelections}
                     />
@@ -238,7 +238,7 @@ export function ActionComponent(props) {
         >
           <div>
             <div className="px-2 d-flex flex-row align-items-center w-100 font-size-sm  justify-content-between">
-              <span>Details</span>
+              <span><T>Details</T></span>
               <ReceiptText size={16} strokeWidth={1.5} />
             </div>
           </div>
@@ -258,7 +258,7 @@ export function ActionComponent(props) {
         >
           <div>
             <div className="px-2 d-flex flex-row align-items-center w-100 font-size-sm  justify-content-between">
-              <span>Delete</span>
+              <span><T>Delete</T></span>
               <Trash2 size={16} strokeWidth={1.5} />
             </div>
           </div>

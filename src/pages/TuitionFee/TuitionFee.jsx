@@ -29,6 +29,7 @@ import { TableFilterLayout } from "../../components/TableFilters/TableFilterPane
 import { useTableFilters } from "../../components/TableFilters/useTableFilters";
 import Button from "../../components/Buttons/Button";
 import { MODAL_SIZE } from "@/constants/ui";
+import T, { tr } from "../../i18n/T";
 function TuitionFees() {
   const { data: tuitionFees, isLoading, error, refetch, isFetching } = useGetTuitionFees();
   const navigate = useNavigate();
@@ -77,15 +78,15 @@ function TuitionFees() {
           ) : memoizedRowData.length === 0 ? (
             <EmptyState
               mascot="sad"
-              title="No tuition fees yet"
-              description="Tuition is billed when a student is registered into a specialty that has an academic year, and again when students are promoted. Add students, or create the academic year of their specialty."
+              title={tr("No tuition fees yet")}
+              description={tr("Tuition is billed when a student is registered into a specialty that has an academic year, and again when students are promoted. Add students, or create the academic year of their specialty.")}
               height="100%"
               mascotHeight="6rem"
               actions={
                 <div className="d-flex flex-row gap-2 justify-content-center">
-                  <Button icon={Users} onClick={() => navigate("/students")}>Go to students</Button>
+                  <Button icon={Users} onClick={() => navigate("/students")}><T>Go to students</T></Button>
                   <Button variant="secondary" icon={CalendarRange} onClick={() => navigate("/academic-year")}>
-                    Go to academic years
+                    <T>Go to academic years</T>
                   </Button>
                 </div>
               }
@@ -202,7 +203,7 @@ export function ActionComponent(props) {
         >
           <div>
             <div className="px-2 d-flex flex-row align-items-center w-100 font-size-sm  justify-content-between">
-              <span>Pay Tuition Fee</span>
+              <span><T>Pay Tuition Fee</T></span>
               <Banknote size={16} strokeWidth={1.5} />
             </div>
           </div>
@@ -220,7 +221,7 @@ export function ActionComponent(props) {
         >
           <div>
             <div className="px-2 d-flex flex-row align-items-center w-100 font-size-sm  justify-content-between">
-              <span>Tuition Fee Details</span>
+              <span><T>Tuition Fee Details</T></span>
               <ReceiptText size={16} strokeWidth={1.5} />
             </div>
           </div>
@@ -234,7 +235,7 @@ export function ActionComponent(props) {
         >
           <div>
             <div className="px-2 d-flex flex-row align-items-center w-100 font-size-sm  justify-content-between">
-              <span>Delete Tuition Fee</span>
+              <span><T>Delete Tuition Fee</T></span>
               <Trash2 size={16} strokeWidth={1.5} />
             </div>
           </div>

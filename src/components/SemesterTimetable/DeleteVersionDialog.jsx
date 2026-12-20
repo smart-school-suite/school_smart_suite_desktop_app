@@ -4,6 +4,7 @@ import ConfirmDialog from "../Modals/ConfirmDialog";
 import { Outcomes, plural } from "../../ModalContent/Student/StudentActionDialog";
 import { useDeleteSemesterTimetableVersion } from "../../hooks/semesterTimetable/useDeleteSemesterTimetableVersion";
 import { hasGeneratedTimetable, isGenerating, SCHEDULER_STATUS } from "../../utils/semesterTimetable/schedulerStatus";
+import { tr } from "../../i18n/T";
 
 /** Why a version can't be deleted, or null when it can. */
 export const versionDeleteBlocker = (version) => {
@@ -42,7 +43,7 @@ export default function DeleteVersionDialog({ version, configuredCount = 0, hand
     <ConfirmDialog
       icon={Trash2}
       tone="danger"
-      title={`Delete ${version?.label}`}
+      title={tr("Delete {{label}}", { label: version?.label })}
       description={blocker ? "This version can't be deleted right now." : "This can't be undone."}
       confirmLabel="Delete version"
       onConfirm={() => deleteVersion(version, { onSuccess: () => handleClose?.() })}

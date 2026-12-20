@@ -11,6 +11,7 @@ import { useGetSubscriptionPlans } from "../../hooks/subscription/useGetSubscrip
 import PlanLimitsDrawer from "../../DrawerContent/Subscription/PlanLimitsDrawer";
 import { SALES_CONTACT_URL, SIGNUP_PROMISES, toSignupPlans } from "../../utils/subscription/planDisplay";
 import { DRAWER_SIZE } from "@/constants/ui";
+import { tr } from "../../i18n/T";
 
 const PROMISE_ICONS = { lock: Lock, zap: Zap, headset: Headset };
 
@@ -73,7 +74,7 @@ function SubcriptionPlan() {
                     plan.features.length > 0 && (
                       <DrawerTrigger
                         className=""
-                        title={`${plan.name} limits`}
+                        title={tr("{{name}} limits", { name: plan.name })}
                         placement="right"
                         size={DRAWER_SIZE.MD}
                         drawerChildren={PlanLimitsDrawer}

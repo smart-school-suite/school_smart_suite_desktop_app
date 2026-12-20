@@ -159,7 +159,7 @@ function PickSlotsStep({ nextStep, previousStep, drawerData }) {
               {day.message && <span className="font-size-xs text-iron-500">{day.message}</span>}
 
               {day.times.length === 0 ? (
-                <EmptyState icon="lucide:calendar-x-2" title={`No free time on ${day.day_label}`} text={day.message} />
+                <EmptyState icon="lucide:calendar-x-2" title={tr("No free time on {{day_label}}", { day_label: day.day_label })} text={day.message} />
               ) : (
                 day.times.map((time) => {
                   const key = timeKey(day.day, time.start_time);

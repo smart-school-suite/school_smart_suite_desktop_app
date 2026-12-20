@@ -32,7 +32,7 @@ export function HoursReviewStep({ config, handleClose, previousStep, goToStep })
     setEnabled(true);
     handleClose();
     toast.custom(
-      <ToastSuccess title={tr("Configuration Successful")} description={`Teacher ${config.name} will be applied the next time you generate.`} />,
+      <ToastSuccess title={tr("Configuration Successful")} description={tr("Teacher {{name}} will be applied the next time you generate.", { name: config.name })} />,
     );
   };
 
@@ -43,7 +43,7 @@ export function HoursReviewStep({ config, handleClose, previousStep, goToStep })
 
   return (
     <WizardStep
-      title={`Review ${config.name}`}
+      title={tr("Review {{name}}", { name: config.name })}
       description={`Every teacher with their maximum and the hours they teach elsewhere${isDaily ? " on their busiest day" : ""}.`}
       footer={
         <WizardFooter

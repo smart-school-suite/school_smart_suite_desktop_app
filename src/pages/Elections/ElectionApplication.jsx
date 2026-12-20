@@ -41,6 +41,7 @@ import { useTableFilters } from "../../components/TableFilters/useTableFilters";
 import Button from "../../components/Buttons/Button";
 import BulkActionsToast from "../../components/Toast/BulkActionsToast";
 import { MODAL_SIZE } from "@/constants/ui";
+import T, { tr } from "../../i18n/T";
 function ElectionApplication() {
   const { data: applications, isLoading, error } = useGetElectionApplications();
   const dispatch = useDispatch();
@@ -101,10 +102,10 @@ function ElectionApplication() {
               mascot="sad"
               height="100%"
               mascotHeight="7rem"
-              title="No applications yet"
-              description="Applications appear here once an election opens for applications and eligible participants apply for a position."
+              title={tr("No applications yet")}
+              description={tr("Applications appear here once an election opens for applications and eligible participants apply for a position.")}
               actions={
-                <Button icon={Vote} onClick={() => navigate("/elections")}>Go to Elections</Button>
+                <Button icon={Vote} onClick={() => navigate("/elections")}><T>Go to Elections</T></Button>
               }
             />
           ) : (
@@ -250,7 +251,7 @@ export function ActionComponent(props) {
         >
           <div>
             <div className="px-2 d-flex flex-row align-items-center w-100 font-size-sm  justify-content-between">
-              <span>Application Details</span>
+              <span><T>Application Details</T></span>
               <ReceiptText size={16} strokeWidth={1.5} />
             </div>
           </div>
@@ -270,7 +271,7 @@ export function ActionComponent(props) {
         >
           <div>
             <div className="px-2 d-flex flex-row align-items-center w-100 font-size-sm  justify-content-between">
-              <span>Approve Application</span>
+              <span><T>Approve Application</T></span>
               <CircleCheck size={16} strokeWidth={1.5} />
             </div>
           </div>
@@ -290,7 +291,7 @@ export function ActionComponent(props) {
         >
           <div>
             <div className="px-2 d-flex flex-row align-items-center w-100 font-size-sm  justify-content-between">
-              <span>Reject Application</span>
+              <span><T>Reject Application</T></span>
               <CircleX size={16} strokeWidth={1.5} />
             </div>
           </div>
@@ -310,7 +311,7 @@ export function ActionComponent(props) {
         >
           <div>
             <div className="px-2 d-flex flex-row align-items-center w-100 font-size-sm  justify-content-between">
-              <span>Delete Application</span>
+              <span><T>Delete Application</T></span>
               <Trash2 size={16} strokeWidth={1.5} />
             </div>
           </div>

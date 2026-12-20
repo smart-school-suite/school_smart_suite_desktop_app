@@ -25,6 +25,7 @@ import TableToolbar from "../../components/TableFilters/TableToolbar";
 import { TableFilterLayout } from "../../components/TableFilters/TableFilterPanel";
 import { useTableFilters } from "../../components/TableFilters/useTableFilters";
 import { MODAL_SIZE } from "@/constants/ui";
+import T, { tr } from "../../i18n/T";
 function ResitFeeTransactions() {
   const dispatch = useDispatch();
   const tableRef = useRef(null);
@@ -94,7 +95,7 @@ function ResitFeeTransactions() {
                       key="bulk-actions-toast"
                       anchorRef={tableWrapperRef}
                       rowCount={rowCount}
-                      label={rowCount === 1 ? "Transaction Selected" : "Transactions Selected"}
+                      label={rowCount === 1 ? tr("Transaction Selected") : tr("Transactions Selected")}
                       resetAll={handleResetSelections}
                       dropDownItems={
                         <DropdownItems
@@ -204,7 +205,7 @@ export function ActionComponent(props) {
         >
           <div>
             <div className="px-2 d-flex flex-row align-items-center w-100 font-size-sm  justify-content-between">
-              <span>Transaction Details</span>
+              <span><T>Transaction Details</T></span>
               <ReceiptText size={16} strokeWidth={1.5} />
             </div>
           </div>
@@ -224,7 +225,7 @@ export function ActionComponent(props) {
         >
           <div>
             <div className="px-2 d-flex flex-row align-items-center w-100 font-size-sm  justify-content-between">
-              <span>Reverse Transaction</span>
+              <span><T>Reverse Transaction</T></span>
               <Undo2 size={16} strokeWidth={1.5} />
             </div>
           </div>
@@ -244,7 +245,7 @@ export function ActionComponent(props) {
         >
           <div>
             <div className="px-2 d-flex flex-row align-items-center w-100 font-size-sm  justify-content-between">
-              <span>Delete</span>
+              <span><T>Delete</T></span>
               <Trash2 size={16} strokeWidth={1.5} />
             </div>
           </div>
@@ -410,7 +411,7 @@ function DropdownItems({ selectedTransactions, resetAll, onModalStateChange }) {
         }
       >
         <div className="py-2 px-1 rounded-1 d-flex flex-row justify-content-between hover-text-primary-400 text-color">
-          <span className="font-size-sm">Reverse All</span>
+          <span className="font-size-sm"><T>Reverse All</T></span>
           <ReverseIcon />
         </div>
       </DropDownMenuItem>
@@ -426,7 +427,7 @@ function DropdownItems({ selectedTransactions, resetAll, onModalStateChange }) {
         }
       >
         <div className="py-2 px-1 rounded-1 d-flex flex-row justify-content-between hover-text-red-400 text-color">
-          <span className="font-size-sm">Delete All</span>
+          <span className="font-size-sm"><T>Delete All</T></span>
           <DeleteIcon />
         </div>
       </DropDownMenuItem>

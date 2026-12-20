@@ -155,7 +155,7 @@ export function SafePeriodsStep({ config, field, subjects, subjectsLoading, noun
             ) : subjects.length === 0 && !subjectsLoading ? (
               <EmptyState
                 icon="lucide:list-checks"
-                title={`No ${noun.many} selected`}
+                title={tr("No {{many}} selected", { many: noun.many })}
                 action={
                   <Button variant="secondary" onClick={() => goToStep?.(chooseStep)}>
                     {chooseLabel}
@@ -206,7 +206,7 @@ function SubjectPeriods({ row, onToggle }) {
       ) : (
         <>
           {query.error && <Note icon="lucide:circle-alert"><T>Availability couldn't be checked, so every period is shown.</T></Note>}
-          <ul className="cw-periods cw-periods--grid" aria-label={`Periods for ${subject.name}`}>
+          <ul className="cw-periods cw-periods--grid" aria-label={tr("Periods for {{name}}", { name: subject.name })}>
             {shown.map((period) => {
               const blocked = Boolean(period.takenBy) && !period.request;
               return (

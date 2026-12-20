@@ -32,6 +32,7 @@ import TableToolbar from "../../components/TableFilters/TableToolbar";
 import { TableFilterLayout } from "../../components/TableFilters/TableFilterPanel";
 import { useTableFilters } from "../../components/TableFilters/useTableFilters";
 import { MODAL_SIZE } from "@/constants/ui";
+import T, { tr } from "../../i18n/T";
 function SchoolExpensesCategory() {
   const dispatch = useDispatch();
   const tableRef = useRef(null);
@@ -81,8 +82,8 @@ function SchoolExpensesCategory() {
             />
           ) : memoizedRowData.length === 0 ? (
             <CreateFirstState
-              title="No expense categories yet"
-              description="Categories group your school's spending, such as Utilities or Maintenance. Create one, then file expenses under it."
+              title={tr("No expense categories yet")}
+              description={tr("Categories group your school's spending, such as Utilities or Maintenance. Create one, then file expenses under it.")}
               createLabel="Create category"
               drawerTitle="Create Expense Category"
               createDrawer={CreateExpenseCategory}
@@ -232,7 +233,7 @@ export function ActionComponent(props) {
         >
           <div>
             <div className="px-2 d-flex flex-row align-items-center w-100 font-size-sm  justify-content-between">
-              <span>Update</span>
+              <span><T>Update</T></span>
               <FilePen size={16} strokeWidth={1.5} />
             </div>
           </div>
@@ -252,7 +253,7 @@ export function ActionComponent(props) {
         >
           <div>
             <div className="px-2 d-flex flex-row align-items-center w-100 font-size-sm  justify-content-between">
-              <span>Details</span>
+              <span><T>Details</T></span>
               <ReceiptText size={16} strokeWidth={1.5} />
             </div>
           </div>
@@ -272,7 +273,7 @@ export function ActionComponent(props) {
         >
           <div>
             <div className="px-2 d-flex flex-row align-items-center w-100 font-size-sm  justify-content-between">
-              <span>{isInactive ? "Activate" : "Deactivate"}</span>
+              <span>{isInactive ? tr("Activate") : tr("Deactivate")}</span>
               {isInactive ? (
                 <CircleCheck size={16} strokeWidth={1.5} />
               ) : (
@@ -296,7 +297,7 @@ export function ActionComponent(props) {
         >
           <div>
             <div className="px-2 d-flex flex-row align-items-center w-100 font-size-sm  justify-content-between">
-              <span>Delete</span>
+              <span><T>Delete</T></span>
               <Trash2 size={16} strokeWidth={1.5} />
             </div>
           </div>
@@ -378,7 +379,7 @@ function DropdownItems({ selectedCategories, resetAll }) {
         size={MODAL_SIZE.MD}
       >
         <div className="py-2 px-1  rounded-1 d-flex flex-row justify-content-between dropdown-content-item dark-mode-text">
-          <span className="font-size-sm">Deactivate All</span>
+          <span className="font-size-sm"><T>Deactivate All</T></span>
           <SuspendIcon />
         </div>
       </ModalButton>
@@ -391,7 +392,7 @@ function DropdownItems({ selectedCategories, resetAll }) {
         size={MODAL_SIZE.MD}
       >
         <div className="py-2 px-1  rounded-1 d-flex flex-row justify-content-between dropdown-content-item dark-mode-text">
-          <span className="font-size-sm">Activate All</span>
+          <span className="font-size-sm"><T>Activate All</T></span>
           <ActivateIcon />
         </div>
       </ModalButton>

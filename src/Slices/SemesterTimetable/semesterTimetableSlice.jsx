@@ -2,6 +2,7 @@ import { createSlice } from "@reduxjs/toolkit";
 import toast from "react-hot-toast";
 import ToastWarning from "../../components/Toast/ToastWarning";
 import { CONSTRAINT_STATE } from "../../utils/semesterTimetable/constraintConfig";
+import { tr } from "../../i18n/T";
 
 const makeTimeField = () => ({ value: null, isValid: null });
 const makeRequestConstraint = () => ({ days: [], slots: [] });
@@ -398,7 +399,7 @@ const semesterTimetableSlice = createSlice({
         toast.custom(
           <ToastWarning
             title={"Existing Day"}
-            description={`${day} as already been added as the custom break day`}
+            description={tr("{{day}} as already been added as the custom break day", { day })}
           />,
         );
         return;
@@ -470,7 +471,7 @@ const semesterTimetableSlice = createSlice({
         toast.custom(
           <ToastWarning
             title={"Existing Day"}
-            description={`${day} already exists you can only add days that has not been already added`}
+            description={tr("{{day}} already exists you can only add days that has not been already added", { day })}
           />,
         );
       }
@@ -493,7 +494,7 @@ const semesterTimetableSlice = createSlice({
         toast.custom(
           <ToastWarning
             title={"Existing Day"}
-            description={`${day} as already been added as the custom break day`}
+            description={tr("{{day}} as already been added as the custom break day", { day })}
           />,
         );
         return;
@@ -557,7 +558,7 @@ const semesterTimetableSlice = createSlice({
         toast.custom(
           <ToastWarning
             title={"Existing Day"}
-            description={`${day} already exists you can only add days that has not been already added`}
+            description={tr("{{day}} already exists you can only add days that has not been already added", { day })}
           />,
         );
       }
@@ -586,7 +587,7 @@ const semesterTimetableSlice = createSlice({
         toast.custom(
           <ToastWarning
             title={"Day Not Found"}
-            description={`${day} has not been added as one of the free period days add it before creating slot`}
+            description={tr("{{day}} has not been added as one of the free period days add it before creating slot", { day })}
           />,
         );
       }
@@ -703,7 +704,7 @@ const semesterTimetableSlice = createSlice({
         toast.custom(
           <ToastWarning
             title={"Existing Day"}
-            description={`${day} already exists you can only add days that has not been already added`}
+            description={tr("{{day}} already exists you can only add days that has not been already added", { day })}
           />,
         );
       }
@@ -732,7 +733,7 @@ const semesterTimetableSlice = createSlice({
         toast.custom(
           <ToastWarning
             title={"Day Not Found"}
-            description={`${day} has not been added as one of the free period days add it before creating slot`}
+            description={tr("{{day}} has not been added as one of the free period days add it before creating slot", { day })}
           />,
         );
       }

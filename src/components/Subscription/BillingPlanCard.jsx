@@ -1,6 +1,7 @@
 import { Check, Crown, Sparkles, Star } from "lucide-react";
 import { formatLimit, formatMoney, planGains } from "../../utils/subscription/planDisplay";
 import { Price, SOLID_BORDER, ironBorder, ironOutline } from "./BillingParts";
+import { tr } from "../../i18n/T";
 
 /**
  * Plan card for Settings → Subscription & Billing: equal-height, a grey
@@ -88,7 +89,7 @@ export default function BillingPlanCard({ plan, currentPlan, cta, details, maxFe
                 <strong className="fw-semibold text-iron-800">{formatLimit(feature)}</strong> {feature.name}
               </span>
               {feature.change === "up" && feature.multiplier > 1 && (
-                <span className="ms-auto flex-shrink-0 font-size-xs fw-medium text-iron-500" title={`${feature.multiplier} times your current limit`}>
+                <span className="ms-auto flex-shrink-0 font-size-xs fw-medium text-iron-500" title={tr("{{multiplier}} times your current limit", { multiplier: feature.multiplier })}>
                   {feature.multiplier}×
                 </span>
               )}

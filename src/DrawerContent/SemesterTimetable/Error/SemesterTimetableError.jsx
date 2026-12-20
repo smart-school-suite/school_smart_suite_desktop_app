@@ -499,7 +499,7 @@ function ProblemRow({ problem, first, allProblems, selection, open, onToggle, on
                     <T>No automatic solution was found. Adjust the related constraints manually, then generate again.</T>
                   </span>
                 ) : (
-                  <div className="d-flex flex-column gap-1" style={BLEED} role="radiogroup" aria-label={`Solutions for ${problem.title}`}>
+                  <div className="d-flex flex-column gap-1" style={BLEED} role="radiogroup" aria-label={tr("Solutions for {{title}}", { title: problem.title })}>
                     {problem.options.map((option) => (
                       <OptionRow
                         key={option.id}

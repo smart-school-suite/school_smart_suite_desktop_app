@@ -53,8 +53,8 @@ function ResitResult() {
             style={{ height: "140px", width: "140px", objectFit: "contain" }}
             className="mb-3"
           />
-          <h5 className="fw-semibold font-size-md mb-1">No Resit Results Available</h5>
-          <p className="text-muted font-size-sm mb-3 max-w-400">No resit exams were found in the system.</p>
+          <h5 className="fw-semibold font-size-md mb-1"><T>No Resit Results Available</T></h5>
+          <p className="text-muted font-size-sm mb-3 max-w-400"><T>No resit exams were found in the system.</T></p>
         </div>
       ) : (
         <div className="d-flex flex-column gap-3 h-100">
@@ -110,12 +110,12 @@ export function ActionComponent(props) {
           className={ITEM_CLASS}
           onClick={() => setDrawer({ component: ResitPublicationDetails, title: "Publication Details" })}
         >
-          <MenuLabel label="Publication Details" icon={ReceiptText} />
+          <MenuLabel label={tr("Publication Details")} icon={ReceiptText} />
         </DropDownMenuItem>
         <HorizontalLine />
         {canPublish && (
           <DropDownMenuItem className={ITEM_CLASS} onClick={() => setModal(() => PublishResitResult)}>
-            <MenuLabel label={rowData?.publication_status === "scheduled" ? "Reschedule Results" : "Publish Results"} icon={Megaphone} />
+            <MenuLabel label={rowData?.publication_status === "scheduled" ? tr("Reschedule Results") : tr("Publish Results")} icon={Megaphone} />
           </DropDownMenuItem>
         )}
         <HorizontalLine />
@@ -123,7 +123,7 @@ export function ActionComponent(props) {
           className={ITEM_CLASS}
           onClick={() => setDrawer({ component: ResitEvaluationDetails, title: "Evaluation Details" })}
         >
-          <MenuLabel label="Evaluation Details" icon={FileChartColumn} />
+          <MenuLabel label={tr("Evaluation Details")} icon={FileChartColumn} />
         </DropDownMenuItem>
       </ActionButtonDropdown>
       <Drawer

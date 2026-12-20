@@ -30,6 +30,7 @@ import { TableFilterLayout } from "../../components/TableFilters/TableFilterPane
 import { useTableFilters } from "../../components/TableFilters/useTableFilters";
 import BulkActionsToast from "../../components/Toast/BulkActionsToast";
 import { MODAL_SIZE } from "@/constants/ui";
+import T from "../../i18n/T";
 function ActiveAnnouncement() {
   const {
     data: announcement,
@@ -220,7 +221,7 @@ export function ActionComponent(props) {
         >
           <div>
             <div className="px-2 d-flex flex-row align-items-center w-100 font-size-sm  justify-content-between">
-              <span>Update Content</span>
+              <span><T>Update Content</T></span>
               <FilePen size={16} strokeWidth={1.5} />
             </div>
           </div>
@@ -240,7 +241,7 @@ export function ActionComponent(props) {
         >
           <div>
             <div className="px-2 d-flex flex-row align-items-center w-100 font-size-sm  justify-content-between">
-              <span>Announcement Details</span>
+              <span><T>Announcement Details</T></span>
               <ReceiptText size={16} strokeWidth={1.5} />
             </div>
           </div>
@@ -260,7 +261,7 @@ export function ActionComponent(props) {
         >
           <div>
             <div className="px-2 d-flex flex-row align-items-center w-100 font-size-sm  justify-content-between">
-              <span>Engagement Stats</span>
+              <span><T>Engagement Stats</T></span>
               <ChartColumn size={16} strokeWidth={1.5} />
             </div>
           </div>
@@ -280,7 +281,7 @@ export function ActionComponent(props) {
         >
           <div>
             <div className="px-2 d-flex flex-row align-items-center w-100 font-size-sm  justify-content-between">
-              <span>Delete Announcement</span>
+              <span><T>Delete Announcement</T></span>
               <Trash2 size={16} strokeWidth={1.5} />
             </div>
           </div>
@@ -432,7 +433,7 @@ function DropdownItems({
         // }
       >
         <div className="py-2 px-1 rounded-1 d-flex flex-row justify-content-between hover-text-primary-400 text-color">
-          <span className="font-size-sm">Add Grade Scale</span>
+          <span className="font-size-sm"><T>Add Grade Scale</T></span>
           <CreateIcon />
         </div>
       </DropDownMenuItem>
@@ -448,7 +449,7 @@ function DropdownItems({
         // }
       >
         <div className="py-2 px-1 rounded-1 d-flex flex-row justify-content-between hover-text-primary-400 text-color">
-          <span className="font-size-sm">Delete All</span>
+          <span className="font-size-sm"><T>Delete All</T></span>
           <DeleteIcon />
         </div>
       </DropDownMenuItem>

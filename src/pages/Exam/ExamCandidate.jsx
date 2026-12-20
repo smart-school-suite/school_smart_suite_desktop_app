@@ -91,10 +91,10 @@ function ExamCandidates() {
               className="mb-3"
             />
             <h5 className="fw-semibold font-size-md mb-1">
-              No Exam Candidates Available
+              <T>No Exam Candidates Available</T>
             </h5>
             <p className="text-muted font-size-sm mb-3 max-w-400">
-              No candidate records were found for the selected exam session.
+              <T>No candidate records were found for the selected exam session.</T>
             </p>
           </div>
         ) : (
@@ -275,7 +275,7 @@ export function ActionComponent(props) {
               >
                 <div>
                   <div className="px-2 d-flex flex-row align-items-center w-100 font-size-sm  justify-content-between">
-                    <span>Update CA Scores</span>
+                    <span><T>Update CA Scores</T></span>
                     <FilePen size={16} strokeWidth={1.5} />
                   </div>
                 </div>
@@ -306,7 +306,7 @@ export function ActionComponent(props) {
               >
                 <div>
                   <div className="px-2 d-flex flex-row align-items-center w-100 font-size-sm  justify-content-between">
-                    <span>Add CA Scores</span>
+                    <span><T>Add CA Scores</T></span>
                     <FilePlus size={16} strokeWidth={1.5} />
                   </div>
                 </div>
@@ -341,7 +341,7 @@ export function ActionComponent(props) {
               >
                 <div>
                   <div className="px-2 d-flex flex-row align-items-center w-100 font-size-sm  justify-content-between">
-                    <span>Update Exam Scores</span>
+                    <span><T>Update Exam Scores</T></span>
                     <FilePen size={16} strokeWidth={1.5} />
                   </div>
                 </div>
@@ -372,7 +372,7 @@ export function ActionComponent(props) {
               >
                 <div>
                   <div className="px-2 d-flex flex-row align-items-center w-100 font-size-sm  justify-content-between">
-                    <span>Add Exam Scores</span>
+                    <span><T>Add Exam Scores</T></span>
                     <FilePlus size={16} strokeWidth={1.5} />
                   </div>
                 </div>
@@ -396,7 +396,7 @@ export function ActionComponent(props) {
           >
             <div>
               <div className="px-2 d-flex flex-row align-items-center w-100 font-size-sm  justify-content-between">
-                <span>Ca Result</span>
+                <span><T>Ca Result</T></span>
                 <FileChartColumn size={16} strokeWidth={1.5} />
               </div>
             </div>
@@ -416,7 +416,7 @@ export function ActionComponent(props) {
           >
             <div>
               <div className="px-2 d-flex flex-row align-items-center w-100 font-size-sm  justify-content-between">
-                <span>Exam Result</span>
+                <span><T>Exam Result</T></span>
                 <FileChartColumn size={16} strokeWidth={1.5} />
               </div>
             </div>
@@ -431,7 +431,7 @@ export function ActionComponent(props) {
         >
           <div>
             <div className="px-2 d-flex flex-row align-items-center w-100 font-size-sm  justify-content-between">
-              <span>Delete Candidate</span>
+              <span><T>Delete Candidate</T></span>
               <Trash2 size={16} strokeWidth={1.5} />
             </div>
           </div>
@@ -452,7 +452,7 @@ export function ActionComponent(props) {
           >
             <div>
               <div className="px-2 d-flex flex-row align-items-center w-100 font-size-sm  justify-content-between">
-                <span>Delete Ca Scores</span>
+                <span><T>Delete Ca Scores</T></span>
                 <Trash2 size={16} strokeWidth={1.5} />
               </div>
             </div>
@@ -472,7 +472,7 @@ export function ActionComponent(props) {
           >
             <div>
               <div className="px-2 d-flex flex-row align-items-center w-100 font-size-sm  justify-content-between">
-                <span>Delete Exam Score</span>
+                <span><T>Delete Exam Score</T></span>
                 <Trash2 size={16} strokeWidth={1.5} />
               </div>
             </div>
@@ -541,7 +541,7 @@ function DropdownItems({ selectedCandidates, resetAll }) {
         resetAll={resetAll}
       >
         <div className="py-2 px-1  rounded-1 d-flex flex-row justify-content-between dropdown-content-item dark-mode-text">
-          <span className="font-size-sm">Delete All</span>
+          <span className="font-size-sm"><T>Delete All</T></span>
           <DeleteIcon />
         </div>
       </ModalButton>
@@ -553,7 +553,7 @@ function DropdownItems({ selectedCandidates, resetAll }) {
         resetAll={resetAll}
       >
         <div className="py-2 px-1  rounded-1 d-flex flex-row justify-content-between dropdown-content-item dark-mode-text">
-          <span className="font-size-sm">Deactivate All</span>
+          <span className="font-size-sm"><T>Deactivate All</T></span>
           <SuspendIcon />
         </div>
       </ModalButton>
@@ -565,7 +565,7 @@ function DropdownItems({ selectedCandidates, resetAll }) {
         resetAll={resetAll}
       >
         <div className="py-2 px-1  rounded-1 d-flex flex-row justify-content-between dropdown-content-item dark-mode-text">
-          <span className="font-size-sm">Activate All</span>
+          <span className="font-size-sm"><T>Activate All</T></span>
           <ActivateIcon />
         </div>
       </ModalButton>

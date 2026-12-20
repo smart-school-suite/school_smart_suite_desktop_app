@@ -205,7 +205,7 @@ function School() {
       </SettingsSection>
 
       <SettingsSection
-        title={`School branches · ${branches.length}`}
+        title={tr("School branches · {{branchesCount}}", { branchesCount: branches.length })}
         action={
           <DrawerTrigger
             drawerChildren={CreateSchoolBranch}

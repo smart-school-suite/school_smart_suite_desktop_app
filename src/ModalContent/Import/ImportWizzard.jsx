@@ -88,7 +88,7 @@ function ImportWizzard({ rowData = {}, handleClose }) {
   if (!config || !Array.isArray(moduleColumns) || moduleColumns.length === 0) {
     return (
       <div className="d-flex flex-column font-size-sm">
-        <DialogHeader icon={FileUp} title={`Import ${moduleName}`} onClose={handleClose} />
+        <DialogHeader icon={FileUp} title={tr("Import {{moduleName}}", { moduleName })} onClose={handleClose} />
         <div className="p-4 text-iron-600"><T>This import is not available yet. Please contact support.</T></div>
       </div>
     );
@@ -100,7 +100,7 @@ function ImportWizzard({ rowData = {}, handleClose }) {
     <div className="d-flex flex-column font-size-sm" style={{ height: "min(86vh, 52rem)" }}>
       <DialogHeader
         icon={FileUp}
-        title={`Import ${moduleName}`}
+        title={tr("Import {{moduleName}}", { moduleName })}
         description={wizard.sheet?.info ? `${wizard.sheet.info.name} · ${wizard.sheet.info.rows.toLocaleString()} rows` : "Add many records at once from a spreadsheet"}
         onClose={requestClose}
         closeDisabled={busy}

@@ -13,6 +13,7 @@ import "../styles/constraintWizard.css";
 import { useKindState, useTimetableKind } from "./TimetableKindContext";
 import Button from "../components/Buttons/Button";
 import { DRAWER_SIZE } from "@/constants/ui";
+import { tr } from "../i18n/T";
 const CATEGORY_ICONS = {
   schedule_constraint: "lucide:calendar-clock",
   course_constraint: "lucide:book-open",
@@ -32,7 +33,7 @@ const collapse = {
 function VersionWrapper() {
   const kind = useTimetableKind();
   return (
-    <aside className="ctl" aria-label={`${kind.Noun} timetable versions and constraints`}>
+    <aside className="ctl" aria-label={tr("{{Noun}} timetable versions and constraints", { Noun: kind.Noun })}>
       <div className="ctl-top">
         <CreateVersion />
       </div>

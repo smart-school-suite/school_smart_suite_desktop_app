@@ -23,6 +23,7 @@ import TableToolbar from "../../components/TableFilters/TableToolbar";
 import { TableFilterLayout } from "../../components/TableFilters/TableFilterPanel";
 import { useTableFilters } from "../../components/TableFilters/useTableFilters";
 import { MODAL_SIZE } from "@/constants/ui";
+import T, { tr } from "../../i18n/T";
 function AdditionalFeeBilling() {
   const { data: students, isLoading, error } = useGetStudents();
   const dispatch = useDispatch();
@@ -210,7 +211,7 @@ export function ActionComponent(props) {
         >
           <div>
             <div className="px-2 d-flex flex-row align-items-center w-100 font-size-sm  justify-content-between">
-              <span>Bill Student</span>
+              <span><T>Bill Student</T></span>
               <HandCoins size={16} strokeWidth={1.5} />
             </div>
           </div>
@@ -230,7 +231,7 @@ export function ActionComponent(props) {
         >
           <div>
             <div className="px-2 d-flex flex-row align-items-center w-100 font-size-sm  justify-content-between">
-              <span>Student Details</span>
+              <span><T>Student Details</T></span>
               <ReceiptText size={16} strokeWidth={1.5} />
             </div>
           </div>
@@ -277,7 +278,7 @@ function ActionButtons({ selectedStudents, resetAll }) {
         className="border-none transparent-bg w-100 p-0"
         drawerChildren={BulkBillStudentAdditionalFees}
         drawerData={{ selectedStudents, resetAll }}
-        title="Bill Student Additional Fee"
+        title={tr("Bill Student Additional Fee")}
       >
         <CustomTooltip tooltipText={"Bill All Selected Student"}>
           <span className="pointer-cursor hover-text-primary-400 ">
@@ -378,7 +379,7 @@ function DropdownItems({ selectedStudents, resetAll, onModalStateChange }) {
         }
       >
         <div className="py-2 px-1 rounded-1 d-flex flex-row justify-content-between hover-text-primary-400 text-color">
-          <span className="font-size-sm">Bill All</span>
+          <span className="font-size-sm"><T>Bill All</T></span>
           <CreateIcon />
         </div>
       </DropDownMenuItem>

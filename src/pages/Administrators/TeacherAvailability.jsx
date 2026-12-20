@@ -13,6 +13,7 @@ import { teacherPrefTimeColDefs } from "../../utils/table/colDefs/teachers/teach
 import TableToolbar from "../../components/TableFilters/TableToolbar";
 import { TableFilterLayout } from "../../components/TableFilters/TableFilterPanel";
 import { useTableFilters } from "../../components/TableFilters/useTableFilters";
+import T from "../../i18n/T";
 function TeacherAvailability() {
   const { data: availability, isLoading, error } = useGetTeacherAvailability();
   const dispatch = useDispatch();
@@ -87,12 +88,12 @@ function TeacherAvailability() {
                 className="mb-3"
               />
               <h5 className="fw-semibold font-size-md mb-1">
-                No Teacher Time Preferences Found
+                <T>No Teacher Time Preferences Found</T>
               </h5>
               <p className="text-muted font-size-sm mb-3 max-w-400">
-                There are currently no teacher time preference records
+                <T>There are currently no teacher time preference records
                 available. Get started by creating your first teacher time
-                preference.
+                preference.</T>
               </p>
             </div>
           ) : (
@@ -157,7 +158,7 @@ export function ActionComponent(props) {
         >
           <div>
             <div className="px-2 d-flex flex-row align-items-center w-100 font-size-sm  justify-content-between">
-              <span>Details</span>
+              <span><T>Details</T></span>
               <ReceiptText size={16} strokeWidth={1.5} />
             </div>
           </div>

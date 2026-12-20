@@ -1,5 +1,6 @@
 import { Icon } from "@iconify/react";
 import { Coffee } from "lucide-react";
+import { tr } from "../../i18n/T";
 
 /**
  * A period left free on the generated timetable (a requested free period,
@@ -15,7 +16,7 @@ function FreePeriodCard({ slot }) {
         borderRadius: "0.85rem",
         boxShadow: "none",
       }}
-      aria-label={`Free period, ${slot?.start_time} – ${slot?.end_time}`}
+      aria-label={tr("Free period, {{start_time}} – {{end_time}}", { start_time: slot?.start_time, end_time: slot?.end_time })}
     >
       <div className="d-flex flex-column gap-1">
         <div className="d-flex flex-row align-items-center gap-2">

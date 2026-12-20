@@ -154,7 +154,7 @@ function Content({ insights, tab, setTab, showTab, plansRef }) {
               >
                 <T>{item.label}</T>
                 {item.id === "usage" && summary?.at_risk > 0 && (
-                  <span className="px-1 rounded-2 primary-background text-white fw-semibold text-center" style={{ minWidth: "1.25rem", fontSize: "0.6875rem", lineHeight: "1.125rem" }} aria-label={`${summary.at_risk} near their limit`}>{summary.at_risk}</span>
+                  <span className="px-1 rounded-2 primary-background text-white fw-semibold text-center" style={{ minWidth: "1.25rem", fontSize: "0.6875rem", lineHeight: "1.125rem" }} aria-label={tr("{{at_risk}} near their limit", { at_risk: summary.at_risk })}>{summary.at_risk}</span>
                 )}
               </button>
             ))}
@@ -335,7 +335,7 @@ function PlansPanel({ plans, currentPlan, subscription, renewalDue, focusKeys })
               plan.features?.length > 0 && (
                 <DrawerTrigger
                   className=""
-                  title={`${plan.name} limits`}
+                  title={tr("{{name}} limits", { name: plan.name })}
                   placement="right"
                   size={DRAWER_SIZE.MD}
                   drawerChildren={PlanLimitsDrawer}
@@ -380,7 +380,7 @@ function PlanCta({ plan, currentPlan, subscription, renewalDue, focusKeys }) {
     );
   }
   if (plan.action === "upgrade") {
-    return <ChangePlanButton mode="upgrade" label={`Upgrade to ${plan.name}`} primary={plan.is_recommended} {...props} />;
+    return <ChangePlanButton mode="upgrade" label={tr("Upgrade to {{name}}", { name: plan.name })} primary={plan.is_recommended} {...props} />;
   }
   return (
     <Button variant="secondary" block disabled title={tr("Downgrades are handled by our support team")}>

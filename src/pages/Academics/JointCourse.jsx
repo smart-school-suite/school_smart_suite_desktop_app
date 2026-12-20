@@ -37,6 +37,7 @@ import { Drawer } from "../../components/drawer/Drawer";
 import DrawerTrigger from "../../components/drawer/DrawerTrigger";
 import { useGetJointCourses } from "../../hooks/jointCourse/useGetJointCourse";
 import jointCourseColDefs from "../../utils/table/colDefs/course/jointCourseColDefs";
+import T, { tr } from "../../i18n/T";
 function JointCourse() {
   const tableWrapperRef = useRef(null);
   const { data: courses, isLoading, error } = useGetJointCourses();
@@ -96,13 +97,13 @@ function JointCourse() {
               </p>
               <div className="d-flex align-items-center gap-2">
                 <DrawerTrigger
-                  title="Create Joint Course"
+                  title={tr("Create Joint Course")}
                   placement="right"
                   drawerChildren={CreateJointCourse}
                    size="lg"
                 >
                   <Button className="text-capitalize">
-                    <span>Create Joint Course</span>
+                    <span><T>Create Joint Course</T></span>
                   </Button>
                 </DrawerTrigger>
               </div>
@@ -120,21 +121,21 @@ function JointCourse() {
                 className="mb-3"
               />
               <h5 className="fw-semibold font-size-md mb-1">
-                No Joint Courses Found
+                <T>No Joint Courses Found</T>
               </h5>
               <p className="text-muted font-size-sm mb-3 max-w-400">
-                There are currently no joint course records available. Get
-                started by creating your first joint course.
+                <T>There are currently no joint course records available. Get
+                started by creating your first joint course.</T>
               </p>
               <div className="d-flex align-items-center gap-2">
                 <DrawerTrigger
-                  title="Create Joint Course"
+                  title={tr("Create Joint Course")}
                   placement="right"
                   drawerChildren={CreateJointCourse}
                    size="lg"
                 >
                   <Button className="text-capitalize">
-                    <span>Create Joint Course</span>
+                    <span><T>Create Joint Course</T></span>
                   </Button>
                 </DrawerTrigger>
               </div>
@@ -166,7 +167,7 @@ function JointCourse() {
                       anchorRef={tableWrapperRef}
                       rowCount={rowCount}
                       label={`${
-                        rowCount > 1 ? "Courses Selected" : "Course Selected"
+                        rowCount > 1 ? tr("Courses Selected") : tr("Course Selected")
                       }`}
                       resetAll={handleResetSelections}
                       dropDownItems={
@@ -281,7 +282,7 @@ export function ActionComponent(props) {
         >
           <div>
             <div className="px-2 d-flex flex-row align-items-center w-100 font-size-sm  justify-content-between">
-              <span>Update</span>
+              <span><T>Update</T></span>
               <FilePen size={16} strokeWidth={1.5} />
             </div>
           </div>
@@ -301,7 +302,7 @@ export function ActionComponent(props) {
         >
           <div>
             <div className="px-2 d-flex flex-row align-items-center w-100 font-size-sm  justify-content-between">
-              <span>Details</span>
+              <span><T>Details</T></span>
               <ReceiptText size={16} strokeWidth={1.5} />
             </div>
           </div>
@@ -322,7 +323,7 @@ export function ActionComponent(props) {
         >
           <div>
             <div className="px-2 d-flex flex-row align-items-center w-100 font-size-sm  justify-content-between">
-              <span>Manage Assignment</span>
+              <span><T>Manage Assignment</T></span>
               <UserRoundCog size={16} strokeWidth={1.5} />
             </div>
           </div>
@@ -343,7 +344,7 @@ export function ActionComponent(props) {
           >
             <div>
               <div className="px-2 d-flex flex-row align-items-center w-100 font-size-sm  justify-content-between">
-                <span>Deactivate</span>
+                <span><T>Deactivate</T></span>
                 <CircleOff size={16} strokeWidth={1.5} />
               </div>
             </div>
@@ -363,7 +364,7 @@ export function ActionComponent(props) {
           >
             <div>
               <div className="px-2 d-flex flex-row align-items-center w-100 font-size-sm  justify-content-between">
-                <span>Activate</span>
+                <span><T>Activate</T></span>
                 <CircleCheck size={16} strokeWidth={1.5} />
               </div>
             </div>
@@ -384,7 +385,7 @@ export function ActionComponent(props) {
         >
           <div>
             <div className="px-2 d-flex flex-row align-items-center w-100 font-size-sm  justify-content-between">
-              <span>Delete</span>
+              <span><T>Delete</T></span>
               <Trash2 size={16} strokeWidth={1.5} />
             </div>
           </div>
@@ -531,7 +532,7 @@ function DropdownItems({ selectedCourses, resetAll, onModalStateChange }) {
         }
       >
         <div className="py-2 px-1 rounded-1 d-flex flex-row justify-content-between hover-text-primary-400 text-iron-700">
-          <span className="font-size-sm">Delete All</span>
+          <span className="font-size-sm"><T>Delete All</T></span>
           <Trash size={16} strokeWidth={1.5} />
         </div>
       </DropDownMenuItem>
@@ -547,7 +548,7 @@ function DropdownItems({ selectedCourses, resetAll, onModalStateChange }) {
         }
       >
         <div className="py-2 px-1 rounded-1 d-flex flex-row justify-content-between hover-text-primary-400 text-iron-700">
-          <span className="font-size-sm">Deactivate All</span>
+          <span className="font-size-sm"><T>Deactivate All</T></span>
           <CircleOff size={16} strokeWidth={1.5} />
         </div>
       </DropDownMenuItem>
@@ -563,7 +564,7 @@ function DropdownItems({ selectedCourses, resetAll, onModalStateChange }) {
         }
       >
         <div className="py-2 px-1 rounded-1 d-flex flex-row justify-content-between hover-text-primary-400 text-iron-700">
-          <span className="font-size-sm">Activate All</span>
+          <span className="font-size-sm"><T>Activate All</T></span>
           <CircleCheck size={16} strokeWidth={1.5} />
         </div>
       </DropDownMenuItem>

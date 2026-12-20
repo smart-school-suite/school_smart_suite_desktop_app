@@ -98,10 +98,10 @@ function StudentDropOuts() {
               className="mb-3"
             />
             <h5 className="fw-semibold font-size-md mb-1">
-              No Dropout Students Available
+              <T>No Dropout Students Available</T>
             </h5>
             <p className="text-muted font-size-sm mb-3 max-w-400">
-              No dropout student records were found in the system.
+              <T>No dropout student records were found in the system.</T>
             </p>
           </div>
         ) : (
@@ -169,7 +169,7 @@ function StudentDropOuts() {
                   <BulkActionsToast
                     rowCount={rowCount}
                     label={`${
-                      rowCount > 0 ? "Student Selected" : "Students Selected"
+                      rowCount > 0 ? tr("Student Selected") : tr("Students Selected")
                     }`}
                     resetAll={handleResetSelections}
                     dropDownItems={
@@ -280,7 +280,7 @@ export function ActionComponent(props) {
         >
           <div>
             <div className="px-2 d-flex flex-row align-items-center w-100 font-size-sm  justify-content-between">
-              <span>Student Details</span>
+              <span><T>Student Details</T></span>
               <ReceiptText size={16} strokeWidth={1.5} />
             </div>
           </div>
@@ -300,7 +300,7 @@ export function ActionComponent(props) {
         >
           <div>
             <div className="px-2 d-flex flex-row align-items-center w-100 font-size-sm  justify-content-between">
-              <span>Reinstate Student</span>
+              <span><T>Reinstate Student</T></span>
               <UserRoundCheck size={16} strokeWidth={1.5} />
             </div>
           </div>
@@ -320,7 +320,7 @@ export function ActionComponent(props) {
         >
           <div>
             <div className="px-2 d-flex flex-row align-items-center w-100 font-size-sm  justify-content-between">
-              <span>Delete Student</span>
+              <span><T>Delete Student</T></span>
               <Trash2 size={16} strokeWidth={1.5} />
             </div>
           </div>
@@ -410,7 +410,7 @@ function DropdownItems({ selectedStudents, resetAll, onModalStateChange }) {
         onClick={() => handleShowModal(BulkReinstateDropoutStudent, "md")}
       >
         <div className="py-2 px-1  rounded-1 d-flex flex-row justify-content-between dropdown-content-item dark-mode-text">
-          <span className="font-size-sm">Reinstate All</span>
+          <span className="font-size-sm"><T>Reinstate All</T></span>
           <ReinstateIcon />
         </div>
       </DropDownMenuItem>
@@ -420,7 +420,7 @@ function DropdownItems({ selectedStudents, resetAll, onModalStateChange }) {
         onClick={() => handleShowModal(BulkDeleteStudent, "md")}
       >
         <div className="py-2 px-1  rounded-1 d-flex flex-row justify-content-between dropdown-content-item dark-mode-text">
-          <span className="font-size-sm">Delete All</span>
+          <span className="font-size-sm"><T>Delete All</T></span>
           <DeleteIcon />
         </div>
       </DropDownMenuItem>

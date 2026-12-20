@@ -1,6 +1,7 @@
 import { Minus, Plus } from "lucide-react";
 import Button from "../../../../../components/Buttons/Button";
 import { useNumberDraft } from "./useNumberDraft";
+import { tr } from "../../../../../i18n/T";
 /**
  * A whole number (classes by default, or the given `unit`) with − and +
  * buttons. `compact` drops the visible label and unit (the label stays for
@@ -27,8 +28,8 @@ function ClassCountInput({ label, value, onChange, min = 0, max = 20, size = "md
           variant="secondary"
           size="sm"
           icon={Minus}
-          aria-label={`Fewer: ${label}`}
-          title={`Fewer: ${label}`}
+          aria-label={tr("Fewer: {{label}}", { label })}
+          title={tr("Fewer: {{label}}", { label })}
           disabled={current !== null && current <= min}
           onClick={() => set((current ?? min + 1) - 1)}
         />
@@ -44,8 +45,8 @@ function ClassCountInput({ label, value, onChange, min = 0, max = 20, size = "md
           variant="secondary"
           size="sm"
           icon={Plus}
-          aria-label={`More: ${label}`}
-          title={`More: ${label}`}
+          aria-label={tr("More: {{label}}", { label })}
+          title={tr("More: {{label}}", { label })}
           disabled={current !== null && current >= max}
           onClick={() => set((current ?? min - 1) + 1)}
         />

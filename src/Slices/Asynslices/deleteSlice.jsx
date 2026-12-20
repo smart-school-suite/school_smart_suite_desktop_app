@@ -1,5 +1,6 @@
 import { createApi, fetchBaseQuery } from "@reduxjs/toolkit/query/react";
 import toast from "react-hot-toast";
+import { tr } from "../../i18n/T";
 
 
 const baseQuery = fetchBaseQuery({
@@ -24,7 +25,7 @@ const baseQueryWithErrorHandling = async (args, api, extraOptions) => {
   const result = await baseQuery(args, api, extraOptions);
 
   if (result.error) {
-    toast.error(result.error.message || "An error occurred");
+    toast.error(tr(result.error.message || "An error occurred"));
   }
 
   return result;
