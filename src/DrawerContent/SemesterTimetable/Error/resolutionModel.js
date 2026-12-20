@@ -69,3 +69,68 @@ export const apiError = (error) => ({
       : "We could not reach the server. Check your connection and try again."),
   status: error?.response?.status ?? null,
 });
+
+// One word for whether the timetable can be used, from the counts the API
+// already returns (and the version status while it is not generated yet).
+export const overallStatus = (insight) => {
+  const summary = insight?.summary ?? {};
+  const status = insight?.version?.scheduler_status;
+  if (status === "pending") return { label: "Not generated yet", tone: "muted" };
+  if (status === "generating") return { label: "Generating", tone: "muted" };
+  if (summary.blocking_count > 0) return { label: "Not usable", tone: "danger" };
+  if (summary.warning_count > 0) return { label: "Usable", tone: "warn" };
+  if (status === "failed" || status === "error") return { label: "Not generated", tone: "danger" };
+  return { label: "Ready", tone: "success" };
+};
+
+// What kind of change a step makes, read from its action and changed fields
+// (step: { action: move|modify|replace|remove|relax|review, changes[{ field }] }).
+// Every solution changes the settings or requests the timetable is generated
+// from; none edits the generated timetable directly.
+const CHANGE_KINDS = {
+  limit: ["Limit raised", "limits raised"],
+  preference: ["Preference relaxed", "preferences relaxed"],
+  setting: ["Setting change", "setting changes"],
+  time: ["Time change", "time changes"],
+  reassign: ["Teacher or hall swap", "teacher or hall swaps"],
+  remove: ["Removal", "removals"],
+  manual: ["Manual step", "manual steps"],
+};
+
+export const stepKind = (step) => {
+  switch (step?.action) {
+    case "relax":
+      return (step.changes ?? []).some((change) => change.field === "allow_outside_preference")
+        ? "preference"
+        : "limit";
+    case "modify":
+      return "setting";
+    case "move":
+      return "time";
+    case "replace":
+      return "reassign";
+    case "remove":
+      return "remove";
+    case "review":
+      return "manual";
+    default:
+      return null;
+  }
+};
+
+// Distinct kinds of a list of steps, in a stable order: ["Limit raised", …],
+// or with { count: true } ["1 limit raised", "2 time changes", …].
+export const changeKinds = (steps = [], { count = false } = {}) => {
+  const tally = {};
+  steps.forEach((step) => {
+    const kind = stepKind(step);
+    if (kind) tally[kind] = (tally[kind] ?? 0) + 1;
+  });
+  return Object.keys(CHANGE_KINDS)
+    .filter((kind) => tally[kind])
+    .map((kind) => {
+      const [label, plural] = CHANGE_KINDS[kind];
+      if (!count) return label;
+      return tally[kind] === 1 ? `1 ${label.charAt(0).toLowerCase()}${label.slice(1)}` : `${tally[kind]} ${plural}`;
+    });
+};
