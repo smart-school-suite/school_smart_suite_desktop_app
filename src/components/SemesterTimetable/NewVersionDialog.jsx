@@ -9,7 +9,7 @@ import { saveSemesterTimetableVersionConstraints } from "../../services/semester
 import { setTimetableVersion } from "../../Slices/SemesterTimetable/semesterTimetableSlice";
 import { constraintSnapshot } from "../../utils/semesterTimetable/constraintConfig";
 import { SECTION_HEADING_CLASS } from "../../utils/finance/additionalFeePayment";
-import { tr } from "../../i18n/T";
+import T, { tr } from "../../i18n/T";
 
 const EMPTY = "empty";
 const CURRENT = "current";

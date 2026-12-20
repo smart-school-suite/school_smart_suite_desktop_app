@@ -26,7 +26,7 @@ import ToastWarning from "../Toast/ToastWarning";
 import Button from "../Buttons/Button";
 import "../../styles/constraintWizard.css";
 import { DRAWER_SIZE, MODAL_SIZE } from "@/constants/ui";
-import { tr } from "../../i18n/T";
+import T, { tr } from "../../i18n/T";
 
 const CATEGORY_ICONS = {
   schedule_constraint: "lucide:calendar-clock",
