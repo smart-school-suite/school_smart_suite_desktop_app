@@ -1,24 +1,23 @@
-import { useUpdateAdditionalFeeCategory } from "../../hooks/additionalFee/useUpdateAdditionalFeeCategory";
 import { useState } from "react";
+import Button from "../../components/Buttons/Button";
+import HorizontalDashedLine from "../../components/DashedLine/HorizonetalDashedLine";
+import FormErrorBanner from "../../components/errors/FormErrorBanner";
 import {
   TextInput,
 } from "../../components/FormComponents/InputComponents";
-import {
-  nameSchema,
-  textareaSchema,
-} from "../../utils/validation";
+import { RichTextEditor } from "../../components/FormComponents/RichTextEditor/RichTextEditor";
+import { useUpdateAdditionalFeeCategory } from "../../hooks/additionalFee/useUpdateAdditionalFeeCategory";
+import { useFormError } from "../../hooks/form/useFormError";
 import {
   hasNonEmptyValue,
   optionalValidateObject,
 } from "../../utils/functions";
-import HorizontalDashedLine from "../../components/DashedLine/HorizonetalDashedLine";
-import FormErrorBanner from "../../components/errors/FormErrorBanner";
-import { useFormError } from "../../hooks/form/useFormError";
-import { RichTextEditor } from "../../components/FormComponents/RichTextEditor/RichTextEditor";
-import Button from "../../components/Buttons/Button";
+import {
+  textareaSchema,
+  titleSchema
+} from "../../utils/validation";
 function UpdateAdditionalFeeCategory({ handleClose, drawerData }) {
   const { id: categoryId, title, description } = drawerData;
-  console.log(drawerData);
   const { mutate: updateCategory, isPending } =
     useUpdateAdditionalFeeCategory(handleClose);
   const { formError, errorBannerRef, setClientError, handleServerError, clearFormError } =
@@ -69,7 +68,7 @@ function UpdateAdditionalFeeCategory({ handleClose, drawerData }) {
               onValidationChange={(value) =>
                 handleStateChange("title", value, setFieldValid)
               }
-              validationSchema={nameSchema({
+              validationSchema={titleSchema({
                 min: 3,
                 max: 100,
                 required: false,
