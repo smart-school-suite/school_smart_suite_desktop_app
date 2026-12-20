@@ -2,6 +2,7 @@ import { motion } from "framer-motion";
 import { useSelector } from "react-redux";
 import { Outlet, useNavigate } from "react-router-dom";
 import { CourseIcon } from "../icons/Icons";
+import T from "../i18n/T";
 const EXAM_TABS = [
   {
     title: "Exam Timetable",
@@ -66,7 +67,7 @@ export function TimetablePageLayout({ heading, tabs }) {
                     }`}
                   >
                     <div className="d-flex flex-row align-items-center gap-1">
-                      <span>{tab.title}</span>
+                      <span><T>{tab.title}</T></span>
                     </div>
                   </button>
                   <div

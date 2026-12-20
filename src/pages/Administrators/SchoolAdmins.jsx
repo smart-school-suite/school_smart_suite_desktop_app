@@ -51,6 +51,7 @@ import { useGetSchoolAdmins } from "../../hooks/schoolAdmin/useGetSchoolAdmins";
 import { SchoolAdminIcon } from "../../icons/Icons";
 import { SCHOOL_ADMIN_COLUMNS } from "../../utils/administrator/schoolAdminColumns";
 import { schoolAdminColDefs } from "../../utils/table/colDefs/schoolAdmin/schoolAdminColDefs";
+import T, { tr } from "../../i18n/T";
 function SchoolAdmins() {
   const tableRef = useRef();
   const tableWrapperRef = useRef(null);
@@ -110,7 +111,7 @@ function SchoolAdmins() {
                     <SchoolAdminIcon />
                   </div>
                   <span className="fw-semibold font-size-sm">
-                    Manage School Admins
+                    <T>Manage School Admins</T>
                   </span>
                 </div>
                 <div className="d-flex flex-row align-items-center gap-2">
@@ -133,17 +134,17 @@ function SchoolAdmins() {
                     }}
                   >
                     <Button variant="secondary" iconRight={ArrowUpFromLine}>
-                      Import
+                      <T>Import</T>
                     </Button>
                   </ModalButton>
                   <DrawerTrigger
-                    title="Create Admin"
+                    title={tr("Create Admin")}
                     placement="right"
                     drawerChildren={CreateSchoolAdmin}
                     size="md"
                   >
                     <Button className="text-capitalize">
-                      <span>Create Admin</span>
+                      <span><T>Create Admin</T></span>
                     </Button>
                   </DrawerTrigger>
                 </div>

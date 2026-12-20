@@ -1,6 +1,7 @@
 import { formatNumber } from "../../utils/functions";
 import { DashboardPanel, PanelError, PanelSkeleton } from "../Dashboard/DashboardPanel";
 import { useDropoutByLevel } from "../../hooks/dashboard/useDashboardData";
+import T from "../../i18n/T";
 
 const TITLE = "Dropout By Level";
 
@@ -16,10 +17,10 @@ function StudentLevelDropoutRate() {
           <thead>
             <tr>
               <th>#</th>
-              <th>Level</th>
-              <th>Enrollment</th>
-              <th>Dropout</th>
-              <th>Rate</th>
+              <th><T ns="dashboard">Level</T></th>
+              <th><T ns="dashboard">Enrollment</T></th>
+              <th><T ns="dashboard">Dropout</T></th>
+              <th><T ns="dashboard">Rate</T></th>
             </tr>
           </thead>
           <tbody>
@@ -34,7 +35,7 @@ function StudentLevelDropoutRate() {
             ))}
             {rows.length === 0 && (
               <tr>
-                <td colSpan={5} className="text-iron-500">No dropout data for this year yet.</td>
+                <td colSpan={5} className="text-iron-500"><T ns="dashboard">No dropout data for this year yet.</T></td>
               </tr>
             )}
           </tbody>

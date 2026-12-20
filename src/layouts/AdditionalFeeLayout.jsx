@@ -9,6 +9,7 @@ import CreateAdditionalFeeCategory from "../DrawerContent/AdditionalFeeCategory/
 import Button from "../components/Buttons/Button";
 import { useMemo } from "react";
 import { ADDITIONAL_FEE_IMPORT_TRIGGER_MAP } from "../utils/maps/additionalFee/additionalFeeImportMap";
+import T, { tr } from "../i18n/T";
 const CATEGORY_PATH = "/additional-fee/category";
 function AdditionalFeeLayout() {
   const darkMode = useSelector((state) => state.theme.darkMode);
@@ -57,7 +58,7 @@ function AdditionalFeeLayout() {
                 <MoneyIcon />
               </div>
               <span className="font-size-sm fw-semibold">
-                Manage Additional Fee
+                <T>Manage Additional Fee</T>
               </span>
             </div>
             <div className="d-flex flex-row align-items-center gap-2">
@@ -65,12 +66,12 @@ function AdditionalFeeLayout() {
               <ImportTrigger />
               {location.pathname === CATEGORY_PATH && (
                 <DrawerTrigger
-                  title="Create Additional Fee Category"
+                  title={tr("Create Additional Fee Category")}
                   placement="right"
                   drawerChildren={CreateAdditionalFeeCategory}
                 >
                   <Button className="text-capitalize">
-                    <span>Create Category</span>
+                    <span><T>Create Category</T></span>
                   </Button>
                 </DrawerTrigger>
               )}
@@ -91,7 +92,7 @@ function AdditionalFeeLayout() {
                     }`}
                   >
                     <div className="d-flex flex-row align-items-center gap-1">
-                      <span>{tab.title}</span>
+                      <span><T>{tab.title}</T></span>
                     </div>
                   </button>
                   <div

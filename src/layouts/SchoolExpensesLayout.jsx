@@ -6,6 +6,7 @@ import DrawerTrigger from "../components/drawer/DrawerTrigger";
 import CreateExpenseCategory from "../DrawerContent/ExpenseCategory/CreateExpenseCategory";
 import CreateSchoolExpense from "../DrawerContent/SchoolExpenses/CreateSchoolExpense";
 import { MoneyIcon } from "../icons/Icons";
+import T from "../i18n/T";
 const CATEGORY_PATH = "/school-expense-category";
 function SchoolExpensesLayout() {
   const darkMode = useSelector((state) => state.theme.darkMode);
@@ -44,7 +45,7 @@ function SchoolExpensesLayout() {
                 <MoneyIcon size={16} />
               </div>
               <span className="font-size-sm fw-semibold">
-                Manage School Expense
+                <T>Manage School Expense</T>
               </span>
             </div>
             <div className="d-flex flex-row align-items-center gap-2">
@@ -75,7 +76,7 @@ function SchoolExpensesLayout() {
                     }`}
                   >
                     <div className="d-flex flex-row align-items-center gap-1">
-                      <span>{tab.title}</span>
+                      <span><T>{tab.title}</T></span>
                     </div>
                   </button>
                   <div

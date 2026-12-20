@@ -23,6 +23,7 @@ import { TableFilterLayout } from "../../components/TableFilters/TableFilterPane
 import { useTableFilters } from "../../components/TableFilters/useTableFilters";
 import BulkActionsToast from "../../components/Toast/BulkActionsToast";
 import { MODAL_SIZE } from "@/constants/ui";
+import T from "../../i18n/T";
 function StudentResit() {
   const { data: studentResits, isLoading, error } = useGetStudentResits();
   const darkMode = useSelector((state) => state.theme.darkMode);
@@ -102,7 +103,7 @@ function StudentResit() {
                     <RepeatIcon />
                   </div>
                   <span className="fw-semibold font-size-sm">
-                    Manage Resits
+                    <T>Manage Resits</T>
                   </span>
                 </div>
                 <div className="d-flex flex-row align-items-center gap-2">

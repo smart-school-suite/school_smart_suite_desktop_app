@@ -6,6 +6,7 @@ import Button from "../components/Buttons/Button";
 import DrawerTrigger from "../components/drawer/DrawerTrigger";
 import CreateElection from "../DrawerContent/Election/CreateElection";
 import { ElectionIcon } from "../icons/Icons";
+import T, { tr } from "../i18n/T";
 const TABS = [
   { title: "Elections", path: "/elections" },
   { title: "Types", path: "/election-type" },
@@ -35,17 +36,17 @@ function SchoolElectionLayout() {
               >
                 <ElectionIcon size={16} />
               </div>
-              <span className="font-size-sm fw-semibold">Manage Elections</span>
+              <span className="font-size-sm fw-semibold"><T>Manage Elections</T></span>
             </div>
             <DrawerTrigger 
-             title="Create Election" 
+             title={tr("Create Election")} 
              placement="right" 
              drawerChildren={CreateElection}
              size="lg"
              >
               <Button>
                 <Plus size={15} />
-                <span>Create Election</span>
+                <span><T>Create Election</T></span>
               </Button>
             </DrawerTrigger>
           </div>
@@ -58,7 +59,7 @@ function SchoolElectionLayout() {
                     onClick={() => navigate(tab.path)}
                     className={`border-none transparent-bg transition-four-sec ${isActive ? "color-primary fw-medium" : "text-muted"}`}
                   >
-                    {tab.title}
+                    <T>{tab.title}</T>
                   </button>
                   <div style={{ height: "0.1rem", width: "100%", position: "relative" }}>
                     {isActive ? (

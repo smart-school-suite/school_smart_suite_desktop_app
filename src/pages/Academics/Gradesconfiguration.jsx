@@ -56,6 +56,7 @@ import { GRADE_SCALE_COLUMNS } from "../../utils/gradeScale/gradeScaleColumns";
 import { gradeScaleColDefs } from "../../utils/table/colDefs/gradeScale/gradeScaleColDefs";
 import { gradeScaleImportColDefs } from "../../utils/table/colDefs/gradeScale/gradeScaleImportColDefs";
 import { MODAL_SIZE } from "@/constants/ui";
+import T from "../../i18n/T";
 function Gradesconfiguration() {
   const { data: gradeScales, isLoading, error } = useGetGradeScaleCategories();
   const tableWrapperRef = useRef(null);
@@ -115,7 +116,7 @@ function Gradesconfiguration() {
                     <GradeIcon />
                   </div>
                   <span className="fw-semibold font-size-sm">
-                    Manage Grade Scale
+                    <T>Manage Grade Scale</T>
                   </span>
                 </div>
                 <div className="d-flex flex-row align-items-center gap-2">
@@ -138,7 +139,7 @@ function Gradesconfiguration() {
                     }}
                   >
                     <Button variant="secondary" iconRight={ArrowUpFromLine}>
-                      Import
+                      <T>Import</T>
                     </Button>
                   </ModalButton>
                 </div>

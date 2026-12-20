@@ -8,6 +8,7 @@ import DrawerTrigger from "../components/drawer/DrawerTrigger";
 import CreateEventWizzard from "../DrawerContent/SchoolEvent/CreateSchoolEvent/CreateEventWizzard";
 import CreateCategory from "../DrawerContent/EventCategory/CreateCategory";
 import { useGetSchoolEventSummary } from "../hooks/schoolEvent/useGetSchoolEvents";
+import T, { tr } from "../i18n/T";
 const CATEGORY_PATH = "/event-categories";
 
 function SchoolEventLayout() {
@@ -49,24 +50,24 @@ function SchoolEventLayout() {
               >
                 <CalendarHeart size={16} strokeWidth={1}/>
               </div>
-              <span className="font-size-sm fw-semibold">Manage School Events</span>
+              <span className="font-size-sm fw-semibold"><T>Manage School Events</T></span>
             </div>
             <div className="d-flex flex-row align-items-center gap-2">
               {onCategories ? (
                 <DrawerTrigger
                   key="category"
-                  title="Create Event Category"
+                  title={tr("Create Event Category")}
                   placement="right"
                   drawerChildren={CreateCategory}
                 >
                   <Button className="text-capitalize">
-                    <span>Create Category</span>
+                    <span><T>Create Category</T></span>
                   </Button>
                 </DrawerTrigger>
               ) : (
                 <DrawerTrigger
                   key="event"
-                  title="Create School Event"
+                  title={tr("Create School Event")}
                   placement="right"
                   drawerChildren={CreateEventWizzard}
                   closeOnOutsideClick={false}
@@ -75,7 +76,7 @@ function SchoolEventLayout() {
                   size={DRAWER_SIZE.LG}
                 >
                   <Button className="text-capitalize">
-                    <span>Create Event</span>
+                    <span><T>Create Event</T></span>
                   </Button>
                 </DrawerTrigger>
               )}
@@ -96,7 +97,7 @@ function SchoolEventLayout() {
                     }`}
                   >
                     <div className="d-flex flex-row align-items-center gap-1">
-                      <span>{tab.title}</span>
+                      <span><T>{tab.title}</T></span>
                       <span>{tab?.count}</span>
                     </div>
                   </button>

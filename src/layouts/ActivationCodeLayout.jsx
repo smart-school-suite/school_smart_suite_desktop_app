@@ -5,6 +5,7 @@ import Button from "../components/Buttons/Button";
 import DrawerTrigger from "../components/drawer/DrawerTrigger";
 import ActivationCodePurchaseWizzard from "../DrawerContent/ActivationCode/ActivationCodePurchaseWizzard";
 import { ActivationCodeIcon } from "../icons/Icons";
+import T, { tr } from "../i18n/T";
 function ActivationCodeLayout() {
   const darkMode = useSelector((state) => state.theme.darkMode);
   const navigate = useNavigate();
@@ -50,19 +51,19 @@ function ActivationCodeLayout() {
                 <ActivationCodeIcon />
               </div>
               <span className="font-size-sm fw-semibold">
-                Manage Activation Code
+                <T>Manage Activation Code</T>
               </span>
             </div>
             <div className="d-flex flex-row align-items-center gap-2">
               <DrawerTrigger
-                title="Purchase Activation Code"
+                title={tr("Purchase Activation Code")}
                 placement="right"
                 drawerChildren={ActivationCodePurchaseWizzard}
                 closeOnOutsideClick={false}
                 closeOnEscape={false}
               >
                 <Button className="text-capitalize">
-                  <span>Purchase Activation Code</span>
+                  <span><T>Purchase Activation Code</T></span>
                 </Button>
               </DrawerTrigger>
             </div>
@@ -82,7 +83,7 @@ function ActivationCodeLayout() {
                     }`}
                   >
                     <div className="d-flex flex-row align-items-center gap-1">
-                      <span>{tab.title}</span>
+                      <span><T>{tab.title}</T></span>
                     </div>
                   </button>
                   <div

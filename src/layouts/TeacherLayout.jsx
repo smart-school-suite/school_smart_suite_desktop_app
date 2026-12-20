@@ -8,6 +8,7 @@ import JobPopOver from "../components/Popover/JobPopover";
 import CreateTeacher from "../DrawerContent/Teacher/CreateTeacher";
 import { TeacherIcon } from "../icons/Icons";
 import { TEACHER_IMPORT_TRIGGER_MAP } from "../utils/maps/teacher/teacherImportMap";
+import T, { tr } from "../i18n/T";
 export const sideBarData = [
   { title: "Teacher", path: "/teacher" },
   { title: "Teacher Course", path: "/teacher-course" },
@@ -46,20 +47,20 @@ function TeacherLayout() {
               >
                 <TeacherIcon />
               </div>
-              <span className="font-size-sm fw-semibold">Manage Teachers</span>
+              <span className="font-size-sm fw-semibold"><T>Manage Teachers</T></span>
             </div>
             <div className="d-flex flex-row align-items-center gap-2">
               <JobPopOver category="Teacher" />
               <ImportTrigger />
               {location.pathname === sideBarData[0].path && (
                 <DrawerTrigger
-                  title="Create Teacher"
+                  title={tr("Create Teacher")}
                   placement="right"
                   drawerChildren={CreateTeacher}
                   size="lg"
                 >
                   <Button className="text-capitalize">
-                    <span>create teacher</span>
+                    <span><T>create teacher</T></span>
                   </Button>
                 </DrawerTrigger>
               )}
@@ -80,7 +81,7 @@ function TeacherLayout() {
                     }`}
                   >
                     <div className="d-flex flex-row align-items-center gap-1">
-                      <span>{tab.title}</span>
+                      <span><T>{tab.title}</T></span>
                     </div>
                   </button>
                   <div

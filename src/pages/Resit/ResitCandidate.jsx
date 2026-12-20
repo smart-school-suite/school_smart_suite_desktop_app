@@ -29,6 +29,7 @@ import { useTableFilters } from "../../components/TableFilters/useTableFilters";
 import BulkActionsToast from "../../components/Toast/BulkActionsToast";
 import CustomTooltip from "../../components/Tooltips/Tooltip";
 import { MODAL_SIZE } from "@/constants/ui";
+import T from "../../i18n/T";
 function ResitCandidates() {
   const { data: resitCandidates, isLoading, error } = useGetResitCandidates();
   const dispatch = useDispatch();
@@ -108,7 +109,7 @@ function ResitCandidates() {
                     <ExamCandidateIcon />
                   </div>
                   <span className="fw-semibold font-size-sm">
-                    Manage Resit Candidates
+                    <T>Manage Resit Candidates</T>
                   </span>
                 </div>
                 <div className="d-flex flex-row align-items-center gap-2">
