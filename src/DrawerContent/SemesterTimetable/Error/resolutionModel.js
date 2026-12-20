@@ -78,7 +78,8 @@ export const overallStatus = (insight) => {
   if (status === "pending") return { label: "Not generated yet", tone: "muted" };
   if (status === "generating") return { label: "Generating", tone: "muted" };
   if (summary.blocking_count > 0) return { label: "Not usable", tone: "danger" };
-  if (summary.warning_count > 0) return { label: "Usable", tone: "warn" };
+  // Usable is a success: warnings are requests not honoured, not a broken timetable.
+  if (summary.warning_count > 0) return { label: "Usable", tone: "success" };
   if (status === "failed" || status === "error") return { label: "Not generated", tone: "danger" };
   return { label: "Ready", tone: "success" };
 };

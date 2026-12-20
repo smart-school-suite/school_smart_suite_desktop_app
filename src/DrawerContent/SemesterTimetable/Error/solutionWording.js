@@ -21,21 +21,21 @@ import {
 // definition name the API writes into titles and step labels, e.g.
 // "Keep the teacher requested slot (Emmanuel Ndi) as it is and adjust the rest".
 const KINDS = [
-  { key: "teacher_requested_time_windows", name: "teacher requested slot", label: "Teaching time", icon: GraduationCap },
-  { key: "requested_free_period", name: "requested free period", label: "Free period", icon: Coffee },
-  { key: "course_requested_time_slots", name: "course requested slot", label: "Course time", icon: BookOpen },
-  { key: "requested_assignments", name: "requested assignment", label: "Requested lesson", icon: CalendarClock },
-  { key: "hall_requested_time_windows", name: "hall requested slot", label: "Hall time", icon: Building2 },
-  { key: "required_joint_course_periods", name: "joint course", label: "Joint course", icon: Users },
-  { key: "teacher_daily_hours", name: "teacher daily hours", label: "Daily teaching limit", icon: Hourglass },
-  { key: "teacher_weekly_hours", name: "teacher weekly hours", label: "Weekly teaching limit", icon: Hourglass },
-  { key: "course_daily_frequency", name: "course daily frequency", label: "Daily course limit", icon: Repeat },
-  { key: "schedule_periods_per_day", name: "classes per day", label: "Classes per day", icon: Rows3 },
-  { key: "schedule_free_periods_per_day", name: "daily free period limit", label: "Free period limit", icon: Rows3 },
-  { key: "break_period", name: "break period", label: "Break", icon: Pause },
-  { key: "operational_period", name: "operational period", label: "School hours", icon: Clock },
-  { key: "schedule_period_duration_minutes", name: "period duration", label: "Lesson length", icon: Timer },
-  { key: null, name: "teacher outside preferred hours", label: "Preferred hours", icon: Clock },
+  { key: "teacher_requested_time_windows", group: "teacher", name: "teacher requested slot", label: "Teaching time", icon: GraduationCap },
+  { key: "requested_free_period", group: "free", name: "requested free period", label: "Free period", icon: Coffee },
+  { key: "course_requested_time_slots", group: "course", name: "course requested slot", label: "Course time", icon: BookOpen },
+  { key: "requested_assignments", group: "course", name: "requested assignment", label: "Requested lesson", icon: CalendarClock },
+  { key: "hall_requested_time_windows", group: "room", name: "hall requested slot", label: "Hall time", icon: Building2 },
+  { key: "required_joint_course_periods", group: "course", name: "joint course", label: "Joint course", icon: Users },
+  { key: "teacher_daily_hours", group: "teacher", name: "teacher daily hours", label: "Daily teaching limit", icon: Hourglass },
+  { key: "teacher_weekly_hours", group: "teacher", name: "teacher weekly hours", label: "Weekly teaching limit", icon: Hourglass },
+  { key: "course_daily_frequency", group: "limit", name: "course daily frequency", label: "Daily course limit", icon: Repeat },
+  { key: "schedule_periods_per_day", group: "limit", name: "classes per day", label: "Classes per day", icon: Rows3 },
+  { key: "schedule_free_periods_per_day", group: "limit", name: "daily free period limit", label: "Free period limit", icon: Rows3 },
+  { key: "break_period", group: "schedule", name: "break period", label: "Break", icon: Pause },
+  { key: "operational_period", group: "schedule", name: "operational period", label: "School hours", icon: Clock },
+  { key: "schedule_period_duration_minutes", group: "schedule", name: "period duration", label: "Lesson length", icon: Timer },
+  { key: null, group: "teacher", name: "teacher outside preferred hours", label: "Preferred hours", icon: Clock },
 ];
 // Longest names first, so "requested free period" wins over shorter overlaps.
 const BY_NAME = [...KINDS].sort((a, b) => b.name.length - a.name.length);
@@ -71,10 +71,30 @@ const toSpan = (time) => {
 /* Connected problems                                                  */
 /* ------------------------------------------------------------------ */
 
+// What a clash is about, by the kind of request involved. When every request
+// is of one group the heading names it; mixed requests are scheduling requests.
+const CONFLICT_BY_GROUP = {
+  teacher: "Teacher availability conflict",
+  room: "Room allocation conflict",
+  course: "Overlapping course assignments",
+  limit: "Conflicting daily limits",
+  schedule: "Conflicting school hours",
+};
+
+const joinLabels = (labels) =>
+  labels.length < 2
+    ? labels[0] ?? ""
+    : `${labels.slice(0, -1).join(", ")} and ${lower(labels[labels.length - 1])}`;
+
 /**
  * One explanation for a group of connected issues. When every request has a
  * time and they all overlap, the group is a clash between those requests;
  * otherwise the issues share an obstacle and keep their own reasons.
+ *
+ *   heading  — what kind of conflict it is ("Conflicting scheduling requests")
+ *   subject  — which requests ("Teaching time and free period")
+ *   slot     — the time they share, when they share one exactly ("13:00–14:00")
+ *   sentence — the consequence, without repeating the slot
  */
 export const describeConnected = (problem) => {
   const issues = problem?.issues ?? [];
@@ -82,28 +102,31 @@ export const describeConnected = (problem) => {
   const timed = spans.length > 1 && spans.every(Boolean);
   const overlap = timed && Math.max(...spans.map((s) => s.start)) < Math.min(...spans.map((s) => s.end));
   const sameTime = overlap && issues.every((issue) => issue.time === issues[0].time);
-  const labels = issues.map((issue) => kindOfIssue(issue)?.label ?? issue.title);
+  const kinds = issues.map(kindOfIssue);
+  const labels = [...new Set(kinds.map((kind, index) => kind?.label ?? issues[index].title))];
   const count = issues.length;
 
   if (!overlap) {
     return {
       clash: false,
       heading: problem?.title,
+      subject: null,
+      slot: null,
       sentence: "They are held up by the same thing, so they are fixed together.",
     };
   }
 
-  const distinct = [...new Set(labels)];
-  const heading =
-    count === 2 && distinct.length === 2
-      ? `${distinct[0]} and ${lower(distinct[1])} clash`
-      : `${count} requests clash`;
-  const when = sameTime ? `ask for ${issues[0].time}` : "overlap";
+  const groups = new Set(kinds.map((kind) => kind?.group ?? "other"));
+  const only = groups.size === 1 ? [...groups][0] : null;
   const outcome = count === 2 ? "only one can be kept" : "not all of them can be kept";
   return {
     clash: true,
-    heading,
-    sentence: `${count === 2 ? "Both" : `All ${count}`} requests ${when} on ${problem.day_label ?? "this day"}, so ${outcome}.`,
+    heading: CONFLICT_BY_GROUP[only] ?? "Conflicting scheduling requests",
+    subject: labels.length === count ? joinLabels(labels) : `${count} requests`,
+    slot: sameTime ? issues[0].time : null,
+    sentence: sameTime
+      ? `${count === 2 ? "Both" : `All ${count}`} requests ask for the same time, so ${outcome}.`
+      : `${count === 2 ? "Both" : `All ${count}`} requests overlap, so ${outcome}.`,
   };
 };
 
