@@ -1,9 +1,12 @@
 import Switch from "../../../../components/FormComponents/InputComponents/Switch";
 import LevelResitBillingFeeSetting from "../../../../DrawerContent/Setting/Resit/LevelResitBillingFeeSetting";
 import GeneralResitFeeSetting from "../../../../ModalContent/Setting/Resit/GeneralResitFeeSetting";
+import ResitScheduleSetting, { resitScheduleLabel } from "../../../../ModalContent/Setting/Resit/ResitScheduleSetting";
+import LevelResitScheduleSetting from "../../../../DrawerContent/Setting/Resit/LevelResitScheduleSetting";
 
 const GENERAL_BILLING_KEY = "resitFee.generalBilling";
 const LEVEL_BILLING_KEY = "resitFee.levelBilling";
+const SCHEDULE_KEY = "resit.schedule";
 
 // The two billing switches are mutually exclusive: the API turns the other
 // one off when one is turned on (and on when one is turned off), and the
@@ -45,5 +48,25 @@ export const resitSettingMap = {
     valueType: "json",
     component: LevelResitBillingFeeSetting,
     disabledReason: whileBillingOn(LEVEL_BILLING_KEY, "Use Different Resit Fees by Academic Level"),
+  },
+  // When resits are written: end of each semester, end of the year, or by level.
+  [SCHEDULE_KEY]: {
+    key: SCHEDULE_KEY,
+    order: 5,
+    editor: "modal",
+    valueType: "string",
+    component: ResitScheduleSetting,
+    formatValue: resitScheduleLabel,
+  },
+  "resit.level_schedule": {
+    key: "resit.level_schedule",
+    order: 6,
+    editor: "drawer",
+    valueType: "json",
+    component: LevelResitScheduleSetting,
+    disabledReason: (values) =>
+      values[SCHEDULE_KEY] === "by_level"
+        ? null
+        : "Set When Resits Are Written to By level to change this setting.",
   },
 };

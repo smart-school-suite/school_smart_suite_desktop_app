@@ -101,6 +101,11 @@ function CourseScoreCard({ course, showCa, caMaxScore, inputMax, totalMax, error
             {course?.course_title ?? "Untitled course"}
           </span>
           <span className="text-muted">{course?.course_code ?? "—"}</span>
+          {course?.semesterLabel && (
+            <span className="rounded-pill px-2 bg-primary-50 text-primary-700 fw-semibold align-self-start mt-1" style={{ fontSize: "0.7rem" }}>
+              {course.semesterLabel}
+            </span>
+          )}
         </div>
         <span className="text-muted text-nowrap">{formatNumber(course?.course_credit ?? 0)} credit</span>
       </div>
