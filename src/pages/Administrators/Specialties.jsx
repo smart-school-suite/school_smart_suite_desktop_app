@@ -41,6 +41,7 @@ import { SpecialtyIcon } from "../../icons/Icons";
 import { SPECIALTY_COLUMNS } from "../../utils/specialty/specialtyColumns";
 import { specialtyColDefs } from "../../utils/table/colDefs/specialty/specialtyColDefs";
 import { specialtyImportColDefs } from "../../utils/table/colDefs/specialty/specialtyImportColDefs";
+import T, { tr } from "../../i18n/T";
 function Specialties() {
   const { data: specialty, isLoading, error } = useGetSpecialties();
   const tableRef = useRef();
@@ -91,7 +92,7 @@ function Specialties() {
                 <SpecialtyIcon />
               </div>
               <span className="fw-semibold font-size-sm">
-                Manage Specialties
+                <T>Manage Specialties</T>
               </span>
             </div>
             <div className="d-flex flex-row align-items-center gap-2">
@@ -114,17 +115,17 @@ function Specialties() {
                 }}
               >
                 <Button variant="secondary" iconRight={ArrowUpFromLine}>
-                  Import
+                  <T>Import</T>
                 </Button>
               </ModalButton>
               <DrawerTrigger
-                title="Create Specialty"
+                title={tr("Create Specialty")}
                 placement="right"
                 drawerChildren={CreateSpecialty}
                 size="lg"
               >
                 <Button className="text-capitalize">
-                  <span>Create Specialty</span>
+                  <span><T>Create Specialty</T></span>
                 </Button>
               </DrawerTrigger>
             </div>

@@ -2,6 +2,7 @@ import { PenLine } from "lucide-react";
 import { Children, Fragment, isValidElement } from "react";
 import { useSelector } from "react-redux";
 import HorizontalLine from "../DashedLine/HorizontalLine";
+import T, { tr } from "../../i18n/T";
 
 export function useSettingsTone() {
   const darkMode = useSelector((state) => state.theme.darkMode);
@@ -21,11 +22,11 @@ export function SettingsRow({ icon: Icon, label, value, emptyText, plain, onClic
         <Icon size={16} strokeWidth={1.75} />
       </span>
       <span className="d-flex flex-column flex-grow-1 overflow-hidden gap-1">
-        <span className="text-iron-500 font-size-xs lh-none">{label}</span>
+        <span className="text-iron-500 font-size-xs lh-none"><T>{label}</T></span>
         <span
           className={`text-truncate lh-tight ${value ? `fw-medium ${plain ? "" : "text-capitalize"}` : readOnly ? "text-iron-400" : "text-primary-600"}`}
         >
-          {value || emptyText}
+          {value || <T>{emptyText}</T>}
         </span>
       </span>
     </>
@@ -43,7 +44,7 @@ export function SettingsRow({ icon: Icon, label, value, emptyText, plain, onClic
     >
       {content}
       <PenLine size={15} strokeWidth={1.75} className="text-iron-400 flex-shrink-0" aria-hidden="true" />
-      <span className="visually-hidden">Edit {label.toLowerCase()}</span>
+      <span className="visually-hidden">{tr("Edit {{field}}", { field: tr(label).toLowerCase() })}</span>
     </button>
   );
 }
@@ -81,7 +82,7 @@ export function SettingsSection({
         <span
           className={`font-size-xs fw-semibold text-uppercase tracking-wider ${sectionTone === "danger" ? "text-red-600" : "text-iron-500"}`}
         >
-          {title}
+          <T>{title}</T>
         </span>
         {action}
       </div>

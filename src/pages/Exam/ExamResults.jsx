@@ -22,6 +22,7 @@ import { TableFilterLayout } from "../../components/TableFilters/TableFilterPane
 import { useTableFilters } from "../../components/TableFilters/useTableFilters";
 import Button from "../../components/Buttons/Button";
 import { DRAWER_SIZE, MODAL_SIZE } from "@/constants/ui";
+import T from "../../i18n/T";
 function ExamResults() {
   const { data: exams, isLoading, error } = useGetExams();
   const tableWrapperRef = useRef(null);
@@ -86,14 +87,14 @@ function ExamResults() {
                     <ExamIcon />
                   </div>
                   <span className="fw-semibold font-size-sm">
-                    Manage Exam Result
+                    <T>Manage Exam Result</T>
                   </span>
                 </div>
                 <div className="d-flex flex-row align-items-center gap-2">
                   <JobPopOver category={"Exam"} />
                   <ModalButton>
                     <Button variant="secondary" iconRight="tabler:arrow-down">
-                      Import
+                      <T>Import</T>
                     </Button>
                   </ModalButton>
                 </div>

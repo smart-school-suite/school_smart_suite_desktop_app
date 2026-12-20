@@ -32,6 +32,7 @@ import BulkDeleteExam from "../../ModalContent/Exams/BulkDeleteExam";
 import DeleteExam from "../../ModalContent/Exams/DeleteExam";
 import { examColDefs } from "../../utils/table/colDefs/exam/examColDefs";
 import { MODAL_SIZE } from "@/constants/ui";
+import T, { tr } from "../../i18n/T";
 function Exam() {
   const { data: exams, isLoading, error } = useGetExams();
   const tableWrapperRef = useRef(null);
@@ -82,17 +83,17 @@ function Exam() {
               >
                 <ExamIcon />
               </div>
-              <span className="fw-semibold font-size-sm">Manage Exams</span>
+              <span className="fw-semibold font-size-sm"><T>Manage Exams</T></span>
             </div>
             <div className="d-flex flex-row align-items-center gap-2">
               <JobPopOver category={"Exam"} />
               <ModalButton>
                 <Button variant="secondary" iconRight="tabler:arrow-down">
-                  Import
+                  <T>Import</T>
                 </Button>
               </ModalButton>
               <DrawerTrigger
-                title="Create Exam"
+                title={tr("Create Exam")}
                 placement="right"
                 drawerChildren={CreateExamWizzard}
                 showHeader={false}
@@ -100,7 +101,7 @@ function Exam() {
                 size="lg"
               >
                 <Button className="text-capitalize">
-                  <span>Create Exam</span>
+                  <span><T>Create Exam</T></span>
                 </Button>
               </DrawerTrigger>
             </div>

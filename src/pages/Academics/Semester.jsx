@@ -28,6 +28,7 @@ import DrawerTrigger from "../../components/drawer/DrawerTrigger";
 import { useGetSchoolSemesters } from "../../hooks/schoolSemester/useGetSchoolSemesters";
 import { SemesterIcon } from "../../icons/Icons";
 import { semesterColDefs } from "../../utils/table/colDefs/semester/semesterColDefs";
+import T, { tr } from "../../i18n/T";
 function Semester() {
   const tableWrapperRef = useRef(null);
   const { data: schoolSemesters, isLoading, error } = useGetSchoolSemesters();
@@ -76,23 +77,23 @@ function Semester() {
               >
                 <SemesterIcon />
               </div>
-              <span className="fw-semibold font-size-sm">Manage Semester</span>
+              <span className="fw-semibold font-size-sm"><T>Manage Semester</T></span>
             </div>
             <div className="d-flex flex-row align-items-center gap-2">
               <JobPopOver />
               <ModalButton>
                 <Button variant="secondary" iconRight={ArrowDown}>
-                  Import
+                  <T>Import</T>
                 </Button>
               </ModalButton>
               <DrawerTrigger
-                title="Create Semester"
+                title={tr("Create Semester")}
                 placement="right"
                 drawerChildren={CreateSemester}
                 size={DRAWER_SIZE.MD}
               >
                 <Button className="text-capitalize">
-                  <span>Create Semester</span>
+                  <span><T>Create Semester</T></span>
                 </Button>
               </DrawerTrigger>
             </div>

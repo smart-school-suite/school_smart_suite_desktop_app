@@ -2,6 +2,7 @@ import { Outlet, useLocation, useNavigate } from "react-router-dom";
 import { MoneyIcon } from "../icons/Icons";
 import { useSelector } from "react-redux";
 import { motion } from "framer-motion";
+import T from "../i18n/T";
 function ResitFeeLayout() {
   const darkMode = useSelector((state) => state.theme.darkMode);
   const navigate = useNavigate();
@@ -35,7 +36,7 @@ function ResitFeeLayout() {
                 <MoneyIcon size={16} />
               </div>
               <span className="font-size-sm fw-semibold">
-                Manage Resit Fee
+                <T>Manage Resit Fee</T>
               </span>
             </div>
           </div>
@@ -54,7 +55,7 @@ function ResitFeeLayout() {
                     }`}
                   >
                     <div className="d-flex flex-row align-items-center gap-1">
-                      <span>{tab.title}</span>
+                      <span><T>{tab.title}</T></span>
                     </div>
                   </button>
                   <div

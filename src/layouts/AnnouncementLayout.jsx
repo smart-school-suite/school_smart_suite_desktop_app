@@ -8,6 +8,7 @@ import DrawerTrigger from "../components/drawer/DrawerTrigger";
 import CreateAnnouncementWizzard from "../DrawerContent/Announcement/CreateAnnouncement/CreateAnnouncementWizzard";
 import CreateAnnouncementCategory from "../DrawerContent/AnnouncementCategory/CreateAnnouncementCategory";
 import { useGetAnnouncementSummary } from "../hooks/announcement/useGetAnnouncementSummary";
+import T, { tr } from "../i18n/T";
 function AnnouncementLayout() {
   const darkMode = useSelector((state) => state.theme.darkMode);
   const { data: summary, isLoading } = useGetAnnouncementSummary();
@@ -64,24 +65,24 @@ function AnnouncementLayout() {
                 <Megaphone size={16} />
               </div>
               <span className="font-size-sm fw-semibold">
-                Manage Announcements
+                <T>Manage Announcements</T>
               </span>
             </div>
             <div className="d-flex flex-row align-items-center gap-2">
   
               {onCategoryTab ? (
                 <DrawerTrigger
-                  title="Create Announcement Category"
+                  title={tr("Create Announcement Category")}
                   placement="right"
                   drawerChildren={CreateAnnouncementCategory}
                 >
                   <Button className="text-capitalize">
-                    <span>Create Category</span>
+                    <span><T>Create Category</T></span>
                   </Button>
                 </DrawerTrigger>
               ) : (
                 <DrawerTrigger
-                  title="Create Announcement"
+                  title={tr("Create Announcement")}
                   placement="right"
                   drawerChildren={CreateAnnouncementWizzard}
                   closeOnOutsideClick={false}
@@ -90,7 +91,7 @@ function AnnouncementLayout() {
                   size={DRAWER_SIZE.LG}
                 >
                   <Button className="text-capitalize">
-                    <span>Create Announcement</span>
+                    <span><T>Create Announcement</T></span>
                   </Button>
                 </DrawerTrigger>
               )}
@@ -111,7 +112,7 @@ function AnnouncementLayout() {
                     }`}
                   >
                     <div className="d-flex flex-row align-items-center gap-1">
-                      <span>{tab.title}</span>
+                      <span><T>{tab.title}</T></span>
                       <span>{tab?.count}</span>
                     </div>
                   </button>

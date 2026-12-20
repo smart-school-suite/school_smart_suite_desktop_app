@@ -35,6 +35,7 @@ import TableToolbar from "../../components/TableFilters/TableToolbar";
 import { TableFilterLayout } from "../../components/TableFilters/TableFilterPanel";
 import { useTableFilters } from "../../components/TableFilters/useTableFilters";
 import { MODAL_SIZE } from "@/constants/ui";
+import T from "../../i18n/T";
 function ExamCandidates() {
   const { data: examCandidates, isLoading, error } = useGetExamCandidates();
   const dispatch = useDispatch();
@@ -114,7 +115,7 @@ function ExamCandidates() {
                     <ExamCandidateIcon />
                   </div>
                   <span className="fw-semibold font-size-sm">
-                    Manage Exam Candidates
+                    <T>Manage Exam Candidates</T>
                   </span>
                 </div>
                 <div className="d-flex flex-row align-items-center gap-2">

@@ -45,6 +45,7 @@ import { TableFilterLayout } from "../../components/TableFilters/TableFilterPane
 import { useTableFilters } from "../../components/TableFilters/useTableFilters";
 import Button from "../../components/Buttons/Button";
 import { MODAL_SIZE } from "@/constants/ui";
+import T, { tr } from "../../i18n/T";
 function Parents() {
   const { data: guardians, isLoading, error } = useGetAllParents();
   const tableRef = useRef();
@@ -93,7 +94,7 @@ function Parents() {
               >
                 <ParentIcon />
               </div>
-              <span className="fw-semibold font-size-sm">Manage Guardian</span>
+              <span className="fw-semibold font-size-sm"><T>Manage Guardian</T></span>
             </div>
             <div className="d-flex flex-row align-items-center gap-2">
               <JobPopOver category={"Parent"} />
@@ -115,16 +116,16 @@ function Parents() {
                 }}
               >
                 <Button variant="secondary" iconRight={ArrowDown}>
-                  Import
+                  <T>Import</T>
                 </Button>
               </ModalButton>
               <DrawerTrigger
-                title="Create Guardian"
+                title={tr("Create Guardian")}
                 placement="right"
                 drawerChildren={CreateGuardian}
               >
                 <Button className="text-capitalize">
-                  <span>Create Guardian</span>
+                  <span><T>Create Guardian</T></span>
                 </Button>
               </DrawerTrigger>
             </div>

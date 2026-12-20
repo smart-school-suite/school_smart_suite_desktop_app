@@ -40,6 +40,7 @@ import { TableFilterLayout } from "../../components/TableFilters/TableFilterPane
 import { useTableFilters } from "../../components/TableFilters/useTableFilters";
 import Button from "../../components/Buttons/Button";
 import { MODAL_SIZE } from "@/constants/ui";
+import T, { tr } from "../../i18n/T";
 function StudentBatches() {
   const { data: studentBatches, isLoading, error } = useGetBatches();
   const tableRef = useRef();
@@ -88,7 +89,7 @@ function StudentBatches() {
               >
                 <BatchIcon />
               </div>
-              <span className="fw-semibold font-size-sm">Manage Batches</span>
+              <span className="fw-semibold font-size-sm"><T>Manage Batches</T></span>
             </div>
             <div className="d-flex flex-row align-items-center gap-2">
               <JobPopOver category={"Student Batch"} />
@@ -110,16 +111,16 @@ function StudentBatches() {
                 }}
               >
                 <Button variant="secondary" iconRight={ArrowDown}>
-                  Import
+                  <T>Import</T>
                 </Button>
               </ModalButton>
               <DrawerTrigger
-                title="Create Batch"
+                title={tr("Create Batch")}
                 placement="right"
                 drawerChildren={CreateBatch}
               >
                 <Button className="text-capitalize">
-                  <span>Create Batch</span>
+                  <span><T>Create Batch</T></span>
                 </Button>
               </DrawerTrigger>
             </div>

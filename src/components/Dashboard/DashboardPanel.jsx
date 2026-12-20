@@ -1,6 +1,7 @@
 import NumberFlow from "@number-flow/react";
 import { useSelector } from "react-redux";
 import RectangleSkeleton from "../SkeletonPageLoader/RectangularSkeleton";
+import T, { tr } from "../../i18n/T";
 
 /** Height of a chart inside a panel (Chart.js needs a sized box). */
 export const CHART_HEIGHT = "16rem";
@@ -33,8 +34,8 @@ export function DashboardPanel({ title, description, aside, children, className 
       {(title || aside) && (
         <div className="d-flex flex-row align-items-start justify-content-between gap-2 px-2 pt-1 pb-2">
           <div className="d-flex flex-column" style={{ minWidth: 0 }}>
-            <span className={`fw-semibold font-size-sm ${strong}`}>{title}</span>
-            {description && <span className="font-size-xs text-iron-500">{description}</span>}
+            <span className={`fw-semibold font-size-sm ${strong}`}><T ns="dashboard">{title}</T></span>
+            {description && <span className="font-size-xs text-iron-500"><T ns="dashboard">{description}</T></span>}
           </div>
           {aside}
         </div>
@@ -56,7 +57,7 @@ export function PanelError({ title, message = "We couldn't load this data. Try a
   return (
     <DashboardPanel title={title}>
       <div className="h-100 d-grid font-size-sm text-iron-500 text-center p-3" style={{ placeItems: "center", minHeight: "8rem" }}>
-        {message}
+        <T ns="dashboard">{message}</T>
       </div>
     </DashboardPanel>
   );
@@ -67,7 +68,7 @@ export function LegendDot({ color, label }) {
   return (
     <span className="d-inline-flex align-items-center gap-2 font-size-xs text-iron-600 text-nowrap">
       <span className="rounded-circle flex-shrink-0" style={{ width: "0.5rem", height: "0.5rem", background: color }} />
-      {label}
+      <T ns="dashboard">{label}</T>
     </span>
   );
 }
@@ -84,7 +85,7 @@ export function DottedMeter({ percent = 0, color = "var(--primary-color-500)", l
       aria-valuemin={0}
       aria-valuemax={100}
       aria-valuenow={value}
-      aria-label={label}
+      aria-label={typeof label === "string" ? tr(label, { ns: "dashboard" }) : label}
     >
       <span className="position-absolute top-0 start-0 h-100" style={{ width: `${value}%`, background: dots(color) }} />
     </div>
@@ -103,7 +104,7 @@ export function StatCard({ label, icon: CardIcon, value, prefix, decimals = 0, n
   return (
     <div className={`h-100 d-flex flex-column ${frame}`}>
       <div className="d-flex flex-row align-items-center justify-content-between gap-2 px-2 pt-1 pb-2">
-        <span className="font-size-xs fw-medium text-iron-600 text-truncate">{label}</span>
+        <span className="font-size-xs fw-medium text-iron-600 text-truncate"><T ns="dashboard">{label}</T></span>
         {CardIcon && <CardIcon size={14} strokeWidth={1.75} className="flex-shrink-0 text-iron-500" aria-hidden="true" />}
       </div>
       <div className={`flex-grow-1 d-flex flex-column gap-2 px-2 py-2 ${inner}`}>
@@ -115,7 +116,7 @@ export function StatCard({ label, icon: CardIcon, value, prefix, decimals = 0, n
           />
         </span>
         {meter && <DottedMeter {...meter} />}
-        {note && <span className="font-size-xs text-iron-500 mt-auto">{note}</span>}
+        {note && <span className="font-size-xs text-iron-500 mt-auto"><T ns="dashboard">{note}</T></span>}
       </div>
     </div>
   );

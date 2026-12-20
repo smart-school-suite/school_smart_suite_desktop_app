@@ -4,6 +4,7 @@ import GuageChart from "../chartcomponents/GuageChart";
 import { DashboardPanel, PanelError, PanelSkeleton } from "../Dashboard/DashboardPanel";
 import VerticalDashedLine from "../DashedLine/VerticalDashedLine";
 import { useDropoutRate } from "../../hooks/dashboard/useDashboardData";
+import T from "../../i18n/T";
 
 const TITLE = "School Dropout Rate";
 
@@ -15,7 +16,7 @@ function StudentDropoutRate() {
   const strong = darkMode ? "text-iron-100" : "text-iron-800";
   const figure = (label, value) => (
     <div className="flex-grow-1 d-flex flex-column align-items-center">
-      <span className="font-size-xs text-iron-500">{label}</span>
+      <span className="font-size-xs text-iron-500"><T ns="dashboard">{label}</T></span>
       <span className={`fw-semibold ${strong}`} style={{ fontSize: "1.5rem" }}>{formatNumber(value ?? 0)}</span>
     </div>
   );
