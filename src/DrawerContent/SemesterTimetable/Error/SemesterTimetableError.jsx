@@ -223,7 +223,6 @@ export function TimetableResolution({ version, query, apply, onOpenVersion, hand
                   onRecommend={selectRecommended}
                   query={search}
                   onQuery={setSearch}
-                  issueCount={problems.reduce((sum, problem) => sum + (problem.issues?.length ?? 0), 0)}
                 />
                 <div className="d-flex flex-column gap-3 px-2 pt-1 pb-3">
                   {visibleDays.length === 0 && (
@@ -360,10 +359,9 @@ function SummaryHeader({ insight, version, isFetching, problems = [] }) {
   const warnings = summary.warning_count ?? 0;
   // Warnings count issues (one per request not honoured); problems group
   // connected issues, which is what the day tabs count.
+  // The status and counts already say what must be fixed; only "Usable" needs a word more.
   const message =
-    status.label === "Usable"
-      ? tr("Your timetable is usable, but some scheduling requests were not honoured.")
-      : summary.message;
+    status.label === "Usable" ? tr("Your timetable is usable, but some scheduling requests were not honoured.") : null;
 
   return (
     <header className="d-flex flex-column px-2 pt-2" style={{ lineHeight: 1.35 }}>
@@ -432,9 +430,6 @@ export function SetupProblems({ problems, onNavigate }) {
 /* Toolbar: day filter + recommended                                   */
 /* ------------------------------------------------------------------ */
 
-// From this many issues the search field is shown open; below it the icon
-// keeps the toolbar quiet. Presentation only: search works either way.
-const SEARCH_OPEN_FROM = 8;
 
 /**
  * Sticky navigation for the issue list: day tabs, search and Select
@@ -442,14 +437,13 @@ const SEARCH_OPEN_FROM = 8;
  * under the drawer header, which sits outside it) while the summary scrolls
  * away. A hairline appears only once it is stuck, so nothing shifts.
  */
-function Toolbar({ days, dayFilter, onDayFilter, canRecommend, onRecommend, query, onQuery, issueCount }) {
+function Toolbar({ days, dayFilter, onDayFilter, canRecommend, onRecommend, query, onQuery }) {
   const ref = useRef(null);
   const sentinel = useRef(null);
   const searchButton = useRef(null);
   const [stuck, setStuck] = useState(false);
   const [searchOpen, setSearchOpen] = useState(false);
-  const prominent = issueCount >= SEARCH_OPEN_FROM;
-  const showSearch = prominent || searchOpen || Boolean(query);
+  const showSearch = searchOpen || Boolean(query);
   const searchId = "tr-problem-search";
 
   const total = days.reduce((sum, d) => sum + (d.problems?.length ?? 0), 0);
@@ -484,98 +478,118 @@ function Toolbar({ days, dayFilter, onDayFilter, canRecommend, onRecommend, quer
     requestAnimationFrame(() => searchButton.current?.focus());
   };
 
+  const searchToggle = (
+    <button
+      ref={searchButton}
+      type="button"
+      className={`d-inline-flex align-items-center justify-content-center border-none rounded-2 flex-shrink-0 ${
+        showSearch ? "bg-iron-100 text-iron-700" : "bg-none text-iron-500 hover-bg-iron-50"
+      }`}
+      style={{ width: "1.75rem", height: "1.75rem" }}
+      onClick={() => (showSearch ? closeSearch() : setSearchOpen(true))}
+      aria-label={showSearch ? tr("Close search") : tr("Search problems")}
+      aria-controls={searchId}
+      aria-expanded={showSearch}
+      title={showSearch ? tr("Close search") : tr("Search problems")}
+    >
+      <Search size={15} aria-hidden="true" />
+    </button>
+  );
+
   return (
     <>
       <div ref={sentinel} aria-hidden="true" style={{ height: 1, marginBottom: -1 }} />
       <div
         ref={ref}
-        className="sticky-top bg-white d-flex flex-column gap-2 px-2 py-2"
+        className="sticky-top bg-white d-flex flex-column px-2 py-2"
         // Always 1px so sticking never shifts content; coloured only once stuck.
         style={{ borderBottom: `1px solid ${stuck ? "var(--bs-border-color)" : "transparent"}` }}
       >
-        {/* The tabs get their own row: however many days there are, they scroll
-            sideways inside it rather than pushing search and actions around. */}
-        <div className="align-self-start d-flex gap-1 bg-iron-100 rounded-3 p-1 over-flow-x-auto" role="tablist" aria-label={tr("Filter problems by day")} style={{ maxWidth: "100%" }}>
-          {tabs.map((tab) => {
-            const active = dayFilter === tab.day;
-            return (
-              <button
-                key={tab.day}
-                type="button"
-                role="tab"
-                aria-selected={active}
-                onClick={() => onDayFilter(tab.day)}
-                title={`${tab.count} ${tab.count === 1 ? "problem" : "problems"}`}
-                className={`position-relative border-none bg-none rounded-2 font-size-sm text-nowrap ${active ? "fw-medium" : "text-iron-500"}`}
-                style={{ height: "2rem", paddingInline: "0.75rem" }}
-              >
-                {active && (
-                  <motion.span
-                    layoutId="tr-day-pill"
-                    className="position-absolute top-0 start-0 w-100 h-100 bg-white rounded-2 shadow-sm"
-                    transition={{ duration: 0.22, ease: EASE }}
-                  />
-                )}
-                <span className="position-relative">
-                  {tab.day_label}{" "}
-                  <span className={`font-size-xs tabular-nums ${active ? "text-iron-500" : "text-iron-400"}`}>{tab.count}</span>
-                </span>
-              </button>
-            );
-          })}
+        {/* Tabs on the left, actions at the end of the same row. The tabs scroll
+            sideways inside their own track, so more days never push the actions. */}
+        <div className="d-flex align-items-center gap-2" style={{ minWidth: 0 }}>
+          <div
+            className="d-flex gap-1 bg-iron-100 rounded-3 p-1 over-flow-x-auto"
+            role="tablist"
+            aria-label={tr("Filter problems by day")}
+            style={{ flex: "0 1 auto", minWidth: 0 }}
+          >
+            {tabs.map((tab) => {
+              const active = dayFilter === tab.day;
+              return (
+                <button
+                  key={tab.day}
+                  type="button"
+                  role="tab"
+                  aria-selected={active}
+                  onClick={() => onDayFilter(tab.day)}
+                  title={`${tab.count} ${tab.count === 1 ? "problem" : "problems"}`}
+                  className={`position-relative border-none bg-none rounded-2 font-size-sm text-nowrap ${active ? "fw-medium" : "text-iron-500"}`}
+                  style={{ height: "1.75rem", paddingInline: "0.625rem" }}
+                >
+                  {active && (
+                    <motion.span
+                      layoutId="tr-day-pill"
+                      className="position-absolute top-0 start-0 w-100 h-100 bg-white rounded-2 shadow-sm"
+                      transition={{ duration: 0.22, ease: EASE }}
+                    />
+                  )}
+                  <span className="position-relative d-inline-flex align-items-baseline" style={{ gap: "0.375rem" }}>
+                    {tab.day_label}
+                    <span className={`font-size-xs tabular-nums ${active ? "text-iron-500" : "text-iron-400"}`}>{tab.count}</span>
+                  </span>
+                </button>
+              );
+            })}
+          </div>
+
+          <div className="d-flex align-items-center gap-1 ms-auto flex-shrink-0">
+            {searchToggle}
+            <Button
+              variant="link"
+              size="sm"
+              icon={Sparkles}
+              className="flex-shrink-0 font-size-xs"
+              disabled={!canRecommend}
+              onClick={onRecommend}
+              title={tr("Select the recommended solution for every problem that has none. Nothing is applied until you review and confirm.")}
+            >
+              <T>Select recommended</T>
+            </Button>
+          </div>
         </div>
 
-        {/* Search on the left, under the tabs; Select recommended on the right. */}
-        <div className="d-flex align-items-center gap-2" style={{ minWidth: 0 }}>
-          {showSearch ? (
-            <div
-              style={{ flex: "1 1 auto", minWidth: 0, maxWidth: "24rem" }}
-              onKeyDown={(event) => {
-                // Escape on an empty field folds it back into the icon.
-                if (event.key === "Escape" && !query && !prominent) {
-                  event.stopPropagation();
-                  closeSearch();
-                }
-              }}
-            >
-              <SearchInput
-                id={searchId}
-                size="sm"
-                value={query}
-                onChange={onQuery}
-                placeholder={tr("Search teachers, courses or problems…")}
-                enableShortcut={false}
-                autoFocus={searchOpen && !query}
-              />
-            </div>
-          ) : (
-            <button
-              ref={searchButton}
-              type="button"
-              className="d-inline-flex align-items-center justify-content-center border-none bg-none rounded-2 text-iron-500 hover-bg-iron-50"
-              // Pulled left so the glyph lines up with the tabs' edge.
-              style={{ width: "2rem", height: "2rem", marginLeft: "-0.5rem" }}
-              onClick={() => setSearchOpen(true)}
-              aria-label={tr("Search problems")}
-              aria-controls={searchId}
-              aria-expanded={false}
-              title={tr("Search problems")}
-            >
-              <Search size={16} aria-hidden="true" />
-            </button>
+        {/* Search opens below the tabs. Its spacing lives inside the animated
+            block, so opening and closing never jumps. */}
+        <AnimatePresence initial={false}>
+          {showSearch && (
+            <motion.div key="search" {...collapse} className="overflow-hidden">
+              <div
+                className="pt-2"
+                style={{ maxWidth: "24rem" }}
+                // Escape here is the search's own: the first clears the text,
+                // the next folds the field back into the icon. The drawer stays open.
+                data-drawer-escape="local"
+                onKeyDown={(event) => {
+                  if (event.key === "Escape" && !query) {
+                    event.stopPropagation();
+                    closeSearch();
+                  }
+                }}
+              >
+                <SearchInput
+                  id={searchId}
+                  size="sm"
+                  value={query}
+                  onChange={onQuery}
+                  placeholder={tr("Search teachers, courses or problems…")}
+                  enableShortcut={false}
+                  autoFocus={searchOpen && !query}
+                />
+              </div>
+            </motion.div>
           )}
-          <Button
-            variant="link"
-            size="sm"
-            icon={Sparkles}
-            className="flex-shrink-0 font-size-xs ms-auto"
-            disabled={!canRecommend}
-            onClick={onRecommend}
-            title={tr("Select the recommended solution for every problem that has none. Nothing is applied until you review and confirm.")}
-          >
-            <T>Select recommended</T>
-          </Button>
-        </div>
+        </AnimatePresence>
       </div>
     </>
   );
