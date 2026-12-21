@@ -1,5 +1,5 @@
 import { motion } from "framer-motion";
-import { ArrowRight, CalendarPlus, CalendarRange, CircleAlert, CircleCheck, CircleDashed, SearchX, Sparkles } from "lucide-react";
+import { ArrowRight, CalendarPlus, CalendarRange, CircleAlert, CircleCheck, CircleDashed, SearchX } from "lucide-react";
 import { useMemo, useState } from "react";
 import { useDispatch, useSelector } from "react-redux";
 import { useNavigate } from "react-router-dom";
@@ -148,10 +148,6 @@ function SemesterCard({ semester, selected, onSelect, onAction }) {
           ) : complete ? (
             <span className="font-size-xs fw-medium rounded-pill bg-fern-50 text-fern-700 text-nowrap flex-shrink-0" style={{ paddingInline: "0.375rem" }}>
               <T>Complete</T>
-            </span>
-          ) : semester.recommended ? (
-            <span className="d-inline-flex align-items-center gap-1 font-size-xs text-iron-600 text-nowrap border rounded-pill flex-shrink-0" style={{ paddingInline: "0.375rem" }}>
-              <Sparkles size={11} className="color-primary" aria-hidden="true" /> <T>Recommended</T>
             </span>
           ) : null}
         </div>
