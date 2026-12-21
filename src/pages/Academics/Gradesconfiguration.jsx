@@ -10,7 +10,7 @@ import {
   Trash,
   Trash2,
 } from "lucide-react";
-import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { useCallback, useMemo, useRef, useState } from "react";
 import { useSelector } from "react-redux";
 import Button from "../../components/Buttons/Button";
 import HorizontalLine from "../../components/DashedLine/HorizontalLine";
@@ -484,11 +484,12 @@ function ActionComponent(props) {
 }
 
 function ActionButtons({ selectedGradeScales, resetAll }) {
+  const darkMode = useSelector((state) => state.theme.darkMode);
   return (
     <>
       <ModalButton
         action={{ modalContent: BulkDeleteGradeScale }}
-        classname={"border-none transparent-bg w-100 p-0 text-color"}
+        classname={`border-none transparent-bg w-100 p-0 ${darkMode ? "text-iron-700" : "text-color"}`}
         bulkData={selectedGradeScales}
         resetAll={resetAll}
         size={MODAL_SIZE.MD}
@@ -504,10 +505,9 @@ function ActionButtons({ selectedGradeScales, resetAll }) {
   );
 }
 
-function DropdownItems({ selectedGradeScales, resetAll, onModalStateChange }) {
+function DropdownItems({ selectedGradeScales }) {
   const [showModal, setShowModal] = useState(false);
   const [showDrawer, setShowDrawer] = useState(false);
-  const modalRef = useRef(null);
 
   const [modalConfig, setModalConfig] = useState({
     component: null,
@@ -526,12 +526,6 @@ function DropdownItems({ selectedGradeScales, resetAll, onModalStateChange }) {
     size: "md",
     drawerData: {},
   });
-
-  useEffect(() => {
-    if (typeof onModalStateChange === "function") {
-      onModalStateChange(showModal, modalRef);
-    }
-  }, [showModal, onModalStateChange]);
 
   const handleCloseModal = () => {
     setShowModal(false);
@@ -672,7 +666,6 @@ function DropdownItems({ selectedGradeScales, resetAll, onModalStateChange }) {
       </Drawer>
 
       <CustomModal
-        ref={modalRef}
         show={showModal}
         handleClose={handleCloseModal}
         size={modalConfig.size}

@@ -1,65 +1,39 @@
+import { Trash2 } from "lucide-react";
 import { useDeleteGradeScale } from "../../hooks/gradeScale/useDeleteGradeScale";
-import FormErrorBanner from "../../components/errors/FormErrorBanner";
 import { useFormError } from "../../hooks/form/useFormError";
-import Button, { CloseButton } from "../../components/Buttons/Button";
-import T from "../../i18n/T";
+import ConfirmDialog from "../../components/Modals/ConfirmDialog";
+import { tr } from "../../i18n/T";
+import { nameOf } from "./CategoryList";
+
 function DeleteGradeScale({ handleClose, rowData }) {
-  const { id: categoryId } = rowData;
-  const { mutate: deleteGradeScale, isPending } =
-    useDeleteGradeScale(handleClose);
+  const { mutate: deleteGradeScale, isPending } = useDeleteGradeScale(handleClose);
   const { formError, errorBannerRef, handleServerError, clearFormError } =
-    useFormError("Failed To Delete Grade Scale");
-  const handleDeleteExamGrades = async () => {
-    clearFormError();
-    deleteGradeScale(categoryId, { onError: handleServerError });
-  };
+    useFormError(tr("Failed To Delete Grade Scale"));
+  const configured = Boolean(rowData?.is_configured);
+
   return (
-    <>
-      <div className="w-100">
-        <div
-          className="border-bottom rounded-top-4 p-2 d-flex flex-column justify-content-center"
-          style={{ height: "6dvh", background: "#f9f9f9" }}
-        >
-          <div className="d-flex flex-row align-items-center justify-content-between">
-            <div>
-              <span className="font-size-sm fw-semibold">
-                <T>Delete Grade Scale</T>
-              </span>
-            </div>
-            <CloseButton onClick={() => handleClose()} />
-          </div>
-        </div>
-        <FormErrorBanner
-          ref={errorBannerRef}
-          error={formError}
-          onDismiss={clearFormError}
-          className="mx-2 mt-2 mb-0"
-        />
-        <div className="px-1 d-flex flex-column gap-2 font-size-sm pt-3">
-          <span className="fw-semibold"><T>Are you Absolutely sure ?</T></span>
-          <p>
-            <T>This action cannot be undone. This will Permanently delete This
-            account and remove this account data from our servers</T>
-          </p>
-        </div>
-        <div className="mt-auto border-top p-2" style={{ height: "8dvh" }}>
-          <div className="d-flex flex-row align-items-center justify-content-end gap-2 w-100">
-            <Button variant="secondary" className="w-50" onClick={handleClose}>
-              <T>Cancel</T>
-            </Button>
-            <Button
-              className="w-50"
-              onClick={() => {
-                handleDeleteExamGrades();
-              }}
-              loading={isPending}
-            >
-              <T>Yes, Delete</T>
-            </Button>
-          </div>
-        </div>
-      </div>
-    </>
+    <ConfirmDialog
+      icon={Trash2}
+      tone="danger"
+      title={tr("Delete Grade Scale")}
+      description={
+        configured
+          ? tr("This removes every grade in {{name}} and clears its maximum score. The category stays, so you can configure it again. This cannot be undone.", { name: nameOf(rowData) })
+          : tr("{{name}} has no grade scale to delete.", { name: nameOf(rowData) })
+      }
+      confirmLabel={tr("Yes, Delete")}
+      onConfirm={() => {
+        clearFormError();
+        deleteGradeScale(rowData.id, { onError: handleServerError });
+      }}
+      onCancel={handleClose}
+      isPending={isPending}
+      cancelDisabled={isPending}
+      confirmDisabled={!configured}
+      error={formError}
+      errorRef={errorBannerRef}
+      onDismissError={clearFormError}
+    />
   );
 }
 export default DeleteGradeScale;
