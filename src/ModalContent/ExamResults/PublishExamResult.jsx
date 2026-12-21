@@ -1,65 +1,101 @@
-import { usePublishExamResult } from "../../hooks/examResult/usePublishExamResult";
-import FormErrorBanner from "../../components/errors/FormErrorBanner";
+import { CalendarClock, Megaphone, Zap } from "lucide-react";
+import { useState } from "react";
+import { dateTimeValidationSchema } from "../../utils/validation";
+import { DateTimeInput } from "../../components/FormComponents/InputComponents";
+import ConfirmDialog from "../../components/Modals/ConfirmDialog";
 import { useFormError } from "../../hooks/form/useFormError";
-import Button, { CloseButton } from "../../components/Buttons/Button";
-import T from "../../i18n/T";
+import { usePublishExamResult } from "../../hooks/examResult/usePublishExamResult";
+import T, { tr } from "../../i18n/T";
+
+const MODES = [
+  { value: "active", label: "Publish now", hint: "Students see their results right away.", icon: Zap },
+  { value: "scheduled", label: "Schedule", hint: "Release them at a set time.", icon: CalendarClock },
+];
+
+/**
+ * Publishes an exam's results, now or at a set time. Only offered once every
+ * candidate is evaluated; the API checks again.
+ */
 function PublishExamResult({ handleClose, rowData }) {
-  const { id: examId } = rowData;
   const { mutate: publish, isPending } = usePublishExamResult(handleClose);
   const { formError, errorBannerRef, handleServerError, clearFormError } =
     useFormError("Failed To Publish Exam Result");
-  const handlePublishExam = () => {
+  const [mode, setMode] = useState("active");
+  const [publishAt, setPublishAt] = useState("");
+  const [publishAtValid, setPublishAtValid] = useState(false);
+
+  const scheduled = mode === "scheduled";
+  const pending = rowData?.not_evaluated_candidates ?? 0;
+  const ready = Boolean(rowData?.is_ready_to_publish);
+
+  const handleConfirm = () => {
     clearFormError();
-    // The API needs the exam and when to publish (now); it refused a bare id.
-    publish({ exam_id: examId, status: "active" }, { onError: handleServerError });
+    publish(
+      { exam_id: rowData?.id, status: mode, ...(scheduled ? { published_at: publishAt } : {}) },
+      { onError: handleServerError },
+    );
   };
+
   return (
-    <>
-      <div className="w-100">
-        <div
-          className="border-bottom rounded-top-4 p-2 d-flex flex-column justify-content-center"
-          style={{ height: "6dvh", background: "#f9f9f9" }}
-        >
-          <div className="d-flex flex-row align-items-center justify-content-between">
-            <div>
-              <span className="font-size-sm fw-semibold">
-                <T>Publish Exam Result</T>
-              </span>
+    <ConfirmDialog
+      title={tr("Publish Exam Results")}
+      icon={Megaphone}
+      description={
+        ready
+          ? `Results of ${rowData?.exam_name ?? "this exam"} for ${rowData?.total_candidates ?? 0} candidates will be released to students. Once released, they stay published.`
+          : `${pending} ${pending === 1 ? "candidate has" : "candidates have"} not been evaluated yet. Evaluate every candidate before publishing.`
+      }
+      confirmLabel={scheduled ? tr("Schedule") : tr("Publish")}
+      onConfirm={handleConfirm}
+      onCancel={handleClose}
+      isPending={isPending}
+      confirmDisabled={!ready || (scheduled && (!publishAt || !publishAtValid))}
+      error={formError}
+      errorRef={errorBannerRef}
+      onDismissError={clearFormError}
+    >
+      {ready && (
+        <div className="d-flex flex-column gap-2 pt-1">
+          <span className="font-size-sm fw-semibold"><T>When should students see them?</T></span>
+          <div className="row g-2" role="radiogroup" aria-label={tr("When to publish")}>
+            {MODES.map((option) => {
+              const selected = mode === option.value;
+              const OptionIcon = option.icon;
+              return (
+                <div key={option.value} className="col-6">
+                  <button
+                    type="button"
+                    role="radio"
+                    aria-checked={selected}
+                    onClick={() => setMode(option.value)}
+                    className={`w-100 h-100 text-start rounded-3 p-2 d-flex flex-row align-items-start gap-2 font-size-sm transition-all duration-200 ${
+                      selected ? "border border-primary-300 bg-primary-50 text-primary-600" : "border bg-transparent text-iron-700 hover-bg-iron-50"
+                    }`}
+                  >
+                    <OptionIcon size={16} className="flex-shrink-0" style={{ marginTop: "0.15rem" }} />
+                    <span className="d-flex flex-column">
+                      <span className="fw-semibold">{tr(option.label)}</span>
+                      <span className="font-size-xs text-iron-500">{tr(option.hint)}</span>
+                    </span>
+                  </button>
+                </div>
+              );
+            })}
+          </div>
+          {scheduled && (
+            <div className="d-flex flex-column gap-1">
+              <label className="font-size-sm m-0"><T>Publish at</T></label>
+              <DateTimeInput
+                value={publishAt}
+                onChange={setPublishAt}
+                onValidationChange={setPublishAtValid}
+                validationSchema={dateTimeValidationSchema({ required: true, futureOrToday: true })}
+              />
             </div>
-            <CloseButton onClick={() => handleClose()} />
-          </div>
+          )}
         </div>
-        <FormErrorBanner
-          ref={errorBannerRef}
-          error={formError}
-          onDismiss={clearFormError}
-          className="mx-2 mt-2 mb-0"
-        />
-        <div className="px-1 d-flex flex-column gap-2 font-size-sm pt-3">
-          <span className="fw-semibold"><T>Are you Absolutely sure ?</T></span>
-          <p>
-            <T>This action cannot be undone. This will Permanently delete This
-            account and remove this account data from our servers</T>
-          </p>
-        </div>
-        <div className="mt-auto border-top p-2" style={{ height: "8dvh" }}>
-          <div className="d-flex flex-row align-items-center justify-content-end gap-2 w-100">
-            <Button variant="secondary" className="w-50" onClick={handleClose}>
-              <T>Cancel</T>
-            </Button>
-            <Button
-              className="w-50"
-              onClick={() => {
-                handlePublishExam();
-              }}
-              loading={isPending}
-            >
-              <T>Yes, Publish</T>
-            </Button>
-          </div>
-        </div>
-      </div>
-    </>
+      )}
+    </ConfirmDialog>
   );
 }
 export default PublishExamResult;
