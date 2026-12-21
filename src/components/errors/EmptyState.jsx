@@ -74,7 +74,7 @@ export default function EmptyState({
       <motion.span
         variants={item}
         className="fw-semibold mt-2"
-        style={{ fontSize: "1rem", color: "#083049" }}
+        style={{ fontSize: "1rem", color: "var(--text-primary, #083049)" }}
       >
         {title}
       </motion.span>
