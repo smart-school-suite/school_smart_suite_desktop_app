@@ -126,7 +126,9 @@ export const Drawer = ({
     if (!isOpen || !closeOnEscape) return;
 
     const handleKeyDown = (e) => {
-      if (e.key === "Escape" && !e.isComposing) {
+      // A control inside can claim Escape for itself (e.g. to clear or fold a
+      // search field) by marking a wrapper with data-drawer-escape="local".
+      if (e.key === "Escape" && !e.isComposing && !e.target?.closest?.('[data-drawer-escape="local"]')) {
         onCloseRef.current?.();
       }
     };
