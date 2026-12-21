@@ -15,7 +15,7 @@ import T, { tr } from "../../../i18n/T";
 const TYPE_LABEL = { ca: "Continuous Assessment", exam: "Semester Exam" };
 
 /** The semester chosen in step 1, as a header for the next steps. */
-export function SelectedSemester({ semester, currentStep, fullStep }) {
+export function SelectedSemester({ semester }) {
   const year = semester?.academic_year ?? {};
   return (
     <div className="d-flex flex-row align-items-center justify-content-between gap-2">
@@ -37,7 +37,6 @@ export function SelectedSemester({ semester, currentStep, fullStep }) {
           </span>
         </div>
       </div>
-      <span className="text-end fw-medium text-capitalize text-nowrap">{`step ${currentStep} of ${fullStep}`}</span>
     </div>
   );
 }
@@ -122,7 +121,7 @@ function ExamTypeCard({ type, selected, onSelect, onAction, onPickCa }) {
   );
 }
 
-function SelectExamType({ handleClose, nextStep, previousStep, fullStep, currentStep }) {
+function SelectExamType({ handleClose, nextStep, previousStep, stepBar }) {
   const dispatch = useDispatch();
   const navigate = useNavigate();
   const moduleState = useSelector((state) => state.exam.createExam);
@@ -166,10 +165,11 @@ function SelectExamType({ handleClose, nextStep, previousStep, fullStep, current
           }}
         />
       </div>
+      {stepBar}
       <div className="drawer-content px-2 font-size-sm pt-2 pb-5">
         <FormErrorBanner error={stepError} onDismiss={() => setStepError(null)} />
         <div className="d-flex flex-column gap-3">
-          <SelectedSemester semester={semester} currentStep={currentStep} fullStep={fullStep} />
+          <SelectedSemester semester={semester} />
           <HorizontalDashedLine dashed={false} color="#ccc" thickness={0.2} />
           <div className="d-flex flex-column">
             <span className="fw-semibold"><T>Which exam do you want to create?</T></span>

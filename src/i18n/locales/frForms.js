@@ -2258,6 +2258,7 @@ const frForms = {
   "Value must be an integer": "La valeur doit être un nombre entier",
   "Verified": "Vérifié",
   "Validated": "Validé",
+  "Create exam steps": "Étapes de création de l'examen",
   "Close search": "Fermer la recherche",
   "Blocking": "Bloquant",
   "Teacher": "Enseignant",
