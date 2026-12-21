@@ -8,7 +8,7 @@ import RectangleSkeleton from "../../components/SkeletonPageLoader/RectangularSk
 import { useGetStudentDetails } from "../../hooks/student/useGetStudentDetails";
 import { DAY } from "../../ModalContent/ActivationCode/ActivationParts";
 import { assetUrl } from "../../utils/assets";
-import { SECTION_HEADING_CLASS } from "../../utils/finance/additionalFeePayment";
+import { Fact, Section, show } from "../../components/Details/DetailParts";
 import { Row, formatDate } from "../Finance/FeeTransactionDetails";
 import T, { tr } from "../../i18n/T";
 import { translateServer } from "../../i18n/serverText";
@@ -26,7 +26,6 @@ const PAYMENT_FORMAT_LABEL = {
   installmental: "Installments",
 };
 
-const show = (value) => (value === null || value === undefined || value === "" ? "—" : value);
 const capitalize = (value) =>
   value ? String(value).charAt(0).toUpperCase() + String(value).slice(1) : value;
 
@@ -37,27 +36,7 @@ function birthday(dob) {
   return `${formatDate(dob, DAY)} · ${differenceInYears(new Date(), date)} yrs`;
 }
 
-/** One figure in the strip under the student's name. */
-function Fact({ label, value, last = false }) {
-  return (
-    <div
-      className={`d-flex flex-column gap-1 p-2 flex-grow-1 overflow-hidden ${last ? "" : "border-end"}`}
-      style={{ flexBasis: 0 }}
-    >
-      <span className="font-size-xs text-iron-500">{label}</span>
-      <span className="font-size-sm fw-semibold text-truncate">{show(value)}</span>
-    </div>
-  );
-}
 
-function Section({ title, children }) {
-  return (
-    <section className="d-flex flex-column gap-2">
-      <span className={SECTION_HEADING_CLASS}>{title}</span>
-      {children}
-    </section>
-  );
-}
 
 function DetailsSkeleton() {
   return (

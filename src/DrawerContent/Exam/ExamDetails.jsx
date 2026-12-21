@@ -1,288 +1,133 @@
-import { useGetExamDetails } from "../../hooks/exam/useGetExamDetails";
-import RectangleSkeleton from "../../components/SkeletonPageLoader/RectangularSkeleton";
-import { NotFoundError } from "../../components/errors/Error";
-import HorizontalDashedLine from "../../components/DashedLine/HorizonetalDashedLine";
-import {
-  FileText,
-  Target,
-  ArrowRight,
-  Calendar,
-  GraduationCap,
-  Dot,
-  TriangleAlert,
-} from "lucide-react";
-import { format, parseISO } from "date-fns";
-import { getDayWindow, getTimeRemaining } from "../../utils/time/date";
+import { FileText, Lock, TriangleAlert } from "lucide-react";
 import Button from "../../components/Buttons/Button";
-import T from "../../i18n/T";
+import { NotFoundError } from "../../components/errors/Error";
+import { Badge, BADGE_VARIANT } from "../../components/Renderer/badges";
+import {
+  DAY,
+  DateRange,
+  DetailsSkeleton,
+  Fact,
+  Section,
+  calendarDays,
+  daysLabel,
+  show,
+} from "../../components/Details/DetailParts";
+import { useGetExamDetails } from "../../hooks/exam/useGetExamDetails";
+import { Row, formatDate } from "../Finance/FeeTransactionDetails";
+import { EXAM_TYPE_LABEL } from "@/constants";
+import T, { tr } from "../../i18n/T";
 import { translateServer } from "../../i18n/serverText";
+
+const typeLabel = (type) => (type ? tr(EXAM_TYPE_LABEL[type] ?? type) : null);
+
+/*
+ * An exam at a glance: what it is, when it runs, which class sits it and
+ * whether it can be graded. The table row fills gaps while details load.
+ */
 function ExamDetails({ drawerData, handleClose }) {
-  const { id: examId } = drawerData;
-  const { data: examDetails, isLoading, error } = useGetExamDetails(examId);
+  const row = drawerData ?? {};
+  const { data, isLoading, error } = useGetExamDetails(row.id);
+  const exam = data?.data ?? {};
+  const examType = exam.exam_type;
+  const specialty = exam.school_year?.specialty;
+  const level = specialty?.level;
+  const academicYear = exam.school_year?.system_academic_year?.name ?? row.school_year;
+  const name = examType?.exam_name ?? row.exam_name;
+  const gradeScaleLinked = Boolean(exam.exam_grade_scale ?? exam.grades_category_id);
+  const locked = Boolean(exam.has_evaluated_candidates);
+
   return (
     <>
-      <div
-        className="font-size-sm d-flex flex-column gap-4 pt-2"
-        style={{ flex: 1, minHeight: 0 }}
-      >
+      <div className="drawer-content ps-2 pt-2 font-size-sm">
         {isLoading ? (
-          <div className="d-flex flex-column gap-2 px-2">
-            <div className="d-flex flex-column gap-4">
-              {[...Array(10)].map((_, index) => (
-                <div className="d-flex gap-1 flex-column" key={index}>
-                  <RectangleSkeleton height="1dvh" width="15%" />
-                  <RectangleSkeleton height="1dvh" width="100%" />
-                </div>
-              ))}
-            </div>
-          </div>
+          <DetailsSkeleton sections={[3, 2, 2]} />
         ) : error ? (
           <NotFoundError
             title={translateServer(error?.response?.data?.errors?.title)}
             description={translateServer(error?.response?.data?.errors?.description)}
-          ></NotFoundError>
+          />
         ) : (
-          <>
-            <div className="drawer-content px-2">
-              <div className="d-flex flex-column gap-3">
-                <div className="d-flex flex-row justify-content-between">
-                  <div className="d-flex flex-row align-items-center gap-2">
-                    <div
-                      className="d-flex flex-row align-items-center justify-content-center font-size-md fw-semibold gap-2 rounded-3 primary-background-50 color-primary"
-                      style={{ height: "2.5rem", width: "2.5rem" }}
-                    >
-                      <FileText size={16} />
-                    </div>
-                    <div className="d-flex flex-column">
-                      <small className="text-uppercase text-muted">
-                        {examDetails?.data?.exam_type?.semesters?.name}
-                      </small>
-                      <span className="font-size-sm fw-semibold">
-                        {examDetails?.data?.exam_type?.exam_name}
-                      </span>
-                    </div>
-                  </div>
-                  {examDetails?.data?.status == "upcoming" ? (
-                    <span
-                      className="rounded-pill d-inline-flex align-items-center gap-1 border-0 fw-normal px-2 pointer-cursor primary-background-50 color-primary"
-                      style={{
-                        fontSize: "0.75rem",
-                        height: "1.5rem",
-                      }}
-                    >
-                      <span><T>Upcoming</T></span>
-                    </span>
-                  ) : examDetails?.data?.status == "active" ? (
-                    <span
-                      className="rounded-pill d-inline-flex align-items-center gap-1 border-0 fw-normal px-2 pointer-cursor bg-fern-50 text-fern-400"
-                      style={{
-                        fontSize: "0.75rem",
-                        height: "1.5rem",
-                      }}
-                    >
-                      <span><T>Active</T></span>
-                    </span>
-                  ) : (
-                    <span
-                      className="rounded-pill d-inline-flex align-items-center gap-1 border-0 fw-normal px-2 pointer-cursor"
-                      style={{
-                        background: "#fafafa",
-                        color: "#a3a3a3",
-                        fontSize: "0.75rem",
-                        height: "1.5rem",
-                      }}
-                    >
-                      <span><T>Completed</T></span>
-                    </span>
-                  )}
-                </div>
-                <HorizontalDashedLine
-                  dashed={false}
-                  color="#ccc"
-                  thickness={0.2}
-                />
-                <div className="d-flex flex-row gap-4">
-                  <div className="d-flex flex-column gap-1">
-                    <small className="text-muted"><T>MAX SCORE</T></small>
-                    <div className="d-flex flex-row align-items-baseline gap-2">
-                      <div className="d-flex flex-row align-items-baseline gap-2">
-                        <Target size={12} style={{ color: "#ccc" }} />
-                        <span className="fw-semibold font-size-md">
-                          {examDetails?.data?.max_score}
-                        </span>
-                      </div>
-                      <small style={{ color: "#ccc" }}><T>Pts</T></small>
-                    </div>
-                  </div>
-                  <div className="d-flex flex-column gap-1">
-                    <small className="text-muted"><T>WINDOW</T></small>
-                    <span className="fw-semibold font-size-md">
-                      {getDayWindow(
-                        examDetails?.data?.start_date,
-                        examDetails?.data?.end_date,
-                      )}
-                    </span>
-                  </div>
-                </div>
-                <HorizontalDashedLine
-                  dashed={false}
-                  color="#ccc"
-                  thickness={0.2}
-                />
-                <div>
-                  <div className="d-flex flex-row align-items-center gap-2 fw-medium">
-                    <Calendar size={16} style={{ color: "#ccc" }} />
-                    <span>
-                      {format(
-                        parseISO(examDetails?.data?.start_date),
-                        "MMM d, yyyy",
-                      )}
-                    </span>
-                    <ArrowRight size={16} style={{ color: "#ccc" }} />
-                    <span>
-                      {format(
-                        parseISO(examDetails?.data?.end_date),
-                        "MMM d, yyyy",
-                      )}
-                    </span>
-                  </div>
-                  {examDetails?.data?.status == "upcoming" ? (
-                    <span className="color-primary text-capitalize fw-medium">
-                      starts in{" "}
-                      {getTimeRemaining(examDetails?.data?.start_date)}
-                    </span>
-                  ) : examDetails?.data?.status == "active" ? (
-                    <span className="text-fern-500 text-capitalize fw-medium">
-                      Ends
-                      {format(
-                        parseISO(examDetails?.data?.end_date),
-                        "MMM d, yyyy",
-                      )}
-                    </span>
-                  ) : (
-                    <span className="color-primary text-capitalize fw-medium">
-                      Ended
-                      {format(
-                        parseISO(examDetails?.data?.end_date),
-                        "MMM d, yyyy",
-                      )}
-                    </span>
-                  )}
-                </div>
-                <HorizontalDashedLine
-                  dashed={false}
-                  color="#ccc"
-                  thickness={0.2}
-                />
-
-                <div className="d-flex flex-row align-items-center gap-2">
-                  <GraduationCap size={16} style={{ color: "#ccc" }} />
-                  <div className="d-flex flex-column">
-                    <span className="fw-semibold">
-                      {
-                        examDetails?.data?.school_year?.specialty
-                          ?.specialty_name
-                      }
-                    </span>
-                    <div className="d-flex flex-row align-items-center gap-1 fw-medium">
-                      <small>
-                        {examDetails?.data?.school_year?.specialty?.level?.name}
-                      </small>
-                      <Dot size={12} />
-                      <small>
-                        {
-                          examDetails?.data?.school_year?.specialty?.level
-                            ?.level
-                        }
-                      </small>
-                    </div>
-                  </div>
-                </div>
-                <small className="text-muted"><T>System Info</T></small>
-                <div className="d-flex flex-column gap-2">
-                  <span><T>Created At</T></span>
-                  <span className="fw-medium">
-                    {format(
-                      parseISO(examDetails?.data?.created_at),
-                      "MMM d, yyyy",
-                    )}
+          <div className="d-flex flex-column gap-3">
+            <section className="border rounded-3 d-flex flex-column">
+              <div className="d-flex flex-row align-items-start gap-2 p-2">
+                <span
+                  className="d-flex align-items-center justify-content-center rounded-3 bg-primary-50 text-primary-600 flex-shrink-0"
+                  style={{ width: "2.5rem", height: "2.5rem" }}
+                >
+                  <FileText size={18} strokeWidth={1.75} />
+                </span>
+                <div className="d-flex flex-column gap-1 overflow-hidden flex-grow-1">
+                  <span className="font-size-xs text-iron-500 text-truncate">
+                    {show(examType?.semesters?.name ?? row.semester)}
                   </span>
+                  <span className="fs-6 fw-semibold text-truncate">{show(name)}</span>
                 </div>
-                <HorizontalDashedLine
-                  dashed={false}
-                  color="#ccc"
-                  thickness={0.2}
-                />
-                <div className="d-flex flex-column gap-2">
-                  <span><T>Updated At</T></span>
-
-                  <span className="fw-medium">
-                    {format(
-                      parseISO(examDetails?.data?.updated_at),
-                      "MMM d, yyyy",
-                    )}
-                  </span>
-                </div>
-                <small className="text-muted"><T>Additional Info</T></small>
-                <div className="d-flex flex-column gap-2">
-                  <span><T>Academic Year</T></span>
-                  <span className="fw-medium">
-                    {examDetails?.data?.school_year?.system_academic_year?.name}
-                  </span>
-                </div>
-                <HorizontalDashedLine
-                  dashed={false}
-                  color="#ccc"
-                  thickness={0.2}
-                />
-                <div className="d-flex flex-column gap-2">
-                  <span><T>Grade Scale Status</T></span>
-                  {examDetails?.data?.exam_grade_scale ? (
-                    <span
-                      className="rounded-pill d-inline-flex align-items-center gap-1 border-0 fw-normal px-2 pointer-cursor bg-fern-100 text-fern-400"
-                      style={{
-                        fontSize: "0.75rem",
-                        height: "1.5rem",
-                        width: "11.5%",
-                      }}
-                    >
-                      <span><T>Configured</T></span>
-                    </span>
-                  ) : (
-                    <div className="d-flex flex-column gap-2">
-                      <div
-                        className="d-flex flex-row align-items-center gap-2 p-2 rounded-3"
-                        style={{ background: "#FDF3E2", color: "#B87508" }}
-                      >
-                        <TriangleAlert size={16} />
-                        <p className="m-0" style={{ width: "90%" }}>
-                          <strong><T>No Grade Scale Linked:</T></strong> <T>Please assign
-                          a grade scale category to evaluate candidates for this
-                          exam.A grade scale category is required to enable
-                          student evaluation and score computation.</T>
-                        </p>
-                      </div>
-                    </div>
-                  )}
-                </div>
+                {exam.status && <Badge status={exam.status} />}
               </div>
-            </div>
-            <div className="drawer-footer font-size-sm">
-              <div className="d-flex flex-column w-100">
-                <HorizontalDashedLine
-                  dashed={false}
-                  color="#ccc"
-                  thickness={0.4}
-                />
-                <div className="d-flex flex-row align-items-center justify-content-between py-3 px-2">
-                  <Button variant="ghost" onClick={() => handleClose()}>
-                    <T>Cancel</T>
-                  </Button>
-                </div>
+              <div className="px-2 pb-2">
+                <DateRange start={exam.start_date} end={exam.end_date} />
               </div>
-            </div>
-          </>
+              <div className="d-flex flex-row border-top">
+                <Fact label={tr("Max score")} value={exam.max_score ?? row.max_score} />
+                <Fact label={tr("Duration")} value={daysLabel(calendarDays(exam.start_date, exam.end_date))} />
+                <Fact label={tr("Type")} value={typeLabel(examType?.type ?? row.exam_type)} last />
+              </div>
+            </section>
+
+            <Section title={tr("Class")}>
+              <div className="border rounded-3 d-flex flex-column gap-2 p-2">
+                <Row label={tr("Specialty")}>{show(specialty?.specialty_name ?? row.specialty_name)}</Row>
+                <Row label={tr("Level")}>
+                  {show(level?.name ?? row.level_name ?? level?.level ?? row.level_number)}
+                </Row>
+                <Row label={tr("Academic year")}>{show(academicYear)}</Row>
+              </div>
+            </Section>
+
+            <Section title={tr("Grading")}>
+              <div className="border rounded-3 d-flex flex-column gap-2 p-2">
+                <Row label={tr("Grade scale")}>
+                  {gradeScaleLinked ? (
+                    <Badge status="linked" label={tr("Linked")} variant={BADGE_VARIANT.SUCCESS} />
+                  ) : (
+                    <Badge status="not_linked" label={tr("Not linked")} variant={BADGE_VARIANT.WARNING} />
+                  )}
+                </Row>
+                <Row label={tr("Scores")}>{locked ? tr("Recorded") : tr("None yet")}</Row>
+              </div>
+              {!gradeScaleLinked && (
+                <div className="d-flex flex-row align-items-start gap-2 rounded-3 p-2 bg-old-lace-50 text-old-lace-700">
+                  <TriangleAlert size={14} className="flex-shrink-0 mt-1" />
+                  <span>
+                    <T>Link a grade scale before entering scores: it turns each candidate's score into a grade.</T>
+                  </span>
+                </div>
+              )}
+              {locked && (
+                <div className="d-flex flex-row align-items-start gap-2 rounded-3 p-2 bg-iron-50 text-iron-600">
+                  <Lock size={14} className="flex-shrink-0 mt-1" />
+                  <span>
+                    <T>Candidates have been evaluated, so the max score and grade scale can no longer change.</T>
+                  </span>
+                </div>
+              )}
+            </Section>
+
+            <Section title={tr("Record")}>
+              <div className="border rounded-3 d-flex flex-column gap-2 p-2">
+                <Row label={tr("Created")}>{formatDate(exam.created_at, DAY)}</Row>
+                <Row label={tr("Last updated")}>{formatDate(exam.updated_at, DAY)}</Row>
+              </div>
+            </Section>
+          </div>
         )}
+      </div>
+      <div className="drawer-footer font-size-sm">
+        <div className="d-flex flex-row align-items-center justify-content-end w-100 p-2 border-top">
+          <Button variant="ghost" onClick={() => handleClose?.()}>
+            <T>Close</T>
+          </Button>
+        </div>
       </div>
     </>
   );
