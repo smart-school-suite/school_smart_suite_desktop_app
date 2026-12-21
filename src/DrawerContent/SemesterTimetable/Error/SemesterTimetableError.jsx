@@ -563,10 +563,12 @@ function Toolbar({ days, dayFilter, onDayFilter, canRecommend, onRecommend, quer
             block, so opening and closing never jumps. */}
         <AnimatePresence initial={false}>
           {showSearch && (
-            <motion.div key="search" {...collapse} className="overflow-hidden">
+            // The field fills the row; the 0.25rem bleed keeps its focus ring
+            // clear of the clipping the open/close motion needs.
+            <motion.div key="search" {...collapse} className="overflow-hidden" style={{ margin: "0 -0.25rem -0.25rem" }}>
               <div
                 className="pt-2"
-                style={{ maxWidth: "24rem" }}
+                style={{ padding: "0 0.25rem 0.25rem" }}
                 // Escape here is the search's own: the first clears the text,
                 // the next folds the field back into the icon. The drawer stays open.
                 data-drawer-escape="local"
