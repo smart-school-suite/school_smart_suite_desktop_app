@@ -1,5 +1,5 @@
 import { motion } from "framer-motion";
-import { ArrowRight, CalendarPlus, CalendarRange, CircleAlert, CircleCheck, CircleDashed, ScanSearch, SearchX, Sparkles } from "lucide-react";
+import { ArrowRight, CalendarPlus, CalendarRange, CircleAlert, CircleCheck, CircleDashed, SearchX, Sparkles } from "lucide-react";
 import { useMemo, useState } from "react";
 import { useDispatch, useSelector } from "react-redux";
 import { useNavigate } from "react-router-dom";
@@ -195,22 +195,54 @@ const completeText = (types) =>
       ? tr("This exam already exists.")
       : tr("All exam components already exist.");
 
-/** What the options found across the school, with the next step for each problem. */
-function WhatWeFound({ summary, onAction }) {
-  if (!summary?.headline) return null;
-  const findings = Array.isArray(summary.findings) ? summary.findings : [];
+/**
+ * The semesters at a glance, in two short lines instead of a panel:
+ *   [calendar] 8 semesters                       View exams →
+ *   [check]    3 available · 5 fully created · 1 unavailable
+ * Counts come from each semester's own `available` and `issue.code`, so a
+ * semester blocked for another reason (no students, ended) is never counted
+ * as fully created.
+ */
+function AvailabilitySummary({ semesters, onAction }) {
+  const total = semesters.length;
+  const available = semesters.filter((semester) => semester.available).length;
+  const complete = semesters.filter((semester) => !semester.available && semester.issue?.code === "all_created").length;
+  const other = total - available - complete;
+  const anyCreated = semesters.some((semester) => (semester.exam_types ?? []).some((type) => type.created));
+  const AvailableIcon = available > 0 ? CircleCheck : CircleDashed;
+
   return (
-    <div className="bg-primary-50 rounded-3 p-2 d-flex flex-row gap-2 font-size-xs">
-      <ScanSearch size={15} className="flex-shrink-0 text-primary-600 mt-1" />
-      <div className="d-flex flex-column gap-2" style={{ minWidth: 0 }}>
-        <span className="fw-semibold text-primary-600 font-size-sm">{summary.headline}</span>
-        {findings.map((finding) => (
-          <div key={finding.code} className="d-flex flex-column gap-1">
-            <span className="text-iron-700">{finding.text}</span>
-            <span className="text-iron-500">{finding.next_step}</span>
-            <IssueAction action={finding.action} onAction={onAction} />
-          </div>
-        ))}
+    <div className="d-flex flex-column font-size-xs" style={{ rowGap: "0.125rem" }}>
+      <div className="d-flex flex-row align-items-center gap-2">
+        <CalendarRange size={13} className="text-iron-500 flex-shrink-0" aria-hidden="true" />
+        <span className="fw-medium">
+          {total} {total === 1 ? tr("semester") : tr("semesters")}
+        </span>
+        {anyCreated && (
+          <span className="ms-auto">
+            <IssueAction action="view_exams" onAction={onAction} />
+          </span>
+        )}
+      </div>
+      <div className="d-flex flex-row align-items-center gap-2">
+        <AvailableIcon size={13} className={`flex-shrink-0 ${available > 0 ? "text-fern-600" : "text-iron-400"}`} aria-hidden="true" />
+        <span className="d-flex flex-row flex-wrap align-items-baseline">
+          <span className={`fw-semibold ${available > 0 ? "text-fern-700" : "text-iron-600"}`}>
+            {available} {tr("available")}
+          </span>
+          {complete > 0 && (
+            <span className="text-iron-500">
+              <span aria-hidden="true">&nbsp;·&nbsp;</span>
+              {complete} {tr("fully created")}
+            </span>
+          )}
+          {other > 0 && (
+            <span className="text-iron-500">
+              <span aria-hidden="true">&nbsp;·&nbsp;</span>
+              {other} {tr("unavailable")}
+            </span>
+          )}
+        </span>
       </div>
     </div>
   );
@@ -342,27 +374,30 @@ function SelectSchoolSemester({ handleClose, nextStep, stepBar }) {
       <div className="drawer-content px-2 font-size-sm pt-2 pb-5">
         <FormErrorBanner error={stepError} onDismiss={() => setStepError(null)} />
         <div className="d-flex flex-column gap-3">
-          <div className="d-flex flex-column">
-            <span className="fw-semibold"><T>Which semester is the exam for?</T></span>
-            <span className="font-size-xs text-iron-400">
-              <T>The exam takes the semester's academic year and must fall within its dates.</T>
-            </span>
-          </div>
-          {!isLoading && !error && semesters.length > 0 && <WhatWeFound summary={summary} onAction={goTo} />}
-          <div className="d-flex flex-row align-items-center gap-2">
-            <div className="flex-grow-1">
-              <SearchInput
-                placeholder={tr("Search semester, specialty, level or year...")}
-                value={query}
-                onChange={setQuery}
-                disabled={isLoading || !!error || semesters.length === 0}
-              />
+          {/* Heading, summary and search read as one compact block above the list. */}
+          <div className="d-flex flex-column gap-2">
+            <div className="d-flex flex-column">
+              <span className="fw-semibold"><T>Which semester is the exam for?</T></span>
+              <span className="font-size-xs text-iron-400">
+                <T>Exam dates must fall within the semester dates.</T>
+              </span>
             </div>
-            {!isLoading && !error && semesters.length > 0 && (
-              <small className="text-iron-400 text-nowrap">
-                {visible.length} of {semesters.length}
-              </small>
-            )}
+            {!isLoading && !error && semesters.length > 0 && <AvailabilitySummary semesters={semesters} onAction={goTo} />}
+            <div className="d-flex flex-row align-items-center gap-2">
+              <div className="flex-grow-1">
+                <SearchInput
+                  placeholder={tr("Search semester, specialty, level or year...")}
+                  value={query}
+                  onChange={setQuery}
+                  disabled={isLoading || !!error || semesters.length === 0}
+                />
+              </div>
+              {!isLoading && !error && semesters.length > 0 && (
+                <small className="text-iron-400 text-nowrap">
+                  {visible.length} of {semesters.length}
+                </small>
+              )}
+            </div>
           </div>
           {renderList()}
         </div>
