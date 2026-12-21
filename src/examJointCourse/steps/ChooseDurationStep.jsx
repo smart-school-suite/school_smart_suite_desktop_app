@@ -1,6 +1,10 @@
 import { Icon } from "@iconify/react";
 import { AnimatePresence, motion } from "framer-motion";
-import { Check, CircleCheck, Clock, Dot, GraduationCap, Info } from "lucide-react";
+import { ArrowRight, Check, Dot, TriangleAlert, Users } from "lucide-react";
+import { useState } from "react";
+import CustomModal from "../../components/Modals/Modal";
+import { MODAL_SIZE } from "@/constants/ui";
+import LinkedSpecialtiesDialog, { linkedSpecialties } from "./LinkedSpecialtiesDialog";
 import { WizardFooter, WizardStep } from "../../components/SemesterTimetable/ConstraintWizard/WizardPrimitives";
 import { formatExamDate, MinutesInput, TimeRange } from "../../examTimetable/constraints/fields";
 import { isRange } from "../../utils/examTimetable/buildRequest";
@@ -48,65 +52,33 @@ function CheckBubble({ show }) {
   );
 }
 
-/** "CA" for a continuous assessment, "exam" otherwise: the word for what a specialty is still missing. */
-export const examNoun = (examType) => (/\bCA\b/i.test(examType?.name ?? "") ? "CA" : "exam");
-
-/** "Networking Engineering · Level One" → name and level. */
-const splitLabel = (label = "") => {
-  const [name, ...rest] = String(label).split(" · ");
-  return { name, level: rest.join(" · ") };
-};
-
-function SpecialtyRow({ label, title, pending, noun }) {
-  const { name, level } = splitLabel(label);
-  return (
-    <li className="d-flex flex-row align-items-center gap-2 py-1" title={title}>
-      <GraduationCap size={14} strokeWidth={1.75} className="flex-shrink-0" style={{ color: "var(--cw-ink-3)" }} aria-hidden="true" />
-      <span className="text-truncate flex-grow-1">
-        <span className="fw-medium">{name}</span>
-        {level && <span style={{ color: "var(--cw-ink-3)" }}> · {level}</span>}
-      </span>
-      <span
-        className="d-flex flex-row align-items-center gap-1 flex-shrink-0 font-size-xs fw-medium"
-        style={{ color: pending ? "var(--cw-warn-ink)" : "var(--cw-success)" }}
-      >
-        {pending ? <Clock size={13} aria-hidden="true" /> : <CircleCheck size={13} aria-hidden="true" />}
-        {pending ? `${noun} pending` : "Eligible"}
-      </span>
-    </li>
-  );
-}
-
 /**
- * Every specialty that takes the course: those with the exam are checked
- * when finding times; those still missing it are not, and the line under
- * the list says so (the API only reads the students of the linked exams).
+ * How many specialties sit the exam, with their details one click away,
+ * and a warning when some of their students are left out of the search.
  */
-function LinkedSpecialties({ course }) {
-  const specialties = course.specialties ?? [];
-  const missing = course.specialties_without_exam ?? [];
-  const noun = examNoun(course.exam_type);
-  const period = (specialty) =>
-    `Exam period ${formatExamDate(specialty.exam_period?.start_date, "d MMM yyyy")} – ${formatExamDate(specialty.exam_period?.end_date, "d MMM yyyy")}`;
+function SpecialtySummary({ course }) {
+  const [open, setOpen] = useState(false);
+  const { all, excluded } = linkedSpecialties(course);
   return (
     <section className="d-flex flex-column gap-1 font-size-sm" aria-label="Linked specialties">
-      <span className="font-size-xs fw-medium" style={{ color: "var(--cw-ink-3)" }}>Linked specialties</span>
-      <ul className="list-unstyled m-0 d-flex flex-column">
-        {specialties.map((specialty) => (
-          <SpecialtyRow key={specialty.exam_id} label={specialty.label} title={period(specialty)} noun={noun} />
-        ))}
-        {missing.map((item) => (
-          <SpecialtyRow key={item.specialty_id} label={item.label} pending noun={noun} />
-        ))}
-      </ul>
-      {missing.length > 0 && (
-        <span className="d-flex flex-row align-items-start gap-1 font-size-xs" style={{ color: "var(--cw-ink-2)" }}>
-          <Info size={13} className="flex-shrink-0" style={{ marginTop: 2 }} aria-hidden="true" />
-          <span>
-            Availability excludes students from specialties without an existing {noun}. Find times again once it&apos;s created.
-          </span>
+      <div className="d-flex flex-row align-items-center gap-2">
+        <Users size={14} strokeWidth={1.75} style={{ color: "var(--cw-ink-3)" }} aria-hidden="true" />
+        <span>
+          {all.length} linked specialt{all.length === 1 ? "y" : "ies"}
+        </span>
+        <Button variant="link" size="sm" iconRight={ArrowRight} onClick={() => setOpen(true)} aria-haspopup="dialog">
+          View details
+        </Button>
+      </div>
+      {excluded.length > 0 && (
+        <span className="d-flex flex-row align-items-center gap-2 font-size-xs fw-medium" style={{ color: "var(--cw-warn-ink)" }}>
+          <TriangleAlert size={14} strokeWidth={1.75} aria-hidden="true" />
+          {excluded.length} specialt{excluded.length === 1 ? "y" : "ies"} excluded from availability
         </span>
       )}
+      <CustomModal show={open} handleClose={() => setOpen(false)} size={MODAL_SIZE.MD}>
+        <LinkedSpecialtiesDialog course={course} handleClose={() => setOpen(false)} />
+      </CustomModal>
     </section>
   );
 }
@@ -126,7 +98,7 @@ function ChooseDurationStep({ nextStep, drawerData }) {
   return (
     <WizardStep
       title="When can the joint exam take place?"
-      description="Choose exam dates. We'll find suitable times across the linked specialties."
+      description="Choose dates to find a suitable shared exam time."
       footer={
         <WizardFooter
           onNext={handleNext}
@@ -156,7 +128,7 @@ function ChooseDurationStep({ nextStep, drawerData }) {
           </div>
         )}
 
-        <LinkedSpecialties course={course} />
+        <SpecialtySummary course={course} />
 
         <div className="d-flex flex-column gap-2">
           <Heading number="01" title="Exam Dates" text="The dates inside every linked specialty's exam period." />
