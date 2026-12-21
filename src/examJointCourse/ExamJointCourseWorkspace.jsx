@@ -6,6 +6,7 @@ import { formatExamDate } from "../examTimetable/constraints/fields";
 import GenerateJointExamTimeDrawer from "./GenerateJointExamTimeDrawer";
 import { useJointCourseKind, useJointCourseState } from "./jointCourseKinds";
 import Button from "../components/Buttons/Button";
+import { DRAWER_SIZE } from "@/constants/ui";
 /** Right side of the joint exam page: the selected joint exam and its one time. */
 function ExamJointCourseWorkspace() {
   const kind = useJointCourseKind();
@@ -33,7 +34,7 @@ function ExamJointCourseWorkspace() {
 
 function FindTimeButton({ course, label, outline = false }) {
   return (
-    <DrawerTrigger drawerChildren={GenerateJointExamTimeDrawer} drawerData={{ course }} showHeader={false} closeOnOutsideClick={false}>
+    <DrawerTrigger drawerChildren={GenerateJointExamTimeDrawer} drawerData={{ course }} showHeader={false} closeOnOutsideClick={false} size={DRAWER_SIZE.LG}>
       <Button variant={outline ? "outline" : "pressable"} icon="lucide:sparkles">
         {label}
       </Button>
