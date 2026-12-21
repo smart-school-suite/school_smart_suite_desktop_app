@@ -1,6 +1,5 @@
-import { Badge, BADGE_CONTEXT, APP_STATUS } from "@/components/Renderer/badges";
 import { motion } from "framer-motion";
-import { ArrowRight, CalendarPlus, CalendarRange, CircleAlert, CircleCheck, CircleDashed, Dot, ScanSearch, SearchX, Sparkles } from "lucide-react";
+import { ArrowRight, CalendarPlus, CalendarRange, CircleAlert, CircleCheck, CircleDashed, ScanSearch, SearchX, Sparkles } from "lucide-react";
 import { useMemo, useState } from "react";
 import { useDispatch, useSelector } from "react-redux";
 import { useNavigate } from "react-router-dom";
@@ -18,7 +17,6 @@ import {
   filterSemesters,
   ISSUE_ACTIONS,
   suggestedExamType,
-  USAGE_LABEL,
 } from "../../../utils/exam/examCreation";
 import { formatScheduleDate } from "../../../utils/feeSchedule/scheduleRules";
 import Button, { CloseButton } from "../../../components/Buttons/Button";
@@ -31,20 +29,23 @@ const GROUPS = [
 
 const groupOf = (semester) => (semester.recommended ? "recommended" : semester.available ? "available" : "unavailable");
 
-/** One exam type of the semester: created or still to create. */
-function ExamTypeChip({ type }) {
+// Short names for the two exam components; any other type keeps its own name.
+const COMPONENT_LABEL = { ca: "CA", exam: "Exam" };
+const PERIOD_LABEL = { upcoming: "Upcoming", ongoing: "Ongoing", ended: "Ended" };
+
+/** One exam component as an icon and a few words: "CA created", "Exam not created". */
+function ExamStatus({ type }) {
   const Icon = type.created ? CircleCheck : CircleDashed;
+  const label = COMPONENT_LABEL[type.type] ?? type.name;
   return (
     <span
-      className={`d-inline-flex align-items-center gap-1 rounded-pill px-2 font-size-xs ${
-        type.created ? "bg-fern-50 text-fern-600" : type.recommended ? "bg-primary-50 text-primary-600" : "bg-iron-100 text-iron-700"
-      }`}
-      style={{ height: "1.4rem" }}
+      className="d-inline-flex align-items-center gap-1 text-nowrap"
       title={type.created ? `${type.name} already exists` : type.reasons?.[0] ?? `${type.name} can be created`}
     >
-      <Icon size={12} />
-      <span className="text-nowrap">{type.name}</span>
-      <span className="opacity-75">· {type.created ? "created" : "not created"}</span>
+      <Icon size={13} className={type.created ? "text-fern-600" : "text-iron-400"} aria-hidden="true" />
+      <span className={type.created ? "text-iron-700" : "text-iron-500"}>
+        {label} {type.created ? tr("created") : tr("not created")}
+      </span>
     </span>
   );
 }
@@ -85,20 +86,29 @@ export function IssueNote({ issue, onAction }) {
   );
 }
 
+/**
+ * One semester, as three quiet bands: who it is for (name, specialty, level,
+ * year), when it runs, and which exam components exist. Available and
+ * unavailable semesters share the layout; only the status line differs.
+ * An unavailable semester is not a control: it says why in one line and
+ * offers the API's next action, if any.
+ */
 function SemesterCard({ semester, selected, onSelect, onAction }) {
   const year = semester.academic_year ?? {};
   const disabled = !semester.available;
+  const issue = disabled ? semester.issue : null;
+  const complete = issue?.code === "all_created";
+  const types = semester.exam_types ?? [];
   const select = () => !disabled && onSelect(semester);
 
   return (
     <motion.div
-      // An unavailable card is not a control: it holds its own action button.
       role={disabled ? undefined : "button"}
       tabIndex={disabled ? undefined : 0}
       aria-pressed={disabled ? undefined : selected}
+      aria-disabled={disabled || undefined}
       data-unavailable={disabled || undefined}
-      whileHover={disabled ? undefined : { scale: 1.01 }}
-      whileTap={disabled ? undefined : { scale: 0.98 }}
+      whileTap={disabled ? undefined : { scale: 0.99 }}
       onClick={select}
       onKeyDown={(event) => {
         if (event.target === event.currentTarget && (event.key === "Enter" || event.key === " ")) {
@@ -106,65 +116,84 @@ function SemesterCard({ semester, selected, onSelect, onAction }) {
           select();
         }
       }}
-      className={`card p-2 d-flex flex-column gap-2 ${disabled ? "" : "pointer-cursor"} ${
-        selected ? "shadow-fern-100-lg border-fern-300" : "border-none border shadow-sm"
+      className={`d-flex flex-row gap-2 p-2 border rounded-3 transition-all duration-200 ${
+        disabled
+          ? ""
+          : selected
+            ? "border-primary-300 bg-primary-50 pointer-cursor focus-ring-primary"
+            : "pointer-cursor hover-bg-iron-50 hover-border-iron-300 focus-ring-primary"
       }`}
-      style={{ borderRadius: "0.85rem" }}
     >
-      <div className="d-flex flex-row align-items-center justify-content-between gap-2">
-        <div className="d-flex flex-row align-items-center gap-2" style={{ minWidth: 0 }}>
-          <div
-            className="d-flex align-items-center justify-content-center rounded-3 primary-background-50 color-primary flex-shrink-0"
-            style={{ height: "2.5rem", width: "2.5rem" }}
-          >
-            <CalendarRange size={16} />
-          </div>
-          <div className="d-flex flex-column" style={{ minWidth: 0 }}>
-            <div className="d-flex flex-row align-items-center gap-2 flex-wrap">
-              <span className="fw-semibold">{semester.name}</span>
-              <Badge status={semester.status ?? APP_STATUS.UPCOMING} context={BADGE_CONTEXT.ACADEMIC_PERIOD} />
-              {semester.recommended && (
-                <Badge variant="primary">
-                  <span className="d-inline-flex align-items-center gap-1">
-                    <Sparkles size={11} /> <T>Recommended</T>
-                  </span>
-                </Badge>
-              )}
-            </div>
-            <div className="d-flex flex-row align-items-center text-iron-400 font-size-xs" style={{ minWidth: 0 }}>
-              <span className="text-truncate" title={year.specialty ?? ""}>{year.specialty ?? "-"}</span>
-              <Dot size={14} className="flex-shrink-0" />
-              <span className="text-nowrap">{year.level ?? "-"}</span>
-              <Dot size={14} className="flex-shrink-0" />
-              <span className="text-nowrap">{year.name ?? "-"}</span>
-            </div>
-          </div>
-        </div>
-        {selected && <CircleCheck size={16} className="green-color flex-shrink-0" />}
+      <div
+        className={`d-flex align-items-center justify-content-center rounded-3 flex-shrink-0 ${
+          disabled ? "bg-iron-100 text-iron-500" : "primary-background-50 color-primary"
+        }`}
+        style={{ height: "2.25rem", width: "2.25rem" }}
+        aria-hidden="true"
+      >
+        <CalendarRange size={16} />
       </div>
 
-      <HorizontalDashedLine dashed={false} color="#ccc" thickness={0.2} />
-      <div className="d-flex flex-row align-items-center justify-content-between gap-2 font-size-xs">
-        <span className="fw-medium">
-          {formatScheduleDate(semester.start_date)} – {formatScheduleDate(semester.end_date)}
-        </span>
-        <span className="text-iron-400">{USAGE_LABEL[semester.usage]}</span>
-      </div>
-      {semester.exam_types?.length > 0 && (
-        <div className="d-flex flex-row flex-wrap gap-1">
-          {semester.exam_types.map((type) => (
-            <ExamTypeChip key={type.id} type={type} />
-          ))}
+      <div className="d-flex flex-column flex-grow-1 gap-2" style={{ minWidth: 0 }}>
+        {/* Identity */}
+        <div className="d-flex flex-row align-items-start justify-content-between gap-2">
+          <div className="d-flex flex-column" style={{ minWidth: 0 }}>
+            <span className={`fw-semibold ${selected ? "color-primary" : ""}`}>{semester.name}</span>
+            <span className="font-size-xs text-iron-500 text-truncate" title={[year.specialty, year.level, year.name].filter(Boolean).join(" · ")}>
+              {[year.specialty, year.level, year.name].filter(Boolean).join(" · ") || "-"}
+            </span>
+          </div>
+          {selected ? (
+            <CircleCheck size={16} className="color-primary flex-shrink-0 mt-1" aria-hidden="true" />
+          ) : complete ? (
+            <span className="font-size-xs fw-medium rounded-pill bg-fern-50 text-fern-700 text-nowrap flex-shrink-0" style={{ paddingInline: "0.375rem" }}>
+              <T>Complete</T>
+            </span>
+          ) : semester.recommended ? (
+            <span className="d-inline-flex align-items-center gap-1 font-size-xs text-iron-600 text-nowrap border rounded-pill flex-shrink-0" style={{ paddingInline: "0.375rem" }}>
+              <Sparkles size={11} className="color-primary" aria-hidden="true" /> <T>Recommended</T>
+            </span>
+          ) : null}
         </div>
-      )}
-      {semester.recommended && semester.recommendation ? (
-        <span className="font-size-xs text-primary-600">{semester.recommendation}</span>
-      ) : disabled ? (
-        <IssueNote issue={semester.issue} onAction={onAction} />
-      ) : null}
+
+        {/* Dates and exam components, under one hairline */}
+        <div className="d-flex flex-column gap-1 border-top pt-2 font-size-xs">
+          <span className="d-flex flex-row align-items-baseline flex-wrap column-gap-2">
+            <span className="fw-medium tabular-nums">
+              {formatScheduleDate(semester.start_date)} – {formatScheduleDate(semester.end_date)}
+            </span>
+            {PERIOD_LABEL[semester.status] && <span className="text-iron-500">{tr(PERIOD_LABEL[semester.status])}</span>}
+          </span>
+          {types.length > 0 && (
+            <span className="d-flex flex-row flex-wrap column-gap-3 row-gap-1">
+              {types.map((type) => (
+                <ExamStatus key={type.id} type={type} />
+              ))}
+            </span>
+          )}
+        </div>
+
+        {/* Why it can't be picked, in one line, with the next action */}
+        {issue && (
+          <div className="d-flex flex-row align-items-baseline flex-wrap column-gap-2 font-size-xs">
+            <span className={complete ? "text-iron-500" : "text-old-lace-700"} title={issue.message}>
+              {complete ? completeText(types) : issue.title}
+            </span>
+            <IssueAction action={issue.action} onAction={onAction} />
+          </div>
+        )}
+      </div>
     </motion.div>
   );
 }
+
+/** "Both exam components already exist", in the fewest words for the count. */
+const completeText = (types) =>
+  types.length === 2
+    ? tr("Both exam components already exist.")
+    : types.length === 1
+      ? tr("This exam already exists.")
+      : tr("All exam components already exist.");
 
 /** What the options found across the school, with the next step for each problem. */
 function WhatWeFound({ summary, onAction }) {
