@@ -40,12 +40,15 @@ import {
 
 import {
   describeConnected,
+  describeProblem,
+  ENTITY_ICONS,
+  ENTITY_LABELS,
   fixesText,
-  formatSpan,
   friendly,
   groupOptions,
-  kindOfIssue,
   matchesQuery,
+  sharedCause,
+  tidySpan,
   wordOption,
 } from "./solutionWording";
 
@@ -582,34 +585,42 @@ function Toolbar({ days, dayFilter, onDayFilter, canRecommend, onRecommend, quer
 /* Problem rows                                                        */
 /* ------------------------------------------------------------------ */
 
-// Who and when, leaving out what the title (and, where they are shown, the
-// reasons) already say.
-const issueFacts = (issue, { withReasons = false } = {}) => {
-  const said = [issue.title, ...(withReasons ? issue.reasons ?? [] : [])].filter(Boolean).join(" ");
-  return [...(issue.affected ?? []).map((item) => item.name), issue.time].filter(
-    (fact) => fact && !said.includes(fact),
-  );
+// Tints for values and tags that break a rule, by how serious the problem is.
+const TONE = {
+  blocking: { text: "text-red-700", tag: "bg-red-50 text-red-700" },
+  warning: { text: "text-old-lace-700", tag: "bg-old-lace-50 text-old-lace-700" },
 };
+const PILL = { paddingInline: "0.375rem" };
 
-// Names shared by every issue of a connected problem, and their common time.
-const sharedFacts = (issues) => {
-  const names = issues.map((issue) => new Set((issue.affected ?? []).map((item) => item.name)));
-  const common = [...(names[0] ?? [])].filter((name) => names.every((set) => set.has(name)));
-  const sameTime = issues.every((issue) => issue.time && issue.time === issues[0].time);
-  return [...common, sameTime ? issues[0].time : null].filter(Boolean);
+/**
+ * One line that tells problems apart while they are collapsed: who and when,
+ * or the constraint's figures when nobody in particular is affected.
+ */
+const summaryOf = (model, problem) => {
+  const { conflict, causes, shared, rows } = model;
+  if (conflict?.clash) return [conflict.subject, conflict.slot && tidySpan(conflict.slot)];
+  if (conflict?.cause?.kind === "school_hours") return [conflict.cause.constraint];
+  const names = [...shared, ...rows.flatMap((row) => row.entities), ...causes.map((fact) => fact.entity)]
+    .filter(Boolean)
+    .map((item) => item.name);
+  const time = (problem.issues?.length ?? 0) === 1 ? rows[0]?.time : null;
+  const facts = [...new Set(names)].slice(0, 3).concat(time ?? []);
+  if (facts.length) return facts;
+  return (causes[0]?.values ?? []).map((value) => [value.label, value.value].filter(Boolean).join(" "));
 };
 
 function ProblemRow({ problem, first, allProblems, selection, open, onToggle, onSelect }) {
-  const blocking = problemSeverity(problem) === "blocking";
+  const severity = problemSeverity(problem) === "blocking" ? "blocking" : "warning";
+  const blocking = severity === "blocking";
   const selected = findOption(problem, selection[problem.id]);
   const issues = problem.issues ?? [];
-  const connected = issues.length > 1;
   const claimed = useMemo(
     () => claimedIssueIds(selection, allProblems, problem.id),
     [selection, allProblems, problem.id],
   );
-  const conflict = useMemo(() => (connected ? describeConnected(problem) : null), [connected, problem]);
-  const chosen = selected ? wordOption(selected, conflict?.cause) : null;
+  const model = useMemo(() => describeProblem(problem), [problem]);
+  const cause = useMemo(() => sharedCause(problem), [problem]);
+  const chosen = selected ? wordOption(selected, cause) : null;
   const StatusIcon = selected ? CircleCheckBig : blocking ? TriangleAlert : CircleAlert;
   const statusClass = selected ? "text-fern-600" : blocking ? "text-red-700" : "text-old-lace-600";
   const bodyId = `tr-problem-${problem.id}`;
@@ -624,23 +635,26 @@ function ProblemRow({ problem, first, allProblems, selection, open, onToggle, on
         aria-controls={bodyId}
       >
         <Lead><StatusIcon size={16} className={statusClass} /></Lead>
-        <span className="visually-hidden">{selected ? tr("Solution selected.") : blocking ? tr("Blocking.") : tr("Warning.")}</span>
+        {(selected || !blocking) && (
+          <span className="visually-hidden">{selected ? tr("Solution selected.") : tr("Warning.")}</span>
+        )}
         <span className="d-flex flex-column flex-grow-1" style={{ minWidth: 0 }}>
-          <span className="fw-medium">{conflict?.heading ?? problem.title}</span>
+          <span className="fw-medium">{model.heading}</span>
           {chosen ? (
             <span className="font-size-xs text-fern-700 text-truncate">
               {chosen.decision}
               {chosen.consequence && chosen.consequence !== chosen.decision ? ` · ${chosen.consequence}` : ""}
             </span>
-          ) : conflict?.clash ? (
-            // Open, the body names the requests and their slot; don't say it twice.
-            !open && <Meta items={[conflict.subject, conflict.slot]} />
-          ) : conflict?.cause?.kind === "school_hours" ? (
-            !open && <Meta items={[conflict.cause.constraint]} />
           ) : (
-            <Meta items={connected ? sharedFacts(issues) : issueFacts(issues[0] ?? {})} />
+            // Open, the body shows all of this; don't say it twice.
+            !open && <Meta items={summaryOf(model, problem)} />
           )}
         </span>
+        {blocking && !selected && (
+          <Lead>
+            <span className={`font-size-xs fw-medium rounded-pill ${TONE.blocking.tag}`} style={PILL}><T>Blocking</T></span>
+          </Lead>
+        )}
         <Lead className="text-iron-400">
           <motion.span animate={{ rotate: open ? 180 : 0 }} transition={{ duration: 0.2, ease: EASE }} className="d-inline-flex">
             <ChevronDown size={15} />
@@ -652,20 +666,8 @@ function ProblemRow({ problem, first, allProblems, selection, open, onToggle, on
         {open && (
           <motion.div key="body" id={bodyId} {...collapse} className="overflow-hidden">
             <div className="d-flex flex-column pt-1 pb-3" style={INDENT}>
-              {conflict?.cause ? (
-                <SharedCauseDetails cause={conflict.cause} issues={issues} />
-              ) : connected ? (
-                <ConnectedDetails issues={issues} conflict={conflict} dayLabel={problem.day_label} />
-              ) : (
-                <IssueDetails issue={issues[0] ?? {}} />
-              )}
-              <SolutionList
-                problem={problem}
-                cause={conflict?.cause}
-                selected={selected}
-                claimed={claimed}
-                onSelect={onSelect}
-              />
+              <ProblemDetails model={model} issues={issues} tone={TONE[severity]} />
+              <SolutionList problem={problem} cause={cause} selected={selected} claimed={claimed} onSelect={onSelect} />
             </div>
           </motion.div>
         )}
@@ -674,69 +676,130 @@ function ProblemRow({ problem, first, allProblems, selection, open, onToggle, on
   );
 }
 
-function LockedNote() {
+/** A lock that says what it means on hover and to screen readers. */
+function LockMark() {
   return (
-    <span title={tr("Only what is around it can change")}>
-      <Lock size={11} style={{ verticalAlign: "-1px" }} aria-hidden="true" /> <T>Locked</T>
+    <span className="d-inline-flex text-iron-500" title={tr("Locked: only what is around it can change")}>
+      <Lock size={12} aria-hidden="true" />
+      <span className="visually-hidden"><T>Locked</T></span>
     </span>
   );
 }
 
-/** A single issue: its reasons, once. */
-function IssueDetails({ issue }) {
+/**
+ * A constraint as a line of figures: icon, whose it is, what it is and its
+ * values, e.g. "Roland Tabi  Daily hours  Limit 1h  Assigned 2h". Values that
+ * break the rule take the problem's tone. Unknown reasons stay a sentence.
+ */
+function FactLine({ fact, tone, small = false }) {
+  const Icon = fact.icon ?? CircleAlert;
   return (
-    <div className="d-flex flex-column">
-      {issue.reasons?.map((reason) => (
-        <span key={reason} className="text-iron-600">{reason}</span>
-      ))}
-      <Meta className="mt-1" items={[!issue.can_be_changed && <LockedNote />]} />
+    <div className={`d-flex align-items-start gap-2 ${small ? "font-size-xs" : ""}`}>
+      <Lead className="text-iron-500"><Icon size={small ? 12 : 14} /></Lead>
+      {fact.plain ? (
+        <span className="text-iron-600">{fact.plain}</span>
+      ) : (
+        <span className="d-flex flex-wrap align-items-baseline column-gap-2" style={{ minWidth: 0 }}>
+          {fact.entity && <span className="fw-medium">{fact.entity.name}</span>}
+          {fact.label && <span className="text-iron-500">{fact.label}</span>}
+          {fact.values.map((value, index) => (
+            <span key={index} className="text-nowrap">
+              {value.label && <span className="text-iron-500">{value.label} </span>}
+              <span className={`fw-semibold tabular-nums ${value.over ? tone.text : ""}`}>{value.value}</span>
+            </span>
+          ))}
+          {fact.locked && <LockMark />}
+          {fact.note && <span className="font-size-xs text-iron-500">{fact.note}</span>}
+        </span>
+      )}
     </div>
   );
 }
 
-/**
- * Connected issues as one explanation and a compact row per request. When the
- * requests share one slot it heads the rows once ("Tuesday · 13:00–14:00"), so
- * they read as occupying the same time; the scheduler's own diagnostics move
- * behind a disclosure. Otherwise each row keeps its time and reasons.
- */
-function ConnectedDetails({ issues, conflict, dayLabel }) {
-  const shared = new Set(sharedFacts(issues));
-  const hasReasons = issues.some((issue) => issue.reasons?.length);
-  const slot = conflict.clash ? [dayLabel, conflict.slot].filter(Boolean).join(" · ") : null;
-
+/** Teachers, courses and halls, each behind its own icon. */
+function Entities({ items, className = "" }) {
+  if (!items.length) return null;
   return (
-    <div className="d-flex flex-column gap-2">
-      <span className="text-iron-600" style={{ maxWidth: "36rem" }}>{conflict.sentence}</span>
-      <div className="d-flex flex-column gap-1">
-        {slot && <Label>{slot}</Label>}
-        <ul className="list-unstyled m-0 p-0 d-flex flex-column gap-1">
-          {issues.map((issue) => {
-            const kind = kindOfIssue(issue);
-            const Icon = kind?.icon ?? CircleAlert;
+    <span className={`d-flex flex-wrap column-gap-2 font-size-xs text-iron-500 ${className}`}>
+      {items.map((item) => {
+        const Icon = ENTITY_ICONS[item.type] ?? CircleAlert;
+        return (
+          <span key={`${item.type}-${item.name}`} className="d-inline-flex align-items-center gap-1" style={{ minWidth: 0 }}>
+            <Icon size={11} aria-hidden="true" />
+            <span className="visually-hidden">{tr(ENTITY_LABELS[item.type] ?? "")}</span>
+            {item.name}
+          </span>
+        );
+      })}
+    </span>
+  );
+}
+
+/**
+ * What went wrong, in three parts: the constraint behind it (stated once),
+ * anyone every affected request shares (named once), then one row per
+ * affected request with its time and how it relates to the constraint. The
+ * scheduler's own sentences stay behind "View scheduler diagnostics".
+ */
+function ProblemDetails({ model, issues, tone }) {
+  const { causes, shared, rows } = model;
+  const above = causes.length > 0 || shared.length > 0;
+  return (
+    <div className="d-flex flex-column">
+      {above && (
+        <div className="d-flex flex-column gap-1 pb-2">
+          {causes.map((fact, index) => (
+            <FactLine key={index} fact={fact} tone={tone} />
+          ))}
+          {shared.map((item) => {
+            const Icon = ENTITY_ICONS[item.type] ?? CircleAlert;
             return (
-              <li key={issue.id} className="d-flex align-items-start gap-2">
+              <div key={`${item.type}-${item.name}`} className="d-flex align-items-start gap-2">
                 <Lead className="text-iron-500"><Icon size={14} /></Lead>
-                <div className="d-flex flex-column" style={{ minWidth: 0 }}>
-                  <span className="fw-medium">{kind?.label ?? issue.title}</span>
-                  <Meta
-                    items={[
-                      !conflict.slot && issue.time,
-                      ...(issue.affected ?? []).map((item) => item.name).filter((name) => !shared.has(name) || conflict.clash),
-                      !issue.can_be_changed && <LockedNote />,
-                    ]}
-                  />
-                  {!conflict.clash &&
-                    issue.reasons?.map((reason) => (
-                      <span key={reason} className="text-iron-600">{reason}</span>
-                    ))}
+                <span className="d-flex flex-wrap align-items-baseline column-gap-2">
+                  <span className="text-iron-500">{tr(ENTITY_LABELS[item.type] ?? "")}</span>
+                  <span className="fw-medium">{item.name}</span>
+                </span>
+              </div>
+            );
+          })}
+        </div>
+      )}
+      {rows.length > 0 && (
+        <ul className="list-unstyled m-0 p-0" aria-label={tr("Affected")}>
+          {rows.map((row, index) => {
+            const Icon = row.kind?.icon ?? CircleAlert;
+            return (
+              <li key={row.issue.id} className={`d-flex align-items-start gap-2 py-2 ${above || index > 0 ? "border-top" : ""}`}>
+                <Lead className="text-iron-500"><Icon size={14} /></Lead>
+                <div className="d-flex flex-column flex-grow-1 gap-1" style={{ minWidth: 0 }}>
+                  <span className="d-inline-flex align-items-center gap-1">
+                    <span className="fw-medium">{row.kind?.label ?? friendly(row.issue.title)}</span>
+                    {row.locked && <LockMark />}
+                  </span>
+                  <Entities items={row.entities} />
+                  {row.facts.map((fact, factIndex) => (
+                    <FactLine key={factIndex} fact={fact} tone={tone} small />
+                  ))}
                 </div>
+                {(row.time || row.tag) && (
+                  <div className="d-flex flex-column align-items-end gap-1 flex-shrink-0 text-end">
+                    {row.time && <span className="fw-semibold tabular-nums">{row.time}</span>}
+                    {row.tag && (
+                      <span className={`font-size-xs fw-medium rounded-pill text-nowrap ${tone.tag}`} style={PILL}>{row.tag}</span>
+                    )}
+                  </div>
+                )}
               </li>
             );
           })}
         </ul>
-      </div>
-      {conflict.clash && hasReasons && <Diagnostics issues={issues} />}
+      )}
+      {issues.some((issue) => issue.reasons?.length) && (
+        <div className={rows.length ? "pt-1" : ""}>
+          <Diagnostics issues={issues} />
+        </div>
+      )}
     </div>
   );
 }
@@ -771,65 +834,6 @@ function Diagnostics({ issues }) {
           </motion.ul>
         )}
       </AnimatePresence>
-    </div>
-  );
-}
-
-// Affected sessions share one grid, so their labels, times and positions line up.
-const SESSION_GRID = { display: "grid", gridTemplateColumns: "auto auto auto minmax(0, 1fr)", columnGap: "0.5rem", rowGap: "0.5rem" };
-const SESSION_ROW = { display: "grid", gridColumn: "1 / -1", gridTemplateColumns: "subgrid", alignItems: "baseline" };
-const AFFECTED_ORDER = { course: 0, teacher: 1, hall: 2 };
-
-/**
- * Connected issues held up by one constraint: the cause in a sentence, the
- * constraint as configured, then one aligned row per affected session saying
- * where it falls against it. The shared reason is stated once, not per row.
- */
-function SharedCauseDetails({ cause, issues }) {
-  const hours = cause.kind === "school_hours";
-  return (
-    <div className="d-flex flex-column gap-3">
-      <span className="text-iron-600" style={{ maxWidth: "36rem" }}>{cause.sentence}</span>
-
-      <div className="d-flex flex-column gap-1">
-        <Label><T>Shared constraint</T></Label>
-        <span className="d-flex align-items-start gap-2">
-          <Lead className="text-iron-500"><Clock size={14} /></Lead>
-          {hours ? (
-            <span>
-              {cause.constraintLabel}: <span className="fw-medium tabular-nums">{formatSpan(cause.window)}</span>
-            </span>
-          ) : (
-            <span>{cause.constraint}</span>
-          )}
-        </span>
-      </div>
-
-      <div className="d-flex flex-column gap-1">
-        <Label>{hours ? tr("Affected sessions") : tr("Affected requests")}</Label>
-        <ul className="list-unstyled m-0 p-0" style={SESSION_GRID}>
-          {cause.sessions.map(({ issue, kind, time, position }) => {
-            const Icon = kind?.icon ?? CircleAlert;
-            const who = [...(issue.affected ?? [])]
-              .sort((a, b) => (AFFECTED_ORDER[a.type] ?? 3) - (AFFECTED_ORDER[b.type] ?? 3))
-              .map((item) => item.name);
-            return (
-              <li key={issue.id} style={SESSION_ROW}>
-                <Lead className="text-iron-500"><Icon size={14} /></Lead>
-                <span className="fw-medium text-nowrap">{kind?.label ?? friendly(issue.title)}</span>
-                <span className="tabular-nums text-nowrap">{time}</span>
-                <span className="text-iron-600">{position}</span>
-                <Meta
-                  style={{ gridColumn: "2 / -1" }}
-                  items={[...who, issue.can_be_changed === false && <LockedNote />]}
-                />
-              </li>
-            );
-          })}
-        </ul>
-      </div>
-
-      {issues.some((issue) => issue.reasons?.length) && <Diagnostics issues={issues} />}
     </div>
   );
 }
@@ -1140,14 +1144,14 @@ function ConfirmView({ version, problems, selection, apply, onBack, onApply }) {
         <div className="d-flex flex-column px-2 pb-3">
           {chosen.map(({ problem, option }, index) => {
             const conflict = (problem.issues?.length ?? 0) > 1 ? describeConnected(problem) : null;
-            const worded = wordOption(option, conflict?.cause);
+            const worded = wordOption(option, sharedCause(problem));
             return (
             <div key={problem.id} className={`d-flex flex-column gap-2 py-2 ${index ? "border-top" : ""}`}>
               <div className="d-flex align-items-start gap-2">
                 <Lead><Check size={16} className="text-fern-600" /></Lead>
                 <div className="d-flex flex-column" style={{ minWidth: 0 }}>
                   <span className="fw-medium">{worded.decision}</span>
-                  <Meta items={[problem.day_label, conflict ? conflict.subject ?? conflict.heading : problem.title]} />
+                  <Meta items={[problem.day_label, conflict?.subject ?? describeProblem(problem).heading]} />
                 </div>
               </div>
               <div style={INDENT}>
