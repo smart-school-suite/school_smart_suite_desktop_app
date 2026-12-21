@@ -64,7 +64,7 @@ function ScoreCalculation({ caMax, examMax }) {
   );
 }
 
-function CreateExam({ handleClose, previousStep, fullStep, currentStep }) {
+function CreateExam({ handleClose, previousStep, stepBar }) {
   const dispatch = useDispatch();
   const moduleState = useSelector((state) => state.exam.createExam);
   const semester = moduleState?.schoolSemester;
@@ -131,10 +131,11 @@ function CreateExam({ handleClose, previousStep, fullStep, currentStep }) {
         <span className="fw-medium"><T>Create Exam</T></span>
         <CloseButton aria-label={tr("Close drawer")} onClick={close} disabled={isPending} />
       </div>
+      {stepBar}
       <div className="drawer-content px-2 font-size-sm pt-2 pb-5">
         <FormErrorBanner ref={errorBannerRef} error={formError} onDismiss={clearFormError} />
         <div className="d-flex flex-column gap-3">
-          <SelectedSemester semester={semester} currentStep={currentStep} fullStep={fullStep} />
+          <SelectedSemester semester={semester} />
           <div className="d-flex flex-row align-items-center gap-2">
             <div
               className="d-flex align-items-center justify-content-center rounded-3 primary-background-50 color-primary flex-shrink-0"

@@ -1,6 +1,8 @@
 import { CREATE_EXAM_STEP_FLOW } from "../../../utils/steps/exam/createExamStepFlow";
 import { useState } from "react";
 import { useSelector } from "react-redux";
+import ImportSteps from "../../../components/Import/ImportSteps";
+import { tr } from "../../../i18n/T";
 
 const isSelected = (value) => Boolean(value?.id);
 
@@ -31,8 +33,21 @@ function CreateExamWizzard({ handleClose, drawerData }) {
     setStepIndex(Math.max(safeStepIndex - 1, 0));
   };
 
+  // The same compact step bar as the import dialog: numbered steps and a 2px
+  // progress line. Finished steps can be clicked to go back.
+  const stepBar = (
+    <ImportSteps
+      ariaLabel={tr("Create exam steps")}
+      steps={CREATE_EXAM_STEP_FLOW.map((step) => ({ step: step.step, label: tr(step.label) }))}
+      stepIndex={safeStepIndex}
+      canJumpTo={(index) => index < safeStepIndex}
+      navigate={(index) => setStepIndex(index)}
+    />
+  );
+
   return (
     <CurrentComponent
+      stepBar={stepBar}
       handleClose={handleClose}
       currentStep={safeStepIndex + 1}
       nextStep={nextStep}

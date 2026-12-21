@@ -6,19 +6,19 @@ import CreateExam from "../../../DrawerContent/Exam/CreateExam/CreateExam";
 export const CREATE_EXAM_STEP_FLOW = [
   {
     step: "SELECT_SCHOOL_SEMESTER",
-    label: "Select Semester",
+    label: "Semester",
     component: SelectSchoolSemester,
     requires: [],
   },
   {
     step: "SELECT_EXAM_TYPE",
-    label: "Select Exam",
+    label: "Exam type",
     component: SelectExamType,
     requires: ["schoolSemester"],
   },
   {
     step: "CREATE_EXAM",
-    label: "Create Exam",
+    label: "Details",
     component: CreateExam,
     requires: ["schoolSemester", "examType"],
   },

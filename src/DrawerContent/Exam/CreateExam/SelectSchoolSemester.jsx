@@ -187,7 +187,7 @@ function WhatWeFound({ summary, onAction }) {
   );
 }
 
-function SelectSchoolSemester({ handleClose, nextStep, fullStep, currentStep }) {
+function SelectSchoolSemester({ handleClose, nextStep, stepBar }) {
   const dispatch = useDispatch();
   const navigate = useNavigate();
   const moduleState = useSelector((state) => state.exam.createExam);
@@ -309,17 +309,15 @@ function SelectSchoolSemester({ handleClose, nextStep, fullStep, currentStep }) 
         <span className="fw-medium"><T>Create Exam</T></span>
         <CloseButton aria-label={tr("Close drawer")} onClick={close} />
       </div>
+      {stepBar}
       <div className="drawer-content px-2 font-size-sm pt-2 pb-5">
         <FormErrorBanner error={stepError} onDismiss={() => setStepError(null)} />
         <div className="d-flex flex-column gap-3">
-          <div className="d-flex flex-row align-items-start justify-content-between gap-2">
-            <div className="d-flex flex-column">
-              <span className="fw-semibold"><T>Which semester is the exam for?</T></span>
-              <span className="font-size-xs text-iron-400">
-                <T>The exam takes the semester's academic year and must fall within its dates.</T>
-              </span>
-            </div>
-            <span className="text-end fw-medium text-capitalize text-nowrap">{`step ${currentStep} of ${fullStep}`}</span>
+          <div className="d-flex flex-column">
+            <span className="fw-semibold"><T>Which semester is the exam for?</T></span>
+            <span className="font-size-xs text-iron-400">
+              <T>The exam takes the semester's academic year and must fall within its dates.</T>
+            </span>
           </div>
           {!isLoading && !error && semesters.length > 0 && <WhatWeFound summary={summary} onAction={goTo} />}
           <div className="d-flex flex-row align-items-center gap-2">
