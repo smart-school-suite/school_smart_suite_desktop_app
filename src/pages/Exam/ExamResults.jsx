@@ -1,18 +1,18 @@
-import { Megaphone, Podium, ReceiptText } from "lucide-react";
+import { ClipboardCheck, Megaphone, Podium, ReceiptText } from "lucide-react";
 import HorizontalLine from "../../components/DashedLine/HorizontalLine";
 import { useMemo, useRef, useState } from "react";
 import { useDispatch, useSelector } from "react-redux";
 import ActionButtonDropdown, {
   DropDownMenuItem,
-  ModalButton,
 } from "../../components/DataTableComponents/ActionComponent";
 import { Drawer } from "../../components/drawer/Drawer";
 import { NotFoundError } from "../../components/errors/Error";
 import CustomModal from "../../components/Modals/Modal";
-import JobPopOver from "../../components/Popover/JobPopover";
 import RectangleSkeleton from "../../components/SkeletonPageLoader/RectangularSkeleton";
 import Table from "../../components/Tables/Tables";
 import ExamStanding from "../../DrawerContent/ExamResult/ExamStanding";
+import ExamPublicationDetails from "../../DrawerContent/ExamResult/ExamPublicationDetails";
+import ExamEvaluationDetails from "../../DrawerContent/ExamResult/ExamEvaluationDetails";
 import { useGetExams } from "../../hooks/examResult/useGetExams";
 import { ExamIcon } from "../../icons/Icons";
 import PublishExamResult from "../../ModalContent/ExamResults/PublishExamResult";
@@ -20,7 +20,6 @@ import examResultColDefs from "../../utils/table/colDefs/exam/examResultColDefs"
 import TableToolbar from "../../components/TableFilters/TableToolbar";
 import { TableFilterLayout } from "../../components/TableFilters/TableFilterPanel";
 import { useTableFilters } from "../../components/TableFilters/useTableFilters";
-import Button from "../../components/Buttons/Button";
 import { DRAWER_SIZE, MODAL_SIZE } from "@/constants/ui";
 import T from "../../i18n/T";
 import { translateServer } from "../../i18n/serverText";
@@ -90,14 +89,6 @@ function ExamResults() {
                   <span className="fw-semibold font-size-sm">
                     <T>Manage Exam Result</T>
                   </span>
-                </div>
-                <div className="d-flex flex-row align-items-center gap-2">
-                  <JobPopOver category={"Exam"} />
-                  <ModalButton>
-                    <Button variant="secondary" iconRight="tabler:arrow-down">
-                      <T>Import</T>
-                    </Button>
-                  </ModalButton>
                 </div>
               </div>
 
@@ -204,13 +195,14 @@ export function ActionComponent(props) {
           className={
             "remove-button-styles w-100 dropdown-item-table p-0 rounded-2 pointer-cursor"
           }
-          // onClick={() =>
-          //   handleShowDrawer(UpdateExamWizzard, {
-          //     title: "Update Exam",
-          //     closeOnOutsideClick: false,
-          //     showHeader: false,
-          //   })
-          // }
+          onClick={() =>
+            handleShowDrawer(ExamPublicationDetails, {
+              title: "Publication Details",
+              size: DRAWER_SIZE.MD,
+              closeOnOutsideClick: true,
+              showHeader: true,
+            })
+          }
         >
           <div>
             <div className="px-2 d-flex flex-row align-items-center w-100 font-size-sm  justify-content-between">
@@ -244,18 +236,19 @@ export function ActionComponent(props) {
           className={
             "remove-button-styles w-100 dropdown-item-table p-0 rounded-2 pointer-cursor"
           }
-          // onClick={() =>
-          //   handleShowDrawer(ExamDetails, {
-          //     title: "Exam Details",
-          //     closeOnOutsideClick: true,
-          //     showHeader: true,
-          //   })
-          // }
+          onClick={() =>
+            handleShowDrawer(ExamEvaluationDetails, {
+              title: "Evaluation Details",
+              size: DRAWER_SIZE.MD,
+              closeOnOutsideClick: true,
+              showHeader: true,
+            })
+          }
         >
           <div>
             <div className="px-2 d-flex flex-row align-items-center w-100 font-size-sm  justify-content-between">
               <span><T>Evaluation Details</T></span>
-              <ReceiptText size={16} strokeWidth={1.5} />
+              <ClipboardCheck size={16} strokeWidth={1.5} />
             </div>
           </div>
         </DropDownMenuItem>

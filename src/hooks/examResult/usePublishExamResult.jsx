@@ -8,6 +8,7 @@ export const usePublishExamResult = (handleClose) => {
     mutationFn: publishExamResult,
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ["result-exam"] });
+      queryClient.invalidateQueries({ queryKey: ["exam-publish-details"] });
 
       if (handleClose) {
         handleClose();
@@ -16,7 +17,7 @@ export const usePublishExamResult = (handleClose) => {
       toast.custom(
         <ToastSuccess
           title={"Result Published"}
-          description={"Exam Result Published Created Successfully"}
+          description={"The exam results were published."}
         />,
       );
     },
