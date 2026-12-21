@@ -1,240 +1,70 @@
-import {
-  RESIT_LABEL,
-  RESULT,
-  RESULT_LABEL
-} from "@/constants";
-import { Dot, Scale } from "lucide-react";
-import { Fragment } from "react";
-import { useDispatch } from "react-redux";
-import HorizontalDashedLine from "../../components/DashedLine/HorizonetalDashedLine";
 import RectangleSkeleton from "../../components/SkeletonPageLoader/RectangularSkeleton";
 import { NotFoundError } from "../../components/errors/Error";
+import EmptyState from "../../components/errors/EmptyState";
 import { useGetGradeScaleCategoryId } from "../../hooks/gradeScale/useGetGradeScaleCategoryId";
 import Button from "../../components/Buttons/Button";
-import T from "../../i18n/T";
+import T, { tr } from "../../i18n/T";
 import { translateServer } from "../../i18n/serverText";
+import { CategorySummary, GradePreview, GradeTile, StepFooter } from "./GradeScaleParts";
+
+/** "View Grades": the saved scale of a category, read-only. */
 function GradeScale({ drawerData, handleClose }) {
-  const {
-    data: gradeScales,
-    isLoading,
-    error,
-  } = useGetGradeScaleCategoryId(drawerData.id);
+  const { data, isLoading, error } = useGetGradeScaleCategoryId(drawerData?.id);
+  const grades = data?.data?.grade_scales ?? [];
+  const configured = grades.filter((grade) => grade?.configuration?.is_configured);
+  const missing = grades.filter((grade) => !grade?.configuration?.is_configured);
+
   return (
     <>
-      <div className="drawer-content ps-2 font-size-sm pt-2">
-        <div className="d-flex flex-column gap-4">
-          <div className="d-flex flex-row align-items-center gap-2">
-            <div
-              className="d-flex flex-row align-items-center justify-content-center fw-semibold gap-2 rounded-3 primary-background-100 color-primary"
-              style={{ height: "2.5rem", width: "2.5rem" }}
-            >
-              <Scale size={16} />
-            </div>
-            <div className="d-flex flex-column">
-              <small className="text-muted"><T>Category</T></small>
-              <div className="d-flex flex-row align-items-center gap-1">
-                <span className="fw-semibold">
-                  {drawerData.grade_title}
-                </span>
-                <Dot size={16} />
-                <span className="fw-semibold text-capitalize">
-                  {drawerData.exam_type}
-                </span>
-                {drawerData?.max_score && (
-                  <>
-                    <Dot size={16} />
-                    <span className="fw-semibold text-capitalize">
-                      {drawerData?.max_score ?? 0}
-                    </span>
-                  </>
-                )}
-              </div>
-            </div>
+      <div className="drawer-content p-2 font-size-sm" style={{ paddingBottom: "6rem" }}>
+        <div className="d-flex flex-column gap-3">
+          <div className="d-flex flex-row align-items-center justify-content-between gap-2 flex-wrap">
+            <CategorySummary category={drawerData} />
+            {!isLoading && !error && grades.length > 0 && (
+              <span className="text-muted">
+                {tr("{{done}} of {{total}} grades configured", { done: configured.length, total: grades.length })}
+              </span>
+            )}
           </div>
-          <div className="d-flex flex-column gap-1">
-            <span className="fw-medium"><T>Scales</T></span>
-            <div
-              className="d-flex flex-column gap-2"
-              style={{ paddingBottom: "10rem" }}
-            >
-              {isLoading ? (
-                <div className="d-flex flex-column gap-2 px-2">
-                  {[...Array(8)].map((_, index) => (
-                    <Fragment key={index}>
-                      <RectangleSkeleton height="20dvh" width="100%" />
-                    </Fragment>
+          {isLoading ? (
+            [...Array(6)].map((_, index) => <RectangleSkeleton key={index} height="3.5rem" width="100%" />)
+          ) : error ? (
+            <NotFoundError
+              title={translateServer(error?.response?.data?.errors?.title) || tr("Could not load the grades")}
+              description={
+                translateServer(error?.response?.data?.errors?.description) ||
+                tr("Check your connection and try again.")
+              }
+            />
+          ) : configured.length === 0 ? (
+            <EmptyState
+              mascot="empty"
+              title={tr("No grades configured yet")}
+              description={tr("Use Configure Grade to set up this scale.")}
+            />
+          ) : (
+            <div className="d-flex flex-column gap-2">
+              {configured.map((grade) => (
+                <GradePreview key={grade.letter_grade_id} grade={grade} />
+              ))}
+              {missing.length > 0 && (
+                <div className="d-flex flex-row align-items-center flex-wrap gap-2 pt-1">
+                  <small className="text-muted"><T>Not in this scale</T></small>
+                  {missing.map((grade) => (
+                    <GradeTile key={grade.letter_grade_id} letter={grade.letter_grade} muted />
                   ))}
                 </div>
-              ) : error ? (
-                <>
-                  <NotFoundError
-                    title={translateServer(error?.response?.data?.errors?.title)}
-                    description={translateServer(error?.response?.data?.errors?.description)}
-                  ></NotFoundError>
-                </>
-              ) : (
-                gradeScales?.data?.grade_scales?.map((grade, index) => {
-                  return (
-                    <Fragment key={grade.letter_grade_id}>
-                      {grade?.configuration?.is_configured ? (
-                        <GradeListCard grade={grade} />
-                      ) : (
-                        <NotConfiguredCard grade={grade} />
-                      )}
-                    </Fragment>
-                  );
-                })
               )}
             </div>
-          </div>
+          )}
         </div>
       </div>
-      <div className="drawer-footer font-size-sm">
-        <div className="d-flex flex-column w-100">
-          <HorizontalDashedLine dashed={false} color="#ccc" thickness={0.5} />
-          <div className="d-flex flex-row align-items-center justify-content-between p-2">
-            <Button variant="ghost" onClick={() => handleClose()}>
-              cancel
-            </Button>
-          </div>
-        </div>
-      </div>
+      <StepFooter>
+        <Button variant="ghost" onClick={() => handleClose()}>
+          <T>Close</T>
+        </Button>
+      </StepFooter>
     </>
   );
 }
 export default GradeScale;
-
-function GradeListCard({ grade }) {
-  const dispatch = useDispatch();
-  return (
-    <>
-      <div className="card p-3 rounded-4 d-flex flex-column gap-3 border shadow-sm">
-        <div className="d-flex flex-row justify-content-between">
-          <div className="d-flex flex-row align-items-center gap-2">
-            <div
-              className="d-flex flex-row align-items-center justify-content-center fw-semibold gap-2 rounded-3 primary-background-100 color-primary"
-              style={{ height: "2.5rem", width: "2.5rem" }}
-            >
-              {grade?.letter_grade}
-            </div>
-            <div className="d-flex flex-column">
-              <small className="text-muted"><T>Grade Tier</T></small>
-              <span className="fw-semibold">
-                Grade {grade?.letter_grade}
-              </span>
-            </div>
-          </div>
-          <span
-            className="rounded-pill d-inline-flex align-items-center gap-1 border-0 fw-normal px-2 font-size-xs"
-            style={{
-              backgroundColor: "#e3f5e3",
-              color: "#5cb85c",
-              height: "1rem",
-            }}
-          >
-            <T>Configured</T>
-          </span>
-        </div>
-        <HorizontalDashedLine dashed={false} color="#ccc" thickness={0.2} />
-        <div className="d-flex flex-row font-size-sm  gap-4">
-          <div className="d-flex flex-column gap-2 align-items-center">
-            <span className="fw-normal gainsboro-color text-uppercase">
-              <T>Score Range</T>
-            </span>
-            <span className="fw-semibold">
-              {grade?.configuration?.minimum_score} -{" "}
-              {grade?.configuration?.maximum_score}
-            </span>
-          </div>
-          <div className="d-flex flex-column gap-2 align-items-center">
-            <span className="fw-normal gainsboro-color text-uppercase">
-              <T>Grade Points</T>
-            </span>
-            <span className="fw-semibold">
-              {grade?.configuration?.grade_points}
-            </span>
-          </div>
-          <div className="d-flex flex-column gap-2 align-items-center">
-            <span className="fw-normal gainsboro-color text-uppercase">
-              <T>Result</T>
-            </span>
-            <span className="fw-semibold text-capitalize">
-              {grade?.configuration?.result}
-            </span>
-          </div>
-          <div className="d-flex flex-column gap-2 align-items-center">
-            <span className="fw-normal gainsboro-color text-uppercase">
-              <T>Resit Result</T>
-            </span>
-            <span className="fw-semibold text-capitalize">
-              {RESIT_LABEL[grade?.configuration?.resit_result]}
-            </span>
-          </div>
-        </div>
-        <HorizontalDashedLine dashed={false} color="#ccc" thickness={0.2} />
-        <div className="d-flex flex-row justify-content-between">
-          <div className="d-flex flex-row align-items-center gap-2">
-            <span><T>Count As</T></span>
-            {grade?.configuration?.result == RESULT.FAILED ? (
-              <span className=" red-color fw-semibold">
-                {RESULT_LABEL[RESULT.FAILED]}
-              </span>
-            ) : (
-              <span className="green-color fw-semibold">
-                {RESULT_LABEL[RESULT.PASSED]}
-              </span>
-            )}
-          </div>
-        </div>
-      </div>
-    </>
-  );
-}
-
-function NotConfiguredCard({ grade }) {
-  const dispatch = useDispatch();
-  return (
-    <>
-      <div className="card p-3 rounded-4 d-flex flex-column gap-3 border shadow-sm">
-        <div className="d-flex flex-row justify-content-between">
-          <div className="d-flex flex-row align-items-center gap-2">
-            <div
-              className="d-flex flex-row align-items-center justify-content-center fw-semibold gap-2 rounded-3"
-              style={{
-                height: "2.5rem",
-                width: "2.5rem",
-                border: "1px dashed #cccccc",
-                background: "#f5f5f5",
-                color: "#727272",
-              }}
-            >
-              {grade?.letter_grade}
-            </div>
-            <div className="d-flex flex-column">
-              <small className="text-muted"><T>Grade Tier</T></small>
-              <span className="fw-semibold">
-                Grade {grade?.letter_grade}
-              </span>
-            </div>
-          </div>
-          <span
-            className="rounded-pill d-inline-flex align-items-center gap-1 border-0 fw-normal px-2"
-            style={{
-              backgroundColor: "#f5f5f5",
-              color: "#727272",
-              fontSize: "0.75rem",
-              height: "1.5rem",
-            }}
-          >
-            <T>Not Setup</T>
-          </span>
-        </div>
-        <HorizontalDashedLine dashed={false} color="#ccc" thickness={0.2} />
-        <p className="w-50 text-muted">
-          <T>Set a score range and grade points so that students in this tier are
-          grades correctly</T>
-        </p>
-      </div>
-    </>
-  );
-}

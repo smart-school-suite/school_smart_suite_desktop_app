@@ -63,7 +63,7 @@ export const deleteGradeScale = async (categoryId) => {
 };
 
 export const updateGradeScale = async (payload) => {
-  const response = await axiosInstance.patch("grade-scale/update");
+  const response = await axiosInstance.patch("grade-scale/update", payload);
   return response.data;
 };
 

@@ -1,5 +1,4 @@
 import { createSlice, createSelector } from "@reduxjs/toolkit";
-import { v4 as uuidv4 } from "uuid";
 import {
   hasGradeScaleChanges,
   validateGradeScale,
@@ -152,45 +151,64 @@ const gradeScaleSlice = createSlice({
     },
     updatedGradeContext: (state, action) => {
       const { data, maxScore, field, configType } = action.payload;
-      state.gradeScale.configContext[field] = { ...data };
-      if (field == "category") {
-        state.gradeScale.draft.maximumScore = maxScore;
-        state.gradeScale.initialconfig.maximumScore = data?.max_score || "";
-        state.gradeScale.configType = configType;
-        if (configType === "automatic") {
-          state.gradeScale.isDirty = true;
-        }
+      const scale = state.gradeScale;
+      scale.configContext[field] = { ...data };
+      if (field !== "category") return;
+
+      const nextType = configType ?? scale.configType ?? "manual";
+      const nextMax = maxScore ?? "";
+      const hasGrades = Object.keys(scale.draft.grades ?? {}).length > 0;
+      // Generated grades depend on the type and the maximum score: when
+      // either changes, drop them so the list asks for a fresh set.
+      const regenerate =
+        hasGrades &&
+        (nextType !== scale.configType ||
+          (nextType === "automatic" &&
+            String(nextMax) !== String(scale.draft.maximumScore)));
+
+      scale.configType = nextType;
+      scale.draft.maximumScore = nextMax;
+      scale.initialconfig.maximumScore = data?.drawerData?.max_score ?? "";
+      if (regenerate) {
+        scale.draft.grades = {};
+        scale.initialconfig.grades = {};
       }
+      scale.diagnostics = validateGradeScale(
+        scale.draft.grades,
+        scale.draft.maximumScore,
+      );
+      scale.isDirty =
+        nextType === "automatic" ||
+        hasGradeScaleChanges(scale.initialconfig, scale.draft);
     },
     setGradeScaleLoadData: (state, action) => {
       const { value } = action.payload;
-      state.gradeScale.initialconfig.grades = value;
-      state.gradeScale.draft.grades = value;
+      const scale = state.gradeScale;
+      scale.initialconfig.grades = value ?? {};
+      scale.draft.grades = JSON.parse(JSON.stringify(value ?? {}));
+      scale.diagnostics = validateGradeScale(
+        scale.draft.grades,
+        scale.draft.maximumScore,
+      );
+      scale.isDirty =
+        scale.configType === "automatic" ||
+        hasGradeScaleChanges(scale.initialconfig, scale.draft);
     },
     setDraftFieldValue: (state, action) => {
       const { field, value, grade_id } = action.payload;
-      const grade = state.gradeScale?.draft?.grades?.[grade_id];
+      const scale = state.gradeScale;
+      const grade = scale?.draft?.grades?.[grade_id];
       if (!grade || !grade[field]) {
         return;
       }
-      grade[field].value = value;
-      if (grade.is_configured === false) {
-        grade.is_configured = true;
-      }
-      state.gradeScale.isDirty = hasGradeScaleChanges(
-        state.gradeScale.initialconfig,
-        state.gradeScale.draft,
+      grade[field].value = value ?? "";
+      scale.isDirty =
+        scale.configType === "automatic" ||
+        hasGradeScaleChanges(scale.initialconfig, scale.draft);
+      scale.diagnostics = validateGradeScale(
+        scale.draft.grades,
+        scale.draft.maximumScore,
       );
-      if (
-        field === "min_score" ||
-        field === "max_score" ||
-        field === "performance"
-      ) {
-        state.gradeScale.diagnostics = validateGradeScale(
-          state.gradeScale.draft.grades,
-          state.gradeScale.draft.maximumScore,
-        );
-      }
     },
     setDraftFieldValidation: (state, action) => {
       const { field, value, grade_id } = action.payload;
@@ -219,9 +237,12 @@ const gradeScaleSlice = createSlice({
       }
       if (field === "target") {
         if (actionType === "bulkCopy") {
-          state.gradeScale.copyGrade.targetScales = value;
+          state.gradeScale.copyGrade.targetScales = Array.isArray(value)
+            ? value
+            : [value];
+        } else {
+          state.gradeScale.copyGrade.targetScales.push(value);
         }
-        state.gradeScale.copyGrade.targetScales.push(value);
       }
     },
     resetCopyScaleState: (state, action) => {

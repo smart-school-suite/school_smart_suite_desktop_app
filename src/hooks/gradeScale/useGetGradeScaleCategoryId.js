@@ -7,7 +7,10 @@ export const useGetGradeScaleCategoryId = (
   maxScore = null,
 ) => {
   return useQuery({
-    queryKey: ["grade-scale-category", categoryId],
+    // The type and maximum score change what the API returns (a generated
+    // scale or the saved one), so they are part of the key: otherwise the
+    // wizard reuses the saved scale cached by "View Grades".
+    queryKey: ["grade-scale-category", categoryId, configType, maxScore],
     queryFn: () => getGradeScaleCategoryId(categoryId, configType, maxScore),
     enabled: !!categoryId
   });
