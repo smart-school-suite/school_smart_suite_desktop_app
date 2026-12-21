@@ -6,7 +6,9 @@ function RectangleSkeleton({ speed, width = "100%", height = "200px" }) {
       speed={speed ? speed : 2}
       width={width}
       height={height}
-      viewBox={`0 0 ${width} ${height}`}
+      // No viewBox: it only takes numbers, and without one the rect fills
+      // whatever size the width and height (%, rem, dvh) come to.
+      viewBox={undefined}
       backgroundColor="#cccc"
       foregroundColor="#ecebeb"
       style={{ width: width, height: height }}
