@@ -1,80 +1,59 @@
+import { Trash2 } from "lucide-react";
 import { useBulkDeleteGradeScale } from "../../hooks/gradeScale/useBulkDeleteGradeScale";
-import FormErrorBanner from "../../components/errors/FormErrorBanner";
 import { useFormError } from "../../hooks/form/useFormError";
-import Button, { CloseButton } from "../../components/Buttons/Button";
-import T from "../../i18n/T";
-function BulkDeleteGradeScale({ handleClose, bulkData, rowData }) {
-  const { mutate: bulkDelete, isPending } =
-    useBulkDeleteGradeScale(handleClose);
+import ConfirmDialog from "../../components/Modals/ConfirmDialog";
+import { tr } from "../../i18n/T";
+import CategoryList from "./CategoryList";
+
+/**
+ * Opened from the selection toolbar: the categories arrive as `bulkData`
+ * (the toolbar icon) or `rowData.selectedGradeScales` (the dropdown).
+ * Only the categories this action changes are sent: a category without a scale has
+ * nothing to delete.
+ */
+function BulkDeleteGradeScale({ handleClose, rowData, bulkData }) {
+  const selected = bulkData ?? rowData?.selectedGradeScales ?? [];
+  const targets = selected.filter((category) => Boolean(category?.is_configured));
+  const skipped = selected.length - targets.length;
+  const { mutate, isPending } = useBulkDeleteGradeScale(handleClose);
   const { formError, errorBannerRef, handleServerError, clearFormError } =
-    useFormError("Failed To Bulk Delete Grade Scale");
-  const handleBulkDelete = () => {
-    if (bulkData) {
-      const payload = {
-        grade_scale_category_ids: bulkData.map((cat) => ({
-          category_id: cat.id,
-        })),
-      };
-      clearFormError();
-      bulkDelete(payload, { onError: handleServerError });
-    } else {
-      const payload = {
-        grade_scale_category_ids: rowData.map((cat) => ({
-          category_id: cat.id,
-        })),
-      };
-      clearFormError();
-      bulkDelete(payload, { onError: handleServerError });
-    }
-  };
+    useFormError(tr("Failed To Bulk Delete Grade Scale"));
+
   return (
-    <>
-      <div className="w-100">
-        <div
-          className="border-bottom rounded-top-4 p-2 d-flex flex-column justify-content-center"
-          style={{ height: "6dvh", background: "#f9f9f9" }}
-        >
-          <div className="d-flex flex-row align-items-center justify-content-between">
-            <div>
-              <span className="font-size-sm fw-semibold">
-                <T>Delete Grade Scale</T>
-              </span>
-            </div>
-            <CloseButton onClick={() => handleClose()} />
-          </div>
-        </div>
-        <FormErrorBanner
-          ref={errorBannerRef}
-          error={formError}
-          onDismiss={clearFormError}
-          className="mx-2 mt-2 mb-0"
-        />
-        <div className="px-1 d-flex flex-column gap-2 font-size-sm pt-3">
-          <span className="fw-semibold"><T>Are you Absolutely sure ?</T></span>
-          <p>
-            <T>This action cannot be undone. This will Permanently delete This
-            account and remove this account data from our servers</T>
-          </p>
-        </div>
-        <div className="mt-auto border-top p-2" style={{ height: "8dvh" }}>
-          <div className="d-flex flex-row align-items-center justify-content-end gap-2 w-100">
-            <Button variant="secondary" className="w-50" onClick={handleClose}>
-              <T>Cancel</T>
-            </Button>
-            <Button
-              className="w-50"
-              onClick={() => {
-                handleBulkDelete();
-              }}
-              loading={isPending}
-            >
-              <T>Yes, Delete</T>
-            </Button>
-          </div>
-        </div>
-      </div>
-    </>
+    <ConfirmDialog
+      icon={Trash2}
+      tone="danger"
+      title={tr("Delete Grade Scales")}
+      description={
+        targets.length === 0
+          ? tr("None of the selected categories has a grade scale to delete.")
+          : targets.length === 1
+            ? tr("This removes every grade in this category and clears its maximum score. This cannot be undone.")
+            : tr("This removes every grade in these {{n}} categories and clears their maximum scores. This cannot be undone.", { n: targets.length })
+      }
+      confirmLabel={tr("Yes, Delete")}
+      onConfirm={() => {
+        clearFormError();
+        mutate(
+          { grade_scale_category_ids: targets.map((category) => ({ category_id: category.id })) },
+          { onError: handleServerError },
+        );
+      }}
+      onCancel={handleClose}
+      isPending={isPending}
+      cancelDisabled={isPending}
+      confirmDisabled={targets.length === 0}
+      error={formError}
+      errorRef={errorBannerRef}
+      onDismissError={clearFormError}
+    >
+      <CategoryList categories={targets} />
+      {skipped > 0 && targets.length > 0 && (
+        <small className="text-muted">
+          {skipped === 1 ? tr("1 selected category has no grade scale and is left as it is.") : tr("{{n}} selected categories have no grade scale and are left as they are.", { n: skipped })}
+        </small>
+      )}
+    </ConfirmDialog>
   );
 }
-
 export default BulkDeleteGradeScale;

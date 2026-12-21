@@ -6,6 +6,10 @@ import { formatDate } from "../../utils/functions";
 import Button from "../../components/Buttons/Button";
 import T, { tr } from "../../i18n/T";
 import { translateServer } from "../../i18n/serverText";
+import { EXAM_TYPE_LABEL } from "@/constants";
+
+const examTypeLabel = (type) => (type ? tr(EXAM_TYPE_LABEL[type] ?? type) : "N/A");
+const statusLabel = (status) => (status === "active" ? tr("Active") : status === "inactive" ? tr("Inactive") : status ?? "N/A");
 function GradeScaleCategoryDetail({ handleClose, drawerData }) {
   const {
     data: details,
@@ -52,7 +56,7 @@ function GradeScaleCategoryDetail({ handleClose, drawerData }) {
                 <div className="d-flex align-items-center justify-content-between w-100">
                   <div className="d-flex flex-column">
                     <span className="text-iron-500"><T>Exam Type</T></span>
-                    <span className="fw-medium">{details?.data?.system_grade_category?.exam_type}</span>
+                    <span className="fw-medium">{examTypeLabel(details?.data?.system_grade_category?.exam_type)}</span>
                   </div>
                 </div>
                 <HorizontalDashedLine
@@ -85,7 +89,7 @@ function GradeScaleCategoryDetail({ handleClose, drawerData }) {
                 <div className="d-flex align-items-center justify-content-between w-100">
                   <div className="d-flex flex-column">
                     <span className="text-iron-500"><T>Status</T></span>
-                    <span className="fw-medium">{details?.data?.status ?? "N/A"}</span>
+                    <span className="fw-medium">{statusLabel(details?.data?.status)}</span>
                   </div>
                 </div>
                 <HorizontalDashedLine
@@ -121,7 +125,7 @@ function GradeScaleCategoryDetail({ handleClose, drawerData }) {
                 />
                 <div className="d-flex flex-row align-items-center justify-content-between py-3 px-2">
                   <Button variant="ghost" onClick={() => handleClose()}>
-                    <T>Cancel</T>
+                    <T>Close</T>
                   </Button>
                 </div>
               </div>

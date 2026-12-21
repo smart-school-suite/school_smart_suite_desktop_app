@@ -133,6 +133,7 @@ function BulkActionsToast({
                       : "border-none transparent-bg text-color"
                   }
                   onClick={toggleDropdown}
+                  aria-label={tr("More actions")}
                 >
                   <span className="pointer-cursor">
                     <EllipsisVertical size={22} strokeWidth={1.75} />
@@ -148,6 +149,7 @@ function BulkActionsToast({
                     : "border-none transparent-bg text-color"
                 }
                 onClick={resetAll}
+                aria-label={tr("Clear selection")}
               >
                 <span className="pointer-cursor">
                   <CircleX size={20} strokeWidth={1.5} />

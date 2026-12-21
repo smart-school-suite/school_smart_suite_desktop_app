@@ -1,64 +1,32 @@
+import { CircleCheck } from "lucide-react";
 import { useActivateGradeScaleCategory } from "../../hooks/gradeScale/useActivateGradeScaleCategory";
-import FormErrorBanner from "../../components/errors/FormErrorBanner";
 import { useFormError } from "../../hooks/form/useFormError";
-import Button, { CloseButton } from "../../components/Buttons/Button";
-import T from "../../i18n/T";
+import ConfirmDialog from "../../components/Modals/ConfirmDialog";
+import { tr } from "../../i18n/T";
+import { nameOf } from "./CategoryList";
+
 function ActivateGradeScaleCategory({ handleClose, rowData }) {
-  const { mutate: activateGradeScale, isPending } =
-    useActivateGradeScaleCategory(handleClose, rowData.id);
+  const { mutate: activate, isPending } = useActivateGradeScaleCategory(handleClose, rowData.id);
   const { formError, errorBannerRef, handleServerError, clearFormError } =
-    useFormError("Failed To Activate Grade Scale Category");
-  const handleActivate = () => {
-    clearFormError();
-    activateGradeScale(rowData.id, { onError: handleServerError });
-  };
+    useFormError(tr("Failed To Activate Grade Scale Category"));
+
   return (
-    <>
-      <div className="w-100">
-        <div
-          className="border-bottom rounded-top-4 p-2 d-flex flex-column justify-content-center"
-          style={{ height: "6dvh", background: "#f9f9f9" }}
-        >
-          <div className="d-flex flex-row align-items-center justify-content-between">
-            <div>
-              <span className="font-size-sm fw-semibold">
-                <T>Activate Grade Scale</T>
-              </span>
-            </div>
-            <CloseButton onClick={() => handleClose()} />
-          </div>
-        </div>
-        <FormErrorBanner
-          ref={errorBannerRef}
-          error={formError}
-          onDismiss={clearFormError}
-          className="mx-2 mt-2 mb-0"
-        />
-        <div className="px-1 d-flex flex-column gap-2 font-size-sm pt-3">
-          <span className="fw-semibold"><T>Are you Absolutely sure ?</T></span>
-          <p>
-            <T>This action cannot be undone. This will Permanently delete This
-            account and remove this account data from our servers</T>
-          </p>
-        </div>
-        <div className="mt-auto border-top p-2" style={{ height: "8dvh" }}>
-          <div className="d-flex flex-row align-items-center justify-content-end gap-2 w-100">
-            <Button variant="secondary" className="w-50" onClick={handleClose}>
-              <T>Cancel</T>
-            </Button>
-            <Button
-              className="w-50"
-              onClick={() => {
-                handleActivate();
-              }}
-              loading={isPending}
-            >
-              <T>Yes, Activate</T>
-            </Button>
-          </div>
-        </div>
-      </div>
-    </>
+    <ConfirmDialog
+      icon={CircleCheck}
+      title={tr("Activate Grade Scale")}
+      description={tr("{{name}} becomes active again. You can deactivate it at any time.", { name: nameOf(rowData) })}
+      confirmLabel={tr("Yes, Activate")}
+      onConfirm={() => {
+        clearFormError();
+        activate(rowData.id, { onError: handleServerError });
+      }}
+      onCancel={handleClose}
+      isPending={isPending}
+      cancelDisabled={isPending}
+      error={formError}
+      errorRef={errorBannerRef}
+      onDismissError={clearFormError}
+    />
   );
 }
 export default ActivateGradeScaleCategory;
