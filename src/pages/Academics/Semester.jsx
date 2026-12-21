@@ -1,13 +1,11 @@
 import { DRAWER_SIZE, MODAL_SIZE } from "@/constants/ui";
-import { ArrowDown, FilePen, ReceiptText, Trash2 } from "lucide-react";
+import { ArrowDown, FilePen, ReceiptText } from "lucide-react";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { useSelector } from "react-redux";
 import CreateSemester from "../../DrawerContent/Semester/CreateSemester";
 import SemesterDetails from "../../DrawerContent/Semester/SemesterDetails";
 import UpdateSemester from "../../DrawerContent/Semester/UpdateSemester";
-import BulkDeleteSemester from "../../ModalContent/Semesters/BulkDeleteSemester";
 import BulkUpdateSemester from "../../ModalContent/Semesters/BulkUpdateSemester";
-import DeleteSemester from "../../ModalContent/Semesters/DeleteSemester";
 import Button from "../../components/Buttons/Button";
 import HorizontalLine from "../../components/DashedLine/HorizontalLine";
 import ActionButtonDropdown, {
@@ -22,7 +20,6 @@ import TableToolbar from "../../components/TableFilters/TableToolbar";
 import { useTableFilters } from "../../components/TableFilters/useTableFilters";
 import Table from "../../components/Tables/Tables";
 import BulkActionsToast from "../../components/Toast/BulkActionsToast";
-import CustomTooltip from "../../components/Tooltips/Tooltip";
 import { Drawer } from "../../components/drawer/Drawer";
 import DrawerTrigger from "../../components/drawer/DrawerTrigger";
 import { useGetSchoolSemesters } from "../../hooks/schoolSemester/useGetSchoolSemesters";
@@ -169,13 +166,7 @@ function Semester() {
                     resetAll={handleResetSelections}
                     dropDownItems={
                       <DropdownItems
-                        selectedSpecialties={selectedSemesters}
-                        resetAll={handleResetSelections}
-                      />
-                    }
-                    actionButton={
-                      <ActionButtons
-                        selectedSpecialties={selectedSemesters}
+                        selectedSemesters={selectedSemesters}
                         resetAll={handleResetSelections}
                       />
                     }
@@ -214,11 +205,6 @@ function ActionComponent(props) {
   const handleCloseModal = () => {
     setShowModal(false);
     setModalConfig((prev) => ({ ...prev, component: null }));
-  };
-  const handleShowModal = (Component, size = MODAL_SIZE.MD) => {
-    setModalComponent(() => Component);
-    setModalSize(size);
-    setShowModal(true);
   };
 
   const handleCloseDrawer = () => {
@@ -294,26 +280,6 @@ function ActionComponent(props) {
             </div>
           </div>
         </DropDownMenuItem>
-        <HorizontalLine />
-        <DropDownMenuItem
-          className={
-            "remove-button-styles w-100 dropdown-item-table dropdown-item-danger p-0 rounded-2 pointer-cursor"
-          }
-          onClick={() =>
-            handleShowModal(DeleteSemester, {
-              size: "md",
-              closeOnOutsideClick: true,
-              closeOnEscape: true,
-            })
-          }
-        >
-          <div>
-            <div className="px-2 d-flex flex-row align-items-center w-100 font-size-sm  justify-content-between">
-              <span><T>Delete</T></span>
-              <Trash2 size={16} strokeWidth={1.5} />
-            </div>
-          </div>
-        </DropDownMenuItem>
       </ActionButtonDropdown>
       <Drawer
         isOpen={showDrawer}
@@ -347,24 +313,6 @@ function ActionComponent(props) {
           />
         )}
       </CustomModal>
-    </>
-  );
-}
-function ActionButtons({ selectedSemesters, resetAll }) {
-  return (
-    <>
-      <ModalButton
-        classname={"border-none transparent-bg w-100 p-0"}
-        action={{ modalContent: BulkDeleteSemester }}
-        bulkData={selectedSemesters}
-        resetAll={resetAll}
-      >
-        <CustomTooltip tooltipText={"Delete All"}>
-          <span className="pointer-cursor">
-            <Trash2 size={16} strokeWidth={1.5} />
-          </span>
-        </CustomTooltip>
-      </ModalButton>
     </>
   );
 }
@@ -402,17 +350,6 @@ function DropdownItems({ selectedSemesters, resetAll, onModalStateChange }) {
     setModalConfig((prev) => ({ ...prev, component: null }));
   };
 
-  const handleShowModal = (ContentComponent, size = MODAL_SIZE.LG) => {
-    setModalContent(
-      React.createElement(ContentComponent, {
-        handleClose: handleCloseModal,
-        resetAll,
-        bulkData: selectedSemesters,
-      }),
-    );
-    setModalSize(size);
-    setShowModal(true);
-  };
 
   const handleCloseDrawer = () => {
     setShowDrawer(false);
@@ -441,22 +378,6 @@ function DropdownItems({ selectedSemesters, resetAll, onModalStateChange }) {
   };
   return (
     <>
-      <DropDownMenuItem
-        className="remove-button-styles w-100 border-none transparent-bg p-0 rounded-2 pointer-cursor"
-        onClick={() =>
-          handleShowModal(BulkDeleteSemester, {
-            size: "md",
-            closeOnOutsideClick: true,
-            closeOnEscape: true,
-          })
-        }
-      >
-        <div className="py-2 px-1 rounded-1 d-flex flex-row justify-content-between hover-text-primary-400 text-iron-700">
-          <span className="font-size-sm"><T>Delete All</T></span>
-          <Trash2 size={16} strokeWidth={1.5} />
-        </div>
-      </DropDownMenuItem>
-      <HorizontalLine />
       <DropDownMenuItem
         className="remove-button-styles w-100 border-none transparent-bg p-0 rounded-2 pointer-cursor"
         onClick={() =>

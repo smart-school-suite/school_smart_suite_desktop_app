@@ -1,49 +1,26 @@
 import { useDeleteExamCandidate } from "../../hooks/examCandidate/useDeleteExamCandidate";
-import FormErrorBanner from "../../components/errors/FormErrorBanner";
-import { useFormError } from "../../hooks/form/useFormError";
-import Button from "../../components/Buttons/Button";
-import T from "../../i18n/T";
+import DeleteDialog, { labelOf } from "../../components/Modals/DeleteDialog";
+import { tr } from "../../i18n/T";
+
+const OUTCOMES = [
+  { tone: "lose", get text() { return tr("The student is taken off this exam's candidate list."); } },
+  { tone: "keep", get text() { return tr("The student and their other exams are not affected."); } },
+  { tone: "info", get text() { return tr("A candidate with recorded scores is kept: delete their scores first."); } },
+];
+
 function DeleteExamCandidate({ handleClose, rowData }) {
-  const candidateId = rowData.id;
-  const {mutate:deleteCandidate, isPending } = useDeleteExamCandidate();
-  const { formError, errorBannerRef, handleServerError, clearFormError } =
-    useFormError("Failed To Delete Exam Candidate");
-  const handleDeleteCandidate = () => {
-      clearFormError();
-      deleteCandidate(candidateId, { onError: handleServerError });
-  }
+  const { mutate, isPending } = useDeleteExamCandidate();
   return (
-    <>
-      <div className="w-100">
-        <h4 className="fw-semibold"><T>Are you Absolutely sure ?</T></h4>
-        <p className="my-3" style={{ fontSize: "0.85rem" }}>
-          <T>This action cannot be undone. This will Permanently delete This
-          account and remove this account data from our servers</T>
-        </p>
-        <FormErrorBanner
-          ref={errorBannerRef}
-          error={formError}
-          onDismiss={clearFormError}
-          className="mb-2"
-        />
-        <div className="mt-4">
-          <div className="d-flex flex-row align-items-center justify-content-end gap-2 w-100">
-            <Button variant="soft" className="w-50" onClick={handleClose}>
-              <T>Cancel</T>
-            </Button>
-            <Button
-              className="w-50"
-              onClick={() => {
-                handleDeleteCandidate();
-              }}
-              loading={isPending}
-            >
-              <T>Yes, Delete</T>
-            </Button>
-          </div>
-        </div>
-      </div>
-    </>
+    <DeleteDialog
+      noun={tr("exam candidate")}
+      nouns={tr("exam candidates")}
+      items={rowData ? [{ id: rowData.id, label: labelOf(rowData, "student_name") }] : []}
+      outcomes={OUTCOMES}
+      errorTitle="Failed To Delete Exam Candidate"
+      onDelete={(options) => mutate(rowData?.id, options)}
+      isPending={isPending}
+      handleClose={handleClose}
+    />
   );
 }
 export default DeleteExamCandidate;

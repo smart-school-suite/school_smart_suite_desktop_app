@@ -1,67 +1,27 @@
-import FormErrorBanner from "../../components/errors/FormErrorBanner";
-import { useFormError } from "../../hooks/form/useFormError";
 import { useBulkDeleteSchoolAdmins } from "../../hooks/schoolAdmin/useBulkDeleteSchoolAdmin";
-import Button, { CloseButton } from "../../components/Buttons/Button";
-import T from "../../i18n/T";
-function BulkDelete({ handleClose, resetAll, rowData }) {
-  const { selectedAdmins } = rowData;
-  const { mutate: deleteAdmin, isPending } = useBulkDeleteSchoolAdmins(
-    handleClose,
-    resetAll,
-  );
-  const { formError, errorBannerRef, handleServerError, clearFormError } =
-    useFormError("Failed To Bulk Delete");
-  const handleBulkDelete = async () => {
-    const formattedData = selectedAdmins.map((items) => ({
-      school_admin_id: items.id,
-    }));
-    clearFormError();
-    deleteAdmin(
-      { schoolAdminIds: formattedData },
-      { onError: handleServerError },
-    );
-  };
+import DeleteDialog, { labelOf, selectedFrom } from "../../components/Modals/DeleteDialog";
+import { tr } from "../../i18n/T";
 
+const OUTCOMES = [
+  { tone: "lose", get text() { return tr("Their accounts and sign-ins are removed; they lose access straight away."); } },
+  { tone: "keep", get text() { return tr("Records they created, such as payments and announcements, are kept."); } },
+  { tone: "info", get text() { return tr("To pause their access instead, deactivate them."); } },
+];
+
+function BulkDelete({ handleClose, resetAll, rowData, bulkData }) {
+  const items = selectedFrom(rowData, bulkData, "selectedAdmins");
+  const { mutate, isPending } = useBulkDeleteSchoolAdmins(handleClose, resetAll);
   return (
-    <>
-      <div className="w-100">
-        <div
-          className="border-bottom rounded-top-4 p-2 d-flex flex-column justify-content-center"
-          style={{ height: "6dvh", background: "#f9f9f9" }}
-        >
-          <div className="d-flex flex-row align-items-center justify-content-between">
-            <div>
-              <span className="font-size-sm fw-semibold">
-                <T>Delete School Admin</T>
-              </span>
-            </div>
-            <CloseButton onClick={() => handleClose()} />
-          </div>
-        </div>
-        <FormErrorBanner
-          ref={errorBannerRef}
-          error={formError}
-          onDismiss={clearFormError}
-          className="mx-2 mt-2 mb-0"
-        />
-        <div className="px-1 d-flex flex-column gap-2 font-size-sm pt-3">
-          <span className="fw-semibold"><T>Are you Absolutely sure ?</T></span>
-          <p>
-            <T>This action cannot be undone. This will Permanently delete This
-            account and remove this account data from our servers</T>
-          </p>
-        </div>
-
-        <div className="mt-auto border-top p-2" style={{ height: "8dvh" }}>
-          <div className="d-flex flex-row align-items-center justify-content-end gap-2 w-100">
-            <Button variant="secondary" className="w-50" onClick={handleClose}>
-              <T>Cancel</T>
-            </Button>
-            <Button className="w-50" onClick={handleBulkDelete} loading={isPending}><T>Yes, Delete All</T></Button>
-          </div>
-        </div>
-      </div>
-    </>
+    <DeleteDialog
+      noun={tr("school admin")}
+      nouns={tr("school admins")}
+      items={items.map((item) => ({ id: item.id, label: labelOf(item, "name", (a) => [a?.first_name, a?.last_name].filter(Boolean).join(" ")) }))}
+      outcomes={OUTCOMES}
+      errorTitle="Failed To Bulk Delete"
+      onDelete={(options) => mutate({ schoolAdminIds: items.map((item) => ({ school_admin_id: item.id })) }, options)}
+      isPending={isPending}
+      handleClose={handleClose}
+    />
   );
 }
 export default BulkDelete;

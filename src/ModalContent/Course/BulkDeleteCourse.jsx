@@ -1,74 +1,26 @@
-import FormErrorBanner from "../../components/errors/FormErrorBanner";
 import { useBulkDeleteCourse } from "../../hooks/course/useBulkDeleteCourse";
-import { useFormError } from "../../hooks/form/useFormError";
-import Button, { CloseButton } from "../../components/Buttons/Button";
-import T from "../../i18n/T";
-function BulkDeleteCourse({ handleClose, rowData, bulkData, resetAll }) {
-  // The dropdown passes rowData.selectedCourses; the toast icon (ModalButton) passes bulkData.
-  const selectedCourses = rowData?.selectedCourses ?? bulkData ?? [];
-  const { mutate: bulkDeleteCourse, isPending } = useBulkDeleteCourse(
-    handleClose,
-    resetAll,
-  );
-  const { formError, errorBannerRef, handleServerError, clearFormError } =
-    useFormError("Failed To Bulk Delete Course");
-  const formattedData = selectedCourses.map((items) => ({
-    course_id: items.id,
-  }));
-  const handleBulkDeleteCourse = () => {
-    clearFormError();
-    bulkDeleteCourse(
-      { courseIds: formattedData },
-      { onError: handleServerError },
-    );
-  };
-  return (
-    <>
-      <div className="w-100">
-        <div
-          className="border-bottom rounded-top-4 p-2 d-flex flex-column justify-content-center"
-          style={{ height: "6dvh", background: "#f9f9f9" }}
-        >
-          <div className="d-flex flex-row align-items-center justify-content-between">
-            <div>
-              <span className="font-size-sm fw-semibold"><T>Delete Course</T></span>
-            </div>
-            <CloseButton onClick={() => handleClose()} />
-          </div>
-        </div>
-        <FormErrorBanner
-          ref={errorBannerRef}
-          error={formError}
-          onDismiss={clearFormError}
-          className="mb-2"
-        />
-        <div className="px-1 d-flex flex-column gap-2 font-size-sm pt-3">
-          <span className="fw-semibold"><T>Are you Absolutely sure ?</T></span>
-          <p>
-            <T>This permanently deletes the selected courses and cannot be undone.</T>
-          </p>
-        </div>
+import DeleteDialog, { labelOf, selectedFrom } from "../../components/Modals/DeleteDialog";
+import { tr } from "../../i18n/T";
 
-        <div className="mt-auto border-top p-2" style={{ height: "8dvh" }}>
-          <div className="d-flex flex-row align-items-center justify-content-end gap-2 w-100">
-            <Button variant="secondary" className="w-50" onClick={handleClose}>
-              <T>Cancel</T>
-            </Button>
-            <Button
-              className="w-50"
-              disabled={selectedCourses.length === 0}
-              onClick={() => {
-                handleBulkDeleteCourse();
-              }}
-              loading={isPending}
-            >
-              <T>Yes, Delete All</T>
-            </Button>
-          </div>
-        </div>
-      </div>
-    </>
+const OUTCOMES = [
+  { tone: "lose", get text() { return tr("Each course, its specialty links and teacher preferences are removed."); } },
+  { tone: "info", get text() { return tr("If any of them has exam scores, resits or timetable slots, nothing is deleted: deactivate those instead."); } },
+];
+
+function BulkDeleteCourse({ handleClose, resetAll, rowData, bulkData }) {
+  const items = selectedFrom(rowData, bulkData, "selectedCourses");
+  const { mutate, isPending } = useBulkDeleteCourse(handleClose, resetAll);
+  return (
+    <DeleteDialog
+      noun={tr("course")}
+      nouns={tr("courses")}
+      items={items.map((item) => ({ id: item.id, label: labelOf(item, "course_title", "course_code") }))}
+      outcomes={OUTCOMES}
+      errorTitle="Failed To Bulk Delete Course"
+      onDelete={(options) => mutate({ courseIds: items.map((item) => ({ course_id: item.id })) }, options)}
+      isPending={isPending}
+      handleClose={handleClose}
+    />
   );
 }
-
 export default BulkDeleteCourse;
