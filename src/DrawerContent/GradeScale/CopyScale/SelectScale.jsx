@@ -1,266 +1,183 @@
-import { Dot, Scale, CircleCheck } from "lucide-react";
-import SearchInput from "../../../components/FormComponents/InputComponents/SearchInput";
-import HorizontalDashedLine from "../../../components/DashedLine/HorizonetalDashedLine";
-import { useGetGradeScaleCategories } from "../../../hooks/gradeScale/useGetGradeScaleCategories";
-import { Fragment, useState } from "react";
-import { NotFoundError } from "../../../components/errors/Error";
-import RectangleSkeleton from "../../../components/SkeletonPageLoader/RectangularSkeleton";
-import { motion, AnimatePresence } from "framer-motion";
+import { useMemo, useState } from "react";
 import { useDispatch, useSelector } from "react-redux";
-import React from "react";
-import {
-  setCopyScaleValue,
-  resetCopyScaleState,
-} from "../../../Slices/academics/gradeScaleSlice";
-import Button, { CloseButton } from "../../../components/Buttons/Button";
+import { ArrowRight, CircleCheck, Dot } from "lucide-react";
+import SearchInput from "../../../components/FormComponents/InputComponents/SearchInput";
+import { useGetGradeScaleCategories } from "../../../hooks/gradeScale/useGetGradeScaleCategories";
+import { NotFoundError } from "../../../components/errors/Error";
+import EmptyState from "../../../components/errors/EmptyState";
+import RectangleSkeleton from "../../../components/SkeletonPageLoader/RectangularSkeleton";
+import { setCopyScaleValue } from "../../../Slices/academics/gradeScaleSlice";
+import { EXAM_TYPE_LABEL } from "@/constants";
+import Button from "../../../components/Buttons/Button";
 import T, { tr } from "../../../i18n/T";
 import { translateServer } from "../../../i18n/serverText";
-function SelectScale({
-  handleClose,
-  nextStep,
-  fullStep,
-  currentStep,
-  drawerData,
-}) {
-  const moduleState = useSelector(
-    (state) => state.gradeScale.gradeScale.copyGrade,
-  );
-  const dispatch = useDispatch();
-  const targetGradeScales = drawerData?.selectedGradeScales || [];
-  const actionType = drawerData?.actionType || drawerData?.action;
+import { CategorySummary, StepFooter, StepHeader } from "../GradeScaleParts";
 
-  const isBulkCopy = actionType === "bulkCopy" && targetGradeScales.length > 0;
-  const visibleCount = 2;
-  const remainingCount = targetGradeScales.length - visibleCount;
-  const {
-    data: gradeScaleCategories,
-    isLoading,
-    error,
-  } = useGetGradeScaleCategories();
+/** Who the scale is copied to: one category, or the rows picked in the table. */
+export const copyTargets = (drawerData) => {
+  const action = drawerData?.actionType || drawerData?.action;
+  const selected = drawerData?.selectedGradeScales ?? [];
+  if (action === "bulkCopy") return { isBulk: true, targets: selected };
+  return { isBulk: false, targets: drawerData?.id ? [drawerData] : [] };
+};
+
+export function CopyTargetSummary({ drawerData }) {
+  const { isBulk, targets } = copyTargets(drawerData);
+  if (!isBulk) return <CategorySummary category={targets[0]} label="Copy to" />;
+  const visible = targets.slice(0, 2);
+  const more = targets.length - visible.length;
+  return (
+    <div className="d-flex flex-column">
+      <small className="text-muted">{tr("Copy to {{n}} categories", { n: targets.length })}</small>
+      <div className="d-flex flex-row align-items-center flex-wrap fw-semibold">
+        {visible.map((item, index) => (
+          <span key={item.id ?? index} className="d-inline-flex align-items-center">
+            {index > 0 && <Dot size={14} className="text-iron-400" />}
+            {item.grade_title || item.title}
+          </span>
+        ))}
+        {more > 0 && (
+          <span
+            className="ms-2 badge rounded-pill bg-primary-50 color-primary fw-medium"
+            title={targets.slice(2).map((item) => item.grade_title || item.title).join("\n")}
+          >
+            {tr("+{{n}} more", { n: more })}
+          </span>
+        )}
+      </div>
+    </div>
+  );
+}
+
+function SourceCard({ category, selected, onSelect }) {
+  const letters = (category?.grade_scale ?? [])
+    .map((grade) => grade?.grade?.letter_grade)
+    .filter(Boolean);
+  return (
+    <button
+      type="button"
+      role="radio"
+      aria-checked={selected}
+      onClick={onSelect}
+      className={`d-flex flex-row align-items-start gap-2 p-2 border rounded-3 w-100 text-start bg-transparent transition-all duration-200 ${
+        selected ? "border-primary-300 bg-primary-50" : "hover-bg-iron-50 hover-border-iron-300 focus-ring-primary"
+      }`}
+    >
+      <span className="d-flex flex-column gap-1 flex-grow-1 min-w-0">
+        <span className="d-flex flex-row align-items-center flex-wrap fw-semibold">
+          <span className="text-truncate">{category.grade_title}</span>
+          {category.exam_type && (
+            <>
+              <Dot size={14} className="text-iron-400" />
+              <span>{tr(EXAM_TYPE_LABEL[category.exam_type] ?? category.exam_type)}</span>
+            </>
+          )}
+        </span>
+        <span className="text-muted">
+          {tr("Out of {{n}}", { n: category.max_score ?? "—" })}
+          {" · "}
+          {tr("{{n}} passing", { n: category.passing_grade_count ?? 0 })}
+          {" · "}
+          {tr("{{n}} failing", { n: category.failing_grade_count ?? 0 })}
+        </span>
+        {letters.length > 0 && (
+          <span className="d-flex flex-row flex-wrap gap-1 pt-1">
+            {letters.map((letter, index) => (
+              <span
+                key={`${letter}-${index}`}
+                className="rounded-2 px-2 bg-iron-100 text-iron-500 fw-medium"
+                style={{ fontSize: "0.72rem", lineHeight: "1.3rem" }}
+              >
+                {letter}
+              </span>
+            ))}
+          </span>
+        )}
+      </span>
+      <CircleCheck size={16} className="flex-shrink-0 color-primary" style={{ opacity: selected ? 1 : 0 }} aria-hidden="true" />
+    </button>
+  );
+}
+
+function SelectScale({ stepBar, requestClose, nextStep, drawerData }) {
+  const dispatch = useDispatch();
+  const source = useSelector((state) => state.gradeScale.gradeScale.copyGrade?.sourceScale);
+  const [query, setQuery] = useState("");
+  const { data, isLoading, error } = useGetGradeScaleCategories();
+  const { targets } = copyTargets(drawerData);
+
+  // A scale can be copied from any configured category that is not a target.
+  const sources = useMemo(() => {
+    const targetIds = new Set(targets.map((item) => item.id));
+    const needle = query.trim().toLowerCase();
+    return (data?.data ?? [])
+      .filter((cat) => cat?.is_configured && !targetIds.has(cat.id))
+      .filter(
+        (cat) =>
+          !needle ||
+          `${cat.grade_title ?? ""} ${cat.exam_type ?? ""} ${cat.max_score ?? ""}`
+            .toLowerCase()
+            .includes(needle),
+      );
+  }, [data, targets, query]);
+
   return (
     <>
-      <div className="d-flex flex-row align-items-center justify-content-between border-bottom p-2 font-size-sm">
-        <span className="fw-medium"><T>Copy Grade Scale</T></span>
-        <CloseButton
-          aria-label={tr("Close drawer")}
-          onClick={() => {
-            dispatch(resetCopyScaleState());
-            handleClose();
-          }}
-        />
-      </div>
-      <div className="drawer-content px-2 font-size-sm pt-2 pb-5">
+      <StepHeader title={tr("Copy Grade Scale")} onClose={requestClose} />
+      {stepBar}
+      <div className="drawer-content p-2 font-size-sm" style={{ paddingBottom: "6rem" }}>
         <div className="d-flex flex-column gap-3">
-          <div className="d-flex flex-column gap-3">
-            <div className="d-flex flex-row align-items-center justify-content-between">
-              <div className="d-flex flex-row align-items-center gap-2">
-                <div
-                  className="d-flex flex-row align-items-center justify-content-center font-size-md fw-semibold gap-2 rounded-3 primary-background-100 color-primary"
-                  style={{ height: "2.5rem", width: "2.5rem" }}
-                >
-                  <Scale size={16} />
-                </div>
-
-                <div className="d-flex flex-column">
-                  <small className="text-muted">
-                    {isBulkCopy
-                      ? `Target Categories (${targetGradeScales.length})`
-                      : "Target Category"}
-                  </small>
-
-                  {isBulkCopy ? (
-                    <div className="d-flex flex-row align-items-center gap-1 font-size-sm flex-wrap">
-                      {targetGradeScales
-                        .slice(0, visibleCount)
-                        .map((item, index) => (
-                          <React.Fragment key={item.id || index}>
-                            {index > 0 && <Dot size={16} />}
-                            <span className="fw-semibold">
-                              {item.grade_title || item.title}
-                              {item.exam_type ? ` (${item.exam_type})` : ""}
-                            </span>
-                          </React.Fragment>
-                        ))}
-
-                      {remainingCount > 0 && (
-                        <span
-                          className="badge primary-background-100 color-primary rounded-pill ms-1 pointer-cursor"
-                          title={targetGradeScales
-                            .slice(visibleCount)
-                            .map(
-                              (item) =>
-                                `${item.grade_title || item.title} (${item.exam_type || ""})`,
-                            )
-                            .join("\n")}
-                        >
-                          + {remainingCount} more
-                        </span>
-                      )}
-                    </div>
-                  ) : (
-                    <div className="d-flex flex-row align-items-center gap-1 font-size-sm">
-                      <span className="fw-semibold">
-                        {drawerData?.grade_title}
-                      </span>
-                      {drawerData?.exam_type && <Dot size={16} />}
-                      <span className="fw-semibold text-capitalize">
-                        {drawerData?.exam_type}
-                      </span>
-                    </div>
-                  )}
-                </div>
-              </div>
-
-              <span className="text-end fw-medium text-capitalize">
-                {`step ${currentStep} of ${fullStep} completed`}
-              </span>
-            </div>
-          </div>
-          <div className="d-flex flex-column gap-1">
-            <span className="fw-medium"><T>Search Scale</T></span>
-            <SearchInput placeholder={"Search Scale"} />
-          </div>
+          <CopyTargetSummary drawerData={drawerData} />
           <div className="d-flex flex-column gap-2">
-            <span className="fw-medium"><T>Available Scales</T></span>
-            {isLoading ? (
-              <div className="d-flex flex-column gap-2 px-2">
-                {[...Array(8)].map((_, index) => (
-                  <Fragment key={index}>
-                    <RectangleSkeleton height="20dvh" width="100%" />
-                  </Fragment>
-                ))}
-              </div>
-            ) : error ? (
-              <>
-                <NotFoundError
-                  title={translateServer(error?.response?.data?.errors?.title)}
-                  description={translateServer(error?.response?.data?.errors?.description)}
-                ></NotFoundError>
-              </>
-            ) : (
-              gradeScaleCategories.data
-                .filter((cat) => cat.is_configured == true)
-                .map((category) => (
-                  <Fragment key={category.id}>
-                    <motion.div
-                      whileHover={{ scale: 1.01 }}
-                      whileTap={{ scale: 0.98 }}
-                      className={`card p-2 rounded-4 transition-all
-                   d-flex flex-column gap-3 pointer-cursor 
-                  ${
-                    moduleState?.sourceScale?.id == category?.id
-                      ? "shadow-fern-100-lg border-fern-300"
-                      : "border-none border shadow-sm"
-                  } `}
-                      style={{ borderRadius: "0.8rem" }}
-                      onClick={() => {
-                        dispatch(
-                          setCopyScaleValue({
-                            field: "source",
-                            value: category,
-                          }),
-                        );
-                      }}
-                    >
-                      <div className="d-flex flex-row justify-content-between align-items-center pe-2">
-                        <div className="d-flex flex-column gap-5">
-                          <div className="d-flex flex-column gap-1">
-                            <div className="d-flex flex-row align-items-center gap-2">
-                              <div
-                                className="d-flex flex-row align-items-center justify-content-center font-size-md fw-semibold gap-2 rounded-3 primary-background-100 color-primary"
-                                style={{ height: "2.5rem", width: "2.5rem" }}
-                              >
-                                <Scale size={16} />
-                              </div>
-                              <div className="d-flex flex-column">
-                                <small className="text-muted"><T>Category</T></small>
-                                <div className="d-flex flex-row align-items-center gap-1 font-size-sm">
-                                  <span className="fw-semibold ">
-                                    {category.grade_title}
-                                  </span>
-                                  <Dot size={16} />
-                                  <span className="fw-semibold  text-capitalize">
-                                    {category.exam_type}
-                                  </span>
-                                </div>
-                              </div>
-                            </div>
-                            <div className="d-flex flex-row align-items-center gap-1 text-muted">
-                              <span>Max Score {category.max_score}</span>
-                              <Dot />
-                              <span>
-                                {category?.passing_grade_count} Failing
-                              </span>
-                              <Dot />
-                              <span>
-                                {category?.failing_grade_count} Passing
-                              </span>
-                            </div>
-                          </div>
-                          <div className="d-flex flex-row align-items-center gap-2 flex-wrap">
-                            {category?.grade_scale?.map((grade) => (
-                              <Fragment>
-                                <Button variant="secondary">
-                                  {grade?.grade?.letter_grade}
-                                </Button>
-                              </Fragment>
-                            ))}
-                          </div>
-                        </div>
-                        <div>
-                          <AnimatePresence>
-                            {moduleState?.sourceScale?.id == category.id && (
-                              <motion.div
-                                initial={{ scale: 0, opacity: 0 }}
-                                animate={{ scale: 1, opacity: 1 }}
-                                exit={{ scale: 0, opacity: 0 }}
-                                transition={{
-                                  type: "spring",
-                                  stiffness: 500,
-                                  damping: 30,
-                                }}
-                              >
-                                <CircleCheck
-                                  size={16}
-                                  className="green-color"
-                                />
-                              </motion.div>
-                            )}
-                          </AnimatePresence>
-                        </div>
-                      </div>
-                    </motion.div>
-                  </Fragment>
-                ))
-            )}
+            <span className="fw-medium"><T>Copy grades from</T></span>
+            <SearchInput placeholder={tr("Search Scale")} value={query} onChange={setQuery} />
           </div>
+          {isLoading ? (
+            <div className="d-flex flex-column gap-2">
+              {[...Array(4)].map((_, index) => (
+                <RectangleSkeleton key={index} height="5rem" width="100%" />
+              ))}
+            </div>
+          ) : error ? (
+            <NotFoundError
+              title={translateServer(error?.response?.data?.errors?.title) || tr("Could not load the grade scales")}
+              description={
+                translateServer(error?.response?.data?.errors?.description) ||
+                tr("Check your connection and try again.")
+              }
+            />
+          ) : sources.length === 0 ? (
+            <EmptyState
+              mascot={query ? "notFound" : "empty"}
+              title={query ? tr("No scale matches your search") : tr("No scale to copy from")}
+              description={
+                query
+                  ? tr("Try another title or exam type.")
+                  : tr("Configure a grade scale for another category first, then copy it here.")
+              }
+            />
+          ) : (
+            <div className="d-flex flex-column gap-2" role="radiogroup" aria-label={tr("Copy grades from")}>
+              {sources.map((category) => (
+                <SourceCard
+                  key={category.id}
+                  category={category}
+                  selected={source?.id === category.id}
+                  onSelect={() => dispatch(setCopyScaleValue({ field: "source", value: category }))}
+                />
+              ))}
+            </div>
+          )}
         </div>
       </div>
-      <div className="drawer-footer font-size-sm">
-        <div className="d-flex flex-column w-100">
-          <HorizontalDashedLine dashed={false} color="#ccc" thickness={0.5} />
-          <div className="d-flex flex-row align-items-center justify-content-between p-2">
-            <Button
-              variant="ghost"
-              onClick={() => {
-                dispatch(resetCopyScaleState());
-                handleClose();
-              }}
-            >
-              cancel
-            </Button>
-            {moduleState?.sourceScale && (
-              <Button
-                onClick={() => {
-                  nextStep();
-                }}
-              >
-                <T>Review Scale</T>
-              </Button>
-            )}
-          </div>
-        </div>
-      </div>
+      <StepFooter>
+        <Button variant="ghost" onClick={requestClose}>
+          <T>Cancel</T>
+        </Button>
+        <Button onClick={nextStep} disabled={!source?.id || targets.length === 0} iconRight={ArrowRight}>
+          <T>Review Scale</T>
+        </Button>
+      </StepFooter>
     </>
   );
 }

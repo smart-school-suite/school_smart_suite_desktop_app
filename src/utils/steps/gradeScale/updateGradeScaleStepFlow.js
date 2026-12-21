@@ -1,20 +1,3 @@
-import ScaleSetup from "../../../DrawerContent/GradeScale/UpdateGradeScale/ScaleSetup";
-import GradeEditor from "../../../DrawerContent/GradeScale/UpdateGradeScale/GradeEditor";
-import GradeList from "../../../DrawerContent/GradeScale/UpdateGradeScale/GradeList";
-export const UPDATE_GRADE_SCALE_STEP_FLOW = [
-  {
-    step: "SCALE_SETUP",
-    lable: "Scale Setup",
-    component: ScaleSetup,
-  },
-  {
-    step: "GRADE_LIST",
-    label: "Grade List",
-    component: GradeList,
-  },
-  {
-    step: "GRADE_EDITOR",
-    label: "Grade Editor",
-    component: GradeEditor,
-  },
-];
+// Updating walks the same steps as creating; the steps read `mode` to know
+// which request to send and what may be changed.
+export { GRADE_SCALE_STEP_FLOW as UPDATE_GRADE_SCALE_STEP_FLOW } from "./gradeScaleStepFlow";

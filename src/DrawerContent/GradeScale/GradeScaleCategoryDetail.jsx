@@ -41,7 +41,7 @@ function GradeScaleCategoryDetail({ handleClose, drawerData }) {
                 <div className="d-flex align-items-center justify-content-between w-100">
                   <div className="d-flex flex-column">
                     <span className="text-iron-500"><T>Grade Scale Title</T></span>
-                    <span className="fw-medium">{details.data.system_grade_category.title}</span>
+                    <span className="fw-medium">{details?.data?.system_grade_category?.title}</span>
                   </div>
                 </div>
                 <HorizontalDashedLine
@@ -52,7 +52,7 @@ function GradeScaleCategoryDetail({ handleClose, drawerData }) {
                 <div className="d-flex align-items-center justify-content-between w-100">
                   <div className="d-flex flex-column">
                     <span className="text-iron-500"><T>Exam Type</T></span>
-                    <span className="fw-medium">{details.data.system_grade_category.exam_type}</span>
+                    <span className="fw-medium">{details?.data?.system_grade_category?.exam_type}</span>
                   </div>
                 </div>
                 <HorizontalDashedLine
@@ -63,7 +63,7 @@ function GradeScaleCategoryDetail({ handleClose, drawerData }) {
                 <div className="d-flex align-items-center justify-content-between w-100">
                   <div className="d-flex flex-column">
                     <span className="text-iron-500"><T>Exam Max Score</T></span>
-                    <span className="fw-medium">{details.data.max_score ?? "N/A"}</span>
+                    <span className="fw-medium">{details?.data?.max_score ?? "N/A"}</span>
                   </div>
                 </div>
                 <HorizontalDashedLine
@@ -74,7 +74,7 @@ function GradeScaleCategoryDetail({ handleClose, drawerData }) {
                 <div className="d-flex align-items-center justify-content-between w-100">
                   <div className="d-flex flex-column">
                     <span className="text-iron-500"><T>Configuration Status</T></span>
-                    <span className="fw-medium">{details.data.is_configured ? tr("Configured") : tr("Not Configured")}</span>
+                    <span className="fw-medium">{details?.data?.is_configured ? tr("Configured") : tr("Not Configured")}</span>
                   </div>
                 </div>
                 <HorizontalDashedLine
@@ -85,7 +85,7 @@ function GradeScaleCategoryDetail({ handleClose, drawerData }) {
                 <div className="d-flex align-items-center justify-content-between w-100">
                   <div className="d-flex flex-column">
                     <span className="text-iron-500"><T>Status</T></span>
-                    <span className="fw-medium">{details.data.status ?? "N/A"}</span>
+                    <span className="fw-medium">{details?.data?.status ?? "N/A"}</span>
                   </div>
                 </div>
                 <HorizontalDashedLine
@@ -96,7 +96,7 @@ function GradeScaleCategoryDetail({ handleClose, drawerData }) {
                 <div className="d-flex align-items-center justify-content-between w-100">
                   <div className="d-flex flex-column">
                     <span className="text-iron-500"><T>Created At</T></span>
-                    <span className="fw-medium">{formatDate(details.data.created_at)}</span>
+                    <span className="fw-medium">{formatDate(details?.data?.created_at)}</span>
                   </div>
                 </div>
                 <HorizontalDashedLine
@@ -107,7 +107,7 @@ function GradeScaleCategoryDetail({ handleClose, drawerData }) {
                 <div className="d-flex align-items-center justify-content-between w-100">
                   <div className="d-flex flex-column">
                     <span className="text-iron-500"><T>Updated At</T></span>
-                    <span className="fw-medium">{formatDate(details.data.updated_at)}</span>
+                    <span className="fw-medium">{formatDate(details?.data?.updated_at)}</span>
                   </div>
                 </div>
               </div>

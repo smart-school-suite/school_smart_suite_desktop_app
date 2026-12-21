@@ -1,626 +1,313 @@
-import { Fragment, useEffect, useState } from "react";
-import { useQueryClient } from "@tanstack/react-query";
-import HorizontalDashedLine from "../../../components/DashedLine/HorizonetalDashedLine";
-import { Dot, PenLine, Plus, TriangleAlert, Check, OctagonAlert, Info, Scale } from "lucide-react";
+import { useEffect } from "react";
+import { useDispatch, useSelector } from "react-redux";
+import { ArrowLeft, Check, CircleAlert, OctagonAlert, PenLine, Plus, TriangleAlert } from "lucide-react";
 import RectangleSkeleton from "../../../components/SkeletonPageLoader/RectangularSkeleton";
 import { NotFoundError } from "../../../components/errors/Error";
-import { useDispatch, useSelector } from "react-redux";
+import EmptyState from "../../../components/errors/EmptyState";
+import FormErrorBanner from "../../../components/errors/FormErrorBanner";
+import Button from "../../../components/Buttons/Button";
 import {
   updatedGradeContext,
   setGradeScaleLoadData,
-  resetScaleState,
 } from "../../../Slices/academics/gradeScaleSlice";
+import { RESIT_LABEL, RESULT, RESULT_LABEL } from "@/constants";
 import {
-  RESIT,
-  RESIT_META,
-  RESIT_LABEL,
-  RESULT,
-  RESULT_LABEL,
-  RESULT_META,
-  EXAM_TYPE,
-} from "@/constants";
-import {
-  isConflicting,
-  isError,
-  isWarning,
+  buildGradePayload,
+  describeIssue,
+  gradeCompletion,
   groupGradeScaleErrors,
+  summarizeGrades,
+  toDraftGrades,
 } from "../../../utils/gradeScale/gradeScaleHelpers";
 import { useGetGradeScaleCategoryId } from "../../../hooks/gradeScale/useGetGradeScaleCategoryId";
 import { useCreateGradeScale } from "../../../hooks/gradeScale/useCreateGradeScale";
-import { ModalButton } from "../../../components/DataTableComponents/ActionComponent";
-import DiscardWarning from "../../../ModalContent/GradesConfig/DiscardWarning";
-import { GRADE_SCALE_ERROR_MAP } from "../../../utils/maps/gradeScale/gradeScaleErrorMap";
-import FormErrorBanner from "../../../components/errors/FormErrorBanner";
+import { useUpdateGradeScale } from "../../../hooks/gradeScale/useUpdateGradeScale";
 import { useFormError } from "../../../hooks/form/useFormError";
-import Button, { CloseButton } from "../../../components/Buttons/Button";
-import { MODAL_SIZE } from "@/constants/ui";
 import T, { tr } from "../../../i18n/T";
 import { translateServer } from "../../../i18n/serverText";
-function GradeList({
-  handleClose,
-  nextStep,
-  previousStep,
-  fullStep,
-  currentStep,
-  drawerData,
-}) {
-  const queryClient = useQueryClient();
+import { CategorySummary, GradeTile, LINE, StatusPill, StepFooter, StepHeader } from "../GradeScaleParts";
+
+const letters = (grades) => grades.map((grade) => grade.letter_grade).join(", ");
+
+function GradeList({ mode = "create", stepBar, handleClose, requestClose, previousStep, goToStep }) {
+  const isUpdate = mode === "update";
   const dispatch = useDispatch();
   const moduleState = useSelector((state) => state.gradeScale.gradeScale);
- 
-  const gradeScaleList = moduleState?.draft?.grades;
-  const [isValid, setIsValid] = useState(true);
-  const {
-    data: gradeScales,
-    isLoading,
-    error,
-  } = useGetGradeScaleCategoryId(
-    drawerData.id,
+  const category = moduleState?.configContext?.category?.drawerData;
+  const draftGrades = moduleState?.draft?.grades ?? {};
+  const conflicts = moduleState?.diagnostics?.conflicts ?? [];
+  const warnings = moduleState?.diagnostics?.warnings ?? [];
+  const hasDraft = Object.keys(draftGrades).length > 0;
+
+  const { data, isFetching, error } = useGetGradeScaleCategoryId(
+    category?.id,
     moduleState?.configType,
     moduleState?.draft?.maximumScore,
   );
-  const { mutate: createGradeScale, isPending } =
-    useCreateGradeScale(handleClose);
-  const { formError, errorBannerRef, handleServerError, clearFormError } =
+  const create = useCreateGradeScale(handleClose);
+  const update = useUpdateGradeScale(handleClose);
+  const { mutate, isPending } = isUpdate ? update : create;
+  const { formError, errorBannerRef, handleServerError, setClientError, clearFormError } =
     useFormError();
+
+  // Load the draft once fresh data is in (never a cached copy that a
+  // refetch is about to replace), and only when there is no draft yet,
+  // so edits survive going to the editor and back.
   useEffect(() => {
-    const hasExistingDraftData =
-      gradeScaleList && Object.keys(gradeScaleList).length > 0;
-    if (
-      !isLoading &&
-      gradeScales?.data?.grade_scales &&
-      !hasExistingDraftData
-    ) {
-      const data = gradeScales?.data?.grade_scales.reduce((acc, item) => {
-        acc[item.letter_grade_id] = {
-          min_score: {
-            value: parseFloat(item.configuration.minimum_score).toFixed(2),
-            isValid: null,
-          },
-          max_score: {
-            value: parseFloat(item.configuration.maximum_score).toFixed(2),
-            isValid: null,
-          },
-          grade_point: {
-            value: parseFloat(item.configuration.grade_points).toFixed(2),
-            isValid: null,
-          },
-          performance: {
-            value: item.configuration.performance ?? null,
-            isValid: null,
-          },
-          result: {
-            value: item?.configuration?.result?.toLowerCase() ?? null,
-            isValid: null,
-          },
-          is_configured: item.configuration.is_configured ?? null,
-          letter_grade: item.letter_grade ?? null,
-          letter_grade_id: item.letter_grade_id ?? null,
-          resit_result: {
-            value: item?.configuration?.resit_result?.toLowerCase() ?? null,
-            isValid: null,
-          },
-        };
-        return acc;
-      }, {});
-
-      dispatch(setGradeScaleLoadData({ value: data }));
+    if (hasDraft || isFetching || !data?.data?.grade_scales) return;
+    const grades = toDraftGrades(data.data.grade_scales);
+    if (Object.keys(grades).length > 0) {
+      dispatch(setGradeScaleLoadData({ value: grades }));
     }
-  }, [isLoading, gradeScales, gradeScaleList, drawerData.id]);
+  }, [hasDraft, isFetching, data, dispatch]);
 
-  const handleCreateGrades = async () => {
-    const grades = moduleState.draft.grades;
-    if (moduleState.diagnostics.conflicts.length > 0) {
-      setIsValid(false);
+  const summary = summarizeGrades(draftGrades);
+  const loading = !hasDraft && !error && (isFetching || !data);
+  const problems = conflicts.length;
+  const problemText =
+    problems === 1
+      ? tr("1 problem needs fixing before the scale can be saved.")
+      : tr("{{n}} problems need fixing before the scale can be saved.", { n: problems });
+  // An update can only change the grades the scale already has.
+  const editable = isUpdate
+    ? Object.values(draftGrades).filter((grade) => grade.grade_scale_id).length
+    : summary.total;
+
+  const openGrade = (grade) => {
+    dispatch(updatedGradeContext({ field: "scale", data: { ...grade } }));
+    goToStep(2);
+  };
+
+  const handleSave = () => {
+    clearFormError();
+    if (problems > 0) {
+      setClientError(tr("Fix the highlighted grades"), problemText);
       return;
     }
-    const formattedPayload = Object.keys(grades)
-      .map((objKey) => ({
-        letter_grade_id: grades[objKey].letter_grade_id,
-        result: grades[objKey].result.value,
-        resit_result: grades[objKey].resit_result.value,
-        performance: grades[objKey].performance.value,
-        maximum_score: grades[objKey].max_score.value,
-        minimum_score: grades[objKey].min_score.value,
-        grade_points: grades[objKey].grade_point.value,
-      }))
-      .filter(
-        (grade) =>
-          grade.performance !== null &&
-          grade.performance !== undefined &&
-          grade.performance !== "" &&
-          grade.maximum_score !== null &&
-          grade.maximum_score !== undefined &&
-          grade.maximum_score !== "" &&
-          grade.minimum_score !== null &&
-          grade.minimum_score !== undefined &&
-          grade.minimum_score !== "" &&
-          grade.grade_points !== null &&
-          grade.grade_points !== undefined &&
-          grade.grade_points !== "",
+    if (summary.partial.length > 0) {
+      setClientError(
+        tr("Finish the grades you started"),
+        tr("Grades {{letters}} are missing values. Complete them or clear them before saving.", {
+          letters: letters(summary.partial),
+        }),
       );
-
-    clearFormError();
-    createGradeScale({
-      grade_scales: formattedPayload,
-      grade_max_score: moduleState.draft.maximumScore,
-      grades_category_id: moduleState.configContext.category.drawerData.id,
-    }, { onError: handleServerError });
-    dispatch(resetScaleState());
+      return;
+    }
+    const payload = buildGradePayload(draftGrades, { withId: isUpdate });
+    if (payload.length === 0) {
+      setClientError(tr("No grades to save"), tr("Set up at least one grade before saving the scale."));
+      return;
+    }
+    const scoreKey = isUpdate ? "category_max_score" : "grade_max_score";
+    mutate(
+      {
+        grade_scales: payload,
+        [scoreKey]: moduleState.draft.maximumScore,
+        grades_category_id: category.id,
+      },
+      { onError: handleServerError },
+    );
   };
- 
+
   return (
     <>
-      <div className="d-flex flex-row align-items-center justify-content-between border-bottom p-2 font-size-sm">
-        <span className="fw-medium"><T>Grade Scale Configuration</T></span>
-        {moduleState.isDirty ? (
-          <ModalButton
-            action={{
-              modalContent: DiscardWarning,
-              drawerData: { ...moduleState.configContext.category.drawerData },
-            }}
-            size={MODAL_SIZE.MD}
-            rowData={{ handleCloseDrawer: handleClose }}
-            closeOnOutsideClick={false}
-            closeOnEscape={false}
-          >
-            <CloseButton />
-          </ModalButton>
-        ) : (
-          <CloseButton
-            aria-label={tr("Close drawer")}
-            onClick={() => {
-              handleClose();
-              dispatch(resetScaleState());
-              queryClient.invalidateQueries({
-                queryKey: [
-                  "grade-scale-category",
-                  moduleState.configContext.category.drawerData.id,
-                ],
-              });
-            }}
-          />
-        )}
-      </div>
-      <div className="drawer-content px-2 font-size-sm pt-2">
+      <StepHeader
+        title={isUpdate ? tr("Update Grade Scale") : tr("Grade Scale Configuration")}
+        onClose={requestClose}
+        closeDisabled={isPending}
+      />
+      {stepBar}
+      <div className="drawer-content p-2 font-size-sm" style={{ paddingBottom: "6rem" }}>
         <div className="d-flex flex-column gap-3">
-          <div className="d-flex flex-column gap-4">
-            <div className="d-flex flex-row justify-content-between">
-              <div className="d-flex flex-row align-items-center gap-2">
-                <div
-                  className="d-flex flex-row align-items-center justify-content-center font-size-md fw-semibold gap-2 rounded-3 primary-background-100 color-primary"
-                  style={{ height: "2.5rem", width: "2.5rem" }}
-                >
-                  <Scale size={16} />
-                </div>
-                <div className="d-flex flex-column">
-                  <small className="text-muted"><T>Category</T></small>
-                  <div className="d-flex flex-row align-items-center gap-1">
-                    <span className="fw-semibold font-size-md">
-                      {
-                        moduleState?.configContext?.category?.drawerData
-                          ?.grade_title
-                      }
-                    </span>
-                    <Dot size={16} />
-                    <span className="fw-semibold font-size-md text-capitalize">
-                      {
-                        moduleState?.configContext?.category?.drawerData
-                          ?.exam_type
-                      }
-                    </span>
-                    <Dot size={16} />
-                    <span className="fw-semibold font-size-md text-capitalize">
-                      {moduleState?.draft?.maximumScore}
-                    </span>
-                  </div>
-                </div>
-              </div>
-              <span className="text-end text-capitalize">{`step ${currentStep} of ${fullStep} completed`}</span>
-            </div>
-            <div className="d-flex flex-row justify-content-between">
-              <div className="d-flex flex-row align-items-center gap-2">
-                <Info size={16} />
-                <small className="text-muted">
-                  <T>Only configured grades will be included when you save this
-                  scale.</T>
-                </small>
-              </div>
-              <div className="d-flex flex-row gap-1 fw-semibold">
-                <span>
-                  {isLoading
-                    ? 0
-                    : Object.values(gradeScaleList).filter(
-                        (item) => item.is_configured === true,
-                      ).length}
-                </span>{" "}
-                <span>/</span>{" "}
-                <span>
-                  {isLoading ? 0 : gradeScales?.data?.grade_scales?.length}
-                </span>
-                <span><T>Grades Configured</T></span>
-              </div>
-            </div>
-          </div>
-          {!isValid && (
-            <div className="alert alert-danger rounded-4">
-              <p>
-                <T>Opps Looks Like you have errors please fix them before
-                submitting again</T>
-              </p>
-            </div>
-          )}
-          <div
-            className="d-flex flex-column gap-2"
-            style={{ paddingBottom: "10rem" }}
-          >
-            {isLoading ? (
-              <div className="d-flex flex-column gap-2 px-2">
-                {[...Array(8)].map((_, index) => (
-                  <Fragment key={index}>
-                    <RectangleSkeleton height="20dvh" width="100%" />
-                  </Fragment>
-                ))}
-              </div>
-            ) : error ? (
-              <>
-                <NotFoundError
-                  title={translateServer(error?.response?.data?.errors?.title)}
-                  description={translateServer(error?.response?.data?.errors?.description)}
-                ></NotFoundError>
-              </>
-            ) : (
-              <div className="d-flex flex-column gap-1">
-                <span className="fw-medium"><T>Scales</T></span>
-                <div className="d-flex flex-column gap-2">
-                  {Object.keys(gradeScaleList).map((objKey, index) => {
-                    const grade = gradeScaleList[objKey];
-                    return (
-                      <Fragment key={objKey}>
-                        {grade?.is_configured ? (
-                          <GradeListCard
-                            grade={grade}
-                            nextStep={nextStep}
-                            moduleState={moduleState}
-                          />
-                        ) : (
-                          <NotConfiguredCard
-                            grade={grade}
-                            nextStep={nextStep}
-                            moduleState={moduleState}
-                          />
-                        )}
-                      </Fragment>
-                    );
-                  })}
-                </div>
-              </div>
+          <div className="d-flex flex-row align-items-center justify-content-between gap-2 flex-wrap">
+            <CategorySummary category={category} maxScore={moduleState?.draft?.maximumScore} />
+            {!loading && summary.total > 0 && (
+              <span className="text-muted text-nowrap">
+                {tr("{{done}} of {{total}} grades ready", {
+                  done: summary.complete.length,
+                  total: editable,
+                })}
+              </span>
             )}
           </div>
-        </div>
-      </div>
-      <div className="drawer-footer font-size-sm">
-        <FormErrorBanner
-          ref={errorBannerRef}
-          error={formError}
-          onDismiss={clearFormError}
-          className="mb-2"
-        />
-        <div className="d-flex flex-column w-100">
-          <HorizontalDashedLine dashed={false} color="#ccc" thickness={0.5} />
-          <div className="d-flex flex-row align-items-center justify-content-between p-2">
-            <Button variant="ghost" onClick={() => previousStep()} disabled={isLoading}>
-              <T>Back</T>
-            </Button>
-            <div className="d-flex flex-row align-items-center gap-2">
-              {moduleState.isDirty ? (
-                <ModalButton
-                  action={{ modalContent: DiscardWarning }}
-                  size={MODAL_SIZE.MD}
-                  rowData={{
-                    handleCloseDrawer: handleClose,
-                    drawerData: {
-                      ...moduleState.configContext.category.drawerData,
-                    },
-                  }}
-                  closeOnOutsideClick={false}
-                  closeOnEscape={false}
-                >
-                  <Button variant="secondary">
-                    <T>Cancel</T>
-                  </Button>
-                </ModalButton>
-              ) : (
-                <Button
-                  variant="secondary"
-                  disabled={isLoading}
-                  onClick={() => {
-                    handleClose();
-                    dispatch(resetScaleState());
-                    queryClient.invalidateQueries({
-                      queryKey: [
-                        "grade-scale-category",
-                        moduleState.configContext.category.drawerData.id,
-                      ],
-                    });
-                  }}
-                >
-                  <T>Cancel</T>
-                </Button>
-              )}
-              {moduleState.isDirty && (
-                <Button
-                  onClick={() => handleCreateGrades()}
-                  disabled={isLoading}
-                  loading={isPending}
-                >
-                  <T>Create Grade Scale</T>
-                </Button>
-              )}
+
+          {problems > 0 && (
+            <div className="d-flex flex-row align-items-center gap-2 p-2 rounded-3 bg-red-50 text-red-700" role="status">
+              <TriangleAlert size={14} className="flex-shrink-0" />
+              <span>{problemText}</span>
             </div>
-          </div>
+          )}
+
+          {loading ? (
+            <div className="d-flex flex-column gap-2">
+              {[...Array(5)].map((_, index) => (
+                <RectangleSkeleton key={index} height="4.5rem" width="100%" />
+              ))}
+            </div>
+          ) : error && !hasDraft ? (
+            <NotFoundError
+              title={translateServer(error?.response?.data?.errors?.title) || tr("Could not load the grades")}
+              description={
+                translateServer(error?.response?.data?.errors?.description) ||
+                tr("Check your connection and try again.")
+              }
+            />
+          ) : summary.total === 0 ? (
+            <EmptyState
+              mascot="empty"
+              title={tr("No letter grades yet")}
+              description={tr("Add letter grades to the grading scheme first, then configure this scale.")}
+            />
+          ) : (
+            <div className="d-flex flex-column gap-2">
+              <small className="text-muted">
+                {isUpdate ? (
+                  <T>An update changes the grades this scale already has. Only complete grades are saved.</T>
+                ) : (
+                  <T>Only complete grades are saved. Grades you leave empty are skipped.</T>
+                )}
+              </small>
+              {Object.values(draftGrades).map((grade) => (
+                <GradeRow
+                  key={grade.letter_grade_id}
+                  grade={grade}
+                  grades={draftGrades}
+                  issues={groupGradeScaleErrors(grade.letter_grade_id, conflicts, warnings)}
+                  locked={isUpdate && !grade.grade_scale_id}
+                  onEdit={() => openGrade(grade)}
+                />
+              ))}
+            </div>
+          )}
         </div>
       </div>
+      <StepFooter
+        banner={
+          <FormErrorBanner ref={errorBannerRef} error={formError} onDismiss={clearFormError} className="mx-2 mb-2" />
+        }
+      >
+        <Button variant="ghost" onClick={previousStep} disabled={isPending} icon={ArrowLeft}>
+          <T>Back</T>
+        </Button>
+        <div className="d-flex flex-row align-items-center gap-2">
+          <Button variant="secondary" onClick={requestClose} disabled={isPending}>
+            <T>Cancel</T>
+          </Button>
+          <Button
+            onClick={handleSave}
+            disabled={loading || !moduleState?.isDirty || summary.complete.length === 0}
+            loading={isPending}
+          >
+            {isUpdate ? <T>Save changes</T> : <T>Create Grade Scale</T>}
+          </Button>
+        </div>
+      </StepFooter>
     </>
   );
 }
 export default GradeList;
 
-function GradeListCard({ grade, nextStep, moduleState }) {
-  const [isOpen, setIsOpen] = useState(false);
-  const dispatch = useDispatch();
-  const conflicts = moduleState.diagnostics.conflicts;
-  const warnings = moduleState.diagnostics.warnings;
-  const groupErrors = groupGradeScaleErrors(
-    grade?.letter_grade_id,
-    conflicts,
-    warnings,
-  );
+function Value({ label, children }) {
   return (
-    <>
-      <div
-        className={`card p-3 rounded-4 d-flex flex-column gap-3 transition-all
-           ${
-             isError(grade?.letter_grade_id, conflicts)
-               ? "border-1 border-red-200 shadow-red-50"
-               : isWarning(grade?.letter_grade_id, warnings)
-                 ? "border-1 border-old-lace-200 shadow-old-lace-50"
-                 : "border shadow-sm"
-           } `}
-      >
-        <div className="d-flex flex-row justify-content-between">
-          <div className="d-flex flex-row align-items-center gap-2">
-            <div
-              className="d-flex flex-row align-items-center justify-content-center font-size-md fw-semibold gap-2 rounded-3 primary-background-100 color-primary"
-              style={{ height: "2.5rem", width: "2.5rem" }}
-            >
-              {grade?.letter_grade}
-            </div>
-            <div className="d-flex flex-column">
-              <small className="text-muted"><T>Grade Tier</T></small>
-              <span className="fw-semibold font-size-md">
-                Grade {grade?.letter_grade}
-              </span>
-            </div>
-          </div>
-          {isConflicting(grade?.letter_grade_id, conflicts) ? (
-            <span
-              className="rounded-pill d-inline-flex align-items-center gap-1 border-0 fw-normal px-2 pointer-cursor"
-              style={{
-                backgroundColor: "#ffdddd",
-                color: "#ff5757",
-                fontSize: "0.75rem",
-                height: "1.5rem",
-              }}
-              onClick={() => setIsOpen(true)}
-            >
-              <TriangleAlert size={14} />
-              <span><T>Action required</T></span>
-            </span>
-          ) : isWarning(grade?.letter_grade_id, warnings) ? (
-            <span
-              className="rounded-pill d-inline-flex align-items-center gap-1 border-0 fw-normal px-2 pointer-cursor bg-old-lace-100 text-old-lace-400"
-              style={{
-                fontSize: "0.75rem",
-                height: "1.5rem",
-              }}
-              onClick={() => setIsOpen(true)}
-            >
-              <OctagonAlert size={12} />
-              <span><T>Review recommended</T></span>
-            </span>
-          ) : !isConflicting(grade?.letter_grade_id, conflicts) &&
-            !isWarning(grade?.letter_grade_id, warnings) ? (
-            <span
-              className="rounded-pill d-inline-flex align-items-center gap-1 border-0 fw-normal px-2 pointer-cursor bg-fern-100 text-fern-400"
-              style={{
-                fontSize: "0.75rem",
-                height: "1.5rem",
-              }}
-            >
-              <Check size={12} />
-              <span><T>Configured</T></span>
-            </span>
-          ) : null}
-        </div>
-        <HorizontalDashedLine dashed={false} color="#ccc" thickness={0.2} />
-        <div className="d-flex flex-row font-size-sm  gap-4">
-          <div className="d-flex flex-column gap-2 align-items-center">
-            <span className="fw-normal gainsboro-color text-uppercase">
-              <T>Score Range</T>
-            </span>
-            <span className="fw-semibold">
-              {grade?.min_score?.value} - {grade?.max_score?.value}
-            </span>
-          </div>
-          <div className="d-flex flex-column gap-2 align-items-center">
-            <span className="fw-normal gainsboro-color text-uppercase">
-              <T>Grade Points</T>
-            </span>
-            <span className="fw-semibold">{grade?.grade_point?.value}</span>
-          </div>
-          <div className="d-flex flex-column gap-2 align-items-center">
-            <span className="fw-normal gainsboro-color text-uppercase">
-              <T>Result</T>
-            </span>
-            <span className="fw-semibold text-capitalize">
-              {grade?.result?.value}
-            </span>
-          </div>
-          <div className="d-flex flex-column gap-2 align-items-center">
-            <span className="fw-normal gainsboro-color text-uppercase">
-              <T>Resit Result</T>
-            </span>
-            <span className="fw-semibold text-capitalize">
-              {RESIT_LABEL[grade?.resit_result?.value]}
-            </span>
-          </div>
-          <div className="d-flex flex-column gap-2 align-items-center">
-            <span className="fw-normal gainsboro-color text-uppercase">
-              <T>Performance</T>
-            </span>
-            <span className="fw-semibold text-capitalize">
-              {grade?.performance?.value}
-            </span>
-          </div>
-        </div>
-        <HorizontalDashedLine dashed={false} color="#ccc" thickness={0.2} />
-        <div className="d-flex flex-row justify-content-between">
-          <div className="d-flex flex-row align-items-center gap-2">
-            <span><T>Count As</T></span>
-            {grade?.result?.value == "failed" ? (
-              <span className="text-danger fw-medium"><T>Failing</T></span>
-            ) : (
-              <span className="text-success fw-medium"><T>Passing</T></span>
-            )}
-          </div>
-          <Button
-            variant="ghost"
-            onClick={() => {
-              dispatch(
-                updatedGradeContext({
-                  field: "scale",
-                  data: { ...grade },
-                }),
-              );
-              nextStep();
-            }}
-          >
-            <span><T>Edit Grade</T></span>
-            <PenLine size={16} />
-          </Button>
-        </div>
-        {isOpen && (
-          <HorizontalDashedLine dashed={false} color="#ccc" thickness={0.2} />
-        )}
-        {isOpen && (
-          <div className="d-flex flex-column gap-2">
-            {groupErrors?.conflicts?.length > 0 && (
-              <>
-                <div className="d-flex flex-column gap-1">
-                  <span className="fw-medium"><T>Errors</T></span>
-                  {groupErrors?.conflicts?.map((conflict) => {
-                    const Component =
-                      GRADE_SCALE_ERROR_MAP[conflict.type]?.component;
-                    return (
-                      <Component
-                        error={conflict}
-                        updatedGradeContext={updatedGradeContext}
-                        nextStep={nextStep}
-                        grade={grade}
-                        gradeScale={moduleState?.draft}
-                      />
-                    );
-                  })}
-                </div>
-              </>
-            )}
-            <HorizontalDashedLine dashed={false} color="#ccc" thickness={0.2} />
-            {groupErrors?.warnings?.length > 0 && (
-              <div className="d-flex flex-column gap-1">
-                <span className="fw-medium"><T>Warnings</T></span>
-                {groupErrors?.warnings?.map((warning) => {
-                  const Component =
-                    GRADE_SCALE_ERROR_MAP[warning.type]?.component;
-                  return (
-                    <Component
-                      error={warning}
-                      updatedGradeContext={updatedGradeContext}
-                      nextStep={nextStep}
-                      grade={grade}
-                      gradeScale={moduleState?.draft}
-                    />
-                  );
-                })}
-              </div>
-            )}
-          </div>
-        )}
-      </div>
-    </>
+    <div className="d-flex flex-column" style={{ minWidth: "4.5rem" }}>
+      <small className="text-muted text-uppercase" style={{ fontSize: "0.65rem", letterSpacing: "0.04em" }}>
+        {label}
+      </small>
+      <span className="fw-medium text-capitalize">{children || "—"}</span>
+    </div>
   );
 }
 
-function NotConfiguredCard({ grade, nextStep, moduleState }) {
-  const dispatch = useDispatch();
+function GradeRow({ grade, grades, issues, locked, onEdit }) {
+  const status = gradeCompletion(grade);
+  const hasConflict = issues.conflicts.length > 0;
+  const hasWarning = issues.warnings.length > 0;
+  const empty = status === "empty";
+
+  const pill = locked ? (
+    <StatusPill tone="muted"><T>Not in this scale</T></StatusPill>
+  ) : hasConflict ? (
+    <StatusPill tone="danger" icon={TriangleAlert}><T>Action required</T></StatusPill>
+  ) : status === "partial" ? (
+    <StatusPill tone="warning" icon={CircleAlert}><T>Incomplete</T></StatusPill>
+  ) : hasWarning ? (
+    <StatusPill tone="warning" icon={OctagonAlert}><T>Review recommended</T></StatusPill>
+  ) : status === "complete" ? (
+    <StatusPill tone="success" icon={Check}><T>Ready</T></StatusPill>
+  ) : (
+    <StatusPill tone="muted"><T>Not Setup</T></StatusPill>
+  );
+
+  const resultValue = grade?.result?.value;
+  const resitValue = grade?.resit_result?.value;
   return (
-    <>
-      <div className="card p-3 rounded-4 d-flex flex-column gap-3 border shadow-sm">
-        <div className="d-flex flex-row justify-content-between">
-          <div className="d-flex flex-row align-items-center gap-2">
-            <div
-              className="d-flex flex-row align-items-center justify-content-center font-size-md fw-semibold gap-2 rounded-3"
-              style={{
-                height: "2.5rem",
-                width: "2.5rem",
-                border: "1px dashed #cccccc",
-                background: "#f5f5f5",
-                color: "#727272",
-              }}
-            >
-              {grade?.letter_grade}
-            </div>
-            <div className="d-flex flex-column">
-              <small className="text-muted"><T>Grade Tier</T></small>
-              <span className="fw-semibold font-size-md">
-                Grade {grade?.letter_grade}
-              </span>
-            </div>
+    <div
+      className={`d-flex flex-column gap-2 p-2 border rounded-3 ${hasConflict ? "border-red-200" : ""}`}
+      style={{ backgroundColor: "var(--surface-card, var(--bs-card-bg))" }}
+    >
+      <div className="d-flex flex-row align-items-center justify-content-between gap-2">
+        <div className="d-flex flex-row align-items-center gap-2 min-w-0">
+          <GradeTile letter={grade?.letter_grade} muted={empty || locked} />
+          <div className="d-flex flex-column min-w-0">
+            <span className="fw-semibold">{tr("Grade {{letter}}", { letter: grade?.letter_grade })}</span>
+            {empty ? (
+              <small className="text-muted">
+                {locked ? (
+                  <T>To add this grade, delete the scale and configure it again.</T>
+                ) : (
+                  <T>Set a score range and grade points for this grade.</T>
+                )}
+              </small>
+            ) : (
+              resultValue && (
+                <small className={resultValue === RESULT.FAILED ? "text-red-700" : "text-fern-700"}>
+                  {resultValue === RESULT.FAILED ? <T>Counts as failing</T> : <T>Counts as passing</T>}
+                </small>
+              )
+            )}
           </div>
-          <span
-            className="rounded-pill d-inline-flex align-items-center gap-1 border-0 fw-normal px-2"
-            style={{
-              backgroundColor: "#f5f5f5",
-              color: "#727272",
-              fontSize: "0.75rem",
-              height: "1.5rem",
-            }}
-          >
-            <T>Not Setup</T>
-          </span>
         </div>
-        <HorizontalDashedLine dashed={false} color="#ccc" thickness={0.2} />
-        <p className="w-50 text-muted">
-          <T>Set a score range and grade points so that students in this tier are
-          grades correctly</T>
-        </p>
-        <HorizontalDashedLine dashed={false} color="#ccc" thickness={0.2} />
-        <Button
-          className="w-25"
-          onClick={() => {
-            dispatch(
-              updatedGradeContext({
-                field: "scale",
-                data: { ...grade },
-              }),
-            );
-            nextStep();
-          }}
-        >
-          <Plus size={12} />
-          <span><T>Configure Grade</T></span>
-        </Button>
+        <div className="d-flex flex-row align-items-center gap-2 flex-shrink-0">
+          {pill}
+          {!locked && (
+            <Button variant={empty ? "secondary" : "ghost"} size="sm" onClick={onEdit} icon={empty ? Plus : PenLine}>
+              {empty ? <T>Set up</T> : <T>Edit</T>}
+            </Button>
+          )}
+        </div>
       </div>
-    </>
+
+      {!empty && (
+        <div className="d-flex flex-row flex-wrap gap-3 pt-2" style={{ borderTop: `1px solid ${LINE}` }}>
+          <Value label={tr("Score Range")}>
+            {grade?.min_score?.value || grade?.max_score?.value
+              ? `${grade?.min_score?.value || "?"} – ${grade?.max_score?.value || "?"}`
+              : ""}
+          </Value>
+          <Value label={tr("Grade Points")}>{grade?.grade_point?.value}</Value>
+          <Value label={tr("Result")}>{resultValue ? tr(RESULT_LABEL[resultValue] ?? resultValue) : ""}</Value>
+          <Value label={tr("Resit Result")}>{resitValue ? tr(RESIT_LABEL[resitValue] ?? resitValue) : ""}</Value>
+          <Value label={tr("Performance")}>{grade?.performance?.value}</Value>
+        </div>
+      )}
+
+      {(hasConflict || hasWarning) && (
+        <ul className="list-unstyled m-0 d-flex flex-column gap-1">
+          {[...issues.conflicts, ...issues.warnings].map((issue) => {
+            const { text, other } = describeIssue(issue, grade.letter_grade_id, grades);
+            const danger = issues.conflicts.includes(issue);
+            return (
+              <li
+                key={issue.id}
+                className={`d-flex flex-row align-items-center gap-1 ${danger ? "text-red-700" : "text-old-lace-700"}`}
+              >
+                {danger ? <TriangleAlert size={12} className="flex-shrink-0" /> : <OctagonAlert size={12} className="flex-shrink-0" />}
+                <span>{tr(text, { other })}</span>
+              </li>
+            );
+          })}
+        </ul>
+      )}
+    </div>
   );
 }

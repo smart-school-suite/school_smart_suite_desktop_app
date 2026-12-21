@@ -11,7 +11,7 @@ import {
   Trash2,
 } from "lucide-react";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
-import { useDispatch, useSelector } from "react-redux";
+import { useSelector } from "react-redux";
 import Button from "../../components/Buttons/Button";
 import HorizontalLine from "../../components/DashedLine/HorizontalLine";
 import ActionButtonDropdown, {
@@ -45,7 +45,6 @@ import DeactivateGradeScaleCategory from "../../ModalContent/GradesConfig/Deacti
 import DeleteGradeScale from "../../ModalContent/GradesConfig/DeleteGradeScale";
 import ImportWizzard from "../../ModalContent/Import/ImportWizzard";
 import {
-  resetScaleState,
   setColumnMapping,
   setImportReset,
   setImportSelectedFile,
@@ -56,7 +55,7 @@ import { GRADE_SCALE_COLUMNS } from "../../utils/gradeScale/gradeScaleColumns";
 import { gradeScaleColDefs } from "../../utils/table/colDefs/gradeScale/gradeScaleColDefs";
 import { gradeScaleImportColDefs } from "../../utils/table/colDefs/gradeScale/gradeScaleImportColDefs";
 import { MODAL_SIZE } from "@/constants/ui";
-import T from "../../i18n/T";
+import T, { tr } from "../../i18n/T";
 function Gradesconfiguration() {
   const { data: gradeScales, isLoading, error } = useGetGradeScaleCategories();
   const tableWrapperRef = useRef(null);
@@ -95,8 +94,11 @@ function Gradesconfiguration() {
           <RectangleSkeleton width="100%" height="100%" speed={1} />
         ) : error ? (
           <NotFoundError
-            title={error.response.data.errors.title}
-            description={error.response.data.errors.description}
+            title={error?.response?.data?.errors?.title ?? tr("Could not load the grade scales")}
+            description={
+              error?.response?.data?.errors?.description ??
+              tr("Check your connection and try again.")
+            }
           ></NotFoundError>
         ) : (
           <>
@@ -169,9 +171,9 @@ function Gradesconfiguration() {
                       anchorRef={tableWrapperRef}
                       rowCount={rowCount}
                       label={
-                        rowCount > 0
-                          ? "Category Selected"
-                          : "Categories Selected"
+                        rowCount === 1
+                          ? tr("Category Selected")
+                          : tr("Categories Selected")
                       }
                       resetAll={handleResetSelections}
                       dropDownItems={
@@ -201,7 +203,6 @@ export default Gradesconfiguration;
 
 function ActionComponent(props) {
   const rowData = props.data;
-  const dispatch = useDispatch();
   const [showModal, setShowModal] = useState(false);
   const [showDrawer, setShowDrawer] = useState(false);
   const [modalConfig, setModalConfig] = useState({
@@ -279,7 +280,6 @@ function ActionComponent(props) {
               "remove-button-styles w-100 dropdown-item-table p-0 rounded-2 pointer-cursor"
             }
             onClick={() => {
-              dispatch(resetScaleState());
               handleShowDrawer(UpdateGradeScaleWizzard, {
                 title: "Update Grade Scale",
                 closeOnOutsideClick: false,
@@ -301,7 +301,6 @@ function ActionComponent(props) {
               "remove-button-styles w-100 dropdown-item-table p-0 rounded-2 pointer-cursor"
             }
             onClick={() => {
-              dispatch(resetScaleState());
               handleShowDrawer(ScaleWizzard, {
                 title: "Grade Scale Configuration",
                 closeOnOutsideClick: false,
@@ -360,27 +359,31 @@ function ActionComponent(props) {
             </div>
           </div>
         </DropDownMenuItem>
-        <HorizontalLine />
-        <DropDownMenuItem
-          className={
-            "remove-button-styles w-100 dropdown-item-table p-0 rounded-2 pointer-cursor"
-          }
-          onClick={() =>
-            handleShowDrawer(CopyScaleWizzard, {
-              title: "Copy Grade Scale",
-              closeOnOutsideClick: true,
-              showHeader: false,
-              size: "lg",
-            })
-          }
-        >
-          <div>
-            <div className="px-2 d-flex flex-row align-items-center w-100 font-size-sm  justify-content-between">
-              <span><T>Copy Grade Scale</T></span>
-              <FileSliders size={16} strokeWidth={1.5} />
-            </div>
-          </div>
-        </DropDownMenuItem>
+        {!rowData.is_configured && (
+          <>
+            <HorizontalLine />
+            <DropDownMenuItem
+              className={
+                "remove-button-styles w-100 dropdown-item-table p-0 rounded-2 pointer-cursor"
+              }
+              onClick={() =>
+                handleShowDrawer(CopyScaleWizzard, {
+                  title: "Copy Grade Scale",
+                  closeOnOutsideClick: true,
+                  showHeader: false,
+                  size: "lg",
+                })
+              }
+            >
+              <div>
+                <div className="px-2 d-flex flex-row align-items-center w-100 font-size-sm  justify-content-between">
+                  <span><T>Copy Grade Scale</T></span>
+                  <FileSliders size={16} strokeWidth={1.5} />
+                </div>
+              </div>
+            </DropDownMenuItem>
+          </>
+        )}
         <HorizontalLine />
         {rowData.status == "active" ? (
           <DropDownMenuItem
@@ -484,9 +487,12 @@ function ActionButtons({ selectedGradeScales, resetAll }) {
   return (
     <>
       <ModalButton
+        action={{ modalContent: BulkDeleteGradeScale }}
         classname={"border-none transparent-bg w-100 p-0 text-color"}
         bulkData={selectedGradeScales}
         resetAll={resetAll}
+        size={MODAL_SIZE.MD}
+        closeOnOutsideClick={false}
       >
         <CustomTooltip tooltipText={"Delete All Grade Scales"}>
           <span className="pointer-cursor">
