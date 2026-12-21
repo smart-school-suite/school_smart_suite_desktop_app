@@ -1,9 +1,10 @@
+import { Link2 } from "lucide-react";
 import { eachDayOfInterval, format, parseISO } from "date-fns";
 import { useMemo, useState } from "react";
 import ConstraintWizard from "../components/SemesterTimetable/ConstraintWizard/ConstraintWizard";
 import { useJointCourseKind } from "./jointCourseKinds";
 import "../styles/jointCourseSlots.css";
-import ChooseDurationStep from "./steps/ChooseDurationStep";
+import ChooseDurationStep, { examNoun } from "./steps/ChooseDurationStep";
 import PickTimeStep from "./steps/PickTimeStep";
 import ReviewTimeStep from "./steps/ReviewTimeStep";
 
@@ -85,22 +86,29 @@ function GenerateJointExamTimeDrawer({ handleClose, drawerData }) {
   );
 }
 
+/** "First Semester CA · 3 credits", then how many specialties sit it and how many still lack the exam. */
 function CourseMeta({ course }) {
-  const specialties = course.specialties ?? [];
-  const missing = course.specialties_without_exam ?? [];
+  const linked = (course.specialties ?? []).length + (course.specialties_without_exam ?? []).length;
+  const pending = (course.specialties_without_exam ?? []).length;
+  const details = [course.exam_type?.name, course.course?.credit ? `${course.course.credit} credits` : null].filter(Boolean);
   return (
-    <ul className="jcs-meta font-size-xs">
-      {course.exam_type?.name && <li>{course.exam_type.name}</li>}
-      {course.course?.credit ? <li>{course.course.credit} credits</li> : null}
-      <li title={specialties.map((specialty) => specialty.label).join("\n")}>
-        Sat together by {specialties.length} specialt{specialties.length === 1 ? "y" : "ies"}
-      </li>
-      {missing.length > 0 && (
-        <li className="jcs-meta__warn" title={missing.map((item) => item.label).join("\n")}>
-          {missing.length} without an exam yet
-        </li>
-      )}
-    </ul>
+    <div className="d-flex flex-column gap-1 font-size-xs" style={{ color: "var(--cw-ink-3)" }}>
+      {details.length > 0 && <span>{details.join(" · ")}</span>}
+      <span className="d-flex flex-row align-items-center gap-1">
+        <Link2 size={13} aria-hidden="true" />
+        <span>
+          {linked} linked specialt{linked === 1 ? "y" : "ies"}
+          {pending > 0 && (
+            <>
+              {" · "}
+              <span className="fw-medium" style={{ color: "var(--cw-warn-ink)" }}>
+                {pending} {examNoun(course.exam_type)} pending
+              </span>
+            </>
+          )}
+        </span>
+      </span>
+    </div>
   );
 }
 
