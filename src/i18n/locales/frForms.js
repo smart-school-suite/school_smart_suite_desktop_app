@@ -2258,6 +2258,8 @@ const frForms = {
   "Value must be an integer": "La valeur doit être un nombre entier",
   "Verified": "Vérifié",
   "Validated": "Validé",
+  "Reschedule Exam Results": "Reprogrammer les résultats de l'examen",
+  "These results are already published. Students can see them.": "Ces résultats sont déjà publiés. Les élèves peuvent les voir.",
   "Students can see their results.": "Les élèves peuvent voir leurs résultats.",
   "Students will see their results at the time below.": "Les élèves verront leurs résultats à l'heure ci-dessous.",
   "Every candidate is evaluated. The results can be published.": "Tous les candidats sont évalués. Les résultats peuvent être publiés.",

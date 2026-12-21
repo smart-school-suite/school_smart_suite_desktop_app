@@ -26,7 +26,10 @@ function PublishExamResult({ handleClose, rowData }) {
 
   const scheduled = mode === "scheduled";
   const pending = rowData?.not_evaluated_candidates ?? 0;
-  const ready = Boolean(rowData?.is_ready_to_publish);
+  const status = rowData?.publication_status;
+  const rescheduling = status === "scheduled";
+  const published = status === "published";
+  const ready = Boolean(rowData?.is_ready_to_publish) && !published;
 
   const handleConfirm = () => {
     clearFormError();
@@ -38,10 +41,12 @@ function PublishExamResult({ handleClose, rowData }) {
 
   return (
     <ConfirmDialog
-      title={tr("Publish Exam Results")}
+      title={rescheduling ? tr("Reschedule Exam Results") : tr("Publish Exam Results")}
       icon={Megaphone}
       description={
-        ready
+        published
+          ? tr("These results are already published. Students can see them.")
+          : ready
           ? `Results of ${rowData?.exam_name ?? "this exam"} for ${rowData?.total_candidates ?? 0} candidates will be released to students. Once released, they stay published.`
           : `${pending} ${pending === 1 ? "candidate has" : "candidates have"} not been evaluated yet. Evaluate every candidate before publishing.`
       }
