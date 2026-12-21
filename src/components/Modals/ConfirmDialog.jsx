@@ -13,6 +13,7 @@ import Button, { CloseButton } from "../Buttons/Button";
  *     error={formError} errorRef={errorBannerRef} onDismissError={clearFormError}
  *     tone="danger"                 // red confirm button
  *     confirmDisabled={!reason}
+ *     hideConfirm                   // explanation only: a single Close button
  *   >
  *     optional extra content (e.g. a remarks field)
  *   </ConfirmDialog>
@@ -51,6 +52,7 @@ export default function ConfirmDialog({
   confirmDisabled = false,
   cancelDisabled = false,
   tone = "primary",
+  hideConfirm = false,
   error,
   errorRef,
   onDismissError,
@@ -66,21 +68,23 @@ export default function ConfirmDialog({
       <div className="border-top px-3 py-2 mt-2 d-flex flex-row align-items-center justify-content-end gap-2">
         <Button
           variant="secondary"
-          className="w-50"
+          className={hideConfirm ? "w-100" : "w-50"}
           onClick={() => onCancel?.()}
           disabled={cancelDisabled}
         >
           {cancelLabel}
         </Button>
-        <Button
-          className="w-50"
-          danger={tone === "danger"}
-          onClick={() => onConfirm?.()}
-          disabled={confirmDisabled}
-          loading={isPending}
-        >
-          {confirmLabel}
-        </Button>
+        {!hideConfirm && (
+          <Button
+            className="w-50"
+            danger={tone === "danger"}
+            onClick={() => onConfirm?.()}
+            disabled={confirmDisabled}
+            loading={isPending}
+          >
+            {confirmLabel}
+          </Button>
+        )}
       </div>
     </div>
   );

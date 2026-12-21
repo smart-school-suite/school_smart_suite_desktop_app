@@ -18,7 +18,8 @@ import T, { tr } from "../../i18n/T";
  * for payments entered by mistake.
  *
  * feeNoun names the fee in the copy ("resit", "registration fee"); describe
- * gives each row's second line.
+ * gives each row's second line. balanceSynced={false} is for fees whose
+ * delete leaves the paid amount unchanged (tuition and additional fees).
  */
 
 const MAX_ROWS = 6;
@@ -68,10 +69,14 @@ const COPY = {
     title: (single) => (single ? tr("Delete Transaction") : tr("Delete Transactions")),
     confirm: (single) => (single ? tr("Delete Transaction") : tr("Delete Transactions")),
     error: "Failed To Delete Transaction",
-    consequences: (single, fee) => [
-      single
-        ? `The record is removed and the ${fee}'s balance and status are recalculated from the payments left.`
-        : `The records are removed and each ${fee}'s balance and status are recalculated from the payments left.`,
+    consequences: (single, fee, balanceSynced = true) => [
+      balanceSynced
+        ? single
+          ? `The record is removed and the ${fee}'s balance and status are recalculated from the payments left.`
+          : `The records are removed and each ${fee}'s balance and status are recalculated from the payments left.`
+        : single
+          ? `Only the record is removed: the amount already counted as paid on the ${fee} stays as it is. To take the money off the ${fee}, reverse the payment instead.`
+          : `Only the records are removed: the amounts already counted as paid on the ${fee}s stay as they are. To take the money off the ${fee}s, reverse the payments instead.`,
       "No notification is sent. Use this for payments entered by mistake; to undo a real payment, reverse it.",
       "This can't be undone.",
     ],
@@ -89,6 +94,7 @@ export default function FeeTransactionModal({
   handleClose,
   feeNoun = "fee",
   describe = defaultDescribe,
+  balanceSynced = true,
 }) {
   const copy = COPY[action];
   const list = (transactions ?? []).filter(Boolean);
@@ -154,7 +160,7 @@ export default function FeeTransactionModal({
         </div>
         <span className="font-size-sm fw-semibold"><T>What happens</T></span>
         <ul className="d-flex flex-column gap-1 font-size-sm m-0 ps-3">
-          {copy.consequences(single, feeNoun).map((line) => (
+          {copy.consequences(single, feeNoun, balanceSynced).map((line) => (
             <li key={line}>{line}</li>
           ))}
         </ul>

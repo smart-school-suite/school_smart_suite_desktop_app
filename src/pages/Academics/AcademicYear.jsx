@@ -1,11 +1,10 @@
 import { DRAWER_SIZE, MODAL_SIZE } from "@/constants/ui";
-import { ArrowDown, FilePen, ReceiptText, Trash2 } from "lucide-react";
+import { ArrowDown, FilePen, ReceiptText } from "lucide-react";
 import { useCallback, useMemo, useRef, useState } from "react";
 import { useSelector } from "react-redux";
 import AcademicYearDetails from "../../DrawerContent/AcademicYear/AcademicYearDetails";
 import CreateAcademicYear from "../../DrawerContent/AcademicYear/CreateAcademicYear";
 import UpdateAcademicYear from "../../DrawerContent/AcademicYear/UpdateAcademicYear";
-import DeleteAcademicYear from "../../ModalContent/AcademicYear/DeleteAcademicYear";
 import Button from "../../components/Buttons/Button";
 import HorizontalLine from "../../components/DashedLine/HorizontalLine";
 import ActionButtonDropdown, {
@@ -278,26 +277,6 @@ export function ActionComponent(props) {
             <div className="px-2 d-flex flex-row align-items-center w-100 font-size-sm  justify-content-between">
               <span><T>Details</T></span>
               <ReceiptText size={16} strokeWidth={1.5} />
-            </div>
-          </div>
-        </DropDownMenuItem>
-        <HorizontalLine />
-        <DropDownMenuItem
-          className={
-            "remove-button-styles w-100 dropdown-item-table dropdown-item-danger p-0 rounded-2 pointer-cursor"
-          }
-          onClick={() =>
-            handleShowModal(DeleteAcademicYear, {
-              size: MODAL_SIZE.MD,
-              closeOnOutsideClick: true,
-              closeOnEscape: true,
-            })
-          }
-        >
-          <div>
-            <div className="px-2 d-flex flex-row align-items-center w-100 font-size-sm  justify-content-between">
-              <span><T>Delete</T></span>
-              <Trash2 size={16} strokeWidth={1.5} />
             </div>
           </div>
         </DropDownMenuItem>
