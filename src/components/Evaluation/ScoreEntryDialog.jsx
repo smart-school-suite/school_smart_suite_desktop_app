@@ -1,4 +1,4 @@
-import { Fragment } from "react";
+import { Fragment, useState } from "react";
 import NumberFlow from "@number-flow/react";
 import { CircleX, Dot, SearchX, X } from "lucide-react";
 import { ProgressBar } from "react-bootstrap";
@@ -33,7 +33,11 @@ const pillStyle = {
   whiteSpace: "nowrap",
 };
 
-const inputStyle = (invalid) => ({
+// Lines and borders follow the theme: --bs-border-color is the app's line
+// colour in dark mode and Bootstrap's light grey otherwise.
+const LINE = "var(--bs-border-color)";
+
+const inputStyle = (invalid, focused) => ({
   width: 110,
   fontFamily: "inherit",
   fontSize: 18,
@@ -41,7 +45,7 @@ const inputStyle = (invalid) => ({
   fontVariantNumeric: "tabular-nums",
   padding: "7px 9px",
   borderRadius: 8,
-  border: `1.5px solid ${invalid ? "var(--red-500)" : "rgba(8,48,73,0.16)"}`,
+  border: `1.5px solid ${invalid ? "var(--red-500)" : focused ? "var(--primary-color)" : LINE}`,
   outline: "none",
   textAlign: "center",
 });
@@ -92,9 +96,14 @@ function CourseScoreCard({ course, showCa, caMaxScore, inputMax, totalMax, error
   const finalScore = caScore + toNumber(course?.score);
   const inputId = `score-${course?.key}`;
   const errorId = `${inputId}-error`;
+  const [focused, setFocused] = useState(false);
 
   return (
-    <div className="card border rounded-4 px-3 py-3 font-size-sm d-flex flex-column gap-3 shadow-sm">
+    <div
+      className="card border rounded-4 px-3 py-3 font-size-sm d-flex flex-column gap-3 shadow-sm"
+      // In dark mode a card sits one step below the dialog, not at page black.
+      style={{ backgroundColor: "var(--surface-card, var(--bs-card-bg))" }}
+    >
       <div className="d-flex flex-row justify-content-between gap-2">
         <div className="d-flex flex-column" style={{ minWidth: 0 }}>
           <span className="fw-semibold text-truncate" title={course?.course_title ?? ""}>
@@ -144,11 +153,15 @@ function CourseScoreCard({ course, showCa, caMaxScore, inputMax, totalMax, error
               aria-invalid={Boolean(error)}
               aria-describedby={error ? errorId : undefined}
               onChange={(event) => onChange(event.target.value)}
-              onBlur={onBlur}
+              onFocus={() => setFocused(true)}
+              onBlur={() => {
+                setFocused(false);
+                onBlur();
+              }}
               // a scroll over a focused number field would change the score
               onWheel={(event) => event.currentTarget.blur()}
-              className="form-control"
-              style={inputStyle(Boolean(error))}
+              className="form-control shadow-none"
+              style={inputStyle(Boolean(error), focused)}
             />
             <span className="text-muted font-size-md tabular-numbers">/ {inputMax}</span>
           </div>
@@ -162,7 +175,7 @@ function CourseScoreCard({ course, showCa, caMaxScore, inputMax, totalMax, error
 
       {showCa && (
         <>
-          <HorizontalDashedLine dashed={false} color="#ccc" thickness={0.2} />
+          <HorizontalDashedLine dashed={false} color={LINE} thickness={0.2} />
           <div className="d-flex flex-row align-items-center justify-content-between">
             <span className="fw-semibold">Final Score</span>
             <div className="d-flex flex-row align-items-baseline gap-1">
@@ -176,7 +189,7 @@ function CourseScoreCard({ course, showCa, caMaxScore, inputMax, totalMax, error
         </>
       )}
 
-      <HorizontalDashedLine dashed={false} color="#ccc" thickness={0.2} />
+      <HorizontalDashedLine dashed={false} color={LINE} thickness={0.2} />
       {isEnteredScore(course?.score) && !error ? (
         <GradeDetails course={course} />
       ) : (
@@ -330,8 +343,8 @@ export default function ScoreEntryDialog({
   return (
     <div style={{ height: "84dvh" }} className="d-flex flex-column">
       <div
-        className="border-bottom rounded-top-4 p-2 d-flex flex-column justify-content-center flex-shrink-0"
-        style={{ height: "6dvh", background: "#f9f9f9" }}
+        className="dialog-header bg-iron-50 border-bottom rounded-top-4 p-2 d-flex flex-column justify-content-center flex-shrink-0"
+        style={{ height: "6dvh" }}
       >
         <div className="d-flex flex-row align-items-center justify-content-between">
           <span className="font-size-sm fw-semibold">{title}</span>
@@ -384,7 +397,7 @@ export default function ScoreEntryDialog({
             </div>
             <ProgressBar
               now={ready ? entry.completion : 0}
-              style={{ height: "0.2rem", backgroundColor: "#e9ecef", borderRadius: "10px" }}
+              style={{ height: "0.2rem", backgroundColor: LINE, borderRadius: "10px" }}
               className="ev-custom-progress"
             />
           </div>
@@ -412,7 +425,7 @@ export default function ScoreEntryDialog({
           </div>
         </div>
 
-        <VerticalDashedLine dashed={false} color="#ccc" thickness={0.4} height="100%" />
+        <VerticalDashedLine dashed={false} color={LINE} thickness={0.4} height="100%" />
 
         <div className="d-flex flex-column gap-2 h-100 p-2 overflow-hidden" style={{ width: "70%" }}>
           {renderBody()}
