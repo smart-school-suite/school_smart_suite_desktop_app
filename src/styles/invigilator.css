@@ -192,3 +192,46 @@
   text-decoration: underline;
 }
 
+
+/* ── Dark theme ─────────────────────────────────────────────── */
+/* Same tokens and tints as the .ctl navigator and the teacher cards. */
+[data-bs-theme="dark"] .exam-nav__filter {
+  background: transparent;
+  border-color: var(--line);
+}
+[data-bs-theme="dark"] .exam-nav__filter.is-active {
+  border-color: rgba(56, 189, 248, 0.45);
+}
+
+[data-bs-theme="dark"] .exam-nav__tag--active {
+  background: rgba(34, 197, 94, 0.14);
+  color: #4ade80;
+  box-shadow: none;
+}
+[data-bs-theme="dark"] .exam-nav__tag--upcoming {
+  background: rgba(14, 167, 233, 0.14);
+  color: #7dd3fc;
+}
+[data-bs-theme="dark"] .exam-nav__tag--finished {
+  background: var(--surface-hover);
+  color: var(--text-tertiary);
+}
+
+[data-bs-theme="dark"] .invigilator-exam {
+  background: var(--surface-raised);
+  border-color: var(--line);
+}
+[data-bs-theme="dark"] .invigilator-exam__stat-value {
+  color: var(--text-primary);
+}
+[data-bs-theme="dark"] .invigilator-exam__icon {
+  background: rgba(14, 167, 233, 0.14);
+  color: #7dd3fc;
+}
+
+[data-bs-theme="dark"] .invigilator-card__contact a {
+  color: var(--text-secondary);
+}
+[data-bs-theme="dark"] .invigilator-card__contact a:hover {
+  color: #7dd3fc;
+}
