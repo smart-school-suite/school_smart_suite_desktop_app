@@ -25,6 +25,7 @@ export function linkedSpecialties(course) {
     ...splitLabel(specialty.label),
     included: true,
     period: specialty.exam_period,
+    candidates: specialty.candidate_count,
   }));
   const excluded = (course?.specialties_without_exam ?? []).map((item) => ({
     key: item.specialty_id,
@@ -35,7 +36,7 @@ export function linkedSpecialties(course) {
 }
 
 function SpecialtyRow({ specialty, noun, last }) {
-  const { name, level, included, period } = specialty;
+  const { name, level, included, period, candidates } = specialty;
   const periodText =
     included && period?.start_date
       ? `Exam period ${formatExamDate(period.start_date, "d MMM")} – ${formatExamDate(period.end_date, "d MMM yyyy")}`
@@ -45,7 +46,13 @@ function SpecialtyRow({ specialty, noun, last }) {
       <div className="d-flex flex-column overflow-hidden flex-grow-1">
         <span className="fw-medium text-truncate" title={name}>{name}</span>
         <span className="font-size-xs text-iron-500 text-truncate">
-          {[level, included ? periodText : `No ${noun} yet · not in availability`].filter(Boolean).join(" · ")}
+          {[
+            level,
+            included && candidates != null ? `${candidates} candidate${candidates === 1 ? "" : "s"}` : null,
+            included ? periodText : `No ${noun} yet · not in availability`,
+          ]
+            .filter(Boolean)
+            .join(" · ")}
         </span>
       </div>
       <span
@@ -65,7 +72,7 @@ function SpecialtyRow({ specialty, noun, last }) {
  * The specialties sitting a joint exam, with whether each one's students
  * are part of the free-time search. Opened from the scheduling step.
  */
-export default function LinkedSpecialtiesDialog({ course, handleClose }) {
+export default function LinkedSpecialtiesDialog({ course, handleClose, title = "Linked specialties" }) {
   const noun = examNoun(course?.exam_type);
   const { all, included, excluded } = linkedSpecialties(course);
 
@@ -73,7 +80,7 @@ export default function LinkedSpecialtiesDialog({ course, handleClose }) {
     <div className="w-100 d-flex flex-column font-size-sm">
       <DialogHeader
         icon={Users}
-        title="Linked specialties"
+        title={title}
         description={[course?.course?.title, course?.exam_type?.name].filter(Boolean).join(" · ")}
         onClose={handleClose}
       />
