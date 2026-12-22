@@ -62,7 +62,8 @@ function GenerateJointExamTimeDrawer({ handleClose, drawerData }) {
       {
         onSuccess: (response) => {
           const data = response?.data ?? null;
-          setProposal(data);
+          // When the results arrived, so step 2 can show how much of their life is left.
+          setProposal(data && { ...data, received_at: Date.now() });
           // Start on the recommended time.
           const recommended = data?.dates?.flatMap((date) => date.times).find((time) => time.option_id === data.recommended_option_id);
           setPick(recommended ?? null);
