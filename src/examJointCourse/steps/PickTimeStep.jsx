@@ -1,4 +1,4 @@
-import { Circle, CircleCheck, Clock, Coffee, DoorOpen, Hourglass, ThumbsUp, Timer, TimerOff, TriangleAlert, UserRound, UserRoundCheck, Users, RefreshCw } from "lucide-react";
+import { ArrowRight, Circle, CircleCheck, Coffee, DoorOpen, RefreshCw, ThumbsUp, TriangleAlert, UserRound, UserRoundCheck } from "lucide-react";
 import CustomModal from "../../components/Modals/Modal";
 import { MODAL_SIZE } from "@/constants/ui";
 import LinkedSpecialtiesDialog, { examNoun } from "./LinkedSpecialtiesDialog";
@@ -160,28 +160,35 @@ function DateStrip({ dates, activeDate, onChange }) {
 const muted = { color: "var(--cw-ink-3)" };
 const warn = { color: "var(--cw-warn-ink)" };
 
-/** A value in the summary line: an icon and a short label. */
-const Metric = ({ icon: MetricIcon, title, style, children }) => (
-  <span className="d-inline-flex align-items-center gap-1 text-nowrap" title={title} style={style}>
-    <MetricIcon size={14} strokeWidth={1.75} aria-hidden="true" style={style ? undefined : muted} />
-    {children}
-  </span>
-);
-
-/** A one-line limitation of the search: an icon, a short title and a muted reason. */
-const Notice = ({ icon: NoticeIcon, tone, title, children }) => (
-  <div className="d-flex flex-row align-items-start gap-2">
-    <NoticeIcon size={14} strokeWidth={1.75} aria-hidden="true" className="flex-shrink-0" style={{ marginTop: 2, ...(tone === "warn" ? warn : muted) }} />
-    <span className="d-flex flex-row flex-wrap align-items-baseline column-gap-2">
-      <span className="fw-medium" style={tone === "warn" ? warn : undefined}>{title}</span>
-      <span style={muted}>{children}</span>
+/** A small label over its value. `size` sets the value's weight in the hierarchy. */
+const Stat = ({ label, title, size = "md", style, children }) => (
+  <div className="d-flex flex-column" title={title} style={{ gap: 2 }}>
+    <span className="font-size-xs" style={muted}>{label}</span>
+    <span className={`${size === "md" ? "font-size-md fw-semibold" : "font-size-sm fw-medium"} text-nowrap lh-sm`} style={{ color: "var(--cw-ink)", ...style }}>
+      {children}
     </span>
   </div>
 );
 
+/** What the search could not check: an icon, a title with its status or action beside it, and one short line. */
+const Limitation = ({ icon: LimitationIcon, tone, title, description, aside }) => (
+  <div className="d-flex flex-row align-items-start gap-2" style={{ flex: "1 1 15rem", minWidth: 0 }}>
+    <LimitationIcon size={16} strokeWidth={1.75} aria-hidden="true" className="flex-shrink-0" style={{ marginTop: 1, ...(tone === "warn" ? warn : muted) }} />
+    <div className="d-flex flex-column flex-grow-1" style={{ minWidth: 0, gap: 2 }}>
+      <span className="d-flex flex-row flex-wrap align-items-center column-gap-2">
+        <span className="font-size-sm fw-medium" style={tone === "warn" ? warn : { color: "var(--cw-ink)" }}>{title}</span>
+        {aside && <span className="font-size-xs">{aside}</span>}
+      </span>
+      <span className="font-size-xs text-truncate" style={muted} title={description}>{description}</span>
+    </div>
+  </div>
+);
+
+const specialtyName = (label = "") => label.split(" · ")[0];
+
 /**
- * What the free times were found with (candidates, length, hours), the pick and the time left on these results,
- * then what the search did not check: invigilators not yet assigned and specialties without the exam.
+ * Three levels: what the free times were found with (candidates, length, hours); the pick and how long these
+ * results are kept; then what the search did not check (invigilators, specialties without the exam).
  */
 function SchedulingSummary({ course, proposal, form, pick, minutesLeft, refreshing, onRefresh }) {
   const [open, setOpen] = useState(false);
@@ -190,41 +197,40 @@ function SchedulingSummary({ course, proposal, form, pick, minutesLeft, refreshi
   const expired = minutesLeft === 0;
   const noun = examNoun(course.exam_type);
   const invigilatorsUnchecked = proposal.checks?.invigilators === false;
+  const hasLimitations = invigilatorsUnchecked || missing.length > 0;
+  const missingNames = missing.length === 1 ? specialtyName(missing[0].label) : `${specialtyName(missing[0]?.label)} and ${missing.length - 1} more`;
 
   return (
-    <section className="d-flex flex-column gap-2 font-size-xs pb-2 mb-2" style={{ color: "var(--cw-ink-2)", borderBottom: "1px solid var(--cw-line)" }} aria-label="Search summary">
-      <div className="d-flex flex-row flex-wrap align-items-center justify-content-between row-gap-1 column-gap-3">
-        <div className="d-flex flex-row flex-wrap align-items-center row-gap-1 column-gap-3">
-          <Metric icon={Users} title={(proposal.candidates?.by_exam ?? []).map((item) => `${item.specialty}: ${item.candidate_count}`).join("\n")}>
-            <span className="fw-semibold" style={{ color: "var(--cw-ink)" }}>{candidates}</span> candidate{candidates === 1 ? "" : "s"}
-          </Metric>
-          <Metric icon={Hourglass} title="Exam length">
-            <span className="fw-semibold" style={{ color: "var(--cw-ink)" }}>{formatDuration(proposal.duration_minutes)}</span>
-          </Metric>
-          <Metric icon={Clock} title="Hours searched">
-            <span className="fw-semibold" style={{ color: "var(--cw-ink)" }}>
-              {formatTime(form.start_time)} – {formatTime(form.end_time)}
-            </span>
-          </Metric>
+    <section className="d-flex flex-column gap-3 mb-3" style={{ paddingBottom: "0.75rem", borderBottom: "1px solid var(--cw-line)" }} aria-label="Search summary">
+      <div className="d-flex flex-row flex-wrap align-items-end justify-content-between row-gap-3 column-gap-4">
+        <div className="d-flex flex-row flex-wrap row-gap-2" style={{ columnGap: "2rem" }}>
+          <Stat label="Candidates" title={(proposal.candidates?.by_exam ?? []).map((item) => `${item.specialty}: ${item.candidate_count}`).join("\n")}>
+            {candidates.toLocaleString()}
+          </Stat>
+          <Stat label="Duration">{formatDuration(proposal.duration_minutes)}</Stat>
+          <Stat label="Search window">
+            {formatTime(form.start_time)} – {formatTime(form.end_time)}
+          </Stat>
         </div>
-        <div className="d-flex flex-row flex-wrap align-items-center row-gap-1 column-gap-3">
-          <Metric icon={pick ? CircleCheck : Circle}>
-            {pick ? "1 time selected" : "No time selected"}
-          </Metric>
+        <div className="d-flex flex-row flex-wrap row-gap-2" style={{ columnGap: "1.5rem" }}>
+          <Stat label="Selected" size="sm" style={pick ? undefined : muted}>
+            {pick ? "1 time" : "None"}
+          </Stat>
           {minutesLeft !== null && (
-            <Metric
-              icon={expired ? TimerOff : Timer}
+            <Stat
+              label="Results"
+              size="sm"
               title="Free times can change, so the results are only kept for a short while."
               style={minutesLeft <= 5 ? warn : undefined}
             >
-              {expired ? "Results expired" : `Expires in ${minutesLeft} min`}
-            </Metric>
+              {expired ? "Expired" : `Expire in ${minutesLeft} min`}
+            </Stat>
           )}
         </div>
       </div>
 
       {expired && (
-        <div className="d-flex flex-row flex-wrap align-items-center column-gap-2 fw-medium" style={warn} role="alert">
+        <div className="d-flex flex-row flex-wrap align-items-center column-gap-2 font-size-xs fw-medium" style={warn} role="alert">
           <span>These times may no longer be free. Find them again to pick one; your pick will be cleared.</span>
           <Button variant="link" size="sm" icon={RefreshCw} onClick={onRefresh} disabled={refreshing}>
             {refreshing ? "Finding free times…" : "Find free times again"}
@@ -232,21 +238,30 @@ function SchedulingSummary({ course, proposal, form, pick, minutesLeft, refreshi
         </div>
       )}
 
-      {invigilatorsUnchecked && (
-        <Notice icon={UserRound} title="Invigilators assigned later">
-          Not checked during availability search.
-        </Notice>
-      )}
-
-      {missing.length > 0 && (
-        <Notice icon={TriangleAlert} tone="warn" title={`${missing.length} specialt${missing.length === 1 ? "y" : "ies"} excluded from availability`}>
-          <span title={missing.map((item) => item.label).join("\n")}>
-            {missing.length === 1 ? missing[0].label : `${missing[0].label} and ${missing.length - 1} more`} — {noun} pending.
-          </span>
-          <Button variant="link" size="sm" className="ms-1" onClick={() => setOpen(true)} aria-haspopup="dialog">
-            Details
-          </Button>
-        </Notice>
+      {hasLimitations && (
+        <div className="d-flex flex-row flex-wrap row-gap-2" style={{ paddingTop: "0.75rem", columnGap: "2rem", borderTop: "1px solid var(--cw-line)" }}>
+          {invigilatorsUnchecked && (
+            <Limitation
+              icon={UserRound}
+              title="Invigilators"
+              description="Assigned during timetable generation"
+              aside={<span style={muted}>· Not checked</span>}
+            />
+          )}
+          {missing.length > 0 && (
+            <Limitation
+              icon={TriangleAlert}
+              tone="warn"
+              title={`${missing.length} specialt${missing.length === 1 ? "y" : "ies"} excluded`}
+              description={`${missingNames} · ${noun} pending`}
+              aside={
+                <Button variant="link" size="sm" iconRight={ArrowRight} onClick={() => setOpen(true)} aria-haspopup="dialog">
+                  Details
+                </Button>
+              }
+            />
+          )}
+        </div>
       )}
 
       <CustomModal show={open} handleClose={() => setOpen(false)} size={MODAL_SIZE.MD}>
