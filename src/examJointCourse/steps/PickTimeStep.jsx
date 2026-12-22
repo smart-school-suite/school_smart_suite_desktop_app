@@ -238,7 +238,7 @@ const specialtyName = (label = "") => label.split(" · ")[0];
  * Three levels: what the free times were found with (candidates, length, hours); the pick and how long these
  * results are kept; then what the search did not check (invigilators, specialties without the exam).
  */
-function SchedulingSummary({ course, proposal, form, pick, msLeft, refreshing, onRefresh }) {
+function SchedulingSummary({ course, proposal, form, pick, msLeft }) {
   const [open, setOpen] = useState(false);
   const candidates = proposal.candidates?.total ?? 0;
   const missing = proposal.specialties_without_exam ?? [];
@@ -269,15 +269,6 @@ function SchedulingSummary({ course, proposal, form, pick, msLeft, refreshing, o
           {msLeft !== null && <ExpiryRing msLeft={msLeft} totalMs={totalMs} />}
         </div>
       </div>
-
-      {expired && (
-        <div className="d-flex flex-row flex-wrap align-items-center column-gap-2 font-size-xs fw-medium" style={warn} role="alert">
-          <span>These times may no longer be free. Find them again to pick one; your pick will be cleared.</span>
-          <Button variant="link" size="sm" icon={RefreshCw} onClick={onRefresh} disabled={refreshing}>
-            {refreshing ? "Finding free times…" : "Find free times again"}
-          </Button>
-        </div>
-      )}
 
       {hasLimitations && (
         <div className="d-flex flex-row flex-wrap row-gap-2" style={{ paddingTop: "0.75rem", columnGap: "2rem", borderTop: "1px solid var(--cw-line)" }}>
@@ -350,11 +341,22 @@ function PickTimeStep({ nextStep, previousStep, drawerData }) {
         form={form}
         pick={pick}
         msLeft={msLeft}
-        refreshing={generate.isPending}
-        onRefresh={() => runGenerate()}
       />
 
-      {dates.length === 0 ? (
+      {expired ? (
+        <div role="alert">
+          <EmptyState
+            icon="lucide:timer-off"
+            title="These times have expired"
+            text="Free times change as other exams are scheduled. Search again to see what is free now; your current pick will be cleared."
+            action={
+              <Button variant="primary" icon={RefreshCw} onClick={() => runGenerate()} disabled={generate.isPending} className="mt-2">
+                {generate.isPending ? "Finding free times…" : "Find free times again"}
+              </Button>
+            }
+          />
+        </div>
+      ) : dates.length === 0 ? (
         <EmptyState icon="lucide:calendar-x-2" title="No shared exam dates" text={proposal.summary?.message} />
       ) : (
         <>
