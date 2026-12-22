@@ -2,7 +2,7 @@ import { ArrowRight, Circle, CircleCheck, Coffee, DoorOpen, RefreshCw, ThumbsUp,
 import CustomModal from "../../components/Modals/Modal";
 import { MODAL_SIZE } from "@/constants/ui";
 import LinkedSpecialtiesDialog, { examNoun } from "./LinkedSpecialtiesDialog";
-import { useEffect, useRef, useState } from "react";
+import { Children, useEffect, useRef, useState } from "react";
 import { EmptyState, Section, TabPanel, TimeSpan, WizardFooter, WizardStep } from "../../components/SemesterTimetable/ConstraintWizard/WizardPrimitives";
 import { formatExamDate } from "../../examTimetable/constraints/fields";
 import { formatDuration, formatTime } from "../../utils/semesterTimetable/timeUtils";
@@ -18,51 +18,37 @@ const useTimeLeft = (expiresAt) => {
   return expiresAt ? Math.max(0, new Date(expiresAt).getTime() - now) : null;
 };
 
-const RING = { size: 30, stroke: 3 };
+const RING = { size: 18, stroke: 2.5 };
 
-/** How long the free times are kept: a ring that empties as they age, with the minutes left inside. */
+/** How long the free times are kept: a small ring that empties as they age, then the minutes left. */
 function ExpiryRing({ msLeft, totalMs }) {
   const minutesLeft = Math.ceil(msLeft / 60_000);
   const expired = msLeft === 0;
-  const soon = minutesLeft <= 5;
+  const tone = expired || minutesLeft <= 5 ? "var(--cw-warn-ink)" : "var(--primary-color-500)";
   const radius = (RING.size - RING.stroke) / 2;
   const length = 2 * Math.PI * radius;
   const fraction = totalMs > 0 ? Math.min(1, msLeft / totalMs) : 0;
-  const tone = expired || soon ? "var(--cw-warn-ink)" : "var(--primary-color-500)";
-  const label = expired ? "Results expired" : `Results expire in ${minutesLeft} min`;
   return (
-    <div className="d-flex flex-row align-items-center gap-2" role="timer" aria-label={label} title="Free times can change, so the results are only kept for a short while.">
-      <div className="position-relative flex-shrink-0" style={{ width: RING.size, height: RING.size }}>
-        <svg width={RING.size} height={RING.size} viewBox={`0 0 ${RING.size} ${RING.size}`} aria-hidden="true" style={{ transform: "rotate(-90deg)" }}>
-          <circle cx={RING.size / 2} cy={RING.size / 2} r={radius} fill="none" stroke="var(--cw-line)" strokeWidth={RING.stroke} />
-          <circle
-            cx={RING.size / 2}
-            cy={RING.size / 2}
-            r={radius}
-            fill="none"
-            stroke={tone}
-            strokeWidth={RING.stroke}
-            strokeLinecap="round"
-            strokeDasharray={length}
-            strokeDashoffset={length * (1 - fraction)}
-            style={{ transition: "stroke-dashoffset 0.6s ease, stroke 0.2s ease" }}
-          />
-        </svg>
-        <span
-          className="position-absolute top-50 start-50 translate-middle fw-semibold lh-1"
-          style={{ fontSize: "0.6875rem", fontVariantNumeric: "tabular-nums", color: expired || soon ? tone : "var(--cw-ink)" }}
-          aria-hidden="true"
-        >
-          {minutesLeft}
-        </span>
-      </div>
-      <div className="d-flex flex-column" style={{ gap: 2 }} aria-hidden="true">
-        <span className="font-size-xs" style={muted}>Results</span>
-        <span className="font-size-sm fw-medium text-nowrap lh-sm" style={{ color: expired || soon ? tone : "var(--cw-ink)" }}>
-          {expired ? "Expired" : "min left"}
-        </span>
-      </div>
-    </div>
+    <span className="d-inline-flex align-items-center gap-2" role="timer" aria-label={expired ? "Results expired" : `Results expire in ${minutesLeft} min`}>
+      <svg width={RING.size} height={RING.size} viewBox={`0 0 ${RING.size} ${RING.size}`} aria-hidden="true" className="flex-shrink-0" style={{ transform: "rotate(-90deg)" }}>
+        <circle cx={RING.size / 2} cy={RING.size / 2} r={radius} fill="none" stroke="var(--cw-line)" strokeWidth={RING.stroke} />
+        <circle
+          cx={RING.size / 2}
+          cy={RING.size / 2}
+          r={radius}
+          fill="none"
+          stroke={tone}
+          strokeWidth={RING.stroke}
+          strokeLinecap="round"
+          strokeDasharray={length}
+          strokeDashoffset={length * (1 - fraction)}
+          style={{ transition: "stroke-dashoffset 0.6s ease, stroke 0.2s ease" }}
+        />
+      </svg>
+      <span aria-hidden="true" style={expired || minutesLeft <= 5 ? { color: tone } : undefined}>
+        {expired ? "Expired" : `${minutesLeft} min left`}
+      </span>
+    </span>
   );
 }
 
@@ -209,10 +195,10 @@ const muted = { color: "var(--cw-ink-3)" };
 const warn = { color: "var(--cw-warn-ink)" };
 
 /** A small label over its value. `size` sets the value's weight in the hierarchy. */
-const Stat = ({ label, title, size = "md", style, children }) => (
+const Stat = ({ label, title, style, children }) => (
   <div className="d-flex flex-column" title={title} style={{ gap: 2 }}>
     <span className="font-size-xs" style={muted}>{label}</span>
-    <span className={`${size === "md" ? "font-size-md fw-semibold" : "font-size-sm fw-medium"} text-nowrap lh-sm`} style={{ color: "var(--cw-ink)", ...style }}>
+    <span className="font-size-md fw-semibold text-nowrap lh-sm" style={{ color: "var(--cw-ink)", ...style }}>
       {children}
     </span>
   </div>
@@ -220,14 +206,32 @@ const Stat = ({ label, title, size = "md", style, children }) => (
 
 /** What the search could not check: an icon, a title with its status or action beside it, and one short line. */
 const Limitation = ({ icon: LimitationIcon, tone, title, description, aside }) => (
-  <div className="d-flex flex-row align-items-start gap-2" style={{ flex: "1 1 15rem", minWidth: 0 }}>
+  <div className="d-flex flex-row align-items-start gap-2" style={{ minWidth: 0 }}>
     <LimitationIcon size={16} strokeWidth={1.75} aria-hidden="true" className="flex-shrink-0" style={{ marginTop: 1, ...(tone === "warn" ? warn : muted) }} />
-    <div className="d-flex flex-column flex-grow-1" style={{ minWidth: 0, gap: 2 }}>
+    <div className="d-flex flex-column" style={{ minWidth: 0, gap: 2 }}>
       <span className="d-flex flex-row flex-wrap align-items-center column-gap-2">
         <span className="font-size-sm fw-medium" style={tone === "warn" ? warn : { color: "var(--cw-ink)" }}>{title}</span>
         {aside && <span className="font-size-xs">{aside}</span>}
       </span>
-      <span className="font-size-xs text-truncate" style={muted} title={description}>{description}</span>
+      <span className="font-size-xs" style={muted}>{description}</span>
+    </div>
+  </div>
+);
+
+const GUTTER = "1.25rem";
+
+/**
+ * Items in a row with a thin line between them. Each item draws the line on its left; the row is pulled left
+ * inside a clipping box, so the first item of every line (also after wrapping) shows none.
+ */
+const DividedRow = ({ children, className = "" }) => (
+  <div className={`overflow-hidden ${className}`}>
+    <div className="d-flex flex-row flex-wrap row-gap-3" style={{ marginLeft: `calc(-${GUTTER} - 1px)`, paddingBlock: 2 }}>
+      {Children.toArray(children).map((child, index) => (
+        <div key={index} className="d-flex align-items-start" style={{ padding: `0 ${GUTTER}`, borderLeft: "1px solid var(--cw-line)", minWidth: 0, maxWidth: "100%" }}>
+          {child}
+        </div>
+      ))}
     </div>
   </div>
 );
@@ -235,8 +239,8 @@ const Limitation = ({ icon: LimitationIcon, tone, title, description, aside }) =
 const specialtyName = (label = "") => label.split(" · ")[0];
 
 /**
- * Three levels: what the free times were found with (candidates, length, hours); the pick and how long these
- * results are kept; then what the search did not check (invigilators, specialties without the exam).
+ * Two rows: what the free times were found with, the pick and how long the results are kept; then what the
+ * search did not check (invigilators, specialties without the exam).
  */
 function SchedulingSummary({ course, proposal, form, pick, msLeft }) {
   const [open, setOpen] = useState(false);
@@ -252,31 +256,31 @@ function SchedulingSummary({ course, proposal, form, pick, msLeft }) {
 
   return (
     <section className="d-flex flex-column gap-3 mb-3" style={{ paddingBottom: "0.75rem", borderBottom: "1px solid var(--cw-line)" }} aria-label="Search summary">
-      <div className="d-flex flex-row flex-wrap align-items-end justify-content-between row-gap-3 column-gap-4">
-        <div className="d-flex flex-row flex-wrap row-gap-2" style={{ columnGap: "2rem" }}>
-          <Stat label="Candidates" title={(proposal.candidates?.by_exam ?? []).map((item) => `${item.specialty}: ${item.candidate_count}`).join("\n")}>
-            {candidates.toLocaleString()}
+      <DividedRow>
+        <Stat label="Candidates" title={(proposal.candidates?.by_exam ?? []).map((item) => `${item.specialty}: ${item.candidate_count}`).join("\n")}>
+          {candidates.toLocaleString()}
+        </Stat>
+        <Stat label="Duration">{formatDuration(proposal.duration_minutes)}</Stat>
+        <Stat label="Search window">
+          {formatTime(form.start_time)} – {formatTime(form.end_time)}
+        </Stat>
+        <Stat label="Selected" style={pick ? undefined : muted}>
+          {pick ? "1 time" : "None"}
+        </Stat>
+        {msLeft !== null && (
+          <Stat label="Results" title="Free times can change, so the results are only kept for a short while.">
+            <ExpiryRing msLeft={msLeft} totalMs={totalMs} />
           </Stat>
-          <Stat label="Duration">{formatDuration(proposal.duration_minutes)}</Stat>
-          <Stat label="Search window">
-            {formatTime(form.start_time)} – {formatTime(form.end_time)}
-          </Stat>
-        </div>
-        <div className="d-flex flex-row flex-wrap align-items-end row-gap-2" style={{ columnGap: "1.5rem" }}>
-          <Stat label="Selected" size="sm" style={pick ? undefined : muted}>
-            {pick ? "1 time" : "None"}
-          </Stat>
-          {msLeft !== null && <ExpiryRing msLeft={msLeft} totalMs={totalMs} />}
-        </div>
-      </div>
+        )}
+      </DividedRow>
 
       {hasLimitations && (
-        <div className="d-flex flex-row flex-wrap row-gap-2" style={{ paddingTop: "0.75rem", columnGap: "2rem", borderTop: "1px solid var(--cw-line)" }}>
+        <DividedRow>
           {invigilatorsUnchecked && (
             <Limitation
               icon={UserRound}
               title="Invigilators"
-              description="Assigned during timetable generation"
+              description="Assigned during timetable generation."
               aside={<span style={muted}>· Not checked</span>}
             />
           )}
@@ -285,7 +289,7 @@ function SchedulingSummary({ course, proposal, form, pick, msLeft }) {
               icon={TriangleAlert}
               tone="warn"
               title={`${missing.length} specialt${missing.length === 1 ? "y" : "ies"} excluded`}
-              description={`${missingNames} · ${noun} pending`}
+              description={`${missingNames} · ${noun} pending.`}
               aside={
                 <Button variant="link" size="sm" iconRight={ArrowRight} onClick={() => setOpen(true)} aria-haspopup="dialog">
                   Details
@@ -293,7 +297,7 @@ function SchedulingSummary({ course, proposal, form, pick, msLeft }) {
               }
             />
           )}
-        </div>
+        </DividedRow>
       )}
 
       <CustomModal show={open} handleClose={() => setOpen(false)} size={MODAL_SIZE.MD}>
