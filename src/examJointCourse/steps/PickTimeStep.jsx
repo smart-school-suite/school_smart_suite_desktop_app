@@ -8,15 +8,63 @@ import { formatExamDate } from "../../examTimetable/constraints/fields";
 import { formatDuration, formatTime } from "../../utils/semesterTimetable/timeUtils";
 import Button from "../../components/Buttons/Button";
 import { tr } from "../../i18n/T";
-/** Minutes until the proposal expires, refreshed every 15 seconds. */
-const useMinutesLeft = (expiresAt) => {
+/** Milliseconds until the proposal expires, refreshed every 15 seconds. */
+const useTimeLeft = (expiresAt) => {
   const [now, setNow] = useState(() => Date.now());
   useEffect(() => {
     const timer = setInterval(() => setNow(Date.now()), 15_000);
     return () => clearInterval(timer);
   }, []);
-  return expiresAt ? Math.max(0, Math.ceil((new Date(expiresAt).getTime() - now) / 60_000)) : null;
+  return expiresAt ? Math.max(0, new Date(expiresAt).getTime() - now) : null;
 };
+
+const RING = { size: 30, stroke: 3 };
+
+/** How long the free times are kept: a ring that empties as they age, with the minutes left inside. */
+function ExpiryRing({ msLeft, totalMs }) {
+  const minutesLeft = Math.ceil(msLeft / 60_000);
+  const expired = msLeft === 0;
+  const soon = minutesLeft <= 5;
+  const radius = (RING.size - RING.stroke) / 2;
+  const length = 2 * Math.PI * radius;
+  const fraction = totalMs > 0 ? Math.min(1, msLeft / totalMs) : 0;
+  const tone = expired || soon ? "var(--cw-warn-ink)" : "var(--primary-color-500)";
+  const label = expired ? "Results expired" : `Results expire in ${minutesLeft} min`;
+  return (
+    <div className="d-flex flex-row align-items-center gap-2" role="timer" aria-label={label} title="Free times can change, so the results are only kept for a short while.">
+      <div className="position-relative flex-shrink-0" style={{ width: RING.size, height: RING.size }}>
+        <svg width={RING.size} height={RING.size} viewBox={`0 0 ${RING.size} ${RING.size}`} aria-hidden="true" style={{ transform: "rotate(-90deg)" }}>
+          <circle cx={RING.size / 2} cy={RING.size / 2} r={radius} fill="none" stroke="var(--cw-line)" strokeWidth={RING.stroke} />
+          <circle
+            cx={RING.size / 2}
+            cy={RING.size / 2}
+            r={radius}
+            fill="none"
+            stroke={tone}
+            strokeWidth={RING.stroke}
+            strokeLinecap="round"
+            strokeDasharray={length}
+            strokeDashoffset={length * (1 - fraction)}
+            style={{ transition: "stroke-dashoffset 0.6s ease, stroke 0.2s ease" }}
+          />
+        </svg>
+        <span
+          className="position-absolute top-50 start-50 translate-middle fw-semibold lh-1"
+          style={{ fontSize: "0.6875rem", fontVariantNumeric: "tabular-nums", color: expired || soon ? tone : "var(--cw-ink)" }}
+          aria-hidden="true"
+        >
+          {minutesLeft}
+        </span>
+      </div>
+      <div className="d-flex flex-column" style={{ gap: 2 }} aria-hidden="true">
+        <span className="font-size-xs" style={muted}>Results</span>
+        <span className="font-size-sm fw-medium text-nowrap lh-sm" style={{ color: expired || soon ? tone : "var(--cw-ink)" }}>
+          {expired ? "Expired" : "min left"}
+        </span>
+      </div>
+    </div>
+  );
+}
 
 const plural = (count, word) => `${Number(count ?? 0).toLocaleString()} ${word}${count === 1 ? "" : "s"}`;
 
@@ -190,11 +238,13 @@ const specialtyName = (label = "") => label.split(" · ")[0];
  * Three levels: what the free times were found with (candidates, length, hours); the pick and how long these
  * results are kept; then what the search did not check (invigilators, specialties without the exam).
  */
-function SchedulingSummary({ course, proposal, form, pick, minutesLeft, refreshing, onRefresh }) {
+function SchedulingSummary({ course, proposal, form, pick, msLeft, refreshing, onRefresh }) {
   const [open, setOpen] = useState(false);
   const candidates = proposal.candidates?.total ?? 0;
   const missing = proposal.specialties_without_exam ?? [];
-  const expired = minutesLeft === 0;
+  const expired = msLeft === 0;
+  // The full life of these results, from when they arrived (older ones without the stamp use the server's 30 minutes).
+  const totalMs = proposal.received_at && proposal.expires_at ? new Date(proposal.expires_at).getTime() - proposal.received_at : 30 * 60_000;
   const noun = examNoun(course.exam_type);
   const invigilatorsUnchecked = proposal.checks?.invigilators === false;
   const hasLimitations = invigilatorsUnchecked || missing.length > 0;
@@ -212,20 +262,11 @@ function SchedulingSummary({ course, proposal, form, pick, minutesLeft, refreshi
             {formatTime(form.start_time)} – {formatTime(form.end_time)}
           </Stat>
         </div>
-        <div className="d-flex flex-row flex-wrap row-gap-2" style={{ columnGap: "1.5rem" }}>
+        <div className="d-flex flex-row flex-wrap align-items-end row-gap-2" style={{ columnGap: "1.5rem" }}>
           <Stat label="Selected" size="sm" style={pick ? undefined : muted}>
             {pick ? "1 time" : "None"}
           </Stat>
-          {minutesLeft !== null && (
-            <Stat
-              label="Results"
-              size="sm"
-              title="Free times can change, so the results are only kept for a short while."
-              style={minutesLeft <= 5 ? warn : undefined}
-            >
-              {expired ? "Expired" : `Expire in ${minutesLeft} min`}
-            </Stat>
-          )}
+          {msLeft !== null && <ExpiryRing msLeft={msLeft} totalMs={totalMs} />}
         </div>
       </div>
 
@@ -275,8 +316,8 @@ function PickTimeStep({ nextStep, previousStep, drawerData }) {
   const { course, form, proposal, pick, setPick, generate, runGenerate } = drawerData;
   const dates = proposal?.dates ?? [];
   const [activeDate, setActiveDate] = useState(pick?.date ?? dates.find((date) => date.times.length)?.date ?? dates[0]?.date);
-  const minutesLeft = useMinutesLeft(proposal?.expires_at);
-  const expired = minutesLeft === 0;
+  const msLeft = useTimeLeft(proposal?.expires_at);
+  const expired = msLeft === 0;
   const date = dates.find((item) => item.date === activeDate) ?? dates[0];
 
   if (!proposal) {
@@ -308,7 +349,7 @@ function PickTimeStep({ nextStep, previousStep, drawerData }) {
         proposal={proposal}
         form={form}
         pick={pick}
-        minutesLeft={minutesLeft}
+        msLeft={msLeft}
         refreshing={generate.isPending}
         onRefresh={() => runGenerate()}
       />
