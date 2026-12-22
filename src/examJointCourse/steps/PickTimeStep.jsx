@@ -1,8 +1,8 @@
 import { Badge, BADGE_VARIANT } from "@/components/Renderer/badges";
 import { Icon } from "@iconify/react";
 import { Circle, CircleCheck, Coffee, DoorOpen, ThumbsUp, UserRoundCheck } from "lucide-react";
-import { useEffect, useState } from "react";
-import { DayTabs, EmptyState, Note, Section, TabPanel, TimeSpan, WizardFooter, WizardStep } from "../../components/SemesterTimetable/ConstraintWizard/WizardPrimitives";
+import { useEffect, useRef, useState } from "react";
+import { EmptyState, Note, Section, TabPanel, TimeSpan, WizardFooter, WizardStep } from "../../components/SemesterTimetable/ConstraintWizard/WizardPrimitives";
 import { formatExamDate } from "../../examTimetable/constraints/fields";
 import { formatDuration, formatTime } from "../../utils/semesterTimetable/timeUtils";
 import Button from "../../components/Buttons/Button";
@@ -84,6 +84,69 @@ function ExamTimeCard({ time, selected, recommended, disabled, onSelect, invigil
           </Fact>
         )}
       </div>
+    </div>
+  );
+}
+
+/**
+ * The exam dates on one row, oldest first. The row scrolls sideways when the dates don't fit;
+ * the arrow keys, Home and End move between them.
+ */
+function DateStrip({ dates, activeDate, onChange }) {
+  const listRef = useRef(null);
+
+  // Keep the chosen date in view when it changes (by click, keyboard or a new search).
+  useEffect(() => {
+    listRef.current?.querySelector('[aria-selected="true"]')?.scrollIntoView({ block: "nearest", inline: "nearest" });
+  }, [activeDate]);
+
+  const move = (event) => {
+    const index = dates.findIndex((item) => item.date === activeDate);
+    const next = { ArrowRight: index + 1, ArrowLeft: index - 1, Home: 0, End: dates.length - 1 }[event.key];
+    if (next === undefined || !dates[next]) return;
+    event.preventDefault();
+    onChange(dates[next].date);
+    listRef.current?.querySelectorAll('[role="tab"]')[next]?.focus();
+  };
+
+  return (
+    <div ref={listRef} role="tablist" aria-label="Exam dates" onKeyDown={move} className="d-flex flex-row flex-nowrap gap-2 overflow-x-auto scroll-bar-sm p-1 mb-2">
+      {dates.map((item, index) => {
+        const active = item.date === activeDate;
+        const count = item.times.length;
+        // Show the month on the first date and where a new month starts.
+        const newMonth = index === 0 || item.date.slice(0, 7) !== dates[index - 1].date.slice(0, 7);
+        const countLabel = count ? `${count} time${count === 1 ? "" : "s"}` : "No times";
+        return (
+          <button
+            key={item.date}
+            type="button"
+            role="tab"
+            aria-selected={active}
+            tabIndex={active ? 0 : -1}
+            aria-label={`${formatExamDate(item.date, "EEEE d MMMM")}, ${count ? `${count} free time${count === 1 ? "" : "s"}` : "no free time"}`}
+            onClick={() => onChange(item.date)}
+            className={`d-flex flex-column align-items-center flex-shrink-0 rounded-3 border-1 border-solid px-2 py-1 ${
+              active ? "border-primary-500 bg-primary-50" : "border-iron-200 bg-white hover-border-primary-300"
+            }`}
+            style={{ flex: "1 0 4.5rem", minWidth: "4.5rem", color: "var(--cw-ink)" }}
+          >
+            <span className={`font-size-xs fw-medium text-uppercase ${active ? "text-primary-500" : ""}`} style={active ? undefined : { color: "var(--cw-ink-3)" }}>
+              {formatExamDate(item.date, "EEE")}
+            </span>
+            <span
+              className={`font-size-lg fw-semibold lh-sm text-nowrap ${active ? "text-primary-500" : ""}`}
+              style={{ fontVariantNumeric: "tabular-nums", ...(active || count ? {} : { color: "var(--cw-ink-3)" }) }}
+            >
+              {formatExamDate(item.date, "d")}
+              {newMonth && <span className="font-size-xs fw-medium ms-1">{formatExamDate(item.date, "MMM")}</span>}
+            </span>
+            <span className={`font-size-xs text-nowrap ${count ? "" : "text-old-lace-700"}`} style={count ? { color: "var(--cw-ink-3)" } : undefined}>
+              {countLabel}
+            </span>
+          </button>
+        );
+      })}
     </div>
   );
 }
@@ -184,16 +247,7 @@ function PickTimeStep({ nextStep, previousStep, drawerData }) {
         <EmptyState icon="lucide:calendar-x-2" title="No shared exam dates" text={proposal.summary?.message} />
       ) : (
         <>
-          <DayTabs
-            tabs={dates.map((tab) => ({
-              key: tab.date,
-              label: formatExamDate(tab.date, "EEE d MMM"),
-              count: tab.times.length,
-              countTitle: `${tab.times.length} free time(s)`,
-            }))}
-            activeKey={date?.date}
-            onChange={setActiveDate}
-          />
+          <DateStrip dates={dates} activeDate={date?.date} onChange={setActiveDate} />
           {date && (
             <TabPanel panelKey={date.date}>
               <Section
