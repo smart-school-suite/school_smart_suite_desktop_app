@@ -1,10 +1,10 @@
 import { Badge, BADGE_VARIANT } from "@/components/Renderer/badges";
 import { Icon } from "@iconify/react";
-import { Circle, CircleCheck } from "lucide-react";
+import { Circle, CircleCheck, Coffee, DoorOpen, ThumbsUp, UserRoundCheck } from "lucide-react";
 import { useEffect, useState } from "react";
 import { DayTabs, EmptyState, Note, Section, TabPanel, TimeSpan, WizardFooter, WizardStep } from "../../components/SemesterTimetable/ConstraintWizard/WizardPrimitives";
 import { formatExamDate } from "../../examTimetable/constraints/fields";
-import { formatTime } from "../../utils/semesterTimetable/timeUtils";
+import { formatDuration, formatTime } from "../../utils/semesterTimetable/timeUtils";
 import Button from "../../components/Buttons/Button";
 import { tr } from "../../i18n/T";
 /** Minutes until the proposal expires, refreshed every 15 seconds. */
@@ -17,15 +17,21 @@ const useMinutesLeft = (expiresAt) => {
   return expiresAt ? Math.max(0, Math.ceil((new Date(expiresAt).getTime() - now) / 60_000)) : null;
 };
 
-const sameDay = (time) =>
-  time.other_exams_that_day === 0
-    ? "No other exam that day"
-    : `${time.other_exams_that_day} other exam${time.other_exams_that_day === 1 ? "" : "s"} that day${
-        time.min_break_minutes != null ? ` · ${time.min_break_minutes} min break` : ""
-      }`;
+const plural = (count, word) => `${count} ${word}${count === 1 ? "" : "s"}`;
 
-/** One free time, laid out like the semester joint course slot card. Only one can be chosen. */
-function ExamTimeCard({ course, time, selected, recommended, disabled, onSelect, invigilatorsChecked = true }) {
+/** One fact that can differ between two times; the date, course and candidate count are the same for all of them. */
+const Fact = ({ icon: FactIcon, title, children }) => (
+  <span className="d-inline-flex align-items-center gap-1 text-nowrap" title={title}>
+    <FactIcon size={13} strokeWidth={1.75} aria-hidden="true" />
+    {children}
+  </span>
+);
+
+/**
+ * One free time. The time leads; below it only what tells two times apart:
+ * free hall seats, invigilators (when they are checked) and the break from the students' other exam that day.
+ */
+function ExamTimeCard({ time, selected, recommended, disabled, onSelect, invigilatorsChecked = true }) {
   const choose = () => !disabled && onSelect();
   return (
     <div
@@ -40,40 +46,44 @@ function ExamTimeCard({ course, time, selected, recommended, disabled, onSelect,
           choose();
         }
       }}
-      className={`card rounded-4 font-size-sm p-2 w-100 h-100 d-flex flex-column gap-2 ${
-        selected ? "border-1 border-solid border-primary-500 bg-primary-50" : "border-1 border-solid border-iron-200 bg-white"
-      } ${disabled ? "opacity-50" : "pointer-cursor"}`}
+      className={`card rounded-3 p-2 w-100 h-100 d-flex flex-column gap-1 border-1 border-solid ${
+        selected ? "border-primary-500 bg-primary-50" : "border-iron-200 bg-white"
+      } ${disabled ? "opacity-50" : "pointer-cursor hover-border-primary-300"}`}
     >
-      <div className="d-flex flex-row align-items-start justify-content-between gap-2">
-        <span >
+      <div className="d-flex flex-row flex-wrap align-items-center justify-content-between column-gap-2">
+        <span className="font-size-md text-nowrap">
           <TimeSpan start={time.start_time} end={time.end_time} />
         </span>
-        <span className="d-flex flex-row align-items-center gap-2 flex-shrink-0">
-          {recommended && <Badge variant={BADGE_VARIANT.SUCCESS}>Recommended</Badge>}
+        <span className="d-flex flex-row align-items-center gap-2 flex-shrink-0 ms-auto">
+          {recommended && (
+            <span className="d-inline-flex align-items-center gap-1 font-size-xs fw-medium text-fern-600">
+              <ThumbsUp size={12} strokeWidth={2} aria-hidden="true" />
+              Recommended
+            </span>
+          )}
           {selected ? (
-            <CircleCheck size={20} className="text-primary-500" aria-hidden="true" />
+            <CircleCheck size={18} className="text-primary-500" aria-hidden="true" />
           ) : (
-            <Circle size={20} strokeWidth={1.5} className="text-iron-400" aria-hidden="true" />
+            <Circle size={18} strokeWidth={1.5} className="text-iron-400" aria-hidden="true" />
           )}
         </span>
       </div>
 
-      <div className="d-flex flex-column">
-        <span className="fw-semibold text-truncate">{course.course?.title}</span>
-        <span className="cw-option__meta">{[formatExamDate(time.date, "EEEE d MMMM"), course.course?.code].filter(Boolean).join(" · ")}</span>
+      <div className="d-flex flex-row flex-wrap align-items-center column-gap-3 row-gap-1 font-size-xs" style={{ color: "var(--cw-ink-3)" }}>
+        <Fact icon={DoorOpen} title={`Free seats in all exam halls at this time. ${time.seats_needed} needed.`}>
+          {plural(time.seats_free, "free seat")} · {plural(time.halls_needed, "hall")} needed
+        </Fact>
+        {invigilatorsChecked && (
+          <Fact icon={UserRoundCheck} title={`${time.invigilators_needed} needed`}>
+            {plural(time.invigilators_free, "invigilator")} free
+          </Fact>
+        )}
+        {time.min_break_minutes != null && (
+          <Fact icon={Coffee} title="Shortest break between this exam and the students' other exam that day">
+            {time.min_break_minutes > 0 ? `${formatDuration(time.min_break_minutes)} from other exam` : "Right next to other exam"}
+          </Fact>
+        )}
       </div>
-
-      <div className="d-flex flex-row flex-wrap align-items-center gap-3 mt-1 font-size-sm">
-        <span className="d-flex flex-row align-items-center gap-1" title={tr("{{halls_needed}} hall(s) needed", { halls_needed: time.halls_needed ?? tr("?") })}>
-          <Icon icon="lucide:door-open" width={14} height={14} />
-          {time.seats_free} seats free for {time.seats_needed}
-        </span>
-        <span className="d-flex flex-row align-items-center gap-1">
-          <Icon icon="lucide:user-round-check" width={14} height={14} />
-          {invigilatorsChecked ? `${time.invigilators_free} of ${time.invigilators_needed} invigilators free` : "Invigilators assigned later"}
-        </span>
-      </div>
-      <span className="jcs-field-hint">{sameDay(time)}</span>
     </div>
   );
 }
@@ -200,11 +210,10 @@ function PickTimeStep({ nextStep, previousStep, drawerData }) {
                 {date.times.length === 0 ? (
                   <EmptyState icon="lucide:calendar-x-2" title={`No free time on ${formatExamDate(date.date)}`} text={date.message} />
                 ) : (
-                  <div className="row g-2">
+                  <div className="row g-2" role="radiogroup" aria-label={`Free times on ${formatExamDate(date.date, "EEEE d MMMM")}`}>
                     {date.times.map((time) => (
                       <div key={time.option_id} className="col-12 col-xl-6">
                         <ExamTimeCard
-                          course={course}
                           invigilatorsChecked={proposal.checks?.invigilators !== false}
                           time={time}
                           selected={pick?.option_id === time.option_id}
