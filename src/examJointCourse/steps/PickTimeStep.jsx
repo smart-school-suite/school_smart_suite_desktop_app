@@ -2,7 +2,7 @@ import { ArrowRight, Circle, CircleCheck, Coffee, DoorOpen, RefreshCw, ThumbsUp,
 import CustomModal from "../../components/Modals/Modal";
 import { MODAL_SIZE } from "@/constants/ui";
 import LinkedSpecialtiesDialog, { examNoun } from "./LinkedSpecialtiesDialog";
-import { Children, useEffect, useRef, useState } from "react";
+import { Children, useEffect, useLayoutEffect, useRef, useState } from "react";
 import { EmptyState, Section, TabPanel, TimeSpan, WizardFooter, WizardStep } from "../../components/SemesterTimetable/ConstraintWizard/WizardPrimitives";
 import { formatExamDate } from "../../examTimetable/constraints/fields";
 import { formatDuration, formatTime } from "../../utils/semesterTimetable/timeUtils";
@@ -236,6 +236,48 @@ const DividedRow = ({ children, className = "" }) => (
   </div>
 );
 
+const SPREAD_GAP = 24;
+
+/**
+ * Items spread across a card (space-between) with a thin line centred in each gap. When they no longer fit on
+ * one line they wrap without lines, since a line at the start or end of a wrapped row would only add noise.
+ * The fit is measured from the items' own widths, so switching layouts can't flip it back.
+ */
+function SpreadRow({ children }) {
+  const rowRef = useRef(null);
+  const items = Children.toArray(children);
+  const [wraps, setWraps] = useState(false);
+
+  useLayoutEffect(() => {
+    const row = rowRef.current;
+    if (!row) return undefined;
+    const measure = () => {
+      const widths = [...row.querySelectorAll(":scope > [data-item]")].map((item) => item.offsetWidth);
+      const needed = widths.reduce((sum, width) => sum + width, 0) + (widths.length - 1) * (2 * SPREAD_GAP + 1);
+      setWraps(row.clientWidth < needed);
+    };
+    measure();
+    const observer = new ResizeObserver(measure);
+    observer.observe(row);
+    return () => observer.disconnect();
+  }, [items.length]);
+
+  return (
+    <div
+      ref={rowRef}
+      className={`d-flex flex-row align-items-stretch row-gap-3 ${wraps ? "flex-wrap" : "flex-nowrap justify-content-between"}`}
+      style={{ columnGap: wraps ? SPREAD_GAP * 1.25 : SPREAD_GAP }}
+    >
+      {items.map((child, index) => [
+        index > 0 && !wraps && <span key={`line-${index}`} aria-hidden="true" className="flex-shrink-0" style={{ width: 1, background: "var(--cw-line)" }} />,
+        <div key={`item-${index}`} data-item className="d-flex align-items-start flex-shrink-0">
+          {child}
+        </div>,
+      ])}
+    </div>
+  );
+}
+
 const specialtyName = (label = "") => label.split(" · ")[0];
 
 /**
@@ -256,23 +298,25 @@ function SchedulingSummary({ course, proposal, form, pick, msLeft }) {
 
   return (
     <section className="d-flex flex-column gap-3 mb-3" style={{ paddingBottom: "0.75rem", borderBottom: "1px solid var(--cw-line)" }} aria-label="Search summary">
-      <DividedRow>
-        <Stat label="Candidates" title={(proposal.candidates?.by_exam ?? []).map((item) => `${item.specialty}: ${item.candidate_count}`).join("\n")}>
-          {candidates.toLocaleString()}
-        </Stat>
-        <Stat label="Duration">{formatDuration(proposal.duration_minutes)}</Stat>
-        <Stat label="Search window">
-          {formatTime(form.start_time)} – {formatTime(form.end_time)}
-        </Stat>
-        <Stat label="Selected" style={pick ? undefined : muted}>
-          {pick ? "1 time" : "None"}
-        </Stat>
-        {msLeft !== null && (
-          <Stat label="Results" title="Free times can change, so the results are only kept for a short while.">
-            <ExpiryRing msLeft={msLeft} totalMs={totalMs} />
+      <div className="card rounded-4 border-1 border-solid border-iron-200 bg-white" style={{ padding: "0.875rem 1rem" }}>
+        <SpreadRow>
+          <Stat label="Candidates" title={(proposal.candidates?.by_exam ?? []).map((item) => `${item.specialty}: ${item.candidate_count}`).join("\n")}>
+            {candidates.toLocaleString()}
           </Stat>
-        )}
-      </DividedRow>
+          <Stat label="Duration">{formatDuration(proposal.duration_minutes)}</Stat>
+          <Stat label="Search window">
+            {formatTime(form.start_time)} – {formatTime(form.end_time)}
+          </Stat>
+          <Stat label="Selected" style={pick ? undefined : muted}>
+            {pick ? "1 time" : "None"}
+          </Stat>
+          {msLeft !== null && (
+            <Stat label="Results" title="Free times can change, so the results are only kept for a short while.">
+              <ExpiryRing msLeft={msLeft} totalMs={totalMs} />
+            </Stat>
+          )}
+        </SpreadRow>
+      </div>
 
       {hasLimitations && (
         <DividedRow>
