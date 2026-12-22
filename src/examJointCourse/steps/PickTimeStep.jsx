@@ -47,13 +47,13 @@ function ExamTimeCard({ time, selected, recommended, disabled, onSelect, invigil
           choose();
         }
       }}
-      className={`card rounded-3 w-100 h-100 d-flex flex-column border-1 border-solid ${
+      className={`card rounded-4 w-100 h-100 d-flex flex-column border-1 border-solid ${
         selected ? "border-primary-500 bg-primary-50" : "border-iron-200 bg-white"
       } ${disabled ? "opacity-50" : "pointer-cursor hover-border-primary-300"}`}
       style={{ padding: "0.875rem 1rem", gap: "0.75rem" }}
     >
       <div className="d-flex flex-row flex-wrap align-items-start justify-content-between gap-2">
-        <span className="font-size-lg text-nowrap lh-sm">
+        <span className="font-size-md text-nowrap lh-sm">
           <TimeSpan start={time.start_time} end={time.end_time} />
         </span>
         <span className="d-flex flex-row flex-wrap-reverse align-items-center justify-content-end column-gap-2 row-gap-1 ms-auto" style={{ minHeight: "1.5rem" }}>
