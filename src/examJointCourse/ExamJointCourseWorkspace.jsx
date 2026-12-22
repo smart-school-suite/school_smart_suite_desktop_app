@@ -1,4 +1,5 @@
-import { CalendarClock, CircleAlert, RefreshCw, Users } from "lucide-react";
+import { ArrowRight, CalendarX2, CircleCheck, ShieldAlert, ShieldCheck, Users } from "lucide-react";
+import { useState } from "react";
 import { useDispatch } from "react-redux";
 import DrawerTrigger from "../components/drawer/DrawerTrigger";
 import TermDropdown from "../components/JointCourseTimetable/TermDropdown";
@@ -6,7 +7,11 @@ import { formatExamDate } from "../examTimetable/constraints/fields";
 import GenerateJointExamTimeDrawer from "./GenerateJointExamTimeDrawer";
 import { useJointCourseKind, useJointCourseState } from "./jointCourseKinds";
 import Button from "../components/Buttons/Button";
-import { DRAWER_SIZE } from "@/constants/ui";
+import { DRAWER_SIZE, MODAL_SIZE } from "@/constants/ui";
+import CustomModal from "../components/Modals/Modal";
+import { formatDuration, formatTime } from "../utils/semesterTimetable/timeUtils";
+import LinkedSpecialtiesDialog, { examNoun, linkedSpecialties } from "./steps/LinkedSpecialtiesDialog";
+import SchedulingCautionsDrawer, { schedulingCautions } from "./SchedulingCautionsDrawer";
 /** Right side of the joint exam page: the selected joint exam and its one time. */
 function ExamJointCourseWorkspace() {
   const kind = useJointCourseKind();
@@ -32,10 +37,10 @@ function ExamJointCourseWorkspace() {
   );
 }
 
-function FindTimeButton({ course, label, outline = false }) {
+function FindTimeButton({ course, label, variant = "pressable", size }) {
   return (
     <DrawerTrigger drawerChildren={GenerateJointExamTimeDrawer} drawerData={{ course }} showHeader={false} closeOnOutsideClick={false} size={DRAWER_SIZE.LG}>
-      <Button variant={outline ? "outline" : "pressable"} icon="lucide:sparkles">
+      <Button variant={variant} size={size} icon="lucide:sparkles">
         {label}
       </Button>
     </DrawerTrigger>
@@ -54,90 +59,123 @@ function Placeholder({ text, children }) {
   );
 }
 
+/** One line of the summary: an icon, a label with its count, and the action that shows the details. */
+function SummaryRow({ icon: RowIcon, tone, label, children, action }) {
+  return (
+    <div className="d-flex flex-row flex-wrap align-items-center justify-content-between column-gap-3 row-gap-1 py-2">
+      <div className="d-flex flex-row align-items-center gap-2" style={{ minWidth: 0 }}>
+        <RowIcon size={16} strokeWidth={1.75} aria-hidden="true" className={`flex-shrink-0 ${tone ?? "text-iron-500"}`} />
+        <span className={`fw-medium ${tone ?? "text-iron-900"}`}>{label}</span>
+        {children}
+      </div>
+      {action}
+    </div>
+  );
+}
+
+/**
+ * The selected joint exam in three parts: its time (or how to set one), who sits it, and what still needs
+ * attention. The specialty list and the cautions open on demand.
+ */
 function CourseDetails({ course }) {
   const { copy, hooks } = useJointCourseKind();
   const remove = hooks.useRemove();
+  const [showSpecialties, setShowSpecialties] = useState(false);
   const slot = course.slot;
-  const missing = course.specialties_without_exam ?? [];
-  const stale = (course.affected_timetables ?? []).filter((item) => item.needs_regeneration);
+  const { included, excluded } = linkedSpecialties(course);
+  const cautions = schedulingCautions(course, copy);
+  const noun = examNoun(course.exam_type);
 
   return (
     <section className="w-100 d-flex flex-column gap-3 pt-2 flex-grow-1 font-size-sm" style={{ minHeight: 0, overflowY: "auto" }}>
-      <div className="d-flex flex-row align-items-center justify-content-between gap-2">
-        <div className="d-flex flex-column">
-          <span className="fw-semibold">{course.course?.title}</span>
-          <span className="text-iron-500 font-size-xs">
-            {[course.course?.code, course.exam_type?.name, `${course.specialties?.length ?? 0} ${copy.sitsTogether}`].filter(Boolean).join(" · ")}
-          </span>
-        </div>
-        {slot && <FindTimeButton course={course} label="Change time" outline />}
+      <div className="d-flex flex-column">
+        <span className="fw-semibold font-size-md">{course.course?.title}</span>
+        <span className="text-iron-500 font-size-xs">
+          {/* With a time, the exam type is shown with it in the card below. */}
+          {[course.course?.code, slot ? null : course.exam_type?.name].filter(Boolean).join(" · ")}
+        </span>
       </div>
 
       {slot ? (
-        <div
-          className="card p-3 d-flex flex-row align-items-center justify-content-between gap-3 bg-primary-50"
-          style={{ borderRadius: "0.85rem", border: "1px solid var(--primary-color-200)", boxShadow: "inset 3px 0 0 var(--primary-color)" }}
-        >
-          <div className="d-flex flex-row align-items-center gap-3">
-            <span className="d-inline-flex align-items-center justify-content-center rounded-3 bg-white color-primary" style={{ width: "2.5rem", height: "2.5rem" }}>
-              <CalendarClock size={18} />
+        <div className="card rounded-4 bg-primary-50 d-flex flex-row flex-wrap align-items-center justify-content-between gap-3" style={{ padding: "1rem 1.125rem", border: "1px solid var(--primary-color-200)" }}>
+          <div className="d-flex flex-column" style={{ gap: 2 }}>
+            <span className="d-inline-flex align-items-center gap-1 font-size-xs fw-medium text-fern-600">
+              <CircleCheck size={13} aria-hidden="true" /> {course.status_label ?? "Time set"}
             </span>
-            <div className="d-flex flex-column">
-              <span className="fw-semibold">{formatExamDate(slot.date, "EEEE d MMMM yyyy")}</span>
-              <span className="tabular-nums">
-                {slot.start_time} – {slot.end_time} · {slot.duration_minutes} min
-              </span>
-            </div>
+            <span className="fw-semibold" style={{ fontSize: "1.0625rem" }}>{formatExamDate(slot.date, "EEEE d MMMM yyyy")}</span>
+            <span className="tabular-nums">
+              {formatTime(slot.start_time)} – {formatTime(slot.end_time)}
+              <span className="text-iron-500"> · {formatDuration(slot.duration_minutes)}</span>
+            </span>
+            <span className="font-size-xs text-iron-500">
+              {copy.category} · {course.exam_type?.name}
+            </span>
           </div>
-          <Button
-            variant="secondary"
-            size="sm"
-            disabled={remove.isPending}
-            onClick={() => remove.mutate({ examJointCourseId: course.id })}
-          >
-            {remove.isPending ? "Removing…" : "Remove time"}
-          </Button>
+          <div className="d-flex flex-row align-items-center gap-2">
+            <Button variant="ghost" size="sm" disabled={remove.isPending} onClick={() => remove.mutate({ examJointCourseId: course.id })}>
+              {remove.isPending ? "Removing…" : "Remove time"}
+            </Button>
+            <FindTimeButton course={course} label="Change time" variant="outline" size="sm" />
+          </div>
         </div>
       ) : (
-        <Placeholder text={copy.noTime}>
-          <FindTimeButton course={course} label="Find a time" />
-        </Placeholder>
-      )}
-
-      {stale.length > 0 && (
-        <div className="d-flex align-items-start gap-2 bg-old-lace-50 text-old-lace-700 rounded-3 p-2">
-          <RefreshCw size={14} className="flex-shrink-0 mt-1" />
-          <span>Generate these {copy.timetables} again so they use the new time: {stale.map((item) => item.label).join(", ")}.</span>
-        </div>
-      )}
-
-      <div className="d-flex flex-column gap-2">
-        <span className="fw-semibold d-inline-flex align-items-center gap-1">
-          <Users size={14} /> Specialties sitting it together
-        </span>
-        <div className="border rounded-3 bg-white">
-          {(course.specialties ?? []).map((specialty, index) => (
-            <div key={specialty.exam_id} className={`d-flex flex-row justify-content-between gap-2 px-3 py-2 ${index ? "border-top" : ""}`}>
-              <span>
-                {specialty.label}
-                {specialty.candidate_count != null && <span className="text-iron-500 font-size-xs"> · {specialty.candidate_count} candidate{specialty.candidate_count === 1 ? "" : "s"}</span>}
-              </span>
-              <span className="text-iron-500 font-size-xs">
-                {copy.period} {formatExamDate(specialty.exam_period?.start_date)} – {formatExamDate(specialty.exam_period?.end_date)}
-              </span>
+        <div className="card rounded-4 border-1 border-solid border-iron-200 bg-white d-flex flex-row flex-wrap align-items-center justify-content-between gap-3" style={{ padding: "1rem 1.125rem" }}>
+          <div className="d-flex flex-row align-items-start gap-2" style={{ maxWidth: "34rem" }}>
+            <CalendarX2 size={18} strokeWidth={1.75} aria-hidden="true" className="flex-shrink-0 text-iron-500" style={{ marginTop: 1 }} />
+            <div className="d-flex flex-column" style={{ gap: 2 }}>
+              <span className="fw-semibold">No time yet</span>
+              <span className="font-size-xs text-iron-500">{copy.noTime}</span>
             </div>
-          ))}
-        </div>
-        {missing.length > 0 && (
-          <div className="d-flex align-items-start gap-2 bg-old-lace-50 text-old-lace-700 rounded-3 p-2">
-            <CircleAlert size={14} className="flex-shrink-0 mt-1" />
-            <span>
-              {missing.map((item) => item.label).join(", ")} {missing.length === 1 ? "takes" : "take"} this course but {missing.length === 1 ? "has" : "have"} no exam of this type yet.
-              Create {missing.length === 1 ? "its exam" : "their exams"} so {missing.length === 1 ? "it is" : "they are"} included.
-            </span>
           </div>
+          <FindTimeButton course={course} label="Find a time" />
+        </div>
+      )}
+
+      <div className="d-flex flex-column">
+        <SummaryRow
+          icon={Users}
+          label="Participating specialties"
+          action={
+            <Button variant="link" size="sm" iconRight={ArrowRight} onClick={() => setShowSpecialties(true)} aria-haspopup="dialog">
+              View all
+            </Button>
+          }
+        >
+          <span className="text-iron-500">· {included.length}</span>
+          {excluded.length > 0 && (
+            <span className="font-size-xs text-iron-500">
+              ({excluded.length} without a {noun})
+            </span>
+          )}
+        </SummaryRow>
+
+        <div className="border-top" />
+
+        {cautions.length > 0 ? (
+          <SummaryRow
+            icon={ShieldAlert}
+            tone="text-old-lace-700"
+            label="Scheduling cautions"
+            action={
+              <DrawerTrigger drawerChildren={SchedulingCautionsDrawer} drawerData={{ course, copy }} title="Scheduling cautions" size={DRAWER_SIZE.MD}>
+                <Button variant="link" size="sm" iconRight={ArrowRight}>
+                  View details
+                </Button>
+              </DrawerTrigger>
+            }
+          >
+            <span className="text-old-lace-700">· {cautions.length}</span>
+          </SummaryRow>
+        ) : (
+          <SummaryRow icon={ShieldCheck} label="Scheduling cautions">
+            <span className="text-iron-500">· None</span>
+          </SummaryRow>
         )}
       </div>
+
+      <CustomModal show={showSpecialties} handleClose={() => setShowSpecialties(false)} size={MODAL_SIZE.MD}>
+        <LinkedSpecialtiesDialog course={course} title="Participating specialties" handleClose={() => setShowSpecialties(false)} />
+      </CustomModal>
     </section>
   );
 }

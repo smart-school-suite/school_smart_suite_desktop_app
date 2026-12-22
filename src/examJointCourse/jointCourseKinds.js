@@ -36,7 +36,7 @@ export const EXAM_JOINT_COURSE_KIND = Object.freeze({
     sitsTogether: "specialties sit it together",
     selectHint: "Select a joint exam from the list to see and set its time.",
     noTermHint: "Choose an academic year and exam to see the courses several specialties sit together.",
-    noTime: "This joint exam has no time yet. Find the times every linked specialty is free, then pick one.",
+    noTime: "Find the times every linked specialty is free, then pick one.",
     period: "Exam period",
     term: {
       title: "Select academic year and exam",
@@ -72,7 +72,7 @@ export const RESIT_JOINT_COURSE_KIND = Object.freeze({
     sitsTogether: "specialties resit it together",
     selectHint: "Select a joint resit from the list to see and set its time.",
     noTermHint: "Choose an academic year and resit exam to see the courses students of several specialties resit together.",
-    noTime: "This joint resit has no time yet. Find the times every candidate is free, then pick one.",
+    noTime: "Find the times every candidate is free, then pick one.",
     period: "Resit period",
     term: {
       title: "Select academic year and resit exam",
