@@ -1,8 +1,9 @@
-import { Badge, BADGE_VARIANT } from "@/components/Renderer/badges";
-import { Icon } from "@iconify/react";
-import { Circle, CircleCheck, Coffee, DoorOpen, ThumbsUp, UserRoundCheck } from "lucide-react";
+import { Circle, CircleCheck, Clock, Coffee, DoorOpen, Hourglass, ThumbsUp, Timer, TimerOff, TriangleAlert, UserRound, UserRoundCheck, Users, RefreshCw } from "lucide-react";
+import CustomModal from "../../components/Modals/Modal";
+import { MODAL_SIZE } from "@/constants/ui";
+import LinkedSpecialtiesDialog, { examNoun } from "./LinkedSpecialtiesDialog";
 import { useEffect, useRef, useState } from "react";
-import { EmptyState, Note, Section, TabPanel, TimeSpan, WizardFooter, WizardStep } from "../../components/SemesterTimetable/ConstraintWizard/WizardPrimitives";
+import { EmptyState, Section, TabPanel, TimeSpan, WizardFooter, WizardStep } from "../../components/SemesterTimetable/ConstraintWizard/WizardPrimitives";
 import { formatExamDate } from "../../examTimetable/constraints/fields";
 import { formatDuration, formatTime } from "../../utils/semesterTimetable/timeUtils";
 import Button from "../../components/Buttons/Button";
@@ -151,6 +152,105 @@ function DateStrip({ dates, activeDate, onChange }) {
   );
 }
 
+const muted = { color: "var(--cw-ink-3)" };
+const warn = { color: "var(--cw-warn-ink)" };
+
+/** A value in the summary line: an icon and a short label. */
+const Metric = ({ icon: MetricIcon, title, style, children }) => (
+  <span className="d-inline-flex align-items-center gap-1 text-nowrap" title={title} style={style}>
+    <MetricIcon size={14} strokeWidth={1.75} aria-hidden="true" style={style ? undefined : muted} />
+    {children}
+  </span>
+);
+
+/** A one-line limitation of the search: an icon, a short title and a muted reason. */
+const Notice = ({ icon: NoticeIcon, tone, title, children }) => (
+  <div className="d-flex flex-row align-items-start gap-2">
+    <NoticeIcon size={14} strokeWidth={1.75} aria-hidden="true" className="flex-shrink-0" style={{ marginTop: 2, ...(tone === "warn" ? warn : muted) }} />
+    <span className="d-flex flex-row flex-wrap align-items-baseline column-gap-2">
+      <span className="fw-medium" style={tone === "warn" ? warn : undefined}>{title}</span>
+      <span style={muted}>{children}</span>
+    </span>
+  </div>
+);
+
+/**
+ * What the free times were found with (candidates, length, hours), the pick and the time left on these results,
+ * then what the search did not check: invigilators not yet assigned and specialties without the exam.
+ */
+function SchedulingSummary({ course, proposal, form, pick, minutesLeft, refreshing, onRefresh }) {
+  const [open, setOpen] = useState(false);
+  const candidates = proposal.candidates?.total ?? 0;
+  const missing = proposal.specialties_without_exam ?? [];
+  const expired = minutesLeft === 0;
+  const noun = examNoun(course.exam_type);
+  const invigilatorsUnchecked = proposal.checks?.invigilators === false;
+
+  return (
+    <section className="d-flex flex-column gap-2 font-size-xs pb-2 mb-2" style={{ color: "var(--cw-ink-2)", borderBottom: "1px solid var(--cw-line)" }} aria-label="Search summary">
+      <div className="d-flex flex-row flex-wrap align-items-center justify-content-between row-gap-1 column-gap-3">
+        <div className="d-flex flex-row flex-wrap align-items-center row-gap-1 column-gap-3">
+          <Metric icon={Users} title={(proposal.candidates?.by_exam ?? []).map((item) => `${item.specialty}: ${item.candidate_count}`).join("\n")}>
+            <span className="fw-semibold" style={{ color: "var(--cw-ink)" }}>{candidates}</span> candidate{candidates === 1 ? "" : "s"}
+          </Metric>
+          <Metric icon={Hourglass} title="Exam length">
+            <span className="fw-semibold" style={{ color: "var(--cw-ink)" }}>{formatDuration(proposal.duration_minutes)}</span>
+          </Metric>
+          <Metric icon={Clock} title="Hours searched">
+            <span className="fw-semibold" style={{ color: "var(--cw-ink)" }}>
+              {formatTime(form.start_time)} – {formatTime(form.end_time)}
+            </span>
+          </Metric>
+        </div>
+        <div className="d-flex flex-row flex-wrap align-items-center row-gap-1 column-gap-3">
+          <Metric icon={pick ? CircleCheck : Circle}>
+            {pick ? "1 time selected" : "No time selected"}
+          </Metric>
+          {minutesLeft !== null && (
+            <Metric
+              icon={expired ? TimerOff : Timer}
+              title="Free times can change, so the results are only kept for a short while."
+              style={minutesLeft <= 5 ? warn : undefined}
+            >
+              {expired ? "Results expired" : `Expires in ${minutesLeft} min`}
+            </Metric>
+          )}
+        </div>
+      </div>
+
+      {expired && (
+        <div className="d-flex flex-row flex-wrap align-items-center column-gap-2 fw-medium" style={warn} role="alert">
+          <span>These times may no longer be free. Find them again to pick one; your pick will be cleared.</span>
+          <Button variant="link" size="sm" icon={RefreshCw} onClick={onRefresh} disabled={refreshing}>
+            {refreshing ? "Finding free times…" : "Find free times again"}
+          </Button>
+        </div>
+      )}
+
+      {invigilatorsUnchecked && (
+        <Notice icon={UserRound} title="Invigilators assigned later">
+          Not checked during availability search.
+        </Notice>
+      )}
+
+      {missing.length > 0 && (
+        <Notice icon={TriangleAlert} tone="warn" title={`${missing.length} specialt${missing.length === 1 ? "y" : "ies"} excluded from availability`}>
+          <span title={missing.map((item) => item.label).join("\n")}>
+            {missing.length === 1 ? missing[0].label : `${missing[0].label} and ${missing.length - 1} more`} — {noun} pending.
+          </span>
+          <Button variant="link" size="sm" className="ms-1" onClick={() => setOpen(true)} aria-haspopup="dialog">
+            Details
+          </Button>
+        </Notice>
+      )}
+
+      <CustomModal show={open} handleClose={() => setOpen(false)} size={MODAL_SIZE.MD}>
+        <LinkedSpecialtiesDialog course={course} handleClose={() => setOpen(false)} />
+      </CustomModal>
+    </section>
+  );
+}
+
 function PickTimeStep({ nextStep, previousStep, drawerData }) {
   const { course, form, proposal, pick, setPick, generate, runGenerate } = drawerData;
   const dates = proposal?.dates ?? [];
@@ -158,7 +258,6 @@ function PickTimeStep({ nextStep, previousStep, drawerData }) {
   const minutesLeft = useMinutesLeft(proposal?.expires_at);
   const expired = minutesLeft === 0;
   const date = dates.find((item) => item.date === activeDate) ?? dates[0];
-  const missing = proposal?.specialties_without_exam ?? [];
 
   if (!proposal) {
     return (
@@ -167,8 +266,6 @@ function PickTimeStep({ nextStep, previousStep, drawerData }) {
       </WizardStep>
     );
   }
-
-  const candidates = proposal.candidates?.total ?? 0;
 
   return (
     <WizardStep
@@ -186,62 +283,15 @@ function PickTimeStep({ nextStep, previousStep, drawerData }) {
         />
       }
     >
-      <div className="jcs-context">
-        <span
-          className="jcs-context__item"
-          title={(proposal.candidates?.by_exam ?? []).map((item) => `${item.specialty}: ${item.candidate_count}`).join("\n")}
-        >
-          <Icon icon="lucide:users" width={14} height={14} />
-          {candidates} candidate{candidates === 1 ? "" : "s"}
-        </span>
-        <span className="jcs-context__item">
-          <Icon icon="lucide:hourglass" width={14} height={14} />
-          {proposal.duration_minutes} min
-        </span>
-        <span className="jcs-context__item">
-          <Icon icon="lucide:clock" width={14} height={14} />
-          {formatTime(form.start_time)} – {formatTime(form.end_time)}
-        </span>
-        <span className="jcs-context__item">
-          <Icon icon="lucide:circle-check" width={14} height={14} />
-          {pick ? "1 of 1 selected" : "None selected"}
-        </span>
-        {minutesLeft !== null && (
-          <span className={`jcs-context__item ${minutesLeft <= 5 ? "jcs-context__item--warn" : ""}`}>
-            <Icon icon="lucide:timer" width={14} height={14} />
-            {expired ? "Expired" : `Expires in ${minutesLeft} min`}
-          </span>
-        )}
-      </div>
-
-      {proposal.checks?.invigilators === false && (
-        <div className="mb-3">
-          <Note icon="lucide:user-round-check">{proposal.checks.invigilators_message}</Note>
-        </div>
-      )}
-
-      {missing.length > 0 && (
-        <div className="mb-3">
-          <Note>
-            Only the linked specialties' students were checked. {missing.map((item) => item.label).join(", ")}{" "}
-            {missing.length === 1 ? "has" : "have"} no {course.exam_type?.name ?? "exam"} yet; find the times again once{" "}
-            {missing.length === 1 ? "its" : "their"} exam is created.
-          </Note>
-        </div>
-      )}
-
-      {expired && (
-        <div className="jcs-alert jcs-alert--warn mb-3" role="alert">
-          <Icon icon="lucide:timer-off" width={18} height={18} className="jcs-alert__icon" />
-          <div className="d-flex flex-column gap-1">
-            <span className="fw-semibold">These times have expired</span>
-            <span>Free times can change, so find them again before saving. Your pick will be cleared.</span>
-            <Button variant="link" icon="lucide:refresh-cw" onClick={() => runGenerate()}>
-              {generate.isPending ? "Finding free times…" : "Find free times again"}
-            </Button>
-          </div>
-        </div>
-      )}
+      <SchedulingSummary
+        course={course}
+        proposal={proposal}
+        form={form}
+        pick={pick}
+        minutesLeft={minutesLeft}
+        refreshing={generate.isPending}
+        onRefresh={() => runGenerate()}
+      />
 
       {dates.length === 0 ? (
         <EmptyState icon="lucide:calendar-x-2" title="No shared exam dates" text={proposal.summary?.message} />
