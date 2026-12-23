@@ -12,11 +12,13 @@ import {
   Fragment,
   useCallback,
   useEffect,
+  useId,
   useImperativeHandle,
   useRef,
   useState,
 } from "react";
 import { useSelector } from "react-redux";
+import { Check, ChevronDown, Minus, Search, X } from "lucide-react";
 import HorizontalDashedLine from "../DashedLine/HorizonetalDashedLine";
 import { SingleSpinner } from "../Spinners/Spinners";
 import Button from "../Buttons/Button";
@@ -359,10 +361,36 @@ const CustomDropdown = forwardRef(
 
 export default CustomDropdown;
 
+/** A small checkbox drawn with theme tokens, so it reads the same in light and dark mode. */
+function CheckMark({ checked, partial = false }) {
+  const on = checked || partial;
+  return (
+    <span
+      aria-hidden="true"
+      className="d-inline-flex align-items-center justify-content-center flex-shrink-0 rounded-1"
+      style={{
+        width: 16,
+        height: 16,
+        border: `1px solid ${on ? "var(--primary-color-500)" : "var(--line, var(--iron-300))"}`,
+        backgroundColor: on ? "var(--primary-color-500)" : "transparent",
+        color: "#fff",
+        transition: "background-color 0.12s ease, border-color 0.12s ease",
+      }}
+    >
+      {checked ? <Check size={12} strokeWidth={3} /> : partial ? <Minus size={12} strokeWidth={3} /> : null}
+    </span>
+  );
+}
+
+/**
+ * Choose several options. The closed box shows the first choices as chips (each removable) and a "+N" count;
+ * the menu has a search, "Select all" / "Clear" for the visible options, and keyboard support (arrows,
+ * Enter or Space to toggle, Escape to close).
+ */
 export const MultiSelectDropdown = forwardRef(
   (
     {
-      data,
+      data = [],
       displayKey,
       valueKey,
       onSelect,
@@ -374,24 +402,33 @@ export const MultiSelectDropdown = forwardRef(
       errorMessage = "Field Required",
       optional = false,
       dropdownWidth = "30vw",
-      value = null, // New prop for controlled value
-      defaultValue = null, // New prop for uncontrolled default value
+      value = null,
+      defaultValue = null,
+      // false: no green "selected" border or "Looks Good" line; errors still show.
+      showFeedback = true,
+      className = "",
     },
     ref,
   ) => {
+    const options = data ?? [];
     const [selectedItems, setSelectedItems] = useState(defaultValue ?? []);
     const [isToggled, setIsToggled] = useState(false);
     const [searchTerm, setSearchTerm] = useState("");
-    const [filteredData, setFilteredData] = useState(data);
+    const [query, setQuery] = useState("");
     const [highlightedIndex, setHighlightedIndex] = useState(-1);
     const darkMode = useSelector((state) => state.theme.darkMode);
     const inputRef = useRef(null);
+    const listRef = useRef(null);
+    const listId = useId();
 
     const { x, y, strategy, refs, update } = useFloating({
       placement: direction === "up" ? "top-start" : "bottom-start",
-      middleware: [offset(6), flip(), shift()],
+      middleware: [offset(6), flip(), shift({ padding: 8 })],
       whileElementsMounted: autoUpdate,
     });
+
+    const idOf = useCallback((item) => item?.[valueKey[0]], [valueKey]);
+    const labelOf = (item) => item?.[displayKey[0]];
 
     /** ========== Validation & Control from Parent ========== **/
     useImperativeHandle(ref, () => ({
@@ -420,47 +457,33 @@ export const MultiSelectDropdown = forwardRef(
         setSelectedItems([]);
         return;
       }
-
-      if (Array.isArray(value) && data?.length > 0) {
+      if (Array.isArray(value) && options.length > 0) {
         const matchedItems = value
-          .map((val) => {
-            return data.find((item) => {
-              if (typeof val === "object") {
-                return valueKey.every((key) => item[key] === val[key]);
-              }
-              return item[valueKey[0]] === val;
-            });
-          })
-          .filter((item) => item !== undefined); // Remove unmatched items
+          .map((val) =>
+            options.find((item) =>
+              typeof val === "object" ? valueKey.every((key) => item[key] === val[key]) : item[valueKey[0]] === val,
+            ),
+          )
+          .filter((item) => item !== undefined);
         setSelectedItems(matchedItems);
       }
     }, [value, data, valueKey]);
 
-    /** ========== Filter Logic ========== **/
+    /** ========== Search (debounced) ========== **/
     useEffect(() => {
-      setFilteredData(data);
-    }, [data]);
-
-    useEffect(() => {
-      const timer = setTimeout(() => {
-        if (searchTerm) {
-          const filtered = data.filter((item) =>
-            item[displayKey[0]]
-              ?.toLowerCase()
-              .includes(searchTerm.toLowerCase()),
-          );
-          setFilteredData(filtered);
-        } else {
-          setFilteredData(data);
-        }
-      }, 300);
+      const timer = setTimeout(() => setQuery(searchTerm.trim().toLowerCase()), 150);
       return () => clearTimeout(timer);
-    }, [searchTerm, data, displayKey]);
+    }, [searchTerm]);
+
+    const filteredData = query
+      ? options.filter((item) =>
+          displayKey.some((key) => String(item[key] ?? "").toLowerCase().includes(query)),
+        )
+      : options;
 
     /** ========== Click Outside Close ========== **/
     useEffect(() => {
       if (!isToggled) return;
-
       const handleClickOutside = (event) => {
         if (
           refs.floating.current &&
@@ -468,171 +491,175 @@ export const MultiSelectDropdown = forwardRef(
           !refs.floating.current.contains(event.target) &&
           !refs.reference.current.contains(event.target)
         ) {
-          setIsToggled(false);
-          if (!optional && selectedItems.length === 0 && onError) {
-            onError(errorMessage);
-          }
+          close();
         }
       };
-
       document.addEventListener("pointerdown", handleClickOutside, true);
-      return () =>
-        document.removeEventListener("pointerdown", handleClickOutside, true);
-    }, [isToggled, selectedItems, onError, errorMessage, optional, refs]);
+      return () => document.removeEventListener("pointerdown", handleClickOutside, true);
+    });
+
+    // Reset the highlight when the menu opens or the search changes.
+    useEffect(() => {
+      setHighlightedIndex(-1);
+    }, [isToggled, query]);
+
+    // Keep the highlighted option in view while moving with the keyboard.
+    useEffect(() => {
+      if (highlightedIndex < 0) return;
+      listRef.current?.querySelector(`[data-index="${highlightedIndex}"]`)?.scrollIntoView({ block: "nearest" });
+    }, [highlightedIndex]);
 
     /** ========== Handlers ========== **/
-    const toggleDropdown = useCallback(() => {
-      setIsToggled((prev) => !prev);
-      update();
-    }, [update]);
-
-    const handleSelect = useCallback(
-      (item) => {
-        const isAlreadySelected = selectedItems.some(
-          (selected) => selected[valueKey[0]] === item[valueKey[0]],
+    const emit = useCallback(
+      (items) => {
+        setSelectedItems(items);
+        onError?.("");
+        onSelect?.(
+          items.map((selected) =>
+            valueKey.reduce((acc, key) => {
+              acc[key] = selected[key];
+              return acc;
+            }, {}),
+          ),
         );
-
-        let newSelectedItems;
-        if (isAlreadySelected) {
-          newSelectedItems = selectedItems.filter(
-            (selected) => selected[valueKey[0]] !== item[valueKey[0]],
-          );
-        } else {
-          newSelectedItems = [...selectedItems, item];
-        }
-
-        setSelectedItems(newSelectedItems);
-        if (onError) onError("");
-
-        const selectedValues = newSelectedItems.map((selected) =>
-          valueKey.reduce((acc, key) => {
-            acc[key] = selected[key];
-            return acc;
-          }, {}),
-        );
-
-        if (onSelect) {
-          onSelect(selectedValues);
-        }
       },
-      [onSelect, valueKey, onError, selectedItems],
+      [onError, onSelect, valueKey],
     );
 
-    const handleSelectAll = useCallback(() => {
-      const allItemsAreSelected = selectedItems.length === data.length;
-      let newSelectedItems;
+    function close() {
+      setIsToggled(false);
+      setSearchTerm("");
+      if (!optional && selectedItems.length === 0 && onError) onError(errorMessage);
+    }
 
-      if (allItemsAreSelected) {
-        newSelectedItems = [];
-      } else {
-        newSelectedItems = [...data];
+    const toggleDropdown = () => {
+      if (isToggled) close();
+      else {
+        setIsToggled(true);
+        update();
       }
+    };
 
-      setSelectedItems(newSelectedItems);
-      if (onError) onError("");
+    const isSelected = (item) => selectedItems.some((selected) => idOf(selected) === idOf(item));
 
-      const selectedValues = newSelectedItems.map((selected) =>
-        valueKey.reduce((acc, key) => {
-          acc[key] = selected[key];
-          return acc;
-        }, {}),
-      );
+    const toggleItem = (item) =>
+      emit(isSelected(item) ? selectedItems.filter((selected) => idOf(selected) !== idOf(item)) : [...selectedItems, item]);
 
-      if (onSelect) {
-        onSelect(selectedValues);
+    // "Select all" and "Clear" act on the options the search shows.
+    const visibleSelected = filteredData.filter(isSelected).length;
+    const allVisibleSelected = filteredData.length > 0 && visibleSelected === filteredData.length;
+    const selectVisible = () =>
+      emit([...selectedItems, ...filteredData.filter((item) => !isSelected(item))]);
+    const clearVisible = () => {
+      const visible = new Set(filteredData.map(idOf));
+      emit(selectedItems.filter((item) => !visible.has(idOf(item))));
+    };
+
+    const onKeyDown = (event) => {
+      if (event.key === "ArrowDown") {
+        event.preventDefault();
+        setHighlightedIndex((index) => Math.min(filteredData.length - 1, index + 1));
+      } else if (event.key === "ArrowUp") {
+        event.preventDefault();
+        setHighlightedIndex((index) => Math.max(0, index - 1));
+      } else if ((event.key === "Enter" || (event.key === " " && highlightedIndex >= 0)) && filteredData[highlightedIndex]) {
+        event.preventDefault();
+        toggleItem(filteredData[highlightedIndex]);
+      } else if (event.key === "Escape") {
+        event.preventDefault();
+        close();
+        refs.reference.current?.querySelector("[aria-haspopup]")?.focus();
       }
-    }, [data, onSelect, selectedItems, valueKey, onError]);
+    };
 
-    /** ========== Highlight Selected Items When Dropdown Opens ========== **/
-    useEffect(() => {
-      if (isToggled && filteredData.length > 0) {
-        // Reset highlightedIndex when dropdown opens to avoid hover conflicts
-        setHighlightedIndex(-1);
-      }
-    }, [isToggled, filteredData]);
-
-    /** ========== Render Selected Items ========== **/
+    /** ========== Closed box ========== **/
+    const MAX_CHIPS = 3;
+    const chipClass = darkMode ? "dark-bg color-primary" : "primary-background-50 color-primary";
     const renderSelectedItems = () => {
       if (selectedItems.length === 0) {
+        return <span className="text-truncate font-size-sm text-iron-400">{placeholder}</span>;
+      }
+      if (options.length > 1 && selectedItems.length === options.length) {
         return (
-          <span className="text-overflow-elipse overflow-hidden my-0 text-start font-size-sm">
-            {placeholder}
+          <span className={`${chipClass} font-size-xs fw-medium rounded-2 px-2 py-1 text-nowrap`}>
+            All selected · {options.length}
           </span>
         );
       }
-
-      if (selectedItems.length === data.length) {
-        return (
-          <span className="text-overflow-elipse overflow-hidden my-0 text-start font-size-sm">
-            All selected
-          </span>
-        );
-      }
-
-      if (selectedItems.length <= 7) {
-        return (
-          <div className="d-flex flex-wrap gap-1">
-            {selectedItems.map((item) => (
-              <span
-                key={item[valueKey[0]]}
-                className={`${darkMode ? "dark-bg color-primary" : "primary-background-50 color-primary "} font-size-xs my-0 px-2 py-1 rounded-2`}
-                style={{ height: "50%" }}
-              >
-                {item[displayKey[0]]}
-              </span>
-            ))}
-          </div>
-        );
-      }
-
+      const extra = selectedItems.length - MAX_CHIPS;
       return (
-        <span className="text-overflow-elipse overflow-hidden my-0 text-start font-size-sm">
-          {selectedItems.length} selected
-        </span>
+        <div className="d-flex flex-wrap align-items-center gap-1 overflow-hidden">
+          {selectedItems.slice(0, MAX_CHIPS).map((item) => (
+            <span
+              key={idOf(item)}
+              className={`${chipClass} d-inline-flex align-items-center gap-1 font-size-xs fw-medium rounded-2 ps-2 pe-1 py-1`}
+              style={{ maxWidth: "12rem" }}
+            >
+              <span className="text-truncate">{labelOf(item)}</span>
+              <button
+                type="button"
+                className="d-inline-flex border-0 transparent-bg p-0 color-primary opacity-75"
+                aria-label={`Remove ${labelOf(item)}`}
+                title="Remove"
+                onClick={(event) => {
+                  event.stopPropagation();
+                  toggleItem(item);
+                }}
+              >
+                <X size={12} strokeWidth={2} />
+              </button>
+            </span>
+          ))}
+          {extra > 0 && <span className="font-size-xs fw-medium text-iron-500 px-1">+{extra}</span>}
+        </div>
       );
     };
 
-    const isSelectAllChecked = selectedItems.length === data.length;
+    const feedback = !error && selectedItems.length > 0 && showFeedback;
 
     return (
-      <div className="input-container">
+      <div className={`input-container ${className}`.trim()}>
         <div className="dropdown-box z-1" ref={refs.setReference}>
-          <div
-            className="selected-box"
-            onClick={toggleDropdown}
-            aria-haspopup="true"
-            aria-expanded={isToggled}
-          >
+          <div className="selected-box">
             <div
-              className={`${
-                darkMode
-                  ? "dark-mode-text dark-mode-border dark-bg-light"
-                  : "bg-white border"
-              } 
-              d-flex flex-row justify-content-between rounded-2 pointer-cursor align-items-center
-              ${
-                error
-                  ? "border-danger text-danger"
-                  : selectedItems.length > 0
-                    ? "border-success text-success"
-                    : ""
-              }`}
-              style={{ padding: "0.5rem" }}
+              role="combobox"
+              tabIndex={0}
+              aria-haspopup="listbox"
+              aria-expanded={isToggled}
+              aria-controls={listId}
+              onClick={toggleDropdown}
+              onKeyDown={(event) => {
+                if (!isToggled && (event.key === "Enter" || event.key === " " || event.key === "ArrowDown")) {
+                  event.preventDefault();
+                  toggleDropdown();
+                }
+              }}
+              className={`${darkMode ? "dark-mode-text dark-mode-border dark-bg-light" : "bg-white border"}
+              d-flex flex-row gap-2 justify-content-between rounded-2 pointer-cursor align-items-center
+              ${error ? "border-danger" : feedback ? "border-success" : ""}`}
+              style={{ minHeight: 36, padding: "0.25rem 0.5rem" }}
             >
               {renderSelectedItems()}
-              <span>
-                <Icon
-                  icon="heroicons:chevron-down-20-solid"
-                  className={
-                    isToggled ? "rotate-180 transition-3s" : "transition-3s"
-                  }
-                />
+              <span className="d-flex align-items-center gap-1 flex-shrink-0 text-iron-400">
+                {selectedItems.length > 0 && (
+                  <button
+                    type="button"
+                    className="d-inline-flex border-0 transparent-bg p-0 text-iron-400"
+                    aria-label="Clear selection"
+                    title="Clear selection"
+                    onClick={(event) => {
+                      event.stopPropagation();
+                      emit([]);
+                    }}
+                  >
+                    <X size={14} strokeWidth={1.75} />
+                  </button>
+                )}
+                <ChevronDown size={16} strokeWidth={1.75} className={isToggled ? "rotate-180 transition-3s" : "transition-3s"} />
               </span>
             </div>
             {error && <span className="font-size-sm text-danger">{error}</span>}
-            {!error && selectedItems.length > 0 && (
-              <span className="font-size-sm text-success">Looks Good</span>
-            )}
+            {feedback && <span className="font-size-sm text-success">Looks Good</span>}
           </div>
         </div>
 
@@ -647,98 +674,108 @@ export const MultiSelectDropdown = forwardRef(
                 width: dropdownWidth,
                 zIndex: 9999,
               }}
-              initial={{ opacity: 0, scale: 0.95 }}
-              animate={{ opacity: 1, scale: 1 }}
-              exit={{ opacity: 0, scale: 0.95 }}
-              transition={{ duration: 0.2 }}
+              initial={{ opacity: 0, y: direction === "up" ? 4 : -4 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: direction === "up" ? 4 : -4 }}
+              transition={{ duration: 0.15, ease: "easeOut" }}
               onAnimationComplete={(definition) => {
-                // Only after opening: the close animation must not pull focus
-                // away from the field the user clicked into.
+                // Only after opening: the close animation must not pull focus away.
                 if (definition?.opacity === 1) inputRef.current?.focus();
               }}
-              className={`${
-                darkMode ? "dark-bg dark-mode-border" : "bg-white border"
-              } d-flex flex-column p-2 rounded-3 shadow`}
+              className={`${darkMode ? "dark-bg dark-mode-border" : "bg-white border"} d-flex flex-column gap-2 p-2 rounded-3 shadow`}
             >
-              <input
-                ref={inputRef}
-                type="text"
-                className={`rounded-2 my-2 p-2 form-control font-size-sm ${
-                  darkMode ? "dark-mode-input" : ""
-                }`}
-                placeholder="Search for anything"
-                value={searchTerm}
-                onChange={(e) => setSearchTerm(e.target.value)}
-                style={{ padding: "0.5rem" }}
-              />
-              <div className={`scrollable-dropdown scrollbar-xs d-flex flex-column ${darkMode ? "scrollbar-dark" : ""}`}>
+              <div className="position-relative">
+                <Search
+                  size={14}
+                  strokeWidth={1.75}
+                  className="position-absolute text-iron-400"
+                  style={{ left: "0.6rem", top: "50%", transform: "translateY(-50%)" }}
+                />
+                <input
+                  ref={inputRef}
+                  type="text"
+                  role="searchbox"
+                  aria-controls={listId}
+                  className={`form-control rounded-2 font-size-sm ${darkMode ? "dark-mode-input" : ""}`}
+                  style={{ height: 32, paddingLeft: "2rem" }}
+                  placeholder="Search"
+                  value={searchTerm}
+                  onChange={(event) => setSearchTerm(event.target.value)}
+                  onKeyDown={onKeyDown}
+                />
+              </div>
+
+              {!isLoading && filteredData.length > 0 && (
+                <div className="d-flex flex-row align-items-center justify-content-between gap-2 px-1 font-size-xs">
+                  <button
+                    type="button"
+                    className="d-flex align-items-center gap-2 border-0 transparent-bg p-0 text-reset"
+                    onClick={allVisibleSelected ? clearVisible : selectVisible}
+                  >
+                    <CheckMark checked={allVisibleSelected} partial={visibleSelected > 0 && !allVisibleSelected} />
+                    <span className="fw-medium">{query ? `Select all ${filteredData.length} results` : "Select all"}</span>
+                  </button>
+                  <span className="text-iron-500 text-nowrap">
+                    {selectedItems.length} of {options.length} selected
+                  </span>
+                </div>
+              )}
+
+              <div
+                ref={listRef}
+                id={listId}
+                role="listbox"
+                aria-multiselectable="true"
+                className={`scrollbar-sm d-flex flex-column gap-1 overflow-auto border-top pt-2 ${darkMode ? "scrollbar-dark" : ""}`}
+                style={{ maxHeight: "15rem", overflowX: "hidden" }}
+              >
                 {isLoading ? (
-                  <SingleSpinner />
-                ) : (
-                  <>
-                    <div className="px-2">
+                  <div className="py-3 d-flex justify-content-center">
+                    <SingleSpinner />
+                  </div>
+                ) : filteredData.length > 0 ? (
+                  filteredData.map((item, index) => {
+                    const selected = isSelected(item);
+                    const highlighted = highlightedIndex === index;
+                    return (
                       <div
-                        className="my-2 py-2 font-size-md pointer-cursor d-flex align-items-center gap-2"
-                        onClick={handleSelectAll}
+                        key={idOf(item) ?? index}
+                        data-index={index}
+                        role="option"
+                        aria-selected={selected}
+                        className={`d-flex flex-row align-items-center gap-2 rounded-2 px-2 py-1 pointer-cursor flex-shrink-0 ${
+                          highlighted ? "bg-iron-100" : ""
+                        }`}
+                        style={{ minHeight: 32 }}
+                        onClick={() => toggleItem(item)}
+                        onMouseEnter={() => setHighlightedIndex(index)}
+                        onMouseLeave={() => setHighlightedIndex(-1)}
                       >
-                        <input
-                          type="checkbox"
-                          checked={isSelectAllChecked}
-                          readOnly
-                          className={`${
-                            darkMode ? "dark-bg-light dark-mode-border" : ""
-                          } form-check-input my-0`}
-                        />
-                        <span className="my-0 font-size-sm">Select All</span>
+                        <CheckMark checked={selected} />
+                        <div className="d-flex flex-column overflow-hidden flex-grow-1">
+                          <span className={`font-size-sm text-truncate text-capitalize ${selected ? "fw-medium" : ""}`}>
+                            {labelOf(item)}
+                          </span>
+                          {displayKey[1] && item[displayKey[1]] !== undefined && item[displayKey[1]] !== null && (
+                            <span className="font-size-xs text-iron-500 text-truncate">{item[displayKey[1]]}</span>
+                          )}
+                        </div>
                       </div>
-                      <hr />
-                    </div>
-                    {filteredData.length > 0 ? (
-                      filteredData.map((item, index) => {
-                        const isSelected = selectedItems.some(
-                          (selected) =>
-                            selected[valueKey[0]] === item[valueKey[0]],
-                        );
-                        return (
-                          <div
-                            key={item[valueKey[0]]}
-                            className={`my-2 ms-1 dropdown-listitems p-2 font-size-md pointer-cursor d-flex align-items-center gap-2 justify-content-between ${
-                              isSelected
-                                ? "primary-background-50 color-primary"
-                                : highlightedIndex === index
-                                  ? "color-primary"
-                                  : ""
-                            }`}
-                            onClick={() => handleSelect(item)}
-                            onMouseEnter={() => setHighlightedIndex(index)}
-                          >
-                            <div className="d-flex flex-column text-capitalize">
-                              <span className="my-0 font-size-sm">
-                                {item[displayKey[0]]}
-                              </span>
-                              {displayKey[1] && (
-                                <span className="my-0 font-size-sm gainsboro-color fw-light">
-                                  {item[displayKey[1]]}
-                                </span>
-                              )}
-                            </div>
-                            <input
-                              type="checkbox"
-                              checked={isSelected}
-                              readOnly
-                              className={`${
-                                darkMode ? "dark-bg-light dark-mode-border" : ""
-                              } form-check-input my-0`}
-                            />
-                          </div>
-                        );
-                      })
-                    ) : (
-                      <div className="no-results text-center">
-                        No results found
-                      </div>
+                    );
+                  })
+                ) : (
+                  <div className="d-flex flex-column align-items-center gap-1 text-center py-3 px-2">
+                    <img src="/sss-maskot/404.png" alt="" style={{ height: 64, width: 64, objectFit: "contain" }} />
+                    <span className="fw-semibold font-size-sm">{searchTerm ? "No matches" : "No options available"}</span>
+                    <span className="text-iron-500 font-size-xs">
+                      {searchTerm ? `Nothing matches "${searchTerm}".` : "There is nothing to choose from yet."}
+                    </span>
+                    {searchTerm && (
+                      <Button variant="link" onClick={() => setSearchTerm("")}>
+                        Clear search
+                      </Button>
                     )}
-                  </>
+                  </div>
                 )}
               </div>
             </motion.div>
