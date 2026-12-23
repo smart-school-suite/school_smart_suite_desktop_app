@@ -1,4 +1,3 @@
-import { motion } from "framer-motion";
 import { BookOpen, Check, ChevronDown, CircleCheck, Dot, GraduationCap, Plus, SearchX } from "lucide-react";
 import { useMemo, useRef, useState } from "react";
 import { useNavigate } from "react-router-dom";
@@ -13,7 +12,6 @@ import {
   FlowNote,
   FlowSkeleton,
   FlowStep,
-  FlowTip,
   matchesQuery,
 } from "../../components/CreationFlow/CreationFlow";
 import EmptyState from "../../components/errors/EmptyState";
@@ -59,12 +57,10 @@ function SemesterOption({ semester, stats, selected, onSelect }) {
 
 function SpecialtyCard({ specialty, semesters, selected, semesterId, onSelect, onSelectSemester }) {
   return (
-    <motion.div
+    <div
       role="button"
       tabIndex={0}
       aria-pressed={selected}
-      whileHover={selected ? undefined : { scale: 1 }}
-      whileTap={selected ? undefined : { scale: 0.99 }}
       onClick={() => !selected && onSelect(specialty.id)}
       onKeyDown={(event) => {
         if (event.target === event.currentTarget && (event.key === "Enter" || event.key === " ")) {
@@ -72,8 +68,13 @@ function SpecialtyCard({ specialty, semesters, selected, semesterId, onSelect, o
           onSelect(specialty.id);
         }
       }}
-      className={`card p-2 d-flex flex-column gap-2 ${selected ? "shadow-fern-100-lg border-fern-300" : "border-none border shadow-sm pointer-cursor"}`}
-      style={{ borderRadius: "0.85rem" }}
+      // Soft border on the card surface in both themes; the chosen card gets the primary border the
+      // semester tiles inside it use.
+      className={`rounded-4 p-2 d-flex flex-column gap-2 ${selected ? "" : "semester-choice border"}`}
+      style={{
+        backgroundColor: "var(--surface-card, #fff)",
+        ...(selected && { border: "1px solid var(--primary-color-500)" }),
+      }}
     >
       <div className="d-flex align-items-center justify-content-between gap-2">
         <div className="d-flex align-items-center gap-2 overflow-hidden">
@@ -97,14 +98,14 @@ function SpecialtyCard({ specialty, semesters, selected, semesterId, onSelect, o
           </div>
         </div>
         {selected ? (
-          <CircleCheck size={16} className="green-color flex-shrink-0" />
+          <CircleCheck size={16} className="text-primary-500 flex-shrink-0" />
         ) : (
           <span className="font-size-xs text-iron-400 text-nowrap">{coursesLabel(specialty.courses_count)}</span>
         )}
       </div>
       {selected && (
         <div className="d-flex flex-column gap-2 border-top pt-2" onClick={(event) => event.stopPropagation()}>
-          <FlowTip><T>Which semester are the courses for?</T></FlowTip>
+          <span className="font-size-xs fw-medium"><T>Semester</T></span>
           <div className="semester-choices d-grid gap-2">
             {semesters.map((semester) => (
               <SemesterOption
@@ -118,17 +119,17 @@ function SpecialtyCard({ specialty, semesters, selected, semesterId, onSelect, o
           </div>
         </div>
       )}
-    </motion.div>
+    </div>
   );
 }
 
 function CourseList({ title, courses, icon: Icon, open, onToggle }) {
   if (!courses.length) return null;
   return (
-    <div className="d-flex flex-column gap-1 rounded-3 bg-iron-50 px-3 py-2 font-size-xs">
+    <div className="d-flex flex-column gap-1 rounded-3 border p-2 font-size-xs" style={{ backgroundColor: "var(--surface-card, #fff)" }}>
       <button
         type="button"
-        className="d-flex align-items-center justify-content-between gap-2 border-0 bg-transparent p-0 text-iron-600"
+        className="d-flex align-items-center justify-content-between gap-2 border-0 transparent-bg p-0 text-iron-600"
         onClick={onToggle}
         aria-expanded={open}
       >
@@ -334,7 +335,7 @@ function CreateCourse({ handleClose }) {
         <FormErrorBanner ref={errorBannerRef} error={formError} onDismiss={clearFormError} />
 
         {step === 1 && (
-          <FlowStep number={1} total={STEPS.length} title={STEPS[0]} tip="Add several courses to one semester in a row.">
+          <FlowStep number={1} total={STEPS.length} title={STEPS[0]}>
             {specialties.length ? (
               <div className="d-flex flex-column gap-3">
                 <div className="d-flex align-items-center gap-2">
