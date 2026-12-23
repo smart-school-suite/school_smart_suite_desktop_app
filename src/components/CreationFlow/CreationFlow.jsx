@@ -81,7 +81,8 @@ export function SuggestionChip({ suggestion, source, onApply }) {
 
 export function SafeRange({ start, end, points }) {
   return (
-    <div className="d-flex flex-column gap-1 rounded-3 bg-iron-50 px-3 py-2 mt-3 font-size-xs">
+    // A bordered card rather than bg-iron-50, which turned into a heavy grey block in dark mode.
+    <div className="d-flex flex-column gap-1 rounded-3 border p-2 mt-3 font-size-xs" style={{ backgroundColor: "var(--surface-card, #fff)" }}>
       <span className="d-flex align-items-center gap-1 text-iron-600">
         <ShieldCheck size={13} strokeWidth={1.75} className="text-fern-600 flex-shrink-0" />
         Safe dates <span className="fw-semibold text-iron-700">{dateSpan(start, end)}</span>
