@@ -1,4 +1,3 @@
-import { motion } from "framer-motion";
 import { CalendarPlus, Check, CircleCheck, Dot, Layers, SearchX } from "lucide-react";
 import { useMemo, useRef, useState } from "react";
 import { useNavigate } from "react-router-dom";
@@ -17,7 +16,6 @@ import {
   safeRangePoints,
   SuggestionChip,
 } from "../../components/CreationFlow/CreationFlow";
-import HorizontalDashedLine from "../../components/DashedLine/HorizonetalDashedLine";
 import EmptyState from "../../components/errors/EmptyState";
 import FormErrorBanner from "../../components/errors/FormErrorBanner";
 import QueryErrorState from "../../components/errors/QueryErrorState";
@@ -79,12 +77,10 @@ function LevelCard({ year, selected, semesterId, onSelect, onSelectSemester }) {
   const full = total > 0 && added >= total;
 
   return (
-    <motion.div
+    <div
       role="button"
       tabIndex={0}
       aria-pressed={selected}
-      whileHover={selected ? undefined : { scale: 1.01 }}
-      whileTap={selected ? undefined : { scale: 0.99 }}
       onClick={() => !selected && onSelect(year)}
       onKeyDown={(event) => {
         if (
@@ -95,8 +91,13 @@ function LevelCard({ year, selected, semesterId, onSelect, onSelectSemester }) {
           onSelect(year);
         }
       }}
-      className={`card p-2 d-flex flex-column gap-2 ${selected ? "shadow-fern-100-lg border-fern-300" : "border-none border shadow-sm pointer-cursor"}`}
-      style={{ borderRadius: "0.85rem" }}
+      // Soft border on the card surface in both themes (no glow, which showed as a halo in dark mode); the
+      // chosen card gets the primary border the semester tiles inside it use.
+      className={`rounded-4 p-2 d-flex flex-column gap-2 ${selected ? "" : "semester-choice border"}`}
+      style={{
+        backgroundColor: "var(--surface-card, #fff)",
+        ...(selected && { border: "1px solid var(--primary-color-500)" }),
+      }}
     >
       <div className="d-flex align-items-center justify-content-between gap-2">
         <div className="d-flex align-items-center gap-2 overflow-hidden">
@@ -124,11 +125,10 @@ function LevelCard({ year, selected, semesterId, onSelect, onSelectSemester }) {
           </div>
         </div>
         {selected && (
-          <CircleCheck size={16} className="green-color flex-shrink-0" />
+          <CircleCheck size={16} className="text-primary-500 flex-shrink-0" />
         )}
       </div>
-      <HorizontalDashedLine dashed={false} color="#ccc" thickness={0.2} />
-      <div className="d-flex align-items-center justify-content-between gap-2 font-size-xs  pt-2">
+      <div className="d-flex align-items-center justify-content-between gap-2 font-size-xs border-top pt-2">
         <span className="fw-medium">
           {dateSpan(year.start_date, year.end_date)}
         </span>
@@ -152,7 +152,7 @@ function LevelCard({ year, selected, semesterId, onSelect, onSelectSemester }) {
           </div>
         </div>
       )}
-    </motion.div>
+    </div>
   );
 }
 
