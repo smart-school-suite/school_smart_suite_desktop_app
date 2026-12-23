@@ -15,6 +15,38 @@ const splitLabel = (label = "") => {
 const plural = (count, one, many) => `${count} ${count === 1 ? one : many}`;
 
 /**
+ * Why a specialty that takes the course is not in the joint exam, from the API's `reason` (older responses
+ * have none): its exam is for another academic year, it has none, or it exists but isn't linked yet.
+ */
+export function exclusionReason(item, noun) {
+  return item?.message ?? `No ${noun} yet.`;
+}
+
+/** A short title for that reason. */
+export function exclusionTitle(item, noun) {
+  switch (item?.reason) {
+    case "other_year":
+      return `${noun} is for another year`;
+    case "not_linked":
+      return `${noun} not linked yet`;
+    default:
+      return `No ${noun} yet`;
+  }
+}
+
+/** What to do about it. */
+export function exclusionAction(item, noun) {
+  switch (item?.reason) {
+    case "other_year":
+      return `Create its ${noun} for this academic year, then find times again.`;
+    case "not_linked":
+      return "Reload the page; it is linked when the joint exams are loaded.";
+    default:
+      return `Create its ${noun} for this academic year, then find times again.`;
+  }
+}
+
+/**
  * Every specialty that takes the course: those still missing the exam
  * first (their students are not checked for free times: the API reads only
  * the linked exams' students), then those with it.
@@ -31,14 +63,31 @@ export function linkedSpecialties(course) {
     key: item.specialty_id,
     ...splitLabel(item.label),
     included: false,
+    reason: item.reason,
+    message: item.message,
   }));
   return { all: [...excluded, ...included], included, excluded };
 }
 
 function SpecialtyRow({ specialty, noun, last }) {
   const { name, level, included, period, candidates } = specialty;
+  if (!included) {
+    return (
+      <li className={`d-flex flex-row align-items-start gap-3 py-2 ${last ? "" : "border-bottom"}`}>
+        <div className="d-flex flex-column flex-grow-1" style={{ minWidth: 0 }}>
+          <span className="fw-medium text-truncate" title={name}>{name}</span>
+          {level && <span className="font-size-xs text-iron-500 text-truncate">{level}</span>}
+          <span className="font-size-xs text-old-lace-700" style={{ lineHeight: 1.5 }}>{exclusionReason(specialty, noun)}</span>
+        </div>
+        <span className="d-flex flex-row align-items-center gap-1 flex-shrink-0 font-size-xs fw-medium text-old-lace-700" style={{ marginTop: 2 }}>
+          <Clock size={13} aria-hidden="true" />
+          Not included
+        </span>
+      </li>
+    );
+  }
   const periodText =
-    included && period?.start_date
+    period?.start_date
       ? `Exam period ${formatExamDate(period.start_date, "d MMM")} – ${formatExamDate(period.end_date, "d MMM yyyy")}`
       : null;
   return (
@@ -48,21 +97,16 @@ function SpecialtyRow({ specialty, noun, last }) {
         <span className="font-size-xs text-iron-500 text-truncate">
           {[
             level,
-            included && candidates != null ? `${candidates} candidate${candidates === 1 ? "" : "s"}` : null,
-            included ? periodText : `No ${noun} yet · not in availability`,
+            candidates != null ? `${candidates} candidate${candidates === 1 ? "" : "s"}` : null,
+            periodText,
           ]
             .filter(Boolean)
             .join(" · ")}
         </span>
       </div>
-      <span
-        className={`d-flex flex-row align-items-center gap-1 flex-shrink-0 font-size-xs fw-medium ${
-          included ? "text-fern-600" : "text-old-lace-700"
-        }`}
-        style={{ marginTop: 2 }}
-      >
-        {included ? <CircleCheck size={13} aria-hidden="true" /> : <Clock size={13} aria-hidden="true" />}
-        {included ? "Eligible" : `${noun} pending`}
+      <span className="d-flex flex-row align-items-center gap-1 flex-shrink-0 font-size-xs fw-medium text-fern-600" style={{ marginTop: 2 }}>
+        <CircleCheck size={13} aria-hidden="true" />
+        Eligible
       </span>
     </li>
   );
@@ -92,8 +136,9 @@ export default function LinkedSpecialtiesDialog({ course, handleClose, title = "
           <span className="d-flex flex-row align-items-start gap-2 font-size-xs text-old-lace-700" style={{ lineHeight: 1.5 }}>
             <TriangleAlert size={13} className="flex-shrink-0" style={{ marginTop: 2 }} aria-hidden="true" />
             <span>
-              Students of a specialty without a {noun} aren&apos;t checked when finding free times. Create its {noun}, then
-              find times again to include them.
+              {excluded.length === 1 ? "This specialty isn't" : "These specialties aren't"} part of this joint {noun}, so{" "}
+              {excluded.length === 1 ? "its" : "their"} students aren&apos;t checked when finding free times. The reason is under{" "}
+              {excluded.length === 1 ? "it" : "each"}.
             </span>
           </span>
         )}

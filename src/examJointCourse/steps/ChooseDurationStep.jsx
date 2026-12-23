@@ -4,7 +4,7 @@ import { ArrowRight, Check, Dot, TriangleAlert, Users } from "lucide-react";
 import { useState } from "react";
 import CustomModal from "../../components/Modals/Modal";
 import { MODAL_SIZE } from "@/constants/ui";
-import LinkedSpecialtiesDialog, { linkedSpecialties } from "./LinkedSpecialtiesDialog";
+import LinkedSpecialtiesDialog, { examNoun, exclusionReason, linkedSpecialties } from "./LinkedSpecialtiesDialog";
 import { WizardFooter, WizardStep } from "../../components/SemesterTimetable/ConstraintWizard/WizardPrimitives";
 import { formatExamDate, MinutesInput, TimeRange } from "../../examTimetable/constraints/fields";
 import { isRange } from "../../utils/examTimetable/buildRequest";
@@ -59,27 +59,62 @@ function CheckBubble({ show }) {
 function SpecialtySummary({ course }) {
   const [open, setOpen] = useState(false);
   const { all, excluded } = linkedSpecialties(course);
+  const noun = examNoun(course?.exam_type);
   return (
     <section className="d-flex flex-column gap-1 font-size-sm" aria-label="Linked specialties">
       <div className="d-flex flex-row align-items-center gap-2">
         <Users size={14} strokeWidth={1.75} style={{ color: "var(--cw-ink-3)" }} aria-hidden="true" />
         <span>
-          {all.length} linked specialt{all.length === 1 ? "y" : "ies"}
+          {all.length} specialt{all.length === 1 ? "y takes" : "ies take"} this course
         </span>
         <Button variant="link" size="sm" iconRight={ArrowRight} onClick={() => setOpen(true)} aria-haspopup="dialog">
           View details
         </Button>
       </div>
       {excluded.length > 0 && (
-        <span className="d-flex flex-row align-items-center gap-2 font-size-xs fw-medium" style={{ color: "var(--cw-warn-ink)" }}>
-          <TriangleAlert size={14} strokeWidth={1.75} aria-hidden="true" />
-          {excluded.length} specialt{excluded.length === 1 ? "y" : "ies"} excluded from availability
+        <span className="d-flex flex-row align-items-start gap-2 font-size-xs" style={{ color: "var(--cw-warn-ink)", lineHeight: 1.5 }}>
+          <TriangleAlert size={14} strokeWidth={1.75} aria-hidden="true" className="flex-shrink-0" style={{ marginTop: 2 }} />
+          <span>
+            {excluded.length === 1 ? (
+              <>
+                <span className="fw-medium">{excluded[0].name} isn&apos;t included.</span> {exclusionReason(excluded[0], noun)}
+              </>
+            ) : (
+              <>
+                <span className="fw-medium">{excluded.length} specialties aren&apos;t included</span> (
+                {excluded.map((item) => item.name).join(", ")}). View details to see why.
+              </>
+            )}{" "}
+            {excluded.length === 1 ? "Its" : "Their"} students aren&apos;t checked for free times.
+          </span>
         </span>
       )}
       <CustomModal show={open} handleClose={() => setOpen(false)} size={MODAL_SIZE.MD}>
         <LinkedSpecialtiesDialog course={course} handleClose={() => setOpen(false)} />
       </CustomModal>
     </section>
+  );
+}
+
+/** Why no date is offered: a specialty without exam dates, or each specialty's period when they don't overlap. */
+function NoSharedDates({ specialties = [] }) {
+  const name = (item) => String(item.label ?? "").split(" · ")[0];
+  const undated = specialties.filter((item) => !item.exam_period?.start_date || !item.exam_period?.end_date);
+  if (undated.length) {
+    return <span>Set the exam dates of {undated.map(name).join(", ")} first.</span>;
+  }
+  return (
+    <div className="d-flex flex-column gap-1">
+      <span>These exam periods don&apos;t share a day, so the students can&apos;t sit the exam together. Move them so they overlap:</span>
+      <ul className="m-0 ps-3">
+        {specialties.map((item) => (
+          <li key={item.exam_id}>
+            <span className="fw-medium">{name(item)}</span>: {formatExamDate(item.exam_period.start_date, "d MMM")} –{" "}
+            {formatExamDate(item.exam_period.end_date, "d MMM yyyy")}
+          </li>
+        ))}
+      </ul>
+    </div>
   );
 }
 
@@ -135,7 +170,7 @@ function ChooseDurationStep({ nextStep, drawerData }) {
           {dates.length === 0 ? (
             <div className="jcs-alert jcs-alert--warn" role="status">
               <Icon icon="lucide:calendar-x-2" width={18} height={18} className="jcs-alert__icon" />
-              <span>The exam periods of the linked specialties have no date in common. Align their exam dates first.</span>
+              <NoSharedDates specialties={course?.specialties} />
             </div>
           ) : (
             <>
