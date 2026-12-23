@@ -37,3 +37,16 @@ export const removeExamJointCourseTime = async (examJointCourseId) => {
   const response = await axiosInstance.delete(`${BASE}/${examJointCourseId}/slot`);
   return response.data;
 };
+
+// When the linked exam periods share no day: each period, and the dates that would make them overlap
+// ({ periods, shared, fix: { changes, shared, token } | null, blocked }).
+export const getExamJointCourseDateFix = async (examJointCourseId) => {
+  const response = await axiosInstance.get(`${BASE}/${examJointCourseId}/date-fix`);
+  return response.data;
+};
+
+// Moves the exam periods as the fix with this token says. A 409 means the dates changed since.
+export const applyExamJointCourseDateFix = async (examJointCourseId, token) => {
+  const response = await axiosInstance.post(`${BASE}/${examJointCourseId}/date-fix`, { token });
+  return response.data;
+};

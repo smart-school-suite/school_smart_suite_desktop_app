@@ -9,6 +9,8 @@ import {
   getExamJointCourseTerms,
   removeExamJointCourseTime,
   syncExamJointCourses,
+  getExamJointCourseDateFix,
+  applyExamJointCourseDateFix,
 } from "../../services/examJointCourseTimetable";
 import { tr } from "../../i18n/T";
 
@@ -75,6 +77,27 @@ export function makeJointCourseHooks(api, { termsKey, termKey, schedulingDataKey
       });
     },
 
+    // When the exam periods share no day: how to make them overlap. Only for APIs that offer it.
+    useDateFix: (examJointCourseId, enabled = true) =>
+      useQuery({
+        queryKey: [termKey, "date-fix", examJointCourseId],
+        queryFn: () => api.getDateFix(examJointCourseId),
+        enabled: Boolean(api.getDateFix && examJointCourseId && enabled),
+        staleTime: 0,
+      }),
+
+    // Errors are shown in the dialog, so no error toast here.
+    useApplyDateFix: () => {
+      const refresh = useRefresh();
+      return useMutation({
+        mutationFn: ({ examJointCourseId, token }) => api.applyDateFix(examJointCourseId, token),
+        onSuccess: (response) => {
+          refresh();
+          toast.custom(<ToastSuccess title={tr("Exam Dates Moved")} description={response?.data?.message ?? "The exam periods now overlap."} />);
+        },
+      });
+    },
+
     // Links every given exam (or resit exam) to its joint courses.
     useSync: () => {
       const refresh = useRefresh();
@@ -100,6 +123,8 @@ export const examJointCourseHooks = makeJointCourseHooks(
     confirm: confirmExamJointCourseTime,
     remove: removeExamJointCourseTime,
     sync: syncExamJointCourses,
+    getDateFix: getExamJointCourseDateFix,
+    applyDateFix: applyExamJointCourseDateFix,
   },
   { termsKey: EXAM_JOINT_TERMS_KEY, termKey: EXAM_JOINT_TERM_KEY, schedulingDataKey: "exam-scheduling-data" },
 );

@@ -1,12 +1,12 @@
 import { Icon } from "@iconify/react";
-import { AnimatePresence, motion } from "framer-motion";
-import { ArrowRight, Check, Dot, TriangleAlert, Users } from "lucide-react";
-import { useState } from "react";
+import { motion } from "framer-motion";
+import { Circle, CircleCheck, Dot, Wand2 } from "lucide-react";
+import { useRef, useState } from "react";
 import CustomModal from "../../components/Modals/Modal";
 import { MODAL_SIZE } from "@/constants/ui";
-import LinkedSpecialtiesDialog, { examNoun, exclusionReason, linkedSpecialties } from "./LinkedSpecialtiesDialog";
-import { WizardFooter, WizardStep } from "../../components/SemesterTimetable/ConstraintWizard/WizardPrimitives";
-import { formatExamDate, MinutesInput, TimeRange } from "../../examTimetable/constraints/fields";
+import ExamDateFixDialog, { formatPeriod } from "./ExamDateFixDialog";
+import { EmptyState, WizardFooter, WizardStep } from "../../components/SemesterTimetable/ConstraintWizard/WizardPrimitives";
+import { formatExamDate, TimeRange } from "../../examTimetable/constraints/fields";
 import { isRange } from "../../utils/examTimetable/buildRequest";
 import { describeError } from "../../utils/jointCourseTimetable/recommendSlot";
 import { formatDuration } from "../../utils/semesterTimetable/timeUtils";
@@ -33,93 +33,91 @@ function Heading({ number, title, text }) {
   );
 }
 
-function CheckBubble({ show }) {
+/**
+ * Shown instead of the form when the exam periods share no day: what is wrong, and a button to the dialog
+ * that explains how to fix it (and fixes it, when the dates can move within the exam rules).
+ */
+function NoSharedDates({ course, onFixed }) {
+  const [open, setOpen] = useState(false);
+  const specialties = course?.specialties ?? [];
+  const name = (item) => String(item.label ?? "").split(" · ")[0];
+  const undated = specialties.filter((item) => !item.exam_period?.start_date || !item.exam_period?.end_date);
+  const periods = specialties.map((item) => `${name(item)} (${formatPeriod(item.exam_period?.start_date, item.exam_period?.end_date)})`);
+
   return (
-    <AnimatePresence>
-      {show && (
-        <motion.div
-          initial={{ scale: 0, opacity: 0 }}
-          animate={{ scale: 1, opacity: 1 }}
-          exit={{ scale: 0, opacity: 0 }}
-          transition={{ duration: 0.2, ease: "easeOut" }}
-          className="bg-primary-500 text-white rounded-circle p-1 d-flex align-items-center justify-content-center"
-          style={{ width: "18px", height: "18px" }}
-        >
-          <Check size={11} />
-        </motion.div>
-      )}
-    </AnimatePresence>
+    <>
+      <EmptyState
+        icon="lucide:calendar-x-2"
+        title={undated.length ? "Exam dates missing" : "The exam periods don't overlap"}
+        text={
+          undated.length
+            ? `Set the exam dates of ${undated.map(name).join(", ")} first, so a shared day can be found.`
+            : `${periods.length === 2 ? periods.join(" and ") : periods.join(", ")} have no day in common, so their students can't sit this exam together.`
+        }
+        action={
+          <Button variant="primary" icon={Wand2} onClick={() => setOpen(true)} aria-haspopup="dialog">
+            See how to fix
+          </Button>
+        }
+      />
+      <CustomModal show={open} handleClose={() => setOpen(false)} size={MODAL_SIZE.MD}>
+        <ExamDateFixDialog course={course} handleClose={() => setOpen(false)} onFixed={onFixed} />
+      </CustomModal>
+    </>
   );
 }
 
 /**
- * How many specialties sit the exam, with their details one click away,
- * and a warning when some of their students are left out of the search.
+ * The exam lengths as one radio group: the length first, its minutes under it. Arrow keys move the choice,
+ * and only the chosen card is in the tab order.
  */
-function SpecialtySummary({ course }) {
-  const [open, setOpen] = useState(false);
-  const { all, excluded } = linkedSpecialties(course);
-  const noun = examNoun(course?.exam_type);
-  return (
-    <section className="d-flex flex-column gap-1 font-size-sm" aria-label="Linked specialties">
-      <div className="d-flex flex-row align-items-center gap-2">
-        <Users size={14} strokeWidth={1.75} style={{ color: "var(--cw-ink-3)" }} aria-hidden="true" />
-        <span>
-          {all.length} specialt{all.length === 1 ? "y takes" : "ies take"} this course
-        </span>
-        <Button variant="link" size="sm" iconRight={ArrowRight} onClick={() => setOpen(true)} aria-haspopup="dialog">
-          View details
-        </Button>
-      </div>
-      {excluded.length > 0 && (
-        <span className="d-flex flex-row align-items-start gap-2 font-size-xs" style={{ color: "var(--cw-warn-ink)", lineHeight: 1.5 }}>
-          <TriangleAlert size={14} strokeWidth={1.75} aria-hidden="true" className="flex-shrink-0" style={{ marginTop: 2 }} />
-          <span>
-            {excluded.length === 1 ? (
-              <>
-                <span className="fw-medium">{excluded[0].name} isn&apos;t included.</span> {exclusionReason(excluded[0], noun)}
-              </>
-            ) : (
-              <>
-                <span className="fw-medium">{excluded.length} specialties aren&apos;t included</span> (
-                {excluded.map((item) => item.name).join(", ")}). View details to see why.
-              </>
-            )}{" "}
-            {excluded.length === 1 ? "Its" : "Their"} students aren&apos;t checked for free times.
-          </span>
-        </span>
-      )}
-      <CustomModal show={open} handleClose={() => setOpen(false)} size={MODAL_SIZE.MD}>
-        <LinkedSpecialtiesDialog course={course} handleClose={() => setOpen(false)} />
-      </CustomModal>
-    </section>
-  );
-}
+function LengthPicker({ lengths, value, onChange }) {
+  const refs = useRef([]);
+  const current = Math.max(0, lengths.indexOf(value));
+  const move = (event, index) => {
+    const step = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }[event.key];
+    const target = event.key === "Home" ? 0 : event.key === "End" ? lengths.length - 1 : step ? (index + step + lengths.length) % lengths.length : null;
+    if (target === null) return;
+    event.preventDefault();
+    onChange(lengths[target]);
+    refs.current[target]?.focus();
+  };
 
-/** Why no date is offered: a specialty without exam dates, or each specialty's period when they don't overlap. */
-function NoSharedDates({ specialties = [] }) {
-  const name = (item) => String(item.label ?? "").split(" · ")[0];
-  const undated = specialties.filter((item) => !item.exam_period?.start_date || !item.exam_period?.end_date);
-  if (undated.length) {
-    return <span>Set the exam dates of {undated.map(name).join(", ")} first.</span>;
-  }
   return (
-    <div className="d-flex flex-column gap-1">
-      <span>These exam periods don&apos;t share a day, so the students can&apos;t sit the exam together. Move them so they overlap:</span>
-      <ul className="m-0 ps-3">
-        {specialties.map((item) => (
-          <li key={item.exam_id}>
-            <span className="fw-medium">{name(item)}</span>: {formatExamDate(item.exam_period.start_date, "d MMM")} –{" "}
-            {formatExamDate(item.exam_period.end_date, "d MMM yyyy")}
-          </li>
-        ))}
-      </ul>
+    <div role="radiogroup" aria-label="Exam length" className="d-grid gap-2" style={{ gridTemplateColumns: "repeat(auto-fill, minmax(7rem, 1fr))" }}>
+      {lengths.map((length, index) => {
+        const isSelected = value === length;
+        return (
+          <button
+            key={length}
+            ref={(node) => (refs.current[index] = node)}
+            type="button"
+            role="radio"
+            aria-checked={isSelected}
+            tabIndex={index === current ? 0 : -1}
+            onClick={() => onChange(length)}
+            onKeyDown={(event) => move(event, index)}
+            className={`card rounded-4 text-start d-flex flex-column pointer-cursor transition-all duration-200 ${selectedCard(isSelected)}`}
+            style={{ padding: "0.625rem 0.75rem", gap: 2 }}
+          >
+            <span className="d-flex flex-row align-items-center justify-content-between gap-2 w-100">
+              <span className="fw-semibold font-size-md lh-sm tabular-nums text-nowrap">{formatDuration(length)}</span>
+              {isSelected ? (
+                <CircleCheck size={16} className="flex-shrink-0 text-primary-500" aria-hidden="true" />
+              ) : (
+                <Circle size={16} className="flex-shrink-0 text-iron-300" aria-hidden="true" />
+              )}
+            </span>
+            <span className="font-size-xs text-iron-500 tabular-nums">{length} min</span>
+          </button>
+        );
+      })}
     </div>
   );
 }
 
 function ChooseDurationStep({ nextStep, drawerData }) {
-  const { course, dates, form, updateForm, proposal, generate, runGenerate } = drawerData;
+  const { course, dates, form, updateForm, proposal, generate, runGenerate, onDatesFixed } = drawerData;
   const minutes = Number(form.duration);
   const hoursValid = isRange(form.start_time, form.end_time);
   const valid = form.dates.length > 0 && minutes >= 15 && hoursValid;
@@ -152,6 +150,9 @@ function ChooseDurationStep({ nextStep, drawerData }) {
         />
       }
     >
+      {dates.length === 0 ? (
+        <NoSharedDates course={course} onFixed={onDatesFixed} />
+      ) : (
       <div className="d-flex flex-column gap-4">
         {generate.error && (
           <div className="jcs-alert jcs-alert--danger" role="alert">
@@ -163,16 +164,9 @@ function ChooseDurationStep({ nextStep, drawerData }) {
           </div>
         )}
 
-        <SpecialtySummary course={course} />
-
         <div className="d-flex flex-column gap-2">
           <Heading number="01" title="Exam Dates" text="The dates inside every linked specialty's exam period." />
-          {dates.length === 0 ? (
-            <div className="jcs-alert jcs-alert--warn" role="status">
-              <Icon icon="lucide:calendar-x-2" width={18} height={18} className="jcs-alert__icon" />
-              <NoSharedDates specialties={course?.specialties} />
-            </div>
-          ) : (
+          {(
             <>
               <div className="jcs-days" role="group" aria-label="Exam dates">
                 {dates.map((date, index) => {
@@ -218,37 +212,7 @@ function ChooseDurationStep({ nextStep, drawerData }) {
 
         <div className="d-flex flex-column gap-2">
           <Heading number="02" title="Exam Length" text="How long should the exam last?" />
-          <div className="d-grid gap-2" style={{ gridTemplateColumns: "repeat(auto-fit, minmax(120px, 1fr))" }}>
-            {lengths.map((length) => {
-              const isSelected = minutes === length;
-              return (
-                <motion.div
-                  key={length}
-                  role="radio"
-                  aria-checked={isSelected}
-                  tabIndex={0}
-                  whileHover={{ scale: 1.02 }}
-                  whileTap={{ scale: 0.98 }}
-                  layout
-                  className={`card p-2 rounded-3 d-flex flex-column gap-3 cursor-pointer ${selectedCard(isSelected)}`}
-                  onClick={() => updateForm({ duration: length })}
-                  onKeyDown={(event) => (event.key === "Enter" || event.key === " ") && updateForm({ duration: length })}
-                >
-                  <div className="d-flex align-items-center justify-content-between">
-                    <span className="font-size-xs text-iron-500">{length} min</span>
-                    <CheckBubble show={isSelected} />
-                  </div>
-                  <span className="font-size-md fw-medium">{formatDuration(length)}</span>
-                </motion.div>
-              );
-            })}
-          </div>
-          <div className="d-flex flex-column gap-1" style={{ width: "12rem" }}>
-            <span className="font-size-xs fw-medium">Another length (minutes)</span>
-            <div>
-              <MinutesInput value={DURATIONS.includes(minutes) ? null : minutes || null} onChange={(value) => updateForm({ duration: value ?? 120 })} />
-            </div>
-          </div>
+          <LengthPicker lengths={lengths} value={minutes} onChange={(length) => updateForm({ duration: length })} />
         </div>
 
         <div className="d-flex flex-column gap-2">
@@ -261,6 +225,7 @@ function ChooseDurationStep({ nextStep, drawerData }) {
           />
         </div>
       </div>
+      )}
     </WizardStep>
   );
 }
