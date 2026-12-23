@@ -15,6 +15,7 @@ const ExamInvigilator = React.lazy(
 
 const ExamResults = React.lazy(() => import("../../pages/Exam/ExamResults"));
 const ExamArrangement = React.lazy(() => import("../../pages/Exam/ExamArrangement"));
+const ExamCandidateOrder = React.lazy(() => import("../../pages/Exam/ExamCandidateOrder"));
 const ExamRoutes = [
   <Route
     key={"examInvigilator"}
@@ -51,6 +52,16 @@ const ExamRoutes = [
       element={
         <Suspense>
           <ExamArrangement />
+        </Suspense>
+      }
+    />
+    ,
+    <Route
+      key="examCandidateOrder"
+      path="/exam-timetable/candidate-order"
+      element={
+        <Suspense>
+          <ExamCandidateOrder />
         </Suspense>
       }
     />
