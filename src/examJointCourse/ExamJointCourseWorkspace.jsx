@@ -1,4 +1,4 @@
-import { CalendarX2, CircleCheck, ShieldAlert, ShieldCheck, Users } from "lucide-react";
+import { CircleCheck, ShieldAlert, ShieldCheck, Users } from "lucide-react";
 import { useState } from "react";
 import { useDispatch } from "react-redux";
 import DrawerTrigger from "../components/drawer/DrawerTrigger";
@@ -47,11 +47,12 @@ function FindTimeButton({ course, label, variant = "pressable", size }) {
   );
 }
 
-function Placeholder({ text, children }) {
+function Placeholder({ title, text, children }) {
   return (
     <div className="d-flex flex-grow-1 align-items-center justify-content-center">
       <div className="d-flex flex-column align-items-center gap-2 text-center">
         <img src="/sss-maskot/timetable.png" alt="sss-timetable-maskot" style={{ height: "150px", width: "150px", objectFit: "contain" }} />
+        {title && <span className="fw-semibold font-size-md">{title}</span>}
         <p className="mb-0 text-iron-500" style={{ maxWidth: "26rem" }}>{text}</p>
         {children}
       </div>
@@ -151,16 +152,11 @@ function CourseDetails({ course }) {
           </div>
         </div>
       ) : (
-        <div className="card rounded-4 border-1 border-solid border-iron-200 bg-white d-flex flex-row flex-wrap align-items-center justify-content-between gap-3" style={{ padding: "1rem 1.125rem", maxWidth: CARD_MAX_WIDTH }}>
-          <div className="d-flex flex-row align-items-start gap-2" style={{ maxWidth: "34rem" }}>
-            <CalendarX2 size={18} strokeWidth={1.75} aria-hidden="true" className="flex-shrink-0 text-iron-500" style={{ marginTop: 1 }} />
-            <div className="d-flex flex-column" style={{ gap: 2 }}>
-              <span className="fw-semibold">No time yet</span>
-              <span className="font-size-xs text-iron-500">{copy.noTime}</span>
-            </div>
+        <Placeholder title="No time yet" text={copy.noTime}>
+          <div className="pt-1">
+            <FindTimeButton course={course} label="Find a time" />
           </div>
-          <FindTimeButton course={course} label="Find a time" />
-        </div>
+        </Placeholder>
       )}
 
       <CustomModal show={showSpecialties} handleClose={() => setShowSpecialties(false)} size={MODAL_SIZE.MD}>
