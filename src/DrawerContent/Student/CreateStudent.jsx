@@ -1,4 +1,3 @@
-import { motion } from "framer-motion";
 import { Check, ChevronDown, CircleCheck, Dot, GraduationCap, Layers, Mars, Plus, SearchX, UserRound, Users, Venus } from "lucide-react";
 import { useMemo, useRef, useState } from "react";
 import { useNavigate } from "react-router-dom";
@@ -53,11 +52,10 @@ const matches = (specialty, query) =>
 
 function SpecialtyCard({ specialty, selected, onSelect }) {
   return (
-    <motion.div
+    <div
       role="button"
       tabIndex={0}
       aria-pressed={selected}
-      whileTap={selected ? undefined : { scale: 0.99 }}
       onClick={() => onSelect(specialty.id)}
       onKeyDown={(event) => {
         if (event.key === "Enter" || event.key === " ") {
@@ -65,10 +63,15 @@ function SpecialtyCard({ specialty, selected, onSelect }) {
           onSelect(specialty.id);
         }
       }}
-      className={`card p-2 d-flex flex-row align-items-center justify-content-between gap-2 ${
-        selected ? "shadow-fern-100-lg border-fern-300" : "border-none border shadow-sm pointer-cursor"
+      // Soft border on the card surface in both themes (no glow, which showed as a halo in dark mode); the
+      // chosen card gets the primary border the choice tiles use.
+      className={`rounded-4 p-2 d-flex flex-row align-items-center justify-content-between gap-2 ${
+        selected ? "" : "semester-choice border"
       }`}
-      style={{ borderRadius: "0.85rem" }}
+      style={{
+        backgroundColor: "var(--surface-card, #fff)",
+        ...(selected && { border: "1px solid var(--primary-color-500)" }),
+      }}
     >
       <div className="d-flex align-items-center gap-2 overflow-hidden">
         <div
@@ -93,11 +96,11 @@ function SpecialtyCard({ specialty, selected, onSelect }) {
         </div>
       </div>
       {selected ? (
-        <CircleCheck size={16} className="green-color flex-shrink-0" />
+        <CircleCheck size={16} className="text-primary-500 flex-shrink-0" />
       ) : (
         <span className="font-size-xs text-iron-400 text-nowrap">{studentsLabel(specialty.students_count ?? 0)}</span>
       )}
-    </motion.div>
+    </div>
   );
 }
 
@@ -204,10 +207,10 @@ function BatchTiles({ items, value, onChange, disabled }) {
 function AddedList({ students, open, onToggle }) {
   if (!students.length) return null;
   return (
-    <div className="d-flex flex-column gap-1 rounded-3 bg-iron-50 px-2 py-2 font-size-xs">
+    <div className="d-flex flex-column gap-1 rounded-3 border p-2 font-size-xs" style={{ backgroundColor: "var(--surface-card, #fff)" }}>
       <button
         type="button"
-        className="d-flex align-items-center justify-content-between gap-2 border-0 bg-transparent p-0 text-iron-600"
+        className="d-flex align-items-center justify-content-between gap-2 border-0 transparent-bg p-0 text-iron-600"
         onClick={onToggle}
         aria-expanded={open}
       >
