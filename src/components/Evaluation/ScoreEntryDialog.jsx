@@ -232,6 +232,8 @@ export default function ScoreEntryDialog({
   onClose,
   emptyTitle = "No courses to evaluate",
   emptyDescription = "There are no courses for this candidate yet.",
+  // Shown above the courses once loaded, e.g. the resits left out for being unpaid.
+  notice = null,
 }) {
   const list = Array.isArray(scores) ? scores : [];
   const ready = !isLoading && !error;
@@ -428,6 +430,7 @@ export default function ScoreEntryDialog({
         <VerticalDashedLine dashed={false} color={LINE} thickness={0.4} height="100%" />
 
         <div className="d-flex flex-column gap-2 h-100 p-2 overflow-hidden" style={{ width: "70%" }}>
+          {ready && notice}
           {renderBody()}
         </div>
       </div>
