@@ -6,10 +6,22 @@ import { useGetExams } from "../hooks/exam/useGetExams";
 import { useGetAllResitExams } from "../hooks/resitExam/useGetResitExams";
 import T, { tr } from "../i18n/T";
 
+// Status as a coloured dot and its word, readable in both themes.
 const STATUS_TONE = {
-  upcoming: "bg-primary-50 text-primary-700",
-  active: "bg-fern-50 text-fern-700",
-  finished: "bg-iron-100 text-iron-600",
+  upcoming: "text-primary-500",
+  active: "text-fern-600",
+  finished: "text-iron-500",
+};
+
+/** Arrow keys move between the options; from the search field, down goes to the first. */
+const moveFocus = (event) => {
+  const step = { ArrowDown: 1, ArrowUp: -1 }[event.key];
+  if (!step) return;
+  const options = [...event.currentTarget.querySelectorAll('[role="option"]')];
+  if (!options.length) return;
+  event.preventDefault();
+  const index = options.indexOf(document.activeElement);
+  options[index === -1 ? 0 : Math.min(options.length - 1, Math.max(0, index + step))].focus();
 };
 
 /**
@@ -19,6 +31,7 @@ const STATUS_TONE = {
 export function TimetableOwnerDropdown({ value, onChange, items, isLoading, error, labels }) {
   const [open, setOpen] = useState(false);
   const [query, setQuery] = useState("");
+  const [hovered, setHovered] = useState(false);
   const { x, y, strategy, refs, context } = useFloating({
     open,
     onOpenChange: setOpen,
@@ -49,13 +62,24 @@ export function TimetableOwnerDropdown({ value, onChange, items, isLoading, erro
         type="button"
         aria-haspopup="listbox"
         aria-expanded={open}
-        className="outline-none w-100 px-2 py-1 bg-white font-size-sm d-flex flex-row align-items-center gap-2 rounded-3 text-start"
+        className="outline-none w-100 px-2 py-1 bg-white font-size-sm d-flex flex-row align-items-center gap-2 rounded-3 text-start transition-all duration-200"
         style={{
-          border: `1px solid ${open ? "var(--primary-color-400)" : "var(--iron-200)"}`,
+          // --line is the dark theme's soft border (iron-200 in light); hover mixes in a little muted text.
+          border: `1px solid ${
+            open
+              ? "var(--primary-color-400)"
+              : hovered
+                ? "color-mix(in srgb, var(--line, var(--iron-200)) 65%, var(--text-muted, var(--iron-400)))"
+                : "var(--line, var(--iron-200))"
+          }`,
           boxShadow: open ? "0 0 0 3px var(--primary-color-100)" : "0 1px 2px rgba(16, 24, 40, 0.04)",
         }}
         whileTap={{ scale: 0.995 }}
-        {...getReferenceProps({ onClick: () => setOpen((current) => !current) })}
+        {...getReferenceProps({
+          onMouseEnter: () => setHovered(true),
+          onMouseLeave: () => setHovered(false),
+          onClick: () => setOpen((current) => !current),
+        })}
       >
         <span
           className={`d-inline-flex align-items-center justify-content-center rounded-2 flex-shrink-0 ${open || value ? "bg-primary-50 color-primary" : "bg-iron-100 text-iron-500"}`}
@@ -90,14 +114,14 @@ export function TimetableOwnerDropdown({ value, onChange, items, isLoading, erro
               ref={refs.setFloating}
               style={{ position: strategy, top: y ?? 0, left: x ?? 0, zIndex: 9999, width: refs.reference.current?.offsetWidth ?? "auto" }}
               className="bg-white p-2 rounded-4 border shadow-sm d-flex flex-column gap-2"
-              {...getFloatingProps()}
+              {...getFloatingProps({ onKeyDown: moveFocus })}
               initial={{ opacity: 0, y: -6, scale: 0.98 }}
               animate={{ opacity: 1, y: 0, scale: 1 }}
               exit={{ opacity: 0, y: -6, scale: 0.98 }}
               transition={{ duration: 0.16, ease: "easeOut" }}
             >
               <input type="search" className="rounded-3 form-control font-size-sm" placeholder={labels.search} value={query} onChange={(event) => setQuery(event.target.value)} autoFocus />
-              <div className="d-flex flex-column gap-1" style={{ maxHeight: "280px", overflowY: "auto" }}>
+              <div className="d-flex flex-column scroll-bar-sm" style={{ maxHeight: "280px", overflowY: "auto", gap: 2 }}>
                 {isLoading ? (
                   <span className="font-size-sm"><T>Loading...</T></span>
                 ) : error ? (
@@ -105,7 +129,7 @@ export function TimetableOwnerDropdown({ value, onChange, items, isLoading, erro
                 ) : filtered.length === 0 ? (
                   <span className="font-size-sm">{labels.empty}</span>
                 ) : (
-                  filtered.map((exam, index) => {
+                  filtered.map((exam) => {
                     const isSelected = value?.id === exam.id;
                     return (
                       <Fragment key={exam.id}>
@@ -113,7 +137,7 @@ export function TimetableOwnerDropdown({ value, onChange, items, isLoading, erro
                           type="button"
                           role="option"
                           aria-selected={isSelected}
-                          className={`border-none font-size-sm w-100 rounded-3 px-2 py-1 ${isSelected ? "bg-primary-50" : "transparent-bg hover-bg-iron-50"}`}
+                          className={`border-none font-size-sm w-100 rounded-3 px-2 py-2 ${isSelected ? "bg-primary-50" : "transparent-bg hover-bg-iron-100"}`}
                           onClick={() => {
                             onChange(exam.raw);
                             setQuery("");
@@ -121,17 +145,21 @@ export function TimetableOwnerDropdown({ value, onChange, items, isLoading, erro
                           }}
                         >
                           <div className="d-flex flex-row align-items-center justify-content-between w-100 gap-2">
-                            <div className="d-flex flex-column gap-1 align-items-start text-start" style={{ minWidth: 0 }}>
-                              <span className="fw-semibold text-capitalize text-truncate">{title(exam)}</span>
-                              <span className="text-iron-500 text-truncate">{meta(exam)}</span>
+                            <div className="d-flex flex-column align-items-start text-start" style={{ minWidth: 0, gap: 2 }}>
+                              <span className="fw-medium text-capitalize text-truncate w-100">{title(exam)}</span>
+                              <span className="font-size-xs text-iron-500 text-truncate w-100">{meta(exam)}</span>
                             </div>
                             <div className="d-flex flex-row align-items-center gap-2 flex-shrink-0">
-                              {exam.status && <span className={`rounded-pill px-2 font-size-xs text-capitalize ${STATUS_TONE[exam.status] ?? STATUS_TONE.finished}`}>{exam.status}</span>}
+                              {exam.status && (
+                                <span className={`d-inline-flex align-items-center gap-1 font-size-xs text-capitalize ${STATUS_TONE[exam.status] ?? STATUS_TONE.finished}`}>
+                                  <span aria-hidden="true" className="rounded-circle" style={{ width: 6, height: 6, background: "currentColor" }} />
+                                  {exam.status}
+                                </span>
+                              )}
                               {isSelected && <Check size={16} className="color-primary" />}
                             </div>
                           </div>
                         </button>
-                        {index < filtered.length - 1 && <hr className="my-0 opacity-50" />}
                       </Fragment>
                     );
                   })
