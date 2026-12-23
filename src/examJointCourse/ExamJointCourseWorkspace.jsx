@@ -23,27 +23,8 @@ function ExamJointCourseWorkspace() {
 
   return (
     <div style={{ width: "75%", height: "100%" }} className="d-flex flex-column align-items-center px-2 gap-2">
-      {/* The selected course on the left, the academic year and exam it belongs to on the right. */}
-      <div className="d-flex flex-row flex-wrap align-items-center justify-content-between column-gap-3 row-gap-2 w-100 pt-1">
-        {course ? (
-          <div className="d-flex flex-column" style={{ minWidth: 0 }}>
-            <span className="fw-semibold font-size-md text-truncate">{course.course?.title}</span>
-            <span className="text-iron-500 font-size-xs">
-              {/* With a time, the exam type is shown with it in the card below. */}
-              {[course.course?.code, course.slot ? null : course.exam_type?.name].filter(Boolean).join(" · ")}
-            </span>
-          </div>
-        ) : (
-          <span />
-        )}
-        <TermDropdown
-          value={term}
-          onChange={(value) => dispatch(kind.actions.setTerm(value))}
-          termsQuery={termsQuery}
-          text={kind.copy.term}
-          meta={kind.copy.termMeta}
-          width="min(24rem, 100%)"
-        />
+      <div className="d-flex flex-row justify-content-center w-100">
+        <TermDropdown value={term} onChange={(value) => dispatch(kind.actions.setTerm(value))} termsQuery={termsQuery} text={kind.copy.term} meta={kind.copy.termMeta} />
       </div>
       {!course ? (
         <Placeholder
@@ -78,13 +59,13 @@ function Placeholder({ text, children }) {
   );
 }
 
-/** The time card and the rows under it keep a readable width instead of spanning the page. */
+/** The time card keeps a readable width instead of spanning the page. */
 const CARD_MAX_WIDTH = "40rem";
 
 /** One line of the summary: an icon, a label with its count, and the action that shows the details. */
 function SummaryRow({ icon: RowIcon, tone, label, children, action }) {
   return (
-    <div className="d-flex flex-row flex-wrap align-items-center justify-content-between column-gap-3 row-gap-1 py-2">
+    <div className="d-flex flex-row flex-wrap align-items-center justify-content-between column-gap-3 row-gap-1 py-1">
       <div className="d-flex flex-row align-items-center gap-2" style={{ minWidth: 0 }}>
         <RowIcon size={16} strokeWidth={1.75} aria-hidden="true" className={`flex-shrink-0 ${tone ?? "text-iron-500"}`} />
         <span className={`fw-medium ${tone ?? "text-iron-900"}`}>{label}</span>
@@ -110,6 +91,58 @@ function CourseDetails({ course }) {
 
   return (
     <section className="w-100 d-flex flex-column gap-3 pt-2 flex-grow-1 font-size-sm" style={{ minHeight: 0, overflowY: "auto" }}>
+      {/* The course on the left; who sits it and what needs attention on the far right. */}
+      <div className="d-flex flex-row flex-wrap align-items-start justify-content-between column-gap-4 row-gap-2">
+        <div className="d-flex flex-column" style={{ minWidth: 0 }}>
+          <span className="fw-semibold font-size-md">{course.course?.title}</span>
+          <span className="text-iron-500 font-size-xs">
+            {/* With a time, the exam type is shown with it in the card below. */}
+            {[course.course?.code, slot ? null : course.exam_type?.name].filter(Boolean).join(" · ")}
+          </span>
+        </div>
+        <div className="d-flex flex-column" style={{ width: "min(24rem, 100%)" }}>
+          <SummaryRow
+            icon={Users}
+            label="Participating specialties"
+            action={
+              <Button variant="link" size="sm" iconRight={ArrowRight} onClick={() => setShowSpecialties(true)} aria-haspopup="dialog">
+                View all
+              </Button>
+            }
+          >
+            <span className="text-iron-500">· {included.length}</span>
+            {excluded.length > 0 && (
+              <span className="font-size-xs text-iron-500">
+                ({excluded.length} without a {noun})
+              </span>
+            )}
+          </SummaryRow>
+
+          <div className="border-top" />
+
+          {cautions.length > 0 ? (
+            <SummaryRow
+              icon={ShieldAlert}
+              tone="text-old-lace-700"
+              label="Scheduling cautions"
+              action={
+                <DrawerTrigger drawerChildren={SchedulingCautionsDrawer} drawerData={{ course, copy }} title="Scheduling cautions" size={DRAWER_SIZE.MD}>
+                  <Button variant="link" size="sm" iconRight={ArrowRight}>
+                    View details
+                  </Button>
+                </DrawerTrigger>
+              }
+            >
+              <span className="text-old-lace-700">· {cautions.length}</span>
+            </SummaryRow>
+          ) : (
+            <SummaryRow icon={ShieldCheck} label="Scheduling cautions">
+              <span className="text-iron-500">· None</span>
+            </SummaryRow>
+          )}
+        </div>
+      </div>
+
       {slot ? (
         <div className="card rounded-4 border-1 border-solid border-iron-200 bg-white d-flex flex-row flex-wrap align-items-center justify-content-between gap-3" style={{ padding: "1rem 1.125rem", maxWidth: CARD_MAX_WIDTH }}>
           <div className="d-flex flex-column" style={{ gap: 2 }}>
@@ -144,48 +177,6 @@ function CourseDetails({ course }) {
           <FindTimeButton course={course} label="Find a time" />
         </div>
       )}
-
-      <div className="d-flex flex-column w-100" style={{ maxWidth: CARD_MAX_WIDTH }}>
-        <SummaryRow
-          icon={Users}
-          label="Participating specialties"
-          action={
-            <Button variant="link" size="sm" iconRight={ArrowRight} onClick={() => setShowSpecialties(true)} aria-haspopup="dialog">
-              View all
-            </Button>
-          }
-        >
-          <span className="text-iron-500">· {included.length}</span>
-          {excluded.length > 0 && (
-            <span className="font-size-xs text-iron-500">
-              ({excluded.length} without a {noun})
-            </span>
-          )}
-        </SummaryRow>
-
-        <div className="border-top" />
-
-        {cautions.length > 0 ? (
-          <SummaryRow
-            icon={ShieldAlert}
-            tone="text-old-lace-700"
-            label="Scheduling cautions"
-            action={
-              <DrawerTrigger drawerChildren={SchedulingCautionsDrawer} drawerData={{ course, copy }} title="Scheduling cautions" size={DRAWER_SIZE.MD}>
-                <Button variant="link" size="sm" iconRight={ArrowRight}>
-                  View details
-                </Button>
-              </DrawerTrigger>
-            }
-          >
-            <span className="text-old-lace-700">· {cautions.length}</span>
-          </SummaryRow>
-        ) : (
-          <SummaryRow icon={ShieldCheck} label="Scheduling cautions">
-            <span className="text-iron-500">· None</span>
-          </SummaryRow>
-        )}
-      </div>
 
       <CustomModal show={showSpecialties} handleClose={() => setShowSpecialties(false)} size={MODAL_SIZE.MD}>
         <LinkedSpecialtiesDialog course={course} title="Participating specialties" handleClose={() => setShowSpecialties(false)} />
