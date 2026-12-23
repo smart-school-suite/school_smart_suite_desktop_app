@@ -81,6 +81,7 @@ export const APP_STATUS = Object.freeze({
   UNAVAILABLE: "unavailable",
   CONFIGURED: "configured",
   NOT_CONFIGURED: "not_configured",
+  OUTDATED: "outdated",
   CREATED: "created",
   NOT_CREATED: "not_created",
   ADDED: "added",

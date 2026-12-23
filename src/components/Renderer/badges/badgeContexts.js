@@ -13,6 +13,7 @@ const booleanStatusMap = (whenTrue, whenFalse) => ({
 export const BADGE_CONTEXT = Object.freeze({
   ACADEMIC_PERIOD: "academicPeriod",
   ACTIVATION_CODE: "activationCode",
+  CANDIDATE_ORDER: "candidateOrder",
   CARRY_OVER: "carryOver",
   CONFIGURATION: "configuration",
   ELECTION: "election",
@@ -41,6 +42,13 @@ export const BADGE_CONTEXT_CONFIG = Object.freeze({
   [BADGE_CONTEXT.ACTIVATION_CODE]: {
     statuses: {
       [APP_STATUS.EXPIRED]: { variant: DANGER },
+    },
+  },
+  [BADGE_CONTEXT.CANDIDATE_ORDER]: {
+    statuses: {
+      [APP_STATUS.CONFIGURED]: { label: "Configured" },
+      [APP_STATUS.NOT_CONFIGURED]: { label: "Not configured", variant: NEUTRAL },
+      [APP_STATUS.OUTDATED]: { label: "Needs update", variant: WARNING },
     },
   },
   [BADGE_CONTEXT.CARRY_OVER]: {

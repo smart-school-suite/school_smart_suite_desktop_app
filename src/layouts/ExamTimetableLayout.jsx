@@ -12,6 +12,10 @@ const EXAM_TABS = [
     get title() { return tr("Joint Course Timetable"); },
     path: "/exam/joint-course-timetable",
   },
+  {
+    get title() { return tr("Candidate Order"); },
+    path: "/exam-timetable/candidate-order",
+  },
   // {
   //   title:"Exam Arrangements",
   //   path:"/exam-timetable/arrangement"
