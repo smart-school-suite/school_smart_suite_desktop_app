@@ -1,5 +1,6 @@
 import { useDispatch, useSelector } from "react-redux";
 import ScoreEntryDialog from "../../components/Evaluation/ScoreEntryDialog";
+import UnpaidResitsNotice from "../../components/Evaluation/UnpaidResitsNotice";
 import { useGetResitEvaluationHelperData } from "../../hooks/resitEvaluation/useGetEvaluationHelperData";
 import { useCreateResitScore } from "../../hooks/resitEvaluation/useCreateResitScores";
 import { useFormError } from "../../hooks/form/useFormError";
@@ -25,9 +26,14 @@ const withSemesterLabels = (data) =>
 function AddResitScores({ handleClose, rowData }) {
   const dispatch = useDispatch();
   const state = useSelector((store) => store.resitEvaluation);
+  const currency = useSelector((store) => store.auth.user?.schoolDetails?.school?.country?.currency ?? "");
   const candidateId = rowData?.id;
 
   const helperQuery = useGetResitEvaluationHelperData(candidateId);
+  // With "Only Evaluate Paid Resits" on, the API leaves unpaid resits out of
+  // the courses and lists them here.
+  const unpaidCourses = helperQuery.data?.data?.unpaid_courses ?? [];
+  const allUnpaid = unpaidCourses.length > 0;
   const { mutate: createResitScores, isPending } = useCreateResitScore(handleClose, candidateId);
   const form = useFormError("Failed To Add Resit Scores");
 
@@ -85,8 +91,13 @@ function AddResitScores({ handleClose, rowData }) {
       onSave={save}
       isSaving={isPending}
       onClose={handleClose}
-      emptyTitle="No resits to evaluate"
-      emptyDescription="This candidate has no outstanding resits for the exams this resit covers."
+      notice={<UnpaidResitsNotice courses={unpaidCourses} currency={currency} />}
+      emptyTitle={allUnpaid ? "No paid resits to evaluate" : "No resits to evaluate"}
+      emptyDescription={
+        allUnpaid
+          ? "This school only evaluates paid resits, and none of this candidate's resits are paid for this attempt."
+          : "This candidate has no outstanding resits for the exams this resit covers."
+      }
     />
   );
 }

@@ -36,8 +36,12 @@ function detailRows(resit, currency) {
     { label: "Carry Over", value: resit.is_carry_over ? tr("Yes") : tr("No") },
     { label: "Attempts", value: resit.attempts ?? 0 },
     { label: "Resit Fee", value: money(resit.resit_fee) },
+    // amount_paid and balance are for the current attempt: a failed resit is paid again.
     { label: "Amount Paid", value: money(resit.amount_paid) },
     { label: "Balance", value: money(resit.balance) },
+    ...(resit.total_paid != null && Number(resit.total_paid) !== Number(resit.amount_paid)
+      ? [{ label: "Paid Across All Attempts", value: money(resit.total_paid) }]
+      : []),
     { label: "Payment Status", value: <Badge status={resit.payment_status} /> },
     {
       label: "Payments",
