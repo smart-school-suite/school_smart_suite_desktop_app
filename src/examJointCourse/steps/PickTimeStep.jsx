@@ -1,7 +1,7 @@
 import { ArrowRight, Circle, CircleCheck, Coffee, DoorOpen, RefreshCw, ThumbsUp, TriangleAlert, UserRound, UserRoundCheck } from "lucide-react";
 import CustomModal from "../../components/Modals/Modal";
 import { MODAL_SIZE } from "@/constants/ui";
-import LinkedSpecialtiesDialog, { examNoun } from "./LinkedSpecialtiesDialog";
+import LinkedSpecialtiesDialog, { examNoun, exclusionReason } from "./LinkedSpecialtiesDialog";
 import { Children, useEffect, useLayoutEffect, useRef, useState } from "react";
 import { EmptyState, Section, TabPanel, TimeSpan, WizardFooter, WizardStep } from "../../components/SemesterTimetable/ConstraintWizard/WizardPrimitives";
 import { formatExamDate } from "../../examTimetable/constraints/fields";
@@ -333,7 +333,7 @@ function SchedulingSummary({ course, proposal, form, pick, msLeft }) {
               icon={TriangleAlert}
               tone="warn"
               title={`${missing.length} specialt${missing.length === 1 ? "y" : "ies"} excluded`}
-              description={`${missingNames} · ${noun} pending.`}
+              description={missing.length === 1 ? `${missingNames}: ${exclusionReason(missing[0], noun)}` : `${missingNames}. See why in Details.`}
               aside={
                 <Button variant="link" size="sm" iconRight={ArrowRight} onClick={() => setOpen(true)} aria-haspopup="dialog">
                   Details

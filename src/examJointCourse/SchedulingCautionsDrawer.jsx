@@ -1,6 +1,6 @@
 import { Info, OctagonX, ShieldCheck, TriangleAlert } from "lucide-react";
 import Button from "../components/Buttons/Button";
-import { examNoun } from "./steps/LinkedSpecialtiesDialog";
+import { examNoun, exclusionAction, exclusionTitle } from "./steps/LinkedSpecialtiesDialog";
 
 /** How serious a caution is, most serious first. Only the levels a joint exam actually has are shown. */
 export const SEVERITY = Object.freeze({
@@ -23,11 +23,11 @@ export function schedulingCautions(course, copy) {
   const missing = (course?.specialties_without_exam ?? []).map((item) => ({
     key: `missing-${item.specialty_id}`,
     severity: "warning",
-    title: `Missing ${noun}`,
+    title: exclusionTitle(item, noun),
     affects: item.label,
-    explanation: `Takes ${title} but has no ${examName} yet.`,
+    explanation: item.message ? `Takes ${title}. ${item.message}` : `Takes ${title} but has no ${examName} yet.`,
     impact: `Its students are left out of the free-time search and don't sit this ${copy.noun}.`,
-    action: `Create its ${examName}, then find times again.`,
+    action: exclusionAction(item, examName),
   }));
 
   const stale = (course?.affected_timetables ?? [])
