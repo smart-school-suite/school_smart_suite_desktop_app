@@ -59,6 +59,9 @@ function Placeholder({ text, children }) {
   );
 }
 
+/** The time card and the rows under it keep a readable width instead of spanning the page. */
+const CARD_MAX_WIDTH = "40rem";
+
 /** One line of the summary: an icon, a label with its count, and the action that shows the details. */
 function SummaryRow({ icon: RowIcon, tone, label, children, action }) {
   return (
@@ -97,7 +100,7 @@ function CourseDetails({ course }) {
       </div>
 
       {slot ? (
-        <div className="card rounded-4 bg-primary-50 d-flex flex-row flex-wrap align-items-center justify-content-between gap-3" style={{ padding: "1rem 1.125rem", border: "1px solid var(--primary-color-200)" }}>
+        <div className="card rounded-4 border-1 border-solid border-iron-200 bg-white d-flex flex-row flex-wrap align-items-center justify-content-between gap-3" style={{ padding: "1rem 1.125rem", maxWidth: CARD_MAX_WIDTH }}>
           <div className="d-flex flex-column" style={{ gap: 2 }}>
             <span className="d-inline-flex align-items-center gap-1 font-size-xs fw-medium text-fern-600">
               <CircleCheck size={13} aria-hidden="true" /> {course.status_label ?? "Time set"}
@@ -119,7 +122,7 @@ function CourseDetails({ course }) {
           </div>
         </div>
       ) : (
-        <div className="card rounded-4 border-1 border-solid border-iron-200 bg-white d-flex flex-row flex-wrap align-items-center justify-content-between gap-3" style={{ padding: "1rem 1.125rem" }}>
+        <div className="card rounded-4 border-1 border-solid border-iron-200 bg-white d-flex flex-row flex-wrap align-items-center justify-content-between gap-3" style={{ padding: "1rem 1.125rem", maxWidth: CARD_MAX_WIDTH }}>
           <div className="d-flex flex-row align-items-start gap-2" style={{ maxWidth: "34rem" }}>
             <CalendarX2 size={18} strokeWidth={1.75} aria-hidden="true" className="flex-shrink-0 text-iron-500" style={{ marginTop: 1 }} />
             <div className="d-flex flex-column" style={{ gap: 2 }}>
@@ -131,7 +134,7 @@ function CourseDetails({ course }) {
         </div>
       )}
 
-      <div className="d-flex flex-column">
+      <div className="d-flex flex-column w-100" style={{ maxWidth: CARD_MAX_WIDTH }}>
         <SummaryRow
           icon={Users}
           label="Participating specialties"
