@@ -1,10 +1,10 @@
-import { Icon } from "@iconify/react";
 import { AnimatePresence, motion } from "framer-motion";
+import { ArrowLeft, ArrowRight } from "lucide-react";
 import { useState } from "react";
 import HorizontalDashedLine from "../../../components/DashedLine/HorizonetalDashedLine";
 import FormErrorBanner from "../../../components/errors/FormErrorBanner";
 import RectangleSkeleton from "../../../components/SkeletonPageLoader/RectangularSkeleton";
-import { SingleSpinner } from "../../../components/Spinners/Spinners";
+import QueryErrorState from "../../../components/errors/QueryErrorState";
 import { useFormError } from "../../../hooks/form/useFormError";
 import { useGetJointCourseAssignment } from "../../../hooks/jointCourse/useGetJointCourseAssignment";
 import { useSaveJointCourseAssignment } from "../../../hooks/jointCourse/useSaveJointCourseAssignment";
@@ -14,7 +14,6 @@ import TeacherAvatar from "./TeacherAvatar";
 import TeacherPicker from "./TeacherPicker";
 import Button from "../../../components/Buttons/Button";
 import T, { tr } from "../../../i18n/T";
-import { translateServer } from "../../../i18n/serverText";
 const VIEW = { OVERVIEW: "overview", SELECT: "select" };
 
 const slide = (direction) => ({
@@ -26,7 +25,7 @@ const slide = (direction) => ({
 
 function ManageJointCourseAssignment({ handleClose, drawerData }) {
   const courseId = drawerData?.id;
-  const { data, isLoading, error, refetch, isFetching } =
+  const { data, isLoading, error, refetch } =
     useGetJointCourseAssignment(courseId);
   const save = useSaveJointCourseAssignment(courseId);
   const { formError, errorBannerRef, handleServerError, clearFormError } =
@@ -92,22 +91,7 @@ function ManageJointCourseAssignment({ handleClose, drawerData }) {
               <RectangleSkeleton width="100%" height="7rem" borderRadius={10} />
             </div>
           ) : error ? (
-            <div>
-              <span>
-                <Icon icon="lucide:circle-alert" width={22} height={22} />
-              </span>
-              <span className="fw-semibold">
-                {translateServer(error?.response?.data?.errors?.title) ??
-                  "Couldn't load this course's assignment"}
-              </span>
-              <p className="jca-muted mb-0">
-                {translateServer(error?.response?.data?.errors?.description) ??
-                  "Check your connection and try again."}
-              </p>
-              <button type="button" onClick={() => refetch()}>
-                {isFetching ? <SingleSpinner /> : "Try again"}
-              </button>
-            </div>
+            <QueryErrorState error={error} fallbackTitle="Couldn't load this course's assignment" onRetry={refetch} />
           ) : (
             <>
               {view === VIEW.OVERVIEW && (
@@ -136,14 +120,12 @@ function ManageJointCourseAssignment({ handleClose, drawerData }) {
                   </motion.section>
                 ) : (
                   <motion.div key="select" {...slide(1)}>
-                    <Button variant="link" className="mb-3 fw-medium" onClick={backToOverview}>
-                      <Icon icon="lucide:arrow-left" width={14} height={14} />
-                      <span>
-                        {current ? tr("Back to current assignment") : tr("Back")}
-                      </span>
+                    <Button variant="link" icon={ArrowLeft} className="mb-2 fw-medium" onClick={backToOverview}>
+                      {current ? tr("Back to current assignment") : tr("Back")}
                     </Button>
                     <TeacherPicker
                       teachers={teachers}
+                      course={assignment.course}
                       selectedId={selectedId}
                       onSelect={setSelectedId}
                       replacing={replacing}
@@ -169,33 +151,28 @@ function ManageJointCourseAssignment({ handleClose, drawerData }) {
               <T>Cancel</T>
             </Button>
             {view === VIEW.SELECT && assignment && (
-              <div className="d-flex flex-row align-items-center gap-2 min-w-0">
-                <div className="d-flex flex-row align-items-center gap-2 min-w-0">
-                  {selected ? (
-                    <>
-                      {replacing && (
-                        <>
-                          <TeacherAvatar teacher={replacing} size="sm" />
-                          <span className="text-truncate">{replacing.name}</span>
-                          <Icon icon="lucide:arrow-right" width={14} height={14} className="flex-shrink-0" />
-                        </>
-                      )}
-                      <TeacherAvatar teacher={selected} size="sm" />
-                      <span className="fw-medium text-truncate">{selected.name}</span>
-                    </>
-                  ) : (
-                    <span className="text-iron-500 text-truncate">
-                      {replacing ? `Select a teacher to replace ${replacing.name}` : "Select a teacher"}
-                    </span>
-                  )}
-                </div>
+              <div className="d-flex flex-row align-items-center gap-3 min-w-0">
+                {/* What saving will do, once a teacher is chosen. */}
+                {selected && (
+                  <div className="d-flex flex-row align-items-center gap-2 min-w-0 font-size-xs">
+                    {replacing && (
+                      <>
+                        <TeacherAvatar teacher={replacing} size="sm" />
+                        <span className="text-truncate text-iron-500 text-decoration-line-through">{replacing.name}</span>
+                        <ArrowRight size={14} className="flex-shrink-0 text-iron-400" />
+                      </>
+                    )}
+                    <TeacherAvatar teacher={selected} size="sm" />
+                    <span className="fw-medium text-truncate">{selected.name}</span>
+                  </div>
+                )}
                 <Button
                   className="flex-shrink-0"
                   onClick={confirm}
                   disabled={!canConfirm}
                   loading={save.isPending}
                 >
-                  {replacing ? tr("Save Changes") : tr("Assign Teacher")}
+                  {replacing ? tr("Replace teacher") : tr("Assign teacher")}
                 </Button>
               </div>
             )}

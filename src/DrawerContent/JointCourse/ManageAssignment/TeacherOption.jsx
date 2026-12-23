@@ -1,178 +1,98 @@
-import { Badge, BADGE_CONTEXT, APP_STATUS } from "@/components/Renderer/badges";
-import { motion } from "framer-motion";
-import {
-  AlertCircle,
-  BookOpen,
-  ChevronDown,
-  ChevronUp,
-  Circle,
-  CircleCheck,
-  GraduationCap
-} from "lucide-react";
-import { useState } from "react";
-import { isHighWorkload } from "../../../utils/jointCourse/teacherAssignment";
+import { AlertTriangle, CircleCheck, Circle } from "lucide-react";
+import { isHighWorkload, workloadLabel } from "../../../utils/jointCourse/teacherAssignment";
 import TeacherAvatar from "./TeacherAvatar";
-import Button from "../../../components/Buttons/Button";
-import T, { tr } from "../../../i18n/T";
-function TeacherOption({ teacher, selected, onSelect }) {
-  const [showAllQualifications, setShowAllQualifications] = useState(false);
+import { tr } from "../../../i18n/T";
 
-  const qualifications = Array.isArray(teacher.qualification)
-    ? teacher.qualification
-    : [];
+const qualificationTitle = (qualification) =>
+  [qualification.name, qualification.pivot?.field_of_study].filter(Boolean).join(" · ");
 
-  const disabled = !teacher.eligible || teacher.is_current;
+/**
+ * One teacher in the picker, as a compact row: who they are, their qualifications, how many of the course's
+ * specialties they teach and their current load. Teachers who can't be assigned show why instead.
+ */
+function TeacherOption({ teacher, selected, onSelect, specialtyCount, onKeyDown, focusable = false }) {
+  const qualifications = Array.isArray(teacher.qualification) ? teacher.qualification : [];
+  const eligible = teacher.eligible && !teacher.is_current;
   const heavy = isHighWorkload(teacher.course_count);
+  const shown = qualifications.slice(0, 2);
+  const hidden = qualifications.slice(2);
 
-  const visibleQualifications = showAllQualifications
-    ? qualifications
-    : qualifications.slice(0, 2);
-
-  const eligibilityStatus = teacher.is_current
-    ? APP_STATUS.CURRENT
-    : !teacher.eligible
-      ? teacher.status === APP_STATUS.ACTIVE
-        ? APP_STATUS.INELIGIBLE
-        : APP_STATUS.INACTIVE
-      : APP_STATUS.ELIGIBLE;
-
-  const courseLabel = `${teacher.course_count} ${
-    teacher.course_count === 1 ? "course" : "courses"
-  } assigned`;
-
-  const handleSelect = () => {
-    if (!disabled) onSelect(teacher.id);
-  };
-
-  return (
-    <motion.button
-      type="button"
-      layout
-      whileHover={!disabled ? { scale: 1.0008 } : undefined}
-      whileTap={!disabled ? { scale: 0.99 } : undefined}
-      transition={{ duration: 0.2, ease: "easeInOut" }}
-      className={`card  w-100 text-start rounded-4 p-3 ${
-        selected ? "bg-primary-50 text-primary-500 border-solid border-1 border-primary-500" : "border-1 bg-white"
-      } ${disabled ? "teacher-option-disabled" : ""}`}
-      onClick={handleSelect}
-      disabled={disabled}
-      aria-pressed={selected}
-    >
-      {/* Teacher identity */}
-      <div className="d-flex align-items-center gap-2">
-        <TeacherAvatar teacher={teacher} />
-
-        <div className="flex-grow-1 min-width-0">
-          <div className="d-flex align-items-center justify-content-between gap-2">
-            <span className={`fw-semibold ${selected ? "text-primary-500" : "text-iron-900"} text-truncate`}>
-              {teacher.name}
-            </span>
-
-            {selected ? (
-              <CircleCheck size={21} className="text-primary-500 flex-shrink-0" />
-            ) : (
-              <Circle
-                size={21}
-                strokeWidth={1.5}
-                className="text-iron-400 flex-shrink-0"
-              />
-            )}
-          </div>
-
-          <div className={`d-flex align-items-center gap-1 font-size-xs ${selected ? "text-primary-500" : "text-iron-500"}`}>
-            <span className="text-truncate">@{teacher?.username}</span>
-          </div>
-        </div>
+  const details = (
+    <div className="d-flex flex-column overflow-hidden flex-grow-1" style={{ minWidth: 0 }}>
+      <div className="d-flex flex-row align-items-baseline gap-1 overflow-hidden">
+        <span className="fw-semibold text-truncate">{teacher.name}</span>
+        {teacher.username && <span className="font-size-xs text-iron-500 text-truncate">@{teacher.username}</span>}
       </div>
-
-      <div className="mt-2">
-        <div className="d-flex align-items-center gap-2 mb-2">
-          <GraduationCap size={15} className={selected ? "text-primary-500" : "text-iron-500"} />
-          <span className={`font-size-xs fw-medium ${selected ? "text-primary-500" : "text-iron-600"}`}>
-            <T>Academic qualifications</T>
-          </span>
-        </div>
-
-        {qualifications.length > 0 ? (
-          <>
-            <div className="d-flex flex-wrap align-items-center gap-2">
-              {visibleQualifications.map((qualification) => (
-                <span
-                  key={qualification.id}
-                  className={`teacher-qualification-chip ${selected ? "text-primary-500 border-primary-300 bg-primary-100" : ""}`}
-                  title={qualification.name}
-                >
+      {eligible ? (
+        <div className="d-flex flex-row flex-wrap align-items-center gap-1 font-size-xs text-iron-500">
+          {specialtyCount > 0 && (
+            <span>
+              {teacher.matching_specialty_count === specialtyCount
+                ? tr("Teaches all {{count}} specialties", { count: specialtyCount })
+                : tr("Teaches {{count}} of {{total}} specialties", { count: teacher.matching_specialty_count, total: specialtyCount })}
+            </span>
+          )}
+          {qualifications.length > 0 && (
+            <>
+              <span aria-hidden="true">·</span>
+              {shown.map((qualification) => (
+                <span key={qualification.id} className="teacher-qualification-chip" title={qualificationTitle(qualification)}>
                   {qualification.abbreviation || qualification.name}
                 </span>
               ))}
-
-              {!showAllQualifications && qualifications.length > 2 && (
-                <span className={`teacher-qualification-more ${selected ? "text-primary-500" : ""}`}>
-                  +{qualifications.length - 2} more
+              {hidden.length > 0 && (
+                <span className="teacher-qualification-more" title={hidden.map(qualificationTitle).join("\n")}>
+                  +{hidden.length}
                 </span>
               )}
-            </div>
-
-            {showAllQualifications && (
-              <div className="mt-2 d-flex flex-column gap-2">
-                {qualifications.map((qualification) => (
-                  <div key={qualification.id} className="d-flex flex-column">
-                    <span className={`font-size-xs fw-medium ${selected ? "text-primary-500" : "text-iron-700"}`}>
-                      {qualification.name}
-                    </span>
-
-                    {qualification.pivot?.field_of_study && (
-                      <span className={`font-size-xs ${selected ? "text-primary-500" : "text-iron-500"}`}>
-                        {qualification.pivot.field_of_study}
-                      </span>
-                    )}
-                  </div>
-                ))}
-              </div>
-            )}
-
-            {qualifications.length > 2 && (
-              <Button
-                variant="link"
-                size="sm"
-                className="mt-2"
-                iconRight={showAllQualifications ? ChevronUp : ChevronDown}
-                onClick={(event) => {
-                  event.stopPropagation();
-                  setShowAllQualifications((previous) => !previous);
-                }}
-                disabled={disabled}
-              >
-                {showAllQualifications ? tr("Show less") : tr("View all qualifications")}
-              </Button>
-            )}
-          </>
-        ) : (
-          <span className={`font-size-xs ${selected ? "text-primary-500" : "text-iron-400"}`}>
-            <T>No qualifications recorded</T>
-          </span>
-        )}
-      </div>
-
-      <div className={`d-flex align-items-center justify-content-between flex-wrap gap-2 mt-3 pt-3 border-top ${selected ? "border-primary-200" : ""}`}>
-        <span
-          className={`d-flex align-items-center gap-2 font-size-xs ${selected ? "text-primary-500" : "text-iron-500"}`}
-        >
-          <BookOpen size={14} />
-          {courseLabel}
-        </span>
-
-        <Badge status={eligibilityStatus} context={BADGE_CONTEXT.TEACHER_ELIGIBILITY} showIcon={false} />
-      </div>
-
-      {/* Ineligibility explanation */}
-      {!teacher.eligible && teacher.ineligible_reason && (
-        <div className="d-flex align-items-start gap-2 mt-3 p-2 rounded-3 bg-iron-50 text-iron-600">
-          <AlertCircle size={15} className="flex-shrink-0 mt-1" />
-          <span className="font-size-xs">{teacher.ineligible_reason}</span>
+            </>
+          )}
         </div>
+      ) : (
+        <span className="font-size-xs text-iron-500">{teacher.ineligible_reason}</span>
       )}
-    </motion.button>
+    </div>
+  );
+
+  if (!eligible) {
+    return (
+      <li className="semester-choice semester-choice--taken d-flex flex-row align-items-center gap-2 rounded-3 border p-2 list-unstyled">
+        <TeacherAvatar teacher={teacher} />
+        {details}
+      </li>
+    );
+  }
+
+  return (
+    <li className="list-unstyled">
+      <button
+        type="button"
+        role="radio"
+        aria-checked={selected}
+        tabIndex={selected || focusable ? 0 : -1}
+        data-teacher-option
+        className={`semester-choice w-100 text-start d-flex flex-row align-items-center gap-2 rounded-3 border p-2 ${
+          selected ? "semester-choice--selected" : ""
+        }`}
+        onClick={() => onSelect(teacher.id)}
+        onKeyDown={onKeyDown}
+      >
+        {selected ? (
+          <CircleCheck size={18} className="text-primary-500 flex-shrink-0" />
+        ) : (
+          <Circle size={18} strokeWidth={1.5} className="text-iron-400 flex-shrink-0" />
+        )}
+        <TeacherAvatar teacher={teacher} />
+        {details}
+        <span
+          className={`d-flex align-items-center gap-1 font-size-xs text-nowrap flex-shrink-0 ${heavy ? "text-old-lace-700 fw-medium" : "text-iron-500"}`}
+          title={heavy ? tr("Heavy workload. You can still assign them.") : undefined}
+        >
+          {heavy && <AlertTriangle size={12} />}
+          {workloadLabel(teacher.course_count)}
+        </span>
+      </button>
+    </li>
   );
 }
 
