@@ -464,7 +464,8 @@ function TimetableGrid() {
                       </span>
                     )}
                   </div>
-                  <div className="d-flex flex-row align-items-center gap-2 flex-wrap">
+                  {/* Stretch, so every card in a row is as tall as the tallest one. */}
+                  <div className="d-flex flex-row align-items-stretch gap-2 flex-wrap">
                     {daySlots.map((slot) =>
                       slot.slot_type === "break" ? (
                         <Fragment key={`${slot.start_time}-${slot.end_time}`}>

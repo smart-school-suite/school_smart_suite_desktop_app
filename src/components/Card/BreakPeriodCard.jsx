@@ -15,7 +15,8 @@ function BreakPeriodCard({ slot }) {
             <Icon icon="ion:restaurant-outline" width="16" height="16" />
             <span className="fw-semibold"><T>Break Period</T></span>
           </div>
-          <div className="d-flex flex-row align-items-center gap-1 opacity-0">
+          {/* Invisible spacer kept on one line, the height of a lesson card's hall line. */}
+          <div className="d-flex flex-row align-items-center gap-1 opacity-0 text-nowrap overflow-hidden" aria-hidden="true">
             <div className="d-flex flex-row align-items-center gap-2">
               <span style={{ lineHeight: 0 }}>
                 <Icon icon="streamline-flex:city-hall" width="16" height="16" />
@@ -33,7 +34,7 @@ function BreakPeriodCard({ slot }) {
             </div>
           </div>
         </div>
-        <div className="d-flex flex-row align-items-center gap-1 opacity-0">
+        <div className="d-flex flex-row align-items-center gap-1 opacity-0 text-nowrap overflow-hidden" aria-hidden="true">
           <div>
             <img
               src="./images/user.png"
@@ -46,7 +47,7 @@ function BreakPeriodCard({ slot }) {
           </div>
           <span>{slot?.teacher_name}</span>
         </div>
-        <div className="d-flex flex-row align-items-center gap-1">
+        <div className="d-flex flex-row align-items-center gap-1 mt-auto">
           <span style={{ lineHeight: 0 }}>
             <Icon icon="formkit:time" width="16" height="16" />
           </span>
