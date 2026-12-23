@@ -138,15 +138,6 @@ function ChooseDurationStep({ nextStep, drawerData }) {
           nextLabel={generate.isPending ? "Finding free times…" : "Find free times"}
           nextDisabled={!valid || generate.isPending}
           nextIcon="lucide:sparkles"
-          hint={
-            dates.length === 0
-              ? "The exam periods share no date"
-              : form.dates.length === 0
-                ? "Choose at least one date"
-                : !hoursValid
-                  ? "Exam hours must end after they start"
-                  : "Choose an exam length of at least 15 minutes"
-          }
         />
       }
     >

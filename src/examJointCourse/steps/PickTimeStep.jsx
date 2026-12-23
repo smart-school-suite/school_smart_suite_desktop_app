@@ -379,7 +379,6 @@ function PickTimeStep({ nextStep, previousStep, drawerData }) {
           onNext={nextStep}
           nextLabel="Review"
           nextDisabled={!pick || expired}
-          hint={expired ? "These times expired" : "Pick a time"}
         />
       }
     >
