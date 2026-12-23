@@ -1,11 +1,9 @@
-import { Icon } from "@iconify/react";
 import NumberFlow from "@number-flow/react";
 import { useQueryClient } from "@tanstack/react-query";
 import { Users } from "lucide-react";
 import { Fragment, useEffect, useMemo, useState } from "react";
 import toast from "react-hot-toast";
 import { useDispatch } from "react-redux";
-import { useNavigate } from "react-router-dom";
 import { Drawer } from "../components/drawer/Drawer";
 import DrawerTrigger from "../components/drawer/DrawerTrigger";
 import ConstraintSummary from "../components/Timetable/ConstraintSummary";
@@ -16,6 +14,7 @@ import { buildGenerateRequest, configurationProblems } from "../utils/examTimeta
 import { hasGeneratedTimetable, isGenerationStale, SCHEDULER_STATUS } from "../utils/semesterTimetable/schedulerStatus";
 import { formatExamDate, useJointCourseReadiness } from "./constraints/fields";
 import DiagnosticWrapper from "./DiagnosticWrapper";
+import GenerationCautions from "./GenerationCautions";
 import ExamSessionCard from "./ExamSessionCard";
 import ExamTimetableStatusBar from "./ExamTimetableStatusBar";
 import { examTimetableConstraintMap } from "./constraints/constraintMap";
@@ -79,6 +78,12 @@ function GridWrapper({ progress = null }) {
       <div className="d-flex flex-row justify-content-center w-100">
         <kind.OwnerDropdown value={exam} onChange={(selected) => dispatch(kind.actions.setOwner(selected))} />
       </div>
+      {/* What blocks generation, summarised at the top left; the details open in a drawer. */}
+      {exam && (
+        <div className="d-flex flex-row align-items-center w-100">
+          <GenerationCautions />
+        </div>
+      )}
       {content()}
     </div>
   );
@@ -234,8 +239,6 @@ function GenerationProgress({ version, progress }) {
 function ConfigurationSummary() {
   const kind = useTimetableKind();
   const { exam, constraints } = useKindState((state) => state);
-  const navigate = useNavigate();
-  const { problems, unscheduled } = useStartGeneration();
   const { joint, scheduled } = useJointCourseReadiness();
   const op = constraints.operational_period;
 
@@ -289,25 +292,6 @@ function ConfigurationSummary() {
           <span className="font-size-sm text-iron-500">The {kind.noun} timetable will be generated with these settings. Click one to change it.</span>
         </div>
         <ConstraintSummary rows={rows} />
-        {unscheduled.length > 0 && (
-          <div className="jcs-alert w-100 mb-0" role="alert" style={{ background: "#fdf3e3", color: "#9a5b0b" }}>
-            <Icon icon="lucide:clock-alert" width={18} height={18} className="jcs-alert__icon" />
-            <div className="d-flex flex-column gap-1">
-              <span className="fw-semibold"><T>Joint courses need a time before generating</T></span>
-              <span>
-                {unscheduled.map((course) => course.course_title).join(", ")} {unscheduled.length === 1 ? "is" : "are"} shared with
-                other specialties and {unscheduled.length === 1 ? "has" : "have"} no exam time yet.
-              </span>
-              <Button variant="link" onClick={() => navigate(kind.joint.path)}>
-                <span>Configure {kind.joint.pageName.toLowerCase()}</span>
-                <Icon icon="lucide:arrow-up-right" width={15} height={15} />
-              </Button>
-            </div>
-          </div>
-        )}
-        {problems.length > 0 && (
-          <span className="font-size-xs text-old-lace-700 text-center">{problems[0].text}</span>
-        )}
         <span className="font-size-xs text-iron-500 text-center">
           <T>The other constraints are in the list on the left. Nobody invigilates a course they teach.</T>
         </span>
