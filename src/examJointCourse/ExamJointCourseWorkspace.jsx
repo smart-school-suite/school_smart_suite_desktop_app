@@ -23,8 +23,27 @@ function ExamJointCourseWorkspace() {
 
   return (
     <div style={{ width: "75%", height: "100%" }} className="d-flex flex-column align-items-center px-2 gap-2">
-      <div className="d-flex flex-row justify-content-center w-100">
-        <TermDropdown value={term} onChange={(value) => dispatch(kind.actions.setTerm(value))} termsQuery={termsQuery} text={kind.copy.term} meta={kind.copy.termMeta} />
+      {/* The selected course on the left, the academic year and exam it belongs to on the right. */}
+      <div className="d-flex flex-row flex-wrap align-items-center justify-content-between column-gap-3 row-gap-2 w-100 pt-1">
+        {course ? (
+          <div className="d-flex flex-column" style={{ minWidth: 0 }}>
+            <span className="fw-semibold font-size-md text-truncate">{course.course?.title}</span>
+            <span className="text-iron-500 font-size-xs">
+              {/* With a time, the exam type is shown with it in the card below. */}
+              {[course.course?.code, course.slot ? null : course.exam_type?.name].filter(Boolean).join(" · ")}
+            </span>
+          </div>
+        ) : (
+          <span />
+        )}
+        <TermDropdown
+          value={term}
+          onChange={(value) => dispatch(kind.actions.setTerm(value))}
+          termsQuery={termsQuery}
+          text={kind.copy.term}
+          meta={kind.copy.termMeta}
+          width="min(24rem, 100%)"
+        />
       </div>
       {!course ? (
         <Placeholder
@@ -91,14 +110,6 @@ function CourseDetails({ course }) {
 
   return (
     <section className="w-100 d-flex flex-column gap-3 pt-2 flex-grow-1 font-size-sm" style={{ minHeight: 0, overflowY: "auto" }}>
-      <div className="d-flex flex-column">
-        <span className="fw-semibold font-size-md">{course.course?.title}</span>
-        <span className="text-iron-500 font-size-xs">
-          {/* With a time, the exam type is shown with it in the card below. */}
-          {[course.course?.code, slot ? null : course.exam_type?.name].filter(Boolean).join(" · ")}
-        </span>
-      </div>
-
       {slot ? (
         <div className="card rounded-4 border-1 border-solid border-iron-200 bg-white d-flex flex-row flex-wrap align-items-center justify-content-between gap-3" style={{ padding: "1rem 1.125rem", maxWidth: CARD_MAX_WIDTH }}>
           <div className="d-flex flex-column" style={{ gap: 2 }}>

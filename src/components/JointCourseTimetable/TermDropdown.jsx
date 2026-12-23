@@ -30,7 +30,7 @@ const SEMESTER_TEXT = {
 
 // The exam joint course page reuses this dropdown with its own terms query
 // (`termsQuery`), wording (`text`) and meta line (`meta`).
-function TermDropdown({ value, onChange, termsQuery, text = SEMESTER_TEXT, meta = semesterTermMeta }) {
+function TermDropdown({ value, onChange, termsQuery, text = SEMESTER_TEXT, meta = semesterTermMeta, width = "50%" }) {
   const semesterTerms = useGetJointCourseTerms({ enabled: !termsQuery });
   const { data, isLoading, error } = termsQuery ?? semesterTerms;
   const termMeta = meta;
@@ -74,20 +74,22 @@ function TermDropdown({ value, onChange, termsQuery, text = SEMESTER_TEXT, meta 
     setOpen(false);
   };
 
+  // --line is the dark theme's soft border; the light theme falls back to iron-200. Hover mixes in a little
+  // muted text so it shows in both themes without turning bright.
   const borderColor = open
     ? "var(--primary-color-400)"
     : hovered
-      ? "var(--iron-300)"
-      : "var(--iron-200)";
+      ? "color-mix(in srgb, var(--line, var(--iron-200)) 65%, var(--text-muted, var(--iron-400)))"
+      : "var(--line, var(--iron-200))";
 
   return (
-    <div className="d-flex flex-column gap-2" style={{ width: "50%" }}>
+    <div className="d-flex flex-column gap-2" style={{ width, minWidth: 0 }}>
       <motion.button
         ref={refs.setReference}
         type="button"
         aria-haspopup="listbox"
         aria-expanded={open}
-        className="outline-none w-100 px-2 py-1 bg-white font-size-sm d-flex flex-row align-items-center gap-2 rounded-3 text-start transition-all duration-200"
+        className="outline-none w-100 px-2 py-1 bg-white font-size-sm d-flex flex-row align-items-center gap-2 rounded-4 text-start transition-all duration-200"
         style={{
           border: `1px solid ${borderColor}`,
           boxShadow: open
