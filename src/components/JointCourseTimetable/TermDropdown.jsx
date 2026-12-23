@@ -89,7 +89,7 @@ function TermDropdown({ value, onChange, termsQuery, text = SEMESTER_TEXT, meta 
         type="button"
         aria-haspopup="listbox"
         aria-expanded={open}
-        className="outline-none w-100 px-2 py-1 bg-white font-size-sm d-flex flex-row align-items-center gap-2 rounded-4 text-start transition-all duration-200"
+        className="outline-none w-100 px-2 py-1 bg-white font-size-sm d-flex flex-row align-items-center gap-2 rounded-3 text-start transition-all duration-200"
         style={{
           border: `1px solid ${borderColor}`,
           boxShadow: open

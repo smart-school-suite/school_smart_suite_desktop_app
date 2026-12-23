@@ -1,4 +1,4 @@
-import { ArrowRight, CalendarX2, CircleCheck, ShieldAlert, ShieldCheck, Users } from "lucide-react";
+import { CalendarX2, CircleCheck, ShieldAlert, ShieldCheck, Users } from "lucide-react";
 import { useState } from "react";
 import { useDispatch } from "react-redux";
 import DrawerTrigger from "../components/drawer/DrawerTrigger";
@@ -62,17 +62,26 @@ function Placeholder({ text, children }) {
 /** The time card keeps a readable width instead of spanning the page. */
 const CARD_MAX_WIDTH = "40rem";
 
-/** One line of the summary: an icon, a label with its count, and the action that shows the details. */
-function SummaryRow({ icon: RowIcon, tone, label, children, action }) {
+/**
+ * One summary in the header: an icon, a label and its count. The whole thing is the button that opens the
+ * details; with `interactive={false}` (nothing to open) it is plain text.
+ */
+function SummaryItem({ icon: ItemIcon, tone, label, count, title, onClick, interactive = true }) {
+  const content = (
+    <>
+      <ItemIcon size={16} strokeWidth={1.75} aria-hidden="true" className={`flex-shrink-0 ${tone ?? "text-iron-500"}`} />
+      <span className={`fw-medium text-nowrap ${tone ?? "text-iron-900"}`}>{label}</span>
+      <span className={`text-nowrap ${tone ?? "text-iron-500"}`}>· {count}</span>
+    </>
+  );
+  const className = "d-inline-flex flex-row align-items-center gap-2 px-2 py-1 rounded-3 font-size-sm";
+  if (!interactive) {
+    return <span className={className} title={title}>{content}</span>;
+  }
   return (
-    <div className="d-flex flex-row flex-wrap align-items-center justify-content-between column-gap-3 row-gap-1 py-1">
-      <div className="d-flex flex-row align-items-center gap-2" style={{ minWidth: 0 }}>
-        <RowIcon size={16} strokeWidth={1.75} aria-hidden="true" className={`flex-shrink-0 ${tone ?? "text-iron-500"}`} />
-        <span className={`fw-medium ${tone ?? "text-iron-900"}`}>{label}</span>
-        {children}
-      </div>
-      {action}
-    </div>
+    <button type="button" className={`${className} border-0 transparent-bg hover-bg-iron-100 pointer-cursor`} title={title} onClick={onClick} aria-haspopup="dialog">
+      {content}
+    </button>
   );
 }
 
@@ -100,45 +109,21 @@ function CourseDetails({ course }) {
             {[course.course?.code, slot ? null : course.exam_type?.name].filter(Boolean).join(" · ")}
           </span>
         </div>
-        <div className="d-flex flex-column" style={{ width: "min(24rem, 100%)" }}>
-          <SummaryRow
+        <div className="d-flex flex-row flex-wrap align-items-center row-gap-1" style={{ columnGap: "0.5rem" }}>
+          <SummaryItem
             icon={Users}
             label="Participating specialties"
-            action={
-              <Button variant="link" size="sm" iconRight={ArrowRight} onClick={() => setShowSpecialties(true)} aria-haspopup="dialog">
-                View all
-              </Button>
-            }
-          >
-            <span className="text-iron-500">· {included.length}</span>
-            {excluded.length > 0 && (
-              <span className="font-size-xs text-iron-500">
-                ({excluded.length} without a {noun})
-              </span>
-            )}
-          </SummaryRow>
-
-          <div className="border-top" />
-
+            count={included.length}
+            title={`View the ${included.length + excluded.length} specialties${excluded.length ? ` (${excluded.length} without a ${noun})` : ""}`}
+            onClick={() => setShowSpecialties(true)}
+          />
+          <span aria-hidden="true" className="border-start align-self-stretch my-1" />
           {cautions.length > 0 ? (
-            <SummaryRow
-              icon={ShieldAlert}
-              tone="text-old-lace-700"
-              label="Scheduling cautions"
-              action={
-                <DrawerTrigger drawerChildren={SchedulingCautionsDrawer} drawerData={{ course, copy }} title="Scheduling cautions" size={DRAWER_SIZE.MD}>
-                  <Button variant="link" size="sm" iconRight={ArrowRight}>
-                    View details
-                  </Button>
-                </DrawerTrigger>
-              }
-            >
-              <span className="text-old-lace-700">· {cautions.length}</span>
-            </SummaryRow>
+            <DrawerTrigger drawerChildren={SchedulingCautionsDrawer} drawerData={{ course, copy }} title="Scheduling cautions" size={DRAWER_SIZE.MD}>
+              <SummaryItem icon={ShieldAlert} tone="text-old-lace-700" label="Scheduling cautions" count={cautions.length} title="View the scheduling cautions" />
+            </DrawerTrigger>
           ) : (
-            <SummaryRow icon={ShieldCheck} label="Scheduling cautions">
-              <span className="text-iron-500">· None</span>
-            </SummaryRow>
+            <SummaryItem icon={ShieldCheck} label="Scheduling cautions" count="None" title="Nothing needs attention" interactive={false} />
           )}
         </div>
       </div>
