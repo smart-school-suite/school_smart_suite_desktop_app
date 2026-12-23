@@ -19,11 +19,17 @@ function SlotCard({ course, teacher, day, time, pick, blocked, disabled, student
     if (!inactive) onToggle();
   };
 
+  // Theme-aware: the soft line (--line) in dark mode, and rings mixed from the accent at low strength so they
+  // stay subtle on a dark surface instead of glowing like the light -50 tints did.
   const borderColor = {
-    assigned: "var(--fern-400)",
-    selected: "var(--primary-color-400)",
-    blocked: "var(--iron-200)",
-    available: "var(--iron-200)",
+    assigned: "color-mix(in srgb, var(--fern-500) 60%, transparent)",
+    selected: "color-mix(in srgb, var(--primary-color-500) 70%, transparent)",
+    blocked: "var(--line, var(--iron-200))",
+    available: "var(--line, var(--iron-200))",
+  }[state];
+  const ring = {
+    assigned: "0 0 0 3px color-mix(in srgb, var(--fern-500) 12%, transparent)",
+    selected: "0 0 0 3px color-mix(in srgb, var(--primary-color-500) 14%, transparent)",
   }[state];
 
   return (
@@ -48,14 +54,8 @@ function SlotCard({ course, teacher, day, time, pick, blocked, disabled, student
       style={{
         borderRadius:"0.75rem",
         border: `1px solid ${borderColor}`,
-        boxShadow:
-          state === "selected"
-            ? "0 0 0 3px var(--primary-color-50)"
-            : state === "assigned"
-              ? "0 0 0 3px var(--fern-50)"
-              : "0 1px 2px rgba(16, 24, 40, 0.04)",
+        boxShadow: ring ?? "none",
       }}
-  
     >
       <div className="d-flex flex-row align-items-start justify-content-between gap-2">
         <span className="fw-semibold font-size-md tabular-nums">
@@ -99,15 +99,9 @@ function SlotCard({ course, teacher, day, time, pick, blocked, disabled, student
                 {hall.fits === false && <TriangleAlert size={12} className="me-1" />}
                 {hallSummary(hall, studentCount)}
               </span>
-              <button
-                type="button"
-                className="w-100 rounded-pill bg-white font-size-sm py-1 hover-bg-iron-100 transition-all duration-200"
-                style={{ border: "1px solid var(--iron-300)" }}
-                disabled={disabled}
-                onClick={onSelectHall}
-              >
+              <Button variant="secondary" shape="pill" size="sm" block disabled={disabled} onClick={onSelectHall}>
                 <T>Change hall</T>
-              </button>
+              </Button>
             </div>
           ) : (
             <div className="d-flex flex-column gap-2 rounded-3 bg-primary-50 p-2 border-primary-500 border-1">
