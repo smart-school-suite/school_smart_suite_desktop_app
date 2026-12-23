@@ -28,7 +28,9 @@ export const sharedExamDates = (specialties = []) => {
  * and saves the one the user picks, like the semester joint course drawer.
  */
 function GenerateJointExamTimeDrawer({ handleClose, drawerData }) {
-  const course = drawerData?.course;
+  // After "Fix the dates" the course comes back with the moved exam periods.
+  const [fixedCourse, setFixedCourse] = useState(null);
+  const course = fixedCourse ?? drawerData?.course;
   const dates = useMemo(() => sharedExamDates(course?.specialties), [course?.specialties]);
   const [form, setForm] = useState(() => ({
     dates,
@@ -72,6 +74,12 @@ function GenerateJointExamTimeDrawer({ handleClose, drawerData }) {
       },
     );
 
+  const onDatesFixed = (updated) => {
+    if (!updated) return;
+    setFixedCourse(updated);
+    updateForm({ dates: sharedExamDates(updated.specialties) });
+  };
+
   if (!course) return null;
 
   return (
@@ -81,7 +89,7 @@ function GenerateJointExamTimeDrawer({ handleClose, drawerData }) {
       category={[kind.copy.category, course.course?.code].filter(Boolean).join(" · ")}
       meta={<CourseMeta course={course} />}
       handleClose={handleClose}
-      drawerData={{ course, dates, form, updateForm, proposal, pick, setPick, generate, runGenerate }}
+      drawerData={{ course, dates, form, updateForm, proposal, pick, setPick, generate, runGenerate, onDatesFixed }}
     />
   );
 }
