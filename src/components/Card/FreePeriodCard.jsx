@@ -27,7 +27,7 @@ function FreePeriodCard({ slot }) {
       </div>
       {/* Keeps the card as tall as a lesson card, which has a teacher row here. */}
       <div aria-hidden="true" style={{ height: "1.75rem" }} />
-      <div className="d-flex flex-row align-items-center gap-1 text-iron-500">
+      <div className="d-flex flex-row align-items-center gap-1 text-iron-500 mt-auto">
         <span style={{ lineHeight: 0 }}>
           <Icon icon="formkit:time" width="16" height="16" />
         </span>

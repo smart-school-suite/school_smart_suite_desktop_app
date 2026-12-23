@@ -21,6 +21,8 @@ function PeriodCard({ slot, action = null, children = null, style }) {
       className={`card font-size-sm p-2 d-flex flex-column gap-3 shadow-sm ${joint ? "bg-primary-50" : ownBorder ? "" : "border-none border"}`}
       style={{
         width: "49%",
+        minWidth: 0,
+        overflow: "hidden",
         borderRadius: "0.85rem",
         ...(joint && {
           border: "1px solid var(--primary-color-200)",
@@ -31,7 +33,14 @@ function PeriodCard({ slot, action = null, children = null, style }) {
     >
       <div className="d-flex flex-column gap-1">
         <div className="d-flex flex-row align-items-start justify-content-between gap-2">
-          <span className="fw-semibold">{slot?.course_name}</span>
+          {/* Long titles wrap to two lines at most; the full title is on hover. */}
+          <span
+            className="fw-semibold text-break"
+            title={slot?.course_name}
+            style={{ display: "-webkit-box", WebkitLineClamp: 2, WebkitBoxOrient: "vertical", overflow: "hidden", minWidth: 0 }}
+          >
+            {slot?.course_name}
+          </span>
           <div className="d-flex flex-row align-items-center gap-1 flex-shrink-0">
             {joint && (
               <span
@@ -45,26 +54,19 @@ function PeriodCard({ slot, action = null, children = null, style }) {
             {action}
           </div>
         </div>
-        <div className="d-flex flex-row align-items-center gap-1 text-iron-500">
-          <div className="d-flex flex-row align-items-center gap-2">
-            <span style={{ lineHeight: 0 }}>
-              <Icon icon="streamline-flex:city-hall" width="16" height="16" />
-            </span>
-            <span className="fw-normal text-iron-500">{slot?.hall_name}</span>
-          </div>
-          {slot?.hall_location && (
-            <>
-              <span style={{ lineHeight: 0 }}>
-                <Icon icon="bi:dot" width="16" height="16" />
-              </span>
-              <div className="d-flex flex-row align-items-center gap-2">
-                <span style={{ lineHeight: 0 }}>
-                  <Icon icon="iconamoon:location-light" width="16" height="16" />
-                </span>
-                <span className="fw-normal">{slot?.hall_location}</span>
-              </div>
-            </>
-          )}
+        {/* Hall and location on one line: long names are cut with an ellipsis instead of wrapping into
+            narrow columns. The full text is on hover. */}
+        <div className="d-flex flex-row align-items-center gap-2 text-iron-500" style={{ minWidth: 0 }}>
+          <span className="flex-shrink-0" style={{ lineHeight: 0 }}>
+            <Icon icon="streamline-flex:city-hall" width="16" height="16" />
+          </span>
+          <span
+            className="text-truncate"
+            title={[slot?.hall_name, slot?.hall_location].filter(Boolean).join(" · ") || undefined}
+          >
+            {slot?.hall_name ?? "—"}
+            {slot?.hall_location && <span className="text-iron-400"> · {slot.hall_location}</span>}
+          </span>
         </div>
         {joint && (
           <span
@@ -77,20 +79,20 @@ function PeriodCard({ slot, action = null, children = null, style }) {
           </span>
         )}
       </div>
-      <div className="d-flex flex-row align-items-center gap-1">
-        <div>
-          <img
-            src="./images/user.png"
-            alt="user-image"
-            style={{
-              width: "1.75rem",
-              height: "1.75rem",
-            }}
-          />
-        </div>
-        <span>{slot?.teacher_name}</span>
+      <div className="d-flex flex-row align-items-center gap-1" style={{ minWidth: 0 }}>
+        <img
+          src="./images/user.png"
+          alt=""
+          className="flex-shrink-0"
+          style={{
+            width: "1.75rem",
+            height: "1.75rem",
+          }}
+        />
+        <span className="text-truncate" title={slot?.teacher_name}>{slot?.teacher_name}</span>
       </div>
-      <div className="d-flex flex-row align-items-center justify-content-between gap-1">
+      {/* Pinned to the bottom, so times line up across a row of cards with titles of different lengths. */}
+      <div className="d-flex flex-row align-items-center justify-content-between gap-1 mt-auto">
         <div className="d-flex flex-row align-items-center gap-1">
           <span style={{ lineHeight: 0 }}>
             <Icon icon="formkit:time" width="16" height="16" />
