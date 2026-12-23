@@ -1,4 +1,3 @@
-import { motion } from "framer-motion";
 import { CircleCheck, Dot, GraduationCap, Plus, SearchX } from "lucide-react";
 import { useMemo, useRef, useState } from "react";
 import { useNavigate } from "react-router-dom";
@@ -16,7 +15,6 @@ import {
   safeRangePoints,
   SuggestionChip,
 } from "../../components/CreationFlow/CreationFlow";
-import HorizontalDashedLine from "../../components/DashedLine/HorizonetalDashedLine";
 import EmptyState from "../../components/errors/EmptyState";
 import FormErrorBanner from "../../components/errors/FormErrorBanner";
 import QueryErrorState from "../../components/errors/QueryErrorState";
@@ -71,13 +69,11 @@ function SpecialtyCard({ specialty, entry, selected, onSelect }) {
   const select = () => !disabled && onSelect(specialty.id);
 
   return (
-    <motion.div
+    <div
       role={disabled ? undefined : "button"}
       tabIndex={disabled ? undefined : 0}
       aria-pressed={disabled ? undefined : selected}
       aria-disabled={disabled || undefined}
-      whileHover={disabled || selected ? undefined : { scale: 1 }}
-      whileTap={disabled || selected ? undefined : { scale: 0.99 }}
       onClick={select}
       onKeyDown={(event) => {
         if (event.target === event.currentTarget && (event.key === "Enter" || event.key === " ")) {
@@ -85,15 +81,21 @@ function SpecialtyCard({ specialty, entry, selected, onSelect }) {
           select();
         }
       }}
-      className={`card p-2 d-flex flex-column gap-2 ${
-        selected ? "shadow-fern-100-lg border-fern-300" : "border-none border shadow-sm"
-      } ${disabled ? "bg-iron-50" : selected ? "" : "pointer-cursor"}`}
-      style={{ borderRadius: "0.85rem" }}
+      // Soft border on the card surface in both themes (no glow, which showed as a halo in dark mode). The
+      // chosen card gets the primary border the year tiles use; cards that can't be picked recede instead of
+      // turning into a grey block.
+      className={`rounded-4 p-2 d-flex flex-column gap-2 ${
+        selected ? "" : disabled ? "semester-choice--taken border" : "semester-choice border"
+      }`}
+      style={{
+        ...(!disabled && { backgroundColor: "var(--surface-card, #fff)" }),
+        ...(selected && { border: "1px solid var(--primary-color-500)" }),
+      }}
     >
       <div className="d-flex align-items-center justify-content-between gap-2">
         <div className="d-flex align-items-center gap-2 overflow-hidden">
           <div
-            className={`d-grid place-items-center rounded-3 flex-shrink-0 ${disabled ? "bg-iron-100 text-iron-400" : "primary-background-50 color-primary"}`}
+            className={`d-grid place-items-center rounded-3 flex-shrink-0 ${disabled ? "border text-iron-400" : "primary-background-50 color-primary"}`}
             style={{ height: "2.5rem", width: "2.5rem" }}
           >
             <GraduationCap size={16} />
@@ -114,11 +116,9 @@ function SpecialtyCard({ specialty, entry, selected, onSelect }) {
             </div>
           </div>
         </div>
-        {selected && <CircleCheck size={16} className="green-color flex-shrink-0" />}
-        
+        {selected && <CircleCheck size={16} className="text-primary-500 flex-shrink-0" />}
       </div>
-      <HorizontalDashedLine dashed={false} color="#ccc" thickness={0.2} />
-      <div className="d-flex align-items-center justify-content-between gap-2 font-size-xs pt-2">
+      <div className="d-flex align-items-center justify-content-between gap-2 font-size-xs border-top pt-2">
         <span className={taken ? "text-iron-500" : "fw-medium"}>
           {taken
             ? `Added · ${dateSpan(entry.existing.start_date, entry.existing.end_date)}`
@@ -130,7 +130,7 @@ function SpecialtyCard({ specialty, entry, selected, onSelect }) {
           {specialty.students_count} {specialty.students_count === 1 ? "student" : "students"}
         </span>
       </div>
-    </motion.div>
+    </div>
   );
 }
 
