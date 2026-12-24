@@ -16,6 +16,7 @@ import { formatExamDate, useJointCourseReadiness } from "./constraints/fields";
 import DiagnosticWrapper from "./DiagnosticWrapper";
 import GenerationCautions from "./GenerationCautions";
 import ExamSessionCard from "./ExamSessionCard";
+import ExamSessionDetails from "./ExamSessionDetails";
 import ExamTimetableStatusBar from "./ExamTimetableStatusBar";
 import { examTimetableConstraintMap } from "./constraints/constraintMap";
 import { useKindState, useTimetableKind } from "./TimetableKindContext";
@@ -310,6 +311,8 @@ function TimetableGrid() {
   const { data, isLoading } = kind.queries.useSlots(version?.id);
   const days = data?.data ?? [];
   const examCount = useMemo(() => days.reduce((sum, day) => sum + (day.slots?.length ?? 0), 0), [days]);
+  // The exam whose details are open: its slot and date.
+  const [session, setSession] = useState(null);
 
   return (
     <div className="d-flex flex-column w-100 gap-2 flex-grow-1 pb-2" style={{ minHeight: 0 }}>
@@ -338,7 +341,11 @@ function TimetableGrid() {
                 ) : (
                   <div className="d-flex flex-row align-items-stretch gap-2 flex-wrap">
                     {slots.map((slot) => (
-                      <ExamSessionCard key={`${slot.course_id}-${slot.start_time}`} slot={slot} />
+                      <ExamSessionCard
+                        key={`${slot.course_id}-${slot.start_time}`}
+                        slot={slot}
+                        onOpen={() => setSession({ slot, date: day.date })}
+                      />
                     ))}
                   </div>
                 )}
@@ -348,6 +355,9 @@ function TimetableGrid() {
         )}
       </div>
       <ExamTimetableStatusBar examCount={examCount} />
+      <Drawer isOpen={Boolean(session)} onClose={() => setSession(null)} placement="right" title={tr("{{Noun}} Details", { Noun: kind.Noun })}>
+        {session && <ExamSessionDetails drawerData={session} handleClose={() => setSession(null)} />}
+      </Drawer>
     </div>
   );
 }
