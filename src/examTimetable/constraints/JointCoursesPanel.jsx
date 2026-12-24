@@ -1,13 +1,13 @@
 import { Badge, BADGE_VARIANT } from "@/components/Renderer/badges";
 import { Icon } from "@iconify/react";
-import { Lock } from "lucide-react";
+import { ArrowUpRight, CalendarClock, Lock } from "lucide-react";
 import { useNavigate } from "react-router-dom";
-import { EmptyState, Section, Stats, TimeSpan, WizardFooter, WizardStep } from "../../components/SemesterTimetable/ConstraintWizard/WizardPrimitives";
-import "../../styles/jointCourseSlots.css";
+import { EmptyState, Section, Stats, WizardFooter, WizardStep } from "../../components/SemesterTimetable/ConstraintWizard/WizardPrimitives";
 import { formatExamDate, SetupNotice, useJointCourseReadiness } from "./fields";
 import { useTimetableKind } from "../TimetableKindContext";
 import Button from "../../components/Buttons/Button";
 import T, { tr } from "../../i18n/T";
+import { formatDuration } from "../../utils/semesterTimetable/timeUtils";
 /**
  * Read-only view of the exam's joint courses. Their times are set on the Joint
  * Course Timetable page; this timetable places them there, and generation waits
@@ -30,7 +30,7 @@ function JointCoursesPanel({ handleClose, constraint }) {
       return (
         <div className="d-flex flex-column gap-2">
           {[...Array(3)].map((_, index) => (
-            <div key={index} className="ctl-skeleton" style={{ height: "5rem" }} />
+            <div key={index} className="ctl-skeleton" style={{ height: "4rem" }} />
           ))}
         </div>
       );
@@ -45,7 +45,7 @@ function JointCoursesPanel({ handleClose, constraint }) {
           items={[
             { label: kind.joint.rowLabel, value: joint.length },
             { label: tr("Time set"), value: scheduled.length },
-            { label: tr("Waiting"), value: unscheduled.length },
+            { label: tr("Still need a time"), value: unscheduled.length },
           ]}
         />
 
@@ -82,7 +82,7 @@ function JointCoursesPanel({ handleClose, constraint }) {
         // While times are missing, the fallback carries the call to configure them.
         footer={
           unscheduled.length === 0 && kind.joint.path && (
-            <WizardFooter onNext={openJointTimetable} nextLabel={`Open ${kind.joint.pageName.toLowerCase()}`} nextIcon="lucide:arrow-up-right" />
+            <WizardFooter onNext={openJointTimetable} nextLabel={tr("Open {{page}}", { page: kind.joint.pageName })} nextIcon="lucide:arrow-up-right" />
           )
         }
       >
@@ -92,67 +92,108 @@ function JointCoursesPanel({ handleClose, constraint }) {
   );
 }
 
+const card = { backgroundColor: "var(--surface-card, #fff)" };
+
 /** Shown while joint courses have no time: generation is blocked until they do. */
 function ConfigureFallback({ courses, allMissing, onConfigure }) {
   const kind = useTimetableKind();
   return (
-    <div className="d-flex flex-column align-items-center text-center gap-2 border rounded-3 bg-white p-3">
-      <img src="/sss-maskot/timetable.png" alt="" aria-hidden="true" style={{ height: "140px", width: "140px", objectFit: "contain" }} />
-      <span className="fw-semibold">
-        {allMissing ? tr("Set the joint course exam times first") : `${courses.length} joint course${courses.length === 1 ? " still needs" : "s still need"} a time`}
-      </span>
-      <span className="font-size-sm text-iron-500" style={{ maxWidth: "28rem" }}>
-        This {kind.noun} timetable can't be generated until every joint course has its time. Configure{" "}
-        {courses.length === 1 ? "it" : "them"} on the {kind.joint.pageName} page, then come back and generate.
-      </span>
-      <div className="jcs-context justify-content-center mb-0">
-        {courses.map((course) => (
-          <span key={course.course_id} className="jcs-context__item jcs-context__item--warn">
-            <Icon icon="lucide:clock-alert" width={14} height={14} />
-            {course.course_title}
+    <section className="rounded-3 border d-flex flex-column" style={{ ...card, borderColor: "var(--bs-warning-border-subtle)" }}>
+      <div className="d-flex align-items-start gap-2 p-2">
+        <span className="d-grid place-items-center rounded-3 flex-shrink-0 bg-warning-subtle text-warning-emphasis" style={{ width: "2.25rem", height: "2.25rem" }}>
+          <CalendarClock size={16} />
+        </span>
+        <div className="d-flex flex-column flex-grow-1" style={{ minWidth: 0 }}>
+          <span className="fw-semibold">
+            {allMissing
+              ? tr("Set the joint course exam times first")
+              : courses.length === 1
+                ? tr("1 joint course still needs a time")
+                : tr("{{count}} joint courses still need a time", { count: courses.length })}
           </span>
-        ))}
+          <span className="font-size-xs text-iron-500">
+            {tr("This {{noun}} timetable can't be generated until every joint course has its time. Set it on the {{page}} page, then come back and generate.", {
+              noun: kind.noun,
+              page: kind.joint.pageName,
+            })}
+          </span>
+        </div>
       </div>
-      <Button className="mt-1" onClick={onConfigure}>
-        <span>Configure {kind.joint.pageName.toLowerCase()}</span>
-        <Icon icon="lucide:arrow-up-right" width={16} height={16} />
-      </Button>
-    </div>
+      <ul className="list-unstyled m-0 border-top">
+        {courses.map((course, row) => (
+          <li key={course.course_id} className={`d-flex align-items-center gap-2 px-2 py-2 ${row ? "border-top" : ""}`}>
+            <span className="d-flex flex-column flex-grow-1" style={{ minWidth: 0 }}>
+              <span className="fw-medium text-truncate" title={course.course_title}>{course.course_title}</span>
+              {course.course_code && <span className="font-size-xs text-iron-500">{course.course_code}</span>}
+            </span>
+            <Badge variant={BADGE_VARIANT.WARNING} showIcon={false} className="text-nowrap"><T>No time yet</T></Badge>
+          </li>
+        ))}
+      </ul>
+      {kind.joint.path && (
+        <div className="border-top p-2 d-flex">
+          <Button className="ms-auto" onClick={onConfigure}>
+            <span>{tr("Open {{page}}", { page: kind.joint.pageName })}</span>
+            <ArrowUpRight size={16} />
+          </Button>
+        </div>
+      )}
+    </section>
   );
 }
 
-/** The joint exam times, by date, as fixed sessions. */
+const minutesOf = (time) => {
+  const [hours, minutes] = (time ?? "").split(":").map(Number);
+  return Number.isFinite(hours) && Number.isFinite(minutes) ? hours * 60 + minutes : null;
+};
+
+/** The joint exam times as an agenda: one block per date, one row per exam, in time order. */
 function Schedules({ courses }) {
   const kind = useTimetableKind();
   const dates = [...new Set(courses.map((course) => course.joint.slot.date))];
-  return dates.map((date) => {
-    const onDate = courses.filter((course) => course.joint.slot.date === date);
-    return (
-      <Section key={date} label={formatExamDate(date, "EEEE d MMMM yyyy")} hint={`${onDate.length} joint exam${onDate.length === 1 ? "" : "s"}`}>
-        <div className="row g-2">
-          {onDate.map((course) => (
-            <div key={course.course_id} className="col-12 col-xl-6">
-              <div className="card rounded-3 p-3 h-100 d-flex flex-column gap-2 border-1 border-solid border-iron-200 bg-white">
-                <div className="d-flex flex-row align-items-start justify-content-between gap-2">
-                  <span className="cw-option__title">
-                    <TimeSpan start={course.joint.slot.start_time} end={course.joint.slot.end_time} />
-                  </span>
-                  <Badge variant={BADGE_VARIANT.SUCCESS}><T>Time set</T></Badge>
-                </div>
-                <div className="d-flex flex-column">
-                  <span className="fw-semibold text-truncate">{course.course_title}</span>
-                  <span className="cw-option__meta">{[course.course_code, formatExamDate(date, "EEE d MMM")].filter(Boolean).join(" · ")}</span>
-                </div>
-                <span className="jcs-field-hint d-flex flex-row align-items-center gap-1">
-                  <Lock size={12} /> {kind.joint.fixedBy}
-                </span>
+  return (
+    <Section
+      label={tr("Fixed exam times")}
+      hint={
+        <span className="d-inline-flex align-items-center gap-1">
+          <Lock size={11} /> {kind.joint.fixedBy}
+        </span>
+      }
+    >
+      <div className="d-flex flex-column gap-2">
+        {dates.map((date) => {
+          const onDate = courses.filter((course) => course.joint.slot.date === date);
+          return (
+            <section key={date} className="rounded-3 border d-flex" style={card}>
+              <div className="d-flex flex-column align-items-center justify-content-center px-2 py-2 border-end flex-shrink-0" style={{ width: "4.25rem" }}>
+                <span className="font-size-xs text-uppercase fw-medium text-iron-500" style={{ letterSpacing: "0.04em" }}>{formatExamDate(date, "EEE")}</span>
+                <span className="fs-5 fw-semibold lh-1 tabular-nums">{formatExamDate(date, "d")}</span>
+                <span className="font-size-xs text-iron-500">{formatExamDate(date, "MMM")}</span>
               </div>
-            </div>
-          ))}
-        </div>
-      </Section>
-    );
-  });
+              <ul className="list-unstyled m-0 flex-grow-1 d-flex flex-column" style={{ minWidth: 0 }}>
+                {onDate.map((course, row) => {
+                  const { start_time: start, end_time: end } = course.joint.slot;
+                  const length = minutesOf(end) !== null && minutesOf(start) !== null ? minutesOf(end) - minutesOf(start) : null;
+                  return (
+                    <li key={course.course_id} className={`d-flex align-items-center gap-2 px-2 py-2 ${row ? "border-top" : ""}`}>
+                      <span className="d-flex flex-column flex-shrink-0 tabular-nums" style={{ width: "6.5rem" }}>
+                        <span className="fw-semibold">{start} – {end}</span>
+                        {length > 0 && <span className="font-size-xs text-iron-500">{formatDuration(length)}</span>}
+                      </span>
+                      <span className="d-flex flex-column flex-grow-1" style={{ minWidth: 0 }}>
+                        <span className="fw-medium text-truncate" title={course.course_title}>{course.course_title}</span>
+                        {course.course_code && <span className="font-size-xs text-iron-500">{course.course_code}</span>}
+                      </span>
+                    </li>
+                  );
+                })}
+              </ul>
+            </section>
+          );
+        })}
+      </div>
+    </Section>
+  );
 }
 
 export default JointCoursesPanel;
