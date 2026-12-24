@@ -1,4 +1,5 @@
-import { Check, CircleSlash, Lock } from "lucide-react";
+import { Check, CircleSlash, Lock, Users } from "lucide-react";
+import { keepPreviousData, useQuery } from "@tanstack/react-query";
 import { useState } from "react";
 import { useDispatch } from "react-redux";
 import { EmptyState, Note, Section } from "../../components/SemesterTimetable/ConstraintWizard/WizardPrimitives";
@@ -7,6 +8,9 @@ import Button from "../../components/Buttons/Button";
 import { fromMinutes, isRange, toMinutes } from "../../utils/examTimetable/buildRequest";
 import { formatDuration } from "../../utils/semesterTimetable/timeUtils";
 import { formatExamDate, SetupNotice } from "./fields";
+import { buildGenerateRequest } from "../../utils/examTimetable/buildRequest";
+import { getExamCourseSlotOptions } from "../../services/examTimetableGeneration";
+import { useKindState } from "../TimetableKindContext";
 import { useTimetableKind } from "../TimetableKindContext";
 import T, { tr } from "../../i18n/T";
 
@@ -71,6 +75,40 @@ const optionsFor = ({ hours, length, busy, full }) => {
         blocked: clash ? tr("Clashes with {{course}}", { course: clash.name }) : full ? full : null,
       };
     });
+};
+
+/**
+ * The exam timetable checks each time on the server, halls and invigilators
+ * included (resit timetables keep the local options). Asked again whenever the
+ * constraints change, so a pick for one course updates the others' options.
+ */
+function useServerOptions({ courses, dates, constraints }) {
+  const kind = useTimetableKind();
+  const exam = useKindState((state) => state.exam);
+  const enabled = kind.id === "exam" && Boolean(exam?.id) && courses.length > 0 && dates.length > 0;
+  const request = enabled ? buildGenerateRequest(exam, null, constraints) : null;
+  if (request) {
+    delete request.exam_id;
+    delete request.version_id;
+  }
+  const body = request && { ...request, course_ids: courses, dates };
+  const query = useQuery({
+    queryKey: ["exam-course-slot-options", exam?.id, body],
+    queryFn: () => getExamCourseSlotOptions(exam.id, body),
+    enabled,
+    placeholderData: keepPreviousData,
+    staleTime: 30_000,
+  });
+  return { enabled, ...query, data: query.data?.data };
+}
+
+/** "Main Hall · Annex · 2 invigilators" for the halls generation would use. */
+const hallSummary = (halls) => {
+  const invigilators = halls.reduce((sum, hall) => sum + (hall.invigilators?.length ?? 0), 0);
+  return [
+    halls.map((hall) => `${hall.hall_name ?? tr("Hall")} (${hall.candidate_count})`).join(" · "),
+    invigilators === 1 ? tr("1 invigilator") : tr("{{count}} invigilators", { count: invigilators }),
+  ].join(" · ");
 };
 
 export function makeCourseSlotSteps(rowsOf) {
@@ -187,6 +225,9 @@ export function makeCourseSlotSteps(rowsOf) {
       if (existing) dispatch(kind.actions.removeRequest({ key: KEY, id: existing.id }));
     };
 
+    const server = useServerOptions({ courses, dates, constraints });
+    const checked = server.enabled && Boolean(server.data) && !server.isError;
+
     if (!dates.length || !courses.length) {
       return (
         <EmptyState
@@ -201,22 +242,56 @@ export function makeCourseSlotSteps(rowsOf) {
 
     return (
       <div className="d-flex flex-column gap-3">
-        <span className="font-size-xs text-iron-500">
-          {tr("{{picked}} of {{total}} courses have a time. Times that clash with another exam, or fall on a date that is already full, can't be picked.", {
-            picked,
-            total: courses.length,
-          })}
-        </span>
+        <div className="d-flex flex-column gap-1">
+          <span className="font-size-xs text-iron-500">
+            {checked
+              ? tr("{{picked}} of {{total}} courses have a time. Every time offered has free halls with enough seats and free invigilators, checked the way generation places it.", { picked, total: courses.length })
+              : tr("{{picked}} of {{total}} courses have a time. Times that clash with another exam, or fall on a date that is already full, can't be picked.", { picked, total: courses.length })}
+          </span>
+          {server.enabled && !server.data && server.isFetching && (
+            <span className="font-size-xs text-iron-500"><T>Checking halls and invigilators…</T></span>
+          )}
+          {server.enabled && server.isError && (
+            <Note icon="lucide:triangle-alert">
+              <T>Halls and invigilators could not be checked, so these times only follow the exam hours and the other exams. Generation still checks them.</T>
+            </Note>
+          )}
+        </div>
         {courses.map((courseId) => {
           const course = setup.courses.find((item) => item.course_id === courseId);
-          const length = courseLength(constraints, courseId);
           const current = rowOf(courseId);
-          const perDate = dates.map((date) => {
-            const busy = busyOn(date, courseId);
-            const max = dailyMax(constraints, date);
-            const full = max !== null && busy.length >= max ? tr("This date already has {{count}} exams, the most a day", { count: max }) : null;
-            return { date, busy, full: Boolean(full), max, options: optionsFor({ hours: hoursOf(constraints, date), length, busy, full }) };
-          });
+          const fromServer = checked ? server.data.courses?.find((item) => item.course_id === courseId && !item.error) : null;
+          const length = fromServer?.duration ?? courseLength(constraints, courseId);
+          const perDate = fromServer
+            ? fromServer.dates.map((entry) => {
+                const options = (entry.options ?? []).map((option) => ({
+                  start: option.start_time,
+                  end: option.end_time,
+                  blocked: option.available ? null : option.reasons?.map((reason) => reason.message).join(" · ") || tr("Generation could not place the exam then"),
+                  halls: option.halls ?? [],
+                  // Seats or invigilators short at this time: shown under the date, not only on hover.
+                  short: (option.reasons ?? []).filter((reason) => reason.key === "halls" || reason.key === "invigilators").map((reason) => reason.message),
+                }));
+                return {
+                  date: entry.date,
+                  busy: (entry.busy ?? []).map((exam) => ({
+                    start: toMinutes(exam.start_time),
+                    end: toMinutes(exam.end_time),
+                    name: exam.course_title ?? nameOf(setup, exam.course_id),
+                    fixed: String(exam.source ?? "").includes("joint"),
+                  })),
+                  full: options.length > 0 && (entry.options ?? []).every((option) => option.reasons?.some((reason) => reason.key === "daily_load")),
+                  max: dailyMax(constraints, entry.date),
+                  options,
+                };
+              })
+            : dates.map((date) => {
+                const busy = busyOn(date, courseId);
+                const max = dailyMax(constraints, date);
+                const full = max !== null && busy.length >= max ? tr("This date already has {{count}} exams, the most a day", { count: max }) : null;
+                return { date, busy, full: Boolean(full), max, options: optionsFor({ hours: hoursOf(constraints, date), length, busy, full }) };
+              });
+          const chosen = current?.date ? perDate.find((entry) => entry.date === current.date)?.options.find((option) => option.start === current.start_time) : null;
           const anyFree = perDate.some(({ options }) => options.some((option) => !option.blocked));
 
           return (
@@ -227,6 +302,15 @@ export function makeCourseSlotSteps(rowsOf) {
                   <span className="font-size-xs text-iron-500">
                     {[course?.course_code, tr("{{length}} exam", { length: formatDuration(length) })].filter(Boolean).join(" · ")}
                   </span>
+                  {chosen?.halls?.length > 0 && (
+                    <span className="font-size-xs d-flex align-items-center gap-1 text-truncate" style={{ minWidth: 0 }} title={hallSummary(chosen.halls)}>
+                      <Users size={12} className="flex-shrink-0 text-primary-500" />
+                      <span className="text-truncate">{hallSummary(chosen.halls)}</span>
+                    </span>
+                  )}
+                  {checked && chosen?.blocked && (
+                    <span className="font-size-xs text-warning-emphasis">{tr("This time no longer works: {{reason}}", { reason: chosen.blocked })}</span>
+                  )}
                 </div>
                 {current?.date ? (
                   <>
@@ -251,7 +335,9 @@ export function makeCourseSlotSteps(rowsOf) {
               )}
 
               <div className="d-flex flex-column">
-                {perDate.map(({ date, options, busy, full, max }, index) => (
+                {perDate.map(({ date, options, busy, full, max }, index) => {
+                  const short = options.filter((option) => option.short?.length);
+                  return (
                   <div key={date} className={`d-flex align-items-start gap-2 px-2 py-2 ${index ? "border-top" : ""}`}>
                     <span className="d-flex flex-column flex-shrink-0 pt-1" style={{ width: "4.5rem" }}>
                       <span className="fw-semibold font-size-xs">{formatExamDate(date, "EEE d")}</span>
@@ -272,7 +358,7 @@ export function makeCourseSlotSteps(rowsOf) {
                               role="radio"
                               aria-checked={selected}
                               aria-disabled={blocked ? true : undefined}
-                              title={blocked || `${option.start} – ${option.end}`}
+                              title={blocked || (option.halls?.length ? `${option.start} – ${option.end} · ${hallSummary(option.halls)}` : `${option.start} – ${option.end}`)}
                               onClick={blocked ? undefined : () => pick(courseId, date, option)}
                               className={`rounded-pill px-2 py-1 font-size-xs tabular-nums ${
                                 blocked ? "transparent-bg text-iron-400 text-decoration-line-through" : `semester-choice border ${selected ? "semester-choice--selected fw-semibold" : ""}`
@@ -294,9 +380,16 @@ export function makeCourseSlotSteps(rowsOf) {
                           .join(", ")}
                       </span>
                     )}
+                    {short.length > 0 && (
+                      <span className="font-size-xs text-iron-500">
+                        {`${tr("No hall or invigilator")}: `}
+                        {short.map((option) => `${option.start} (${option.short.join(", ")})`).join(" · ")}
+                      </span>
+                    )}
                     </div>
                   </div>
-                ))}
+                  );
+                })}
               </div>
             </section>
           );

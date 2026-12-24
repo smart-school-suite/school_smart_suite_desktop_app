@@ -62,3 +62,11 @@ export const getActiveExamTimetable = async (examId) => {
   const response = await axiosInstance.get(`exam-timetable/exam/${examId}/active-timetable`);
   return response.data;
 };
+
+// The times a course's exam can be requested at, each checked for halls and
+// invigilators as generation would place it. body: the generate request's
+// constraints plus course_ids and dates.
+export const getExamCourseSlotOptions = async (examId, body) => {
+  const response = await axiosInstance.post(`exam-timetable/exam/${examId}/course-slot-options`, body);
+  return response.data;
+};
