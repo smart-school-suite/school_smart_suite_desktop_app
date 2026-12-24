@@ -915,17 +915,80 @@ export const DailyLoadEditor = makeExamConstraintEditor({
       const load = constraints.student_daily_load_range;
       const own = Object.fromEntries((load.date_exceptions ?? []).filter((item) => item.date).map((item) => [item.date, item]));
       const excluded = constraints.operational_period?.date_exclusions ?? [];
+      const most = Number.isInteger(load.max_sessions) ? load.max_sessions : 0;
+      const fewest = Number(load.min_sessions) || 0;
+      const examDates = setup.dates.filter((date) => !excluded.includes(date));
+      // The most exams a student can sit over the period, with each date at its maximum.
+      const capacity = examDates.reduce((sum, date) => sum + (own[date]?.max_sessions ?? most), 0);
+      const ownRows = Object.values(own).sort((x, y) => x.date.localeCompare(y.date));
+      const range = fewest && fewest !== most ? `${fewest} – ${most}` : `${most}`;
+
       return [
-        { label: tr("Default limits"), step: "LIMITS", rows: [{ label: tr("Every date"), value: `${load.min_sessions} to ${load.max_sessions} exam(s)` }] },
+        {
+          label: tr("Default limits"),
+          step: "LIMITS",
+          rows: [load],
+          render: () => (
+            <Stats
+              items={[
+                { label: fewest && fewest !== most ? tr("Exams a day") : tr("Most exams a day"), value: most ? range : "—" },
+                { label: tr("Exam dates"), value: examDates.length, unit: ` / ${setup.dates.length}` },
+                { label: tr("Most exams in all"), value: capacity || "—" },
+              ]}
+            />
+          ),
+        },
         {
           label: tr("Your exam period"),
+          hint: ownRows.length
+            ? tr("{{count}} dates with their own limit.", { count: ownRows.length })
+            : tr("Every exam date uses the default limits."),
           step: "DATES",
-          rows: setup.dates.map((date) =>
-            excluded.includes(date)
-              ? { label: formatExamDate(date), value: tr("No exams"), muted: true }
-              : { label: formatExamDate(date), value: own[date] ? `At most ${own[date].max_sessions} · own limit` : `${load.min_sessions} to ${load.max_sessions}` },
-          ),
+          rows: setup.dates,
           empty: tr("Select an exam to see its dates."),
+          render: () => (
+            <div className="d-flex flex-column gap-2">
+              <DateCalendar
+                dates={setup.dates}
+                renderTile={(date) =>
+                  excluded.includes(date) ? (
+                    <DateTile date={date} tone="off" caption={tr("Off")} label={tr("no exams")} />
+                  ) : own[date] ? (
+                    <DateTile date={date} tone="on" caption={tr("Max {{count}}", { count: own[date].max_sessions })} label={tr("at most {{count}}", { count: examsLabel(own[date].max_sessions) })} />
+                  ) : (
+                    <DateTile date={date} caption={range} label={tr("default limit")} />
+                  )
+                }
+              />
+              <div className="d-flex flex-wrap align-items-center gap-3 font-size-xs text-iron-500">
+                <span className="d-inline-flex align-items-center gap-1">
+                  <span className="rounded-1 border" style={{ width: 10, height: 10, backgroundColor: "var(--surface-card, #fff)" }} />
+                  {tr("Default ({{range}} exams)", { range })}
+                </span>
+                <span className="d-inline-flex align-items-center gap-1">
+                  <span className="rounded-1" style={{ width: 10, height: 10, border: "1px solid var(--primary-color-500)" }} />
+                  <T>Own limit</T>
+                </span>
+                <span className="d-inline-flex align-items-center gap-1">
+                  <span className="rounded-1" style={{ width: 10, height: 10, border: "1px dashed var(--line, var(--iron-200))" }} />
+                  <T>No exams</T>
+                </span>
+              </div>
+            </div>
+          ),
+        },
+        {
+          label: tr("Dates with their own limit"),
+          step: "DATES",
+          rows: ownRows.map((item) => {
+            const delta = item.max_sessions - most;
+            return {
+              label: formatExamDate(item.date, "EEE d MMM"),
+              value: `${tr("At most {{count}}", { count: examsLabel(item.max_sessions) })}${most && delta ? ` · ${delta > 0 ? "+" : "−"}${Math.abs(delta)} ${tr("vs default")}` : ""}`,
+              muted: excluded.includes(item.date),
+            };
+          }),
+          empty: tr("No date has its own limit."),
         },
       ];
     },
