@@ -183,14 +183,13 @@ function DateCalendar({ dates, renderTile }) {
  */
 function DateTile({ date, tone = "neutral", caption, pressed, label, onClick, disabled = false }) {
   const off = tone === "off";
+  // Without onClick the tile only shows the date (the review).
+  const Tag = onClick || disabled ? "button" : "div";
   return (
-    <button
-      type="button"
-      onClick={onClick}
-      disabled={disabled}
-      aria-pressed={pressed}
+    <Tag
+      {...(Tag === "button" ? { type: "button", onClick, disabled, "aria-pressed": pressed } : { role: "img" })}
       aria-label={`${formatExamDate(date, "EEEE d MMMM")}${label ? `: ${label}` : ""}`}
-      className={`position-relative w-100 d-flex flex-column align-items-center gap-1 rounded-3 px-1 py-2 text-center ${off ? "transparent-bg" : ""} ${tone === "neutral" ? "semester-choice border" : ""}`}
+      className={`position-relative w-100 d-flex flex-column align-items-center gap-1 rounded-3 px-1 py-2 text-center ${off ? "transparent-bg" : ""} ${tone === "neutral" ? `border ${Tag === "button" ? "semester-choice" : ""}` : ""}`}
       style={{
         ...(tone !== "off" && { backgroundColor: "var(--surface-card, #fff)" }),
         ...(tone === "on" && { border: "1px solid color-mix(in srgb, var(--primary-color-500) 55%, transparent)" }),
@@ -211,7 +210,7 @@ function DateTile({ date, tone = "neutral", caption, pressed, label, onClick, di
       <span className={`font-size-xs text-truncate mw-100 ${off ? "text-iron-400" : tone === "on" ? "text-primary-600 fw-medium" : "text-iron-500"}`}>
         {caption ?? formatExamDate(date, "MMM")}
       </span>
-    </button>
+    </Tag>
   );
 }
 
@@ -222,6 +221,12 @@ const halves = (start, end) => {
   const clock = (value) => `${String(Math.floor(value / 60)).padStart(2, "0")}:${String(value % 60).padStart(2, "0")}`;
   return { morning: [start, clock(middle)], afternoon: [clock(middle), end] };
 };
+
+const same = (item, range) => Boolean(range) && item.start_time === range[0] && item.end_time === range[1];
+
+/** A tile is narrow: "Morning" or "Afternoon" for the presets, else the start time. */
+const ownHoursCaption = (item, split) =>
+  same(item, split?.morning) ? tr("Morning") : same(item, split?.afternoon) ? tr("Afternoon") : isRange(item.start_time, item.end_time) ? `${item.start_time}–` : tr("Own hours");
 
 function DifferentHoursStep({ setup }) {
   const op = useConstraint("operational_period");
@@ -240,10 +245,7 @@ function DifferentHoursStep({ setup }) {
     if (index >= 0) remove(index);
     else patch({ date_exceptions: [...exceptions, { date, start_time: split?.morning[0] ?? op.start_time, end_time: split?.morning[1] ?? op.end_time }] });
   };
-  const same = (item, range) => range && item.start_time === range[0] && item.end_time === range[1];
-  // A tile is narrow: "Morning" or "Afternoon" for the presets, else the start time.
-  const hoursCaption = (item) =>
-    same(item, split?.morning) ? tr("Morning") : same(item, split?.afternoon) ? tr("Afternoon") : isRange(item.start_time, item.end_time) ? `${item.start_time}–` : tr("Own hours");
+  const hoursCaption = (item) => ownHoursCaption(item, split);
   // In date order; rows from before dates were picked here may still have no date.
   const rows = exceptions
     .map((item, index) => ({ item, index }))
@@ -395,23 +397,75 @@ export const OperationalPeriodEditor = makeExamConstraintEditor({
       const op = constraints.operational_period;
       const exclusions = op.date_exclusions ?? [];
       const own = Object.fromEntries((op.date_exceptions ?? []).filter((item) => item.date).map((item) => [item.date, item]));
+      const daily = dailyMinutes(op);
+      const examDates = setup.dates.filter((date) => !exclusions.includes(date));
+      const total = examDates.reduce((sum, date) => sum + ((own[date] ? dailyMinutes(own[date]) : daily) ?? 0), 0);
+      const split = halves(op.start_time, op.end_time);
+      const ownRows = Object.values(own).sort((x, y) => x.date.localeCompare(y.date));
       return [
-        { label: tr("Daily hours"), step: "HOURS", rows: [{ label: tr("Every date"), value: `${op.start_time} – ${op.end_time}` }] },
+        {
+          label: tr("Daily hours"),
+          step: "HOURS",
+          rows: [op],
+          render: () => (
+            <Stats
+              items={[
+                { label: tr("Every exam date"), value: isRange(op.start_time, op.end_time) ? `${op.start_time} – ${op.end_time}` : "—" },
+                { label: tr("Exam dates"), value: examDates.length, unit: ` / ${setup.dates.length}` },
+                { label: tr("Exam time in all"), value: total ? formatDuration(total) : "—" },
+              ]}
+            />
+          ),
+        },
         {
           label: tr("Your exam period"),
-          hint: `${setup.dates.length - exclusions.length} of ${setup.dates.length} dates have exams`,
+          hint: setup.dates.length
+            ? tr("{{open}} of {{total}} dates have exams.", { open: examDates.length, total: setup.dates.length })
+            : undefined,
           step: "DATES",
-          rows: setup.dates.map((date) =>
-            exclusions.includes(date)
-              ? { label: formatExamDate(date), value: tr("No exams"), muted: true }
-              : { label: formatExamDate(date), value: own[date] ? `${own[date].start_time} – ${own[date].end_time} · own hours` : `${op.start_time} – ${op.end_time}` },
-          ),
+          rows: setup.dates,
           empty: tr("Select an exam to see its dates."),
+          render: () => (
+            <div className="d-flex flex-column gap-2">
+              <DateCalendar
+                dates={setup.dates}
+                renderTile={(date) =>
+                  exclusions.includes(date) ? (
+                    <DateTile date={date} tone="off" caption={tr("Off")} label={tr("no exams")} />
+                  ) : own[date] ? (
+                    <DateTile date={date} tone="on" caption={ownHoursCaption(own[date], split)} label={`${own[date].start_time} – ${own[date].end_time}`} />
+                  ) : (
+                    <DateTile date={date} label={`${op.start_time} – ${op.end_time}`} />
+                  )
+                }
+              />
+              <div className="d-flex flex-wrap align-items-center gap-3 font-size-xs text-iron-500">
+                <span className="d-inline-flex align-items-center gap-1">
+                  <span className="rounded-1 border" style={{ width: 10, height: 10, backgroundColor: "var(--surface-card, #fff)" }} />
+                  <T>Daily hours</T>
+                </span>
+                <span className="d-inline-flex align-items-center gap-1">
+                  <span className="rounded-1" style={{ width: 10, height: 10, border: "1px solid var(--primary-color-500)" }} />
+                  <T>Own hours</T>
+                </span>
+                <span className="d-inline-flex align-items-center gap-1">
+                  <span className="rounded-1" style={{ width: 10, height: 10, border: "1px dashed var(--line, var(--iron-200))" }} />
+                  <T>No exams</T>
+                </span>
+              </div>
+            </div>
+          ),
         },
         {
           label: tr("Different hours"),
           step: "EXCEPTIONS",
-          rows: Object.values(own).map((item) => ({ label: formatExamDate(item.date), value: `${item.start_time} – ${item.end_time}` })),
+          rows: ownRows.map((item) => {
+            const minutes = dailyMinutes(item);
+            return {
+              label: formatExamDate(item.date, "EEE d MMM"),
+              value: `${item.start_time} – ${item.end_time}${minutes ? ` · ${formatDuration(minutes)}` : ""}`,
+            };
+          }),
           empty: tr("Every date uses the daily hours."),
         },
       ];

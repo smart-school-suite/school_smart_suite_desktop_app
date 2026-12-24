@@ -33,7 +33,8 @@ import T, { tr } from "../../i18n/T";
  *   intro: { title, description, points, example }
  *   steps: [{ step, label, title, description, outline, Component, valid?(ctx) }]
  *     Component gets { setup, constraint, constraints, state, setState, goToStep }.
- *   review: { description, sections(ctx) => [{ label, hint, step, rows: [{ label, value, muted }], empty }] }
+ *   review: { description, sections(ctx) => [{ label, hint, step, rows: [{ label, value, muted }], empty, render? }] }
+ *     render?(): custom content in place of the rows (shown when rows is not empty).
  *   saveLabel, savedTitle, turnOff?: { label, isOn(constraints), apply(dispatch, kind) }
  *   initialState?(constraints, setup): state shared by the steps (e.g. chosen dates).
  * ctx is { constraints, setup, state }.
@@ -164,6 +165,8 @@ export function makeExamConstraintEditor(editor) {
           >
             {section.rows.length === 0 ? (
               <span className="cw-muted font-size-xs">{section.empty ?? tr("Nothing set.")}</span>
+            ) : section.render ? (
+              section.render()
             ) : (
               <DayList>
                 {section.rows.map((row, rowIndex) => (
