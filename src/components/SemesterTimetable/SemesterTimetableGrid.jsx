@@ -19,6 +19,7 @@ import { ChevronDown, Coffee, GraduationCap, Users } from "lucide-react";
 import { Fragment, useEffect, useMemo, useState } from "react";
 import { useDispatch, useSelector } from "react-redux";
 import SemesterTimetableError from "../../DrawerContent/SemesterTimetable/Error/SemesterTimetableError";
+import LessonDetails from "../../DrawerContent/SemesterTimetable/LessonDetails";
 import TimetableStatusBar from "./TimetableStatusBar";
 import {
   isJointSlot,
@@ -419,6 +420,8 @@ function TimetableGrid() {
   );
   const { data: timetable, isLoading: isTimetableLoading } =
     useGetTimetableSlots(timetableVersion?.id);
+  // The lesson whose details are open: { slot, day, versionId }.
+  const [lesson, setLesson] = useState(null);
   const lessonCount = useMemo(
     () =>
       (timetable?.data ?? []).reduce(
@@ -477,7 +480,10 @@ function TimetableGrid() {
                         </Fragment>
                       ) : (
                         <Fragment key={`${slot.start_time}-${slot.end_time}`}>
-                          <PeriodCard slot={slot} />
+                          <PeriodCard
+                            slot={slot}
+                            onOpen={() => setLesson({ slot, day: day.day, versionId: timetableVersion?.id })}
+                          />
                         </Fragment>
                       ),
                     )}
@@ -489,6 +495,9 @@ function TimetableGrid() {
         )}
       </div>
       <TimetableStatusBar slotCount={lessonCount} />
+      <Drawer isOpen={Boolean(lesson)} onClose={() => setLesson(null)} placement="right" title={tr("Lesson Details")}>
+        {lesson && <LessonDetails drawerData={lesson} handleClose={() => setLesson(null)} />}
+      </Drawer>
     </div>
   );
 }
