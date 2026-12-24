@@ -2525,12 +2525,15 @@ textarea::-webkit-scrollbar-thumb:hover {
   height: 1.5rem;
   border: 1px solid var(--app-sidebar-line);
   box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
-  opacity: 0.6;
-  transform: translate(50%, -50%);
+  /* Shown while the sidebar is hovered or focused, and only 0.6rem past its
+     edge, so it never covers the page title, which starts at the gutter. */
+  opacity: 0;
+  transform: translate(40%, -50%);
   transition: opacity 0.15s ease, color 0.15s ease, border-color 0.15s ease;
 }
 
 .app-sidebar:hover .app-sidebar__toggle,
+.app-sidebar:focus-within .app-sidebar__toggle,
 .app-sidebar__toggle:focus-visible {
   opacity: 1;
 }
