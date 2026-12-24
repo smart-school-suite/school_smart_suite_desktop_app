@@ -1,5 +1,5 @@
 import { format, parseISO, startOfWeek } from "date-fns";
-import { CircleCheck, Clock } from "lucide-react";
+import { Check, CircleCheck, Clock } from "lucide-react";
 import { useState } from "react";
 import { useDispatch } from "react-redux";
 import LimitInput from "../../DrawerContent/SemesterTimetable/Constraints/Schedule/DailyClassLimit/LimitInput";
@@ -7,9 +7,10 @@ import { Note, OptionTile, Section, Stats } from "../../components/SemesterTimet
 import { isRange, toMinutes } from "../../utils/examTimetable/buildRequest";
 import { formatDuration } from "../../utils/semesterTimetable/timeUtils";
 import { makeExamConstraintEditor } from "./ExamConstraintWizard";
-import { EntitySelect, ExamDateSelect, formatExamDate, SetupNotice, TimeRange } from "./fields";
+import { ExamDateSelect, formatExamDate, SetupNotice, TimeRange } from "./fields";
 import { useKindState, useTimetableKind } from "../TimetableKindContext";
 import Button from "../../components/Buttons/Button";
+import SearchInput from "../../components/FormComponents/InputComponents/SearchInput";
 import T, { tr } from "../../i18n/T";
 
 const useConstraint = (key) => useKindState((state) => state.constraints?.[key]);
@@ -505,46 +506,121 @@ function DefaultLengthStep({ constraints }) {
   );
 }
 
+/** The next preset after the default (a practical exam usually runs longer), else the one before. */
+const firstOwnLength = (base) => DURATIONS.find((length) => length > base) ?? [...DURATIONS].reverse().find((length) => length < base) ?? base;
+
 function CourseLengthsStep({ setup }) {
   const duration = useConstraint("session_duration");
   const patch = usePatch("session_duration");
   const exceptions = duration.course_exceptions ?? [];
+  const base = Number(duration.duration) || 0;
+  const [query, setQuery] = useState("");
+  const indexOf = (courseId) => exceptions.findIndex((item) => item.course_id === courseId);
   const update = (index, changes) => patch({ course_exceptions: exceptions.map((item, i) => (i === index ? { ...item, ...changes } : item)) });
+  const toggle = (courseId) => {
+    const index = indexOf(courseId);
+    if (index >= 0) patch({ course_exceptions: exceptions.filter((_, i) => i !== index) });
+    else patch({ course_exceptions: [...exceptions, { course_id: courseId, duration: firstOwnLength(base) }] });
+  };
+
+  const needle = query.trim().toLowerCase();
+  // By title, and kept in place when selected so the list doesn't jump.
+  const courses = [...setup.courses]
+    .sort((x, y) => (x.course_title ?? "").localeCompare(y.course_title ?? ""))
+    .filter((course) => !needle || `${course.course_title ?? ""} ${course.course_code ?? ""}`.toLowerCase().includes(needle));
+  // Rows saved for a course that is no longer on the exam.
+  const orphans = exceptions.filter((item) => item.course_id && !setup.courses.some((course) => course.course_id === item.course_id)).length;
 
   return (
-    <>
+    <Section
+      label={tr("Courses")}
+      hint={
+        base
+          ? tr("Select a course to give its exam its own length. Every other course's exam lasts {{length}}.", { length: formatDuration(base) })
+          : tr("Select a course to give its exam its own length.")
+      }
+      action={
+        exceptions.length > 0 && (
+          <Button variant="link" onClick={() => patch({ course_exceptions: [] })}>
+            <T>Clear all</T>
+          </Button>
+        )
+      }
+    >
       <SetupNotice {...setup} />
-      <DateRows
-        label={tr("Courses with their own length")}
-        hint={tr("For example a practical exam.")}
-        addLabel={<T>Add course</T>}
-        rows={exceptions}
-        empty={tr("Every course's exam lasts the same length.")}
-        onAdd={() => patch({ course_exceptions: [...exceptions, { course_id: null, duration: duration.duration }] })}
-        onRemove={(index) => patch({ course_exceptions: exceptions.filter((_, i) => i !== index) })}
-        renderRow={(exception, index) => ({
-          head: (
-            <EntitySelect
-              value={exception.course_id}
-              placeholder={tr("Course")}
-              onChange={(courseId) => update(index, { course_id: courseId })}
-              options={setup.courses.map((course) => ({
-                value: course.course_id,
-                label: course.course_title,
-                disabled: exceptions.some((item, i) => i !== index && item.course_id === course.course_id),
-              }))}
-            />
-          ),
-          body: (
-            <div className="cw-options cw-options--compact" role="radiogroup" aria-label={tr("Exam length")}>
-              {lengthsWith(Number(exception.duration)).map((length) => (
-                <OptionTile key={length} selected={Number(exception.duration) === length} onClick={() => update(index, { duration: length })} title={formatDuration(length)} />
-              ))}
+      {setup.courses.length > 0 && (
+        <div className="d-flex flex-column gap-2">
+          <div className="d-flex align-items-center gap-2">
+            <div className="flex-grow-1">
+              <SearchInput placeholder={tr("Find a course by title or code")} value={query} onChange={setQuery} />
             </div>
-          ),
-        })}
-      />
-    </>
+            <span className="font-size-xs text-iron-500 text-nowrap">
+              {tr("{{count}} of {{total}} with their own length", { count: exceptions.length, total: setup.courses.length })}
+            </span>
+          </div>
+
+          {courses.length === 0 ? (
+            <span className="cw-muted font-size-xs">{tr("No course matches “{{query}}”.", { query: query.trim() })}</span>
+          ) : (
+            <ul className="list-unstyled m-0 rounded-3 border d-flex flex-column" style={{ backgroundColor: "var(--surface-card, #fff)" }}>
+              {courses.map((course, row) => {
+                const index = indexOf(course.course_id);
+                const own = index >= 0 ? exceptions[index] : null;
+                const length = Number(own?.duration);
+                return (
+                  <li key={course.course_id} className={`d-flex flex-column ${row ? "border-top" : ""}`}>
+                    <button
+                      type="button"
+                      onClick={() => toggle(course.course_id)}
+                      aria-pressed={Boolean(own)}
+                      className="transparent-bg border-0 w-100 d-flex align-items-center gap-2 px-2 py-2 text-start hover-bg-iron-50"
+                    >
+                      <span
+                        className={`d-grid place-items-center rounded-1 flex-shrink-0 ${own ? "primary-background text-white" : "border"}`}
+                        style={{ width: "1rem", height: "1rem" }}
+                        aria-hidden="true"
+                      >
+                        {own && <Check size={11} strokeWidth={3} />}
+                      </span>
+                      <span className="d-flex flex-column flex-grow-1" style={{ minWidth: 0 }}>
+                        <span className="fw-medium text-truncate" title={course.course_title}>{course.course_title}</span>
+                        {course.course_code && <span className="font-size-xs text-iron-500">{course.course_code}</span>}
+                      </span>
+                      <span className={`font-size-xs text-nowrap tabular-nums ${own ? "text-primary-600 fw-semibold" : "text-iron-500"}`}>
+                        {own ? formatDuration(length) : base ? tr("{{length}} · default", { length: formatDuration(base) }) : null}
+                      </span>
+                    </button>
+                    {own && (
+                      <div className="d-flex flex-wrap gap-1 pe-2 pb-2" role="radiogroup" aria-label={tr("Exam length of {{course}}", { course: course.course_title })} style={{ paddingLeft: "2rem" }}>
+                        {lengthsWith(length).map((option) => (
+                          <button
+                            key={option}
+                            type="button"
+                            role="radio"
+                            aria-checked={length === option}
+                            onClick={() => update(index, { duration: option })}
+                            className={`semester-choice border rounded-pill px-2 py-1 font-size-xs tabular-nums ${length === option ? "semester-choice--selected fw-semibold" : ""}`}
+                          >
+                            {formatDuration(option)}
+                            {option === base && <span className="text-iron-500 fw-normal"> · {tr("default")}</span>}
+                          </button>
+                        ))}
+                      </div>
+                    )}
+                  </li>
+                );
+              })}
+            </ul>
+          )}
+
+          {orphans > 0 && (
+            <Note icon="lucide:triangle-alert">
+              {tr("{{count}} saved course lengths are for courses no longer on this exam. They are ignored; Clear all removes them.", { count: orphans })}
+            </Note>
+          )}
+        </div>
+      )}
+    </Section>
   );
 }
 
