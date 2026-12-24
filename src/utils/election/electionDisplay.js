@@ -63,14 +63,14 @@ export const personName = (person, fallback = "Unnamed") =>
   person?.username ||
   fallback;
 
-const toDate = (value) => {
+export const toElectionDate = (value) => {
   if (!value) return null;
   const date = value instanceof Date ? value : parseISO(String(value).replace(" ", "T"));
   return isValid(date) ? date : null;
 };
 
 export const formatElectionDate = (value, pattern = "d MMM yyyy") => {
-  const date = toDate(value);
+  const date = toElectionDate(value);
   return date ? format(date, pattern) : "—";
 };
 
@@ -80,7 +80,7 @@ export const formatRange = (start, end) =>
   `${formatElectionDate(start, "d MMM")} – ${formatElectionDate(end, "d MMM yyyy")}`;
 
 export const relativeTo = (value) => {
-  const date = toDate(value);
+  const date = toElectionDate(value);
   return date ? formatDistanceToNowStrict(date, { addSuffix: true }) : null;
 };
 
