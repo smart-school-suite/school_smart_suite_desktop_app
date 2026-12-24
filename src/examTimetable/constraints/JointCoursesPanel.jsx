@@ -1,6 +1,10 @@
 import { Badge, BADGE_VARIANT } from "@/components/Renderer/badges";
 import { Icon } from "@iconify/react";
 import { ArrowUpRight, CalendarClock, Clock, Lock, Users } from "lucide-react";
+import { useState } from "react";
+import CustomModal from "../../components/Modals/Modal";
+import { Fact, Section as DetailSection } from "../../components/Details/DetailParts";
+import { MODAL_SIZE } from "@/constants/ui";
 import { useNavigate } from "react-router-dom";
 import { EmptyState, Stats, WizardFooter, WizardStep } from "../../components/SemesterTimetable/ConstraintWizard/WizardPrimitives";
 import { formatExamDate, SetupNotice, useJointCourseReadiness } from "./fields";
@@ -19,6 +23,7 @@ function JointCoursesPanel({ handleClose, constraint }) {
   const readiness = useJointCourseReadiness();
   const { exam, setup, joint, scheduled, unscheduled, isLoading, error } = readiness;
   const own = setup?.exam?.specialty_name ?? null;
+  const [viewing, setViewing] = useState(null);
 
   const openJointTimetable = () => {
     handleClose();
@@ -50,9 +55,9 @@ function JointCoursesPanel({ handleClose, constraint }) {
           ]}
         />
 
-        {unscheduled.length > 0 && <ConfigureFallback courses={unscheduled} own={own} onConfigure={openJointTimetable} />}
+        {unscheduled.length > 0 && <ConfigureFallback courses={unscheduled} own={own} onConfigure={openJointTimetable} onOpen={setViewing} />}
 
-        {scheduled.length > 0 && <Schedules courses={scheduled} own={own} />}
+        {scheduled.length > 0 && <Schedules courses={scheduled} own={own} onOpen={setViewing} />}
       </div>
     );
   };
@@ -89,9 +94,22 @@ function JointCoursesPanel({ handleClose, constraint }) {
       >
         {body()}
       </WizardStep>
+
+      <CustomModal show={Boolean(viewing)} handleClose={() => setViewing(null)} size={MODAL_SIZE.MD} centered>
+        {viewing && (
+          <JointExamDetails
+            course={viewing}
+            own={own}
+            handleClose={() => setViewing(null)}
+            onOpenPage={kind.joint.path ? () => { setViewing(null); openJointTimetable(); } : null}
+          />
+        )}
+      </CustomModal>
     </div>
   );
 }
+
+const card = { backgroundColor: "var(--surface-card, #fff)" };
 
 const minutesOf = (time) => {
   const [hours, minutes] = (time ?? "").split(":").map(Number);
@@ -106,13 +124,29 @@ const sharedWith = (course, own) => (course.joint?.specialties ?? []).filter((na
  * shared with, and its fixed time (or that it has none yet). Every card here
  * is joint, so the workspace's joint badge is left out.
  */
-function JointExamCard({ course, own }) {
+const lengthOf = (slot) =>
+  slot && minutesOf(slot.end_time) !== null && minutesOf(slot.start_time) !== null ? minutesOf(slot.end_time) - minutesOf(slot.start_time) : null;
+
+function JointExamCard({ course, own, onOpen }) {
   const slot = course.joint?.slot;
   const others = sharedWith(course, own);
-  const length = slot && minutesOf(slot.end_time) !== null && minutesOf(slot.start_time) !== null ? minutesOf(slot.end_time) - minutesOf(slot.start_time) : null;
+  const length = lengthOf(slot);
 
   return (
-    <div className="card font-size-sm p-2 d-flex flex-column gap-2 shadow-sm border" style={{ width: "calc(50% - 0.25rem)", minWidth: 0, overflow: "hidden", borderRadius: "0.85rem" }}>
+    <div
+      role="button"
+      tabIndex={0}
+      aria-label={tr("{{course}}: details", { course: course.course_title })}
+      onClick={() => onOpen(course)}
+      onKeyDown={(event) => {
+        if (event.target === event.currentTarget && (event.key === "Enter" || event.key === " ")) {
+          event.preventDefault();
+          onOpen(course);
+        }
+      }}
+      className="card font-size-sm p-2 d-flex flex-column gap-2 shadow-sm border pointer-cursor hover-bg-iron-50"
+      style={{ width: "calc(50% - 0.25rem)", minWidth: 0, overflow: "hidden", borderRadius: "0.85rem" }}
+    >
       <div className="d-flex flex-column gap-1">
         <span
           className="fw-semibold text-break"
@@ -148,14 +182,93 @@ function JointExamCard({ course, own }) {
   );
 }
 
-const Cards = ({ courses, own }) => (
+const Cards = ({ courses, own, onOpen }) => (
   <div className="d-flex flex-wrap gap-2">
-    {courses.map((course) => <JointExamCard key={course.course_id} course={course} own={own} />)}
+    {courses.map((course) => <JointExamCard key={course.course_id} course={course} own={own} onOpen={onOpen} />)}
   </div>
 );
 
+/**
+ * A joint exam's details, in a dialog over the drawer: the course, its fixed
+ * time, and every specialty sitting it. Its time can only change on the joint
+ * course timetable page, which the footer opens.
+ */
+function JointExamDetails({ course, own, handleClose, onOpenPage }) {
+  const kind = useTimetableKind();
+  const slot = course.joint?.slot;
+  const length = lengthOf(slot);
+  const specialties = course.joint?.specialties ?? [];
+
+  return (
+    <div className="d-flex flex-column font-size-sm">
+      <div className="d-flex align-items-start gap-2 p-2 border-bottom">
+        <div className="d-flex flex-column gap-1 flex-grow-1" style={{ minWidth: 0 }}>
+          <div className="d-flex align-items-center gap-2 flex-wrap">
+            {course.course_code && (
+              <span className="rounded-pill border px-2 font-size-xs fw-semibold text-iron-500 tabular-nums">{course.course_code}</span>
+            )}
+            <Badge variant="primary" showIcon={false}>
+              <span className="d-inline-flex align-items-center gap-1">
+                <Users size={11} /> {tr("Joint {{noun}}", { noun: kind.noun })}
+              </span>
+            </Badge>
+          </div>
+          <span className="fs-6 fw-semibold text-break lh-sm">{course.course_title}</span>
+        </div>
+        <Button variant="ghost" onClick={handleClose} aria-label={tr("Close")}>
+          <Icon icon="lucide:x" width={18} height={18} />
+        </Button>
+      </div>
+
+      <div className="d-flex flex-column gap-3 p-2">
+        <section className="border rounded-3 d-flex flex-row overflow-hidden" style={card}>
+          <Fact label={tr("Date")} value={slot ? formatExamDate(slot.date, "EEE d MMM yyyy") : tr("Not set")} />
+          <Fact label={tr("Time")} value={slot ? `${slot.start_time} – ${slot.end_time}` : tr("Not set")} />
+          <Fact label={tr("Length")} value={length > 0 ? formatDuration(length) : null} last />
+        </section>
+
+        {!slot && (
+          <div className="d-flex align-items-center gap-2 rounded-3 p-2 bg-warning-subtle text-warning-emphasis">
+            <CalendarClock size={16} className="flex-shrink-0" />
+            <span>{tr("No time yet, so this {{noun}} timetable can't be generated.", { noun: kind.noun })}</span>
+          </div>
+        )}
+
+        <DetailSection title={specialties.length === 1 ? tr("Sat by 1 specialty") : tr("Sat by {{count}} specialties", { count: specialties.length || tr("several") })}>
+          {specialties.length > 0 && (
+            <ul className="list-unstyled m-0 rounded-3 border d-flex flex-column scrollbar-sm overflow-auto" style={{ ...card, maxHeight: "15rem" }}>
+              {specialties.map((name, index) => (
+                <li key={name} className={`d-flex align-items-center justify-content-between gap-2 px-2 py-2 ${index ? "border-top" : ""}`} style={{ minWidth: 0 }}>
+                  <span className="text-truncate" title={name}>{name}</span>
+                  {name === own && (
+                    <span className="rounded-pill px-2 font-size-xs text-nowrap primary-background-50 color-primary flex-shrink-0">
+                      {tr("This {{noun}}", { noun: kind.noun })}
+                    </span>
+                  )}
+                </li>
+              ))}
+            </ul>
+          )}
+        </DetailSection>
+      </div>
+
+      <div className="d-flex align-items-center gap-2 border-top p-2">
+        <span className="d-inline-flex align-items-center gap-1 font-size-xs text-iron-500 flex-grow-1">
+          <Lock size={11} /> {kind.joint.fixedBy}
+        </span>
+        {onOpenPage && (
+          <Button size="sm" onClick={onOpenPage}>
+            <span>{slot ? tr("Change time") : tr("Set time")}</span>
+            <ArrowUpRight size={14} />
+          </Button>
+        )}
+      </div>
+    </div>
+  );
+}
+
 /** Shown while joint courses have no time: generation is blocked until they do. */
-function ConfigureFallback({ courses, own, onConfigure }) {
+function ConfigureFallback({ courses, own, onConfigure, onOpen }) {
   const kind = useTimetableKind();
   return (
     <section className="d-flex flex-column gap-2">
@@ -174,13 +287,13 @@ function ConfigureFallback({ courses, own, onConfigure }) {
           </Button>
         )}
       </div>
-      <Cards courses={courses} own={own} />
+      <Cards courses={courses} own={own} onOpen={onOpen} />
     </section>
   );
 }
 
 /** The fixed joint exam times, grouped by date in time order. */
-function Schedules({ courses, own }) {
+function Schedules({ courses, own, onOpen }) {
   const kind = useTimetableKind();
   const dates = [...new Set(courses.map((course) => course.joint.slot.date))];
   return (
@@ -196,7 +309,7 @@ function Schedules({ courses, own }) {
           <span className="font-size-xs fw-semibold text-iron-500 text-uppercase" style={{ letterSpacing: "0.04em" }}>
             {formatExamDate(date, "EEEE d MMMM")}
           </span>
-          <Cards courses={courses.filter((course) => course.joint.slot.date === date)} own={own} />
+          <Cards courses={courses.filter((course) => course.joint.slot.date === date)} own={own} onOpen={onOpen} />
         </div>
       ))}
     </section>
