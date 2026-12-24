@@ -2,9 +2,11 @@ import { Icon } from "@iconify/react";
 import { AnimatePresence, motion } from "framer-motion";
 import { useMemo, useState } from "react";
 import toast from "react-hot-toast";
-import { useDispatch } from "react-redux";
+import { useDispatch, useStore } from "react-redux";
 import { Drawer } from "../components/drawer/Drawer";
+import ToastSuccess from "../components/Toast/ToastSuccess";
 import ToastWarning from "../components/Toast/ToastWarning";
+import { defaultConstraints } from "../Slices/ExamTimetable/examTimetableSlice";
 import { constraintCount } from "../utils/examTimetable/buildRequest";
 import { SCHEDULER_STATUS } from "../utils/semesterTimetable/schedulerStatus";
 import { examTimetableConstraintMap } from "./constraints/constraintMap";
@@ -140,6 +142,38 @@ const matches = (constraint, category, query) =>
     .filter(Boolean)
     .every((term) => [constraint.name, constraint.description, category].filter(Boolean).join(" ").toLowerCase().includes(term));
 
+// The constraints a user can set and clear here (joint courses are read only).
+const CLEARABLE = [
+  "operational_period",
+  "session_duration",
+  "student_daily_load_range",
+  "candidates_per_invigilator",
+  "course_requested_slot",
+  "requested_assignment",
+  "hall_requested_slot",
+  "invigilator_requested_slot",
+];
+
+/**
+ * Whether a constraint is set: a request list with entries, the exams-per-day
+ * limit turned on, a ratio, or the exam hours and exam length changed from
+ * their defaults (they always apply, so clearing them restores the default).
+ */
+const isConfigured = (constraints, key) => {
+  const value = constraints?.[key];
+  if (Array.isArray(value)) return value.length > 0;
+  if (key === "student_daily_load_range") return Boolean(value?.enabled);
+  if (key === "candidates_per_invigilator") return Number(value) > 0;
+  if (key === "operational_period" || key === "session_duration") {
+    const base = defaultConstraints()[key];
+    return Object.keys(base).some((field) => JSON.stringify(value?.[field] ?? null) !== JSON.stringify(base[field]));
+  }
+  return false;
+};
+
+// Only the latest clear can be undone: a new one replaces the previous toast.
+let lastUndoToast = null;
+
 function ConstraintNavigator() {
   const kind = useTimetableKind();
   const { data, isLoading, error } = kind.queries.useConstraints();
@@ -172,11 +206,82 @@ function ConstraintNavigator() {
   const close = () => setActive(null);
   const Editor = active ? examTimetableConstraintMap[active.key]?.component : null;
 
+  const dispatch = useDispatch();
+  const store = useStore();
+  const configured = new Set(CLEARABLE.filter((key) => isConfigured(values, key)));
+  const current = () => store.getState()[kind.stateKey];
+
+  // Clearing acts at once and offers Undo, so a click is never lost to a confirm
+  // step. Undo only applies to the exam it was cleared for.
+  const offerUndo = ({ title, description, previous }) => {
+    const examId = current()?.exam?.id ?? null;
+    if (lastUndoToast) toast.remove(lastUndoToast);
+    const id = (lastUndoToast = `exam-constraint-undo-${Date.now()}`);
+    const dismiss = () => {
+      toast.dismiss(id);
+      setTimeout(() => toast.remove(id), 200);
+    };
+    toast.custom(
+      (t) => (
+        <ToastSuccess
+          title={title}
+          description={description}
+          active={t.visible}
+          closeToast={dismiss}
+          action={{
+            label: tr("Undo"),
+            seconds: 8,
+            onClick: () => {
+              dismiss();
+              if ((current()?.exam?.id ?? null) !== examId) return;
+              Object.entries(previous).forEach(([key, value]) => dispatch(kind.actions.setConstraint({ key, value })));
+            },
+          }}
+        />
+      ),
+      { id, duration: Infinity },
+    );
+  };
+
+  const reset = (key) => dispatch(kind.actions.setConstraint({ key, value: defaultConstraints()[key] }));
+
+  const removeConstraint = (constraint) => {
+    const previous = { [constraint.key]: current()?.constraints?.[constraint.key] };
+    reset(constraint.key);
+    offerUndo({
+      title: tr("Constraint Removed"),
+      description: ["operational_period", "session_duration"].includes(constraint.key)
+        ? tr("{{name}} is back to its default.", { name: constraint.name })
+        : tr("{{name}} is no longer configured.", { name: constraint.name }),
+      previous,
+    });
+  };
+
+  const clearAll = () => {
+    const saved = current()?.constraints ?? {};
+    const previous = Object.fromEntries([...configured].map((key) => [key, saved[key]]));
+    configured.forEach(reset);
+    offerUndo({
+      title: tr("Constraints Cleared"),
+      description: tr("All constraint settings of this {{noun}} were removed.", { noun: kind.noun }),
+      previous,
+    });
+  };
+
   return (
     <section className="ctl-group ctl-group--constraints">
       <div className="ctl-group__head" role="presentation">
         <span className="ctl-group__title"><T>Constraints</T></span>
-        {total > 0 && <span className="ctl-group__count">{total}</span>}
+        {total > 0 && (
+          <span className="ctl-group__count">
+            {configured.size > 0 && !disabled ? tr("{{count}} of {{total}} set", { count: configured.size, total }) : total}
+          </span>
+        )}
+        {configured.size > 0 && !disabled && (
+          <button type="button" className="ctl-head-action" title={tr("Remove every constraint setting (you can undo)")} onClick={clearAll}>
+            <T>Clear all</T>
+          </button>
+        )}
       </div>
 
       {total > 0 && (
@@ -237,8 +342,9 @@ function ConstraintNavigator() {
                           const tag = typeTag(constraint.type);
                           const count = readOnly ? 0 : constraintCount(values, constraint.key);
                           const waiting = readOnly && kind.joint.needsTime ? jointReadiness.unscheduled.length : 0;
+                          const isSet = ready && !readOnly && configured.has(constraint.key);
                           return (
-                            <li key={constraint.id}>
+                            <li key={constraint.id} className={`ctl-row ${isSet ? "is-set has-action" : ""}`}>
                               <button
                                 type="button"
                                 className={`ctl-item ${active?.key === constraint.key ? "is-active" : ""}`}
@@ -252,7 +358,11 @@ function ConstraintNavigator() {
                                       : constraint.description || constraint.name
                                 }
                               >
-                                <span className="ctl-item__label">{constraint.name}</span>
+                                <span className={`ctl-dot ${isSet ? "is-set" : ""}`} aria-hidden="true" />
+                                <span className="ctl-item__label">
+                                  {constraint.name}
+                                  {isSet && <span className="visually-hidden"> ({tr("configured")})</span>}
+                                </span>
                                 <span className="ctl-item__meta">
                                   {waiting > 0 && <span className="ctl-tag ctl-tag--warn">{waiting} to set</span>}
                                   {count > 0 && <span className="ctl-tag ctl-tag--latest">{count}</span>}
@@ -267,6 +377,20 @@ function ConstraintNavigator() {
                                   )}
                                 </span>
                               </button>
+                              {isSet && (
+                                <button
+                                  type="button"
+                                  className="ctl-remove"
+                                  title={tr("Remove {{name}} settings (you can undo)", { name: constraint.name })}
+                                  aria-label={tr("Remove {{name}} settings", { name: constraint.name })}
+                                  onClick={(event) => {
+                                    event.stopPropagation();
+                                    removeConstraint(constraint);
+                                  }}
+                                >
+                                  <Icon icon="lucide:x" width={13} height={13} />
+                                </button>
+                              )}
                             </li>
                           );
                         })}
