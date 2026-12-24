@@ -2,7 +2,7 @@ import { Icon } from "@iconify/react";
 import { Users } from "lucide-react";
 import { Badge } from "../components/Renderer/badges";
 import { useTimetableKind } from "./TimetableKindContext";
-import T, { tr } from "../i18n/T";
+import { tr } from "../i18n/T";
 
 const SOURCE_LABELS = {
   get course_requested_slot() { return tr("Requested time"); },
@@ -35,8 +35,9 @@ export const sessionInvigilators = (halls = []) => {
 /**
  * One exam in the generated exam (or resit) timetable, in the semester
  * timetable's lecture card style. A joint exam (shared with other
- * specialties, fixed before generation) carries a badge. Long hall and
- * invigilator lists are cut to one line: the full lists are in the details.
+ * specialties, fixed before generation) carries a badge. The halls and
+ * their seats are in the details only; long invigilator lists are cut to one
+ * line, with the full list there too.
  * `onOpen` makes the whole card a button that opens them.
  */
 function ExamSessionCard({ slot, onOpen }) {
@@ -44,9 +45,7 @@ function ExamSessionCard({ slot, onOpen }) {
   const joint = isJointSession(slot);
   const halls = slot?.halls ?? [];
   const invigilators = sessionInvigilators(halls);
-  const seats = seatTotals(halls);
   const source = sourceLabel(slot);
-  const hallNames = halls.map((hall) => hall.hall_name ?? tr("Hall")).join(", ");
   const invigilatorNames = invigilators.map((person) => person.name ?? tr("Invigilator")).join(", ");
 
   return (
@@ -103,21 +102,6 @@ function ExamSessionCard({ slot, onOpen }) {
             <Icon icon="lucide:users" width="14" height="14" /> {tr("{{count}} candidates", { count: slot?.candidate_count ?? 0 })}
           </span>
         </div>
-      </div>
-
-      {/* Halls on one line, cut with an ellipsis; the full list is on hover and in the details. */}
-      <div className="d-flex flex-row align-items-center gap-2 text-iron-500" style={{ minWidth: 0 }}>
-        <span className="flex-shrink-0" style={{ lineHeight: 0 }}>
-          <Icon icon="streamline-flex:city-hall" width="16" height="16" />
-        </span>
-        <span className="text-truncate flex-grow-1" title={hallNames || undefined}>
-          {hallNames || <T>No hall</T>}
-        </span>
-        {halls.length > 0 && (
-          <span className="font-size-xs text-nowrap tabular-nums flex-shrink-0">
-            {tr("{{used}}/{{capacity}} seats", { used: seats.used, capacity: seats.capacity })}
-          </span>
-        )}
       </div>
 
       <div className="d-flex flex-row align-items-center gap-1" style={{ minWidth: 0 }} title={tr("Invigilators never invigilate a course they teach.")}>
