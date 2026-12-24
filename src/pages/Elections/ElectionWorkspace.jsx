@@ -74,6 +74,10 @@ function ElectionWorkspace() {
   }
 
   const title = election?.title || election?.election_type?.election_title || "Election";
+  // Titles default to "<type> <year>": only show the parts the title leaves out.
+  const context = [election?.election_type?.election_title, election?.system_academic_year?.name]
+    .filter((part) => part && !title.toLowerCase().includes(part.toLowerCase()))
+    .join(" · ");
 
   return (
     <div className="d-flex flex-column gap-2 h-100" style={{ minHeight: 0 }}>
@@ -93,10 +97,8 @@ function ElectionWorkspace() {
               title={tr("All elections")}
             />
             <span className="fw-semibold font-size-sm text-truncate" title={title}>{title}</span>
-            <Badge status={election?.status} context={BADGE_CONTEXT.ELECTION} />
-            <span className="text-iron-400 font-size-xs text-truncate d-none d-lg-inline">
-              {election?.election_type?.election_title} · {election?.system_academic_year?.name}
-            </span>
+            {context && <span className="text-iron-500 font-size-xs text-truncate d-none d-lg-inline">{context}</span>}
+            <Badge status={election?.status} context={BADGE_CONTEXT.ELECTION} className="flex-shrink-0" />
           </div>
         </div>
         <div className="page-head__tabs d-flex flex-row align-items-center gap-4 font-size-sm" role="tablist" aria-label={tr("Election sections")}>

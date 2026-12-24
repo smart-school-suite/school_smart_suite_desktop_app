@@ -1,146 +1,118 @@
-import { Badge, BADGE_CONTEXT } from "@/components/Renderer/badges";
-import { differenceInMinutes, isValid, parseISO } from "date-fns";
-import { motion, useReducedMotion } from "framer-motion";
-import { Award, BarChart3, Check, ClipboardCheck, Crown, Rocket, UsersRound } from "lucide-react";
+import { ArrowRight, Circle, CircleCheck, Clock, Rocket, UsersRound } from "lucide-react";
 import { useNavigate } from "react-router-dom";
+import Button from "../../../components/Buttons/Button";
 import { ModalButton } from "../../../components/DataTableComponents/ActionComponent";
 import DrawerTrigger from "../../../components/drawer/DrawerTrigger";
 import ConfigureParticipants from "../../../DrawerContent/Election/ConfigureParticipants";
 import { PublishElectionDialog } from "../../../ModalContent/Elections/ElectionLifecycleDialogs";
 import {
-  ELECTION_PHASES,
   electionStatusMeta,
-  formatElectionDate,
   formatElectionDateTime,
-  phaseIndexOf,
   relativeTo,
 } from "../../../utils/election/electionDisplay";
 
-import Button from "../../../components/Buttons/Button";
-const toDate = (value) => {
-  if (!value) return null;
-  const date = parseISO(String(value).replace(" ", "T"));
-  return isValid(date) ? date : null;
-};
+/** A draft moves through three steps before it can be published. */
+function draftStatus(details, navigate) {
+  const election = details?.election;
+  const participants = details?.participants;
+  const hasPositions = (details?.positions ?? []).some((position) => position.status === "active");
 
-/** What is happening now: headline, explanation and the window it runs in. */
-function stageFor(election, details) {
-  const turnout = details?.turnout;
+  if (!hasPositions) {
+    return {
+      title: "Add positions to contest",
+      description: `The ${election?.election_type?.election_title ?? "election"} type has no active positions yet.`,
+      action: <Button iconRight={ArrowRight} onClick={() => navigate("/election-roles")}>Manage positions</Button>,
+    };
+  }
+  if (!participants?.total_voters || !participants?.total_applicants) {
+    return {
+      title: "Choose who takes part",
+      description: "Decide who can vote and who can apply for candidacy.",
+      action: (
+        <DrawerTrigger title="Election Participants" drawerChildren={ConfigureParticipants} drawerData={{ election }}>
+          <Button icon={UsersRound}>Configure participants</Button>
+        </DrawerTrigger>
+      ),
+    };
+  }
+  return {
+    title: "Ready to publish",
+    description: "Everything is set up. Publishing makes the election visible to its participants.",
+    action: (
+      <ModalButton action={{ modalContent: PublishElectionDialog }} rowData={election}>
+        <Button icon={Rocket}>Publish election</Button>
+      </ModalButton>
+    ),
+  };
+}
+
+/**
+ * Where the election is and the single most useful thing to do now:
+ * { title, description, deadline?, action? }.
+ */
+function statusFor(details, { navigate, onTab }) {
+  const election = details?.election;
+
   switch (election?.status) {
     case "draft":
-      return { title: "Setting up", description: "Only administrators can see this election. Finish the setup below, then publish it." };
+      return draftStatus(details, navigate);
     case "upcoming":
       return {
-        title: "Published, waiting for applications",
-        description: "Participants can see the election. Applications open automatically on the scheduled date.",
+        title: "Waiting for applications to open",
+        description: "Make sure the right people can vote and apply before then.",
         deadline: { label: "Applications open", at: election.application_start },
+        action: <Button iconRight={ArrowRight} onClick={() => onTab("participants")}>View participants</Button>,
       };
     case "application_open":
       return {
         title: "Applications are open",
-        description: `${election.applications_count ?? 0} application(s) received so far. Eligible participants can apply until the deadline.`,
-        window: [election.application_start, election.application_end],
+        description: "Review applications as they arrive so candidates are ready before voting opens.",
         deadline: { label: "Applications close", at: election.application_end },
+        action: <Button iconRight={ArrowRight} onClick={() => onTab("applications")}>Review applications</Button>,
       };
     case "application_closed":
       return {
-        title: "Reviewing applications",
-        description: "Applications are closed. Approve or reject them before voting opens; approved applicants appear on the ballot.",
-        window: [election.application_end, election.voting_start],
+        title: "Applications are closed",
+        description: "Approve or reject them before voting opens. Approved applicants appear on the ballot.",
         deadline: { label: "Voting opens", at: election.voting_start },
+        action: <Button iconRight={ArrowRight} onClick={() => onTab("applications")}>Review applications</Button>,
       };
     case "voting_open":
       return {
         title: "Voting is live",
-        description: `${turnout?.voters_participated ?? 0} of ${turnout?.eligible_voters ?? 0} eligible voters have voted (${turnout?.turnout_percentage ?? 0}% turnout).`,
-        window: [election.voting_start, election.voting_end],
+        description: "Results update as ballots are cast.",
         deadline: { label: "Voting closes", at: election.voting_end },
+        action: <Button iconRight={ArrowRight} onClick={() => onTab("results")}>Live results</Button>,
       };
     case "voting_closed":
+      // The results tab has nothing to publish when nobody was on the ballot.
+      if (election.candidates_count === 0) {
+        return {
+          title: "No results to publish",
+          description: "Voting ended without any candidates on the ballot, so there are no votes to review.",
+          action: <Button variant="secondary" iconRight={ArrowRight} onClick={() => onTab("results")}>View results</Button>,
+        };
+      }
       return {
-        title: "Voting has closed",
-        description: "Every ballot is counted. The results are provisional until you publish them.",
+        title: "Results are ready for review",
+        description: "All votes are counted. Confirm the winners, resolving any ties, then publish.",
+        action: <Button iconRight={ArrowRight} onClick={() => onTab("results")}>Review & publish</Button>,
       };
-    case "completed":
+    case "completed": {
+      const published = relativeTo(election.results_published_at);
       return {
         title: "Election completed",
-        description: `Results were published ${relativeTo(election.results_published_at) ?? ""} and the winners now hold office.`,
+        description: `Results were published${published ? ` ${published}` : ""}. Winners serve from the start of the academic year.`,
+        action: <Button iconRight={ArrowRight} onClick={() => navigate("/election-office-holders")}>Office holders</Button>,
       };
+    }
     case "cancelled":
-      return { title: "Election cancelled", description: "Nobody can apply or vote. Applications, candidates and ballots are kept for history." };
-    default:
-      return { title: electionStatusMeta(election?.status).label, description: "" };
-  }
-}
-
-/** The single most useful thing for the administrator to do now. */
-function nextStepFor(details, { navigate, onTab }) {
-  const election = details?.election;
-  const positions = (details?.positions ?? []).filter((position) => position.status === "active");
-  const participants = details?.participants;
-
-  switch (election?.status) {
-    case "draft":
-      if (positions.length === 0) {
-        return {
-          title: "Add positions to contest",
-          description: `The ${election?.election_type?.election_title ?? "election"} type has no active positions yet.`,
-          action: <Button icon={Award} onClick={() => navigate("/election-roles")}>Manage positions</Button>,
-        };
-      }
-      if (!participants?.total_voters || !participants?.total_applicants) {
-        return {
-          title: "Choose who takes part",
-          description: "Decide who can vote and who can apply for candidacy.",
-          action: (
-            <DrawerTrigger title="Election Participants" drawerChildren={ConfigureParticipants} drawerData={{ election }}>
-              <Button icon={UsersRound}>Configure participants</Button>
-            </DrawerTrigger>
-          ),
-        };
-      }
       return {
-        title: "Publish the election",
-        description: "Everything is set up. Publishing makes the election visible to its participants.",
-        action: (
-          <ModalButton action={{ modalContent: PublishElectionDialog }} rowData={election}>
-            <Button icon={Rocket}>Publish election</Button>
-          </ModalButton>
-        ),
-      };
-    case "upcoming":
-      return {
-        title: "Check who takes part",
-        description: "Make sure the right people can vote and apply before applications open.",
-        action: <Button icon={UsersRound} onClick={() => onTab("participants")}>View participants</Button>,
-      };
-    case "application_open":
-    case "application_closed":
-      return {
-        title: "Review applications",
-        description: "Approve or reject applications so candidates are ready before voting opens.",
-        action: <Button icon={ClipboardCheck} onClick={() => onTab("applications")}>Review applications</Button>,
-      };
-    case "voting_open":
-      return {
-        title: "Follow the count",
-        description: "Results update live while voting is open.",
-        action: <Button icon={BarChart3} onClick={() => onTab("results")}>Live results</Button>,
-      };
-    case "voting_closed":
-      return {
-        title: "Publish the results",
-        description: "Confirm the winners, resolving any ties. Winners become office holders.",
-        action: <Button icon={Crown} onClick={() => onTab("results")}>Review & publish</Button>,
-      };
-    case "completed":
-      return {
-        title: "See who holds office",
-        description: "Winners serve their tenure from the start of the academic year.",
-        action: <Button icon={Award} onClick={() => navigate("/election-office-holders")}>Office holders</Button>,
+        title: "Election cancelled",
+        description: "Nobody can apply or vote. Applications, candidates and ballots are kept for history.",
       };
     default:
-      return null;
+      return { title: electionStatusMeta(election?.status).label };
   }
 }
 
@@ -150,101 +122,48 @@ function SetupChecklist({ details }) {
     { label: "Schedule set", done: Boolean(details?.election?.voting_end) },
     { label: "Positions on the ballot", done: (details?.positions ?? []).some((p) => p.status === "active") },
     { label: "Voters chosen", done: (participants?.total_voters ?? 0) > 0 },
-    { label: "Candidates chosen", done: (participants?.total_applicants ?? 0) > 0 },
+    { label: "Applicants chosen", done: (participants?.total_applicants ?? 0) > 0 },
   ];
   return (
-    <ul className="list-unstyled m-0 p-0 d-flex flex-row flex-wrap gap-3">
+    <ul className="list-unstyled m-0 mt-2 p-0 d-flex flex-row flex-wrap gap-3" aria-label="Setup checklist">
       {items.map((item) => (
-        <li key={item.label} className={`d-flex flex-row align-items-center gap-1 font-size-xs ${item.done ? "text-iron-700" : "text-iron-400"}`}>
-          <span
-            className={`d-grid rounded-circle ${item.done ? "bg-fern-500 text-white" : "border border-iron-300"}`}
-            style={{ width: "1rem", height: "1rem", placeItems: "center" }}
-          >
-            {item.done && <Check size={10} strokeWidth={3} />}
-          </span>
+        <li key={item.label} className={`d-flex flex-row align-items-center gap-1 font-size-xs ${item.done ? "text-iron-700" : "text-iron-500"}`}>
+          {item.done ? (
+            <CircleCheck size={16} className="flex-shrink-0 text-fern-600" aria-hidden="true" />
+          ) : (
+            <Circle size={16} className="flex-shrink-0 text-iron-500" aria-hidden="true" />
+          )}
           {item.label}
+          <span className="visually-hidden">{item.done ? "(done)" : "(to do)"}</span>
         </li>
       ))}
     </ul>
   );
 }
 
-function StageProgress({ window: [start, end], deadline }) {
-  const reduceMotion = useReducedMotion();
-  const from = toDate(start);
-  const to = toDate(end);
-  const total = from && to ? Math.max(1, differenceInMinutes(to, from)) : 1;
-  const elapsed = from ? differenceInMinutes(new Date(), from) : 0;
-  const share = Math.max(0, Math.min(100, (elapsed / total) * 100));
-  return (
-    <div className="d-flex flex-column gap-1">
-      <div className="rounded-pill overflow-hidden bg-iron-100" style={{ height: 8 }}>
-        <motion.div
-          className="h-100 rounded-pill bg-primary-500"
-          initial={{ width: 0 }}
-          animate={{ width: `${share}%` }}
-          transition={{ duration: reduceMotion ? 0 : 0.7, ease: [0.2, 0, 0, 1] }}
-        />
-      </div>
-      <div className="d-flex flex-row justify-content-between text-iron-500" style={{ fontSize: "0.7rem" }}>
-        <span>{formatElectionDate(start, "d MMM, HH:mm")}</span>
-        <span>{deadline?.label} {formatElectionDate(end, "d MMM, HH:mm")}</span>
-      </div>
-    </div>
-  );
-}
-
 /**
- * Top of the election overview: where the election is, how far through the
- * current stage it is, and what the administrator should do next.
+ * Top of the election overview: the current situation on the left, the next
+ * action on the right. The status badge lives in the page header.
  */
 export default function ElectionStatusHero({ details, onTab }) {
   const navigate = useNavigate();
-  const election = details?.election;
-  const stage = stageFor(election, details);
-  const next = nextStepFor(details, { navigate, onTab });
-  const phaseIndex = Math.min(phaseIndexOf(election?.status), ELECTION_PHASES.length - 1);
-  const phase = ELECTION_PHASES[phaseIndex];
-  const cancelled = election?.status === "cancelled";
+  const { title, description, deadline, action } = statusFor(details, { navigate, onTab });
 
   return (
-    <section className="bg-white border rounded-4 d-flex flex-row overflow-hidden" aria-label="Election status">
-      <div className="d-flex flex-column gap-3 p-4 flex-grow-1" style={{ minWidth: 0 }}>
-        <div className="d-flex flex-row align-items-center gap-2 text-iron-500 font-size-xs fw-semibold text-uppercase" style={{ letterSpacing: "0.05em" }}>
-          {cancelled ? <span>Stopped</span> : <span>Stage {phaseIndex + 1} of {ELECTION_PHASES.length} · {phase.label}</span>}
-          <Badge status={election?.status} context={BADGE_CONTEXT.ELECTION} />
-        </div>
-        <div className="d-flex flex-column gap-1">
-          <h2 className="m-0 fw-semibold" style={{ fontSize: "1.4rem", lineHeight: 1.25 }}>{stage.title}</h2>
-          {stage.description && (
-            <p className="m-0 text-iron-600 font-size-sm" style={{ lineHeight: 1.6, maxWidth: "38rem" }}>{stage.description}</p>
-          )}
-        </div>
-        {stage.deadline?.at && (
-          <div className="d-flex flex-row align-items-baseline gap-2">
-            <span className="fw-semibold text-primary-700" style={{ fontSize: "1.05rem" }}>
-              {stage.deadline.label} {relativeTo(stage.deadline.at)}
-            </span>
-            <span className="text-iron-500 font-size-xs">{formatElectionDateTime(stage.deadline.at)}</span>
+    <div className="d-flex flex-row flex-wrap align-items-center justify-content-between gap-3 p-4">
+      <div className="d-flex flex-column gap-1" style={{ flex: "1 1 20rem", minWidth: 0 }}>
+        <h2 className="m-0 fw-semibold" style={{ fontSize: "1.25rem", lineHeight: 1.3 }}>{title}</h2>
+        {description && <p className="m-0 text-iron-600 font-size-sm">{description}</p>}
+        {deadline?.at && (
+          <div className="d-flex flex-row flex-wrap align-items-center gap-2 mt-1 font-size-sm">
+            <Clock size={14} className="text-primary-600 flex-shrink-0" aria-hidden="true" />
+            <span className="fw-medium text-primary-700">{deadline.label} {relativeTo(deadline.at)}</span>
+            <span className="text-iron-500 font-size-xs">{formatElectionDateTime(deadline.at)}</span>
           </div>
         )}
-        {stage.window && <StageProgress window={stage.window} deadline={stage.deadline} />}
-        {election?.status === "draft" && <SetupChecklist details={details} />}
+        {details?.election?.status === "draft" && <SetupChecklist details={details} />}
       </div>
-
-      {next && (
-        <div className="d-flex flex-column justify-content-between gap-3 p-4 bg-primary-50 flex-shrink-0" style={{ width: "21rem" }}>
-          <div className="d-flex flex-row gap-3">
-            <img src="/sss-maskot/happy.png" alt="" aria-hidden="true" draggable={false} style={{ height: "3.25rem", width: "auto", objectFit: "contain", flexShrink: 0 }} />
-            <div className="d-flex flex-column gap-1" style={{ minWidth: 0 }}>
-              <span className="text-primary-600 font-size-xs fw-semibold text-uppercase" style={{ letterSpacing: "0.05em" }}>Next step</span>
-              <span className="fw-semibold font-size-sm text-primary-900">{next.title}</span>
-              <span className="text-iron-600 font-size-xs" style={{ lineHeight: 1.55 }}>{next.description}</span>
-            </div>
-          </div>
-          <div className="align-self-start">{next.action}</div>
-        </div>
-      )}
-    </section>
+      {action && <div className="flex-shrink-0">{action}</div>}
+    </div>
   );
 }
