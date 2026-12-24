@@ -1,5 +1,6 @@
 import { format, parseISO, startOfWeek } from "date-fns";
-import { CircleCheck } from "lucide-react";
+import { CircleCheck, Clock } from "lucide-react";
+import { useState } from "react";
 import { useDispatch } from "react-redux";
 import LimitInput from "../../DrawerContent/SemesterTimetable/Constraints/Schedule/DailyClassLimit/LimitInput";
 import { Note, OptionTile, Section, Stats } from "../../components/SemesterTimetable/ConstraintWizard/WizardPrimitives";
@@ -102,7 +103,6 @@ function ExcludedDatesStep({ setup }) {
   const patch = usePatch("operational_period");
   const exclusions = op.date_exclusions ?? [];
   const open = setup.dates.filter((date) => !exclusions.includes(date)).length;
-  const weeks = weeksOf(setup.dates);
   const openWeekends = setup.dates.filter((date) => isWeekend(date) && !exclusions.includes(date));
   const toggle = (date) =>
     patch({ date_exclusions: exclusions.includes(date) ? exclusions.filter((item) => item !== date) : [...exclusions, date] });
@@ -128,102 +128,226 @@ function ExcludedDatesStep({ setup }) {
       action={setup.dates.length ? action : null}
     >
       <SetupNotice {...setup} />
-      <div className="d-flex flex-column gap-3">
-        {weeks.map((week, index) => (
-          <div key={week.monday} className="d-flex flex-column gap-2">
-            {weeks.length > 1 && (
-              <div className="d-flex align-items-baseline gap-2 font-size-xs">
-                <span className="fw-semibold">{tr("Week {{number}}", { number: index + 1 })}</span>
-                <span className="text-iron-500">
-                  {formatExamDate(week.dates[0], "d MMM")} – {formatExamDate(week.dates[week.dates.length - 1], "d MMM")}
-                </span>
-              </div>
-            )}
-            {/* A calendar row: each date sits in its weekday's column, so weeks line up. */}
-            <div className="d-grid gap-1" style={{ gridTemplateColumns: "repeat(7, minmax(0, 1fr))" }}>
-              {week.dates.map((date) => (
-                <div key={date} style={{ gridColumn: ((parseISO(date).getDay() + 6) % 7) + 1, minWidth: 0 }}>
-                  <DateTile date={date} excluded={exclusions.includes(date)} onToggle={() => toggle(date)} />
-                </div>
-              ))}
-            </div>
-          </div>
-        ))}
-      </div>
+      <DateCalendar
+        dates={setup.dates}
+        renderTile={(date) => {
+          const excluded = exclusions.includes(date);
+          return (
+            <DateTile
+              date={date}
+              tone={excluded ? "off" : "on"}
+              caption={excluded ? tr("Off") : undefined}
+              pressed={!excluded}
+              label={excluded ? tr("no exams") : tr("exams can take place")}
+              onClick={() => toggle(date)}
+            />
+          );
+        }}
+      />
     </Section>
   );
 }
 
-/** One date: weekday, day number and month, with exams (primary, checked) or excluded (dashed, struck out, "Off"). */
-function DateTile({ date, excluded, onToggle }) {
+/** The dates in weeks, one calendar row per week with each date in its weekday's column, so weeks line up. */
+function DateCalendar({ dates, renderTile }) {
+  const weeks = weeksOf(dates);
+  return (
+    <div className="d-flex flex-column gap-3">
+      {weeks.map((week, index) => (
+        <div key={week.monday} className="d-flex flex-column gap-2">
+          {weeks.length > 1 && (
+            <div className="d-flex align-items-baseline gap-2 font-size-xs">
+              <span className="fw-semibold">{tr("Week {{number}}", { number: index + 1 })}</span>
+              <span className="text-iron-500">
+                {formatExamDate(week.dates[0], "d MMM")} – {formatExamDate(week.dates[week.dates.length - 1], "d MMM")}
+              </span>
+            </div>
+          )}
+          <div className="d-grid gap-1" style={{ gridTemplateColumns: "repeat(7, minmax(0, 1fr))" }}>
+            {week.dates.map((date) => (
+              <div key={date} style={{ gridColumn: ((parseISO(date).getDay() + 6) % 7) + 1, minWidth: 0 }}>
+                {renderTile(date)}
+              </div>
+            ))}
+          </div>
+        </div>
+      ))}
+    </div>
+  );
+}
+
+/**
+ * One date: weekday, day number and a caption (the month by default).
+ * tone "on": primary border and a check; "off": dashed and struck out;
+ * "neutral": soft border that highlights on hover.
+ */
+function DateTile({ date, tone = "neutral", caption, pressed, label, onClick, disabled = false }) {
+  const off = tone === "off";
   return (
     <button
       type="button"
-      onClick={onToggle}
-      aria-pressed={!excluded}
-      aria-label={`${formatExamDate(date, "EEEE d MMMM")}: ${excluded ? tr("no exams") : tr("exams can take place")}`}
-      className={`position-relative w-100 d-flex flex-column align-items-center gap-1 rounded-3 px-1 py-2 text-center ${excluded ? "transparent-bg" : ""}`}
+      onClick={onClick}
+      disabled={disabled}
+      aria-pressed={pressed}
+      aria-label={`${formatExamDate(date, "EEEE d MMMM")}${label ? `: ${label}` : ""}`}
+      className={`position-relative w-100 d-flex flex-column align-items-center gap-1 rounded-3 px-1 py-2 text-center ${off ? "transparent-bg" : ""} ${tone === "neutral" ? "semester-choice border" : ""}`}
       style={{
-        backgroundColor: excluded ? undefined : "var(--surface-card, #fff)",
-        border: excluded
-          ? "1px dashed var(--line, var(--iron-200))"
-          : "1px solid color-mix(in srgb, var(--primary-color-500) 55%, transparent)",
+        ...(tone !== "off" && { backgroundColor: "var(--surface-card, #fff)" }),
+        ...(tone === "on" && { border: "1px solid color-mix(in srgb, var(--primary-color-500) 55%, transparent)" }),
+        ...(off && { border: "1px dashed var(--line, var(--iron-200))" }),
+        ...(disabled && { cursor: "not-allowed" }),
         transition: "border-color 0.12s ease, opacity 0.12s ease",
       }}
     >
-      {!excluded && (
+      {tone === "on" && (
         <CircleCheck size={12} className="text-primary-500 position-absolute" style={{ top: "0.3rem", right: "0.3rem" }} aria-hidden="true" />
       )}
-      <span className={`font-size-xs text-uppercase fw-medium ${excluded ? "text-iron-400" : "text-iron-500"}`} style={{ letterSpacing: "0.04em" }}>
+      <span className={`font-size-xs text-uppercase fw-medium ${off ? "text-iron-400" : "text-iron-500"}`} style={{ letterSpacing: "0.04em" }}>
         {formatExamDate(date, "EEE")}
       </span>
-      <span
-        className={`fs-5 fw-semibold lh-1 tabular-nums ${excluded ? "text-iron-400 text-decoration-line-through" : ""}`}
-      >
+      <span className={`fs-5 fw-semibold lh-1 tabular-nums ${off ? "text-iron-400 text-decoration-line-through" : ""}`}>
         {formatExamDate(date, "d")}
       </span>
-      <span className={`font-size-xs ${excluded ? "text-iron-400" : "text-iron-500"}`}>
-        {excluded ? tr("Off") : formatExamDate(date, "MMM")}
+      <span className={`font-size-xs text-truncate mw-100 ${off ? "text-iron-400" : tone === "on" ? "text-primary-600 fw-medium" : "text-iron-500"}`}>
+        {caption ?? formatExamDate(date, "MMM")}
       </span>
     </button>
   );
 }
+
+/** Morning and afternoon halves of the daily hours, split at the half hour nearest the middle. */
+const halves = (start, end) => {
+  if (!isRange(start, end)) return null;
+  const middle = Math.round((toMinutes(start) + toMinutes(end)) / 2 / 30) * 30;
+  const clock = (value) => `${String(Math.floor(value / 60)).padStart(2, "0")}:${String(value % 60).padStart(2, "0")}`;
+  return { morning: [start, clock(middle)], afternoon: [clock(middle), end] };
+};
 
 function DifferentHoursStep({ setup }) {
   const op = useConstraint("operational_period");
   const patch = usePatch("operational_period");
   const exceptions = op.date_exceptions ?? [];
   const exclusions = op.date_exclusions ?? [];
+  const daily = isRange(op.start_time, op.end_time) ? `${op.start_time} – ${op.end_time}` : null;
+  const split = halves(op.start_time, op.end_time);
+  // Bumped by a preset, so that row's time inputs (which keep their own text) show the new times.
+  const [presetRuns, setPresetRuns] = useState({});
+  const indexOf = (date) => exceptions.findIndex((item) => item.date === date);
   const update = (index, changes) => patch({ date_exceptions: exceptions.map((item, i) => (i === index ? { ...item, ...changes } : item)) });
+  const remove = (index) => patch({ date_exceptions: exceptions.filter((_, i) => i !== index) });
+  const toggle = (date) => {
+    const index = indexOf(date);
+    if (index >= 0) remove(index);
+    else patch({ date_exceptions: [...exceptions, { date, start_time: split?.morning[0] ?? op.start_time, end_time: split?.morning[1] ?? op.end_time }] });
+  };
+  const same = (item, range) => range && item.start_time === range[0] && item.end_time === range[1];
+  // A tile is narrow: "Morning" or "Afternoon" for the presets, else the start time.
+  const hoursCaption = (item) =>
+    same(item, split?.morning) ? tr("Morning") : same(item, split?.afternoon) ? tr("Afternoon") : isRange(item.start_time, item.end_time) ? `${item.start_time}–` : tr("Own hours");
+  // In date order; rows from before dates were picked here may still have no date.
+  const rows = exceptions
+    .map((item, index) => ({ item, index }))
+    .sort((a, b) => (a.item.date ?? "9999").localeCompare(b.item.date ?? "9999"));
 
   return (
-    <DateRows
-      label={tr("Dates with their own hours")}
-      hint={tr("For example a half day.")}
-      addLabel={<T>Add date</T>}
-      rows={exceptions}
-      empty={tr("Every date uses the daily exam hours.")}
-      onAdd={() => patch({ date_exceptions: [...exceptions, { date: null, start_time: op.start_time, end_time: op.end_time }] })}
-      onRemove={(index) => patch({ date_exceptions: exceptions.filter((_, i) => i !== index) })}
-      renderRow={(exception, index) => ({
-        head: (
-          <ExamDateSelect
-            value={exception.date}
-            dates={setup.dates.filter((date) => !exclusions.includes(date))}
-            exclude={exceptions.map((item) => item.date)}
-            onChange={(date) => update(index, { date })}
-          />
-        ),
-        body: (
-          <TimeRange
-            start={exception.start_time}
-            end={exception.end_time}
-            onStart={(value) => update(index, { start_time: value })}
-            onEnd={(value) => update(index, { end_time: value })}
-          />
-        ),
-      })}
-    />
+    <div className="d-flex flex-column gap-4">
+      <Section
+        label={tr("Pick the dates")}
+        hint={
+          daily
+            ? tr("Every other date uses the daily hours, {{hours}}. A new date starts as a morning, which you can change below.", { hours: daily })
+            : tr("Every other date uses the daily hours.")
+        }
+      >
+        <SetupNotice {...setup} />
+        <DateCalendar
+          dates={setup.dates}
+          renderTile={(date) => {
+            if (exclusions.includes(date)) {
+              return <DateTile date={date} tone="off" caption={tr("Off")} label={tr("no exams")} disabled />;
+            }
+            const own = exceptions[indexOf(date)];
+            return (
+              <DateTile
+                date={date}
+                tone={own ? "on" : "neutral"}
+                caption={own ? hoursCaption(own) : undefined}
+                pressed={Boolean(own)}
+                label={own ? tr("its own hours") : tr("daily hours")}
+                onClick={() => toggle(date)}
+              />
+            );
+          }}
+        />
+      </Section>
+
+      <Section
+        label={tr("Their hours")}
+        hint={rows.length ? tr("{{count}} dates with their own hours.", { count: rows.length }) : undefined}
+      >
+        {rows.length === 0 ? (
+          <div className="d-flex align-items-center gap-2 rounded-3 p-2 font-size-xs text-iron-500" style={{ border: "1px dashed var(--line, var(--iron-200))" }}>
+            <Clock size={14} className="flex-shrink-0" />
+            {daily ? tr("No date has its own hours: every exam date runs {{hours}}.", { hours: daily }) : tr("No date has its own hours.")}
+          </div>
+        ) : (
+          <div className="d-flex flex-column gap-2">
+            {rows.map(({ item, index }) => {
+              const minutes = isRange(item.start_time, item.end_time) ? toMinutes(item.end_time) - toMinutes(item.start_time) : null;
+              const preset = (range) => {
+                update(index, { start_time: range[0], end_time: range[1] });
+                setPresetRuns((runs) => ({ ...runs, [item.date ?? index]: (runs[item.date ?? index] ?? 0) + 1 }));
+              };
+              const is = (range) => same(item, range);
+              return (
+                <div key={item.date ?? `row-${index}`} className="rounded-3 border p-2 d-flex flex-column gap-2" style={{ backgroundColor: "var(--surface-card, #fff)" }}>
+                  <div className="d-flex align-items-center gap-2">
+                    <div className="d-flex flex-column flex-grow-1" style={{ minWidth: 0 }}>
+                      {item.date ? (
+                        <span className="fw-semibold">{formatExamDate(item.date, "EEEE d MMMM")}</span>
+                      ) : (
+                        <ExamDateSelect
+                          value={item.date}
+                          dates={setup.dates.filter((date) => !exclusions.includes(date))}
+                          exclude={exceptions.map((other) => other.date)}
+                          onChange={(date) => update(index, { date })}
+                        />
+                      )}
+                      <span className="font-size-xs text-iron-500">
+                        {minutes !== null ? tr("{{hours}} of exams", { hours: formatDuration(minutes) }) : tr("The end time must be after the start time.")}
+                      </span>
+                    </div>
+                    {split && (
+                      <div className="d-flex gap-1 flex-shrink-0">
+                        {[["morning", tr("Morning")], ["afternoon", tr("Afternoon")]].map(([key, text]) => (
+                          <button
+                            key={key}
+                            type="button"
+                            onClick={() => preset(split[key])}
+                            aria-pressed={is(split[key])}
+                            className={`semester-choice border rounded-pill px-2 py-1 font-size-xs ${is(split[key]) ? "semester-choice--selected" : ""}`}
+                          >
+                            {text}
+                          </button>
+                        ))}
+                      </div>
+                    )}
+                    <Button variant="ghost" size="sm" danger icon="lucide:trash-2" onClick={() => remove(index)} aria-label={tr("Remove")} title={tr("Remove")} />
+                  </div>
+                  <TimeRange
+                    key={presetRuns[item.date ?? index] ?? 0}
+                    start={item.start_time}
+                    end={item.end_time}
+                    onStart={(value) => update(index, { start_time: value })}
+                    onEnd={(value) => update(index, { end_time: value })}
+                  />
+                </div>
+              );
+            })}
+          </div>
+        )}
+      </Section>
+    </div>
   );
 }
 
