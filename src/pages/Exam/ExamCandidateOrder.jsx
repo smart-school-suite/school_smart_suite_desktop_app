@@ -2,6 +2,7 @@ import { CalendarDays, ListOrdered, Users } from "lucide-react";
 import { useMemo, useRef, useState } from "react";
 import ActionButtonDropdown, { DropDownMenuItem } from "../../components/DataTableComponents/ActionComponent";
 import { Drawer } from "../../components/drawer/Drawer";
+import HorizontalLine from "../../components/DashedLine/HorizontalLine";
 import EmptyState from "../../components/errors/EmptyState";
 import QueryErrorState from "../../components/errors/QueryErrorState";
 import RectangleSkeleton from "../../components/SkeletonPageLoader/RectangularSkeleton";
@@ -91,26 +92,28 @@ function ActionComponent({ data: row }) {
           </div>
         </DropDownMenuItem>
         {configured && (
-          <DropDownMenuItem
-            className="remove-button-styles w-100 dropdown-item-table p-0 rounded-2 pointer-cursor"
-            onClick={() => setAction("view")}
-          >
-            <div className="px-2 d-flex flex-row align-items-center w-100 font-size-sm justify-content-between gap-2">
-              <span><T>View hall lists</T></span>
-              <Users size={16} strokeWidth={1.5} />
-            </div>
-          </DropDownMenuItem>
-        )}
-        {configured && (
-          <DropDownMenuItem
-            className="remove-button-styles w-100 dropdown-item-table p-0 rounded-2 pointer-cursor"
-            onClick={() => setAction("seating")}
-          >
-            <div className="px-2 d-flex flex-row align-items-center w-100 font-size-sm justify-content-between gap-2">
-              <span><T>Seating by course and date</T></span>
-              <CalendarDays size={16} strokeWidth={1.5} />
-            </div>
-          </DropDownMenuItem>
+          <>
+            <HorizontalLine />
+            <DropDownMenuItem
+              className="remove-button-styles w-100 dropdown-item-table p-0 rounded-2 pointer-cursor"
+              onClick={() => setAction("view")}
+            >
+              <div className="px-2 d-flex flex-row align-items-center w-100 font-size-sm justify-content-between gap-2">
+                <span><T>View hall lists</T></span>
+                <Users size={16} strokeWidth={1.5} />
+              </div>
+            </DropDownMenuItem>
+            <HorizontalLine />
+            <DropDownMenuItem
+              className="remove-button-styles w-100 dropdown-item-table p-0 rounded-2 pointer-cursor"
+              onClick={() => setAction("seating")}
+            >
+              <div className="px-2 d-flex flex-row align-items-center w-100 font-size-sm justify-content-between gap-2">
+                <span><T>Seating by course and date</T></span>
+                <CalendarDays size={16} strokeWidth={1.5} />
+              </div>
+            </DropDownMenuItem>
+          </>
         )}
       </ActionButtonDropdown>
       <Drawer isOpen={Boolean(action)} onClose={close} placement="right" title={action ? ACTIONS[action].title : ""}>
