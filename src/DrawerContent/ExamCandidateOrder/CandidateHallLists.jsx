@@ -12,7 +12,7 @@ import { useCandidateOrder } from "../../hooks/examCandidateOrder";
 import T, { tr } from "../../i18n/T";
 import { groupPapers, HallLine, methodLabel, paperDate, papersLabel } from "./candidateOrder";
 
-const matches = (candidate, query) =>
+export const matches = (candidate, query) =>
   !query ||
   candidate.name?.toLowerCase().includes(query) ||
   candidate.matricule?.toLowerCase().includes(query);
@@ -198,7 +198,7 @@ function CandidateHallLists({ drawerData, handleClose }) {
 }
 
 // While searching, the halls with a match open by themselves and the others stay shut.
-function HallCard({ hall, summary, list, expanded, onToggle, searching }) {
+export function HallCard({ hall, summary, list, expanded, onToggle, searching }) {
   return (
     <div className="rounded-4 border d-flex flex-column" style={{ backgroundColor: "var(--surface-card, #fff)" }}>
       <button
@@ -232,7 +232,7 @@ function HallCard({ hall, summary, list, expanded, onToggle, searching }) {
   );
 }
 
-function CandidateList({ list }) {
+export function CandidateList({ list }) {
   if (!list.length) return null;
   return (
     <ol className="list-unstyled m-0 d-flex flex-column scrollbar-sm overflow-auto" style={{ maxHeight: "16rem" }}>
