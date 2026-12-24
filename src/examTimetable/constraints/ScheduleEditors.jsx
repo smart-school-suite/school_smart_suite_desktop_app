@@ -658,14 +658,73 @@ export const SessionDurationEditor = makeExamConstraintEditor({
   review: {
     sections: ({ constraints, setup }) => {
       const duration = constraints.session_duration;
-      const name = (id) => setup.courses.find((course) => course.course_id === id)?.course_title ?? tr("Course");
+      const base = Number(duration.duration) || 0;
+      const day = dailyMinutes(constraints.operational_period);
+      const byId = Object.fromEntries(setup.courses.map((course) => [course.course_id, course]));
+      // Longest first; lengths saved for courses no longer on the exam last.
+      const own = (duration.course_exceptions ?? [])
+        .filter((item) => item.course_id)
+        .map((item) => ({ ...item, minutes: Number(item.duration) || 0, course: byId[item.course_id] }))
+        .sort((x, y) => Number(!x.course) - Number(!y.course) || y.minutes - x.minutes);
+      const onExam = own.filter((item) => item.course).length;
+      const signed = (minutes) => `${minutes > 0 ? "+" : "−"}${formatDuration(Math.abs(minutes))}`;
+
       return [
-        { label: tr("Exam length"), step: "DEFAULT", rows: [{ label: tr("Every exam"), value: duration.duration ? formatDuration(Number(duration.duration)) : tr("Not set") }] },
         {
-          label: tr("Course lengths"),
+          label: tr("Exam length"),
+          step: "DEFAULT",
+          rows: [duration],
+          render: () => (
+            <Stats
+              items={[
+                { label: tr("Every exam"), value: base ? formatDuration(base) : tr("Not set") },
+                ...(day && base ? [{ label: tr("Exams a day"), value: Math.floor(day / base) }] : []),
+                ...(setup.courses.length ? [{ label: tr("Courses on this length"), value: setup.courses.length - onExam, unit: ` / ${setup.courses.length}` }] : []),
+              ]}
+            />
+          ),
+        },
+        {
+          label: tr("Courses with their own length"),
+          hint: own.length ? tr("{{count}} courses, longest first.", { count: own.length }) : undefined,
           step: "COURSES",
-          rows: (duration.course_exceptions ?? []).filter((item) => item.course_id).map((item) => ({ label: name(item.course_id), value: formatDuration(Number(item.duration) || 0) })),
-          empty: tr("Every course uses the exam length."),
+          rows: own,
+          empty: tr("Every course's exam lasts the exam length."),
+          render: () => (
+            <ul className="list-unstyled m-0 rounded-3 border d-flex flex-column" style={{ backgroundColor: "var(--surface-card, #fff)" }}>
+              {own.map((item, row) => {
+                const delta = base ? item.minutes - base : 0;
+                const tooLong = Boolean(day) && item.minutes > day;
+                return (
+                  <li key={item.course_id} className={`d-flex align-items-center gap-2 px-2 py-2 ${row ? "border-top" : ""} ${item.course ? "" : "opacity-50"}`}>
+                    <span className="d-flex flex-column flex-grow-1" style={{ minWidth: 0 }}>
+                      <span className="fw-medium text-truncate" title={item.course?.course_title}>
+                        {item.course?.course_title ?? tr("A course no longer on this exam")}
+                      </span>
+                      <span className={`font-size-xs ${tooLong ? "text-red-700" : "text-iron-500"}`}>
+                        {tooLong
+                          ? tr("Longer than the exam hours of a date ({{hours}}): it can't be placed.", { hours: formatDuration(day) })
+                          : item.course
+                            ? item.course.course_code ?? "—"
+                            : tr("Ignored")}
+                      </span>
+                    </span>
+                    {delta !== 0 && (
+                      <span className={`font-size-xs tabular-nums text-nowrap ${delta > 0 ? "text-primary-600" : "text-iron-500"}`}>
+                        {tr("{{delta}} vs default", { delta: signed(delta) })}
+                      </span>
+                    )}
+                    <span
+                      className={`rounded-pill border px-2 py-1 font-size-xs fw-semibold tabular-nums text-nowrap ${delta > 0 ? "primary-background-50 color-primary" : ""}`}
+                      style={{ minWidth: "3.5rem", textAlign: "center" }}
+                    >
+                      {formatDuration(item.minutes)}
+                    </span>
+                  </li>
+                );
+              })}
+            </ul>
+          ),
         },
       ];
     },
