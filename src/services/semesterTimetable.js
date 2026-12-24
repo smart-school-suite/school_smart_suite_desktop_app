@@ -108,3 +108,11 @@ export const getActiveTimetable = async (schoolSemesterId) => {
   );
   return response.data;
 };
+
+/** Deletes one lesson of a version: it becomes a free period. Joint course lessons are refused. */
+export const deleteTimetableSlot = async ({ versionId, day, startTime }) => {
+  const response = await axiosInstance.delete(`semester-timetable/version/${versionId}/slot`, {
+    params: { day, start_time: startTime },
+  });
+  return response.data;
+};

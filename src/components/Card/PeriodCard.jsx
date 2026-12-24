@@ -8,7 +8,8 @@ import T, { tr } from "../../i18n/T";
 // and the specialties they are shared with.
 // Also used to preview joint course slots before they are saved:
 // `action` sits in the top-right corner, `children` at the bottom.
-function PeriodCard({ slot, action = null, children = null, style }) {
+// `onOpen` makes the whole card a button that opens its details.
+function PeriodCard({ slot, action = null, children = null, style, onOpen }) {
   const joint = isJointSlot(slot);
   // Bootstrap's .border sets the colour with !important, so leave it off when
   // the caller draws its own border (e.g. a red conflict outline).
@@ -18,7 +19,19 @@ function PeriodCard({ slot, action = null, children = null, style }) {
 
   return (
     <div
-      className={`card font-size-sm p-2 d-flex flex-column gap-3 shadow-sm ${joint ? "bg-primary-50" : ownBorder ? "" : "border-none border"}`}
+      {...(onOpen && {
+        role: "button",
+        tabIndex: 0,
+        "aria-label": tr("{{course}}, {{start}} – {{end}}: details", { course: slot?.course_name ?? "", start: slot?.start_time, end: slot?.end_time }),
+        onClick: onOpen,
+        onKeyDown: (event) => {
+          if (event.target === event.currentTarget && (event.key === "Enter" || event.key === " ")) {
+            event.preventDefault();
+            onOpen();
+          }
+        },
+      })}
+      className={`card font-size-sm p-2 d-flex flex-column gap-3 shadow-sm ${onOpen ? `pointer-cursor ${joint ? "" : "hover-bg-iron-50"}` : ""} ${joint ? "bg-primary-50" : ownBorder ? "" : "border-none border"}`}
       style={{
         width: "49%",
         minWidth: 0,
