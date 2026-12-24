@@ -420,7 +420,7 @@ function TimetableGrid() {
   );
   const { data: timetable, isLoading: isTimetableLoading } =
     useGetTimetableSlots(timetableVersion?.id);
-  // The lesson whose details are open: { slot, day, versionId }.
+  // The lecture whose details are open: { slot, day, versionId }.
   const [lesson, setLesson] = useState(null);
   const lessonCount = useMemo(
     () =>
@@ -495,7 +495,7 @@ function TimetableGrid() {
         )}
       </div>
       <TimetableStatusBar slotCount={lessonCount} />
-      <Drawer isOpen={Boolean(lesson)} onClose={() => setLesson(null)} placement="right" title={tr("Lesson Details")}>
+      <Drawer isOpen={Boolean(lesson)} onClose={() => setLesson(null)} placement="right" title={tr("Lecture Details")}>
         {lesson && <LessonDetails drawerData={lesson} handleClose={() => setLesson(null)} />}
       </Drawer>
     </div>
