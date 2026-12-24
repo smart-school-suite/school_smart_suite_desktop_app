@@ -8,6 +8,7 @@ import { useTimetableKind } from "../TimetableKindContext";
 import Button from "../../components/Buttons/Button";
 import T, { tr } from "../../i18n/T";
 import { DateCalendar, DateTile } from "./DateCalendar";
+import { makeCourseSlotSteps } from "./CourseSlotSteps";
 /** Exam length of a course from the session duration constraint. */
 const courseDuration = (constraints, courseId) => {
   const duration = constraints.session_duration;
@@ -64,7 +65,9 @@ function makeRequestEditor(config) {
         label={tr("Exam dates")}
         hint={
           chosen.length
-            ? tr("{{count}} of {{total}} exam dates chosen. You add the requests date by date next.", { count: chosen.length, total: open.length })
+            ? config.optionFlow
+              ? tr("{{count}} of {{total}} exam dates chosen. The times offered later are on these dates.", { count: chosen.length, total: open.length })
+              : tr("{{count}} of {{total}} exam dates chosen. You add the requests date by date next.", { count: chosen.length, total: open.length })
             : tr("Select the dates to add requests on. Dates without exams can't be chosen.")
         }
         action={setup.dates.length ? action : null}
@@ -260,6 +263,8 @@ function makeRequestEditor(config) {
     );
   }
 
+  const slotSteps = config.optionFlow ? makeCourseSlotSteps(rowsOf) : null;
+
   const complete = (row) => row[config.field] && row.date && toMinutes(row.start_time) !== null && toMinutes(row.end_time) !== null && toMinutes(row.end_time) > toMinutes(row.start_time);
 
   return makeExamConstraintEditor({
@@ -269,7 +274,10 @@ function makeRequestEditor(config) {
       points: config.points,
       example: config.example,
     },
-    initialState: (constraints) => ({ dates: [...new Set(rowsOf(constraints).map((row) => row.date).filter(Boolean))].sort() }),
+    initialState: (constraints) => ({
+      dates: [...new Set(rowsOf(constraints).map((row) => row.date).filter(Boolean))].sort(),
+      ...(config.optionFlow && { courses: [...new Set(rowsOf(constraints).map((row) => row.course_id).filter(Boolean))] }),
+    }),
     steps: [
       {
         step: "DATES",
@@ -280,15 +288,39 @@ function makeRequestEditor(config) {
         Component: DatesStep,
         valid: ({ constraints, state }) => (state.dates ?? []).length > 0 || rowsOf(constraints).length > 0,
       },
-      {
-        step: "REQUESTS",
-        label: config.title,
-        title: config.title,
-        description: config.description,
-        outline: config.outline,
-        Component: RequestsStep,
-        valid: ({ constraints }) => rowsOf(constraints).every(complete),
-      },
+      ...(config.optionFlow
+        ? [
+            {
+              step: "COURSES",
+              get label() { return tr("Courses"); },
+              get title() { return tr("Which courses?"); },
+              get description() { return tr("Choose the courses whose exam should be at a time you pick."); },
+              get outline() { return tr("The courses with a requested time."); },
+              Component: slotSteps.CoursesStep,
+              valid: ({ constraints, state }) => (state.courses ?? []).length > 0 || rowsOf(constraints).length > 0,
+            },
+            {
+              step: "REQUESTS",
+              get label() { return tr("Times"); },
+              get title() { return tr("Pick each exam's time"); },
+              get description() { return tr("Only times that fit the exam hours and don't clash with another exam are offered."); },
+              outline: config.outline,
+              Component: slotSteps.TimesStep,
+              valid: ({ constraints, state }) =>
+                rowsOf(constraints).every(complete) && (state.courses ?? []).every((id) => rowsOf(constraints).some((row) => row.course_id === id && row.date)),
+            },
+          ]
+        : [
+            {
+              step: "REQUESTS",
+              label: config.title,
+              title: config.title,
+              description: config.description,
+              outline: config.outline,
+              Component: RequestsStep,
+              valid: ({ constraints }) => rowsOf(constraints).every(complete),
+            },
+          ]),
     ],
     review: {
       sections: ({ constraints, setup }) => {
@@ -336,6 +368,8 @@ function makeRequestEditor(config) {
 
 export const CourseRequestedSlotEditor = makeRequestEditor({
   key: "course_requested_slot",
+  // Dates, then courses, then each course's time picked from generated options.
+  optionFlow: true,
   get question() { return tr("Should some exams be at a fixed time?"); },
   get example() { return tr("Mathematics on Monday 18 January at 08:00, before the other exams are placed."); },
   get datesDescription() { return tr("Choose the dates with an exam at a fixed time."); },
