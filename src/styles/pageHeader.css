@@ -9,7 +9,9 @@
 :root {
   --app-gutter: 0.75rem;
   --app-head-height: 3rem;
-  --app-head-inset: calc(var(--app-gutter) + 1rem);
+  /* The header starts where the page content starts, so its title, tabs and
+     the content below share one left edge. */
+  --app-head-inset: var(--app-gutter);
   --app-line: #eceef1;
   --app-head-bg: #ffffff;
 }
