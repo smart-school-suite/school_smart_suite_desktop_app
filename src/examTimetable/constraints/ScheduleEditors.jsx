@@ -1,5 +1,5 @@
 import { format, parseISO, startOfWeek } from "date-fns";
-import { Check, CircleCheck, Clock } from "lucide-react";
+import { CalendarRange, Check, CircleCheck, Clock } from "lucide-react";
 import { useState } from "react";
 import { useDispatch } from "react-redux";
 import LimitInput from "../../DrawerContent/SemesterTimetable/Constraints/Schedule/DailyClassLimit/LimitInput";
@@ -773,36 +773,107 @@ function DailyLimitsStep() {
   );
 }
 
-function DailyLimitDatesStep({ setup }) {
+const examsLabel = (count) => (count === 1 ? tr("1 exam") : tr("{{count}} exams", { count }));
+
+function DailyLimitDatesStep({ setup, constraints }) {
   const load = useConstraint("student_daily_load_range");
   const patch = usePatch("student_daily_load_range");
   const exceptions = load.date_exceptions ?? [];
+  const excluded = constraints.operational_period?.date_exclusions ?? [];
+  const most = Number.isInteger(load.max_sessions) ? load.max_sessions : 1;
+  const fewest = Number(load.min_sessions) || 0;
+  // A different date is usually a lighter one: start one below the default maximum.
+  const startAt = Math.max(1, most - 1);
+  const choices = Array.from({ length: Math.max(4, most + 1) }, (_, i) => i + 1);
+  const indexOf = (date) => exceptions.findIndex((item) => item.date === date);
   const update = (index, changes) => patch({ date_exceptions: exceptions.map((item, i) => (i === index ? { ...item, ...changes } : item)) });
+  const remove = (index) => patch({ date_exceptions: exceptions.filter((_, i) => i !== index) });
+  const toggle = (date) => {
+    const index = indexOf(date);
+    if (index >= 0) remove(index);
+    else patch({ date_exceptions: [...exceptions, { date, max_sessions: startAt, min_sessions: 0 }] });
+  };
+  // In date order; rows saved before dates were picked here may still have no date.
+  const rows = exceptions
+    .map((item, index) => ({ item, index }))
+    .sort((x, y) => (x.item.date ?? "9999").localeCompare(y.item.date ?? "9999"));
+  const range = fewest && fewest !== most ? tr("{{fewest}} to {{most}} exams", { fewest, most }) : tr("at most {{most}}", { most: examsLabel(most) });
 
   return (
-    <DateRows
-      label={tr("Dates with their own limit")}
-      hint={tr("For example fewer exams on a short day.")}
-      addLabel={<T>Add date</T>}
-      rows={exceptions}
-      empty={tr("Every date uses the same limits.")}
-      onAdd={() => patch({ date_exceptions: [...exceptions, { date: null, max_sessions: load.max_sessions, min_sessions: 0 }] })}
-      onRemove={(index) => patch({ date_exceptions: exceptions.filter((_, i) => i !== index) })}
-      renderRow={(exception, index) => ({
-        head: <ExamDateSelect value={exception.date} dates={setup.dates} exclude={exceptions.map((item) => item.date)} onChange={(date) => update(index, { date })} />,
-        body: (
-          <LimitInput
-            label={tr("Most")}
-            unit={tr("exams on this date")}
-            hint={null}
-            value={exception.max_sessions}
-            min={1}
-            max={10}
-            onChange={(value) => update(index, { max_sessions: value })}
-          />
-        ),
-      })}
-    />
+    <div className="d-flex flex-column gap-4">
+      <Section
+        label={tr("Pick the dates")}
+        hint={tr("Every other date allows {{range}} a student. A new date starts one exam lower.", { range })}
+      >
+        <SetupNotice {...setup} />
+        <DateCalendar
+          dates={setup.dates}
+          renderTile={(date) => {
+            if (excluded.includes(date)) return <DateTile date={date} tone="off" caption={tr("Off")} label={tr("no exams")} disabled />;
+            const own = exceptions[indexOf(date)];
+            return (
+              <DateTile
+                date={date}
+                tone={own ? "on" : "neutral"}
+                caption={own ? tr("Max {{count}}", { count: own.max_sessions }) : undefined}
+                pressed={Boolean(own)}
+                label={own ? tr("at most {{count}}", { count: examsLabel(own.max_sessions) }) : tr("default limit")}
+                onClick={() => toggle(date)}
+              />
+            );
+          }}
+        />
+      </Section>
+
+      <Section label={tr("Their limit")} hint={rows.length ? tr("{{count}} dates with their own limit.", { count: rows.length }) : undefined}>
+        {rows.length === 0 ? (
+          <div className="d-flex align-items-center gap-2 rounded-3 p-2 font-size-xs text-iron-500" style={{ border: "1px dashed var(--line, var(--iron-200))" }}>
+            <CalendarRange size={14} className="flex-shrink-0" />
+            {tr("No date has its own limit: every date allows {{range}}.", { range })}
+          </div>
+        ) : (
+          <ul className="list-unstyled m-0 rounded-3 border d-flex flex-column" style={{ backgroundColor: "var(--surface-card, #fff)" }}>
+            {rows.map(({ item, index }, row) => (
+              <li key={item.date ?? `row-${index}`} className={`d-flex flex-column gap-2 p-2 ${row ? "border-top" : ""}`}>
+                <div className="d-flex align-items-center gap-2">
+                  <div className="d-flex flex-column flex-grow-1" style={{ minWidth: 0 }}>
+                    {item.date ? (
+                      <span className="fw-semibold">{formatExamDate(item.date, "EEEE d MMMM")}</span>
+                    ) : (
+                      <ExamDateSelect
+                        value={item.date}
+                        dates={setup.dates.filter((date) => !excluded.includes(date))}
+                        exclude={exceptions.map((other) => other.date)}
+                        onChange={(date) => update(index, { date })}
+                      />
+                    )}
+                    <span className="font-size-xs text-iron-500">
+                      {tr("At most {{count}} for a student on this date", { count: examsLabel(item.max_sessions) })}
+                    </span>
+                  </div>
+                  <Button variant="ghost" size="sm" danger icon="lucide:trash-2" onClick={() => remove(index)} aria-label={tr("Remove")} title={tr("Remove")} />
+                </div>
+                <div className="d-flex flex-wrap gap-1" role="radiogroup" aria-label={tr("Most exams on this date")}>
+                  {(choices.includes(item.max_sessions) ? choices : [...choices, item.max_sessions].sort((x, y) => x - y)).map((count) => (
+                    <button
+                      key={count}
+                      type="button"
+                      role="radio"
+                      aria-checked={item.max_sessions === count}
+                      onClick={() => update(index, { max_sessions: count })}
+                      className={`semester-choice border rounded-pill px-2 py-1 font-size-xs tabular-nums ${item.max_sessions === count ? "semester-choice--selected fw-semibold" : ""}`}
+                    >
+                      {examsLabel(count)}
+                      {count === most && <span className="text-iron-500 fw-normal"> · {tr("default")}</span>}
+                    </button>
+                  ))}
+                </div>
+              </li>
+            ))}
+          </ul>
+        )}
+      </Section>
+    </div>
   );
 }
 
