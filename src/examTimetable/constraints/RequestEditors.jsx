@@ -7,6 +7,7 @@ import { EntitySelect, ExamDateSelect, formatExamDate, MultiPicker, SetupNotice,
 import { useTimetableKind } from "../TimetableKindContext";
 import Button from "../../components/Buttons/Button";
 import T, { tr } from "../../i18n/T";
+import { DateCalendar, DateTile } from "./DateCalendar";
 /** Exam length of a course from the session duration constraint. */
 const courseDuration = (constraints, courseId) => {
   const duration = constraints.session_duration;
@@ -44,33 +45,51 @@ function makeRequestEditor(config) {
         dates: chosen.includes(date) ? chosen.filter((item) => item !== date) : [...chosen, date].sort(),
       }));
 
+    const open = setup.dates.filter((date) => !excluded.includes(date));
+    const perDate = rows.reduce((counts, row) => (row.date ? { ...counts, [row.date]: (counts[row.date] ?? 0) + 1 } : counts), {});
+    // "Clear" keeps the dates that already have requests: they are unselected by removing those.
+    const action =
+      chosen.length < open.length ? (
+        <Button variant="link" onClick={() => setState((current) => ({ ...current, dates: [...open] }))}>
+          <T>Select every exam date</T>
+        </Button>
+      ) : chosen.some((date) => !used.has(date)) ? (
+        <Button variant="link" onClick={() => setState((current) => ({ ...current, dates: chosen.filter((date) => used.has(date)) }))}>
+          <T>Clear</T>
+        </Button>
+      ) : null;
+
     return (
       <Section
         label={tr("Exam dates")}
-        hint={chosen.length ? `${chosen.length} chosen · ${chosen.map((date) => formatExamDate(date)).join(", ")}` : tr("Dates without exams can't be chosen.")}
+        hint={
+          chosen.length
+            ? tr("{{count}} of {{total}} exam dates chosen. You add the requests date by date next.", { count: chosen.length, total: open.length })
+            : tr("Select the dates to add requests on. Dates without exams can't be chosen.")
+        }
+        action={setup.dates.length ? action : null}
       >
         <SetupNotice {...setup} />
-        <div className="d-flex flex-row flex-wrap gap-1">
-          {setup.dates.map((date) => {
+        <DateCalendar
+          dates={setup.dates}
+          renderTile={(date) => {
+            if (excluded.includes(date)) return <DateTile date={date} tone="off" caption={tr("Off")} label={tr("no exams")} disabled />;
             const isChosen = chosen.includes(date);
+            const count = perDate[date] ?? 0;
             const locked = isChosen && used.has(date);
-            const closed = excluded.includes(date);
             return (
-              <button
-                key={date}
-                type="button"
-                className={`cw-day ${isChosen ? "is-selected" : ""}`}
-                style={{ width: "auto", padding: "0.25rem 0.5rem" }}
-                aria-pressed={isChosen}
-                disabled={closed || locked}
-                title={closed ? tr("No exams on this date") : locked ? tr("Remove its requests to unselect it") : undefined}
+              <DateTile
+                date={date}
+                tone={isChosen ? "on" : "neutral"}
+                caption={count ? (count === 1 ? tr("1 request") : tr("{{count}} requests", { count })) : undefined}
+                pressed={isChosen}
+                label={locked ? tr("has requests; remove them to unselect it") : isChosen ? tr("chosen") : tr("not chosen")}
+                disabled={locked}
                 onClick={() => toggle(date)}
-              >
-                <span className="cw-day__short">{formatExamDate(date)}</span>
-              </button>
+              />
             );
-          })}
-        </div>
+          }}
+        />
       </Section>
     );
   }
