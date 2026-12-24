@@ -1,11 +1,13 @@
 import { Icon } from "@iconify/react";
 import { Users } from "lucide-react";
+import { Badge } from "../Renderer/badges";
 import { isJointSlot } from "../../utils/semesterTimetable/timetableSlots";
 import T, { tr } from "../../i18n/T";
 
-// One lesson in the generated semester timetable. Joint courses (shared with
-// other specialties and fixed before generation) get a tinted card, a badge
-// and the specialties they are shared with.
+// One lecture in the generated semester timetable. A joint course (shared
+// with other specialties, fixed before generation) looks like any other
+// lecture with a "Joint course" badge; who it is shared with is in its
+// details, as there can be many.
 // Also used to preview joint course slots before they are saved:
 // `action` sits in the top-right corner, `children` at the bottom.
 // `onOpen` makes the whole card a button that opens its details.
@@ -14,8 +16,6 @@ function PeriodCard({ slot, action = null, children = null, style, onOpen }) {
   // Bootstrap's .border sets the colour with !important, so leave it off when
   // the caller draws its own border (e.g. a red conflict outline).
   const ownBorder = Boolean(style?.border);
-  const sharedWith = slot?.joint_course?.shared_with ?? [];
-  const sharedLabels = sharedWith.map((specialty) => specialty.label);
 
   return (
     <div
@@ -31,16 +31,12 @@ function PeriodCard({ slot, action = null, children = null, style, onOpen }) {
           }
         },
       })}
-      className={`card font-size-sm p-2 d-flex flex-column gap-3 shadow-sm ${onOpen ? `pointer-cursor ${joint ? "" : "hover-bg-iron-50"}` : ""} ${joint ? "bg-primary-50" : ownBorder ? "" : "border-none border"}`}
+      className={`card font-size-sm p-2 d-flex flex-column gap-3 shadow-sm ${onOpen ? "pointer-cursor hover-bg-iron-50" : ""} ${ownBorder ? "" : "border-none border"}`}
       style={{
         width: "49%",
         minWidth: 0,
         overflow: "hidden",
         borderRadius: "0.85rem",
-        ...(joint && {
-          border: "1px solid var(--primary-color-200)",
-          boxShadow: "inset 3px 0 0 var(--primary-color)",
-        }),
         ...style,
       }}
     >
@@ -56,13 +52,16 @@ function PeriodCard({ slot, action = null, children = null, style, onOpen }) {
           </span>
           <div className="d-flex flex-row align-items-center gap-1 flex-shrink-0">
             {joint && (
-              <span
-                className="d-inline-flex align-items-center gap-1 rounded-pill px-2 font-size-xs text-nowrap bg-white text-primary-700"
-                style={{ border: "1px solid var(--primary-color-200)" }}
+              <Badge
+                variant="primary"
+                showIcon={false}
+                className="text-nowrap"
                 title={tr("Shared with other specialties. Its time is set on the joint course timetable page.")}
               >
-                <Users size={11} /> <T>Joint course</T>
-              </span>
+                <span className="d-inline-flex align-items-center gap-1">
+                  <Users size={11} /> <T>Joint course</T>
+                </span>
+              </Badge>
             )}
             {action}
           </div>
@@ -81,16 +80,6 @@ function PeriodCard({ slot, action = null, children = null, style, onOpen }) {
             {slot?.hall_location && <span className="text-iron-400"> · {slot.hall_location}</span>}
           </span>
         </div>
-        {joint && (
-          <span
-            className="font-size-xs text-primary-700 text-truncate"
-            title={sharedLabels.join("\n") || undefined}
-          >
-            {sharedLabels.length
-              ? tr("Shared with {{labels}}", { labels: sharedLabels.join(", ") })
-              : tr("Shared with other specialties")}
-          </span>
-        )}
       </div>
       <div className="d-flex flex-row align-items-center gap-1" style={{ minWidth: 0 }}>
         <img
@@ -116,7 +105,7 @@ function PeriodCard({ slot, action = null, children = null, style, onOpen }) {
         </div>
         {joint && slot?.period_count > 1 && (
           <span className="font-size-xs text-iron-500">
-            {slot.period_count} periods
+            {tr("{{count}} periods", { count: slot.period_count })}
           </span>
         )}
       </div>
