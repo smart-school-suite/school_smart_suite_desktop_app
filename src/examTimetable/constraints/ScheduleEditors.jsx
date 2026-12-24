@@ -1,3 +1,5 @@
+import { format, parseISO, startOfWeek } from "date-fns";
+import { CircleCheck } from "lucide-react";
 import { useDispatch } from "react-redux";
 import LimitInput from "../../DrawerContent/SemesterTimetable/Constraints/Schedule/DailyClassLimit/LimitInput";
 import { Note, OptionTile, Section, Stats } from "../../components/SemesterTimetable/ConstraintWizard/WizardPrimitives";
@@ -81,37 +83,109 @@ function DailyHoursStep({ constraints }) {
   );
 }
 
+const isWeekend = (date) => [0, 6].includes(parseISO(date).getDay());
+
+/** The exam period's dates in weeks (Monday first), so long periods read as rows of days. */
+const weeksOf = (dates) => {
+  const weeks = [];
+  dates.forEach((date) => {
+    const monday = format(startOfWeek(parseISO(date), { weekStartsOn: 1 }), "yyyy-MM-dd");
+    const last = weeks[weeks.length - 1];
+    if (last?.monday === monday) last.dates.push(date);
+    else weeks.push({ monday, dates: [date] });
+  });
+  return weeks;
+};
+
 function ExcludedDatesStep({ setup }) {
   const op = useConstraint("operational_period");
   const patch = usePatch("operational_period");
   const exclusions = op.date_exclusions ?? [];
   const open = setup.dates.filter((date) => !exclusions.includes(date)).length;
+  const weeks = weeksOf(setup.dates);
+  const openWeekends = setup.dates.filter((date) => isWeekend(date) && !exclusions.includes(date));
+  const toggle = (date) =>
+    patch({ date_exclusions: exclusions.includes(date) ? exclusions.filter((item) => item !== date) : [...exclusions, date] });
+
+  const action = openWeekends.length ? (
+    <Button variant="link" onClick={() => patch({ date_exclusions: [...exclusions, ...openWeekends] })}>
+      <T>Exclude weekends</T>
+    </Button>
+  ) : exclusions.length ? (
+    <Button variant="link" onClick={() => patch({ date_exclusions: [] })}>
+      <T>Include every date</T>
+    </Button>
+  ) : null;
 
   return (
     <Section
       label={tr("Exam dates")}
-      hint={setup.dates.length ? `${open} of ${setup.dates.length} dates have exams. Tap a date to exclude it.` : undefined}
+      hint={
+        setup.dates.length
+          ? tr("{{open}} of {{total}} dates have exams. Select a date to exclude it.", { open, total: setup.dates.length })
+          : undefined
+      }
+      action={setup.dates.length ? action : null}
     >
       <SetupNotice {...setup} />
-      <div className="d-flex flex-row flex-wrap gap-1">
-        {setup.dates.map((date) => {
-          const excluded = exclusions.includes(date);
-          return (
-            <button
-              key={date}
-              type="button"
-              className={`cw-day ${excluded ? "" : "is-selected"}`}
-              style={{ width: "auto", padding: "0.25rem 0.5rem" }}
-              aria-pressed={!excluded}
-              title={excluded ? tr("No exams on this date") : tr("Exams can take place")}
-              onClick={() => patch({ date_exclusions: excluded ? exclusions.filter((item) => item !== date) : [...exclusions, date] })}
-            >
-              <span className="cw-day__short">{formatExamDate(date)}</span>
-            </button>
-          );
-        })}
+      <div className="d-flex flex-column gap-3">
+        {weeks.map((week, index) => (
+          <div key={week.monday} className="d-flex flex-column gap-2">
+            {weeks.length > 1 && (
+              <div className="d-flex align-items-baseline gap-2 font-size-xs">
+                <span className="fw-semibold">{tr("Week {{number}}", { number: index + 1 })}</span>
+                <span className="text-iron-500">
+                  {formatExamDate(week.dates[0], "d MMM")} – {formatExamDate(week.dates[week.dates.length - 1], "d MMM")}
+                </span>
+              </div>
+            )}
+            {/* A calendar row: each date sits in its weekday's column, so weeks line up. */}
+            <div className="d-grid gap-1" style={{ gridTemplateColumns: "repeat(7, minmax(0, 1fr))" }}>
+              {week.dates.map((date) => (
+                <div key={date} style={{ gridColumn: ((parseISO(date).getDay() + 6) % 7) + 1, minWidth: 0 }}>
+                  <DateTile date={date} excluded={exclusions.includes(date)} onToggle={() => toggle(date)} />
+                </div>
+              ))}
+            </div>
+          </div>
+        ))}
       </div>
     </Section>
+  );
+}
+
+/** One date: weekday, day number and month, with exams (primary, checked) or excluded (dashed, struck out, "Off"). */
+function DateTile({ date, excluded, onToggle }) {
+  return (
+    <button
+      type="button"
+      onClick={onToggle}
+      aria-pressed={!excluded}
+      aria-label={`${formatExamDate(date, "EEEE d MMMM")}: ${excluded ? tr("no exams") : tr("exams can take place")}`}
+      className={`position-relative w-100 d-flex flex-column align-items-center gap-1 rounded-3 px-1 py-2 text-center ${excluded ? "transparent-bg" : ""}`}
+      style={{
+        backgroundColor: excluded ? undefined : "var(--surface-card, #fff)",
+        border: excluded
+          ? "1px dashed var(--line, var(--iron-200))"
+          : "1px solid color-mix(in srgb, var(--primary-color-500) 55%, transparent)",
+        transition: "border-color 0.12s ease, opacity 0.12s ease",
+      }}
+    >
+      {!excluded && (
+        <CircleCheck size={12} className="text-primary-500 position-absolute" style={{ top: "0.3rem", right: "0.3rem" }} aria-hidden="true" />
+      )}
+      <span className={`font-size-xs text-uppercase fw-medium ${excluded ? "text-iron-400" : "text-iron-500"}`} style={{ letterSpacing: "0.04em" }}>
+        {formatExamDate(date, "EEE")}
+      </span>
+      <span
+        className={`fs-5 fw-semibold lh-1 tabular-nums ${excluded ? "text-iron-400 text-decoration-line-through" : ""}`}
+      >
+        {formatExamDate(date, "d")}
+      </span>
+      <span className={`font-size-xs ${excluded ? "text-iron-400" : "text-iron-500"}`}>
+        {excluded ? tr("Off") : formatExamDate(date, "MMM")}
+      </span>
+    </button>
   );
 }
 
