@@ -1,7 +1,8 @@
 import { createAutoCreationSettingMap } from "../autoCreationSettingMap";
+import { tr } from "../../../../i18n/T";
 
 export const academicYearSettingMap = createAutoCreationSettingMap({
   prefix: "academic_year.auto_create_",
-  label: "Automatic Academic Year Creation",
+  get label() { return tr("Automatic Academic Year Creation"); },
   noun: "academic year",
 });

@@ -5,20 +5,21 @@ import ExamDefaultMaxScoreSetting from "../../../../ModalContent/Setting/Exam/Ex
 import ResitExamDefaultMaxScoreSetting from "../../../../ModalContent/Setting/Exam/ResitExamDefaultMaxScoreSetting";
 import AutoCreateExamTypesSetting, { examTypeOptionLabel } from "../../../../ModalContent/Setting/Exam/AutoCreateExamTypesSetting";
 import AutoCreateLevelsSetting from "../../../../ModalContent/Setting/AutoCreation/AutoCreateLevelsSetting";
+import { tr } from "../../../../i18n/T";
 
 const isOn = (value) => value === true || value === 1 || value === "1" || value === "true";
 
 const autoCreateOff = (values) =>
   isOn(values["exam.auto_create"] ?? true)
     ? null
-    : "Turn on Automatically Create Exams for Matching Semesters to change this setting.";
+    : tr("Turn on Automatically Create Exams for Matching Semesters to change this setting.");
 
 const AutoExamLevelsSetting = (props) =>
   createElement(AutoCreateLevelsSetting, {
     ...props,
-    title: "Levels for Automatic Exam Creation",
+    title: tr("Levels for Automatic Exam Creation"),
     description:
-      "When an exam is created, specialties at the selected levels whose semester has the same start and end dates get it too. The specialty it is created for always gets it.",
+      tr("When an exam is created, specialties at the selected levels whose semester has the same start and end dates get it too. The specialty it is created for always gets it."),
     requireOne: true,
   });
 

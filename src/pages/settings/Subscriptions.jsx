@@ -18,18 +18,18 @@ import { DRAWER_SIZE } from "@/constants/ui";
 import T, { tr } from "../../i18n/T";
 import { translateServer } from "../../i18n/serverText";
 const TABS = [
-  { id: "plans", label: "Plans" },
-  { id: "usage", label: "Usage & limits" },
-  { id: "compare", label: "Compare features" },
+  { id: "plans", get label() { return tr("Plans"); } },
+  { id: "usage", get label() { return tr("Usage & limits"); } },
+  { id: "compare", get label() { return tr("Compare features"); } },
 ];
 
 const PROMISE_ICONS = { zap: Zap, shield: ShieldCheck, chart: BarChart3 };
 
 const SUBSCRIPTION_STATUS = {
-  active: { label: "Active", tone: "success" },
-  expired: { label: "Expired", tone: "danger" },
-  cancelled: { label: "Cancelled", tone: "muted" },
-  pending: { label: "Pending", tone: "muted" },
+  active: { get label() { return tr("Active"); }, tone: "success" },
+  expired: { get label() { return tr("Expired"); }, tone: "danger" },
+  cancelled: { get label() { return tr("Cancelled"); }, tone: "muted" },
+  pending: { get label() { return tr("Pending"); }, tone: "muted" },
 };
 
 function Subscriptions() {
@@ -208,7 +208,7 @@ function Overview({ subscription, summary, renewalDue }) {
   const cells = [
     {
       icon: Layers,
-      label: "Current plan",
+      label: tr("Current plan"),
       value: subscription.plan?.name ?? "—",
       hint: tr("{{price}} / year", { price: formatMoney(subscription.plan?.price, subscription.plan?.currency) }),
     },
@@ -220,14 +220,14 @@ function Overview({ subscription, summary, renewalDue }) {
     },
     {
       icon: Gauge,
-      label: "Near their limit",
+      label: tr("Near their limit"),
       value: summary?.at_risk ?? 0,
       suffix: tr("of {{count}} features", { count: summary?.features ?? 0 }),
       hint: summary?.at_risk ? tr("See Usage & limits") : tr("Everything has room to grow"),
     },
     {
       icon: BarChart3,
-      label: "Busiest feature",
+      label: tr("Busiest feature"),
       value: summary?.busiest ? `${summary.busiest.percent}%` : "—",
       hint: summary?.busiest?.name,
     },
@@ -261,7 +261,7 @@ function ChangePlanButton({ mode, plan, currentPlan, subscription, focusKeys, la
   return (
     <DrawerTrigger
       className="w-100"
-      title={mode === "renew" ? `Renew ${plan?.name}` : `Upgrade to ${plan?.name}`}
+      title={mode === "renew" ? tr("Renew {{name}}", { name: plan?.name }) : tr("Upgrade to {{name}}", { name: plan?.name })}
       placement="right"
       size={DRAWER_SIZE.MD}
       drawerChildren={ChangePlanDrawer}
@@ -289,14 +289,14 @@ function RecommendationActions({ recommendation, plan, currentPlan, subscription
       return (
         <>
           <ChangePlanButton mode="upgrade" plan={target} currentPlan={currentPlan} subscription={subscription} focusKeys={focusKeys} label={recommendation.cta_text} />
-          {secondary("Compare plans", "compare")}
+          {secondary(tr("Compare plans"), "compare")}
         </>
       );
     case "renew":
       return (
         <>
           <ChangePlanButton mode="renew" plan={target} currentPlan={currentPlan} subscription={subscription} focusKeys={focusKeys} label={recommendation.cta_text} />
-          {secondary("See bigger plans", "plans")}
+          {secondary(tr("See bigger plans"), "plans")}
         </>
       );
     case "top_plan":
@@ -305,16 +305,16 @@ function RecommendationActions({ recommendation, plan, currentPlan, subscription
           <Button block href={SALES_CONTACT_URL}>
             {recommendation.cta_text}
           </Button>
-          {secondary("See usage", "usage")}
+          {secondary(tr("See usage"), "usage")}
         </>
       );
     default:
       return (
         <>
           <Button block onClick={() => showTab("plans")}>
-            {recommendation.cta_text ?? "Compare plans"}
+            {recommendation.cta_text ?? tr("Compare plans")}
           </Button>
-          {subscription && secondary("See usage", "usage")}
+          {subscription && secondary(tr("See usage"), "usage")}
         </>
       );
   }
@@ -420,9 +420,9 @@ function UsagePanel({ usage, summary, plans, currentPlan }) {
       {summary && (
         <span className="font-size-xs text-iron-500">
           {summary.at_risk > 0
-            ? `${summary.at_risk} of ${summary.features} features are near their limit`
-            : `All ${summary.features} features have room to grow`}
-          {summary.average_percent !== undefined && ` · ${summary.average_percent}% average use`}
+            ? tr("{{at_risk}} of {{features}} features are near their limit", { at_risk: summary.at_risk, features: summary.features })
+            : tr("All {{features}} features have room to grow", { features: summary.features })}
+          {summary.average_percent !== undefined && tr(" · {{percent}}% average use", { percent: summary.average_percent })}
         </span>
       )}
       <UsageTable usage={usage} nextPlanFor={nextPlanFor} />

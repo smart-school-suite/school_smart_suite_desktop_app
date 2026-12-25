@@ -23,7 +23,7 @@ function GeneralGraduationFeeSetting({ handleClose, rowData }) {
     setError(null);
 
     if (isValid === false) {
-      setError("Please fix the input error before saving.");
+      setError(tr("Please fix the input error before saving."));
       return;
     }
 
@@ -32,7 +32,7 @@ function GeneralGraduationFeeSetting({ handleClose, rowData }) {
       graduationFee === undefined ||
       String(graduationFee).trim() === ""
     ) {
-      setError("Please enter a graduation fee amount.");
+      setError(tr("Please enter a graduation fee amount."));
       return;
     }
 
@@ -40,7 +40,7 @@ function GeneralGraduationFeeSetting({ handleClose, rowData }) {
 
     if (isUnchanged) {
       setError(
-        "You haven't made any changes yet. Please enter a new amount to update.",
+        tr("You haven't made any changes yet. Please enter a new amount to update."),
       );
       return;
     }
@@ -100,9 +100,9 @@ function GeneralGraduationFeeSetting({ handleClose, rowData }) {
                 required: true,
                 integerOnly: false,
                 messages: {
-                  required: "Please enter a graduation fee amount.",
-                  min: `Minimum graduation fee allowed is 1 ${currency}`,
-                  max: `Maximum graduation fee allowed is 1,000,000 ${currency}`,
+                  required: tr("Please enter a graduation fee amount."),
+                  min: tr("Minimum graduation fee allowed is 1 {{currency}}", { currency }),
+                  max: tr("Maximum graduation fee allowed is 1,000,000 {{currency}}", { currency }),
                 },
               })}
               step="0.1"

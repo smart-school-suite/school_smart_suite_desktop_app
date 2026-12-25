@@ -18,12 +18,12 @@ function MaxAdditionalFeeSetting({ handleClose, rowData }) {
     setError(null);
 
     if (isValid === false) {
-      setError("Please fix the validation errors before updating.");
+      setError(tr("Please fix the validation errors before updating."));
       return;
     }
     if (maxFee === rowData?.value) {
       setError(
-        "The new value is the same as the current value. No changes to update.",
+        tr("The new value is the same as the current value. No changes to update."),
       );
       return;
     }
@@ -81,8 +81,8 @@ function MaxAdditionalFeeSetting({ handleClose, rowData }) {
                 required: false,
                 integerOnly: false,
                 messages: {
-                  min: "Minimum additional fee allowed is 0.",
-                  max: "Maximum additional fee allowed is 10000.",
+                  min: tr("Minimum additional fee allowed is 0."),
+                  max: tr("Maximum additional fee allowed is 10000."),
                 },
               })}
               step="0.1"

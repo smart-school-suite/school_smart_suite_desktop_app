@@ -18,12 +18,12 @@ function MaxCarryOverSetting({ handleClose, rowData }) {
     setError(null);
 
     if (isValid === false) {
-      setError("Please fix the validation errors before updating.");
+      setError(tr("Please fix the validation errors before updating."));
       return;
     }
     if (maxCarryOver === rowData?.value) {
       setError(
-        "The new value is the same as the current value. No changes to update.",
+        tr("The new value is the same as the current value. No changes to update."),
       );
       return;
     }
@@ -81,8 +81,8 @@ function MaxCarryOverSetting({ handleClose, rowData }) {
                 required: false,
                 integerOnly: false,
                 messages: {
-                  min: "Minimum number of carry overs allowed is 0.",
-                  max: "Maximum number of carry overs allowed is 20.",
+                  min: tr("Minimum number of carry overs allowed is 0."),
+                  max: tr("Maximum number of carry overs allowed is 20."),
                 },
               })}
               step="0.1"

@@ -1,4 +1,5 @@
 import DefaultDueDaysSetting from "../../../../ModalContent/Setting/AdditionalFee/DefaultDueDaysSetting";
+import { tr } from "../../../../i18n/T";
 
 export const additionalFeeSettingMap = {
   "additionalFee.default_due_days": {
@@ -6,6 +7,6 @@ export const additionalFeeSettingMap = {
     editor: "modal",
     valueType: "integer",
     component: DefaultDueDaysSetting,
-    formatValue: (value) => (Number(value) === 1 ? "1 day" : `${value ?? 0} days`),
+    formatValue: (value) => (Number(value) === 1 ? tr("1 day") : tr("{{count}} days", { count: value ?? 0 })),
   },
 };

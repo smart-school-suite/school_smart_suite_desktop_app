@@ -1,6 +1,8 @@
 import frForms from "./frForms";
 import frToasts from "./frToasts";
+import frSettings from "./frSettings";
 import frServer from "./frServer";
+import frServerFields from "./frServerFields";
 
 const fr = {
   common: {
@@ -60,6 +62,7 @@ const fr = {
   pages: {
     ...frForms,
     ...frToasts,
+    ...frSettings,
     "Activation Code": "Code d'activation",
     "Active": "Actifs",
     "Add a phone number": "Ajouter un numéro de téléphone",
@@ -431,6 +434,7 @@ const fr = {
     },
   },
   server: frServer,
+  serverFields: frServerFields,
 };
 
 export default fr;

@@ -1151,6 +1151,7 @@ const frToasts = {
   "Saturday": "Samedi",
   "Sunday": "Dimanche",
   "Dismiss error": "Fermer l'erreur",
+  "{{field}} (row {{row}})": "{{field}} (ligne {{row}})",
 };
 
 export default frToasts;

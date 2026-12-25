@@ -18,12 +18,12 @@ function MaximumGpaSetting({ handleClose, rowData }) {
     setError(null);
 
     if (isValid === false) {
-      setError("Please fix the validation errors before updating.");
+      setError(tr("Please fix the validation errors before updating."));
       return;
     }
     if (maxGpa === rowData?.value) {
       setError(
-        "The new value is the same as the current value. No changes to update.",
+        tr("The new value is the same as the current value. No changes to update."),
       );
       return;
     }
@@ -81,8 +81,8 @@ function MaximumGpaSetting({ handleClose, rowData }) {
                 required: false,
                 integerOnly: false,
                 messages: {
-                  min: "Minimum GPA allowed is 0.",
-                  max: "Maximum GPA allowed is 5.",
+                  min: tr("Minimum GPA allowed is 0."),
+                  max: tr("Maximum GPA allowed is 5."),
                 },
               })}
               step="0.01"

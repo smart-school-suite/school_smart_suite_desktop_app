@@ -22,12 +22,12 @@ function MaxTuitionFeeDebtSetting({ handleClose, rowData }) {
     setError(null);
 
     if (isValid === false) {
-      setError("Please fix the validation errors before updating.");
+      setError(tr("Please fix the validation errors before updating."));
       return;
     }
     if (maxDebt === rowData?.value) {
       setError(
-        "The new value is the same as the current value. No changes to update.",
+        tr("The new value is the same as the current value. No changes to update."),
       );
       return;
     }
@@ -85,8 +85,8 @@ function MaxTuitionFeeDebtSetting({ handleClose, rowData }) {
                 required: false,
                 integerOnly: false,
                 messages: {
-                  min: `Minimum tuition fee debt allowed is 0 ${currency}`,
-                  max: `Maximum tuition fee debt allowed is 1000000 ${currency}`,
+                  min: tr("Minimum tuition fee debt allowed is 0 {{currency}}", { currency }),
+                  max: tr("Maximum tuition fee debt allowed is 1000000 {{currency}}", { currency }),
                 },
               })}
               step="0.1"

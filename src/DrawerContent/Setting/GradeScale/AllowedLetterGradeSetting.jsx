@@ -190,11 +190,11 @@ function AllowedLetterGradeSetting({ handleClose = () => {}, drawerData }) {
               <NotFoundError
                 title={
                   translateServer(letterGradesError?.response?.data?.errors?.title) ??
-                  "An Error Occurred"
+                  tr("An Error Occurred")
                 }
                 description={
                   translateServer(letterGradesError?.response?.data?.errors?.description) ??
-                  "Unable to load letter grades."
+                  tr("Unable to load letter grades.")
                 }
               />
             ) : filteredGrades.length === 0 ? (

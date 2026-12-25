@@ -43,8 +43,8 @@ function PeriodDurationSetting({ handleClose = () => {}, rowData }) {
     const selectedPeriod = periods.data.find((p) => p.id === duration?.id);
 
     if (!duration?.id) {
-      setError("Please select a period duration before saving.");
-      setDurationError("Period Duration Required");
+      setError(tr("Please select a period duration before saving."));
+      setDurationError(tr("Period Duration Required"));
       return;
     }
 
@@ -52,7 +52,7 @@ function PeriodDurationSetting({ handleClose = () => {}, rowData }) {
 
     if (isUnchanged) {
       setError(
-        "You haven't made any changes yet. Please select a different period duration to update."
+        tr("You haven't made any changes yet. Please select a different period duration to update.")
       );
       return;
     }
@@ -121,7 +121,7 @@ function PeriodDurationSetting({ handleClose = () => {}, rowData }) {
               direction="up"
               placeholder={tr("Select Period Duration")}
               error={durationError}
-              errorMessage="Period Duration Required"
+              errorMessage={tr("Period Duration Required")}
               onError={(msg) => setDurationError(msg)}
               value={duration?.id}
               disabled={isPending}

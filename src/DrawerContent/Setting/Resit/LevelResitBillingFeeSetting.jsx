@@ -95,14 +95,14 @@ function LevelResitBillingFeeSetting({ handleClose = () => {}, drawerData }) {
     });
 
     if (hasEmptyFields) {
-      setError("Please enter a resit fee for all listed levels before saving.");
+      setError(tr("Please enter a resit fee for all listed levels before saving."));
       return;
     }
 
     const hasInvalidFields = levelList.some((l) => isValid[l.id] === false);
 
     if (hasInvalidFields) {
-      setError("Please fix all input errors before saving.");
+      setError(tr("Please fix all input errors before saving."));
       return;
     }
 
@@ -114,7 +114,7 @@ function LevelResitBillingFeeSetting({ handleClose = () => {}, drawerData }) {
 
     if (isUnchanged) {
       setError(
-        "You haven't made any changes yet. Please update at least one level fee to save."
+        tr("You haven't made any changes yet. Please update at least one level fee to save.")
       );
       return;
     }
@@ -168,14 +168,14 @@ function LevelResitBillingFeeSetting({ handleClose = () => {}, drawerData }) {
               }
               description={
                 translateServer(levelError?.response?.data?.errors?.description) ??
-                "Unable to load levels."
+                tr("Unable to load levels.")
               }
             />
           ) : (
             levels?.data?.map((l) => (
               <Fragment key={l.id}>
                 <div className="d-flex flex-column gap-1">
-                  <span className="fw-medium">{l?.name} Resit Fee</span>
+                  <span className="fw-medium">{tr("{{level}} Resit Fee", { level: translateServer(l?.name) })}</span>
                   <NumberInput
                     placeholder={"E.g 2000, 4000, 5000"}
                     value={formData[l?.id] ?? ""}
@@ -191,9 +191,9 @@ function LevelResitBillingFeeSetting({ handleClose = () => {}, drawerData }) {
                       required: true,
                       integerOnly: false,
                       messages: {
-                        required: `Please enter a resit fee for ${l?.name}`,
-                        min: `${l?.name} Resit Fee must be at least 1 ${currency}`,
-                        max: `${l?.name} Resit Fee must not exceed 500,000 ${currency}`,
+                        required: tr("Please enter a resit fee for {{level}}", { level: translateServer(l?.name) }),
+                        min: tr("{{level}} Resit Fee must be at least 1 {{currency}}", { level: translateServer(l?.name), currency }),
+                        max: tr("{{level}} Resit Fee must not exceed 500,000 {{currency}}", { level: translateServer(l?.name), currency }),
                       },
                     })}
                   />

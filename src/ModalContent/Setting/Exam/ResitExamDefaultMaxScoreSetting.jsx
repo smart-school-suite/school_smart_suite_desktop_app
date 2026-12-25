@@ -18,12 +18,12 @@ function ResitExamDefaultMaxScoreSetting({ handleClose, rowData }) {
     setError(null);
 
     if (isValid === false) {
-      setError("Please check your input—something doesn't look quite right.");
+      setError(tr("Please check your input—something doesn't look quite right."));
       return;
     }
     if (maxScore === rowData?.value) {
       setError(
-        "This is already the current value. Try entering a new one to update.",
+        tr("This is already the current value. Try entering a new one to update."),
       );
       return;
     }
@@ -81,8 +81,8 @@ function ResitExamDefaultMaxScoreSetting({ handleClose, rowData }) {
                 required: false,
                 integerOnly: false,
                 messages: {
-                  min: "Please enter a score of 0 or higher.",
-                  max: "Scores cannot be higher than 100.",
+                  min: tr("Please enter a score of 0 or higher."),
+                  max: tr("Scores cannot be higher than 100."),
                 },
               })}
               step="0.1"

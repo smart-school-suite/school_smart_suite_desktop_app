@@ -27,24 +27,24 @@ import T, { tr } from "../../i18n/T";
 import { translateServer } from "../../i18n/serverText";
 const SECTIONS = [
   {
-    title: "Personal details",
+    get title() { return tr("Personal details"); },
     rows: [
-      { field: "name", label: "Full name", icon: UserRound, empty: "Add your full name" },
-      { field: "first_name", label: "First name", icon: UserRound, empty: "Add your first name" },
-      { field: "last_name", label: "Last name", icon: UserRound, empty: "Add your last name" },
-      { field: "username", label: "Username", icon: AtSign, empty: "Choose a username", format: (value) => `@${value}` },
+      { field: "name", get label() { return tr("Full name"); }, icon: UserRound, get empty() { return tr("Add your full name"); } },
+      { field: "first_name", get label() { return tr("First name"); }, icon: UserRound, get empty() { return tr("Add your first name"); } },
+      { field: "last_name", get label() { return tr("Last name"); }, icon: UserRound, get empty() { return tr("Add your last name"); } },
+      { field: "username", get label() { return tr("Username"); }, icon: AtSign, get empty() { return tr("Choose a username"); }, format: (value) => `@${value}` },
     ],
   },
   {
-    title: "Contact details",
+    get title() { return tr("Contact details"); },
     rows: [
-      { field: "email", label: "Email", icon: Mail, empty: "Add your email", plain: true },
-      { field: "phone", label: "Phone number", icon: Phone, empty: "Add a phone number" },
+      { field: "email", get label() { return tr("Email"); }, icon: Mail, get empty() { return tr("Add your email"); }, plain: true },
+      { field: "phone", get label() { return tr("Phone number"); }, icon: Phone, get empty() { return tr("Add a phone number"); } },
     ],
   },
   {
-    title: "Location",
-    rows: [{ field: "address", label: "Address", icon: MapPin, empty: "Add your address" }],
+    get title() { return tr("Location"); },
+    rows: [{ field: "address", get label() { return tr("Address"); }, icon: MapPin, get empty() { return tr("Add your address"); } }],
   },
 ];
 

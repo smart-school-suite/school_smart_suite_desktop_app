@@ -4,15 +4,16 @@ import RegistrationFeeLevelSetting from "../../../../DrawerContent/Setting/Level
 import TuitionFeeLevelSetting from "../../../../DrawerContent/Setting/Level/TuitionFeeLevelSetting";
 import LevelStartSetting from "../../../../ModalContent/Setting/Level/LevelStartSetting";
 import AutoCreateLevelsSetting from "../../../../ModalContent/Setting/AutoCreation/AutoCreateLevelsSetting";
+import { tr } from "../../../../i18n/T";
 
 const isOn = (value) => value === true || value === 1 || value === "1" || value === "true";
 
 const OfferedLevelsSetting = (props) =>
   createElement(AutoCreateLevelsSetting, {
     ...props,
-    title: "Levels Offered by the School",
+    title: tr("Levels Offered by the School"),
     description:
-      "Select the levels your school runs. Only these levels can be chosen when creating specialties, importing data or setting up other options.",
+      tr("Select the levels your school runs. Only these levels can be chosen when creating specialties, importing data or setting up other options."),
     levelScope: "system",
     requireOne: true,
   });
@@ -20,9 +21,9 @@ const OfferedLevelsSetting = (props) =>
 const AutoSpecialtyLevelsSetting = (props) =>
   createElement(AutoCreateLevelsSetting, {
     ...props,
-    title: "Levels for Automatic Specialty Creation",
+    title: tr("Levels for Automatic Specialty Creation"),
     description:
-      "When a specialty is created, it is also created at the selected levels. The level it is created for always gets it. Only levels your school offers are listed.",
+      tr("When a specialty is created, it is also created at the selected levels. The level it is created for always gets it. Only levels your school offers are listed."),
     requireOne: true,
   });
 
@@ -57,7 +58,7 @@ export const levelSettingMap = {
     disabledReason: (values) =>
       isOn(values["specialties.auto_generate_levels"])
         ? null
-        : "Turn on Automatically Create Specialties Across All Levels to change this setting.",
+        : tr("Turn on Automatically Create Specialties Across All Levels to change this setting."),
   },
   "level.registration_fees": {
     key: "level.registration_fees",

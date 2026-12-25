@@ -14,8 +14,8 @@ const END_OF_SEMESTER = "end_of_semester";
 const END_OF_YEAR = "end_of_year";
 
 const LEVEL_OPTIONS = [
-  { value: END_OF_SEMESTER, label: "End of each semester" },
-  { value: END_OF_YEAR, label: "End of the year" },
+  { value: END_OF_SEMESTER, get label() { return tr("End of each semester"); } },
+  { value: END_OF_YEAR, get label() { return tr("End of the year"); } },
 ];
 
 /** The saved [{ level_id, schedule }] (array or JSON string) as { level_id: schedule }. */
@@ -69,7 +69,7 @@ function LevelResitScheduleSetting({ handleClose = () => {}, drawerData }) {
       (level) => (initialMap[level.id] ?? END_OF_SEMESTER) === schedules[level.id],
     );
     if (unchanged) {
-      setError("You haven't made any changes yet. Change the timing of at least one level to save.");
+      setError(tr("You haven't made any changes yet. Change the timing of at least one level to save."));
       return;
     }
     clearFormError();
@@ -116,13 +116,13 @@ function LevelResitScheduleSetting({ handleClose = () => {}, drawerData }) {
           ) : levelError ? (
             <NotFoundError
               title={translateServer(levelError?.response?.data?.errors?.title) ?? tr("An Error Occurred")}
-              description={translateServer(levelError?.response?.data?.errors?.description) ?? "Unable to load levels."}
+              description={translateServer(levelError?.response?.data?.errors?.description) ?? tr("Unable to load levels.")}
             />
           ) : (
             levelList.map((level) => (
               <div className="d-flex flex-column gap-1" key={level.id}>
-                <span className="fw-medium">{level?.name}</span>
-                <div className="d-flex flex-row gap-2" role="radiogroup" aria-label={level?.name}>
+                <span className="fw-medium">{translateServer(level?.name)}</span>
+                <div className="d-flex flex-row gap-2" role="radiogroup" aria-label={translateServer(level?.name)}>
                   {LEVEL_OPTIONS.map((option) => (
                     <label
                       key={option.value}

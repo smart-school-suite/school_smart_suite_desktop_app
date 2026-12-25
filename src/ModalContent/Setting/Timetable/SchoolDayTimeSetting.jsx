@@ -23,11 +23,11 @@ function SchoolDayTimeSetting({ handleClose = () => {}, rowData, title, label })
     setError(null);
     const valid = await inputRef.current?.triggerValidation();
     if (!valid || !isValid || !time) {
-      setError("Please enter a valid time in 24-hour HH:MM format, for example 08:00.");
+      setError(tr("Please enter a valid time in 24-hour HH:MM format, for example 08:00."));
       return;
     }
     if (time === initialValue) {
-      setError("You haven't made any changes yet. Enter a different time to update.");
+      setError(tr("You haven't made any changes yet. Enter a different time to update."));
       return;
     }
     clearFormError();
@@ -76,8 +76,8 @@ function SchoolDayTimeSetting({ handleClose = () => {}, rowData, title, label })
             onValidationChange={setIsValid}
             validationSchema={timeValidationSchema({
               messages: {
-                required: `${label} is required`,
-                format: "Use 24-hour HH:MM format, for example 08:00",
+                required: tr("{{label}} is required", { label }),
+                format: tr("Use 24-hour HH:MM format, for example 08:00"),
               },
             })}
           />

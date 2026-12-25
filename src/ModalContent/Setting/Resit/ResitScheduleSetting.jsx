@@ -3,26 +3,23 @@ import { useUpdateSetting } from "../../../hooks/schoolBranchSetting/useUpdateSe
 import FormErrorBanner from "../../../components/errors/FormErrorBanner";
 import { useFormError } from "../../../hooks/form/useFormError";
 import Button, { CloseButton } from "../../../components/Buttons/Button";
-import T from "../../../i18n/T";
+import T, { tr } from "../../../i18n/T";
 
 export const RESIT_SCHEDULE_OPTIONS = [
   {
     value: "end_of_semester",
-    label: "End of each semester",
-    description:
-      "A First Semester Resit and a Second Semester Resit, each created once that semester's exam has been evaluated.",
+    get label() { return tr("End of each semester"); },
+    get description() { return tr("A First Semester Resit and a Second Semester Resit, each created once that semester's exam has been evaluated."); },
   },
   {
     value: "end_of_year",
-    label: "End of the year",
-    description:
-      "One End of Year Resit for every course failed in the first and second semester, created once the second semester exam has been evaluated.",
+    get label() { return tr("End of the year"); },
+    get description() { return tr("One End of Year Resit for every course failed in the first and second semester, created once the second semester exam has been evaluated."); },
   },
   {
     value: "by_level",
-    label: "By level",
-    description:
-      "Each level follows the timing chosen for it in Resit Timing by Academic Level. Levels not set there resit at the end of each semester.",
+    get label() { return tr("By level"); },
+    get description() { return tr("Each level follows the timing chosen for it in Resit Timing by Academic Level. Levels not set there resit at the end of each semester."); },
   },
 ];
 
@@ -43,7 +40,7 @@ function ResitScheduleSetting({ handleClose = () => {}, rowData }) {
 
   const handleUpdate = () => {
     if (selected === initial) {
-      setError("You haven't made any changes yet. Pick another option to update.");
+      setError(tr("You haven't made any changes yet. Pick another option to update."));
       return;
     }
     clearFormError();

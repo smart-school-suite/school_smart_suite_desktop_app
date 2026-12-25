@@ -32,7 +32,7 @@ function AutoCreateLevelsSetting({
   handleClose = () => {},
   rowData,
   noun = "semester",
-  title = "Applicable Academic Levels",
+  title = tr("Applicable Academic Levels"),
   description,
   levelScope,
   requireOne = false,
@@ -62,11 +62,11 @@ function AutoCreateLevelsSetting({
     const unchanged =
       value.length === initialIds.length && value.every((id) => initialIds.includes(id));
     if (unchanged) {
-      setError("You haven't made any changes yet. Select or clear a level to update.");
+      setError(tr("You haven't made any changes yet. Select or clear a level to update."));
       return;
     }
     if (requireOne && value.length === 0) {
-      setError("Select at least one level.");
+      setError(tr("Select at least one level."));
       return;
     }
     clearFormError();
@@ -128,7 +128,7 @@ function AutoCreateLevelsSetting({
                 onChange={() => toggle(l.id)}
                 disabled={isPending}
               />
-              <span className="fw-medium">{l.name}</span>
+              <span className="fw-medium">{translateServer(l.name)}</span>
               {l.level && <span className="text-iron-400">({l.level})</span>}
             </label>
           ))

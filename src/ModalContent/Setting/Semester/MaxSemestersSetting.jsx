@@ -10,7 +10,7 @@ export const MAX_SEMESTER_CHOICES = [1, 2, 3, 4, 5];
 function MaxSemestersSetting({ handleClose, rowData }) {
   const { mutate: updateSetting, isPending } = useUpdateSetting(handleClose);
   const { formError, errorBannerRef, handleServerError, clearFormError } =
-    useFormError("Couldn't save the number of semesters");
+    useFormError(tr("Couldn't save the number of semesters"));
   const current = Number(rowData?.value) || 2;
   const [count, setCount] = useState(current);
 
@@ -26,7 +26,7 @@ function MaxSemestersSetting({ handleClose, rowData }) {
     <ConfirmDialog
       title={tr("Number of Semesters")}
       icon={CalendarRange}
-      confirmLabel="Save"
+      confirmLabel={tr("Save")}
       onConfirm={save}
       onCancel={handleClose}
       isPending={isPending}
