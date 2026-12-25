@@ -26,7 +26,7 @@ export const phoneValidationSchema = (options) => {
   );
 
   if (!optional) {
-    schema = schema.required("Phone number is required.");
+    schema = schema.required(() => tr("Phone number is required."));
   } else {
     schema = schema.notRequired();
   }
@@ -43,17 +43,16 @@ export const emailValidationSchema = ({
   let schema = Yup.string()
     .transform((val) => (val ? val.trim().toLowerCase() : val)) // sanitize
     .email(
-      messages.email ||
-        "Please enter a valid email address (e.g., user@domain.com).",
+      messages.email || (() => tr("Please enter a valid email address (e.g., user@domain.com).")),
     )
-    .max(254, messages.max || "Email address must be less than 255 characters.")
+    .max(254, messages.max || (() => tr("Email address must be less than 255 characters.")))
     .matches(
       /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/,
-      messages.format || "The email address format is invalid.",
+      messages.format || (() => tr("The email address format is invalid.")),
     )
     .test(
       "no-ip-address-domain",
-      messages.ip || "Email domain cannot be an IP address.",
+      messages.ip || (() => tr("Email domain cannot be an IP address.")),
       (value) => {
         if (!value) return true;
         const domain = value.split("@")[1];
@@ -62,7 +61,7 @@ export const emailValidationSchema = ({
     )
     .test(
       "no-temp-domains",
-      messages.temp || "Disposable email addresses are not allowed.",
+      messages.temp || (() => tr("Disposable email addresses are not allowed.")),
       (value) => {
         if (!value) return true;
         const domain = value.split("@")[1];
@@ -71,8 +70,7 @@ export const emailValidationSchema = ({
     )
     .test(
       "no-blacklist",
-      messages.blacklist ||
-        "This email domain is restricted. Please use another email.",
+      messages.blacklist || (() => tr("This email domain is restricted. Please use another email.")),
       (value) => {
         if (!value) return true;
         const domain = value.split("@")[1];
@@ -81,7 +79,7 @@ export const emailValidationSchema = ({
     )
     .test(
       "no-leading-trailing-dot",
-      messages.dot || "Email cannot start or end with a dot.",
+      messages.dot || (() => tr("Email cannot start or end with a dot.")),
       (value) => {
         if (!value) return true;
         return !value.startsWith(".") && !value.endsWith(".");
@@ -89,7 +87,7 @@ export const emailValidationSchema = ({
     )
     .test(
       "no-consecutive-dots",
-      messages.dots || "Email cannot contain consecutive dots.",
+      messages.dots || (() => tr("Email cannot contain consecutive dots.")),
       (value) => {
         if (!value) return true;
         return !/\.\./.test(value);
@@ -98,7 +96,7 @@ export const emailValidationSchema = ({
     .transform((val) => (val === "" ? null : val));
 
   if (required) {
-    schema = schema.required(messages.required || "Email address is required.");
+    schema = schema.required(messages.required || (() => tr("Email address is required.")));
   } else {
     schema = schema.nullable();
   }
@@ -121,8 +119,7 @@ export const addressSchema = ({
     .max(max, messages.max || (() => tr("Address cannot be more than {{max}} characters.", { max })))
     .test(
       "valid-address",
-      messages.invalid ||
-        "Please enter a valid address using only letters, numbers, and common punctuation (e.g., #, -, ., ',', /).",
+      messages.invalid || (() => tr("Please enter a valid address using only letters, numbers, and common punctuation (e.g., #, -, ., ',', /).")),
       (value) => {
         if (value === null || value === undefined || value === "") return true;
         
@@ -136,7 +133,7 @@ export const addressSchema = ({
     .transform((val) => (val === "" ? null : val));
 
   if (required) {
-    schema = schema.required(messages.required || "Address is required.");
+    schema = schema.required(messages.required || (() => tr("Address is required.")));
   } else {
     schema = schema.nullable();
   }
@@ -150,16 +147,16 @@ export const urlSchema = (optional = false) => {
   if (optional) {
     schema = schema.nullable().notRequired();
   } else {
-    schema = schema.required("URL is required.");
+    schema = schema.required(() => tr("URL is required."));
   }
 
   schema = schema
-    .url("Must be a valid URL.")
-    .test("is-secure-protocol", "URL must use http:// or https://", (value) => {
+    .url(() => tr("Must be a valid URL."))
+    .test("is-secure-protocol", () => tr("URL must use http:// or https://"), (value) => {
       if (!value) return true;
       return value.startsWith("http://") || value.startsWith("https://");
     })
-    .max(2048, "URL is too long. Maximum length is 2048 characters.");
+    .max(2048, () => tr("URL is too long. Maximum length is 2048 characters."));
 
   return schema;
 };

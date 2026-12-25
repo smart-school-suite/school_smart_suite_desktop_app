@@ -2,6 +2,7 @@ import { forwardRef, useImperativeHandle, useState } from "react";
 import InputMask from "react-input-mask";
 import { useSelector } from "react-redux";
 import T, { tr } from "../../../i18n/T";
+import { translateServer } from "../../../i18n/serverText";
 
 export const TimeRangeInput = forwardRef(
   (
@@ -50,7 +51,7 @@ export const TimeRangeInput = forwardRef(
       } catch (err) {
         setErrors((prev) => ({
           ...prev,
-          start_time: tr(err.message || "Invalid start time"),
+          start_time: translateServer(err.message) || tr("Invalid start time"),
         }));
         onStartTimeValidationChange?.(false);
         return false;
@@ -75,7 +76,7 @@ export const TimeRangeInput = forwardRef(
         const fieldError = err.inner.find((e) => e.path === "end_time");
         setErrors((prev) => ({
           ...prev,
-          end_time: fieldError ? fieldError.message : "Invalid end time",
+          end_time: fieldError ? translateServer(fieldError.message) : tr("Invalid end time"),
         }));
         onEndTimeValidationChange?.(false);
         return false;

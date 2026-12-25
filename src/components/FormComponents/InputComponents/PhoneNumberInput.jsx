@@ -3,6 +3,7 @@ import React, { forwardRef, useEffect, useImperativeHandle, useRef, useState } f
 import { useSelector } from "react-redux";
 import { caretAfterDigits, digitsBefore, formatPhone, normalizePhone, splitPhone } from "../../../utils/phone/phoneMask";
 import { tr } from "../../../i18n/T";
+import { translateServer } from "../../../i18n/serverText";
 
 /**
  * A Cameroon phone number: shown as 677-123-456, reported to onChange as the
@@ -38,7 +39,7 @@ function PhoneNumberInputComponent(
       onValidationChange?.(true);
       return true;
     } catch (err) {
-      setError(err.message);
+      setError(translateServer(err.message));
       onValidationChange?.(false);
       return false;
     }

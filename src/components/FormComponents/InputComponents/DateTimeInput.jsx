@@ -2,6 +2,7 @@ import { forwardRef, useCallback, useEffect, useImperativeHandle, useState } fro
 import InputMask from "react-input-mask";
 import { useSelector } from "react-redux";
 import { tr } from "../../../i18n/T";
+import { translateServer } from "../../../i18n/serverText";
 
 export const DateTimeInput = forwardRef(function DateTimeInput(
   {
@@ -39,7 +40,7 @@ export const DateTimeInput = forwardRef(function DateTimeInput(
         onValidationChange(true);
         return true;
       } catch (err) {
-        setInputError(err.message);
+        setInputError(translateServer(err.message));
         onValidationChange(false);
         return false;
       }

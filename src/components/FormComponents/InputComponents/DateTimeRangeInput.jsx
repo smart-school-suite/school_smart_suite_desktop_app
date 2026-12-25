@@ -2,6 +2,7 @@ import { forwardRef, useCallback, useEffect, useImperativeHandle, useState } fro
 import InputMask from "react-input-mask";
 import { useSelector } from "react-redux";
 import { tr } from "../../../i18n/T";
+import { translateServer } from "../../../i18n/serverText";
 
 export const DateTimeRangeInput = forwardRef(
   (
@@ -50,7 +51,7 @@ export const DateTimeRangeInput = forwardRef(
         } catch (err) {
           setErrors((prev) => ({
             ...prev,
-            start_date: tr(err.message || "Invalid start date & time"),
+            start_date: translateServer(err.message) || tr("Invalid start date & time"),
           }));
           onStartDateTimeValidationChange?.(false);
           return false;
@@ -78,7 +79,7 @@ export const DateTimeRangeInput = forwardRef(
           const endError = err.inner?.find((e) => e.path === "end_date");
           setErrors((prev) => ({
             ...prev,
-            end_date: endError ? endError.message : "Invalid end date & time",
+            end_date: endError ? translateServer(endError.message) : tr("Invalid end date & time"),
           }));
           onEndDateTimeValidationChange?.(false);
           return false;

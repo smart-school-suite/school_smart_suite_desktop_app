@@ -2,6 +2,7 @@ import React, { forwardRef, useCallback, useEffect, useImperativeHandle, useStat
 import InputMask from "react-input-mask";
 import { useSelector } from "react-redux";
 import { tr } from "../../../i18n/T";
+import { translateServer } from "../../../i18n/serverText";
 
 /** Empty, or only the mask's placeholders ("____-__-__"). */
 const isBlankDate = (value) => !value || !String(value).replace(/[_-]/g, "");
@@ -45,7 +46,7 @@ function DateInputComponent(
         onValidationChange?.(true);
         return true;
       } catch (err) {
-        setInputError(tr(err.message || "Invalid date"));
+        setInputError(translateServer(err.message) || tr("Invalid date"));
         onValidationChange?.(false);
         return false;
       }

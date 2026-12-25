@@ -11,12 +11,11 @@ export const academicYearSchema = ({
     .trim()
     .matches(
       /^\d{4}-\d{4}$/,
-      messages.format || "Invalid academic year format (YYYY-YYYY)",
+      messages.format || (() => tr("Invalid academic year format (YYYY-YYYY)")),
     )
     .test(
       "is-consecutive-years",
-      messages.consecutive ||
-        "The second year must be exactly one year after the first (e.g 2026-2027)",
+      messages.consecutive || (() => tr("The second year must be exactly one year after the first (e.g 2026-2027)")),
       (val) => {
         if (!val || !/^\d{4}-\d{4}$/.test(val)) return true; // let format handle it
         const [start, end] = val.split("-").map(Number);
@@ -36,7 +35,7 @@ export const academicYearSchema = ({
     .transform((val) => (val === "" ? null : val));
 
   if (required) {
-    schema = schema.required(messages.required || "Academic year is required");
+    schema = schema.required(messages.required || (() => tr("Academic year is required")));
   } else {
     schema = schema.nullable();
   }

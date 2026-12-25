@@ -1,3 +1,4 @@
+import { tr } from "../../i18n/T";
 import * as Yup from "yup";
 import { isValidMySQLDateTime } from "./helpers";
 
@@ -10,11 +11,11 @@ export const dateTimeValidationSchema = ({
     .trim()
     .matches(
       /^\d{4}-(0[1-9]|1[0-2])-(0[1-9]|[12]\d|3[01]) ([01]\d|2[0-3]):([0-5]\d)$/,
-      messages.format || "Invalid format (YYYY-MM-DD HH:MM)",
+      messages.format || (() => tr("Invalid format (YYYY-MM-DD HH:MM)")),
     )
     .test(
       "is-valid-datetime",
-      messages.invalid || "Invalid date/time",
+      messages.invalid || (() => tr("Invalid date/time")),
       (val) => !val || isValidMySQLDateTime(val),
     )
     .transform((val) => (val === "" ? null : val));
@@ -22,7 +23,7 @@ export const dateTimeValidationSchema = ({
   if (futureOrToday) {
     schema = schema.test(
       "is-future-or-today",
-      messages.futureOrToday || "Date and time must be in the future or today",
+      messages.futureOrToday || (() => tr("Date and time must be in the future or today")),
       (val) => {
         if (!val) return true;
         if (!isValidMySQLDateTime(val)) return false;
@@ -34,7 +35,7 @@ export const dateTimeValidationSchema = ({
   }
 
   if (required) {
-    schema = schema.required(messages.required || "Date and time is required");
+    schema = schema.required(messages.required || (() => tr("Date and time is required")));
   } else {
     schema = schema.nullable();
   }
@@ -89,12 +90,12 @@ export const dateTimeRangeValidationSchema = ({
     const now = new Date();
     start_date = start_date.test(
       "no-past-start",
-      "Start date cannot be in the past",
+      () => tr("Start date cannot be in the past"),
       (value) => !value || new Date(value) >= now,
     );
     end_date = end_date.test(
       "no-past-end",
-      "End date cannot be in the past",
+      () => tr("End date cannot be in the past"),
       (value) => !value || new Date(value) >= now,
     );
   }

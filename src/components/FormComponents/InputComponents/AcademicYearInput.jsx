@@ -2,6 +2,7 @@ import { forwardRef, useCallback, useEffect, useImperativeHandle, useState } fro
 import InputMask from "react-input-mask";
 import { useSelector } from "react-redux";
 import { tr } from "../../../i18n/T";
+import { translateServer } from "../../../i18n/serverText";
 
 const normalizeAcademicYear = (val) => (val && /\d/.test(val) ? val : "");
 
@@ -42,7 +43,7 @@ function AcademicYearInputComponent(
         onValidationChange?.(true);
         return true;
       } catch (err) {
-        setInputError(tr(err.message || "Invalid academic year"));
+        setInputError(translateServer(err.message) || tr("Invalid academic year"));
         onValidationChange?.(false);
         return false;
       }

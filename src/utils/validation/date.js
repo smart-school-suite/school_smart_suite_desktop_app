@@ -17,11 +17,11 @@ export const dateValidationSchema = ({
     .trim()
     .matches(
       /^\d{4}-(0[1-9]|1[0-2])-(0[1-9]|[12]\d|3[01])$/,
-      messages.format || "Invalid date format (YYYY-MM-DD)",
+      messages.format || (() => tr("Invalid date format (YYYY-MM-DD)")),
     )
     .test(
       "is-valid-date",
-      messages.invalid || "Invalid date",
+      messages.invalid || (() => tr("Invalid date")),
       (val) => !val || isValidMySQLDate(val),
     )
     .transform((val) => (val === "" ? null : val));
@@ -29,7 +29,7 @@ export const dateValidationSchema = ({
   if (futureOrToday) {
     schema = schema.test(
       "is-future-or-today",
-      messages.futureOrToday || "Date must be today or in the future",
+      messages.futureOrToday || (() => tr("Date must be today or in the future")),
       (val) => {
         if (!val) return true; // let required handle emptiness
         if (!isValidMySQLDate(val)) return false;
@@ -64,7 +64,7 @@ export const dateValidationSchema = ({
   }
 
   if (required) {
-    schema = schema.required(messages.required || "Date is required");
+    schema = schema.required(messages.required || (() => tr("Date is required")));
   } else {
     schema = schema.nullable();
   }
@@ -83,20 +83,20 @@ export const dateRangeValidationSchema = ({
     let schema = Yup.string()
       .matches(
         /^\d{4}-(0[1-9]|1[0-2])-(0[1-9]|[12]\d|3[01])$/,
-        "Invalid date format (YYYY-MM-DD)",
+        () => tr("Invalid date format (YYYY-MM-DD)"),
       )
-      .test("is-valid-date", "Invalid date", (value) =>
+      .test("is-valid-date", () => tr("Invalid date"), (value) =>
         value ? isValidMySQLDate(value) : true,
       );
 
     if (!optional) {
-      schema = schema.required(`${label} is required`);
+      schema = schema.required(() => tr("{{label}} is required", { label: tr(label) }));
     }
 
     if (futureOnly) {
       schema = schema.test(
         "is-today-or-future",
-        `${label} must be today or a future date`,
+        () => tr("{{label}} must be today or a future date", { label: tr(label) }),
         (value) => {
           if (!value || !isValidMySQLDate(value)) return true;
           const today = new Date();
@@ -110,7 +110,7 @@ export const dateRangeValidationSchema = ({
     if (minDate) {
       schema = schema.test(
         "is-on-or-after-min",
-        `${label} must be on or after ${formatBoundDate(minDate)}`,
+        () => tr("{{label}} must be on or after {{date}}", { label: tr(label), date: formatBoundDate(minDate) }),
         (value) => !value || !isValidMySQLDate(value) || value >= minDate,
       );
     }
@@ -118,7 +118,7 @@ export const dateRangeValidationSchema = ({
     if (maxDate) {
       schema = schema.test(
         "is-on-or-before-max",
-        `${label} must be on or before ${formatBoundDate(maxDate)}`,
+        () => tr("{{label}} must be on or before {{date}}", { label: tr(label), date: formatBoundDate(maxDate) }),
         (value) => !value || !isValidMySQLDate(value) || value <= maxDate,
       );
     }
@@ -130,7 +130,7 @@ export const dateRangeValidationSchema = ({
     start_date: buildDateSchema("Start date"),
     end_date: buildDateSchema("End date").test(
       "is-after-start",
-      "End date must be after start date",
+      () => tr("End date must be after start date"),
       function (value) {
         const { start_date } = this.parent;
         // Only validate if both fields are filled and valid

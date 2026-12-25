@@ -42,8 +42,10 @@ export function translateField(name) {
   const language = i18n.language;
   const parts = name.trim().split(".");
   const last = parts[parts.length - 1];
-  const label = fieldLabel(last, language) ?? fieldLabel(last.replace(/_/g, " "), language);
-  if (!label) return null;
+  const spaced = last.replace(/_/g, " ");
+  const found = fieldLabel(last, language) ?? fieldLabel(spaced, language) ?? fieldLabel(spaced.toLowerCase(), language);
+  if (!found) return null;
+  const label = /^[A-Z]/.test(last) ? found.charAt(0).toUpperCase() + found.slice(1) : found;
   const index = [...parts].reverse().find((part) => /^\d+$/.test(part));
   if (index === undefined) return label;
   return i18n.t("{{field}} (row {{row}})", {
@@ -55,7 +57,13 @@ export function translateField(name) {
   });
 }
 
-const translateValue = (value) => translateField(value) ?? translateServer(value);
+const translateValue = (value) => {
+  const language = i18n.language;
+  if (typeof value === "string" && i18n.exists(value.trim(), { ns: [SERVER_NS, "pages"], keySeparator: false, lng: language })) {
+    return lookup(value.trim(), language);
+  }
+  return translateField(value) ?? translateServer(value);
+};
 
 export function translateServer(text) {
   if (typeof text !== "string" || !text.trim()) return text;
