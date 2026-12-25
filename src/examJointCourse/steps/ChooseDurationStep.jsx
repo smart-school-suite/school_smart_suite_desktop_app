@@ -12,7 +12,7 @@ import { describeError } from "../../utils/jointCourseTimetable/recommendSlot";
 import { formatDuration } from "../../utils/semesterTimetable/timeUtils";
 import Button from "../../components/Buttons/Button";
 import { translateServer } from "../../i18n/serverText";
-import { tr } from "../../i18n/T";
+import T, { tr } from "../../i18n/T";
 const DURATIONS = [60, 90, 120, 150, 180, 240];
 
 const selectedCard = (isSelected) =>
