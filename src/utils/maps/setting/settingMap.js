@@ -2,6 +2,7 @@ import { additionalFeeSettingMap } from "./category/additionalFeeSettingMap"
 import { academicYearSettingMap } from "./category/academicYearSettingMap"
 import { electionSettingMap } from "./category/electionSettingMap"
 import { examSettingMap } from "./category/examSettingMap"
+import { examTimetableSettingMap } from "./category/examTimetableSettingMap"
 import { gradeSettingMap } from "./category/gradeSettingMap"
 import { graduationSettingMap } from "./category/graduationSettingMap"
 import { levelSettingMap } from "./category/levelSettingMap"
@@ -14,6 +15,7 @@ export const settingMap = {
      ...academicYearSettingMap,
      ...electionSettingMap,
      ...examSettingMap,
+     ...examTimetableSettingMap,
      ...gradeSettingMap,
      ...graduationSettingMap,
      ...levelSettingMap,

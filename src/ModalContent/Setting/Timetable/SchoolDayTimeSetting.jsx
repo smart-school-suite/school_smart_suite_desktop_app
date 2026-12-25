@@ -8,7 +8,7 @@ import Button, { CloseButton } from "../../../components/Buttons/Button";
 import T, { tr } from "../../../i18n/T";
 // Edits a 24-hour HH:MM time setting. The API also checks that the school
 // day opens before it closes; that error is shown in the banner.
-function SchoolDayTimeSetting({ handleClose = () => {}, rowData, title, label }) {
+function SchoolDayTimeSetting({ handleClose = () => {}, rowData, title, label, hint }) {
   const { mutate: updateSetting, isPending } = useUpdateSetting(handleClose);
   const { formError, errorBannerRef, handleServerError, clearFormError } =
     useFormError();
@@ -41,7 +41,7 @@ function SchoolDayTimeSetting({ handleClose = () => {}, rowData, title, label })
     <div className="w-100 d-flex flex-column h-100">
       <div
         className="border-bottom rounded-top-4 p-2 d-flex flex-column justify-content-center"
-        style={{ height: "6dvh", background: "#f9f9f9" }}
+        style={{ height: "6dvh", background: "var(--surface-hover, #f9f9f9)" }}
       >
         <div className="d-flex flex-row align-items-center justify-content-between">
           <span className="font-size-sm fw-semibold">{title}</span>
@@ -82,7 +82,7 @@ function SchoolDayTimeSetting({ handleClose = () => {}, rowData, title, label })
             })}
           />
           <span className="font-size-xs text-iron-500">
-            24-hour format. The school day must open before it closes.
+            {hint ?? tr("24-hour format. The school day must open before it closes.")}
           </span>
         </div>
       </div>
@@ -110,6 +110,17 @@ export const SchoolDayStartSetting = (props) => (
 
 export const SchoolDayEndSetting = (props) => (
   <SchoolDayTimeSetting {...props} title={tr("School Day Closing Time")} label={tr("Closing Time")} />
+);
+
+// The exam day of the exam timetable defaults uses the same editor.
+const examDayHint = () => tr("24-hour format. The exam day must start before it ends and hold at least one exam of the default length.");
+
+export const ExamDayStartSetting = (props) => (
+  <SchoolDayTimeSetting {...props} title={tr("Exam Day Start Time")} label={tr("Start Time")} hint={examDayHint()} />
+);
+
+export const ExamDayEndSetting = (props) => (
+  <SchoolDayTimeSetting {...props} title={tr("Exam Day End Time")} label={tr("End Time")} hint={examDayHint()} />
 );
 
 export default SchoolDayTimeSetting;

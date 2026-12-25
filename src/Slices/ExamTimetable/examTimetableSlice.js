@@ -8,15 +8,22 @@ import { createSlice } from "@reduxjs/toolkit";
  * Constraint values are stored in the shape the API takes (see
  * utils/examTimetable/buildRequest), so the request is a direct copy.
  */
-export const defaultConstraints = () => ({
+/** The built-in defaults, until the Exam Timetable Settings are loaded. */
+export const BUILT_IN_DEFAULTS = Object.freeze({ start_time: "08:00", end_time: "17:00", duration: 120 });
+
+/**
+ * A fresh set of constraints. `defaults` are the school's Exam Timetable
+ * Settings ({ start_time, end_time, duration }); the built-in ones otherwise.
+ */
+export const defaultConstraints = (defaults = BUILT_IN_DEFAULTS) => ({
   operational_period: {
-    start_time: "08:00",
-    end_time: "17:00",
+    start_time: defaults?.start_time ?? BUILT_IN_DEFAULTS.start_time,
+    end_time: defaults?.end_time ?? BUILT_IN_DEFAULTS.end_time,
     date_exceptions: [], // [{ date, start_time, end_time }]
     date_exclusions: [], // ["Y-m-d"]
   },
   session_duration: {
-    duration: 120,
+    duration: Number(defaults?.duration) || BUILT_IN_DEFAULTS.duration,
     course_exceptions: [], // [{ course_id, duration }]
   },
   student_daily_load_range: {
@@ -43,6 +50,8 @@ export const REQUEST_LIST_KEYS = [
 const initialState = {
   exam: null,
   timetableVersion: null,
+  // The school's Exam Timetable Settings once loaded; constraints start from them.
+  defaults: null,
   constraints: defaultConstraints(),
 };
 
@@ -62,9 +71,9 @@ export const createExamTimetableSlice = (name) => createSlice({
       if (state.exam?.id !== action.payload?.id) {
         state.timetableVersion = null;
         // Requests and course or date specific settings belong to one exam.
-        const kept = state.constraints ?? defaultConstraints();
+        const kept = state.constraints ?? defaultConstraints(state.defaults ?? undefined);
         state.constraints = {
-          ...defaultConstraints(),
+          ...defaultConstraints(state.defaults ?? undefined),
           operational_period: { ...kept.operational_period, date_exceptions: [], date_exclusions: [] },
           session_duration: { ...kept.session_duration, course_exceptions: [] },
           student_daily_load_range: { ...kept.student_daily_load_range, date_exceptions: [] },
@@ -103,7 +112,27 @@ export const createExamTimetableSlice = (name) => createSlice({
       state.constraints[key] = (state.constraints[key] ?? []).filter((entry) => entry.id !== id);
     },
     resetExamConstraint(state, action) {
-      state.constraints[action.payload] = defaultConstraints()[action.payload];
+      state.constraints[action.payload] = defaultConstraints(state.defaults ?? undefined)[action.payload];
+    },
+    /**
+     * Loads the Exam Timetable Settings ({ start_time, end_time, duration }).
+     * The exam hours and exam length take them only while they still hold the
+     * previous defaults, so a value changed in the workspace is kept.
+     */
+    setExamDefaults(state, action) {
+      const next = action.payload;
+      if (!next) return;
+      const previous = state.defaults ?? BUILT_IN_DEFAULTS;
+      state.constraints ??= defaultConstraints(next);
+      const op = state.constraints.operational_period;
+      if (op.start_time === previous.start_time && op.end_time === previous.end_time) {
+        op.start_time = next.start_time;
+        op.end_time = next.end_time;
+      }
+      if (Number(state.constraints.session_duration.duration) === Number(previous.duration)) {
+        state.constraints.session_duration.duration = next.duration;
+      }
+      state.defaults = next;
     },
   },
 });
@@ -119,6 +148,7 @@ export const {
   updateExamRequest,
   removeExamRequest,
   resetExamConstraint,
+  setExamDefaults,
 } = examTimetableSlice.actions;
 
 export default examTimetableSlice.reducer;
