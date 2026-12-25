@@ -1,9 +1,10 @@
-import { Check, CircleSlash, Lock } from "lucide-react";
+import { Check, CircleCheck, CircleSlash, Lock } from "lucide-react";
 import { keepPreviousData, useQuery } from "@tanstack/react-query";
 import { useState } from "react";
 import { useDispatch } from "react-redux";
 import { EmptyState, Note, Section } from "../../components/SemesterTimetable/ConstraintWizard/WizardPrimitives";
 import SearchInput from "../../components/FormComponents/InputComponents/SearchInput";
+import TeacherAvatar from "../../components/Card/TeacherAvatar";
 import Button from "../../components/Buttons/Button";
 import { fromMinutes, isRange, toMinutes } from "../../utils/examTimetable/buildRequest";
 import { formatDuration } from "../../utils/semesterTimetable/timeUtils";
@@ -111,6 +112,69 @@ function useServerOptions({ courses, dates, constraints }) {
     staleTime: 30_000,
   });
   return { enabled, ...query, data: query.data?.data };
+}
+
+const sameSet = (a, b) => a.length === b.length && a.every((id) => b.includes(id));
+
+/**
+ * Invigilators the halls need: the candidates fill the halls in order, each
+ * hall gets one per `ratio` candidates (at least one), or one without a ratio.
+ */
+const invigilatorsFor = (halls, candidates, ratio) => {
+  let left = candidates;
+  return halls.reduce((sum, hall) => {
+    const seated = Math.min(left, Number(hall.capacity) || 0);
+    left -= seated;
+    return seated > 0 ? sum + (ratio ? Math.max(1, Math.ceil(seated / ratio)) : 1) : sum;
+  }, 0);
+};
+
+/**
+ * Hall groups from capacities alone, for when the server does not check the
+ * time (resits): one to three halls seating everyone, none it could do
+ * without, fewest halls and fewest empty seats first.
+ */
+const localGroups = (halls, candidates) => {
+  if (!candidates) return [];
+  const usable = halls.filter((hall) => Number(hall.capacity) > 0).sort((a, b) => b.capacity - a.capacity);
+  const pool = usable.slice(0, 12);
+  const sets = usable.filter((hall) => hall.capacity >= candidates).map((hall) => [hall]);
+  pool.forEach((a, i) => pool.slice(i + 1).forEach((b, j) => {
+    sets.push([a, b]);
+    pool.slice(i + j + 2).forEach((c) => sets.push([a, b, c]));
+  }));
+  return sets
+    .map((set) => ({ set, seats: set.reduce((sum, hall) => sum + Number(hall.capacity), 0) }))
+    .filter(({ set, seats }) => seats >= candidates && (set.length === 1 || seats - Math.min(...set.map((hall) => Number(hall.capacity))) < candidates))
+    .sort((a, b) => a.set.length - b.set.length || a.seats - b.seats)
+    .slice(0, 4)
+    .map(({ set, seats }) => ({ hall_ids: set.map((hall) => hall.hall_id), seats, spare: seats - candidates, shared: false, invigilators_needed: 0 }));
+};
+
+/** A radio row of the halls step. */
+function HallOption({ selected, title, caption, tag, onClick }) {
+  return (
+    <button
+      type="button"
+      role="radio"
+      aria-checked={selected}
+      onClick={onClick}
+      className={`rounded-3 border w-100 d-flex align-items-center gap-2 px-2 py-2 text-start semester-choice ${selected ? "semester-choice--selected" : ""}`}
+    >
+      <span
+        className={`d-grid place-items-center rounded-circle flex-shrink-0 ${selected ? "primary-background text-white" : "border"}`}
+        style={{ width: "1rem", height: "1rem" }}
+        aria-hidden="true"
+      >
+        {selected && <Check size={10} strokeWidth={3.5} />}
+      </span>
+      <span className="d-flex flex-column flex-grow-1" style={{ minWidth: 0 }}>
+        <span className={`text-truncate ${selected ? "fw-semibold" : "fw-medium"}`} title={title}>{title}</span>
+        <span className="font-size-xs text-iron-500 text-truncate" title={caption}>{caption}</span>
+      </span>
+      {tag && <span className="rounded-pill px-2 font-size-xs border text-iron-500 text-nowrap">{tag}</span>}
+    </button>
+  );
 }
 
 /**
@@ -438,115 +502,302 @@ export function makeCourseSlotSteps(rowsOf, key = "course_requested_slot") {
     );
   }
 
+  /** The rows of the chosen courses that have a time, with the server's check of that time. */
+  function useTimedRows(setup, constraints, state) {
+    const rows = rowsOf(constraints).filter((row) => row.date && row.start_time && (state.courses ?? []).includes(row.course_id));
+    const server = useServerOptions({
+      courses: [...new Set(rows.map((row) => row.course_id))],
+      dates: [...new Set(rows.map((row) => row.date))].sort(),
+      constraints,
+    });
+    const fallback = Number(setup.setup?.exam?.candidate_count ?? setup.exam?.candidate_count) || 0;
+    const entries = rows.map((row) => {
+      const course = server.data?.courses?.find((item) => item.course_id === row.course_id);
+      const option = course?.dates?.find((item) => item.date === row.date)?.options?.find((item) => item.start_time === row.start_time) ?? null;
+      return {
+        row,
+        course: setup.courses.find((item) => item.course_id === row.course_id),
+        candidates: Number(course?.candidate_count) || fallback,
+        option,
+      };
+    });
+    return { entries, loading: server.enabled && !server.data && server.isFetching };
+  }
+
+  /** One course card that opens to show its picker; the others stay folded with a summary. */
+  function CourseFold({ entry, open, onToggle, summary, action, children }) {
+    const { row, course } = entry;
+    return (
+      <section className="rounded-3 border d-flex flex-column" style={card}>
+        <div className="d-flex align-items-center gap-2 p-2">
+          <button
+            type="button"
+            className="transparent-bg border-0 p-0 d-flex flex-column flex-grow-1 text-start"
+            style={{ minWidth: 0 }}
+            aria-expanded={open}
+            onClick={onToggle}
+          >
+            <span className="fw-semibold text-truncate" title={course?.course_title}>{course?.course_title}</span>
+            <span className="font-size-xs text-iron-500 text-truncate">{summary}</span>
+          </button>
+          <span className="rounded-pill px-2 py-1 font-size-xs fw-semibold text-nowrap tabular-nums primary-background-50 color-primary">
+            {formatExamDate(row.date, "EEE d MMM")} · {row.start_time}
+          </span>
+          {action}
+        </div>
+        {open && <div className="d-flex flex-column gap-2 px-2 pb-2">{children}</div>}
+      </section>
+    );
+  }
+
+  /** The course card that is open: the one picked, else the first. */
+  function useOpenCourse(entries) {
+    const [openId, setOpenId] = useState(null);
+    // null: nothing picked yet, so the first opens; "": the open one was folded.
+    const current = openId === "" ? null : entries.some((entry) => entry.row.id === openId) ? openId : entries[0]?.row.id;
+    return [current, (id) => setOpenId(id === current ? "" : id)];
+  }
+
+  const noTimes = () => <EmptyState icon="lucide:calendar-clock" title={tr("No course has a time yet")} text={tr("Go back and pick each course's time.")} />;
+
   /**
-   * Step 4 of a requested assignment: the halls and invigilators of each
-   * course with a time. Picking a time filled in what generation would use
-   * then; any can be changed, or cleared so the scheduler chooses.
+   * Step 4 of a requested assignment: each exam's halls. Ready-made groups of
+   * halls that seat every candidate come first; halls can also be picked one
+   * by one, or left to the scheduler.
    */
-  function AssignStep({ setup, constraints, state }) {
+  function HallsStep({ setup, constraints, state }) {
     const kind = useTimetableKind();
     const dispatch = useDispatch();
-    const rows = rowsOf(constraints).filter((row) => row.date && (state.courses ?? []).includes(row.course_id));
-    const candidates = Number(setup.setup?.exam?.candidate_count ?? setup.exam?.candidate_count) || null;
-    const update = (row, patch) => dispatch(kind.actions.updateRequest({ key: KEY, id: row.id, patch }));
-    const toggle = (list, id) => (list.includes(id) ? list.filter((item) => item !== id) : [...list, id]);
+    const { entries, loading } = useTimedRows(setup, constraints, state);
+    const [openId, toggleOpen] = useOpenCourse(entries);
+    const [ownPick, setOwnPick] = useState({});
 
-    if (!rows.length) {
-      return <EmptyState icon="lucide:calendar-clock" title={tr("No course has a time yet")} text={tr("Go back and pick each course's time.")} />;
-    }
+    if (!entries.length) return noTimes();
+
+    const hallById = (id) => setup.halls.find((hall) => hall.hall_id === id);
+    const namesOf = (ids) => ids.map((id) => hallById(id)?.hall_name ?? tr("Hall")).join(" + ");
+    const setHalls = (row, hallIds) => dispatch(kind.actions.updateRequest({ key: KEY, id: row.id, patch: { hall_ids: hallIds } }));
 
     return (
-      <div className="d-flex flex-column gap-3">
-        <span className="font-size-xs text-iron-500">
-          {tr("Change them, or clear them to let the scheduler choose. Missing seats or invigilators are added when generating.")}
-        </span>
-        {rows.map((row) => {
-          const course = setup.courses.find((item) => item.course_id === row.course_id);
+      <div className="d-flex flex-column gap-2">
+        {entries.map((entry) => {
+          const { row, candidates, option } = entry;
           const hallIds = row.hall_ids ?? [];
-          const invigilatorIds = row.invigilator_ids ?? [];
-          const seats = setup.halls.filter((hall) => hallIds.includes(hall.hall_id)).reduce((sum, hall) => sum + (Number(hall.capacity) || 0), 0);
-          const teachers = setup.invigilators.filter((person) => (person.courses_taught ?? []).includes(row.course_id));
-          const offered = setup.invigilators.filter((person) => !teachers.includes(person));
-          const pill = (selected) => `rounded-pill px-2 py-1 font-size-xs semester-choice border d-inline-flex align-items-center gap-1 ${selected ? "semester-choice--selected fw-semibold" : ""}`;
+          const seatsOf = (id) => {
+            const live = option?.hall_seats?.find((hall) => hall.hall_id === id);
+            return live ? live.seats_free : Number(hallById(id)?.capacity) || 0;
+          };
+          const groups = option?.hall_groups ?? localGroups(setup.halls, candidates);
+          const matches = groups.find((group) => sameSet(group.hall_ids, hallIds));
+          const showOwn = ownPick[row.id] ?? (hallIds.length > 0 && !matches);
+          const seats = hallIds.reduce((sum, id) => sum + seatsOf(id), 0);
+          const short = hallIds.length > 0 && candidates > 0 && seats < candidates;
+          const choose = (ids) => setHalls(row, ids);
 
           return (
-            <section key={row.id} className="rounded-3 border d-flex flex-column" style={card}>
-              <div className="d-flex align-items-center gap-2 p-2 border-bottom">
-                <div className="d-flex flex-column flex-grow-1" style={{ minWidth: 0 }}>
-                  <span className="fw-semibold text-truncate" title={course?.course_title}>{course?.course_title}</span>
-                  {course?.course_code && <span className="font-size-xs text-iron-500">{course.course_code}</span>}
-                </div>
-                <span className="rounded-pill px-2 py-1 font-size-xs fw-semibold text-nowrap tabular-nums primary-background-50 color-primary">
-                  {formatExamDate(row.date, "EEE d MMM")} · {row.start_time}–{row.end_time}
-                </span>
-                {(hallIds.length > 0 || invigilatorIds.length > 0) && (
-                  <Button variant="link" onClick={() => update(row, { hall_ids: [], invigilator_ids: [] })} title={tr("Let the scheduler choose the halls and invigilators")}>
-                    <T>Clear</T>
-                  </Button>
+            <CourseFold
+              key={row.id}
+              entry={entry}
+              open={openId === row.id}
+              onToggle={() => toggleOpen(row.id)}
+              summary={
+                hallIds.length
+                  ? `${namesOf(hallIds)} · ${tr("{{seats}} seats", { seats })}`
+                  : tr("{{count}} candidates · halls chosen by the scheduler", { count: candidates })
+              }
+            >
+              <span className="font-size-xs text-iron-500">{tr("{{count}} candidates to seat.", { count: candidates })}</span>
+
+              <div className="d-flex flex-column gap-1" role="radiogroup" aria-label={tr("Halls")}>
+                <HallOption
+                  selected={!hallIds.length}
+                  title={tr("Let the scheduler choose")}
+                  caption={tr("The halls with free seats when the timetable is generated.")}
+                  onClick={() => choose([])}
+                />
+                {loading && !groups.length && <span className="cw-tw__skeleton rounded-3" style={{ height: "3rem" }} />}
+                {groups.map((group) => (
+                  <HallOption
+                    key={group.hall_ids.join("+")}
+                    selected={Boolean(matches) && matches === group}
+                    title={namesOf(group.hall_ids)}
+                    caption={[
+                      group.hall_ids.length === 1 ? tr("Fits in one hall") : tr("{{count}} halls", { count: group.hall_ids.length }),
+                      tr("{{seats}} seats", { seats: group.seats }),
+                      group.spare ? tr("{{count}} spare", { count: group.spare }) : null,
+                      group.invigilators_needed ? (group.invigilators_needed === 1 ? tr("1 invigilator") : tr("{{count}} invigilators", { count: group.invigilators_needed })) : null,
+                    ].filter(Boolean).join(" · ")}
+                    tag={group.shared ? tr("Shared") : null}
+                    onClick={() => choose(group.hall_ids)}
+                  />
+                ))}
+                {!loading && groups.length === 0 && (
+                  <span className="font-size-xs text-warning-emphasis">{tr("No group of free halls seats every candidate at this time.")}</span>
                 )}
               </div>
 
-              <div className="d-flex flex-column gap-1 px-2 py-2">
-                <div className="d-flex align-items-center justify-content-between gap-2">
-                  <span className="font-size-xs fw-semibold"><T>Halls</T></span>
-                  <span className={`font-size-xs tabular-nums ${candidates && hallIds.length && seats < candidates ? "text-warning-emphasis" : "text-iron-500"}`}>
-                    {!hallIds.length
-                      ? tr("The scheduler chooses")
-                      : candidates
-                        ? tr("{{seats}} seats for {{count}} candidates", { seats, count: candidates })
-                        : tr("{{seats}} seats", { seats })}
-                  </span>
-                </div>
-                <div className="d-flex flex-wrap gap-1" role="group" aria-label={tr("Halls")}>
-                  {setup.halls.map((hall) => {
-                    const selected = hallIds.includes(hall.hall_id);
-                    return (
-                      <button key={hall.hall_id} type="button" aria-pressed={selected} className={pill(selected)} onClick={() => update(row, { hall_ids: toggle(hallIds, hall.hall_id) })}>
-                        {selected && <Check size={11} strokeWidth={3} />}
-                        {hall.hall_name}
-                        <span className="text-iron-500 fw-normal tabular-nums">{hall.capacity}</span>
-                      </button>
-                    );
-                  })}
-                </div>
-              </div>
+              <Button variant="link" className="align-self-start p-0" onClick={() => setOwnPick((current) => ({ ...current, [row.id]: !showOwn }))}>
+                {showOwn ? <T>Hide the hall list</T> : <T>Pick halls yourself</T>}
+              </Button>
 
-              <div className="d-flex flex-column gap-1 px-2 py-2 border-top">
-                <div className="d-flex align-items-center justify-content-between gap-2">
-                  <span className="font-size-xs fw-semibold"><T>Invigilators</T></span>
-                  <span className="font-size-xs text-iron-500">
-                    {invigilatorIds.length ? tr("{{count}} chosen", { count: invigilatorIds.length }) : tr("The scheduler chooses")}
-                  </span>
-                </div>
-                <div className="d-flex flex-wrap gap-1" role="group" aria-label={tr("Invigilators")}>
-                  {offered.map((person) => {
-                    const selected = invigilatorIds.includes(person.invigilator_id);
-                    return (
-                      <button
-                        key={person.invigilator_id}
-                        type="button"
-                        aria-pressed={selected}
-                        className={pill(selected)}
-                        onClick={() => update(row, { invigilator_ids: toggle(invigilatorIds, person.invigilator_id) })}
-                      >
-                        {selected && <Check size={11} strokeWidth={3} />}
-                        {person.name ?? tr("Invigilator")}
-                      </button>
-                    );
-                  })}
-                </div>
-                {teachers.length > 0 && (
-                  <span className="font-size-xs text-iron-500">
-                    {tr("Not offered, they teach this course: {{names}}", { names: teachers.map((person) => person.name).join(", ") })}
-                  </span>
-                )}
-              </div>
-            </section>
+              {showOwn && (
+                <>
+                  <ul className="list-unstyled m-0 rounded-3 border d-flex flex-column" style={card} aria-label={tr("Halls")}>
+                    {[...setup.halls]
+                      .sort((a, b) => Number(b.capacity) - Number(a.capacity))
+                      .map((hall, index) => {
+                        const selected = hallIds.includes(hall.hall_id);
+                        const free = seatsOf(hall.hall_id);
+                        const live = option?.hall_seats?.find((item) => item.hall_id === hall.hall_id);
+                        const inUse = Boolean(live) && free === 0;
+                        return (
+                          <li key={hall.hall_id} className={index ? "border-top" : ""}>
+                            <button
+                              type="button"
+                              aria-pressed={selected}
+                              disabled={inUse && !selected}
+                              onClick={() => choose(selected ? hallIds.filter((id) => id !== hall.hall_id) : [...hallIds, hall.hall_id])}
+                              className="transparent-bg border-0 w-100 d-flex align-items-center gap-2 px-2 py-2 text-start hover-bg-iron-50"
+                              style={{ opacity: inUse && !selected ? 0.55 : 1 }}
+                            >
+                              <span
+                                className={`d-grid place-items-center rounded-1 flex-shrink-0 ${selected ? "primary-background text-white" : "border"}`}
+                                style={{ width: "1rem", height: "1rem" }}
+                                aria-hidden="true"
+                              >
+                                {selected && <Check size={11} strokeWidth={3} />}
+                              </span>
+                              <span className="d-flex flex-column flex-grow-1" style={{ minWidth: 0 }}>
+                                <span className="fw-medium text-truncate" title={hall.hall_name}>{hall.hall_name ?? tr("Hall")}</span>
+                                {hall.location && <span className="font-size-xs text-iron-500 text-truncate">{hall.location}</span>}
+                              </span>
+                              <span className="font-size-xs text-iron-500 text-nowrap tabular-nums">
+                                {inUse ? tr("In use then") : live?.shared ? tr("{{count}} free, shared", { count: free }) : tr("{{count}} seats", { count: hall.capacity })}
+                              </span>
+                            </button>
+                          </li>
+                        );
+                      })}
+                  </ul>
+                  {hallIds.length > 0 && (
+                    <span className={`font-size-xs tabular-nums ${short ? "text-warning-emphasis" : "text-iron-500"}`}>
+                      {short
+                        ? tr("{{seats}} seats for {{count}} candidates: the scheduler adds halls for the rest.", { seats, count: candidates })
+                        : tr("{{seats}} seats for {{count}} candidates.", { seats, count: candidates })}
+                    </span>
+                  )}
+                </>
+              )}
+            </CourseFold>
           );
         })}
       </div>
     );
   }
 
-  return { CoursesStep, TimesStep, AssignStep };
+  /**
+   * Step 5 of a requested assignment: each exam's invigilators, from those
+   * free at its time. Teachers of the course are never offered.
+   */
+  function InvigilatorsStep({ setup, constraints, state }) {
+    const kind = useTimetableKind();
+    const dispatch = useDispatch();
+    const [query, setQuery] = useState("");
+    const { entries } = useTimedRows(setup, constraints, state);
+    const [openId, toggleOpen] = useOpenCourse(entries);
+
+    if (!entries.length) return noTimes();
+
+    const ratio = Number(constraints.candidates_per_invigilator) || null;
+    const needle = query.trim().toLowerCase();
+    const setPeople = (row, ids) => dispatch(kind.actions.updateRequest({ key: KEY, id: row.id, patch: { invigilator_ids: ids } }));
+
+    return (
+      <div className="d-flex flex-column gap-2">
+        {setup.invigilators.length > 8 && <SearchInput placeholder={tr("Find an invigilator")} value={query} onChange={setQuery} />}
+        {entries.map((entry) => {
+          const { row, candidates, option } = entry;
+          const chosen = row.invigilator_ids ?? [];
+          const hallIds = row.hall_ids ?? [];
+          const halls = hallIds.map((id) => setup.halls.find((hall) => hall.hall_id === id)).filter(Boolean);
+          // The server's count knows each hall's free seats then; capacities are the fallback.
+          const group = option?.hall_groups?.find((item) => sameSet(item.hall_ids, hallIds));
+          const needed = hallIds.length ? group?.invigilators_needed || invigilatorsFor(halls, candidates, ratio) : null;
+          const freeIds = option?.free_invigilator_ids ? new Set(option.free_invigilator_ids) : null;
+          const teachers = setup.invigilators.filter((person) => (person.courses_taught ?? []).includes(row.course_id));
+          const offered = setup.invigilators
+            .filter((person) => !teachers.includes(person))
+            .filter((person) => !needle || (person.name ?? "").toLowerCase().includes(needle))
+            .map((person) => ({ person, busy: Boolean(freeIds) && !freeIds.has(person.invigilator_id) }))
+            .sort((a, b) => Number(a.busy) - Number(b.busy) || (a.person.name ?? "").localeCompare(b.person.name ?? ""));
+          const toggle = (id) => setPeople(row, chosen.includes(id) ? chosen.filter((item) => item !== id) : [...chosen, id]);
+
+          return (
+            <CourseFold
+              key={row.id}
+              entry={entry}
+              open={openId === row.id}
+              onToggle={() => toggleOpen(row.id)}
+              summary={[
+                needed ? tr("{{chosen}} of {{needed}} chosen", { chosen: chosen.length, needed }) : chosen.length ? tr("{{count}} chosen", { count: chosen.length }) : tr("Chosen by the scheduler"),
+                halls.length ? halls.map((hall) => hall.hall_name).join(" + ") : null,
+              ].filter(Boolean).join(" · ")}
+              action={
+                chosen.length > 0 && (
+                  <Button variant="link" onClick={() => setPeople(row, [])} title={tr("Let the scheduler choose the invigilators")}>
+                    <T>Clear</T>
+                  </Button>
+                )
+              }
+            >
+              <span className="font-size-xs text-iron-500">
+                {needed
+                  ? chosen.length < needed
+                    ? tr("Its halls need {{count}}. The scheduler picks the rest.", { count: needed })
+                    : tr("Its halls need {{count}}.", { count: needed })
+                  : tr("Pick any, or none to let the scheduler choose.")}
+              </span>
+              {offered.length === 0 ? (
+                <span className="cw-muted font-size-xs">{tr("No invigilator matches “{{query}}”.", { query: query.trim() })}</span>
+              ) : (
+                <ul className="list-unstyled m-0 rounded-3 border d-flex flex-column" style={card} aria-label={tr("Invigilators")}>
+                  {offered.map(({ person, busy }, index) => {
+                    const selected = chosen.includes(person.invigilator_id);
+                    return (
+                      <li key={person.invigilator_id} className={index ? "border-top" : ""}>
+                        <button
+                          type="button"
+                          aria-pressed={selected}
+                          disabled={busy && !selected}
+                          onClick={() => toggle(person.invigilator_id)}
+                          className="transparent-bg border-0 w-100 d-flex align-items-center gap-2 px-2 py-2 text-start hover-bg-iron-50"
+                          style={{ opacity: busy && !selected ? 0.55 : 1 }}
+                        >
+                          <TeacherAvatar teacher={person} size="1.75rem" />
+                          <span className="d-flex flex-column flex-grow-1" style={{ minWidth: 0 }}>
+                            <span className="fw-medium text-truncate" title={person.name}>{person.name ?? tr("Invigilator")}</span>
+                            <span className="font-size-xs text-iron-500">
+                              {busy ? tr("Busy then") : person.type === "school_admin" ? tr("School admin") : tr("Teacher")}
+                            </span>
+                          </span>
+                          {selected && <CircleCheck size={16} className="text-primary-500 flex-shrink-0" />}
+                        </button>
+                      </li>
+                    );
+                  })}
+                </ul>
+              )}
+              {teachers.length > 0 && (
+                <span className="font-size-xs text-iron-500">
+                  {tr("Not offered, they teach this course: {{names}}", { names: teachers.map((person) => person.name).join(", ") })}
+                </span>
+              )}
+            </CourseFold>
+          );
+        })}
+      </div>
+    );
+  }
+
+  return { CoursesStep, TimesStep, HallsStep, InvigilatorsStep };
 }
