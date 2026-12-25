@@ -28,6 +28,17 @@ export const deleteExamTimetableVersion = async (versionId) => {
   return response.data;
 };
 
+/** A version's own constraint settings: { settings, generated_settings, settings_changed, … }. */
+export const getExamTimetableVersionSettings = async (versionId) => {
+  const response = await axiosInstance.get(`exam-timetable/version/${versionId}/settings`);
+  return response.data;
+};
+
+export const saveExamTimetableVersionSettings = async (versionId, settings) => {
+  const response = await axiosInstance.put(`exam-timetable/version/${versionId}/settings`, { settings });
+  return response.data;
+};
+
 export const generateExamTimetableVersion = async (data) => {
   const response = await axiosInstance.post("exam-timetable/generate", data);
   return response.data;

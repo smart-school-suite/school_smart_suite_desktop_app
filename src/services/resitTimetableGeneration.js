@@ -20,6 +20,11 @@ export const createResitTimetableVersion = async (data) => (await axiosInstance.
 
 export const deleteResitTimetableVersion = async (versionId) => (await axiosInstance.delete(`${BASE}/version/${versionId}`)).data;
 
+export const getResitTimetableVersionSettings = async (versionId) => (await axiosInstance.get(`${BASE}/version/${versionId}/settings`)).data;
+
+export const saveResitTimetableVersionSettings = async (versionId, settings) =>
+  (await axiosInstance.put(`${BASE}/version/${versionId}/settings`, { settings })).data;
+
 export const generateResitTimetableVersion = async (data) => (await axiosInstance.post(`${BASE}/generate`, data)).data;
 
 export const getResitTimetableSlots = async (versionId) => (await axiosInstance.get(`${BASE}/version/${versionId}/slots`)).data;

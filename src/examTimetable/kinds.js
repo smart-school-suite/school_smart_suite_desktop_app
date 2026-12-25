@@ -3,6 +3,7 @@ import { EXAM_TIMETABLE_KEYS, examTimetableQueries } from "../hooks/examTimetabl
 import { RESIT_TIMETABLE_KEYS, resitTimetableMutations, resitTimetableQueries } from "../hooks/resitTimetableGeneration";
 import {
   addExamRequest,
+  loadExamConstraints,
   patchExamConstraint,
   removeExamRequest,
   setExamConstraint,
@@ -13,8 +14,8 @@ import {
 } from "../Slices/ExamTimetable/examTimetableSlice";
 import { resitTimetableActions } from "../Slices/ResitTimetable/resitTimetableSlice";
 import { ExamDropdown, ResitExamDropdown } from "./OwnerDropdown";
-import { getExamCourseSlotOptions } from "../services/examTimetableGeneration";
-import { getResitCourseSlotOptions } from "../services/resitTimetableGeneration";
+import { getExamCourseSlotOptions, getExamTimetableVersionSettings, saveExamTimetableVersionSettings } from "../services/examTimetableGeneration";
+import { getResitCourseSlotOptions, getResitTimetableVersionSettings, saveResitTimetableVersionSettings } from "../services/resitTimetableGeneration";
 import { tr } from "../i18n/T";
 
 /**
@@ -33,6 +34,8 @@ export const EXAM_TIMETABLE_KIND = Object.freeze({
   mutations: examTimetableMutations,
   // Checks each requested time as generation would place it.
   getSlotOptions: getExamCourseSlotOptions,
+  // Each version keeps its own constraint settings.
+  versionSettings: { get: getExamTimetableVersionSettings, save: saveExamTimetableVersionSettings },
   actions: {
     setOwner: setTimetableExam,
     setVersion: setExamTimetableVersion,
@@ -41,6 +44,7 @@ export const EXAM_TIMETABLE_KIND = Object.freeze({
     addRequest: addExamRequest,
     updateRequest: updateExamRequest,
     removeRequest: removeExamRequest,
+    loadConstraints: loadExamConstraints,
     setDefaults: setExamDefaults,
   },
   OwnerDropdown: ExamDropdown,
@@ -79,6 +83,7 @@ export const RESIT_TIMETABLE_KIND = Object.freeze({
   queries: resitTimetableQueries,
   mutations: resitTimetableMutations,
   getSlotOptions: getResitCourseSlotOptions,
+  versionSettings: { get: getResitTimetableVersionSettings, save: saveResitTimetableVersionSettings },
   actions: {
     setOwner: resitTimetableActions.setTimetableExam,
     setVersion: resitTimetableActions.setExamTimetableVersion,
@@ -87,6 +92,7 @@ export const RESIT_TIMETABLE_KIND = Object.freeze({
     addRequest: resitTimetableActions.addExamRequest,
     updateRequest: resitTimetableActions.updateExamRequest,
     removeRequest: resitTimetableActions.removeExamRequest,
+    loadConstraints: resitTimetableActions.loadExamConstraints,
     setDefaults: resitTimetableActions.setExamDefaults,
   },
   OwnerDropdown: ResitExamDropdown,

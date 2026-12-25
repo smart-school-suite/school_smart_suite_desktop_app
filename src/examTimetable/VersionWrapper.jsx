@@ -15,7 +15,12 @@ import { useJointCourseReadiness } from "./constraints/fields";
 import "../styles/constraintWizard.css";
 import { useKindState, useTimetableKind } from "./TimetableKindContext";
 import Button from "../components/Buttons/Button";
-import { DRAWER_SIZE } from "@/constants/ui";
+import { DRAWER_SIZE, MODAL_SIZE } from "@/constants/ui";
+import CustomModal from "../components/Modals/Modal";
+import DeleteVersionDialog, { versionDeleteBlocker } from "./DeleteVersionDialog";
+import NewVersionDialog from "./NewVersionDialog";
+import { useVersionSettingsStatus, useVersionSettingsSync } from "./useVersionSettings";
+import { CLEARABLE, isConfigured } from "../utils/examTimetable/versionSettings";
 import T, { tr } from "../i18n/T";
 const CATEGORY_ICONS = {
   schedule_constraint: "lucide:calendar-clock",
@@ -37,6 +42,8 @@ function VersionWrapper() {
   const kind = useTimetableKind();
   // The constraints start from the school's Exam Timetable Settings.
   useApplyExamTimetableDefaults(kind);
+  // Each version keeps its own settings: load them on selection, save edits back.
+  useVersionSettingsSync();
   return (
     <aside className="ctl" aria-label={tr("{{Noun}} timetable versions and constraints", { Noun: kind.Noun })}>
       <div className="ctl-top">
@@ -57,6 +64,9 @@ function VersionList() {
   const selected = useKindState((state) => state.timetableVersion);
   const { data, isLoading, error } = kind.queries.useVersions(exam?.id);
   const list = data?.data ?? [];
+  // The selected version's settings are live in the store; the list lags.
+  const settings = useVersionSettingsStatus();
+  const [deleting, setDeleting] = useState(null); // { version, configuredCount }
 
   return (
     <section className="ctl-group ctl-group--versions">
@@ -81,21 +91,40 @@ function VersionList() {
               <ul className="ctl-list">
                 {list.map((version) => {
                   const isSelected = selected?.id === version.id;
+                  const configuredCount = isSelected ? settings.configured.length : version.configured_constraints?.length ?? 0;
+                  const changed = isSelected ? settings.changedSinceGeneration : version.settings_changed;
+                  const blocker = versionDeleteBlocker(version, kind);
                   return (
-                    <li key={version.id}>
+                    <li key={version.id} className="ctl-row has-action">
                       <button
                         type="button"
                         className={`ctl-item ${isSelected ? "is-active" : ""}`}
                         aria-current={isSelected ? "true" : undefined}
                         onClick={() => dispatch(kind.actions.setVersion(version))}
+                        title={changed ? tr("Settings changed since this timetable was generated") : undefined}
                       >
                         <span className="ctl-item__label">{version.label}</span>
                         <span className="ctl-item__meta">
+                          {configuredCount > 0 && <span className="ctl-item__hint">{configuredCount} set</span>}
+                          {changed && <span className="ctl-tag ctl-tag--warn"><T>Edited</T></span>}
                           {version.scheduler_status === SCHEDULER_STATUS.GENERATING && (
                             <Icon icon="lucide:loader-circle" width={14} height={14} className="ctl-spin" aria-label={tr("Generating")} />
                           )}
-                          {version.is_latest && <span className="ctl-tag ctl-tag--latest"><T>Latest</T></span>}
+                          {version.is_active ? (
+                            <span className="ctl-tag ctl-tag--active" title={tr("The timetable students and invigilators see")}><T>Active</T></span>
+                          ) : (
+                            version.is_latest && <span className="ctl-tag ctl-tag--latest"><T>Latest</T></span>
+                          )}
                         </span>
+                      </button>
+                      <button
+                        type="button"
+                        className="ctl-remove"
+                        title={blocker ?? tr("Delete {{label}}", { label: version.label })}
+                        aria-label={tr("Delete {{label}}", { label: version.label })}
+                        onClick={() => setDeleting({ version, configuredCount })}
+                      >
+                        <Icon icon="lucide:trash-2" width={13} height={13} />
                       </button>
                     </li>
                   );
@@ -105,6 +134,10 @@ function VersionList() {
           </motion.div>
         )}
       </AnimatePresence>
+
+      <CustomModal show={Boolean(deleting)} handleClose={() => setDeleting(null)} size={MODAL_SIZE.MD} centered>
+        {deleting && <DeleteVersionDialog version={deleting.version} configuredCount={deleting.configuredCount} handleClose={() => setDeleting(null)} />}
+      </CustomModal>
     </section>
   );
 }
@@ -112,22 +145,28 @@ function VersionList() {
 function CreateVersion() {
   const kind = useTimetableKind();
   const exam = useKindState((state) => state.exam);
-  const { mutate, isPending } = kind.mutations.useCreateVersion();
+  const { data } = kind.queries.useVersions(exam?.id);
+  const [open, setOpen] = useState(false);
 
   const create = () => {
     if (!exam) {
       toast.custom(<ToastWarning title={kind.id === "exam" ? tr("Exam Required") : tr("Resit Exam Required")} description={`Select ${kind.id === "exam" ? "an exam" : "a resit exam"} before creating timetable versions.`} />);
       return;
     }
-    if (!isPending) mutate({ [kind.ownerKey]: exam.id });
+    setOpen(true);
   };
 
   return (
-    <Button variant="secondary" block disabled={isPending} onClick={create}>
-      <Icon icon={isPending ? "lucide:loader-circle" : "lucide:layers"} width={16} height={16} className={isPending ? "ctl-spin" : undefined} />
-      <span>{isPending ? tr("Creating version…") : tr("New version")}</span>
-      <Icon icon="lucide:plus" width={16} height={16} className="ctl-new__plus" />
-    </Button>
+    <>
+      <Button variant="secondary" block onClick={create}>
+        <Icon icon="lucide:layers" width={16} height={16} />
+        <span><T>New version</T></span>
+        <Icon icon="lucide:plus" width={16} height={16} className="ctl-new__plus" />
+      </Button>
+      <CustomModal show={open} handleClose={() => setOpen(false)} size={MODAL_SIZE.MD} centered>
+        {open && <NewVersionDialog versions={data?.data ?? []} handleClose={() => setOpen(false)} />}
+      </CustomModal>
+    </>
   );
 }
 
@@ -144,36 +183,6 @@ const matches = (constraint, category, query) =>
     .split(/\s+/)
     .filter(Boolean)
     .every((term) => [constraint.name, constraint.description, category].filter(Boolean).join(" ").toLowerCase().includes(term));
-
-// The constraints a user can set and clear here (joint courses are read only).
-const CLEARABLE = [
-  "operational_period",
-  "session_duration",
-  "student_daily_load_range",
-  "candidates_per_invigilator",
-  "course_requested_slot",
-  "requested_assignment",
-  "hall_requested_slot",
-  "invigilator_requested_slot",
-];
-
-/**
- * Whether a constraint is set: a request list with entries, the exams-per-day
- * limit turned on, a ratio, or the exam hours and exam length changed from
- * their defaults, the school's Exam Timetable Settings (they always apply, so
- * clearing them restores the default).
- */
-const isConfigured = (constraints, key, defaults) => {
-  const value = constraints?.[key];
-  if (Array.isArray(value)) return value.length > 0;
-  if (key === "student_daily_load_range") return Boolean(value?.enabled);
-  if (key === "candidates_per_invigilator") return Number(value) > 0;
-  if (key === "operational_period" || key === "session_duration") {
-    const base = defaultConstraints(defaults ?? undefined)[key];
-    return Object.keys(base).some((field) => JSON.stringify(value?.[field] ?? null) !== JSON.stringify(base[field]));
-  }
-  return false;
-};
 
 // Only the latest clear can be undone: a new one replaces the previous toast.
 let lastUndoToast = null;

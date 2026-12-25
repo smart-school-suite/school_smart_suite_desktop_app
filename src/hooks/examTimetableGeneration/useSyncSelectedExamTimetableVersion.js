@@ -5,7 +5,7 @@ import { setExamTimetableVersion } from "../../Slices/ExamTimetable/examTimetabl
 import { isGenerating, SCHEDULER_STATUS } from "../../utils/semesterTimetable/schedulerStatus";
 import { EXAM_TIMETABLE_KEYS, useGetExamTimetableVersions } from "./queries";
 
-const FIELDS = ["id", "label", "version_number", "scheduler_status", "is_latest", "updated_at"];
+const FIELDS = ["id", "label", "version_number", "scheduler_status", "is_latest", "is_active", "updated_at"];
 const sameVersion = (a, b) => FIELDS.every((field) => a?.[field] === b?.[field]);
 
 // Keeps the selected version in step with the server, like the semester page:

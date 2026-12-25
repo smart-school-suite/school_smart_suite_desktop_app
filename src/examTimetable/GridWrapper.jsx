@@ -11,6 +11,8 @@ import RectangleSkeleton from "../components/SkeletonPageLoader/RectangularSkele
 import { SingleSpinner } from "../components/Spinners/Spinners";
 import ToastWarning from "../components/Toast/ToastWarning";
 import { buildGenerateRequest, configurationProblems } from "../utils/examTimetable/buildRequest";
+import { settingsSnapshot } from "../utils/examTimetable/versionSettings";
+import { versionSettingsKey } from "./useVersionSettings";
 import { hasGeneratedTimetable, isGenerationStale, SCHEDULER_STATUS } from "../utils/semesterTimetable/schedulerStatus";
 import { formatExamDate, useJointCourseReadiness } from "./constraints/fields";
 import DiagnosticWrapper from "./DiagnosticWrapper";
@@ -134,8 +136,9 @@ function GridSkeleton({ sections = 1 }) {
 function useStartGeneration() {
   const kind = useTimetableKind();
   const dispatch = useDispatch();
-  const { exam, timetableVersion, constraints } = useKindState((state) => state);
+  const { exam, timetableVersion, constraints, defaults } = useKindState((state) => state);
   const { mutate, isPending } = kind.mutations.useGenerate();
+  const queryClient = useQueryClient();
   const problems = configurationProblems(constraints);
   // Joint courses are placed at their joint exam time, so every one needs a time first.
   const readiness = useJointCourseReadiness();
@@ -155,10 +158,14 @@ function useStartGeneration() {
       toast.custom(<ToastWarning title={tr("Check The Constraints")} description={problems[0].text} />);
       return;
     }
-    mutate(buildGenerateRequest(exam, timetableVersion, constraints, kind.ownerKey), {
+    // The settings are kept on the version as the ones it was generated with.
+    mutate({ ...buildGenerateRequest(exam, timetableVersion, constraints, kind.ownerKey), settings: settingsSnapshot(constraints, defaults) }, {
       onSuccess: (response) => {
         const version = response?.data?.version;
-        if (version) dispatch(kind.actions.setVersion(version));
+        if (version) {
+          queryClient.invalidateQueries({ queryKey: [versionSettingsKey(kind), version.id] });
+          dispatch(kind.actions.setVersion(version));
+        }
       },
     });
   };

@@ -16,7 +16,7 @@ const CURRENT = "current";
 
 const plural = (count, word) => `${count} ${word}${count === 1 ? "" : "s"}`;
 
-function SourceTile({ selected, disabled, onClick, title, meta }) {
+export function SourceTile({ selected, disabled, onClick, title, meta }) {
   return (
     <button
       type="button"

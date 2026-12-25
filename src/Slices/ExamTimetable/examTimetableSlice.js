@@ -111,6 +111,13 @@ export const createExamTimetableSlice = (name) => createSlice({
       const { key, id } = action.payload;
       state.constraints[key] = (state.constraints[key] ?? []).filter((entry) => entry.id !== id);
     },
+    /**
+     * Loads a version's saved settings: every constraint it saved, the rest
+     * from the school's defaults.
+     */
+    loadExamConstraints(state, action) {
+      state.constraints = { ...defaultConstraints(state.defaults ?? undefined), ...(action.payload ?? {}) };
+    },
     resetExamConstraint(state, action) {
       state.constraints[action.payload] = defaultConstraints(state.defaults ?? undefined)[action.payload];
     },
@@ -148,6 +155,7 @@ export const {
   updateExamRequest,
   removeExamRequest,
   resetExamConstraint,
+  loadExamConstraints,
   setExamDefaults,
 } = examTimetableSlice.actions;
 
