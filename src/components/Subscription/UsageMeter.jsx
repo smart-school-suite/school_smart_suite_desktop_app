@@ -5,14 +5,16 @@ import { USAGE_FILL } from "../../utils/subscription/planDisplay";
  * Thin neutral usage bar; the fill darkens as the feature nears its limit.
  *
  *   <UsageMeter percent={92} status="critical" label="Students usage" />
+ *
+ * `trackClassName` sets the empty track's colour (bg-iron-100 follows dark mode).
  */
-export default function UsageMeter({ percent = 0, status = "healthy", label }) {
+export default function UsageMeter({ percent = 0, status = "healthy", label, trackClassName = "bg-iron-200" }) {
   const reduceMotion = useReducedMotion();
   const value = Math.max(0, Math.min(100, percent ?? 0));
   const width = `${Math.max(status === "unlimited" ? 4 : 2, value)}%`;
   return (
     <div
-      className="flex-grow-1 bg-iron-200 rounded-pill overflow-hidden"
+      className={`flex-grow-1 ${trackClassName} rounded-pill overflow-hidden`}
       style={{ height: "0.375rem" }}
       role="progressbar"
       aria-valuemin={0}
