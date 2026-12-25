@@ -15,6 +15,7 @@ import {
 } from "../../Slices/academics/jointCourseSlice";
 import Button from "../../components/Buttons/Button";
 import { MODAL_SIZE } from "@/constants/ui";
+import T, { tr } from "../../i18n/T";
 function JointCourseImportTrigger() {
   return (
     <>
@@ -34,12 +35,12 @@ function JointCourseImportTrigger() {
           removeRepeatableGroup: removeRepeatableGroup,
           setRepeatableGroupValue: setRepeatableGroupValue,
           moduleInstanceMap: jointCourseInstanceMap,
-          module: { name: "Joint Course" },
+          module: { name: tr("Joint Course") },
           importModuleColDefs: jointCourseImportColDefs,
         }}
       >
         <Button variant="secondary" iconRight="tabler:arrow-down">
-          Import
+          <T>Import</T>
         </Button>
       </ModalButton>
     </>

@@ -19,19 +19,19 @@ import T, { tr } from "../../i18n/T";
 
 const PREVIEW_ROWS = 8;
 
-const plural = (count, word) => `${count.toLocaleString()} ${word}${count === 1 ? "" : "s"}`;
+const plural = (count) => tr(count === 1 ? "{{count}} row" : "{{count}} rows", { count: count.toLocaleString() });
 
 const FORMATS = [
-  { id: EXPORT_FORMAT.PDF, label: "PDF", hint: "Print-ready", icon: "teenyicons:pdf-outline" },
-  { id: EXPORT_FORMAT.EXCEL, label: "Excel", hint: "Workbook .xlsx", icon: "teenyicons:ms-excel-outline" },
-  { id: EXPORT_FORMAT.CSV, label: "CSV", hint: "Plain data", icon: "teenyicons:csv-outline" },
+  { id: EXPORT_FORMAT.PDF, label: "PDF", get hint() { return tr("Print-ready"); }, icon: "teenyicons:pdf-outline" },
+  { id: EXPORT_FORMAT.EXCEL, get label() { return tr("Excel"); }, get hint() { return tr("Workbook .xlsx"); }, icon: "teenyicons:ms-excel-outline" },
+  { id: EXPORT_FORMAT.CSV, label: "CSV", get hint() { return tr("Plain data"); }, icon: "teenyicons:csv-outline" },
 ];
 
 const SCOPES = [
-  { id: "all", label: "All rows", hint: "Everything in the table" },
-  { id: "filtered", label: "Filtered", hint: "Rows your filters and search show" },
-  { id: "current", label: "This page", hint: "Rows on the page you see" },
-  { id: "selected", label: "Selected", hint: "Rows you ticked" },
+  { id: "all", get label() { return tr("All rows"); }, get hint() { return tr("Everything in the table"); } },
+  { id: "filtered", get label() { return tr("Filtered"); }, get hint() { return tr("Rows your filters and search show"); } },
+  { id: "current", get label() { return tr("This page"); }, get hint() { return tr("Rows on the page you see"); } },
+  { id: "selected", get label() { return tr("Selected"); }, get hint() { return tr("Rows you ticked"); } },
 ];
 
 const cellText = (value) => {
@@ -94,7 +94,7 @@ function ColumnItem({ column, checked, onToggle, sortable }) {
     >
       <span
         className={`d-flex text-iron-400 ${sortable ? "cursor-grab" : "opacity-25"}`}
-        aria-label={sortable ? `Drag to move ${column.headerName}` : undefined}
+        aria-label={sortable ? tr("Drag to move {{column}}", { column: column.headerName }) : undefined}
         {...(sortable ? { ...attributes, ...listeners } : {})}
       >
         <GripVertical size={14} />
@@ -191,7 +191,7 @@ function Preview({ format, title, columns, rows, total }) {
           <span className="fw-semibold">{title}</span>
           <span className="text-iron-500 font-size-xs">Generated {new Date().toLocaleDateString()}</span>
         </div>
-        <span className="text-iron-500 font-size-xs">{plural(total, "row")}</span>
+        <span className="text-iron-500 font-size-xs">{plural(total)}</span>
       </div>
       <div className="overflow-auto">{table}</div>
       <span className="text-iron-500 font-size-xs text-end">
@@ -206,7 +206,7 @@ function Preview({ format, title, columns, rows, total }) {
  * drag to order them) and see the file take shape on the right.
  */
 function Export({ handleClose, rowData }) {
-  const { tableRef, columns = [], title = "Export Data", subtitle = "Data Export", fileName = "export_data" } = rowData;
+  const { tableRef, columns = [], title = tr("Export Data"), subtitle = tr("Data Export"), fileName = "export_data" } = rowData;
   const table = tableRef?.current;
   const rowsByScope = useMemo(
     () => ({
@@ -230,7 +230,7 @@ function Export({ handleClose, rowData }) {
   const [checked, setChecked] = useState(() => new Set(columns.map((c) => c.field)));
   const [query, setQuery] = useState("");
   const [generating, setGenerating] = useState(false);
-  const { formError, errorBannerRef, setClientError, clearFormError } = useFormError("Failed To Generate Export");
+  const { formError, errorBannerRef, setClientError, clearFormError } = useFormError(tr("Failed To Generate Export"));
   const sensors = useSensors(useSensor(PointerSensor, { activationConstraint: { distance: 4 } }));
 
   const byField = useMemo(() => new Map(columns.map((c) => [c.field, c])), [columns]);
@@ -272,12 +272,12 @@ function Export({ handleClose, rowData }) {
       toast.custom(
         <ToastSuccess
           title={tr("Export Saved")}
-          description={`${plural(rows.length, "row")} saved as ${formatLabel}.`}
+          description={tr("{{rows}} saved as {{format}}.", { rows: plural(rows.length), format: formatLabel })}
         />,
       );
       handleClose();
     } else if (!result?.cancelled) {
-      setClientError("Export Failed", result?.error || "The file could not be generated. Try again.");
+      setClientError(tr("Export Failed"), result?.error || tr("The file could not be generated. Try again."));
     }
   };
 

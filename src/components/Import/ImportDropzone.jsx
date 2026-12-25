@@ -3,6 +3,7 @@ import { CircleAlert, FileSpreadsheet, RefreshCw, Trash2, UploadCloud } from "lu
 import { useRef, useState } from "react";
 import { SingleSpinner } from "../Spinners/Spinners";
 import Button from "../Buttons/Button";
+import T, { tr } from "../../i18n/T";
 /**
  * File picker for imports: the whole area is one large target (click, drop
  * or Enter/Space), and it always shows where things stand — waiting,
@@ -48,9 +49,9 @@ export default function ImportDropzone({ status, file, error, onFile, onClear })
           </span>
         </div>
         <Button variant="secondary" size="sm" onClick={open}>
-          <RefreshCw size={14} /> Replace
+          <RefreshCw size={14} /> <T>Replace</T>
         </Button>
-        <Button variant="secondary" size="sm" danger icon={Trash2} onClick={onClear} aria-label="Remove file" />
+        <Button variant="secondary" size="sm" danger icon={Trash2} onClick={onClear} aria-label={tr("Remove file")} />
         <HiddenInput inputRef={inputRef} onFile={onFile} />
       </motion.div>
     );
@@ -69,7 +70,7 @@ export default function ImportDropzone({ status, file, error, onFile, onClear })
       role="button"
       tabIndex={busy ? -1 : 0}
       aria-busy={busy}
-      aria-label="Choose a CSV or Excel file to import"
+      aria-label={tr("Choose a CSV or Excel file to import")}
       className={`import-dropzone d-flex flex-column align-items-center justify-content-center text-center gap-2 p-4 ${stateClass}`}
       style={{ minHeight: "12.5rem" }}
       onClick={open}
@@ -94,23 +95,23 @@ export default function ImportDropzone({ status, file, error, onFile, onClear })
         {busy ? (
           <motion.div key="busy" className="d-flex flex-column align-items-center gap-2" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}>
             <SingleSpinner classColor="text-primary-500" />
-            <span className="fw-medium">Reading your file…</span>
-            <span className="text-iron-500 font-size-xs">Checking its columns and counting its rows.</span>
+            <span className="fw-medium"><T>Reading your file…</T></span>
+            <span className="text-iron-500 font-size-xs"><T>Checking its columns and counting its rows.</T></span>
           </motion.div>
         ) : status === "error" && error ? (
           <motion.div key="error" className="d-flex flex-column align-items-center gap-2" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} role="alert">
             <CircleAlert size={26} className="text-red-500" />
             <span className="fw-semibold text-red-700">{error.title}</span>
             <span className="text-iron-600 font-size-sm" style={{ maxWidth: "26rem" }}>{error.description}</span>
-            <span className="text-primary-600 fw-medium font-size-sm mt-1">Choose another file</span>
+            <span className="text-primary-600 fw-medium font-size-sm mt-1"><T>Choose another file</T></span>
           </motion.div>
         ) : (
           <motion.div key="idle" className="d-flex flex-column align-items-center gap-2" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}>
             <motion.div animate={{ y: dragging ? -4 : 0 }} className={dragging ? "text-primary-500" : "text-iron-500"}>
               <UploadCloud size={30} />
             </motion.div>
-            <span className="fw-semibold">{dragging ? "Drop the file to use it" : "Drag your file here, or click to choose"}</span>
-            <span className="text-iron-500 font-size-xs">CSV, XLSX or XLS · up to 10 MB · up to 5,000 rows</span>
+            <span className="fw-semibold">{dragging ? tr("Drop the file to use it") : tr("Drag your file here, or click to choose")}</span>
+            <span className="text-iron-500 font-size-xs"><T>CSV, XLSX or XLS · up to 10 MB · up to 5,000 rows</T></span>
           </motion.div>
         )}
       </AnimatePresence>

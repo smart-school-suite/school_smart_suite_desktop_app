@@ -17,7 +17,7 @@ import {  EXPORT_FORMAT, EXPORT_LABEL } from "@/constants";
 import FormErrorBanner from "../../components/errors/FormErrorBanner";
 import { useFormError } from "../../hooks/form/useFormError";
 import Button from "../../components/Buttons/Button";
-import T from "../../i18n/T";
+import T, { tr } from "../../i18n/T";
 function SortableColumnItem({ column }) {
   const {
     attributes,
@@ -62,19 +62,19 @@ function ExportTeacher({ handleClose, rowData }) {
   const allTableData = rowData.tableRef.current.getAllTableData();
   const filteredTableData = rowData.tableRef.current.getAllFilteredData();
   const columns = [
-    { headerName: "Full Name", field: "name" },
-    { headerName: "Username", field: "username" },
-    { headerName: "Email", field: "email" },
-    { headerName: "Assigned Specialties", field: "num_assigned_specialties" },
-    { headerName: "Gender", field: "gender" },
-    { headerName: "Phone", field: "phone" },
-    { headerName: "First Name", field: "first_name" },
-    { headerName: "Last Name", field: "last_name" },
+    { headerName: tr("Full Name"), field: "name" },
+    { headerName: tr("Username"), field: "username" },
+    { headerName: tr("Email"), field: "email" },
+    { headerName: tr("Assigned Specialties"), field: "num_assigned_specialties" },
+    { headerName: tr("Gender"), field: "gender" },
+    { headerName: tr("Phone"), field: "phone" },
+    { headerName: tr("First Name"), field: "first_name" },
+    { headerName: tr("Last Name"), field: "last_name" },
   ];
 
   const [selectedColumns, setSelectedColumns] = useState(columns);
   const { formError, errorBannerRef, setClientError, clearFormError } =
-    useFormError("Failed To Generate Export");
+    useFormError(tr("Failed To Generate Export"));
   const [scope, setScope] = useState("all");
   const [format, setFormat] = useState(EXPORT_FORMAT.PDF);
 
@@ -101,9 +101,9 @@ function ExportTeacher({ handleClose, rowData }) {
     const payload = {
       format,
 
-      title: "Teacher Records",
+      title: tr("Teacher Records"),
 
-      subtitle: "Teacher Export",
+      subtitle: tr("Teacher Export"),
 
       fileName: "teachers",
 
@@ -119,12 +119,12 @@ function ExportTeacher({ handleClose, rowData }) {
     if (result.success) {
       toast.custom(
         <ToastSuccess
-          title={"Generation Successfull"}
-          description={"Teacher Generated and stored successfully"}
+          title={tr("Generation Successfull")}
+          description={tr("Teacher Generated and stored successfully")}
         />,
       );
     } else if (!result.cancelled) {
-      setClientError("Generation Failed", "An error occurred while generating the export.");
+      setClientError(tr("Generation Failed"), tr("An error occurred while generating the export."));
     }
   };
   return (

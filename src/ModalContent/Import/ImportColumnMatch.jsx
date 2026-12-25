@@ -14,6 +14,7 @@ import {
 
 import Button from "../../components/Buttons/Button";
 import T, { tr } from "../../i18n/T";
+import { displayLabel } from "../../utils/file/importSpreadsheet";
 /** First non-empty value of each column, shown next to it so it is recognisable. */
 const sampleValues = (sheet) => {
   const samples = {};
@@ -55,14 +56,14 @@ export default function ImportColumnMatch({ wizard, module }) {
   const visibleFields = fields.filter(
     (field) =>
       (!onlyAttention || needsAttention(field)) &&
-      matches(words, field.label, field.program_name, fieldValue(field)),
+      matches(words, field.label, displayLabel(field.label), field.program_name, fieldValue(field)),
   );
   const requiredFields = visibleFields.filter((field) => field.required);
   const optionalFields = visibleFields.filter((field) => !field.required);
   const visibleGroups = groups.filter(
     (group) =>
       (!onlyAttention || problemKeys.has(group.program_name)) &&
-      matches(words, group.label, group.program_name, ...(group.fields ?? []).map((field) => field.label)),
+      matches(words, group.label, displayLabel(group.label), group.program_name, ...(group.fields ?? []).flatMap((field) => [field.label, displayLabel(field.label)])),
   );
 
   const matchedFields = fields.filter((field) => fieldValue(field)).length;
@@ -77,10 +78,10 @@ export default function ImportColumnMatch({ wizard, module }) {
           <span className="fw-semibold"><T>Match the columns of your file</T></span>
           <span className="text-iron-500">
             {autoMatched > 0 && autoMatched === total
-              ? `All ${total} fields were matched for you. Check them, then review the rows.`
+              ? tr("All {{total}} fields were matched for you. Check them, then review the rows.", { total })
               : autoMatched > 0
-              ? `${autoMatched} of ${total} fields were matched for you. Check them and fill in the rest.`
-              : `Choose which column of "${wizard.sheet?.info?.name}" fills each ${module?.name?.toLowerCase() ?? ""} field.`}
+              ? tr("{{autoMatched}} of {{total}} fields were matched for you. Check them and fill in the rest.", { autoMatched, total })
+              : tr("Choose which column of \"{{file}}\" fills each {{module}} field.", { file: wizard.sheet?.info?.name, module: module?.name?.toLowerCase() ?? "" })}
           </span>
         </div>
         <Button
@@ -101,7 +102,7 @@ export default function ImportColumnMatch({ wizard, module }) {
           <SearchInput
             value={query}
             onChange={setQuery}
-            placeholder={`Search ${total + groups.length} fields`}
+            placeholder={tr("Search {{count}} fields", { count: total + groups.length })}
             enableShortcut={false}
           />
         </div>
@@ -112,7 +113,7 @@ export default function ImportColumnMatch({ wizard, module }) {
           aria-pressed={onlyAttention}
           disabled={wizard.problems.length === 0 && !onlyAttention}
         >
-          <CircleAlert size={13} /> Needs attention{wizard.problems.length > 0 ? ` · ${wizard.problems.length}` : ""}
+          <CircleAlert size={13} /> <T>Needs attention</T>{wizard.problems.length > 0 ? ` · ${wizard.problems.length}` : ""}
         </button>
       </div>
 
@@ -122,7 +123,7 @@ export default function ImportColumnMatch({ wizard, module }) {
           height="14rem"
           mascotHeight="6rem"
           title={onlyAttention && !words.length ? tr("Nothing needs attention") : tr("No field matches your search")}
-          description={onlyAttention && !words.length ? "Every required field has a column." : `Nothing matches "${debouncedQuery}".`}
+          description={onlyAttention && !words.length ? tr("Every required field has a column.") : tr("Nothing matches \"{{query}}\".", { query: debouncedQuery })}
           actions={
             <Button
               variant="secondary"
@@ -138,7 +139,7 @@ export default function ImportColumnMatch({ wizard, module }) {
       ) : (
         <>
           {requiredFields.length > 0 && (
-            <FieldSection title={tr("Required")} hint="These must have a column.">
+            <FieldSection title={tr("Required")} hint={tr("These must have a column.")}>
               {requiredFields.map((field) => (
                 <FieldRow key={field.program_name} field={field} entry={wizard.mapping.standardFields?.[field.program_name]} headers={headers} samples={samples} usage={usage} onChange={(header) => wizard.setField(field.program_name, header)} />
               ))}
@@ -150,7 +151,7 @@ export default function ImportColumnMatch({ wizard, module }) {
           ))}
 
           {optionalFields.length > 0 && (
-            <FieldSection title={tr("Optional")} hint="Leave a field without a column to skip it.">
+            <FieldSection title={tr("Optional")} hint={tr("Leave a field without a column to skip it.")}>
               {optionalFields.map((field) => (
                 <FieldRow key={field.program_name} field={field} entry={wizard.mapping.standardFields?.[field.program_name]} headers={headers} samples={samples} usage={usage} onChange={(header) => wizard.setField(field.program_name, header)} />
               ))}
@@ -171,12 +172,12 @@ function MatchProgress({ matched, total, problems }) {
         <span className={`d-flex flex-row align-items-center gap-1 fw-medium ${done ? "text-fern-700" : "text-old-lace-800"}`}>
           {done ? <CircleCheck size={13} /> : <CircleAlert size={13} />}
           {done
-            ? "All required fields have a column"
+            ? tr("All required fields have a column")
             : problems.length === 1
               ? problems[0].message
-              : `${problems.length} things to fix: ${problems.map((problem) => problem.label).join(", ")}`}
+              : tr("{{count}} things to fix: {{labels}}", { count: problems.length, labels: problems.map((problem) => displayLabel(problem.label)).join(", ") })}
         </span>
-        <span className="text-iron-500 flex-shrink-0">{matched} of {total} matched</span>
+        <span className="text-iron-500 flex-shrink-0">{tr("{{matched}} of {{total}} matched", { matched, total })}</span>
       </div>
       <div className="rounded-pill bg-iron-100 overflow-hidden" style={{ height: 3 }}>
         <div className={`h-100 rounded-pill ${done ? "bg-fern-500" : "bg-old-lace-500"}`} style={{ width: `${percent}%`, transition: "width 0.3s ease" }} />
@@ -225,19 +226,19 @@ function FieldRow({ field, entry, headers, samples, usage, onChange, labelSuffix
     <div className={`import-field d-flex flex-row align-items-center justify-content-between gap-3 px-3 py-2 ${missing ? "import-field--missing" : ""}`}>
       <div className="d-flex flex-column" style={{ minWidth: 0 }}>
         <span className="fw-medium text-truncate">
-          {field.label}
+          {displayLabel(field.label)}
           {labelSuffix}
           {field.required && <span className="text-red-500 ms-1" aria-hidden="true">*</span>}
         </span>
         <FieldStatus required={field.required} value={value} auto={entry?.auto} />
         {sharedWith.length > 0 && (
           <span className="d-flex flex-row align-items-center gap-1 text-old-lace-700 font-size-xs">
-            <TriangleAlert size={12} /> Same column as {sharedWith.join(", ")}
+            <TriangleAlert size={12} /> {tr("Same column as {{fields}}", { fields: sharedWith.map(displayLabel).join(", ") })}
           </span>
         )}
       </div>
       <div className="flex-shrink-0" style={{ width: "min(16rem, 50%)" }}>
-        <ColumnSelect label={field.label} value={value} headers={headers} samples={samples} usage={usage} onChange={onChange} />
+        <ColumnSelect label={displayLabel(field.label)} value={value} headers={headers} samples={samples} usage={usage} onChange={onChange} />
       </div>
     </div>
   );
@@ -254,11 +255,12 @@ function GroupCard({ group, wizard, headers, samples, usage, hasProblem }) {
       <div className="d-flex flex-row align-items-start justify-content-between gap-2">
         <div className="d-flex flex-column gap-1">
           <span className="fw-semibold">
-            {group.label}
+            {displayLabel(group.label)}
             {required && <span className="text-red-500 ms-1" aria-hidden="true">*</span>}
           </span>
           <span className="text-iron-500 font-size-xs">
-            Each row can have several; one set is these columns ({(group.fields ?? []).map((field) => field.label).join(", ")}). {instances.length} of up to {max} {max === 1 ? "set" : "sets"} used.
+            {tr("Each row can have several; one set is these columns ({{columns}}).", { columns: (group.fields ?? []).map((field) => displayLabel(field.label)).join(", ") })}{" "}
+            {tr(instances.length === 1 ? "{{used}} of up to {{max}} set used." : "{{used}} of up to {{max}} sets used.", { used: instances.length, max })}
           </span>
         </div>
         <Button
@@ -267,7 +269,7 @@ function GroupCard({ group, wizard, headers, samples, usage, hasProblem }) {
           className="flex-shrink-0"
           onClick={() => wizard.addGroupInstance(group.program_name)}
           disabled={instances.length >= max}
-          title={instances.length >= max ? `At most ${max} sets` : `Add a set of ${group.label} columns`}
+          title={instances.length >= max ? tr("At most {{max}} sets", { max }) : tr("Add a set of {{label}} columns", { label: displayLabel(group.label) })}
         >
           <Plus size={13} /> <T>Add set</T>
         </Button>
@@ -276,7 +278,7 @@ function GroupCard({ group, wizard, headers, samples, usage, hasProblem }) {
       {instances.map((instance, index) => (
         <div key={instance.id} className="d-flex flex-column gap-2">
           <div className="d-flex flex-row align-items-center justify-content-between">
-            <span className="text-iron-600 font-size-xs fw-medium">Set {index + 1}</span>
+            <span className="text-iron-600 font-size-xs fw-medium">{tr("Set {{number}}", { number: index + 1 })}</span>
             {instances.length > min && (
               <Button
                 variant="ghost"

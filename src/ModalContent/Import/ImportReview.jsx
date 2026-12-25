@@ -7,10 +7,11 @@ import { useDebounce } from "../../hooks/common/useDebounce";
 import { reviewRows, rowMatches, splitColumns } from "../../utils/file/importSpreadsheet";
 import Button from "../../components/Buttons/Button";
 import T, { tr } from "../../i18n/T";
+import { displayLabel } from "../../utils/file/importSpreadsheet";
 const STATUS = {
-  ready: { label: "Ready", dot: "bg-fern-500", text: "text-fern-700" },
-  warning: { label: "Missing optional", dot: "bg-old-lace-500", text: "text-old-lace-800" },
-  error: { label: "Will be skipped", dot: "bg-red-500", text: "text-red-700" },
+  ready: { get label() { return tr("Ready"); }, dot: "bg-fern-500", text: "text-fern-700" },
+  warning: { get label() { return tr("Missing optional"); }, dot: "bg-old-lace-500", text: "text-old-lace-800" },
+  error: { get label() { return tr("Will be skipped"); }, dot: "bg-red-500", text: "text-red-700" },
 };
 
 function StatusCell({ data }) {
@@ -19,7 +20,7 @@ function StatusCell({ data }) {
   return (
     <span
       className={`d-inline-flex align-items-center gap-2 font-size-xs ${status.text}`}
-      title={detail.length ? `Missing: ${detail.join(", ")}` : undefined}
+      title={detail.length ? tr("Missing: {{fields}}", { fields: detail.map(displayLabel).join(", ") }) : undefined}
     >
       <span className={`rounded-circle flex-shrink-0 ${status.dot}`} style={{ width: 7, height: 7 }} />
       <span className="text-truncate">{status.label}</span>
@@ -72,7 +73,7 @@ const previewColumns = (columns, mapping, rows) => {
   return [
     {
       field: "__row",
-      headerName: "Row",
+      headerName: tr("Row"),
       width: 70,
       flex: 0,
       pinned: "left",
@@ -80,14 +81,14 @@ const previewColumns = (columns, mapping, rows) => {
       cellClass: "text-iron-500 import-preview__cell--end",
       headerClass: "import-preview__header--end",
     },
-    { field: "__status", headerName: "Status", width: 150, flex: 0, pinned: "left", cellRenderer: StatusCell, sortable: true },
+    { field: "__status", headerName: tr("Status"), width: 150, flex: 0, pinned: "left", cellRenderer: StatusCell, sortable: true },
     ...fields
       .filter((field) => mapping.standardFields?.[field.program_name]?.value)
       .map((field) => {
         const numeric = isNumericColumn(rows, field.program_name);
         return {
           field: field.program_name,
-          headerName: field.label,
+          headerName: displayLabel(field.label),
           minWidth: numeric ? 110 : 160,
           flex: numeric ? 0.6 : 1,
           sortable: true,
@@ -99,7 +100,7 @@ const previewColumns = (columns, mapping, rows) => {
           }),
         };
       }),
-    ...groups.map((group) => ({ field: group.program_name, headerName: group.label, minWidth: 200, flex: 1.2, cellRenderer: ChipsCell })),
+    ...groups.map((group) => ({ field: group.program_name, headerName: displayLabel(group.label), minWidth: 200, flex: 1.2, cellRenderer: ChipsCell })),
   ];
 };
 
@@ -131,29 +132,29 @@ export default function ImportReview({ wizard, module }) {
   );
 
   const filters = [
-    { key: "all", label: "All rows", count: rows.length, icon: Info },
-    { key: "ready", label: "Ready", count: counts.ready, icon: CircleCheck },
-    { key: "warning", label: "Missing optional", count: counts.warning, icon: TriangleAlert },
-    { key: "error", label: "Will be skipped", count: counts.error, icon: CircleAlert },
+    { key: "all", label: tr("All rows"), count: rows.length, icon: Info },
+    { key: "ready", label: tr("Ready"), count: counts.ready, icon: CircleCheck },
+    { key: "warning", label: tr("Missing optional"), count: counts.warning, icon: TriangleAlert },
+    { key: "error", label: tr("Will be skipped"), count: counts.error, icon: CircleAlert },
   ];
   const importable = counts.ready + counts.warning;
-  const moduleName = module?.name?.toLowerCase() ?? "records";
+  const moduleName = module?.name?.toLowerCase() ?? tr("records");
 
   return (
     <div className="d-flex flex-column gap-3 h-100" style={{ minHeight: 0 }}>
       <div className="d-flex flex-column gap-1">
         <span className="fw-semibold">
           {importable === rows.length
-            ? `All ${rows.length.toLocaleString()} rows are ready to import`
-            : `${importable.toLocaleString()} of ${rows.length.toLocaleString()} rows are ready to import`}
+            ? tr("All {{count}} rows are ready to import", { count: rows.length.toLocaleString() })
+            : tr("{{importable}} of {{count}} rows are ready to import", { importable: importable.toLocaleString(), count: rows.length.toLocaleString() })}
         </span>
         {counts.error > 0 && (
           <span className="text-iron-600">
-            {counts.error.toLocaleString()} {counts.error === 1 ? "row misses" : "rows miss"} a required value and will be skipped. Fix them in the file and import them later.
+            {tr(counts.error === 1 ? "{{count}} row misses a required value and will be skipped. Fix them in the file and import them later." : "{{count}} rows miss a required value and will be skipped. Fix them in the file and import them later.", { count: counts.error.toLocaleString() })}
           </span>
         )}
         <span className="text-iron-500 font-size-xs">
-          The server also checks for duplicates and unknown values; the job report lists any {moduleName} it could not add.
+          {tr("The server also checks for duplicates and unknown values; the job report lists any {{module}} it could not add.", { module: moduleName })}
         </span>
       </div>
 
@@ -194,7 +195,7 @@ export default function ImportReview({ wizard, module }) {
             height="16rem"
             mascotHeight="6rem"
             title={tr("No rows to show")}
-            description={debouncedQuery ? `No row matches "${debouncedQuery}".` : "No row has this status."}
+            description={debouncedQuery ? tr("No row matches \"{{query}}\".", { query: debouncedQuery }) : tr("No row has this status.")}
             actions={
               <Button
                 variant="secondary"

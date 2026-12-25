@@ -1,5 +1,6 @@
 import Papa from "papaparse";
 import * as XLSX from "xlsx";
+import { tr } from "../../i18n/T";
 
 /**
  * Everything the import wizard needs from a spreadsheet, read once:
@@ -23,6 +24,12 @@ export class ImportFileError extends Error {
     this.description = description;
   }
 }
+
+export const displayLabel = (label) => {
+  if (typeof label !== "string") return label;
+  const set = label.match(/^(.*) #(\d+)$/);
+  return set ? `${tr(set[1])} #${set[2]}` : tr(label);
+};
 
 export const formatFileSize = (bytes) =>
   bytes >= 1024 * 1024
@@ -82,21 +89,21 @@ const uniqueHeaders = (cells) => {
  */
 export const parseImportFile = async (file) => {
   if (!file) {
-    throw new ImportFileError("No file chosen", "Choose a CSV or Excel file to import.");
+    throw new ImportFileError(tr("No file chosen"), tr("Choose a CSV or Excel file to import."));
   }
 
   const extension = extensionOf(file.name);
   if (!IMPORT_LIMITS.extensions.includes(extension)) {
     throw new ImportFileError(
-      "This file type can't be imported",
-      `"${file.name}" is not a CSV or Excel file. Save it as .csv or .xlsx and try again.`,
+      tr("This file type can't be imported"),
+      tr("\"{{name}}\" is not a CSV or Excel file. Save it as .csv or .xlsx and try again.", { name: file.name }),
     );
   }
 
   if (file.size > IMPORT_LIMITS.maxBytes) {
     throw new ImportFileError(
-      "The file is too large",
-      `It is ${formatFileSize(file.size)}; the limit is 10 MB. Split it into smaller files and import them one after the other.`,
+      tr("The file is too large"),
+      tr("It is {{size}}; the limit is 10 MB. Split it into smaller files and import them one after the other.", { size: formatFileSize(file.size) }),
     );
   }
 
@@ -105,14 +112,14 @@ export const parseImportFile = async (file) => {
     cells = await readCells(file, extension);
   } catch {
     throw new ImportFileError(
-      "The file could not be read",
-      "It may be damaged or protected by a password. Open it, save a new copy and try again.",
+      tr("The file could not be read"),
+      tr("It may be damaged or protected by a password. Open it, save a new copy and try again."),
     );
   }
 
   const filled = (cells ?? []).filter((row) => Array.isArray(row) && row.some((cell) => !isBlank(cell)));
   if (filled.length === 0) {
-    throw new ImportFileError("The file is empty", "Add a header row and at least one row of data, then try again.");
+    throw new ImportFileError(tr("The file is empty"), tr("Add a header row and at least one row of data, then try again."));
   }
 
   const headers = uniqueHeaders(filled[0]);
@@ -121,13 +128,13 @@ export const parseImportFile = async (file) => {
   );
 
   if (rows.length === 0) {
-    throw new ImportFileError("The file has no data", "Only a header row was found. Add the data under it and try again.");
+    throw new ImportFileError(tr("The file has no data"), tr("Only a header row was found. Add the data under it and try again."));
   }
 
   if (rows.length > IMPORT_LIMITS.maxRows) {
     throw new ImportFileError(
-      "The file has too many rows",
-      `It has ${rows.length.toLocaleString()} rows; one import takes at most ${IMPORT_LIMITS.maxRows.toLocaleString()}. Split it and import the parts one after the other.`,
+      tr("The file has too many rows"),
+      tr("It has {{rows}} rows; one import takes at most {{max}}. Split it and import the parts one after the other.", { rows: rows.length.toLocaleString(), max: IMPORT_LIMITS.maxRows.toLocaleString() }),
     );
   }
 
@@ -232,7 +239,7 @@ export const mappingProblems = (mapping, columns) => {
 
   fields.forEach((field) => {
     if (field.required && !mapping.standardFields?.[field.program_name]?.value) {
-      problems.push({ key: field.program_name, label: field.label, message: `Choose the column for ${field.label}.` });
+      problems.push({ key: field.program_name, label: field.label, message: tr("Choose the column for {{label}}.", { label: displayLabel(field.label) }) });
     }
   });
 
@@ -247,10 +254,10 @@ export const mappingProblems = (mapping, columns) => {
     );
 
     if (isGroupRequired(group) && complete.length === 0) {
-      problems.push({ key: group.program_name, label: group.label, message: `Choose the columns for at least one set of ${group.label}.` });
+      problems.push({ key: group.program_name, label: group.label, message: tr("Choose the columns for at least one set of {{label}}.", { label: displayLabel(group.label) }) });
     }
     if (partial.length > 0) {
-      problems.push({ key: group.program_name, label: group.label, message: `Finish or remove the half-filled set of ${group.label}.` });
+      problems.push({ key: group.program_name, label: group.label, message: tr("Finish or remove the half-filled set of {{label}}.", { label: displayLabel(group.label) }) });
     }
   });
 

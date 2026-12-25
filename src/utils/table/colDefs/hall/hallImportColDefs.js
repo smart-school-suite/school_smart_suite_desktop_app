@@ -6,32 +6,33 @@ import {
 } from "@/utils/table/columns";
 import TextComponent from "../../../../components/DataTableComponents/TextComponent";
 import RepeatableGroupRenderer from "../../../../components/DataTableComponents/RepeatableGroupRenderer";
+import { tr } from "../../../../i18n/T";
 export function hallImportColDefs() {
   return [
     textColumn({
       field: "name",
-      headerName: "Hall Name",
+      headerName: tr("Hall Name"),
       hide: false,
       cellRenderer: TextComponent,
     }),
     numberColumn({
       field: "capacity",
-      headerName: "Hall Capacity",
+      headerName: tr("Hall Capacity"),
       hide: false,
       cellRenderer: TextComponent,
     }),
     textColumn({
       field: "location",
-      headerName: "Hall Location",
+      headerName: tr("Hall Location"),
       hide: false,
       cellRenderer: TextComponent,
     }),
     textColumn({
       field: "types",
-      headerName: "Hall Types",
+      headerName: tr("Hall Types"),
       cellRenderer: RepeatableGroupRenderer,
       cellRendererParams: {
-        label: "Hall Type",
+        label: tr("Hall Type"),
         displayFields: ["type"],
         maxVisible: 2,
       },

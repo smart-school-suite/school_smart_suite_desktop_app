@@ -16,6 +16,7 @@ import { teacherImportColDefs } from "../../utils/table/colDefs/teachers/teacher
 import { TEACHER_COLUMNS } from "../../utils/teacher/teacherColumns";
 import Button from "../../components/Buttons/Button";
 import { MODAL_SIZE } from "@/constants/ui";
+import T, { tr } from "../../i18n/T";
 function TeacherImportTrigger() {
   return (
     <>
@@ -35,12 +36,12 @@ function TeacherImportTrigger() {
           removeRepeatableGroup: removeRepeatableGroup,
           setRepeatableGroupValue: setRepeatableGroupValue,
           moduleInstanceMap: teacherInstanceMap,
-          module: { name: "Teacher" },
+          module: { name: tr("Teacher") },
           importModuleColDefs: teacherImportColDefs,
         }}
       >
         <Button variant="secondary" iconRight={ArrowUpFromLine}>
-          Import
+          <T>Import</T>
         </Button>
       </ModalButton>
     </>

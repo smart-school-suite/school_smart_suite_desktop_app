@@ -3,6 +3,7 @@ import ToastSuccess from "../../components/Toast/ToastSuccess";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { importDepartment } from "../../services/department";
 import { useDispatch } from "react-redux";
+import { tr } from "../../i18n/T";
 
 export const useImportDepartment = (handleClose, setImportReset) => {
   const queryClient = useQueryClient();
@@ -17,8 +18,8 @@ export const useImportDepartment = (handleClose, setImportReset) => {
       }
       toast.custom(
         <ToastSuccess
-          title={"Import Initiated"}
-          description={"Department Importation Initiated Successfully"}
+          title={tr("Import Initiated")}
+          description={tr("Department Importation Initiated Successfully")}
         />,
       );
     },

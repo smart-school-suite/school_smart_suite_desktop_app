@@ -4,7 +4,8 @@ import ImportDropzone from "../../components/Import/ImportDropzone";
 import { handleGeneratedTemplateDownload, handleTemplateDownload } from "../../utils/file/fileDownload";
 import { isGroupRequired, splitColumns } from "../../utils/file/importSpreadsheet";
 import Button from "../../components/Buttons/Button";
-import T from "../../i18n/T";
+import T, { tr } from "../../i18n/T";
+import { displayLabel } from "../../utils/file/importSpreadsheet";
 /**
  * Step 1: choose the file. Says up front which columns the file needs, so
  * people can check their file before going further, and offers the
@@ -13,12 +14,12 @@ import T from "../../i18n/T";
 export default function ImportFileUpload({ wizard, module, template }) {
   const { fields, groups } = useMemo(() => splitColumns(wizard.columns), [wizard.columns]);
   const required = [
-    ...fields.filter((field) => field.required).map((field) => field.label),
-    ...groups.filter(isGroupRequired).map((group) => group.label),
+    ...fields.filter((field) => field.required).map((field) => displayLabel(field.label)),
+    ...groups.filter(isGroupRequired).map((group) => displayLabel(group.label)),
   ];
   const optional = [
-    ...fields.filter((field) => !field.required).map((field) => field.label),
-    ...groups.filter((group) => !isGroupRequired(group)).map((group) => group.label),
+    ...fields.filter((field) => !field.required).map((field) => displayLabel(field.label)),
+    ...groups.filter((group) => !isGroupRequired(group)).map((group) => displayLabel(group.label)),
   ];
   const moduleName = module?.name ?? "records";
 
@@ -33,7 +34,7 @@ export default function ImportFileUpload({ wizard, module, template }) {
   return (
     <div className="d-flex flex-column gap-3">
       <div className="d-flex flex-column gap-1">
-        <span className="fw-semibold">Choose the file with your {moduleName.toLowerCase()} data</span>
+        <span className="fw-semibold">{tr("Choose the file with your {{module}} data", { module: moduleName.toLowerCase() })}</span>
         <span className="text-iron-500">
           <T>Nothing is saved yet: you will match the columns and check the rows before anything is imported.</T>
         </span>

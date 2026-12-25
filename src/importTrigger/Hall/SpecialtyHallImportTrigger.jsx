@@ -12,6 +12,7 @@ import { SPECIALTY_HALL_COLUMNS } from "../../utils/hall/specialtyHallColumns";
 import { specialtyHallImportColDefs } from "../../utils/table/colDefs/hall/specialtyHallImportColDefs";
 import Button from "../../components/Buttons/Button";
 import { MODAL_SIZE } from "@/constants/ui";
+import T, { tr } from "../../i18n/T";
 function SpecialtyHallImportTrigger() {
   return (
     <ModalButton
@@ -27,12 +28,12 @@ function SpecialtyHallImportTrigger() {
         setColumnMapping,
         setStandardGroupValue,
         moduleInstanceMap: [],
-        module: { name: "Specialty Hall" },
+        module: { name: tr("Specialty Hall") },
         importModuleColDefs: specialtyHallImportColDefs,
       }}
     >
       <Button variant="secondary" iconRight={ArrowUpFromLine}>
-        Import
+        <T>Import</T>
       </Button>
     </ModalButton>
   );

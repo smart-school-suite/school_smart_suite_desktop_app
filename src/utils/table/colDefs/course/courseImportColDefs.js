@@ -6,56 +6,57 @@ import {
 } from "@/utils/table/columns";
 import TextComponent from "../../../../components/DataTableComponents/TextComponent";
 import RepeatableGroupRenderer from "../../../../components/DataTableComponents/RepeatableGroupRenderer";
+import { tr } from "../../../../i18n/T";
 export  function courseImportColDefs() {
   return [
     textColumn({
       field: "course_title",
-      headerName: "Course Title",
+      headerName: tr("Course Title"),
       hide: false,
       cellRenderer: TextComponent,
     }),
     textColumn({
       field: "course_code",
-      headerName: "Course Code",
+      headerName: tr("Course Code"),
       hide: false,
       cellRenderer: TextComponent,
     }),
     textColumn({
       field: "course_credit",
-      headerName: "Course Credit",
+      headerName: tr("Course Credit"),
       hide: false,
       cellRenderer: TextComponent,
     }),
      textColumn({
       field: "semester",
-      headerName: "Semester",
+      headerName: tr("Semester"),
       hide: false,
       cellRenderer: TextComponent,
     }),
     textColumn({
       field: "specialty",
-      headerName: "Specialty",
+      headerName: tr("Specialty"),
       hide: false,
       cellRenderer: TextComponent,
     }),
     textColumn({
       field: "level",
-      headerName: "Level",
+      headerName: tr("Level"),
       hide: false,
       cellRenderer: TextComponent,
     }),
      textColumn({
       field: "description",
-      headerName: "Description",
+      headerName: tr("Description"),
       hide: false,
       cellRenderer: TextComponent,
     }),
     textColumn({
       field: "course_types",
-      headerName: "Course Types",
+      headerName: tr("Course Types"),
       cellRenderer: RepeatableGroupRenderer,
       cellRendererParams: {
-        label: "Course Type",
+        label: tr("Course Type"),
         displayFields: ["type"],
         maxVisible: 2,
       },

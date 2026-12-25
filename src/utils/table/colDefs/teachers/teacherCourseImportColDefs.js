@@ -7,30 +7,31 @@ import {
 } from "@/utils/table/columns";
 import TextComponent from "../../../../components/DataTableComponents/TextComponent";
 import RepeatableGroupRenderer from "../../../../components/DataTableComponents/RepeatableGroupRenderer";
+import { tr } from "../../../../i18n/T";
 
 export function teacherCourseImportColDefs() {
   return [
     textColumn({
       field: "course",
-      headerName: "Course",
+      headerName: tr("Course"),
       hide: false,
       cellRenderer: TextComponent,
     }),
     textColumn({
       field: "teacher",
-      headerName: "Teacher",
+      headerName: tr("Teacher"),
       hide: false,
       cellRenderer: TextComponent,
     }),
     textColumn({
       field: "level",
-      headerName: "Level",
+      headerName: tr("Level"),
       hide: false,
       cellRenderer: TextComponent,
     }),
     textColumn({
       field: "specialty",
-      headerName: "Specialty",
+      headerName: tr("Specialty"),
       hide: false,
       cellRenderer: TextComponent,
     }),
