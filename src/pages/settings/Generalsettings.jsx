@@ -3,6 +3,7 @@ import { AppWindow, Banknote, CalendarDays, Check, Clock, Globe2, Languages, Tag
 import { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { useDispatch, useSelector } from "react-redux";
+import UpdateSettings from "../../components/DesktopUpdate/UpdateSettings";
 import { SettingsRow, SettingsSection, useSettingsTone } from "../../components/Settings/SettingsSection";
 import useNow from "../../hooks/ui/useNow";
 import { LANGUAGES } from "../../i18n/languages";
@@ -178,6 +179,8 @@ function Generalsettings() {
     >
       <div className="setting-container d-flex flex-column gap-4 px-2 pb-3 font-size-sm">
         <HeroCard version={version} schoolName={school?.name} />
+
+        <UpdateSettings />
 
         <SettingsSection title={t("general.languageTitle")} padded>
           <div className="d-flex flex-column gap-2">

@@ -14,6 +14,7 @@ import { PersistGate } from "redux-persist/integration/react";
 import { AuthProvider } from "./context/authContext";
 import i18n from "./i18n";
 import LanguageSync from "./components/Language/LanguageSync";
+import UpdateNotice from "./components/DesktopUpdate/UpdateNotice";
 import NetworkStatusToast from "./components/Network/NetworkStatusToast";
 import Links from "./routers/Links";
 import { persistor, store } from "./store/store";
@@ -45,6 +46,7 @@ ReactDOM.createRoot(document.getElementById("root")).render(
           <QueryClientProvider client={queryClient}>
             <Links />
             <NetworkStatusToast />
+            <UpdateNotice />
           </QueryClientProvider>
         </AuthProvider>
       </PersistGate>

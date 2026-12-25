@@ -3,6 +3,7 @@
 
 - [Features](#features)
 - [Installation](#installation)
+- [Releases and automatic updates](docs/DESKTOP_UPDATES.md)
 - [Usage](#usage)
 - [Technologies Used](#technologies-used)
 - [Contributing](#contributing)

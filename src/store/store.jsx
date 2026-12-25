@@ -94,6 +94,7 @@ import teacherSpecialtyReducer from "../Slices/teacher/teacherSpecialtySlice";
 import teacherTimePrefReducer from "../Slices/teacher/teacherTimePrefSlice";
 import tuitionFeeScheduleReducer from "../Slices/tuitionFee/tuitionFeeScheduleSlice";
 import tuitionFeeReducer from "../Slices/tuitionFee/tuitionFeeSlice";
+import desktopUpdateReducer from "../Slices/desktopUpdate/desktopUpdateSlice";
 const authPersistConfig = {
   key: "auth",
   storage,
@@ -129,6 +130,7 @@ const teacherPersistConfig = {
 };
 
 const rootReducer = combineReducers({
+  desktopUpdate: desktopUpdateReducer,
   // Search, quick filters and conditions for every data table, keyed by table.
   tableFilters: persistReducer({ key: "tableFilters", storage }, tableFiltersReducer),
   auth: persistReducer({ key: "auth", storage }, authReducer),

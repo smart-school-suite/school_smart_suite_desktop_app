@@ -22,3 +22,10 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+
+# Release files and signing keys never belong in the repository
+release-artifacts/
+*.key
+*.key.pub
+*.pfx
+*.p12
