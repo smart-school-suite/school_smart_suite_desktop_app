@@ -69,7 +69,7 @@ export function linkedSpecialties(course) {
   return { all: [...excluded, ...included], included, excluded };
 }
 
-function SpecialtyRow({ specialty, noun, last }) {
+export function SpecialtyRow({ specialty, noun, last }) {
   const { name, level, included, period, candidates } = specialty;
   if (!included) {
     return (
