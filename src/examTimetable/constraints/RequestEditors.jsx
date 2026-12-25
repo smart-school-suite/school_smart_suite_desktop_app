@@ -1,23 +1,12 @@
-import { useState } from "react";
-import { useDispatch } from "react-redux";
-import { EmptyState, Note, Section, SegmentedTabs, TabPanel } from "../../components/SemesterTimetable/ConstraintWizard/WizardPrimitives";
-import { fromMinutes, toMinutes } from "../../utils/examTimetable/buildRequest";
+import { Section } from "../../components/SemesterTimetable/ConstraintWizard/WizardPrimitives";
+import { toMinutes } from "../../utils/examTimetable/buildRequest";
 import { makeExamConstraintEditor } from "./ExamConstraintWizard";
-import { EntitySelect, ExamDateSelect, formatExamDate, MultiPicker, SetupNotice, TimeInput, TimeRange } from "./fields";
-import { useTimetableKind } from "../TimetableKindContext";
+import { formatExamDate, SetupNotice } from "./fields";
 import Button from "../../components/Buttons/Button";
 import T, { tr } from "../../i18n/T";
 import { DateCalendar, DateTile } from "./DateCalendar";
 import { makeCourseSlotSteps } from "./CourseSlotSteps";
-/** Exam length of a course from the session duration constraint. */
-const courseDuration = (constraints, courseId) => {
-  const duration = constraints.session_duration;
-  const exception = (duration.course_exceptions ?? []).find((item) => item.course_id === courseId);
-  return Number(exception?.duration ?? duration.duration) || 120;
-};
-
-const endFor = (start, minutes) => (toMinutes(start) === null ? null : fromMinutes(toMinutes(start) + minutes));
-
+import { makeResourceSlotSteps } from "./ResourceSlotSteps";
 const NO_DATE = "none";
 const nameFor = (config, setup) =>
   ({
@@ -25,6 +14,35 @@ const nameFor = (config, setup) =>
     hall_id: (id) => setup.halls.find((item) => item.hall_id === id)?.hall_name,
     invigilator_id: (id) => setup.invigilators.find((item) => item.invigilator_id === id)?.name,
   })[config.field];
+
+/** A date's requests in the review: the time, then who or what, then any halls and invigilators. */
+function ReviewRows({ rows, config, setup, name }) {
+  const hall = (id) => setup.halls.find((item) => item.hall_id === id)?.hall_name;
+  const person = (id) => setup.invigilators.find((item) => item.invigilator_id === id)?.name;
+  return (
+    <ul className="list-unstyled m-0 rounded-3 border d-flex flex-column" style={{ backgroundColor: "var(--surface-card, #fff)" }}>
+      {rows.map((row, index) => {
+        const halls = (row.hall_ids ?? []).map(hall).filter(Boolean);
+        const people = (row.invigilator_ids ?? []).map(person).filter(Boolean);
+        return (
+          <li key={row.id} className={`d-flex align-items-start gap-2 px-2 py-2 ${index ? "border-top" : ""}`} style={{ minWidth: 0 }}>
+            <span className="fw-semibold font-size-xs tabular-nums flex-shrink-0 pt-1" style={{ width: "6.5rem" }}>
+              {row.start_time} – {row.end_time}
+            </span>
+            <span className="d-flex flex-column flex-grow-1" style={{ minWidth: 0 }}>
+              <span className="fw-medium text-truncate font-size-sm" title={name(row[config.field])}>{name(row[config.field]) ?? "—"}</span>
+              {config.assignment && (
+                <span className="font-size-xs text-iron-500 text-truncate" title={[...halls, ...people].join(", ") || undefined}>
+                  {[halls.length ? halls.join(", ") : tr("Halls by the scheduler"), people.length ? people.join(", ") : tr("Invigilators by the scheduler")].join(" · ")}
+                </span>
+              )}
+            </span>
+          </li>
+        );
+      })}
+    </ul>
+  );
+}
 
 /**
  * One editor for every request list, in the semester request drawers' order: which dates, then the requests
@@ -97,173 +115,8 @@ function makeRequestEditor(config) {
     );
   }
 
-  /** One request: what it is about, its time and, for an assignment, its halls and invigilators. */
-  function RequestRow({ row, setup, constraints, showDate }) {
-    const kind = useTimetableKind();
-    const dispatch = useDispatch();
-    const update = (patch) => dispatch(kind.actions.updateRequest({ key: config.key, id: row.id, patch }));
-    const isCourse = config.field === "course_id";
-    const minutes = isCourse && row.course_id ? courseDuration(constraints, row.course_id) : null;
-    const teachers = new Set(
-      setup.invigilators.filter((person) => (person.courses_taught ?? []).includes(row.course_id)).map((person) => person.invigilator_id),
-    );
-    const options = {
-      course_id: setup.courses.filter((course) => !course.is_joint).map((course) => ({ value: course.course_id, label: course.course_title })),
-      hall_id: setup.halls.map((hall) => ({ value: hall.hall_id, label: `${hall.hall_name} (${hall.capacity} seats)` })),
-      invigilator_id: setup.invigilators.map((person) => ({ value: person.invigilator_id, label: person.name ?? tr("Invigilator") })),
-    }[config.field];
-
-    return (
-      <div className="cw-panel d-flex flex-column gap-2 mb-2">
-        <div className="d-flex flex-row align-items-center gap-2">
-          <div className="flex-grow-1" style={{ minWidth: 0 }}>
-            <EntitySelect
-              value={row[config.field]}
-              placeholder={config.placeholder}
-              options={options}
-              onChange={(value) => {
-                const patch = { [config.field]: value };
-                if (isCourse && value) patch.end_time = endFor(row.start_time, courseDuration(constraints, value));
-                if (config.assignment) patch.invigilator_ids = (row.invigilator_ids ?? []).filter((id) => !setup.invigilators.find((p) => p.invigilator_id === id)?.courses_taught?.includes(value));
-                update(patch);
-              }}
-            />
-          </div>
-          <Button
-            variant="ghost"
-            size="sm"
-            danger
-            icon="lucide:trash-2"
-            onClick={() => dispatch(kind.actions.removeRequest({ key: config.key, id: row.id }))}
-            aria-label={tr("Remove request")}
-            title={tr("Remove request")}
-          />
-        </div>
-        {showDate && <ExamDateSelect value={row.date} dates={setup.dates} onChange={(date) => update({ date })} />}
-        {isCourse ? (
-          <div className="d-flex flex-row align-items-start gap-3">
-            <div style={{ width: "10rem" }}>
-              <span className="font-size-xs text-iron-500"><T>Starts at</T></span>
-              <TimeInput
-                value={row.start_time}
-                onChange={(value) => update({ start_time: value, end_time: endFor(value, minutes ?? (Number(constraints.session_duration.duration) || 120)) })}
-              />
-            </div>
-            <div className="d-flex flex-column">
-              <span className="font-size-xs text-iron-500"><T>Ends at</T></span>
-              <span className="fw-semibold tabular-nums" style={{ lineHeight: "2.4rem" }}>{row.end_time ?? "—"}</span>
-            </div>
-            {minutes && <span className="font-size-xs text-iron-500 mt-4">This exam lasts {minutes} minutes.</span>}
-          </div>
-        ) : (
-          <TimeRange start={row.start_time} end={row.end_time} onStart={(value) => update({ start_time: value })} onEnd={(value) => update({ end_time: value })} />
-        )}
-        {config.assignment && (
-          <>
-            <div className="d-flex flex-column gap-1">
-              <span className="font-size-xs fw-medium"><T>Halls (optional)</T></span>
-              <MultiPicker
-                placeholder={tr("The scheduler chooses")}
-                options={setup.halls.map((hall) => ({ value: hall.hall_id, label: `${hall.hall_name} · ${hall.capacity} seats` }))}
-                values={row.hall_ids ?? []}
-                onChange={(hallIds) => update({ hall_ids: hallIds })}
-              />
-            </div>
-            <div className="d-flex flex-column gap-1">
-              <span className="font-size-xs fw-medium"><T>Invigilators (optional)</T></span>
-              <MultiPicker
-                key={`${row.id}-${row.course_id}`}
-                placeholder={tr("The scheduler chooses")}
-                // A course's own teachers are never offered as its invigilators.
-                options={setup.invigilators
-                  .filter((person) => !teachers.has(person.invigilator_id))
-                  .map((person) => ({ value: person.invigilator_id, label: person.name ?? tr("Invigilator") }))}
-                values={row.invigilator_ids ?? []}
-                onChange={(invigilatorIds) => update({ invigilator_ids: invigilatorIds })}
-              />
-              {teachers.size > 0 && (
-                <span className="font-size-xs text-iron-500">
-                  Not offered because they teach this course:{" "}
-                  {setup.invigilators.filter((person) => teachers.has(person.invigilator_id)).map((person) => person.name).join(", ")}
-                </span>
-              )}
-            </div>
-          </>
-        )}
-      </div>
-    );
-  }
-
-  /** Step 2: the requests of each chosen date, one date at a time. */
-  function RequestsStep({ setup, constraints, state }) {
-    const kind = useTimetableKind();
-    const dispatch = useDispatch();
-    const rows = rowsOf(constraints);
-    const undated = rows.filter((row) => !row.date);
-    const dates = state.dates ?? [];
-    const keys = [...dates, ...(undated.length ? [NO_DATE] : [])];
-    const [tab, setTab] = useState(keys[0]);
-    const active = keys.includes(tab) ? tab : keys[0];
-    const shown = active === NO_DATE ? undated : rows.filter((row) => row.date === active);
-
-    const addRow = () =>
-      dispatch(
-        kind.actions.addRequest({
-          key: config.key,
-          entry: {
-            [config.field]: null,
-            date: active === NO_DATE ? null : active,
-            start_time: "08:00",
-            end_time: config.field === "course_id" ? endFor("08:00", Number(constraints.session_duration.duration) || 120) : "10:00",
-            ...(config.assignment && { hall_ids: [], invigilator_ids: [] }),
-          },
-        }),
-      );
-
-    if (!keys.length) {
-      return <EmptyState icon="lucide:calendar-plus" title={tr("No dates chosen")} text={tr("Go back and choose the dates to add requests on.")} />;
-    }
-
-    return (
-      <>
-        {config.field === "course_id" && setup.courses.some((course) => course.is_joint) && (
-          <Section>
-            <Note>{kind.joint.requestNote}</Note>
-          </Section>
-        )}
-        <SegmentedTabs
-          ariaLabel={tr("Dates")}
-          tabs={keys.map((key) => ({
-            key,
-            label: key === NO_DATE ? tr("No date") : formatExamDate(key, "EEE d"),
-            fullLabel: key === NO_DATE ? tr("Requests without a date") : formatExamDate(key, "EEEE d MMMM"),
-            count: key === NO_DATE ? undated.length : rows.filter((row) => row.date === key).length,
-          }))}
-          activeKey={active}
-          onChange={setTab}
-        />
-        <TabPanel panelKey={active}>
-          <Section
-            label={active === NO_DATE ? tr("Requests without a date") : formatExamDate(active, "EEEE d MMMM")}
-            hint={active === NO_DATE ? tr("Choose a date for each, or remove it.") : config.listLabel}
-            action={
-              <Button variant="link" icon="lucide:plus" onClick={addRow}>
-                <T>Add request</T>
-              </Button>
-            }
-          >
-            {shown.length === 0 ? (
-              <span className="cw-muted font-size-xs">{tr("No requests on this date yet.")}</span>
-            ) : (
-              shown.map((row) => <RequestRow key={row.id} row={row} setup={setup} constraints={constraints} showDate={active === NO_DATE} />)
-            )}
-          </Section>
-        </TabPanel>
-      </>
-    );
-  }
-
-  const slotSteps = config.optionFlow ? makeCourseSlotSteps(rowsOf) : null;
+  const slotSteps = config.optionFlow ? makeCourseSlotSteps(rowsOf, config.key) : null;
+  const resourceSteps = config.optionFlow ? null : makeResourceSlotSteps(config, rowsOf);
 
   const complete = (row) => row[config.field] && row.date && toMinutes(row.start_time) !== null && toMinutes(row.end_time) !== null && toMinutes(row.end_time) > toMinutes(row.start_time);
 
@@ -276,7 +129,9 @@ function makeRequestEditor(config) {
     },
     initialState: (constraints) => ({
       dates: [...new Set(rowsOf(constraints).map((row) => row.date).filter(Boolean))].sort(),
-      ...(config.optionFlow && { courses: [...new Set(rowsOf(constraints).map((row) => row.course_id).filter(Boolean))] }),
+      ...(config.optionFlow
+        ? { courses: [...new Set(rowsOf(constraints).map((row) => row.course_id).filter(Boolean))] }
+        : { subjects: [...new Set(rowsOf(constraints).map((row) => row[config.field]).filter(Boolean))] }),
     }),
     steps: [
       {
@@ -294,8 +149,8 @@ function makeRequestEditor(config) {
               step: "COURSES",
               get label() { return tr("Courses"); },
               get title() { return tr("Which courses?"); },
-              get description() { return tr("Choose the courses whose exam should be at a time you pick."); },
-              get outline() { return tr("The courses with a requested time."); },
+              description: config.coursesDescription,
+              get outline() { return tr("The courses to place yourself."); },
               Component: slotSteps.CoursesStep,
               valid: ({ constraints, state }) => (state.courses ?? []).length > 0 || rowsOf(constraints).length > 0,
             },
@@ -309,16 +164,37 @@ function makeRequestEditor(config) {
               valid: ({ constraints, state }) =>
                 rowsOf(constraints).every(complete) && (state.courses ?? []).every((id) => rowsOf(constraints).some((row) => row.course_id === id && row.date)),
             },
+            ...(config.assignment
+              ? [
+                  {
+                    step: "ASSIGN",
+                    get label() { return tr("Halls & invigilators"); },
+                    get title() { return tr("Choose the halls and invigilators"); },
+                    get description() { return tr("Each exam starts with what generation would use at its time."); },
+                    get outline() { return tr("The halls and invigilators of each exam."); },
+                    Component: slotSteps.AssignStep,
+                  },
+                ]
+              : []),
           ]
         : [
             {
+              step: "SUBJECTS",
+              label: config.subjectsLabel,
+              title: config.subjectsTitle,
+              description: config.subjectsDescription,
+              outline: config.subjectsOutline,
+              Component: resourceSteps.SubjectsStep,
+              valid: ({ constraints, state }) => (state.subjects ?? []).length > 0 || rowsOf(constraints).length > 0,
+            },
+            {
               step: "REQUESTS",
-              label: config.title,
-              title: config.title,
-              description: config.description,
+              get label() { return tr("Times"); },
+              title: config.timesTitle,
+              description: config.timesDescription,
               outline: config.outline,
-              Component: RequestsStep,
-              valid: ({ constraints }) => rowsOf(constraints).every(complete),
+              Component: resourceSteps.TimesStep,
+              valid: ({ constraints }) => rowsOf(constraints).length > 0 && rowsOf(constraints).every(complete),
             },
           ]),
     ],
@@ -326,27 +202,20 @@ function makeRequestEditor(config) {
       sections: ({ constraints, setup }) => {
         const rows = rowsOf(constraints);
         const name = nameFor(config, setup);
-        const hall = (id) => setup.halls.find((item) => item.hall_id === id)?.hall_name;
-        const person = (id) => setup.invigilators.find((item) => item.invigilator_id === id)?.name;
         const dates = [...new Set(rows.map((row) => row.date ?? NO_DATE))].sort();
         if (!dates.length) return [{ label: config.title, step: "DATES", rows: [], empty: config.emptyText }];
-        return dates.map((date) => ({
-          label: date === NO_DATE ? tr("Without a date") : formatExamDate(date, "EEEE d MMMM"),
-          step: "REQUESTS",
-          rows: rows
+        return dates.map((date) => {
+          const onDate = rows
             .filter((row) => (row.date ?? NO_DATE) === date)
-            .sort((a, b) => String(a.start_time).localeCompare(String(b.start_time)))
-            .map((row) => ({
-              label: name(row[config.field]) ?? `No ${config.placeholder.toLowerCase()} chosen`,
-              value: [
-                `${row.start_time} – ${row.end_time}`,
-                (row.hall_ids ?? []).map(hall).filter(Boolean).join(", "),
-                (row.invigilator_ids ?? []).map(person).filter(Boolean).join(", "),
-              ]
-                .filter(Boolean)
-                .join(" · "),
-            })),
-        }));
+            .sort((a, b) => String(a.start_time).localeCompare(String(b.start_time)));
+          return {
+            label: date === NO_DATE ? tr("Without a date") : formatExamDate(date, "EEEE d MMMM"),
+            hint: onDate.length === 1 ? tr("1 request") : tr("{{count}} requests", { count: onDate.length }),
+            step: "REQUESTS",
+            rows: onDate.map((row) => ({ label: name(row[config.field]) ?? "—", value: `${row.start_time} – ${row.end_time}` })),
+            render: () => <ReviewRows rows={onDate} config={config} setup={setup} name={name} />,
+          };
+        });
       },
     },
     turnOff: {
@@ -370,6 +239,7 @@ export const CourseRequestedSlotEditor = makeRequestEditor({
   key: "course_requested_slot",
   // Dates, then courses, then each course's time picked from generated options.
   optionFlow: true,
+  get coursesDescription() { return tr("Choose the courses whose exam should be at a time you pick."); },
   get question() { return tr("Should some exams be at a fixed time?"); },
   get example() { return tr("Mathematics on Monday 18 January at 08:00, before the other exams are placed."); },
   get datesDescription() { return tr("Choose the dates with an exam at a fixed time."); },
@@ -377,9 +247,7 @@ export const CourseRequestedSlotEditor = makeRequestEditor({
   get saveLabel() { return tr("Save requested times"); },
   get savedTitle() { return tr("Requested Exam Times Saved"); },
   field: "course_id",
-  get placeholder() { return tr("Course"); },
   get title() { return tr("Requested exam times"); },
-  get listLabel() { return tr("Courses at a fixed time"); },
   get description() { return tr("Put a course's exam at a date and time you choose."); },
   get emptyText() { return tr("Every course's exam is placed by the scheduler."); },
   points: [
@@ -390,6 +258,9 @@ export const CourseRequestedSlotEditor = makeRequestEditor({
 
 export const RequestedAssignmentEditor = makeRequestEditor({
   key: "requested_assignment",
+  // Dates, courses, each course's checked time, then its halls and invigilators.
+  optionFlow: true,
+  get coursesDescription() { return tr("Choose the courses whose time, halls and invigilators you set."); },
   get question() { return tr("Should some exams have their time, halls and invigilators set?"); },
   get example() { return tr("Physics at 10:00 on Tuesday in the Main Hall, with two named invigilators."); },
   get datesDescription() { return tr("Choose the dates with an exam you want to assign."); },
@@ -398,9 +269,7 @@ export const RequestedAssignmentEditor = makeRequestEditor({
   get savedTitle() { return tr("Requested Assignments Saved"); },
   field: "course_id",
   assignment: true,
-  get placeholder() { return tr("Course"); },
   get title() { return tr("Requested assignments"); },
-  get listLabel() { return tr("Courses with a fixed time, halls and invigilators"); },
   get description() { return tr("Choose the time, and optionally the halls and invigilators, of a course's exam."); },
   get emptyText() { return tr("No exam has a fixed assignment."); },
   points: [
@@ -418,9 +287,13 @@ export const HallRequestedSlotEditor = makeRequestEditor({
   get saveLabel() { return tr("Save hall requests"); },
   get savedTitle() { return tr("Hall Requests Saved"); },
   field: "hall_id",
-  get placeholder() { return tr("Hall"); },
+  get subjectsLabel() { return tr("Halls"); },
+  get subjectsTitle() { return tr("Which halls?"); },
+  get subjectsDescription() { return tr("Choose the halls to use at certain times."); },
+  get subjectsOutline() { return tr("The halls to request."); },
+  get timesTitle() { return tr("When should each hall be used?"); },
+  get timesDescription() { return tr("Pick each hall's times date by date. Times of exams already fixed show the exam."); },
   get title() { return tr("Hall requests"); },
-  get listLabel() { return tr("Halls to use at a time"); },
   get description() { return tr("Ask for a hall to be used by the exam taking place at a time."); },
   get emptyText() { return tr("Halls are chosen by the scheduler."); },
   points: [
@@ -438,9 +311,13 @@ export const InvigilatorRequestedSlotEditor = makeRequestEditor({
   get saveLabel() { return tr("Save invigilator requests"); },
   get savedTitle() { return tr("Invigilator Requests Saved"); },
   field: "invigilator_id",
-  get placeholder() { return tr("Invigilator"); },
+  get subjectsLabel() { return tr("Invigilators"); },
+  get subjectsTitle() { return tr("Which invigilators?"); },
+  get subjectsDescription() { return tr("Choose the people to invigilate at certain times."); },
+  get subjectsOutline() { return tr("The invigilators to request."); },
+  get timesTitle() { return tr("When should each invigilate?"); },
+  get timesDescription() { return tr("Pick each person's times date by date. An exam of a course they teach can't be picked."); },
   get title() { return tr("Invigilator requests"); },
-  get listLabel() { return tr("Invigilators to use at a time"); },
   get description() { return tr("Ask for someone to invigilate the exam taking place at a time."); },
   get emptyText() { return tr("Invigilators are chosen by the scheduler."); },
   points: [

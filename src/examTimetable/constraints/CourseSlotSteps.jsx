@@ -22,7 +22,6 @@ import T, { tr } from "../../i18n/T";
  * the joint course times and the exams-per-day limit.
  */
 
-const KEY = "course_requested_slot";
 // Start times are offered on the hour, plus right after each requested or joint exam.
 const STEP = 60;
 
@@ -111,7 +110,17 @@ const hallSummary = (halls) => {
   ].join(" · ");
 };
 
-export function makeCourseSlotSteps(rowsOf) {
+/**
+ * `key` is the list the steps fill: "course_requested_slot", or
+ * "requested_assignment", whose picks also take the halls and invigilators
+ * generation would use then (adjusted on the next step).
+ */
+export function makeCourseSlotSteps(rowsOf, key = "course_requested_slot") {
+  const KEY = key;
+  const assignment = key === "requested_assignment";
+  // A course is in one list only: the other list's rows count as busy exams, and their courses can't be chosen.
+  const OTHER = assignment ? "course_requested_slot" : "requested_assignment";
+  const otherRowsOf = (constraints) => constraints[OTHER] ?? [];
   const nameOf = (setup, id) => setup.courses.find((course) => course.course_id === id)?.course_title ?? tr("Another course");
 
   /** Step 2: the courses that get a requested time. A course that already has one stays chosen. */
@@ -121,6 +130,7 @@ export function makeCourseSlotSteps(rowsOf) {
     const used = new Set(rows.map((row) => row.course_id).filter(Boolean));
     const chosen = state.courses ?? [];
     const kind = useTimetableKind();
+    const elsewhere = new Set(otherRowsOf(constraints).map((row) => row.course_id).filter(Boolean));
     const candidates = setup.courses.filter((course) => !course.is_joint);
     const needle = query.trim().toLowerCase();
     const shown = [...candidates]
@@ -157,8 +167,9 @@ export function makeCourseSlotSteps(rowsOf) {
             ) : (
               <ul className="list-unstyled m-0 rounded-3 border d-flex flex-column" style={card}>
                 {shown.map((course, row) => {
-                  const isChosen = chosen.includes(course.course_id);
-                  const locked = isChosen && used.has(course.course_id);
+                  const taken = elsewhere.has(course.course_id);
+                  const isChosen = !taken && chosen.includes(course.course_id);
+                  const locked = taken || (isChosen && used.has(course.course_id));
                   return (
                     <li key={course.course_id} className={row ? "border-top" : ""}>
                       <button
@@ -166,7 +177,15 @@ export function makeCourseSlotSteps(rowsOf) {
                         onClick={locked ? undefined : () => toggle(course.course_id)}
                         aria-pressed={isChosen}
                         aria-disabled={locked || undefined}
-                        title={locked ? tr("It has a requested time: remove it on the next step to unselect the course.") : undefined}
+                        title={
+                          taken
+                            ? assignment
+                              ? tr("It has a requested time. Remove that first to assign it here.")
+                              : tr("It has a requested assignment. Remove that first to request a time here.")
+                            : locked
+                              ? tr("It has a time here: remove it on the next step to unselect the course.")
+                              : undefined
+                        }
                         className="transparent-bg border-0 w-100 d-flex align-items-center gap-2 px-2 py-2 text-start hover-bg-iron-50"
                       >
                         <span
@@ -180,6 +199,7 @@ export function makeCourseSlotSteps(rowsOf) {
                           <span className="fw-medium text-truncate" title={course.course_title}>{course.course_title}</span>
                           {course.course_code && <span className="font-size-xs text-iron-500">{course.course_code}</span>}
                         </span>
+                        {taken && <span className="font-size-xs text-iron-500 text-nowrap">{assignment ? tr("Has a requested time") : tr("Has an assignment")}</span>}
                         {locked && <Lock size={12} className="text-iron-500 flex-shrink-0" aria-hidden="true" />}
                         <span className="font-size-xs text-iron-500 text-nowrap tabular-nums">{formatDuration(courseLength(constraints, course.course_id))}</span>
                       </button>
@@ -201,12 +221,13 @@ export function makeCourseSlotSteps(rowsOf) {
     const dispatch = useDispatch();
     const rows = rowsOf(constraints);
     const dates = state.dates ?? [];
-    const courses = (state.courses ?? []).filter((id) => setup.courses.some((course) => course.course_id === id));
+    const elsewhere = new Set(otherRowsOf(constraints).map((row) => row.course_id));
+    const courses = (state.courses ?? []).filter((id) => !elsewhere.has(id) && setup.courses.some((course) => course.course_id === id));
     const rowOf = (courseId) => rows.find((row) => row.course_id === courseId);
 
     // The exams already on each date: the other requested times and the joint courses' fixed times.
     const busyOn = (date, courseId) => [
-      ...rows
+      ...[...rows, ...otherRowsOf(constraints)]
         .filter((row) => row.date === date && row.course_id !== courseId && isRange(row.start_time, row.end_time))
         .map((row) => ({ start: toMinutes(row.start_time), end: toMinutes(row.end_time), name: nameOf(setup, row.course_id) })),
       ...setup.courses
@@ -217,6 +238,11 @@ export function makeCourseSlotSteps(rowsOf) {
     const pick = (courseId, date, option) => {
       const existing = rowOf(courseId);
       const patch = { date, start_time: option.start, end_time: option.end };
+      // An assignment starts from the halls and invigilators generation would use then.
+      if (assignment) {
+        patch.hall_ids = (option.halls ?? []).map((hall) => hall.hall_id);
+        patch.invigilator_ids = [...new Set((option.halls ?? []).flatMap((hall) => (hall.invigilators ?? []).map((person) => person.invigilator_id)))];
+      }
       if (existing) dispatch(kind.actions.updateRequest({ key: KEY, id: existing.id, patch }));
       else dispatch(kind.actions.addRequest({ key: KEY, entry: { course_id: courseId, ...patch } }));
     };
@@ -398,5 +424,115 @@ export function makeCourseSlotSteps(rowsOf) {
     );
   }
 
-  return { CoursesStep, TimesStep };
+  /**
+   * Step 4 of a requested assignment: the halls and invigilators of each
+   * course with a time. Picking a time filled in what generation would use
+   * then; any can be changed, or cleared so the scheduler chooses.
+   */
+  function AssignStep({ setup, constraints, state }) {
+    const kind = useTimetableKind();
+    const dispatch = useDispatch();
+    const rows = rowsOf(constraints).filter((row) => row.date && (state.courses ?? []).includes(row.course_id));
+    const candidates = Number(setup.setup?.exam?.candidate_count ?? setup.exam?.candidate_count) || null;
+    const update = (row, patch) => dispatch(kind.actions.updateRequest({ key: KEY, id: row.id, patch }));
+    const toggle = (list, id) => (list.includes(id) ? list.filter((item) => item !== id) : [...list, id]);
+
+    if (!rows.length) {
+      return <EmptyState icon="lucide:calendar-clock" title={tr("No course has a time yet")} text={tr("Go back and pick each course's time.")} />;
+    }
+
+    return (
+      <div className="d-flex flex-column gap-3">
+        <span className="font-size-xs text-iron-500">
+          {tr("Change them, or clear them to let the scheduler choose. Missing seats or invigilators are added when generating.")}
+        </span>
+        {rows.map((row) => {
+          const course = setup.courses.find((item) => item.course_id === row.course_id);
+          const hallIds = row.hall_ids ?? [];
+          const invigilatorIds = row.invigilator_ids ?? [];
+          const seats = setup.halls.filter((hall) => hallIds.includes(hall.hall_id)).reduce((sum, hall) => sum + (Number(hall.capacity) || 0), 0);
+          const teachers = setup.invigilators.filter((person) => (person.courses_taught ?? []).includes(row.course_id));
+          const offered = setup.invigilators.filter((person) => !teachers.includes(person));
+          const pill = (selected) => `rounded-pill px-2 py-1 font-size-xs semester-choice border d-inline-flex align-items-center gap-1 ${selected ? "semester-choice--selected fw-semibold" : ""}`;
+
+          return (
+            <section key={row.id} className="rounded-3 border d-flex flex-column" style={card}>
+              <div className="d-flex align-items-center gap-2 p-2 border-bottom">
+                <div className="d-flex flex-column flex-grow-1" style={{ minWidth: 0 }}>
+                  <span className="fw-semibold text-truncate" title={course?.course_title}>{course?.course_title}</span>
+                  {course?.course_code && <span className="font-size-xs text-iron-500">{course.course_code}</span>}
+                </div>
+                <span className="rounded-pill px-2 py-1 font-size-xs fw-semibold text-nowrap tabular-nums primary-background-50 color-primary">
+                  {formatExamDate(row.date, "EEE d MMM")} · {row.start_time}–{row.end_time}
+                </span>
+                {(hallIds.length > 0 || invigilatorIds.length > 0) && (
+                  <Button variant="link" onClick={() => update(row, { hall_ids: [], invigilator_ids: [] })} title={tr("Let the scheduler choose the halls and invigilators")}>
+                    <T>Clear</T>
+                  </Button>
+                )}
+              </div>
+
+              <div className="d-flex flex-column gap-1 px-2 py-2">
+                <div className="d-flex align-items-center justify-content-between gap-2">
+                  <span className="font-size-xs fw-semibold"><T>Halls</T></span>
+                  <span className={`font-size-xs tabular-nums ${candidates && hallIds.length && seats < candidates ? "text-warning-emphasis" : "text-iron-500"}`}>
+                    {!hallIds.length
+                      ? tr("The scheduler chooses")
+                      : candidates
+                        ? tr("{{seats}} seats for {{count}} candidates", { seats, count: candidates })
+                        : tr("{{seats}} seats", { seats })}
+                  </span>
+                </div>
+                <div className="d-flex flex-wrap gap-1" role="group" aria-label={tr("Halls")}>
+                  {setup.halls.map((hall) => {
+                    const selected = hallIds.includes(hall.hall_id);
+                    return (
+                      <button key={hall.hall_id} type="button" aria-pressed={selected} className={pill(selected)} onClick={() => update(row, { hall_ids: toggle(hallIds, hall.hall_id) })}>
+                        {selected && <Check size={11} strokeWidth={3} />}
+                        {hall.hall_name}
+                        <span className="text-iron-500 fw-normal tabular-nums">{hall.capacity}</span>
+                      </button>
+                    );
+                  })}
+                </div>
+              </div>
+
+              <div className="d-flex flex-column gap-1 px-2 py-2 border-top">
+                <div className="d-flex align-items-center justify-content-between gap-2">
+                  <span className="font-size-xs fw-semibold"><T>Invigilators</T></span>
+                  <span className="font-size-xs text-iron-500">
+                    {invigilatorIds.length ? tr("{{count}} chosen", { count: invigilatorIds.length }) : tr("The scheduler chooses")}
+                  </span>
+                </div>
+                <div className="d-flex flex-wrap gap-1" role="group" aria-label={tr("Invigilators")}>
+                  {offered.map((person) => {
+                    const selected = invigilatorIds.includes(person.invigilator_id);
+                    return (
+                      <button
+                        key={person.invigilator_id}
+                        type="button"
+                        aria-pressed={selected}
+                        className={pill(selected)}
+                        onClick={() => update(row, { invigilator_ids: toggle(invigilatorIds, person.invigilator_id) })}
+                      >
+                        {selected && <Check size={11} strokeWidth={3} />}
+                        {person.name ?? tr("Invigilator")}
+                      </button>
+                    );
+                  })}
+                </div>
+                {teachers.length > 0 && (
+                  <span className="font-size-xs text-iron-500">
+                    {tr("Not offered, they teach this course: {{names}}", { names: teachers.map((person) => person.name).join(", ") })}
+                  </span>
+                )}
+              </div>
+            </section>
+          );
+        })}
+      </div>
+    );
+  }
+
+  return { CoursesStep, TimesStep, AssignStep };
 }
