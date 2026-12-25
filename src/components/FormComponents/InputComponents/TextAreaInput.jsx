@@ -1,6 +1,7 @@
 import { forwardRef, useCallback, useEffect, useImperativeHandle, useState } from "react";
 import { useSelector } from "react-redux";
 import { tr } from "../../../i18n/T";
+import { translateServer } from "../../../i18n/serverText";
 
 export const TextAreaInput = forwardRef(
   (
@@ -47,7 +48,7 @@ export const TextAreaInput = forwardRef(
           onValidationChange?.(true);
           return true;
         } catch (err) {
-          setInputError(tr(err.message || "Invalid input"));
+          setInputError(translateServer(err.message) || tr("Invalid input"));
           onValidationChange?.(false);
           return false;
         }

@@ -16,17 +16,17 @@ export const textareaSchema = ({
     // More permissive - allow most Unicode characters
     .matches(
       /^[\p{L}\p{N}\p{P}\p{Z}\p{S}]*$/u,
-      messages.invalid || "Text contains invalid characters.",
+      messages.invalid || (() => tr("Text contains invalid characters.")),
     )
     .test(
       "no-scripts",
-      messages.scripts || "Text cannot contain scripts or HTML tags.",
+      messages.scripts || (() => tr("Text cannot contain scripts or HTML tags.")),
       (val) => !/<script|<\/script|<[^>]+>/i.test(val || ""),
     )
     .transform((value) => (value === "" ? null : value));
 
   if (required) {
-    schema = schema.required(messages.required || "This field is required.");
+    schema = schema.required(messages.required || (() => tr("This field is required.")));
   } else {
     schema = schema.nullable();
   }
@@ -46,23 +46,22 @@ export const nameSchema = ({
     .max(max, messages.max || (() => tr("Name must not exceed {{max}} characters.", { max })))
     .matches(
       /^[A-Za-zÀ-ÖØ-öø-ÿ' -]+$/u,
-      messages.invalid ||
-        "Name can only contain letters, spaces, apostrophes, and hyphens.",
+      messages.invalid || (() => tr("Name can only contain letters, spaces, apostrophes, and hyphens.")),
     )
     .test(
       "no-numbers",
-      messages.noNumbers || "Name cannot contain numbers.",
+      messages.noNumbers || (() => tr("Name cannot contain numbers.")),
       (val) => !/[0-9]/.test(val || ""),
     )
     .test(
       "no-html",
-      messages.html || "Name cannot contain HTML tags.",
+      messages.html || (() => tr("Name cannot contain HTML tags.")),
       (val) => !/<[^>]*>/g.test(val || ""),
     )
     .transform((value) => (value === "" ? null : value));
 
   if (required) {
-    schema = schema.required(messages.required || "This field is required.");
+    schema = schema.required(messages.required || (() => tr("This field is required.")));
   } else {
     schema = schema.nullable();
   }
@@ -82,23 +81,22 @@ export const titleSchema = ({
     .max(max, messages.max || (() => tr("Title must not exceed {{max}} characters.", { max })))
     .matches(
       /^[A-Za-z0-9À-ÖØ-öø-ÿ' &.,()\-–—:;/!?]+$/u,
-      messages.invalid ||
-        "Title can only contain letters, numbers, spaces, and common punctuation (& . , ( ) - : ; / ! ? ').",
+      messages.invalid || (() => tr("Title can only contain letters, numbers, spaces, and common punctuation (& . , ( ) - : ; / ! ? ').")),
     )
     .test(
       "no-html",
-      messages.html || "Title cannot contain HTML tags.",
+      messages.html || (() => tr("Title cannot contain HTML tags.")),
       (val) => !/<[^>]*>/g.test(val || ""),
     )
     .test(
       "no-leading-trailing-symbols",
-      messages.symbols || "Title cannot start or end with punctuation.",
+      messages.symbols || (() => tr("Title cannot start or end with punctuation.")),
       (val) => !val || /^[A-Za-z0-9À-ÖØ-öø-ÿ]/.test(val) && /[A-Za-z0-9À-ÖØ-öø-ÿ]$/.test(val),
     )
     .transform((value) => (value === "" ? null : value));
 
   if (required) {
-    schema = schema.required(messages.required || "This field is required.");
+    schema = schema.required(messages.required || (() => tr("This field is required.")));
   } else {
     schema = schema.nullable();
   }

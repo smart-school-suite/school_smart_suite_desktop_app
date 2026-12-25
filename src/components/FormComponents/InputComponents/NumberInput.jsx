@@ -1,6 +1,7 @@
 import { forwardRef, useEffect, useImperativeHandle, useState } from "react";
 import { useSelector } from "react-redux";
 import { tr } from "../../../i18n/T";
+import { translateServer } from "../../../i18n/serverText";
 
 export const NumberInput = forwardRef(function NumberInput(
   {
@@ -41,7 +42,7 @@ export const NumberInput = forwardRef(function NumberInput(
       if (onValidationChange) onValidationChange(true);
       return true;
     } catch (err) {
-      setInputError(err.message);
+      setInputError(translateServer(err.message));
       if (onValidationChange) onValidationChange(false);
       return false;
     }

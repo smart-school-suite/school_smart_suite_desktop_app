@@ -1,3 +1,4 @@
+import { tr } from "../../i18n/T";
 import * as Yup from "yup";
 import { parseTime } from "./helpers";
 
@@ -10,9 +11,9 @@ export const timeValidationSchema = ({
     .trim()
     .matches(
       /^([01]\d|2[0-3]):([0-5]\d)$/,
-      messages.format || "Invalid time format (HH:MM)",
+      messages.format || (() => tr("Invalid time format (HH:MM)")),
     )
-    .test("is-valid-time", messages.invalid || "Invalid time", (val) => {
+    .test("is-valid-time", messages.invalid || (() => tr("Invalid time")), (val) => {
       if (!val) return true;
       const parts = val.split(":");
       if (parts.length !== 2) return false;
@@ -31,7 +32,7 @@ export const timeValidationSchema = ({
   if (futureOrNow) {
     schema = schema.test(
       "is-future-or-now",
-      messages.futureOrNow || "Time must be now or in the future",
+      messages.futureOrNow || (() => tr("Time must be now or in the future")),
       (val) => {
         if (!val) return true;
         const [h, m] = val.split(":").map(Number);
@@ -44,7 +45,7 @@ export const timeValidationSchema = ({
   }
 
   if (required) {
-    schema = schema.required(messages.required || "Time is required");
+    schema = schema.required(messages.required || (() => tr("Time is required")));
   } else {
     schema = schema.nullable();
   }
@@ -57,14 +58,14 @@ export const timeRangeSchema = ({ optional = false, messages = {} } = {}) => {
     .trim()
     .matches(
       /^([01]\d|2[0-3]):?([0-5]\d)$/,
-      messages.invalid || "Time must be in HH:mm format (e.g., 08:30).",
+      messages.invalid || (() => tr("Time must be in HH:mm format (e.g., 08:30).")),
     );
 
   let schema = Yup.object({
     start_time: timeValidation,
     end_time: timeValidation.test(
       "is-after-start",
-      messages.afterStart || "End time must be after the start time.",
+      messages.afterStart || (() => tr("End time must be after the start time.")),
       function (value) {
         const { start_time } = this.parent;
 
@@ -76,12 +77,12 @@ export const timeRangeSchema = ({ optional = false, messages = {} } = {}) => {
         // If one field is present, both must be valid for comparison
         if (start_time && !value) {
           return this.createError({
-            message: messages.requiredEnd || "End time is required.",
+            message: messages.requiredEnd || (() => tr("End time is required.")),
           });
         }
         if (!start_time && value) {
           return this.createError({
-            message: messages.requiredStart || "Start time is required.",
+            message: messages.requiredStart || (() => tr("Start time is required.")),
           });
         }
 
@@ -105,10 +106,10 @@ export const timeRangeSchema = ({ optional = false, messages = {} } = {}) => {
     schema.fields.end_time = schema.fields.end_time.nullable();
   } else {
     schema.fields.start_time = schema.fields.start_time.required(
-      messages.requiredStart || "Start time is required.",
+      messages.requiredStart || (() => tr("Start time is required.")),
     );
     schema.fields.end_time = schema.fields.end_time.required(
-      messages.requiredEnd || "End time is required.",
+      messages.requiredEnd || (() => tr("End time is required.")),
     );
   }
 

@@ -19,12 +19,12 @@ export const courseCodeSchema = ({
     )
     .matches(
       /^[A-Za-z0-9]+$/, // letters & numbers only, any order
-      messages.invalid || "Course code can only contain letters and numbers.",
+      messages.invalid || (() => tr("Course code can only contain letters and numbers.")),
     )
     .transform((val) => (val === "" ? null : val));
 
   if (required) {
-    schema = schema.required(messages.required || "Course code is required.");
+    schema = schema.required(messages.required || (() => tr("Course code is required.")));
   } else {
     schema = schema.nullable();
   }
@@ -45,12 +45,12 @@ export const promoCodeSchema = ({
     .max(max, messages.max || (() => tr("Promo code cannot exceed {{max}} characters.", { max })))
     .matches(
       /^[A-Z0-9]*$/,
-      messages.invalid || "Promo code can only contain letters and numbers.",
+      messages.invalid || (() => tr("Promo code can only contain letters and numbers.")),
     )
     .transform((val) => (val === "" ? null : val));
 
   if (required) {
-    schema = schema.required(messages.required || "Please enter a promo code.");
+    schema = schema.required(messages.required || (() => tr("Please enter a promo code.")));
   } else {
     schema = schema.nullable();
   }

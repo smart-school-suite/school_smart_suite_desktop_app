@@ -3,7 +3,7 @@ import * as Yup from "yup";
 
 export const passwordSchema = ({ min = 8, messages = {} } = {}) => {
   return Yup.string()
-    .required(messages.required || "Password is required.")
+    .required(messages.required || (() => tr("Password is required.")))
     .min(
       min,
       messages.min || (() => tr("Password must be at least {{min}} characters long.", { min })),
@@ -20,13 +20,13 @@ export const activationCodeSchema = ({
     // Matches 3 letters, a hyphen, then 8 alphanumeric chars
     .matches(
       /^[A-Z]{3}-[A-Z0-9]{8}$/,
-      messages.format || "Invalid format. Expected: XXX-XXXXXXXX",
+      messages.format || (() => tr("Invalid format. Expected: XXX-XXXXXXXX")),
     )
     .transform((val) => (val === "" ? null : val));
 
   if (required) {
     schema = schema.required(
-      messages.required || "Activation code is required",
+      messages.required || (() => tr("Activation code is required")),
     );
   } else {
     schema = schema.nullable();

@@ -1,6 +1,7 @@
 import { forwardRef, useEffect, useImperativeHandle, useState } from "react";
 import { useSelector } from "react-redux";
 import { tr } from "../../../i18n/T";
+import { translateServer } from "../../../i18n/serverText";
 
 export const TextInput = forwardRef(
   (
@@ -39,7 +40,7 @@ export const TextInput = forwardRef(
         onValidationChange(true);
         return true;
       } catch (err) {
-        setInputError(err.message);
+        setInputError(translateServer(err.message));
         onValidationChange(false);
         return false;
       }

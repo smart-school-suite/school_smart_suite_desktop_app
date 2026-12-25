@@ -20,6 +20,7 @@ import Placeholder from "@tiptap/extension-placeholder";
 import EditorToolbar from "./EditorToolBar";
 import "../../../styles/richText.css";
 import { tr } from "../../../i18n/T";
+import { translateServer } from "../../../i18n/serverText";
 
 /**
  * RichTextEditor
@@ -89,7 +90,7 @@ export const RichTextEditor = forwardRef(
           onValidationChange?.(true);
           return true;
         } catch (err) {
-          setInputError(tr(err.message || "Invalid input"));
+          setInputError(translateServer(err.message) || tr("Invalid input"));
           onValidationChange?.(false);
           return false;
         }

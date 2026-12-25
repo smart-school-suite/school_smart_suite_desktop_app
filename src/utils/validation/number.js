@@ -23,20 +23,20 @@ export const numberSchema = ({
       }
       return isNaN(value) ? undefined : value;
     })
-    .typeError(messages.typeError || "Value must be a valid number")
+    .typeError(messages.typeError || (() => tr("Value must be a valid number")))
     .min(min, messages.min || (() => tr("Number must be at least {{min}}", { min })))
     .max(max, messages.max || (() => tr("Number must be at most {{max}}", { max })));
 
   if (integerOnly) {
     schema = schema.test(
       "is-integer",
-      messages.integer || "Value must be an integer",
+      messages.integer || (() => tr("Value must be an integer")),
       (val) => val == null || Number.isInteger(val),
     );
   }
 
   if (required) {
-    schema = schema.required(messages.required || "Number is required");
+    schema = schema.required(messages.required || (() => tr("Number is required")));
   } else {
     schema = schema.nullable();
   }
