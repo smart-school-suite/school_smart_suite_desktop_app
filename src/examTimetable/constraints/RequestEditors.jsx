@@ -1,4 +1,5 @@
 import { Section } from "../../components/SemesterTimetable/ConstraintWizard/WizardPrimitives";
+import { CourseRequestedPlayground, HallRequestedPlayground, InvigilatorRequestedPlayground, RequestedAssignmentPlayground } from "./ExamPlaygrounds";
 import { toMinutes } from "../../utils/examTimetable/buildRequest";
 import { makeExamConstraintEditor } from "./ExamConstraintWizard";
 import { formatExamDate, SetupNotice } from "./fields";
@@ -124,6 +125,7 @@ function makeRequestEditor(config) {
     intro: {
       title: config.question,
       description: config.description,
+      Playground: config.Playground,
       points: config.points,
       example: config.example,
     },
@@ -237,6 +239,7 @@ function makeRequestEditor(config) {
 
 export const CourseRequestedSlotEditor = makeRequestEditor({
   key: "course_requested_slot",
+  Playground: CourseRequestedPlayground,
   // Dates, then courses, then each course's time picked from generated options.
   optionFlow: true,
   get coursesDescription() { return tr("Choose the courses whose exam should be at a time you pick."); },
@@ -258,6 +261,7 @@ export const CourseRequestedSlotEditor = makeRequestEditor({
 
 export const RequestedAssignmentEditor = makeRequestEditor({
   key: "requested_assignment",
+  Playground: RequestedAssignmentPlayground,
   // Dates, courses, each course's checked time, then its halls and invigilators.
   optionFlow: true,
   get coursesDescription() { return tr("Choose the courses whose time, halls and invigilators you set."); },
@@ -280,6 +284,7 @@ export const RequestedAssignmentEditor = makeRequestEditor({
 
 export const HallRequestedSlotEditor = makeRequestEditor({
   key: "hall_requested_slot",
+  Playground: HallRequestedPlayground,
   get question() { return tr("Should some halls be used at a certain time?"); },
   get example() { return tr("use the Main Hall on Wednesday from 08:00 to 10:00 for the exam taking place then."); },
   get datesDescription() { return tr("Choose the dates you want a hall used on."); },
@@ -304,6 +309,7 @@ export const HallRequestedSlotEditor = makeRequestEditor({
 
 export const InvigilatorRequestedSlotEditor = makeRequestEditor({
   key: "invigilator_requested_slot",
+  Playground: InvigilatorRequestedPlayground,
   get question() { return tr("Should some people invigilate at a certain time?"); },
   get example() { return tr("Mr Tabi invigilates the exam on Thursday from 13:00 to 15:00."); },
   get datesDescription() { return tr("Choose the dates you want someone to invigilate on."); },
