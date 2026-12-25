@@ -13,7 +13,7 @@ import { useFormError } from "../../hooks/form/useFormError";
 import { useCreateStudentBatch } from "../../hooks/studentBatch/useCreateBatch";
 import { allFieldsValid } from "../../utils/functions";
 import Button from "../../components/Buttons/Button";
-import T from "../../i18n/T";
+import T, { tr } from "../../i18n/T";
 function CreateBatch({ handleClose }) {
   const batchTitleRef = useRef();
   const batchDescriptionRef = useRef();
@@ -27,7 +27,7 @@ function CreateBatch({ handleClose }) {
   });
   const { mutate: createBatch, isPending } = useCreateStudentBatch(handleClose);
   const { formError, errorBannerRef, setClientError, handleServerError, clearFormError } =
-    useFormError("Failed To Create Batch");
+    useFormError(tr("Failed To Create Batch"));
   const handlePrevalidation = async () => {
     const batchTitle = await batchTitleRef.current.triggerValidation();
     const batchDescription =
@@ -44,11 +44,11 @@ function CreateBatch({ handleClose }) {
   const handleSubmit = async () => {
     const prevalidation = await handlePrevalidation();
     if (!allFieldsValid(prevalidation)) {
-      setClientError("Invalid Fields", "Some Fields Seem To Be Invalid Please Go Through the form and try again");
+      setClientError(tr("Invalid Fields"), tr("Some Fields Seem To Be Invalid Please Go Through the form and try again"));
       return;
     }
     if (!allFieldsValid(isValid)) {
-      setClientError("Invalid Fields", "Some Fields Seem To Be Invalid Please Go Through the form and try again");
+      setClientError(tr("Invalid Fields"), tr("Some Fields Seem To Be Invalid Please Go Through the form and try again"));
       return;
     }
     clearFormError();
@@ -80,9 +80,9 @@ function CreateBatch({ handleClose }) {
                 max: 100,
                 required: true,
                 messages: {
-                  min: "Batch Title Must Be Atleast 3 Characters Long",
-                  max: "Batch Title Must Not Exceed 100 Characters",
-                  required: "Batch Title Required",
+                  min: tr("Batch Title Must Be Atleast 3 Characters Long"),
+                  max: tr("Batch Title Must Not Exceed 100 Characters"),
+                  required: tr("Batch Title Required"),
                 },
               })}
               placeholder={"e.g Batch Of 2027"}
@@ -106,16 +106,16 @@ function CreateBatch({ handleClose }) {
                 max: 1000,
                 required: true,
                 messages: {
-                  required: "Batch Description Required",
-                  min: "Batch Description Must Be Atleast 10 Characters Long",
-                  max: "Batch Description Must Not Exceed 1000 Characters",
+                  required: tr("Batch Description Required"),
+                  min: tr("Batch Description Must Be Atleast 10 Characters Long"),
+                  max: tr("Batch Description Must Not Exceed 1000 Characters"),
                 },
               })}
               value={formData.description}
               placeholder={
                 formData.name === null
-                  ? "Enter A short description of student batch"
-                  : `Enter A Short Description of ${formData.name}`
+                  ? tr("Enter A short description of student batch")
+                  : tr("Enter A Short Description of {{name}}", { name: formData.name })
               }
               ref={batchDescriptionRef}
             />

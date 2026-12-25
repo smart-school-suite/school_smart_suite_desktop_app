@@ -2,6 +2,7 @@ import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { reinstateDropOutStudent } from "../../services/student";
 import toast from "react-hot-toast";
 import ToastSuccess from "../../components/Toast/ToastSuccess";
+import { tr } from "../../i18n/T";
 export const useReinstateDropOutStudent = (handleClose, studentId) => {
   const queryClient = useQueryClient();
   return useMutation({
@@ -16,8 +17,8 @@ export const useReinstateDropOutStudent = (handleClose, studentId) => {
 
       toast.custom(
         <ToastSuccess
-          title={"Student Reinstated"}
-          description={"Student Reinstated Successfully"}
+          title={tr("Student Reinstated")}
+          description={tr("Student Reinstated Successfully")}
         />
       );
     },

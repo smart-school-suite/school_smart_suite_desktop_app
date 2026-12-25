@@ -85,7 +85,7 @@ function UpdateStudent({ drawerData, handleClose }) {
     studentId,
   );
   const { formError, errorBannerRef, setClientError, handleServerError, clearFormError } =
-    useFormError("Failed To Update Student");
+    useFormError(tr("Failed To Update Student"));
   const handleStateChange = (field, value, stateFn) => {
     if (stateFn === setFormData) clearFormError();
     stateFn((prev) => ({ ...prev, [field]: value }));
@@ -112,11 +112,11 @@ function UpdateStudent({ drawerData, handleClose }) {
 
   const handleUpdateStudent = () => {
     if (optionalValidateObject(isValid) == false) {
-      setClientError("Invalid Fields", "Please Ensure All Fields Are Valid Before Submitting");
+      setClientError(tr("Invalid Fields"), tr("Please Ensure All Fields Are Valid Before Submitting"));
       return;
     }
     if (hasNonEmptyValue(formData) == false) {
-      setClientError("Nothing To Update", "Please Ensure Atleast One Field Is Updated Before Submitting");
+      setClientError(tr("Nothing To Update"), tr("Please Ensure Atleast One Field Is Updated Before Submitting"));
       return;
     }
     clearFormError();
@@ -178,8 +178,8 @@ function UpdateStudent({ drawerData, handleClose }) {
                       max: 50,
                       required: false,
                       message: {
-                        min: "First Name Must Be Atleast 3 Characters Long",
-                        max: "First Name Must Not Exceed 50 Characters",
+                        min: tr("First Name Must Be Atleast 3 Characters Long"),
+                        max: tr("First Name Must Not Exceed 50 Characters"),
                       },
                     })}
                     onValidationChange={(value) =>
@@ -203,8 +203,8 @@ function UpdateStudent({ drawerData, handleClose }) {
                       max: 50,
                       required: false,
                       message: {
-                        min: "Last Name Must Be Atleast 3 Characters Long",
-                        max: "Last Name Must Not Exceed 50 Characters",
+                        min: tr("Last Name Must Be Atleast 3 Characters Long"),
+                        max: tr("Last Name Must Not Exceed 50 Characters"),
                       },
                     })}
                     value={formData.last_name}
@@ -227,8 +227,8 @@ function UpdateStudent({ drawerData, handleClose }) {
                     max: 150,
                     required: false,
                     messages: {
-                      min: "Full Names Must Be Atleast 3 Characters Long",
-                      max: "Full Name Must Not Exceed 150 Characters",
+                      min: tr("Full Names Must Be Atleast 3 Characters Long"),
+                      max: tr("Full Name Must Not Exceed 150 Characters"),
                     },
                   })}
                   value={formData.name}
@@ -282,7 +282,7 @@ function UpdateStudent({ drawerData, handleClose }) {
                       handleStateChange("gender", value, setErrors)
                     }
                     isLoading={isGenderLoading}
-                    errorMessage="Gender Required"
+                    errorMessage={tr("Gender Required")}
                     error={errors.gender}
                     placeholder={tr("Select Gender")}
                     value={formData.gender}
@@ -308,7 +308,7 @@ function UpdateStudent({ drawerData, handleClose }) {
                       handleStateChange("student_source", value, setErrors)
                     }
                     isLoading={isStudentSourceLoading}
-                    errorMessage="Student Source Required"
+                    errorMessage={tr("Student Source Required")}
                     error={errors.student_source}
                     placeholder={tr("Select Student Source")}
                     optional={true}
@@ -338,7 +338,7 @@ function UpdateStudent({ drawerData, handleClose }) {
                     onError={(value) =>
                       handleStateChange("student_batch_id", value, setErrors)
                     }
-                    errorMessage="Student Batch Required"
+                    errorMessage={tr("Student Batch Required")}
                     optional={true}
                     value={formData.student_batch_id}
                   />
@@ -360,7 +360,7 @@ function UpdateStudent({ drawerData, handleClose }) {
                       handleStateChange("specialty_id", value, setErrors)
                     }
                     error={errors.specialty_id}
-                    errorMessage="Specialty Required"
+                    errorMessage={tr("Specialty Required")}
                     placeholder={tr("Select Specialty")}
                     optional={true}
                     value={formData.specialty_id}

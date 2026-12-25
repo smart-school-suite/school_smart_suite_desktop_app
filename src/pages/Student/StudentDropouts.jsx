@@ -90,7 +90,7 @@ function StudentDropOuts() {
           <div className="d-flex flex-column align-items-center justify-content-center flex-grow-1 w-100 py-5 text-center my-auto">
             <img
               src="/sss-maskot/404.png"
-              alt="No dropout students found"
+              alt={tr("No dropout students found")}
               style={{
                 height: "140px",
                 width: "140px",
@@ -127,7 +127,7 @@ function StudentDropOuts() {
                   </span>
                 </div>
                 <div className="d-flex flex-row align-items-center gap-2">
-                  <JobPopOver category={"Student"} />
+                  <JobPopOver category={tr("Student")} />
                   <ModalButton
                     action={{ modalContent: ImportWizzard }}
                     closeOnOutsideClick={false}
@@ -141,7 +141,7 @@ function StudentDropOuts() {
                       setColumnMapping: setColumnMapping,
                       setStandardGroupValue: setStandardGroupValue,
                       moduleInstanceMap: [],
-                      module: { name: "Student" },
+                      module: { name: tr("Student") },
                       importModuleColDefs: studentColDefs,
                     }}
                   >
@@ -154,7 +154,7 @@ function StudentDropOuts() {
               <TableToolbar
                 filters={filters}
                 tableRef={tableRef}
-                searchPlaceholder="Search Student"
+                searchPlaceholder={tr("Search Student")}
                 onReset={handleResetSelections}
               />
               <TableFilterLayout filters={filters}>
@@ -262,7 +262,7 @@ export function ActionComponent(props) {
   return (
     <>
       <ActionButtonDropdown
-        buttonContent={"Edit Actions"}
+        buttonContent={tr("Edit Actions")}
         style={
           "tableActionButton primary-background text-white font-size-sm px-2"
         }
@@ -370,7 +370,7 @@ function ActionButtons({ selectedStudents, resetAll }) {
         bulkData={selectedStudents}
         resetAll={resetAll}
       >
-        <CustomTooltip tooltipText={"Delete All"}>
+        <CustomTooltip tooltipText={tr("Delete All")}>
           <span className="pointer-cursor">
             <Icon icon="iconamoon:trash-thin" width="24" height="24" />
           </span>

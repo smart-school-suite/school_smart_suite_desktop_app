@@ -19,13 +19,13 @@ import {
   nameSchema,
   textareaSchema,
 } from "../../utils/validation";
-import T from "../../i18n/T";
+import T, { tr } from "../../i18n/T";
 import { translateServer } from "../../i18n/serverText";
 function UpdateBatch({ handleClose, drawerData }) {
   const { id: batchId } = drawerData;
   const { mutate: updateBatch, isPending } = useUpdateBatch(handleClose);
   const { formError, errorBannerRef, setClientError, handleServerError, clearFormError } =
-    useFormError("Failed To Update Batch");
+    useFormError(tr("Failed To Update Batch"));
   const {
     data: studentBatchDetails,
     isLoading,
@@ -57,11 +57,11 @@ function UpdateBatch({ handleClose, drawerData }) {
   };
   const handleUpdateStudentBatch = async () => {
     if (optionalValidateObject(isValid) == false) {
-      setClientError("Invalid Fields", "Please Ensure All Fields Are Valid Before Submitting");
+      setClientError(tr("Invalid Fields"), tr("Please Ensure All Fields Are Valid Before Submitting"));
       return;
     }
     if (hasNonEmptyValue(formData) == false) {
-      setClientError("Nothing To Update", "Please Ensure Atleast One Field Is Updated Before Submitting");
+      setClientError(tr("Nothing To Update"), tr("Please Ensure Atleast One Field Is Updated Before Submitting"));
       return;
     }
     clearFormError();
@@ -109,8 +109,8 @@ function UpdateBatch({ handleClose, drawerData }) {
                   max: 150,
                   required: false,
                   messages: {
-                    min: "Batch Title Must Be Atleast 3 Characters Long",
-                    max: "Batch Title Must Not Exceed 150 Characters",
+                    min: tr("Batch Title Must Be Atleast 3 Characters Long"),
+                    max: tr("Batch Title Must Not Exceed 150 Characters"),
                   },
                 })}
               />
@@ -131,8 +131,8 @@ function UpdateBatch({ handleClose, drawerData }) {
                   max: 1000,
                   required: false,
                   messages: {
-                    min: "Batch Description Must Be Alteast 10 Characters Long",
-                    max: "Batch Title Must Not Exceed 1000 Characters",
+                    min: tr("Batch Description Must Be Alteast 10 Characters Long"),
+                    max: tr("Batch Title Must Not Exceed 1000 Characters"),
                   },
                 })}
                 value={formData.description}

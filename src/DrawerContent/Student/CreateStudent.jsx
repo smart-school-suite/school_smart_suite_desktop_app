@@ -258,7 +258,7 @@ function CreateStudent({ handleClose }) {
 
   const { data, isLoading, error, refetch } = useGetStudentCreationOptions();
   const { formError, errorBannerRef, setClientError, handleServerError, clearFormError } =
-    useFormError("Couldn't add the student");
+    useFormError(tr("Couldn't add the student"));
 
   const [step, setStep] = useState(1);
   const [specialtyId, setSpecialtyId] = useState(null);
@@ -308,21 +308,21 @@ function CreateStudent({ handleClose }) {
 
   const schemas = useMemo(
     () => ({
-      first: nameSchema({ min: 2, max: 50, required: true, messages: { required: "First name required" } }),
-      last: nameSchema({ min: 2, max: 50, required: true, messages: { required: "Last name required" } }),
+      first: nameSchema({ min: 2, max: 50, required: true, messages: { required: tr("First name required") } }),
+      last: nameSchema({ min: 2, max: 50, required: true, messages: { required: tr("Last name required") } }),
       name: nameSchema({ min: 2, max: 150, required: false }),
       email: emailValidationSchema({ required: true }).test(
         "free",
-        "Another student already uses this email",
+        () => tr("Another student already uses this email"),
         (value) => !value || !takenEmails.has(String(value).trim().toLowerCase()),
       ),
       matricule: Yup.string()
         .trim()
-        .max(50, "At most 50 characters")
-        .matches(/^[A-Za-z0-9/_-]*$/, "Letters, numbers, - / and _ only")
+        .max(50, tr("At most 50 characters"))
+        .matches(/^[A-Za-z0-9/_-]*$/, tr("Letters, numbers, - / and _ only"))
         .test(
           "free",
-          "Another student already has this matricule",
+          () => tr("Another student already has this matricule"),
           (value) => !value || !takenMatricules.has(String(value).trim().toUpperCase()),
         ),
     }),
@@ -367,10 +367,10 @@ function CreateStudent({ handleClose }) {
   };
 
   const missingChoice = () => {
-    if (!genderId) return "Pick the student's gender.";
-    if (!batchId) return "Pick the student batch.";
-    if (!student.guardian) return "Pick the guardian.";
-    if (!student.relationship_id) return "Pick how the guardian is related to the student.";
+    if (!genderId) return tr("Pick the student's gender.");
+    if (!batchId) return tr("Pick the student batch.");
+    if (!student.guardian) return tr("Pick the guardian.");
+    if (!student.relationship_id) return tr("Pick how the guardian is related to the student.");
     return null;
   };
 
@@ -385,17 +385,17 @@ function CreateStudent({ handleClose }) {
     ]);
     const missing = missingChoice();
     if (!specialty || checks.some((ok) => ok === false) || missing) {
-      setClientError("Almost there", missing ?? "Check the highlighted fields.");
+      setClientError(tr("Almost there"), missing ?? tr("Check the highlighted fields."));
       return;
     }
     if (emailTaken || matriculeTaken || nameTaken) {
       setClientError(
-        "Already used",
+        tr("Already used"),
         emailTaken
-          ? "Another student already uses this email."
+          ? tr("Another student already uses this email.")
           : matriculeTaken
-            ? "Another student already has this matricule."
-            : "A student with this exact name already exists. Add a middle name to tell them apart.",
+            ? tr("Another student already has this matricule.")
+            : tr("A student with this exact name already exists. Add a middle name to tell them apart."),
       );
       return;
     }
@@ -449,7 +449,7 @@ function CreateStudent({ handleClose }) {
   if (error) {
     return (
       <div className="p-2">
-        <QueryErrorState error={error} fallbackTitle="Couldn't load the student options" onRetry={refetch} />
+        <QueryErrorState error={error} fallbackTitle={tr("Couldn't load the student options")} onRetry={refetch} />
       </div>
     );
   }
@@ -464,7 +464,7 @@ function CreateStudent({ handleClose }) {
             number={1}
             total={STEPS.length}
             title={tr("Which specialty are they joining?")}
-            tip="Add several students to one specialty in a row."
+            tip={tr("Add several students to one specialty in a row.")}
           >
             {specialties.length ? (
               <div className="d-flex flex-column gap-2">
@@ -485,7 +485,7 @@ function CreateStudent({ handleClose }) {
                   <EmptyState
                     mascot="notFound"
                     title={tr("No matching specialties")}
-                    description={`Nothing matches "${debouncedQuery}".`}
+                    description={tr("Nothing matches \"{{query}}\".", { query: debouncedQuery })}
                     height="30dvh"
                     mascotHeight="6rem"
                     actions={<Button variant="secondary" icon={SearchX} onClick={() => setQuery("")}><T>Clear search</T></Button>}
@@ -551,7 +551,7 @@ function CreateStudent({ handleClose }) {
                   <Field label={tr("Full name")} optional>
                     <TextInput
                       ref={nameRef}
-                      placeholder={autoName || "First and last name"}
+                      placeholder={autoName || tr("First and last name")}
                       value={student.name}
                       onChange={(value) => update("name", value)}
                       validationSchema={schemas.name}
@@ -673,7 +673,7 @@ function CreateStudent({ handleClose }) {
                     }}
                     onError={setGuardianError}
                     error={guardianError}
-                    errorMessage="Guardian required"
+                    errorMessage={tr("Guardian required")}
                     placeholder={tr("Search guardian by name")}
                     value={student.guardian}
                   />
@@ -701,11 +701,11 @@ function CreateStudent({ handleClose }) {
       </div>
 
       <FlowFooter
-        backLabel={step === 1 ? "Students" : STEPS[0]}
+        backLabel={step === 1 ? tr("Students") : tr(STEPS[0])}
         onBack={goBack}
-        secondaryLabel={step === 2 ? "Save & add another" : null}
+        secondaryLabel={step === 2 ? tr("Save & add another") : null}
         onSecondary={() => submit(true)}
-        primaryLabel={step === 1 ? "Next" : canFinish ? "Done" : addedHere.length ? tr("Save & finish") : tr("Add student")}
+        primaryLabel={step === 1 ? tr("Next") : canFinish ? tr("Done") : addedHere.length ? tr("Save & finish") : tr("Add student")}
         onPrimary={goNext}
         canContinue={canContinue}
         canSecondary={step === 2 && Boolean(specialty) && fieldsOk && !isPending}

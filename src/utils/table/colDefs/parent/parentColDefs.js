@@ -6,54 +6,55 @@ import {
 } from "@/utils/table/columns";
 import TextComponent from "../../../../components/DataTableComponents/TextComponent";
 import CurrencyComponent from "../../../../components/DataTableComponents/CurrencyComponent";
+import { tr } from "../../../../i18n/T";
 
 export function parentColDefs({ ActionComponent }) {
   return [
     textColumn({
       field: "guardian_name",
-      headerName: "Guardian Name",
+      headerName: tr("Guardian Name"),
       hide: false,
       cellRenderer: TextComponent,
     }),
     textColumn({
       field: "address",
-      headerName: "Address",
+      headerName: tr("Address"),
       hide: false,
       cellRenderer: TextComponent,
     }),
     textColumn({
       field: "phone",
-      headerName: "Phone",
+      headerName: tr("Phone"),
       hide: false,
       cellRenderer: TextComponent,
     }),
     textColumn({
       field: "total_students",
-      headerName: "Total Students",
+      headerName: tr("Total Students"),
       hide: false,
       cellRenderer: TextComponent,
     }),
     textColumn({
       field: "contact_method",
-      headerName: "Contact Method",
+      headerName: tr("Contact Method"),
       hide: false,
       cellRenderer: TextComponent,
     }),
     textColumn({
       field: "language",
-      headerName: "Language",
+      headerName: tr("Language"),
       hide: false,
       cellRenderer: TextComponent,
     }),
     dateColumn({
       field: "created_at",
-      headerName: "Created At",
+      headerName: tr("Created At"),
       format: "dd/MM/yyyy",
       hide: true,
     }),
     dateColumn({
       field: "updated_at",
-      headerName: "Updated At",
+      headerName: tr("Updated At"),
       format: "dd/MM/yyyy",
       hide: true,
     }),

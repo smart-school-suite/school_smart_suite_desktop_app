@@ -2,6 +2,7 @@ import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { updateParent } from "../../services/parent";
 import toast from "react-hot-toast";
 import ToastSuccess from "../../components/Toast/ToastSuccess";
+import { tr } from "../../i18n/T";
 
 export const useUpdateParent = (handleClose) => {
   const queryClient = useQueryClient();
@@ -16,8 +17,8 @@ export const useUpdateParent = (handleClose) => {
       }
       toast.custom(
         <ToastSuccess
-          title={"Update Successfull"}
-          description={"Parent Updated Successfully"}
+          title={tr("Update Successfull")}
+          description={tr("Parent Updated Successfully")}
         />
       );
     },

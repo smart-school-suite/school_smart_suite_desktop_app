@@ -68,14 +68,14 @@ function UpdateGuardian({ handleClose, drawerData }) {
 
   const { mutate: updateParent, isPending } = useUpdateParent(handleClose);
   const { formError, errorBannerRef, setClientError, handleServerError, clearFormError } =
-    useFormError("Failed To Update Guardian");
+    useFormError(tr("Failed To Update Guardian"));
   const handleUpdateParent = () => {
     if (optionalValidateObject(isValid) == false) {
-      setClientError("Invalid Fields", "Please Ensure All Fields Are Valid Before Submitting");
+      setClientError(tr("Invalid Fields"), tr("Please Ensure All Fields Are Valid Before Submitting"));
       return;
     }
     if (hasNonEmptyValue(formData) == false) {
-      setClientError("Nothing To Update", "Please Ensure Atleast One Field Is Updated Before Submitting");
+      setClientError(tr("Nothing To Update"), tr("Please Ensure Atleast One Field Is Updated Before Submitting"));
       return;
     }
     clearFormError();
@@ -130,8 +130,8 @@ function UpdateGuardian({ handleClose, drawerData }) {
                   max: 150,
                   required: false,
                   messages: {
-                    min: "Guardian Name Should Be Atleast 3 Characters",
-                    max: "Guardian Name Should Not Exceed 150 Characters",
+                    min: tr("Guardian Name Should Be Atleast 3 Characters"),
+                    max: tr("Guardian Name Should Not Exceed 150 Characters"),
                   },
                 })}
               />

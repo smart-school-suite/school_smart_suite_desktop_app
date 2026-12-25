@@ -6,10 +6,10 @@ import StudentActionDialog from "./StudentActionDialog";
 import T, { tr } from "../../i18n/T";
 
 export const DROPOUT_OUTCOMES = [
-  { tone: "lose", text: "They leave the Students list and appear on the Drop-outs page." },
-  { tone: "lose", text: "They can’t sign in, aren’t billed tuition for new school years and stop receiving notifications sent to their specialty." },
-  { tone: "keep", text: "Fees, payments, results and other records are kept." },
-  { tone: "info", text: "You can reinstate them from the Drop-outs page later." },
+  { tone: "lose", get text() { return tr("They leave the Students list and appear on the Drop-outs page."); } },
+  { tone: "lose", get text() { return tr("They can’t sign in, aren’t billed tuition for new school years and stop receiving notifications sent to their specialty."); } },
+  { tone: "keep", get text() { return tr("Fees, payments, results and other records are kept."); } },
+  { tone: "info", get text() { return tr("You can reinstate them from the Drop-outs page later."); } },
 ];
 
 function MarkAsDropout({ handleClose, rowData }) {
@@ -24,8 +24,8 @@ function MarkAsDropout({ handleClose, rowData }) {
       tone="danger"
       description={tr("Use this when the student has left the school. Nothing is deleted.")}
       outcomes={DROPOUT_OUTCOMES}
-      confirmLabel="Mark as drop-out"
-      errorTitle="Failed To Mark As Drop-out"
+      confirmLabel={tr("Mark as drop-out")}
+      errorTitle={tr("Failed To Mark As Drop-out")}
       onConfirm={(options) => mutate({ studentId, reason: reason.trim() }, options)}
       isPending={isPending}
       handleClose={handleClose}

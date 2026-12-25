@@ -2,11 +2,11 @@ import { useActivateBatch } from "../../hooks/studentBatch/useActivateBatch";
 import FormErrorBanner from "../../components/errors/FormErrorBanner";
 import { useFormError } from "../../hooks/form/useFormError";
 import Button, { CloseButton } from "../../components/Buttons/Button";
-import T from "../../i18n/T";
+import T, { tr } from "../../i18n/T";
 function ActivateBatch({ handleClose, rowData }) {
   const { mutate: activateBatch, isPending } = useActivateBatch(handleClose);
   const { formError, errorBannerRef, handleServerError, clearFormError } =
-    useFormError("Failed To Activate Batch");
+    useFormError(tr("Failed To Activate Batch"));
   const handleActivateStudentBatch = () => {
     clearFormError();
     activateBatch(rowData.id, { onError: handleServerError });

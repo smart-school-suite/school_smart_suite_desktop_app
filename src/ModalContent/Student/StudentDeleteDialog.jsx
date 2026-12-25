@@ -9,8 +9,8 @@ import T, { tr } from "../../i18n/T";
 const blockerText = (blockers) =>
   blockers.map(({ label, count }) => plural(count, label)).join(", ");
 
-const ALTERNATIVE =
-  "To keep their records, deactivate the account (they stay on the list but can't sign in) or mark them as a drop-out (they leave the list).";
+const alternative = () =>
+  tr("To keep their records, deactivate the account (they stay on the list but can't sign in) or mark them as a drop-out (they leave the list).");
 
 function Checking() {
   return (
@@ -48,7 +48,7 @@ export default function StudentDeleteDialog({ students, onDelete, isPending, han
   const results = check?.students ?? [];
   const deletable = results.filter((student) => student.deletable);
   const blocked = results.filter((student) => !student.deletable);
-  const removes = ["Their account and profile", ...(check?.removes ?? [])];
+  const removes = [tr("Their account and profile"), ...(check?.removes ?? [])];
 
   // If the check fails, let the server decide: it refuses students with history.
   const idsToDelete = check ? deletable.map((student) => student.id) : isError ? ids : [];
@@ -62,18 +62,20 @@ export default function StudentDeleteDialog({ students, onDelete, isPending, han
   if (isLoading) {
     description = single ? tr("Checking whether this student can be deleted.") : tr("Checking which students can be deleted.");
   } else if (isError) {
-    description = "We couldn't check their records. Students with payments, results or other history can't be deleted; you'll be told if that's the case.";
+    description = tr("We couldn't check their records. Students with payments, results or other history can't be deleted; you'll be told if that's the case.");
   } else if (single) {
     description = deletable.length
-      ? `This permanently deletes ${studentName(results[0])} and can't be undone. They have no payments, results or other history yet.`
-      : `${studentName(results[0])} can't be deleted because the school already holds records for them.`;
+      ? tr("This permanently deletes {{name}} and can't be undone. They have no payments, results or other history yet.", { name: studentName(results[0]) })
+      : tr("{{name}} can't be deleted because the school already holds records for them.", { name: studentName(results[0]) });
   } else {
     if (!deletable.length) {
-      description = "None of these students can be deleted because the school already holds records for them.";
+      description = tr("None of these students can be deleted because the school already holds records for them.");
     } else {
-      description = `${deletable.length} of ${plural(results.length, "student")} can be deleted. ${
-        blocked.length ? tr("The others already have records and are kept.") : tr("None of them have history yet.")
-      } This can't be undone.`;
+      description = [
+        tr("{{deletable}} of {{total}} can be deleted.", { deletable: deletable.length, total: plural(results.length, "student") }),
+        blocked.length ? tr("The others already have records and are kept.") : tr("None of them have history yet."),
+        tr("This can't be undone."),
+      ].join(" ");
     }
   }
 
@@ -83,7 +85,7 @@ export default function StudentDeleteDialog({ students, onDelete, isPending, han
       icon={Trash2}
       tone="danger"
       description={description}
-      confirmLabel={!single && idsToDelete.length ? `Delete ${plural(idsToDelete.length, "student")}` : "Delete"}
+      confirmLabel={!single && idsToDelete.length ? tr("Delete {{items}}", { items: plural(idsToDelete.length, "student") }) : tr("Delete")}
       cancelLabel={check && !deletable.length ? tr("Close") : tr("Cancel")}
       onConfirm={handleConfirm}
       onCancel={handleClose}
@@ -133,7 +135,7 @@ export default function StudentDeleteDialog({ students, onDelete, isPending, han
         />
       )}
 
-      {blocked.length > 0 && <span className="font-size-xs text-iron-500">{ALTERNATIVE}</span>}
+      {blocked.length > 0 && <span className="font-size-xs text-iron-500">{alternative()}</span>}
     </ConfirmDialog>
   );
 }

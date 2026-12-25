@@ -4,9 +4,9 @@ import StudentActionDialog, { plural, studentsFrom } from "./StudentActionDialog
 import { tr } from "../../i18n/T";
 
 export const REINSTATE_OUTCOMES = [
-  { tone: "keep", text: "They return to the Students list and can sign in again if their account is active." },
-  { tone: "keep", text: "They are billed tuition again from the next school year, and receive specialty notifications." },
-  { tone: "info", text: "Fees, payments and results from before they dropped out are unchanged." },
+  { tone: "keep", get text() { return tr("They return to the Students list and can sign in again if their account is active."); } },
+  { tone: "keep", get text() { return tr("They are billed tuition again from the next school year, and receive specialty notifications."); } },
+  { tone: "info", get text() { return tr("Fees, payments and results from before they dropped out are unchanged."); } },
 ];
 
 function BulkReinstateDropoutStudent({ handleClose, resetAll, rowData, bulkData }) {
@@ -19,8 +19,8 @@ function BulkReinstateDropoutStudent({ handleClose, resetAll, rowData, bulkData 
       icon={UserRoundCheck}
       description={tr("Reinstating brings drop-outs back as current students.")}
       outcomes={REINSTATE_OUTCOMES}
-      confirmLabel={`Reinstate ${plural(students.length, "student")}`}
-      errorTitle="Failed To Reinstate Students"
+      confirmLabel={tr("Reinstate {{items}}", { items: plural(students.length, "student") })}
+      errorTitle={tr("Failed To Reinstate Students")}
       onConfirm={(options) =>
         mutate({ studentIds: students.map((s) => ({ student_id: s.id })) }, options)
       }

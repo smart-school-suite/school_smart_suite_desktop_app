@@ -2,6 +2,7 @@ import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { createStudentBatch } from "../../services/studentBatch";
 import toast from "react-hot-toast";
 import ToastSuccess from "../../components/Toast/ToastSuccess";
+import { tr } from "../../i18n/T";
 
 export const useCreateStudentBatch = (handleClose) => {
   const queryClient = useQueryClient();
@@ -15,8 +16,8 @@ export const useCreateStudentBatch = (handleClose) => {
 
       toast.custom(
         <ToastSuccess
-          title={"Batch Created"}
-          description={"Student Batch Created Successfully"}
+          title={tr("Batch Created")}
+          description={tr("Student Batch Created Successfully")}
         />
       );
     },

@@ -2,6 +2,7 @@ import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { activateStudent } from "../../services/student";
 import toast from "react-hot-toast";
 import ToastSuccess from "../../components/Toast/ToastSuccess";
+import { tr } from "../../i18n/T";
 export const useActivateStudent = (studentId, handleClose) => {
   const queryClient = useQueryClient();
   return useMutation({
@@ -15,8 +16,8 @@ export const useActivateStudent = (studentId, handleClose) => {
       }
       toast.custom(
         <ToastSuccess
-          title={"Activated"}
-          description={"Student Account Activated Successfully"}
+          title={tr("Activated")}
+          description={tr("Student Account Activated Successfully")}
         />
       );
     },

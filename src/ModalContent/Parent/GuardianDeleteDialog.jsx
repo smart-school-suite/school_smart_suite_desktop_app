@@ -6,18 +6,20 @@ import { Outcomes, plural } from "../Student/StudentActionDialog";
 import { tr } from "../../i18n/T";
 
 const studentName = (student) =>
-  student?.name || [student?.first_name, student?.last_name].filter(Boolean).join(" ") || "Student";
+  student?.name || [student?.first_name, student?.last_name].filter(Boolean).join(" ") || tr("Student");
 
-const guardianName = (guardian) => guardian?.name || "This guardian";
+const guardianName = (guardian) => guardian?.name || tr("This guardian");
 
 const REMOVED = [
-  { tone: "lose", text: "Their name, phone, email and address" },
-  { tone: "lose", text: "Their language and contact preferences" },
-  { tone: "info", text: "No student is affected: none are linked to them." },
+  { tone: "lose", get text() { return tr("Their name, phone, email and address"); } },
+  { tone: "lose", get text() { return tr("Their language and contact preferences"); } },
+  { tone: "info", get text() { return tr("No student is affected: none are linked to them."); } },
 ];
 
 const howToUnblock = (single) =>
-  `Every student needs a guardian. Edit each student, choose another guardian, then delete ${single ? "this one" : "them"}.`;
+  single
+    ? tr("Every student needs a guardian. Edit each student, choose another guardian, then delete this one.")
+    : tr("Every student needs a guardian. Edit each student, choose another guardian, then delete them.");
 
 /** A guardian who can't be deleted, and the students still linked to them. */
 function BlockedGuardian({ guardian }) {
@@ -55,15 +57,15 @@ export default function GuardianDeleteDialog({ guardians, onDelete, isPending, h
   let description;
   if (single) {
     description = deletable.length
-      ? `This permanently deletes ${guardianName(guardians[0])}. It can't be undone.`
-      : `${guardianName(guardians[0])} can't be deleted while students are linked to them.`;
+      ? tr("This permanently deletes {{name}}. It can't be undone.", { name: guardianName(guardians[0]) })
+      : tr("{{name}} can't be deleted while students are linked to them.", { name: guardianName(guardians[0]) });
   } else if (!deletable.length) {
-    description = "None of these guardians can be deleted: each still has students linked to them.";
+    description = tr("None of these guardians can be deleted: each still has students linked to them.");
   } else {
     description = [
-      `${deletable.length} of ${plural(guardians.length, "guardian")} can be deleted.`,
-      blocked.length ? "The others still have students and are kept." : null,
-      "This can't be undone.",
+      tr("{{deletable}} of {{total}} can be deleted.", { deletable: deletable.length, total: plural(guardians.length, "guardian") }),
+      blocked.length ? tr("The others still have students and are kept.") : null,
+      tr("This can't be undone."),
     ].filter(Boolean).join(" ");
   }
 
@@ -73,7 +75,7 @@ export default function GuardianDeleteDialog({ guardians, onDelete, isPending, h
       icon={Trash2}
       tone="danger"
       description={description}
-      confirmLabel={!single && deletable.length ? `Delete ${plural(deletable.length, "guardian")}` : "Delete"}
+      confirmLabel={!single && deletable.length ? tr("Delete {{items}}", { items: plural(deletable.length, "guardian") }) : tr("Delete")}
       cancelLabel={deletable.length ? tr("Cancel") : tr("Close")}
       onConfirm={handleConfirm}
       onCancel={handleClose}

@@ -15,15 +15,15 @@ import { translateServer } from "../../i18n/serverText";
 
 // Activation (sub_status) in the words the activation code pages use.
 const ACTIVATION_LABEL = {
-  subscribed: "Activated",
-  renewed: "Activated",
-  expired: "Activation expired",
-  pending: "Not activated",
+  get subscribed() { return tr("Activated"); },
+  get renewed() { return tr("Activated"); },
+  get expired() { return tr("Activation expired"); },
+  get pending() { return tr("Not activated"); },
 };
 
 const PAYMENT_FORMAT_LABEL = {
-  "one time": "One time",
-  installmental: "Installments",
+  get "one time"() { return tr("One time"); },
+  get installmental() { return tr("Installments"); },
 };
 
 const capitalize = (value) =>
@@ -33,7 +33,7 @@ function birthday(dob) {
   if (!dob) return "—";
   const date = parseISO(String(dob));
   if (!isValid(date)) return dob;
-  return `${formatDate(dob, DAY)} · ${differenceInYears(new Date(), date)} yrs`;
+  return tr("{{date}} · {{years}} yrs", { date: formatDate(dob, DAY), years: differenceInYears(new Date(), date) });
 }
 
 
@@ -137,7 +137,7 @@ function StudentDetails({ handleClose, drawerData }) {
               <div className="border rounded-3 d-flex flex-column gap-2 p-2">
                 <Row label={tr("Email")}>{show(s.email)}</Row>
                 <Row label={tr("Phone")}>{show(s.phone)}</Row>
-                <Row label={tr("Gender")}>{show(s.gender?.name)}</Row>
+                <Row label={tr("Gender")}>{show(translateServer(s.gender?.name))}</Row>
                 <Row label={tr("Date of birth")}>{birthday(s.DOB)}</Row>
               </div>
             </Section>
@@ -152,16 +152,16 @@ function StudentDetails({ handleClose, drawerData }) {
                         {show(guardian.name)}
                       </span>
                       <span className="font-size-xs text-iron-500 text-truncate">
-                        {s.relationship?.name ? `${s.relationship.name} of ${s.first_name || name}` : "Guardian"}
+                        {s.relationship?.name ? tr("{{relationship}} of {{name}}", { relationship: translateServer(s.relationship.name), name: s.first_name || name }) : tr("Guardian")}
                       </span>
                     </div>
                   </div>
                   <div className="d-flex flex-column gap-2 p-2">
                     {[
-                      ["Phone", guardian.phone],
-                      ["Email", guardian.email],
-                      ["Address", guardian.address],
-                      ["Language", capitalize(guardian.preferred_language)],
+                      [tr("Phone"), guardian.phone],
+                      [tr("Email"), guardian.email],
+                      [tr("Address"), guardian.address],
+                      [tr("Language"), capitalize(guardian.preferred_language)],
                     ].map(([label, value]) => (
                       <Fragment key={label}>
                         <Row label={label}>{show(value)}</Row>

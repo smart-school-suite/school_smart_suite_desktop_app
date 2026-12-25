@@ -4,8 +4,8 @@ import StudentActionDialog from "./StudentActionDialog";
 import { tr } from "../../i18n/T";
 
 export const ACTIVATE_OUTCOMES = [
-  { tone: "keep", text: "They can sign in to the student app again with their existing password." },
-  { tone: "info", text: "Fees, results and other records are unchanged, and their app activation status stays as it is." },
+  { tone: "keep", get text() { return tr("They can sign in to the student app again with their existing password."); } },
+  { tone: "info", get text() { return tr("Fees, results and other records are unchanged, and their app activation status stays as it is."); } },
 ];
 
 function ActivateStudent({ handleClose, rowData }) {
@@ -18,8 +18,8 @@ function ActivateStudent({ handleClose, rowData }) {
       icon={CircleCheck}
       description={tr("Activating restores access to the student's account.")}
       outcomes={ACTIVATE_OUTCOMES}
-      confirmLabel="Activate"
-      errorTitle="Failed To Activate Student"
+      confirmLabel={tr("Activate")}
+      errorTitle={tr("Failed To Activate Student")}
       onConfirm={(options) => mutate(undefined, options)}
       isPending={isPending}
       handleClose={handleClose}

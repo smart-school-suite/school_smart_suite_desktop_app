@@ -15,8 +15,8 @@ function BulkMarkStudentAsDropout({ resetAll, handleClose, rowData, bulkData }) 
       tone="danger"
       description={tr("Use this when the students have left the school. Nothing is deleted.")}
       outcomes={DROPOUT_OUTCOMES}
-      confirmLabel={`Mark ${plural(students.length, "student")}`}
-      errorTitle="Failed To Mark Students As Drop-outs"
+      confirmLabel={tr("Mark {{items}}", { items: plural(students.length, "student") })}
+      errorTitle={tr("Failed To Mark Students As Drop-outs")}
       onConfirm={(options) =>
         mutate({ dropout_list: students.map((s) => ({ student_id: s.id })) }, options)
       }

@@ -15,8 +15,8 @@ function BulkDeactivateStudent({ handleClose, resetAll, rowData, bulkData }) {
       tone="danger"
       description={tr("Deactivating blocks each student's account without removing anything.")}
       outcomes={DEACTIVATE_OUTCOMES}
-      confirmLabel={`Deactivate ${plural(students.length, "student")}`}
-      errorTitle="Failed To Deactivate Students"
+      confirmLabel={tr("Deactivate {{items}}", { items: plural(students.length, "student") })}
+      errorTitle={tr("Failed To Deactivate Students")}
       onConfirm={(options) =>
         mutate({ studentIds: students.map((s) => ({ student_id: s.id })) }, options)
       }

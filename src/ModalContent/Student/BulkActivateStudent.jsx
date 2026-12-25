@@ -14,8 +14,8 @@ function BulkActivateStudent({ handleClose, resetAll, rowData, bulkData }) {
       icon={CircleCheck}
       description={tr("Activating restores access to each student's account.")}
       outcomes={ACTIVATE_OUTCOMES}
-      confirmLabel={`Activate ${plural(students.length, "student")}`}
-      errorTitle="Failed To Activate Students"
+      confirmLabel={tr("Activate {{items}}", { items: plural(students.length, "student") })}
+      errorTitle={tr("Failed To Activate Students")}
       onConfirm={(options) =>
         mutate({ studentIds: students.map((s) => ({ student_id: s.id })) }, options)
       }

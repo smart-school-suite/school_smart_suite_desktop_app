@@ -2,6 +2,7 @@ import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { bulkDeleteParents } from "../../services/parent";
 import toast from "react-hot-toast";
 import ToastSuccess from "../../components/Toast/ToastSuccess";
+import { tr } from "../../i18n/T";
 export const useBulkDeleteParents = (resetAll, handleClose) => {
   const queryClient = useQueryClient();
   return useMutation({
@@ -19,8 +20,8 @@ export const useBulkDeleteParents = (resetAll, handleClose) => {
 
       toast.custom(
         <ToastSuccess
-          title={"Delete Successfull"}
-          description={"Parent Deleted Successfully"}
+          title={tr("Delete Successfull")}
+          description={tr("Parent Deleted Successfully")}
         />
       );
     },
