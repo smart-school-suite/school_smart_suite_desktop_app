@@ -1,4 +1,4 @@
-import { CalendarClock, MapPin, Users } from "lucide-react";
+import { CalendarClock, GraduationCap, MapPin, Users } from "lucide-react";
 import Button from "../components/Buttons/Button";
 import TeacherAvatar from "../components/Card/TeacherAvatar";
 import { FlowNote } from "../components/CreationFlow/CreationFlow";
@@ -63,6 +63,14 @@ function ExamSessionDetails({ drawerData, handleClose }) {
                 {slot?.start_time} – {slot?.end_time}
               </span>
             </span>
+            {slot?.teachers?.length > 0 && (
+              <span className="d-flex align-items-center gap-1 font-size-xs text-iron-500" style={{ minWidth: 0 }}>
+                <GraduationCap size={13} className="flex-shrink-0" />
+                <span className="text-truncate">
+                  {tr("Taught by {{names}}", { names: slot.teachers.map((person) => person.name ?? tr("Teacher")).join(", ") })}
+                </span>
+              </span>
+            )}
           </div>
           <div className="d-flex flex-row border-top">
             <Fact label={tr("Duration")} value={durationLabel(slot?.duration_minutes)} />

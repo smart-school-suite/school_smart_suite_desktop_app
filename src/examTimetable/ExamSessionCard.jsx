@@ -38,8 +38,8 @@ export const sessionInvigilators = (halls = []) => {
  * timetable's lecture card style. A joint exam (shared with other
  * specialties, fixed before generation) carries a badge. The halls and
  * their seats are in the details only, and so is the full invigilator list:
- * the card shows the first invigilator's avatar and how many halls and
- * invigilators the exam has.
+ * the card shows who teaches the course (an initials avatar, as on the
+ * course cards) and how many halls and invigilators the exam has.
  * `onOpen` makes the whole card a button that opens them.
  */
 function ExamSessionCard({ slot, onOpen }) {
@@ -48,8 +48,9 @@ function ExamSessionCard({ slot, onOpen }) {
   const halls = slot?.halls ?? [];
   const invigilators = sessionInvigilators(halls);
   const source = sourceLabel(slot);
-  const [first] = invigilators;
-  const invigilatorNames = invigilators.map((person) => person.name ?? tr("Invigilator")).join(", ");
+  const teachers = slot?.teachers ?? [];
+  const [first] = teachers;
+  const teacherNames = teachers.map((person) => person.name ?? tr("Teacher")).join(", ");
 
   return (
     <div
@@ -107,23 +108,26 @@ function ExamSessionCard({ slot, onOpen }) {
         </div>
       </div>
 
-      {/* The first invigilator with an initials avatar, as on the course cards, then the hall and
+      {/* The course teacher with an initials avatar, as on the course cards, then the hall and
           invigilator counts; the halls and everyone invigilating are in the details. */}
       <div className="d-flex flex-row align-items-center gap-2" style={{ minWidth: 0 }}>
       <div
         className="d-flex flex-row align-items-center gap-2 flex-grow-1"
         style={{ minWidth: 0 }}
-        title={invigilators.length ? `${invigilatorNames}. ${tr("Invigilators never invigilate a course they teach.")}` : undefined}
+        title={teachers.length ? tr("Taught by {{names}}", { names: teacherNames }) : undefined}
       >
         {first ? (
           <>
             <TeacherAvatar teacher={first} size="1.75rem" />
-            <span className="fw-medium text-truncate">{first.name ?? tr("Invigilator")}</span>
+            <span className="fw-medium text-truncate">{first.name ?? tr("Teacher")}</span>
+            {teachers.length > 1 && (
+              <span className="text-iron-500 flex-shrink-0 tabular-nums" style={{ marginLeft: "-0.25rem" }}>+{teachers.length - 1}</span>
+            )}
           </>
         ) : (
           <>
             <div className="course-card__avatar-empty flex-shrink-0" style={{ width: "1.75rem", height: "1.75rem" }} aria-hidden="true" />
-            <span className="font-size-xs text-iron-400">{tr("No invigilator")}</span>
+            <span className="font-size-xs text-iron-400">{tr("No teacher assigned")}</span>
           </>
         )}
       </div>
@@ -137,7 +141,7 @@ function ExamSessionCard({ slot, onOpen }) {
         </span>
         <span
           className="d-inline-flex align-items-center gap-1"
-          title={tr("{{count}} invigilators", { count: invigilators.length })}
+          title={`${tr("{{count}} invigilators", { count: invigilators.length })}. ${tr("Invigilators never invigilate a course they teach.")}`}
           aria-label={tr("{{count}} invigilators", { count: invigilators.length })}
         >
           <UserCheck size={13} aria-hidden="true" /> {invigilators.length}
