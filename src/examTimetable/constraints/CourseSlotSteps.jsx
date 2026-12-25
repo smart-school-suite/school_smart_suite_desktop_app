@@ -53,6 +53,17 @@ const dailyMax = (constraints, date) => {
 
 const overlaps = (a, b) => a.start < b.end && b.start < a.end;
 
+// Time tiles: as many as fit a row, each wide enough for "08:00 – 10:00".
+const TILE_GRID = { display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(7.5rem, 1fr))", gap: "0.375rem" };
+
+/** "9", "09", "9:3" or "13:30" as the start of a time ("09", "09:3", "13:30"); null for anything else. */
+const asTimeQuery = (text) => {
+  const match = /^(\d{1,2})(?::(\d{0,2}))?$/.exec(text.trim());
+  if (!match || Number(match[1]) > 23) return null;
+  const hour = match[1].padStart(2, "0");
+  return match[2] === undefined ? hour : `${hour}:${match[2]}`;
+};
+
 /**
  * Every start time for a course on a date, each with why it can't be used, if it can't.
  * `busy` is the date's other exams: [{ start, end, name, fixed }].
@@ -218,6 +229,7 @@ export function makeCourseSlotSteps(rowsOf, key = "course_requested_slot") {
   /** Step 3: for each chosen course, the times that can work on the chosen dates; one is picked. */
   function TimesStep({ setup, constraints, state }) {
     const kind = useTimetableKind();
+    const [query, setQuery] = useState("");
     const dispatch = useDispatch();
     const rows = rowsOf(constraints);
     const dates = state.dates ?? [];
@@ -265,25 +277,34 @@ export function makeCourseSlotSteps(rowsOf, key = "course_requested_slot") {
     }
 
     const picked = courses.filter((id) => rowOf(id)?.date).length;
+    const loading = server.enabled && !server.data && server.isFetching;
+    const timeQuery = asTimeQuery(query);
+    const needle = timeQuery ? "" : query.trim().toLowerCase();
+    const shownCourses = courses.filter((courseId) => {
+      if (!needle) return true;
+      const course = setup.courses.find((item) => item.course_id === courseId);
+      return `${course?.course_title ?? ""} ${course?.course_code ?? ""}`.toLowerCase().includes(needle);
+    });
 
     return (
       <div className="d-flex flex-column gap-3">
-        <div className="d-flex flex-column gap-1">
-          <span className="font-size-xs text-iron-500">
-            {checked
-              ? tr("{{picked}} of {{total}} courses have a time. Every time offered has free halls with enough seats and free invigilators, checked the way generation places it.", { picked, total: courses.length })
-              : tr("{{picked}} of {{total}} courses have a time. Times that clash with another exam, or fall on a date that is already full, can't be picked.", { picked, total: courses.length })}
+        <div className="d-flex align-items-center gap-2">
+          <div className="flex-grow-1" style={{ minWidth: 0 }}>
+            <SearchInput placeholder={tr("Find a course, or a time like 09:00")} value={query} onChange={setQuery} />
+          </div>
+          <span className="font-size-xs text-iron-500 text-nowrap tabular-nums" title={tr("Courses with a time")}>
+            {tr("{{picked}}/{{total}} set", { picked, total: courses.length })}
           </span>
-          {server.enabled && !server.data && server.isFetching && (
-            <span className="font-size-xs text-iron-500"><T>Checking halls and invigilators…</T></span>
-          )}
-          {server.enabled && server.isError && (
-            <Note icon="lucide:triangle-alert">
-              <T>Halls and invigilators could not be checked, so these times only follow the exam hours and the other exams. Generation still checks them.</T>
-            </Note>
-          )}
         </div>
-        {courses.map((courseId) => {
+        {server.enabled && server.isError && (
+          <Note icon="lucide:triangle-alert">
+            <T>Halls and invigilators could not be checked, so these times only follow the exam hours and the other exams. Generation still checks them.</T>
+          </Note>
+        )}
+        {shownCourses.length === 0 && (
+          <span className="cw-muted font-size-xs">{tr("No course matches “{{query}}”.", { query: query.trim() })}</span>
+        )}
+        {shownCourses.map((courseId) => {
           const course = setup.courses.find((item) => item.course_id === courseId);
           const current = rowOf(courseId);
           const fromServer = checked ? server.data.courses?.find((item) => item.course_id === courseId && !item.error) : null;
@@ -295,8 +316,6 @@ export function makeCourseSlotSteps(rowsOf, key = "course_requested_slot") {
                   end: option.end_time,
                   blocked: option.available ? null : option.reasons?.map((reason) => reason.message).join(" · ") || tr("Generation could not place the exam then"),
                   halls: option.halls ?? [],
-                  // Seats or invigilators short at this time: shown under the date, not only on hover.
-                  short: (option.reasons ?? []).filter((reason) => reason.key === "halls" || reason.key === "invigilators").map((reason) => reason.message),
                 }));
                 return {
                   date: entry.date,
@@ -352,7 +371,7 @@ export function makeCourseSlotSteps(rowsOf, key = "course_requested_slot") {
                 )}
               </div>
 
-              {!anyFree && (
+              {!loading && !anyFree && (
                 <div className="px-2 pt-2">
                   <Note icon="lucide:triangle-alert">
                     {tr("No time on the chosen dates fits this exam. Choose more dates, or change the exam hours or its length.")}
@@ -361,59 +380,72 @@ export function makeCourseSlotSteps(rowsOf, key = "course_requested_slot") {
               )}
 
               <div className="d-flex flex-column">
-                {perDate.map(({ date, options, busy, full, max }, index) => {
-                  const short = options.filter((option) => option.short?.length);
+                {perDate.map(({ date, options, full, max }, index) => {
+                  // Only the times that work, plus the picked one if it no longer does.
+                  const usable = options.filter((option) => {
+                    const selected = current?.date === date && current?.start_time === option.start;
+                    return (selected || !option.blocked) && (!timeQuery || option.start.startsWith(timeQuery));
+                  });
+                  if (timeQuery && usable.length === 0) return null;
                   return (
-                  <div key={date} className={`d-flex align-items-start gap-2 px-2 py-2 ${index ? "border-top" : ""}`}>
-                    <span className="d-flex flex-column flex-shrink-0 pt-1" style={{ width: "4.5rem" }}>
-                      <span className="fw-semibold font-size-xs">{formatExamDate(date, "EEE d")}</span>
-                      <span className="font-size-xs text-iron-500">{formatExamDate(date, "MMM")}</span>
-                    </span>
-                    <div className="d-flex flex-column gap-1 flex-grow-1" style={{ minWidth: 0 }}>
-                    {options.length === 0 ? (
-                      <span className="font-size-xs text-iron-500 pt-1"><T>The exam hours of this date are shorter than the exam.</T></span>
-                    ) : (
-                      <div className="d-flex flex-wrap gap-1" role="radiogroup" aria-label={tr("Times on {{date}}", { date: formatExamDate(date, "EEEE d MMMM") })}>
-                        {options.map((option) => {
-                          const selected = current?.date === date && current?.start_time === option.start;
-                          const blocked = !selected && option.blocked;
-                          return (
-                            <button
-                              key={option.start}
-                              type="button"
-                              role="radio"
-                              aria-checked={selected}
-                              aria-disabled={blocked ? true : undefined}
-                              title={blocked || (option.halls?.length ? `${option.start} – ${option.end} · ${hallSummary(option.halls)}` : `${option.start} – ${option.end}`)}
-                              onClick={blocked ? undefined : () => pick(courseId, date, option)}
-                              className={`rounded-pill px-2 py-1 font-size-xs tabular-nums ${
-                                blocked ? "transparent-bg text-iron-400 text-decoration-line-through" : `semester-choice border ${selected ? "semester-choice--selected fw-semibold" : ""}`
-                              }`}
-                              style={blocked ? { border: "1px dashed var(--line, var(--iron-200))", cursor: "not-allowed" } : undefined}
-                            >
-                              {option.start}–{option.end}
-                            </button>
-                          );
-                        })}
-                      </div>
-                    )}
-                    {busy.length > 0 && (
-                      <span className={`font-size-xs ${full ? "text-warning-emphasis" : "text-iron-500"}`}>
-                        {full ? `${tr("Full, {{count}} exams a day at most", { count: max })} · ` : `${tr("Already on this date")}: `}
-                        {[...busy]
-                          .sort((a, b) => a.start - b.start)
-                          .map((exam) => `${exam.name} ${fromMinutes(exam.start)}–${fromMinutes(exam.end)}${exam.fixed ? ` (${tr("joint")})` : ""}`)
-                          .join(", ")}
+                    <div key={date} className={`d-flex align-items-start gap-2 p-2 ${index ? "border-top" : ""}`}>
+                      <span className="d-flex flex-column flex-shrink-0 pt-1" style={{ width: "3.5rem" }}>
+                        <span className="fw-semibold font-size-xs">{formatExamDate(date, "EEE d")}</span>
+                        <span className="font-size-xs text-iron-500">{formatExamDate(date, "MMM")}</span>
                       </span>
-                    )}
-                    {short.length > 0 && (
-                      <span className="font-size-xs text-iron-500">
-                        {`${tr("No hall or invigilator")}: `}
-                        {short.map((option) => `${option.start} (${option.short.join(", ")})`).join(" · ")}
-                      </span>
-                    )}
+                      {loading ? (
+                        <ul className="cw-periods flex-grow-1" style={TILE_GRID} aria-busy="true">
+                          {[0, 1, 2].map((item) => <li key={item} className="cw-period cw-tw__skeleton" />)}
+                        </ul>
+                      ) : usable.length === 0 ? (
+                        <span className={`font-size-xs pt-1 ${full ? "text-warning-emphasis" : "text-iron-500"}`}>
+                          {full
+                            ? tr("Full, {{count}} exams a day at most", { count: max })
+                            : options.length === 0
+                              ? tr("The exam hours of this date are shorter than the exam.")
+                              : tr("No time works on this date.")}
+                        </span>
+                      ) : (
+                        <ul
+                          className="cw-periods flex-grow-1"
+                          style={TILE_GRID}
+                          role="radiogroup"
+                          aria-label={tr("Times on {{date}}", { date: formatExamDate(date, "EEEE d MMMM") })}
+                        >
+                          {usable.map((option) => {
+                            const selected = current?.date === date && current?.start_time === option.start;
+                            const where = option.halls?.length ? hallSummary(option.halls) : null;
+                            return (
+                              <li key={option.start} style={{ minWidth: 0 }}>
+                                <button
+                                  type="button"
+                                  role="radio"
+                                  aria-checked={selected}
+                                  title={option.blocked ? tr("This time no longer works: {{reason}}", { reason: option.blocked }) : where ?? undefined}
+                                  onClick={() => pick(courseId, date, option)}
+                                  className={`cw-period cw-period--pick px-2 py-1 position-relative ${selected ? "is-free" : ""} ${option.blocked ? "is-stale" : ""}`}
+                                  style={{ minWidth: 0 }}
+                                >
+                                  <span className="cw-period__text" style={{ minWidth: 0 }}>
+                                    <span className="cw-period__range">{option.start} – {option.end}</span>
+                                    <span className="cw-period__length text-truncate">
+                                      {option.blocked ? tr("No longer works") : option.halls?.[0]?.hall_name ?? formatDuration(length)}
+                                      {!option.blocked && option.halls?.length > 1 ? ` +${option.halls.length - 1}` : ""}
+                                    </span>
+                                  </span>
+                                  {/* On the corner, so the time keeps its one line. */}
+                                  {selected && (
+                                    <span className="cw-period__check position-absolute" style={{ top: "-0.375rem", right: "-0.375rem" }} aria-hidden="true">
+                                      <Check size={11} strokeWidth={3.5} />
+                                    </span>
+                                  )}
+                                </button>
+                              </li>
+                            );
+                          })}
+                        </ul>
+                      )}
                     </div>
-                  </div>
                   );
                 })}
               </div>

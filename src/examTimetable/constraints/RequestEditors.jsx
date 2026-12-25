@@ -158,7 +158,7 @@ function makeRequestEditor(config) {
               step: "REQUESTS",
               get label() { return tr("Times"); },
               get title() { return tr("Pick each exam's time"); },
-              get description() { return tr("Only times that fit the exam hours and don't clash with another exam are offered."); },
+              get description() { return tr("Choose one time for each course."); },
               outline: config.outline,
               Component: slotSteps.TimesStep,
               valid: ({ constraints, state }) =>
