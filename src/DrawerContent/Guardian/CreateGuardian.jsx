@@ -26,7 +26,7 @@ function CreateGuardian({ handleClose }) {
   const preferredLanguageRef = useRef();
   const { mutate: createParent, isPending } = useCreateParent(handleClose);
   const { formError, errorBannerRef, setClientError, handleServerError, clearFormError } =
-    useFormError("Failed To Create Guardian");
+    useFormError(tr("Failed To Create Guardian"));
   const [formData, setFormData] = useState({
     name: "",
     phone: "",
@@ -66,11 +66,11 @@ function CreateGuardian({ handleClose }) {
   const handleSubmit = async () => {
     const prevalidation = await handlePrevalidation();
     if (!allFieldsValid(prevalidation)) {
-      setClientError("Invalid Fields", "Please ensure all fields are valid before creating a Guardian.");
+      setClientError(tr("Invalid Fields"), tr("Please ensure all fields are valid before creating a Guardian."));
       return;
     }
     if (!allFieldsValid(isInvalid)) {
-      setClientError("Invalid Fields", "Please ensure all fields are valid before creating a Guardian.");
+      setClientError(tr("Invalid Fields"), tr("Please ensure all fields are valid before creating a Guardian."));
       return;
     }
     clearFormError();
@@ -104,14 +104,14 @@ function CreateGuardian({ handleClose }) {
               validationSchema={nameSchema({
                 min: 3,
                 max: 150,
-                required: "Guardian Name Is Required",
+                required: tr("Guardian Name Is Required"),
                 message: {
-                  required: "Guardian Name Required",
-                  min: "Guardian Name Should Be Atleast 3 Characters",
-                  max: "Guardian Name Should Not Exceed 150 Characters",
+                  required: tr("Guardian Name Required"),
+                  min: tr("Guardian Name Should Be Atleast 3 Characters"),
+                  max: tr("Guardian Name Should Not Exceed 150 Characters"),
                 },
               })}
-              placeholder={"Enter Guardian Full Names"}
+              placeholder={tr("Enter Guardian Full Names")}
               value={formData.name}
               ref={nameRef}
             />
@@ -150,7 +150,7 @@ function CreateGuardian({ handleClose }) {
               validationSchema={addressSchema({
                 required: true,
               })}
-              placeholder={"Enter Guardian Address"}
+              placeholder={tr("Enter Guardian Address")}
               value={formData.address}
               ref={addressRef}
             />
@@ -175,7 +175,7 @@ function CreateGuardian({ handleClose }) {
               onError={(msg) =>
                 handleStateChange("preferred_contact_method", msg, setError)
               }
-              errorMessage="Preferred Contact Method Required"
+              errorMessage={tr("Preferred Contact Method Required")}
               placeholder={tr("Select Preferred Contact Method")}
               ref={preferredContactRef}
               value={formData.preferred_contact_method}
@@ -197,7 +197,7 @@ function CreateGuardian({ handleClose }) {
               onError={(msg) =>
                 handleStateChange("preferred_language", msg, setError)
               }
-              errorMessage="Preferred Language Of Communication Required"
+              errorMessage={tr("Preferred Language Of Communication Required")}
               placeholder={tr("Select Preferred Language")}
               ref={preferredLanguageRef}
               value={formData.preferred_language}

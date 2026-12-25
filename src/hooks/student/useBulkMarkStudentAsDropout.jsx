@@ -2,6 +2,7 @@ import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { bulkMarkStudentAsDropout } from "../../services/student";
 import toast from "react-hot-toast";
 import ToastSuccess from "../../components/Toast/ToastSuccess";
+import { tr } from "../../i18n/T";
 export const useBulkMarkStudentAsDropout = (resetAll, handleClose) => {
   const queryClient = useQueryClient();
   return useMutation({
@@ -20,8 +21,8 @@ export const useBulkMarkStudentAsDropout = (resetAll, handleClose) => {
 
       toast.custom(
         <ToastSuccess
-          title={"Dropout Successfully Completed"}
-          description={"Students Successfully Droped out"}
+          title={tr("Dropout Successfully Completed")}
+          description={tr("Students Successfully Droped out")}
         />
       );
     },

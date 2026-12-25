@@ -14,8 +14,8 @@ function ReinistateStudent({ handleClose, rowData }) {
       icon={UserRoundCheck}
       description={tr("Reinstating brings the drop-out back as a current student.")}
       outcomes={REINSTATE_OUTCOMES}
-      confirmLabel="Reinstate"
-      errorTitle="Failed To Reinstate Student"
+      confirmLabel={tr("Reinstate")}
+      errorTitle={tr("Failed To Reinstate Student")}
       onConfirm={(options) => mutate(studentId, options)}
       isPending={isPending}
       handleClose={handleClose}

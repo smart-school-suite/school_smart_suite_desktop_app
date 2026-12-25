@@ -2,6 +2,7 @@ import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { updateStudent } from "../../services/student";
 import toast from "react-hot-toast";
 import ToastSuccess from "../../components/Toast/ToastSuccess";
+import { tr } from "../../i18n/T";
 export const useUpdateStudent = (handleClose, studentId) => {
   const queryClient = useQueryClient();
   return useMutation({
@@ -17,8 +18,8 @@ export const useUpdateStudent = (handleClose, studentId) => {
 
       toast.custom(
         <ToastSuccess
-          title={"Update Successfull"}
-          description={"Student Profile Updated Successfully"}
+          title={tr("Update Successfull")}
+          description={tr("Student Profile Updated Successfully")}
         />
       );
     },

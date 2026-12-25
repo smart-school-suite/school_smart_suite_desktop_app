@@ -3,6 +3,7 @@ import ChipRow from "../../components/Card/ChipRow";
 import ConfirmDialog from "../../components/Modals/ConfirmDialog";
 import { useFormError } from "../../hooks/form/useFormError";
 import { tr } from "../../i18n/T";
+import { translateServer } from "../../i18n/serverText";
 
 /**
  * The students a student action applies to, whichever way its modal was
@@ -20,10 +21,10 @@ export const studentsFrom = (rowData, bulkData) => {
 export const studentName = (student) =>
   student?.name ||
   [student?.first_name, student?.last_name].filter(Boolean).join(" ") ||
-  "This student";
+  tr("This student");
 
 export const plural = (count, word, words = `${word}s`) =>
-  `${count} ${count === 1 ? word : words}`;
+  `${count} ${translateServer(count === 1 ? word : words)}`;
 
 const OUTCOME_ICONS = {
   lose: { Icon: Minus, className: "text-red-600" },
@@ -57,14 +58,14 @@ export function Outcomes({ title, items }) {
 }
 
 /** The students an action applies to: a name for one, chips for several. */
-export function SelectedStudents({ students, label = "Selected students" }) {
+export function SelectedStudents({ students, label = tr("Selected students") }) {
   if (students.length === 1) {
     return <span className="fw-semibold text-iron-900">{studentName(students[0])}</span>;
   }
   return (
     <div className="d-flex flex-column gap-1">
       <span className="font-size-xs fw-medium text-iron-500">
-        {plural(students.length, "student")} selected
+        {tr("{{students}} selected", { students: plural(students.length, "student") })}
       </span>
       <ChipRow
         items={students.map((student) => ({ key: student.id, label: studentName(student) }))}

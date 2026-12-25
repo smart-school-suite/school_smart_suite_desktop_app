@@ -93,7 +93,7 @@ function StudentBatches() {
               <span className="fw-semibold font-size-sm"><T>Manage Batches</T></span>
             </div>
             <div className="d-flex flex-row align-items-center gap-2">
-              <JobPopOver category={"Student Batch"} />
+              <JobPopOver category={tr("Student Batch")} />
               <ModalButton
                 action={{ modalContent: ImportWizzard }}
                 closeOnOutsideClick={false}
@@ -107,7 +107,7 @@ function StudentBatches() {
                   setColumnMapping: setColumnMapping,
                   setStandardGroupValue: setStandardGroupValue,
                   moduleInstanceMap: [],
-                  module: { name: "Student Batch" },
+                  module: { name: tr("Student Batch") },
                   importModuleColDefs: studentBatchColDefs,
                 }}
               >
@@ -139,7 +139,7 @@ function StudentBatches() {
             <div className="d-flex flex-column align-items-center justify-content-center flex-grow-1 w-100 py-5 text-center my-auto">
               <img
                 src="/sss-maskot/404.png"
-                alt="No batches found"
+                alt={tr("No batches found")}
                 style={{
                   height: "140px",
                   width: "140px",
@@ -172,7 +172,7 @@ function StudentBatches() {
                 <TableToolbar
                   filters={filters}
                   tableRef={tableRef}
-                  searchPlaceholder="Search Batch"
+                  searchPlaceholder={tr("Search Batch")}
                   onReset={handleResetSelections}
                 />
                 <TableFilterLayout filters={filters}>
@@ -189,8 +189,8 @@ function StudentBatches() {
                       rowCount={rowCount}
                       label={`${
                         rowCount > 0
-                          ? "Student Selected"
-                          : "Student Batches  Selected"
+                          ? tr("Student Selected")
+                          : tr("Student Batches  Selected")
                       }`}
                       resetAll={handleResetSelections}
                       dropDownItems={
@@ -283,7 +283,7 @@ export function ActionComponent(props) {
   return (
     <>
       <ActionButtonDropdown
-        buttonContent={"Edit Actions"}
+        buttonContent={tr("Edit Actions")}
         style={
           "tableActionButton primary-background text-white font-size-sm px-2"
         }
@@ -294,7 +294,7 @@ export function ActionComponent(props) {
           }
           onClick={() =>
             handleShowDrawer(UpdateBatch, {
-              title: "Update Batch",
+              title: tr("Update Batch"),
               closeOnOutsideClick: true,
               showHeader: true,
             })
@@ -314,7 +314,7 @@ export function ActionComponent(props) {
           }
           onClick={() =>
             handleShowDrawer(BatchDetails, {
-              title: "Batch Details",
+              title: tr("Batch Details"),
               closeOnOutsideClick: true,
               showHeader: true,
             })
@@ -433,7 +433,7 @@ function ActionButtons({ selectedBatches, resetAll }) {
         bulkData={selectedBatches}
         resetAll={resetAll}
       >
-        <CustomTooltip tooltipText={"Delete All"}>
+        <CustomTooltip tooltipText={tr("Delete All")}>
           <span className="pointer-cursor">
             <Icon icon="iconamoon:trash-thin" width="24" height="24" />
           </span>

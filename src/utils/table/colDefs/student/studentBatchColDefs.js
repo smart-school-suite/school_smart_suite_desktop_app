@@ -7,35 +7,36 @@ import {
 } from "@/utils/table/columns";
 import TextComponent from "../../../../components/DataTableComponents/TextComponent";
 import CurrencyComponent from "../../../../components/DataTableComponents/CurrencyComponent";
+import { tr } from "../../../../i18n/T";
 export function studentBatchColDefs({ ActionComponent }) {
   return [
     textColumn({
       field: "name",
-      headerName: "Batch Name",
+      headerName: tr("Batch Name"),
       hide: false,
       cellRenderer: TextComponent,
     }),
     textColumn({
       field: "description",
-      headerName: "Description",
+      headerName: tr("Description"),
       hide: false,
       cellRenderer: TextComponent,
     }),
     textColumn({
       field: "status",
-      headerName: "Status",
+      headerName: tr("Status"),
       hide: false,
       cellRenderer: BadgeRenderer,
     }),
     dateColumn({
       field: "created_at",
-      headerName: "Created At",
+      headerName: tr("Created At"),
       format: "dd/MM/yyyy",
       hide: false,
     }),
     dateColumn({
       field: "updated_at",
-      headerName: "Updated At",
+      headerName: tr("Updated At"),
       format: "dd/MM/yyyy",
       hide: false,
     }),

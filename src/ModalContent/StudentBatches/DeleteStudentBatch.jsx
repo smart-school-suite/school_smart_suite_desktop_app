@@ -15,7 +15,7 @@ function DeleteStudentBatch({ handleClose, rowData }) {
       nouns={tr("student batches")}
       items={rowData ? [{ id: rowData.id, label: labelOf(rowData, "name") }] : []}
       outcomes={OUTCOMES}
-      errorTitle="Failed To Delete Student Batch"
+      errorTitle={tr("Failed To Delete Student Batch")}
       onDelete={(options) => mutate(rowData?.id, options)}
       isPending={isPending}
       handleClose={handleClose}

@@ -98,7 +98,7 @@ function Parents() {
               <span className="fw-semibold font-size-sm"><T>Manage Guardian</T></span>
             </div>
             <div className="d-flex flex-row align-items-center gap-2">
-              <JobPopOver category={"Parent"} />
+              <JobPopOver category={tr("Parent")} />
               <ModalButton
                 action={{ modalContent: ImportWizzard }}
                 closeOnOutsideClick={false}
@@ -112,7 +112,7 @@ function Parents() {
                   setColumnMapping: setColumnMapping,
                   setStandardGroupValue: setStandardGroupValue,
                   moduleInstanceMap: [],
-                  module: { name: "Parent" },
+                  module: { name: tr("Parent") },
                   importModuleColDefs: parentColDefs,
                 }}
               >
@@ -144,7 +144,7 @@ function Parents() {
             <div className="d-flex flex-column align-items-center justify-content-center flex-grow-1 w-100 py-5 text-center my-auto">
               <img
                 src="/sss-maskot/404.png"
-                alt="No guardians found"
+                alt={tr("No guardians found")}
                 style={{
                   height: "140px",
                   width: "140px",
@@ -177,7 +177,7 @@ function Parents() {
                 <TableToolbar
                   filters={filters}
                   tableRef={tableRef}
-                  searchPlaceholder="Search Guardian"
+                  searchPlaceholder={tr("Search Guardian")}
                   onReset={handleResetSelections}
                 />
                 <TableFilterLayout filters={filters}>
@@ -194,7 +194,7 @@ function Parents() {
                       rowCount={rowCount}
                       label={`${
                         rowCount > 0
-                          ? "Student Selected"
+                          ? tr("Student Selected")
                           : "guardians  Selected"
                       }`}
                       resetAll={handleResetSelections}
@@ -288,7 +288,7 @@ export function ActionComponent(props) {
   return (
     <>
       <ActionButtonDropdown
-        buttonContent={"Edit Actions"}
+        buttonContent={tr("Edit Actions")}
         style={
           "tableActionButton primary-background text-white font-size-sm px-2"
         }
@@ -299,7 +299,7 @@ export function ActionComponent(props) {
           }
           onClick={() =>
             handleShowDrawer(UpdateGuardian, {
-              title: "Update Guardian",
+              title: tr("Update Guardian"),
               closeOnOutsideClick: true,
               showHeader: true,
             })
@@ -319,7 +319,7 @@ export function ActionComponent(props) {
           }
           onClick={() =>
             handleShowDrawer(GuardianDetails, {
-              title: "Guardian Details",
+              title: tr("Guardian Details"),
               closeOnOutsideClick: true,
               showHeader: true,
             })
@@ -396,7 +396,7 @@ function ActionButtons({ selectedParents, resetAll }) {
         bulkData={selectedParents}
         resetAll={resetAll}
       >
-        <CustomTooltip tooltipText={"Delete All"}>
+        <CustomTooltip tooltipText={tr("Delete All")}>
           <span className="pointer-cursor">
             <Icon icon="iconamoon:trash-thin" width="24" height="24" />
           </span>

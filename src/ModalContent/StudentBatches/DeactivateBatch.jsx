@@ -2,12 +2,12 @@ import { useDeactivateBatch } from "../../hooks/studentBatch/useDeactivateBatch"
 import FormErrorBanner from "../../components/errors/FormErrorBanner";
 import { useFormError } from "../../hooks/form/useFormError";
 import Button, { CloseButton } from "../../components/Buttons/Button";
-import T from "../../i18n/T";
+import T, { tr } from "../../i18n/T";
 function DeactivateBatch({ handleClose, rowData }) {
   const { mutate: deactivateBatch, isPending } =
     useDeactivateBatch(handleClose);
   const { formError, errorBannerRef, handleServerError, clearFormError } =
-    useFormError("Failed To Deactivate Batch");
+    useFormError(tr("Failed To Deactivate Batch"));
   const handleDeactivateBatch = () => {
     clearFormError();
     deactivateBatch(rowData.id, { onError: handleServerError });

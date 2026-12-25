@@ -104,7 +104,7 @@ function Students() {
               <span className="fw-semibold font-size-sm"><T>Manage Student</T></span>
             </div>
             <div className="d-flex flex-row align-items-center gap-2">
-              <JobPopOver category={"Student"} />
+              <JobPopOver category={tr("Student")} />
               <ModalButton
                 action={{ modalContent: ImportWizzard }}
                 closeOnOutsideClick={false}
@@ -118,7 +118,7 @@ function Students() {
                   setColumnMapping: setColumnMapping,
                   setStandardGroupValue: setStandardGroupValue,
                   moduleInstanceMap: [],
-                  module: { name: "Student" },
+                  module: { name: tr("Student") },
                   importModuleColDefs: studentColDefs,
                 }}
               >
@@ -151,7 +151,7 @@ function Students() {
             <div className="d-flex flex-column align-items-center justify-content-center flex-grow-1 w-100 py-5 text-center my-auto">
               <img
                 src="/sss-maskot/404.png"
-                alt="No students found"
+                alt={tr("No students found")}
                 style={{
                   height: "140px",
                   width: "140px",
@@ -185,7 +185,7 @@ function Students() {
                 <TableToolbar
                   filters={filters}
                   tableRef={tableRef}
-                  searchPlaceholder="Search Student, name, level, department, guardian"
+                  searchPlaceholder={tr("Search Student, name, level, department, guardian")}
                   onReset={handleResetSelections}
                 />
                 <TableFilterLayout
@@ -298,7 +298,7 @@ export function ActionComponent(props) {
   return (
     <>
       <ActionButtonDropdown
-        buttonContent={"Edit Actions"}
+        buttonContent={tr("Edit Actions")}
         style={
           "tableActionButton primary-background text-white font-size-sm px-2"
         }
@@ -309,7 +309,7 @@ export function ActionComponent(props) {
           }
           onClick={() =>
             handleShowDrawer(UpdateStudent, {
-              title: "Update Student",
+              title: tr("Update Student"),
               closeOnOutsideClick: true,
               showHeader: true,
             })
@@ -329,7 +329,7 @@ export function ActionComponent(props) {
           }
           onClick={() =>
             handleShowDrawer(StudentDetails, {
-              title: "Student Details",
+              title: tr("Student Details"),
               closeOnOutsideClick: true,
               showHeader: true,
             })
@@ -468,7 +468,7 @@ function ActionButtons({ selectedStudents, resetAll }) {
         bulkData={selectedStudents}
         resetAll={resetAll}
       >
-        <CustomTooltip tooltipText={"Delete All"}>
+        <CustomTooltip tooltipText={tr("Delete All")}>
           <span className="pointer-cursor">
             <Trash size={20} strokeWidth={1.5} />
           </span>

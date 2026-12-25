@@ -51,7 +51,7 @@ function ContactLine({ icon: LineIcon, label, value }) {
       <LineIcon size={14} className="text-iron-400 flex-shrink-0 mt-1" />
       <div className="d-flex flex-column overflow-hidden">
         <span className={`text-break ${value ? "text-iron-900" : "text-iron-500"}`}>
-          {value || "Not provided"}
+          {value || tr("Not provided")}
         </span>
         <span className="font-size-xs text-iron-500">{label}</span>
       </div>
@@ -75,7 +75,7 @@ function StudentItem({ student, last }) {
       <div className="d-flex flex-column overflow-hidden flex-grow-1">
         <span className="font-size-sm fw-semibold text-truncate">{show(name)}</span>
         <span className="font-size-xs text-iron-500 text-truncate">
-          {[student.relationship?.name, student.matricule].filter(Boolean).join(" · ") || "Student"}
+          {[translateServer(student.relationship?.name), student.matricule].filter(Boolean).join(" · ") || tr("Student")}
         </span>
         <span className="font-size-xs text-iron-500 text-truncate">{programme || "—"}</span>
       </div>

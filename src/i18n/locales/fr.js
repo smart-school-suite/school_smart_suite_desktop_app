@@ -2,6 +2,7 @@ import frForms from "./frForms";
 import frToasts from "./frToasts";
 import frSettings from "./frSettings";
 import frImport from "./frImport";
+import frStudents from "./frStudents";
 import frServer from "./frServer";
 import frServerFields from "./frServerFields";
 
@@ -65,6 +66,7 @@ const fr = {
     ...frToasts,
     ...frSettings,
     ...frImport,
+    ...frStudents,
     "Activation Code": "Code d'activation",
     "Active": "Actifs",
     "Add a phone number": "Ajouter un numéro de téléphone",
