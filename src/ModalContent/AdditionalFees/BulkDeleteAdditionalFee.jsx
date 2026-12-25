@@ -6,7 +6,7 @@ import { useFormError } from "../../hooks/form/useFormError";
 import Button, { CloseButton } from "../../components/Buttons/Button";
 import { formatMoney } from "../../utils/finance/additionalFeePayment";
 import { DeleteConsequences, FeeRow, Notice, paidOn } from "./DeleteFeeParts";
-import T from "../../i18n/T";
+import T, { tr } from "../../i18n/T";
 
 /*
  * Fees with payments can't be deleted (the API refuses the whole batch), so
@@ -27,7 +27,7 @@ function BulkDeleteAdditionalFee({ handleClose, resetAll, bulkData }) {
     resetAll,
   );
   const { formError, errorBannerRef, handleServerError, clearFormError } =
-    useFormError("Failed To Bulk Delete Additional Fees");
+    useFormError(tr("Failed To Bulk Delete Additional Fees"));
   const handleBulkDelete = () => {
     clearFormError();
     deleteAdditionalFees(
@@ -65,7 +65,7 @@ function BulkDeleteAdditionalFee({ handleClose, resetAll, bulkData }) {
                 fee={fee}
                 money={money}
                 bordered={index < fees.length - 1}
-                note={paidOn(fee) > 0 ? `${money(paidOn(fee))} paid · kept` : ""}
+                note={paidOn(fee) > 0 ? tr("{{money}} paid · kept", { money: money(paidOn(fee)) }) : ""}
               />
             ))}
           </div>
@@ -96,7 +96,7 @@ function BulkDeleteAdditionalFee({ handleClose, resetAll, bulkData }) {
           disabled={deletable.length === 0}
         >
           {deletable.length === 0
-            ? "Nothing To Delete"
+            ? tr("Nothing To Delete")
             : `Delete ${plural(deletable.length, "Fee")}`}
         </Button>
       </div>

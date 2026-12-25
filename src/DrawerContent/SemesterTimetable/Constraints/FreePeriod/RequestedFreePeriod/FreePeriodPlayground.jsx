@@ -26,7 +26,7 @@ const rangeOf = (row) => `${row.start} – ${row.end}`;
 const LESSONS = {
   Mon: { p1: "Maths", p2: "English", p3: "Physics", p4: "History" },
   Tue: { p1: "Biology", p2: "Maths", p3: "French", p4: "ICT" },
-  Wed: { p1: "Chemistry", p2: { name: "Statistics", joint: true }, p3: "Maths", p4: "English" },
+  Wed: { p1: "Chemistry", p2: { get name() { return tr("Statistics"); }, joint: true }, p3: "Maths", p4: "English" },
   Thu: { p1: "Physics", p2: "History", p3: "Biology", p4: "Maths" },
   Fri: { p1: "ICT", p2: "Chemistry", p3: "English", p4: "French" },
 };
@@ -44,7 +44,7 @@ function FreePeriodPlayground() {
   const [free, setFree] = useState(() => new Set(["Tue-p3"]));
   const [message, setMessage] = useState({
     tone: "accent",
-    text: "Tue 10:15 – 11:15 is free: French is removed there, so the class has one French lesson less that week.",
+    text: tr("Tue 10:15 – 11:15 is free: French is removed there, so the class has one French lesson less that week."),
     id: 0,
   });
   const [shake, setShake] = useState({ key: null, n: 0 });
@@ -59,7 +59,7 @@ function FreePeriodPlayground() {
       setShake((current) => ({ key, n: current.n + 1 }));
       say(
         "warn",
-        `${lesson.name} is a joint course shared with other classes. A free period here would clash, so it is skipped and shown in Problems & solutions.`,
+        tr("{{name}} is a joint course shared with other classes. A free period here would clash, so it is skipped and shown in Problems & solutions.", { name: lesson.name }),
       );
       return;
     }
@@ -68,10 +68,10 @@ function FreePeriodPlayground() {
       const next = new Set(current);
       if (next.has(key)) {
         next.delete(key);
-        say("info", `${lesson.name} is back on ${day}, ${rangeOf(row)}.`);
+        say("info", tr("{{name}} is back on {{day}}, {{rangeOf}}.", { name: lesson.name, day, rangeOf: rangeOf(row) }));
       } else {
         next.add(key);
-        say("accent", `${day} ${rangeOf(row)} is now free. ${lesson.name} is removed there, so the class has one ${lesson.name} lesson less that week.`);
+        say("accent", tr("{{day}} {{rangeOf}} is now free. {{name}} is removed there, so the class has one {{name}} lesson less that week.", { day, rangeOf: rangeOf(row), name: lesson.name }));
       }
       return next;
     });
@@ -79,7 +79,7 @@ function FreePeriodPlayground() {
 
   const tapBreak = (day) => {
     setShake((current) => ({ key: `${day}-brk`, n: current.n + 1 }));
-    say("info", "The break is already free time. Free periods are for teaching periods.");
+    say("info", tr("The break is already free time. Free periods are for teaching periods."));
   };
 
   const lessons = TOTAL_LESSONS - free.size;

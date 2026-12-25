@@ -97,7 +97,7 @@ function SelectHall({ handleClose, rowData, onConfirm }) {
         >
           {filtered.length === 0 ? (
             <span className="text-iron-500 text-center py-4">
-              {query ? `No hall matches "${query}".` : "No hall is free at this time."}
+              {query ? tr("No hall matches \"{{query}}\".", { query }) : tr("No hall is free at this time.")}
             </span>
           ) : (
             filtered.map((hall) => {

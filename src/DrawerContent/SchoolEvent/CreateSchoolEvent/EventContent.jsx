@@ -148,8 +148,8 @@ function EventContent({
     const prevalidation = await handlePrevalidation();
     if (!allFieldsValid(prevalidation)) {
       setClientError(
-        "Invalid Fields",
-        "Some Fields are invalid please ensure that all fields are valid before proceeding to the next step",
+        tr("Invalid Fields"),
+        tr("Some Fields are invalid please ensure that all fields are valid before proceeding to the next step"),
       );
       return;
     }
@@ -206,7 +206,7 @@ function EventContent({
                 placeholder={tr("Select Event Category")}
                 error={moduleState?.content?.category?.error}
                 isLoading={isCategoryLoading}
-                errorMessage="Event Category Required"
+                errorMessage={tr("Event Category Required")}
                 onError={(msg) => setField("category", { error: msg })}
                 ref={categoryRef}
                 value={moduleState?.content?.category?.value?.id}
@@ -220,13 +220,13 @@ function EventContent({
                 valueKey={["id"]}
                 direction="up"
                 isLoading={isTagLoading}
-                placeholder={"Select Tags"}
-                errorMessage={"School Event Tags Required"}
+                placeholder={tr("Select Tags")}
+                errorMessage={tr("School Event Tags Required")}
                 onSelect={(selectedIds) => {
                   if (selectedIds.length > 5) {
                     setClientError(
-                      "Max Amount Reached",
-                      "You can only select from 1 - 5 tags maximum",
+                      tr("Max Amount Reached"),
+                      tr("You can only select from 1 - 5 tags maximum"),
                     );
                     return;
                   }
@@ -252,9 +252,9 @@ function EventContent({
                   max: 150,
                   required: true,
                   messages: {
-                    required: "Event Title Required",
-                    min: "Event Title Must Be Atleast 3 Characters Long",
-                    max: "Event Title Must Not Exceed 150 Characters",
+                    required: tr("Event Title Required"),
+                    min: tr("Event Title Must Be Atleast 3 Characters Long"),
+                    max: tr("Event Title Must Not Exceed 150 Characters"),
                   },
                 })}
                 value={moduleState?.content?.title?.value}
@@ -270,15 +270,15 @@ function EventContent({
                   setField("description", { isValid })
                 }
                 value={moduleState?.content?.description?.value}
-                placeholder={"Enter School Event Description"}
+                placeholder={tr("Enter School Event Description")}
                 validationSchema={textareaSchema({
                   min: 10,
                   max: 5000,
                   required: true,
                   messages: {
-                    required: "School Event Description Required",
-                    min: "School Event Description Must Be Atleast 10 Characters Long",
-                    max: "School Event Description Must Not Exceed 5000 Characters",
+                    required: tr("School Event Description Required"),
+                    min: tr("School Event Description Must Be Atleast 10 Characters Long"),
+                    max: tr("School Event Description Must Not Exceed 5000 Characters"),
                   },
                 })}
                 ref={descriptionRef}
@@ -303,8 +303,8 @@ function EventContent({
                 required: true,
                 allowPast: false,
               })}
-              startDateLabel="Starts At"
-              endDateLabel="Ends At"
+              startDateLabel={tr("Starts At")}
+              endDateLabel={tr("Ends At")}
               ref={dateRef}
             />
           </div>
@@ -320,9 +320,9 @@ function EventContent({
                   max: 150,
                   required: true,
                   messages: {
-                    required: "Event Location Required",
-                    min: "Event Location Must Be Atleast 3 Characters Long",
-                    max: "Event Location Must Not Exceed 150 Characters",
+                    required: tr("Event Location Required"),
+                    min: tr("Event Location Must Be Atleast 3 Characters Long"),
+                    max: tr("Event Location Must Not Exceed 150 Characters"),
                   },
                 })}
                 value={moduleState?.content?.location?.value}
@@ -342,9 +342,9 @@ function EventContent({
                   max: 200,
                   required: true,
                   messages: {
-                    required: "Event Organizer Required",
-                    min: "Event Organizer Must Be Atleast 3 Characters Long",
-                    max: "Event Organizer Must Not Exceed 200 Characters",
+                    required: tr("Event Organizer Required"),
+                    min: tr("Event Organizer Must Be Atleast 3 Characters Long"),
+                    max: tr("Event Organizer Must Not Exceed 200 Characters"),
                   },
                 })}
                 value={moduleState?.content?.organizer?.value}

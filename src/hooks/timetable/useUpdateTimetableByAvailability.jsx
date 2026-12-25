@@ -3,6 +3,7 @@ import { updateTimetableByAvailability } from "../../services/timetable";
 import toast from "react-hot-toast";
 import ToastSuccess from "../../components/Toast/ToastSuccess";
 import ToastWarning from "../../components/Toast/ToastWarning";
+import { tr } from "../../i18n/T";
 export const useUpdateTimetableByAvailability = () => {
     const queryClient = useQueryClient();
     return useMutation({
@@ -15,16 +16,16 @@ export const useUpdateTimetableByAvailability = () => {
 
             toast.custom(
                 <ToastSuccess
-                    title={"Timetable Updated Successfully"}
-                    description={"Your timetable has been updated successfully."}
+                    title={tr("Timetable Updated Successfully")}
+                    description={tr("Your timetable has been updated successfully.")}
                 />
             )
          },
          onError: () => {
              toast.custom(
                  <ToastWarning
-                     title={"Oops Something Went Wrong"}
-                     description={"Couldn't update timetable, please try again."}
+                     title={tr("Oops Something Went Wrong")}
+                     description={tr("Couldn't update timetable, please try again.")}
                  />
              );
          },

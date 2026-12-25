@@ -15,8 +15,8 @@ function BulkCancelPromotionRuns({ handleClose, rowData, bulkData, resetAll }) {
       icon={Ban}
       tone="danger"
       description={tr("Scheduled runs will not start, and runs in progress stop before their next students. Students already evaluated keep their records. You can trigger or retry a cancelled run later.")}
-      confirmLabel="Cancel"
-      errorTitle="Failed To Cancel Promotion Runs"
+      confirmLabel={tr("Cancel")}
+      errorTitle={tr("Failed To Cancel Promotion Runs")}
       mutate={mutate}
       isPending={isPending}
       handleClose={handleClose}

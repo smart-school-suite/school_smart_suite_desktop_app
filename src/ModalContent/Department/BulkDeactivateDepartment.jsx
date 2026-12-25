@@ -2,13 +2,13 @@ import FormErrorBanner from "../../components/errors/FormErrorBanner";
 import { useBulkDeactivateDepartment } from "../../hooks/department/useBulkDeactivateDepartment";
 import { useFormError } from "../../hooks/form/useFormError";
 import Button, { CloseButton } from "../../components/Buttons/Button";
-import T from "../../i18n/T";
+import T, { tr } from "../../i18n/T";
 function BulkDeactivateDepartment({ handleClose, rowData, resetAll }) {
   const { selectedDepartments } = rowData;
   const { mutate: deactivateDepartment, isPending } =
     useBulkDeactivateDepartment(handleClose, resetAll);
   const { formError, errorBannerRef, handleServerError, clearFormError } =
-    useFormError("Failed To Bulk Deactivate Department");
+    useFormError(tr("Failed To Bulk Deactivate Department"));
   const formattedData = selectedDepartments.map((items) => ({
     department_id: items.id,
   }));

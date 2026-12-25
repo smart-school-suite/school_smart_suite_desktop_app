@@ -37,7 +37,7 @@ function ElectionRoleDetails({ drawerData }) {
   if (error) {
     return (
       <div className="drawer-content px-2">
-        <EmptyState mascot="error" height="100%" mascotHeight="6rem" {...serverErrorCopy(error, "Unable to load the position", "Something went wrong while loading this position.")} />
+        <EmptyState mascot="error" height="100%" mascotHeight="6rem" {...serverErrorCopy(error, tr("Unable to load the position"), tr("Something went wrong while loading this position."))} />
       </div>
     );
   }

@@ -179,9 +179,9 @@ function FinalReviewStep({
                 handleClose();
                 toast.custom(
                   <ToastSuccess
-                    title={"Configuration Successfully Completed"}
+                    title={tr("Configuration Successfully Completed")}
                     description={
-                      "Configuration has been successfully completed."
+                      tr("Configuration has been successfully completed.")
                     }
                   />,
                 );

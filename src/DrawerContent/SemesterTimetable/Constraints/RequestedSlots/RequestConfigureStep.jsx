@@ -82,14 +82,14 @@ function RequestConfigureStep({ config, nextStep, previousStep }) {
           nextDisabled={everything.length === 0 || incomplete.length > 0}
           hint={
             everything.length === 0
-              ? `Add at least one ${config.noun.one}`
-              : `${incomplete.length} ${incomplete.length === 1 ? "request needs" : "requests need"} a ${config.fields.map((field) => FIELD_LABELS[field].toLowerCase()).join(", ")} and a period`
+              ? tr("Add at least one {{one}}", { one: config.noun.one })
+              : tr("{{incompleteCount}} {{value}} a {{value2}} and a period", { incompleteCount: incomplete.length, value: incomplete.length === 1 ? tr("request needs") : tr("requests need"), value2: config.fields.map((field) => FIELD_LABELS[field].toLowerCase()).join(", ") })
           }
         />
       }
     >
       {days.length === 0 ? (
-        <EmptyState title={tr("No days selected")} text="Go back and choose the days these requests apply to." />
+        <EmptyState title={tr("No days selected")} text={tr("Go back and choose the days these requests apply to.")} />
       ) : (
         <>
           <SegmentedTabs
@@ -107,8 +107,8 @@ function RequestConfigureStep({ config, nextStep, previousStep }) {
             {!layout ? (
               <EmptyState
                 icon="lucide:clock-alert"
-                title={`No periods on ${dayLabel(day)} yet`}
-                text="Set the operating hours and period length first."
+                title={tr("No periods on {{dayLabel}} yet", { dayLabel: dayLabel(day) })}
+                text={tr("Set the operating hours and period length first.")}
               />
             ) : requests.length === 0 ? (
               <EmptyState
@@ -259,9 +259,9 @@ function RequestCard({ config, day, index, request, options, hard, layout, teach
             >
               <option value="">
                 {options.loading[field]
-                  ? "Loading…"
+                  ? tr("Loading…")
                   : options.errors[field]
-                    ? `Could not load ${FIELD_LABELS[field].toLowerCase()}s`
+                    ? tr("Could not load {{value}}s", { value: FIELD_LABELS[field].toLowerCase() })
                     : `Choose a ${FIELD_LABELS[field].toLowerCase()}`}
               </option>
               {optionsFor(field).map((option) => (
@@ -305,7 +305,7 @@ function RequestCard({ config, day, index, request, options, hard, layout, teach
                 <span className="cw-period__text">
                   <span className="cw-period__range">{rangeLabel(choice.startTime, choice.endTime)}</span>
                   <span className="cw-period__length">
-                    {choice.busy ? "Busy" : choice.taken ? `In another ${config.noun.one}` : spellDuration(choice.end - choice.start)}
+                    {choice.busy ? tr("Busy") : choice.taken ? tr("In another {{one}}", { one: config.noun.one }) : spellDuration(choice.end - choice.start)}
                   </span>
                 </span>
                 {choice.selected && (

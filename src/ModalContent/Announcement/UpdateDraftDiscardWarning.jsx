@@ -4,7 +4,7 @@ import { useUpdateAnnouncementDraft } from "../../hooks/announcement/useUpdateAn
 import FormErrorBanner from "../../components/errors/FormErrorBanner";
 import { useFormError } from "../../hooks/form/useFormError";
 import Button, { CloseButton } from "../../components/Buttons/Button";
-import T from "../../i18n/T";
+import T, { tr } from "../../i18n/T";
 function UpdateDraftDiscardWarning({ handleClose, rowData }) {
   const { handleCloseDrawer, announcement } = rowData;
   const { mutate: updateDraft, isPending } = useUpdateAnnouncementDraft(
@@ -13,7 +13,7 @@ function UpdateDraftDiscardWarning({ handleClose, rowData }) {
     handleCloseDrawer,
   );
   const { formError, errorBannerRef, handleServerError, clearFormError } =
-    useFormError("Failed To Update Draft Discard Warning");
+    useFormError(tr("Failed To Update Draft Discard Warning"));
   const dispatch = useDispatch();
   const moduleState = useSelector(
     (state) => state.draftAnnouncement.updateDraftAnnouncement.draft,

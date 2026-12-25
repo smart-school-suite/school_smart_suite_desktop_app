@@ -11,7 +11,7 @@ import { formatScheduleDate } from "../../../utils/feeSchedule/scheduleRules";
 import { IssueAction } from "./SelectSchoolSemester";
 import Button, { CloseButton } from "../../../components/Buttons/Button";
 import T, { tr } from "../../../i18n/T";
-const TYPE_LABEL = { ca: "Continuous Assessment", exam: "Semester Exam" };
+const TYPE_LABEL = { get ca() { return tr("Continuous Assessment"); }, get exam() { return tr("Semester Exam"); } };
 
 /**
  * The semester chosen in step 1, as a quiet header for the next steps:
@@ -188,7 +188,7 @@ function SelectExamType({ handleClose, nextStep, previousStep, stepBar }) {
 
   const handleNext = () => {
     if (!types.find((type) => type.id === selectedId)?.available) {
-      setStepError({ title: "No exam type selected.", messages: ["Pick the exam to create to continue."] });
+      setStepError({ title: tr("No exam type selected."), messages: [tr("Pick the exam to create to continue.")] });
       return;
     }
     nextStep();

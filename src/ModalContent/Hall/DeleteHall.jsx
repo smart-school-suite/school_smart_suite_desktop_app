@@ -15,7 +15,7 @@ function DeleteHall({ handleClose, rowData }) {
       nouns={tr("halls")}
       items={rowData ? [{ id: rowData.id, label: labelOf(rowData, "name") }] : []}
       outcomes={OUTCOMES}
-      errorTitle="Failed To Delete Hall"
+      errorTitle={tr("Failed To Delete Hall")}
       onDelete={(options) => mutate(rowData?.id, options)}
       isPending={isPending}
       handleClose={handleClose}

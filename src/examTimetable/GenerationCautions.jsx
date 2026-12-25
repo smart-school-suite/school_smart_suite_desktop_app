@@ -6,6 +6,7 @@ import { DRAWER_SIZE } from "@/constants/ui";
 import { configurationProblems } from "../utils/examTimetable/buildRequest";
 import { useJointCourseReadiness } from "./constraints/fields";
 import { useKindState, useTimetableKind } from "./TimetableKindContext";
+import T, { tr } from "../i18n/T";
 
 /**
  * What stops the timetable from being generated: joint courses with no joint time yet, and constraints
@@ -19,20 +20,20 @@ export function useGenerationCautions() {
 
   const joint = unscheduled.map((course) => ({
     key: `joint-${course.course_id ?? course.course_title}`,
-    title: "No joint time yet",
+    title: tr("No joint time yet"),
     affects: course.course_title,
-    explanation: `Shared with other specialties, so it is placed at the time set on the ${kind.joint.pageName} page. It has none yet.`,
-    impact: `The ${kind.noun} timetable can't be generated until it has one.`,
+    explanation: tr("Shared with other specialties, so it is placed at the time set on the {{pageName}} page. It has none yet.", { pageName: kind.joint.pageName }),
+    impact: tr("The {{noun}} timetable can't be generated until it has one.", { noun: kind.noun }),
     link: { label: `Open ${kind.joint.pageName}`, path: kind.joint.path },
   }));
 
   const constraintProblems = configurationProblems(constraints).map((problem, index) => ({
     key: `constraint-${problem.key}-${index}`,
-    title: "Constraint needs a fix",
+    title: tr("Constraint needs a fix"),
     affects: problem.text,
     explanation: null,
-    impact: `The ${kind.noun} timetable can't be generated until it is fixed.`,
-    action: "Open it in the constraints list on the left.",
+    impact: tr("The {{noun}} timetable can't be generated until it is fixed.", { noun: kind.noun }),
+    action: tr("Open it in the constraints list on the left."),
   }));
 
   return { cautions: [...joint, ...constraintProblems], isLoading: readiness.isLoading };
@@ -85,7 +86,7 @@ function CautionsDrawer({ handleClose, drawerData }) {
       <div className="drawer-footer font-size-sm">
         <div className="d-flex flex-row align-items-center justify-content-end w-100 p-2 border-top">
           <Button variant="ghost" onClick={() => handleClose?.()}>
-            Close
+            <T>Close</T>
           </Button>
         </div>
       </div>
@@ -104,17 +105,17 @@ export default function GenerationCautions() {
     return (
       <span className={itemClass}>
         <ShieldCheck size={16} strokeWidth={1.75} aria-hidden="true" className="flex-shrink-0 text-iron-500" />
-        <span className="fw-medium text-nowrap text-iron-900">Scheduling cautions</span>
+        <span className="fw-medium text-nowrap text-iron-900"><T>Scheduling cautions</T></span>
         <span className="text-nowrap text-iron-500">· None</span>
       </span>
     );
   }
 
   return (
-    <DrawerTrigger drawerChildren={CautionsDrawer} drawerData={{ cautions }} title="Scheduling cautions" size={DRAWER_SIZE.MD}>
-      <button type="button" className={`${itemClass} border-0 transparent-bg hover-bg-iron-100 pointer-cursor`} aria-haspopup="dialog" title="View what blocks generation">
+    <DrawerTrigger drawerChildren={CautionsDrawer} drawerData={{ cautions }} title={tr("Scheduling cautions")} size={DRAWER_SIZE.MD}>
+      <button type="button" className={`${itemClass} border-0 transparent-bg hover-bg-iron-100 pointer-cursor`} aria-haspopup="dialog" title={tr("View what blocks generation")}>
         <ShieldAlert size={16} strokeWidth={1.75} aria-hidden="true" className="flex-shrink-0 text-old-lace-700" />
-        <span className="fw-medium text-nowrap text-old-lace-700">Scheduling cautions</span>
+        <span className="fw-medium text-nowrap text-old-lace-700"><T>Scheduling cautions</T></span>
         <span className="text-nowrap text-old-lace-700">· {cautions.length}</span>
       </button>
     </DrawerTrigger>

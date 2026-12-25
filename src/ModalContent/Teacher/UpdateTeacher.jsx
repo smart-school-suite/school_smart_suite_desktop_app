@@ -29,7 +29,7 @@ function UpdateTeacher({ handleClose, rowData }) {
   } = useGetTeacherDetails(teacherId);
   const { mutate: updateTeacher, isPending } = useUpdateTeacher(handleClose);
   const { formError, errorBannerRef, handleServerError, clearFormError } =
-    useFormError("Failed To Update Teacher");
+    useFormError(tr("Failed To Update Teacher"));
   const [formData, setFormData] = useState({
     email: "",
     name: "",
@@ -114,8 +114,8 @@ function UpdateTeacher({ handleClose, rowData }) {
                     max: 50,
                     required: false,
                     messages: {
-                      min: "First Name Must Be Atleast 3 Characters Long",
-                      max: "First Name Must Not Exceed 50 Characters",
+                      min: tr("First Name Must Be Atleast 3 Characters Long"),
+                      max: tr("First Name Must Not Exceed 50 Characters"),
                     },
                   })}
                 />
@@ -137,8 +137,8 @@ function UpdateTeacher({ handleClose, rowData }) {
                     max: 50,
                     required: false,
                     messages: {
-                      min: "Last Name Must Be Atleast 3 Characters Long",
-                      max: "Last Name Must Not Exceed 50 Characters",
+                      min: tr("Last Name Must Be Atleast 3 Characters Long"),
+                      max: tr("Last Name Must Not Exceed 50 Characters"),
                     },
                   })}
                 />
@@ -161,8 +161,8 @@ function UpdateTeacher({ handleClose, rowData }) {
                   max: 150,
                   required: false,
                   message: {
-                    min: "Name Must Be Atleast 3 Characters Long",
-                    max: "Name Must Not Exceed 150 Characters",
+                    min: tr("Name Must Be Atleast 3 Characters Long"),
+                    max: tr("Name Must Not Exceed 150 Characters"),
                   },
                 })}
               />

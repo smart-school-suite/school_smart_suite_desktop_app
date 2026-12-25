@@ -70,16 +70,16 @@ function ConfigureTimetableSlots({ nextStep, previousStep, drawerData }) {
         <WizardFooter
           onBack={previousStep}
           onNext={nextStep}
-          nextLabel="Review"
+          nextLabel={tr("Review")}
           nextDisabled={slots.length === 0}
-          hint="Add at least one slot"
+          hint={tr("Add at least one slot")}
         />
       }
     >
       {slots.length === 0 ? (
         <EmptyState
           title={tr("No slots to configure")}
-          text="Go back and set how many slots each day needs."
+          text={tr("Go back and set how many slots each day needs.")}
         />
       ) : (
         <>
@@ -87,7 +87,7 @@ function ConfigureTimetableSlots({ nextStep, previousStep, drawerData }) {
             <PeriodDuration period={period} />
             <span className="jcs-context__item">
               <Icon icon="lucide:user-round" width={14} height={14} />
-              {teacher?.name ?? "No lecturer"}
+              {teacher?.name ?? tr("No lecturer")}
             </span>
             <span className="jcs-context__item">
               <Icon icon="lucide:circle-check" width={14} height={14} />
@@ -100,8 +100,8 @@ function ConfigureTimetableSlots({ nextStep, previousStep, drawerData }) {
               <span className="fw-medium"><T>Need help choosing?</T></span>
               <span className="jcs-field-hint">
                 {needsHelp.length
-                  ? `Get a suggestion for the ${needsHelp.length} slot${needsHelp.length === 1 ? "" : "s"} that aren't ready. Each one avoids the others.`
-                  : "Every slot is ready. You can still ask for a suggestion on any slot."}
+                  ? tr("Get a suggestion for the {{needsHelpCount}} slot{{value}} that aren't ready. Each one avoids the others.", { needsHelpCount: needsHelp.length, value: needsHelp.length === 1 ? "" : tr("s") })
+                  : tr("Every slot is ready. You can still ask for a suggestion on any slot.")}
               </span>
             </div>
             <div className="d-flex flex-row align-items-center gap-2 flex-shrink-0">
@@ -129,7 +129,7 @@ function ConfigureTimetableSlots({ nextStep, previousStep, drawerData }) {
             </div>
           </div>
 
-          <Section label={tr("Week at a glance")} hint="Click a block to jump to its slot">
+          <Section label={tr("Week at a glance")} hint={tr("Click a block to jump to its slot")}>
             <TimetablePreview
               days={ordered}
               slots={slots}

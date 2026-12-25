@@ -2,7 +2,7 @@ import { useActivateJointCourse } from "../../hooks/jointCourse/useActivateJoint
 import FormErrorBanner from "../../components/errors/FormErrorBanner";
 import { useFormError } from "../../hooks/form/useFormError";
 import Button, { CloseButton } from "../../components/Buttons/Button";
-import T from "../../i18n/T";
+import T, { tr } from "../../i18n/T";
 function ActivateJointCourse({ handleClose, rowData }) {
   const courseId = rowData.id;
   const { mutate: activateCourse, isPending } = useActivateJointCourse(
@@ -10,7 +10,7 @@ function ActivateJointCourse({ handleClose, rowData }) {
     courseId,
   );
   const { formError, errorBannerRef, handleServerError, clearFormError } =
-    useFormError("Failed To Activate Joint Course");
+    useFormError(tr("Failed To Activate Joint Course"));
   const handleActivateCourse = () => {
     clearFormError();
     activateCourse(courseId, { onError: handleServerError });

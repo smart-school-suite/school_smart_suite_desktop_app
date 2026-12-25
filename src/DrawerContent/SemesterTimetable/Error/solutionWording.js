@@ -15,6 +15,7 @@ import {
   User,
   Users,
 } from "lucide-react";
+import { tr } from "../../../i18n/T";
 
 // Short wording for the review drawer, derived only from fields the solutions
 // API already returns. Anything it does not recognise falls back to the API's
@@ -24,21 +25,21 @@ import {
 // definition name the API writes into titles and step labels, e.g.
 // "Keep the teacher requested slot (Emmanuel Ndi) as it is and adjust the rest".
 const KINDS = [
-  { key: "teacher_requested_time_windows", group: "teacher", name: "teacher requested slot", label: "Teaching time", icon: User },
-  { key: "requested_free_period", group: "free", name: "requested free period", label: "Free period", icon: Coffee },
-  { key: "course_requested_time_slots", group: "course", name: "course requested slot", label: "Course time", icon: BookOpen },
-  { key: "requested_assignments", group: "course", name: "requested assignment", label: "Requested lesson", icon: CalendarClock },
-  { key: "hall_requested_time_windows", group: "room", name: "hall requested slot", label: "Hall time", icon: Building2 },
-  { key: "required_joint_course_periods", group: "course", name: "joint course", label: "Joint course", icon: GraduationCap },
-  { key: "teacher_daily_hours", group: "teacher", name: "teacher daily hours", label: "Daily teaching limit", icon: Hourglass },
-  { key: "teacher_weekly_hours", group: "teacher", name: "teacher weekly hours", label: "Weekly teaching limit", icon: Hourglass },
-  { key: "course_daily_frequency", group: "limit", name: "course daily frequency", label: "Daily course limit", icon: Repeat },
-  { key: "schedule_periods_per_day", group: "limit", name: "classes per day", label: "Classes per day", icon: Rows3 },
-  { key: "schedule_free_periods_per_day", group: "limit", name: "daily free period limit", label: "Free period limit", icon: Rows3 },
-  { key: "break_period", group: "schedule", name: "break period", label: "Break", icon: Pause },
-  { key: "operational_period", group: "schedule", name: "operational period", label: "School hours", icon: Clock },
-  { key: "schedule_period_duration_minutes", group: "schedule", name: "period duration", label: "Lesson length", icon: Timer },
-  { key: null, group: "teacher", name: "teacher outside preferred hours", label: "Preferred hours", icon: Clock },
+  { key: "teacher_requested_time_windows", group: "teacher", name: "teacher requested slot", get label() { return tr("Teaching time"); }, icon: User },
+  { key: "requested_free_period", group: "free", name: "requested free period", get label() { return tr("Free period"); }, icon: Coffee },
+  { key: "course_requested_time_slots", group: "course", name: "course requested slot", get label() { return tr("Course time"); }, icon: BookOpen },
+  { key: "requested_assignments", group: "course", name: "requested assignment", get label() { return tr("Requested lesson"); }, icon: CalendarClock },
+  { key: "hall_requested_time_windows", group: "room", name: "hall requested slot", get label() { return tr("Hall time"); }, icon: Building2 },
+  { key: "required_joint_course_periods", group: "course", name: "joint course", get label() { return tr("Joint course"); }, icon: GraduationCap },
+  { key: "teacher_daily_hours", group: "teacher", name: "teacher daily hours", get label() { return tr("Daily teaching limit"); }, icon: Hourglass },
+  { key: "teacher_weekly_hours", group: "teacher", name: "teacher weekly hours", get label() { return tr("Weekly teaching limit"); }, icon: Hourglass },
+  { key: "course_daily_frequency", group: "limit", name: "course daily frequency", get label() { return tr("Daily course limit"); }, icon: Repeat },
+  { key: "schedule_periods_per_day", group: "limit", name: "classes per day", get label() { return tr("Classes per day"); }, icon: Rows3 },
+  { key: "schedule_free_periods_per_day", group: "limit", name: "daily free period limit", get label() { return tr("Free period limit"); }, icon: Rows3 },
+  { key: "break_period", group: "schedule", name: "break period", get label() { return tr("Break"); }, icon: Pause },
+  { key: "operational_period", group: "schedule", name: "operational period", get label() { return tr("School hours"); }, icon: Clock },
+  { key: "schedule_period_duration_minutes", group: "schedule", name: "period duration", get label() { return tr("Lesson length"); }, icon: Timer },
+  { key: null, group: "teacher", name: "teacher outside preferred hours", get label() { return tr("Preferred hours"); }, icon: Clock },
 ];
 // Longest names first, so "requested free period" wins over shorter overlaps.
 const BY_NAME = [...KINDS].sort((a, b) => b.name.length - a.name.length);
@@ -97,11 +98,11 @@ const SCHOOL_DAY = /^The school day on (\w+) only runs (\d{1,2}:\d{2}\s*[–-]\s
 /** Where a session sits against the school day, in the words of a timetabler. */
 const positionIn = (span, window) => {
   if (!span || !window) return null;
-  if (span.end <= window.start) return "Before opening";
-  if (span.start >= window.end) return "After closing";
-  if (span.start < window.start && span.end > window.end) return "Longer than the school day";
-  if (span.start < window.start) return "Starts before opening";
-  if (span.end > window.end) return "Runs past closing";
+  if (span.end <= window.start) return tr("Before opening");
+  if (span.start >= window.end) return tr("After closing");
+  if (span.start < window.start && span.end > window.end) return tr("Longer than the school day");
+  if (span.start < window.start) return tr("Starts before opening");
+  if (span.end > window.end) return tr("Runs past closing");
   return null;
 };
 
@@ -150,10 +151,10 @@ export const sharedCause = (problem) => {
       day,
       window,
       reasons: common,
-      heading: "School hours conflict with scheduled sessions",
-      sentence: `${countWord(count)} ${locked ? "locked " : ""}${noun} ${count === 1 ? "falls" : "fall"} outside ${possessive(day)} configured school hours.`,
-      constraint: `${day ? `${day} school hours` : "School hours"}: ${formatSpan(window)}`,
-      constraintLabel: day ? `${day} school hours` : "School hours",
+      heading: tr("School hours conflict with scheduled sessions"),
+      sentence: tr("{{countWord}} {{value}}{{noun}} {{value2}} outside {{possessive}} configured school hours.", { countWord: countWord(count), value: locked ? tr("locked ") : "", noun, value2: count === 1 ? tr("falls") : tr("fall"), possessive: possessive(day) }),
+      constraint: `${day ? `${day} school hours` : tr("School hours")}: ${formatSpan(window)}`,
+      constraintLabel: day ? tr("{{day}} school hours", { day }) : tr("School hours"),
       sessions,
     };
   }
@@ -179,7 +180,7 @@ export const sharedCause = (problem) => {
 /** One icon per kind of entity, used the same way everywhere in the drawer. */
 export const ENTITY_ICONS = { teacher: User, course: BookOpen, hall: Building2 };
 const ENTITY_ORDER = { course: 0, teacher: 1, hall: 2 };
-export const ENTITY_LABELS = { teacher: "Teacher", course: "Course", hall: "Hall" };
+export const ENTITY_LABELS = { get teacher() { return tr("Teacher"); }, get course() { return tr("Course"); }, get hall() { return tr("Hall"); } };
 
 // Text::course/teacher/hall fall back to these when a name is unknown; they say nothing.
 const PLACEHOLDER = /^(the |a )?(course|teacher|hall)$/i;
@@ -202,7 +203,7 @@ const at = (time) => [{ value: tidySpan(time) }];
 const FACTS = [
   {
     re: rx(String.raw`The school day on (\w+) only runs TIME`),
-    make: ([, day, time]) => ({ key: "school_hours", icon: Clock, label: `${day} school hours`, day, window: toSpan(time), values: at(time), title: "Outside school hours" }),
+    make: ([, day, time]) => ({ key: "school_hours", icon: Clock, label: tr("{{day}} school hours", { day }), day, window: toSpan(time), values: at(time), title: tr("Outside school hours") }),
   },
   {
     re: rx(String.raw`(.+) teaches ([\d.]+) hours (on \w+|this week)(?: \(([\d.]+) of them in other timetables and joint courses\))?, more than the maximum of ([\d.]+)`),
@@ -212,13 +213,13 @@ const FACTS = [
         key: weekly ? "teacher_weekly" : "teacher_daily",
         icon: User,
         entity: entity("teacher", who),
-        label: weekly ? "Weekly hours" : "Daily hours",
+        label: weekly ? tr("Weekly hours") : tr("Daily hours"),
         values: [
-          { label: "Limit", value: hours(max) },
-          { label: "Assigned", value: hours(total), over: true },
-          busy && { label: "Elsewhere", value: hours(busy) },
+          { label: tr("Limit"), value: hours(max) },
+          { label: tr("Assigned"), value: hours(total), over: true },
+          busy && { label: tr("Elsewhere"), value: hours(busy) },
         ].filter(Boolean),
-        title: weekly ? "Weekly workload exceeded" : "Teacher workload exceeded",
+        title: weekly ? tr("Weekly workload exceeded") : tr("Teacher workload exceeded"),
       };
     },
   },
@@ -228,9 +229,9 @@ const FACTS = [
       key: "course_frequency",
       icon: Repeat,
       entity: entity("course", course),
-      label: "Periods a day",
-      values: [{ label: "Limit", value: max }, { label: "Fixed", value: count, over: true }],
-      title: "Course daily limit exceeded",
+      label: tr("Periods a day"),
+      values: [{ label: tr("Limit"), value: max }, { label: tr("Fixed"), value: count, over: true }],
+      title: tr("Course daily limit exceeded"),
     }),
   },
   {
@@ -238,9 +239,9 @@ const FACTS = [
     make: ([, , total, max]) => ({
       key: "classes_over",
       icon: Rows3,
-      label: "Classes per day",
-      values: [{ label: "Limit", value: max }, { label: "Fixed", value: total, over: true }],
-      title: "Too many fixed classes",
+      label: tr("Classes per day"),
+      values: [{ label: tr("Limit"), value: max }, { label: tr("Fixed"), value: total, over: true }],
+      title: tr("Too many fixed classes"),
     }),
   },
   {
@@ -248,9 +249,9 @@ const FACTS = [
     make: ([, , available, min]) => ({
       key: "classes_short",
       icon: Rows3,
-      label: "Classes per day",
-      values: [{ label: "Minimum", value: min }, { label: "Periods", value: available, over: true }],
-      title: "Not enough periods in the day",
+      label: tr("Classes per day"),
+      values: [{ label: tr("Minimum"), value: min }, { label: tr("Periods"), value: available, over: true }],
+      title: tr("Not enough periods in the day"),
     }),
   },
   {
@@ -258,56 +259,56 @@ const FACTS = [
     make: ([, , total, min]) => ({
       key: "classes_unfilled",
       icon: Rows3,
-      label: "Classes per day",
-      values: [{ label: "Minimum", value: min }, { label: "Scheduled", value: total, over: true }],
-      note: "No teacher or hall free for more",
-      title: "Too few classes",
+      label: tr("Classes per day"),
+      values: [{ label: tr("Minimum"), value: min }, { label: tr("Scheduled"), value: total, over: true }],
+      note: tr("No teacher or hall free for more"),
+      title: tr("Too few classes"),
     }),
   },
   {
     re: rx(String.raw`(\w+) already has the maximum of (\S+) (.+)`),
-    make: ([, , max, unit]) => ({ key: "day_limit", icon: Rows3, label: sentenceCase(unit), values: [{ label: "Limit", value: max }], title: /free period/i.test(unit) ? "Free period limit reached" : "Daily limit reached" }),
+    make: ([, , max, unit]) => ({ key: "day_limit", icon: Rows3, label: sentenceCase(unit), values: [{ label: tr("Limit"), value: max }], title: /free period/i.test(unit) ? tr("Free period limit reached") : tr("Daily limit reached") }),
   },
   {
     re: rx(String.raw`Lessons on (\w+) must be (\d+) minutes long`),
-    make: ([, , minutes]) => ({ key: "lesson_length", icon: Timer, label: "Lesson length", values: [{ value: `${minutes} min` }], title: "Lessons don't fit the day" }),
+    make: ([, , minutes]) => ({ key: "lesson_length", icon: Timer, label: tr("Lesson length"), values: [{ value: `${minutes} min` }], title: tr("Lessons don't fit the day") }),
   },
-  { re: rx("The break is at TIME"), make: ([, time]) => ({ key: "break", icon: Pause, label: "Break", values: at(time), title: "Clashes with the break" }) },
+  { re: rx("The break is at TIME"), make: ([, time]) => ({ key: "break", icon: Pause, label: tr("Break"), values: at(time), title: tr("Clashes with the break") }) },
   {
     re: rx("A free period is requested at TIME"),
-    make: ([, time]) => ({ key: "free_period", icon: Coffee, label: "Free period", values: at(time), title: "Clashes with a free period" }),
+    make: ([, time]) => ({ key: "free_period", icon: Coffee, label: tr("Free period"), values: at(time), title: tr("Clashes with a free period") }),
   },
   {
     re: rx("(.+) is already teaching elsewhere at TIME"),
-    make: ([, who, time]) => ({ key: "teacher_busy", icon: User, entity: entity("teacher", who), label: "Teaching elsewhere", values: at(time), title: "Teacher double-booked" }),
+    make: ([, who, time]) => ({ key: "teacher_busy", icon: User, entity: entity("teacher", who), label: tr("Teaching elsewhere"), values: at(time), title: tr("Teacher double-booked") }),
   },
   {
     re: rx("(.+) prefers not to teach at TIME"),
-    make: ([, who, time]) => ({ key: "teacher_unavailable", icon: CalendarX, entity: entity("teacher", who), label: "Unavailable", values: at(time), title: "Teacher unavailable" }),
+    make: ([, who, time]) => ({ key: "teacher_unavailable", icon: CalendarX, entity: entity("teacher", who), label: tr("Unavailable"), values: at(time), title: tr("Teacher unavailable") }),
   },
   {
     re: rx("(.+) has asked to teach at TIME"),
-    make: ([, who, time]) => ({ key: "teacher_requested", icon: CalendarClock, entity: entity("teacher", who), label: "Requested teaching", values: at(time), title: "Clashes with requested teaching" }),
+    make: ([, who, time]) => ({ key: "teacher_requested", icon: CalendarClock, entity: entity("teacher", who), label: tr("Requested teaching"), values: at(time), title: tr("Clashes with requested teaching") }),
   },
   {
     re: rx("(.+) is already in use at TIME"),
-    make: ([, hall, time]) => ({ key: "hall_busy", icon: Building2, entity: entity("hall", hall), label: "In use", values: at(time), title: "Hall already in use" }),
+    make: ([, hall, time]) => ({ key: "hall_busy", icon: Building2, entity: entity("hall", hall), label: tr("In use"), values: at(time), title: tr("Hall already in use") }),
   },
   {
     re: rx("(.+) is reserved for another request at TIME"),
-    make: ([, hall, time]) => ({ key: "hall_reserved", icon: Building2, entity: entity("hall", hall), label: "Reserved", values: at(time), title: "Hall reserved" }),
+    make: ([, hall, time]) => ({ key: "hall_reserved", icon: Building2, entity: entity("hall", hall), label: tr("Reserved"), values: at(time), title: tr("Hall reserved") }),
   },
   {
     re: rx("The joint course (.+) is fixed at TIME and cannot be moved"),
-    make: ([, course, time]) => ({ key: "joint_course", icon: GraduationCap, entity: entity("course", course), label: "Joint course", locked: true, values: at(time), title: "Clashes with a joint course" }),
+    make: ([, course, time]) => ({ key: "joint_course", icon: GraduationCap, entity: entity("course", course), label: tr("Joint course"), locked: true, values: at(time), title: tr("Clashes with a joint course") }),
   },
   {
     re: rx("(.+) with (.+) in (.+) needs the same teacher or hall at TIME"),
-    make: ([, course, , , time]) => ({ key: "requested_lesson", icon: CalendarClock, entity: entity("course", course), label: "Requested lesson", values: at(time), title: "Clashes with a requested lesson" }),
+    make: ([, course, , , time]) => ({ key: "requested_lesson", icon: CalendarClock, entity: entity("course", course), label: tr("Requested lesson"), values: at(time), title: tr("Clashes with a requested lesson") }),
   },
   {
     re: rx("(.+) is requested at TIME"),
-    make: ([, course, time]) => ({ key: "course_requested", icon: BookOpen, entity: entity("course", course), label: "Requested time", values: at(time), title: "Clashes with a requested course time" }),
+    make: ([, course, time]) => ({ key: "course_requested", icon: BookOpen, entity: entity("course", course), label: tr("Requested time"), values: at(time), title: tr("Clashes with a requested course time") }),
   },
 ];
 
@@ -323,20 +324,20 @@ export const factOf = (reason) => {
 // Short titles for a problem by the kind of request that failed, used when its
 // cause can't be named in a few words.
 const KIND_TITLES = {
-  teacher_requested_time_windows: "Requested teaching time not honoured",
-  requested_free_period: "Free period can't be kept",
-  course_requested_time_slots: "Requested course time not honoured",
-  requested_assignments: "Requested lesson can't be scheduled",
-  hall_requested_time_windows: "Hall reservation not honoured",
-  required_joint_course_periods: "Joint course doesn't fit",
-  teacher_daily_hours: "Teacher workload exceeded",
-  teacher_weekly_hours: "Weekly workload exceeded",
-  course_daily_frequency: "Course daily limit exceeded",
-  schedule_periods_per_day: "Classes per day out of range",
-  schedule_free_periods_per_day: "Too many free periods",
-  break_period: "Break doesn't fit the school day",
-  operational_period: "School day too short",
-  schedule_period_duration_minutes: "Lessons don't fit the day",
+  get teacher_requested_time_windows() { return tr("Requested teaching time not honoured"); },
+  get requested_free_period() { return tr("Free period can't be kept"); },
+  get course_requested_time_slots() { return tr("Requested course time not honoured"); },
+  get requested_assignments() { return tr("Requested lesson can't be scheduled"); },
+  get hall_requested_time_windows() { return tr("Hall reservation not honoured"); },
+  get required_joint_course_periods() { return tr("Joint course doesn't fit"); },
+  get teacher_daily_hours() { return tr("Teacher workload exceeded"); },
+  get teacher_weekly_hours() { return tr("Weekly workload exceeded"); },
+  get course_daily_frequency() { return tr("Course daily limit exceeded"); },
+  get schedule_periods_per_day() { return tr("Classes per day out of range"); },
+  get schedule_free_periods_per_day() { return tr("Too many free periods"); },
+  get break_period() { return tr("Break doesn't fit the school day"); },
+  get operational_period() { return tr("School day too short"); },
+  get schedule_period_duration_minutes() { return tr("Lessons don't fit the day"); },
 };
 
 const entitiesOf = (issue) =>
@@ -367,7 +368,7 @@ export const describeProblem = (problem) => {
   // In a clash each request's reason is the other request; the rows already say that.
   let causes = conflict?.clash ? [] : common.map(factOf);
   if (conflict?.clash && conflict.slot) {
-    causes = [{ key: "same_time", icon: Clock, label: issues.length === 2 ? "Both requested" : `All ${issues.length} requested`, values: [{ value: tidySpan(conflict.slot) }] }];
+    causes = [{ key: "same_time", icon: Clock, label: issues.length === 2 ? tr("Both requested") : tr("All {{issuesCount}} requested", { issuesCount: issues.length }), values: [{ value: tidySpan(conflict.slot) }] }];
   }
   const window = causes.find((fact) => fact.key === "school_hours")?.window ?? null;
   const causeEntities = causes.map((fact) => fact.entity).filter(Boolean);
@@ -419,11 +420,11 @@ export const describeProblem = (problem) => {
 // What a clash is about, by the kind of request involved. When every request
 // is of one group the heading names it; mixed requests are scheduling requests.
 const CONFLICT_BY_GROUP = {
-  teacher: "Teacher availability conflict",
-  room: "Room allocation conflict",
-  course: "Overlapping course assignments",
-  limit: "Conflicting daily limits",
-  schedule: "Conflicting school hours",
+  get teacher() { return tr("Teacher availability conflict"); },
+  get room() { return tr("Room allocation conflict"); },
+  get course() { return tr("Overlapping course assignments"); },
+  get limit() { return tr("Conflicting daily limits"); },
+  get schedule() { return tr("Conflicting school hours"); },
 };
 
 const joinLabels = (labels) =>
@@ -464,7 +465,7 @@ export const describeConnected = (problem) => {
       heading: problem?.title,
       subject: null,
       slot: null,
-      sentence: "They are held up by the same thing, so they are fixed together.",
+      sentence: tr("They are held up by the same thing, so they are fixed together."),
     };
   }
 
@@ -473,7 +474,7 @@ export const describeConnected = (problem) => {
   const outcome = count === 2 ? "only one can be kept" : "not all of them can be kept";
   return {
     clash: true,
-    heading: CONFLICT_BY_GROUP[only] ?? "Conflicting scheduling requests",
+    heading: CONFLICT_BY_GROUP[only] ?? tr("Conflicting scheduling requests"),
     subject: labels.length === count ? joinLabels(labels) : `${count} requests`,
     slot: sameTime ? issues[0].time : null,
     sentence: sameTime
@@ -511,7 +512,7 @@ export const shortStep = (step) => {
       break;
     case "replace": {
       const swap = change.teacher_id ?? change.hall_id;
-      if (swap) return `${change.teacher_id ? "Teacher" : "Hall"} ${swap.to} instead of ${swap.from}`;
+      if (swap) return `${change.teacher_id ? tr("Teacher") : tr("Hall")} ${swap.to} instead of ${swap.from}`;
       break;
     }
     case "relax":
@@ -526,20 +527,20 @@ export const shortStep = (step) => {
   return friendly(step?.text);
 };
 
-const VERB = { move: "Move", remove: "Drop", modify: "Change" };
+const VERB = { get move() { return tr("Move"); }, get remove() { return tr("Drop"); }, get modify() { return tr("Change"); } };
 
 // The remedies' step labels, said in a few words. Unknown labels return null.
 const STEP_PHRASES = [
-  [rx(String.raw`Allow up to ([\d.]+) teaching hours a (day|week) for (.+) \(the maximum is ([\d.]+)\)`), ([, n, per, who]) => `Raise ${who}'s ${per === "day" ? "daily" : "weekly"} limit to ${n}h`, "Allow more teaching hours"],
-  [rx(String.raw`Allow up to (\d+) periods a day of (.+) \(the maximum is (\d+)\)`), ([, n, course]) => `Allow ${course} ${n} periods a day`, "Allow more periods"],
-  [rx(String.raw`Allow up to (\d+) classes on (\w+) \(the maximum is (\d+)\)`), ([, n, day]) => `Allow ${n} classes on ${day}`, "Allow more classes"],
-  [rx(String.raw`Allow as few as (\d+) classes on (\w+) \(the minimum is (\d+)\)`), ([, n, day]) => `Lower ${day}'s minimum to ${n} classes`, "Allow fewer classes"],
+  [rx(String.raw`Allow up to ([\d.]+) teaching hours a (day|week) for (.+) \(the maximum is ([\d.]+)\)`), ([, n, per, who]) => tr("Raise {{who}}'s {{value}} limit to {{n}}h", { who, value: per === "day" ? tr("daily") : tr("weekly"), n }), "Allow more teaching hours"],
+  [rx(String.raw`Allow up to (\d+) periods a day of (.+) \(the maximum is (\d+)\)`), ([, n, course]) => tr("Allow {{course}} {{n}} periods a day", { course, n }), "Allow more periods"],
+  [rx(String.raw`Allow up to (\d+) classes on (\w+) \(the maximum is (\d+)\)`), ([, n, day]) => tr("Allow {{n}} classes on {{day}}", { n, day }), "Allow more classes"],
+  [rx(String.raw`Allow as few as (\d+) classes on (\w+) \(the minimum is (\d+)\)`), ([, n, day]) => tr("Lower {{day}}'s minimum to {{n}} classes", { day, n }), "Allow fewer classes"],
   [rx(String.raw`Allow up to (\S+) (.+?)(?: on (\w+))? \(currently (\S+)\)`), ([, n, unit, day]) => `Allow ${n} ${unit}${day ? ` on ${day}` : ""}`, "Raise the limit"],
-  [rx(String.raw`Allow (.+) to teach outside their preferred hours on (\w+) TIME`), ([, who, day, time]) => `${who} may teach ${day} ${tidySpan(time)}`, "Allow outside preferred hours"],
-  [rx(String.raw`Make lessons on (\w+) (\d+) minutes long instead of (\d+).*`), ([, day, n]) => `Make ${day}'s lessons ${n} min`, "Shorten lessons"],
-  [rx(String.raw`Use (teacher|hall) (.+) instead for this class on .+`), ([, , name]) => `Use ${name} instead`, null],
-  [rx(String.raw`Move the break on (\w+) to TIME`), ([, day, time]) => `Move ${day}'s break to ${tidySpan(time)}`, "Move the break"],
-  [rx(String.raw`Have no break on (\w+)`), ([, day]) => `No break on ${day}`, "Remove the break"],
+  [rx(String.raw`Allow (.+) to teach outside their preferred hours on (\w+) TIME`), ([, who, day, time]) => tr("{{who}} may teach {{day}} {{tidySpan}}", { who, day, tidySpan: tidySpan(time) }), "Allow outside preferred hours"],
+  [rx(String.raw`Make lessons on (\w+) (\d+) minutes long instead of (\d+).*`), ([, day, n]) => tr("Make {{day}}'s lessons {{n}} min", { day, n }), "Shorten lessons"],
+  [rx(String.raw`Use (teacher|hall) (.+) instead for this class on .+`), ([, , name]) => tr("Use {{name}} instead", { name }), null],
+  [rx(String.raw`Move the break on (\w+) to TIME`), ([, day, time]) => tr("Move {{day}}'s break to {{tidySpan}}", { day, tidySpan: tidySpan(time) }), "Move the break"],
+  [rx(String.raw`Have no break on (\w+)`), ([, day]) => tr("No break on {{day}}", { day }), "Remove the break"],
 ];
 const phraseOf = (step) => {
   for (const [re, say, decision] of STEP_PHRASES) {
@@ -550,7 +551,7 @@ const phraseOf = (step) => {
 };
 const phraseStep = (step) => phraseOf(step)?.text ?? null;
 
-const sessionsWord = (count) => (count === 2 ? "both sessions" : `all ${count} sessions`);
+const sessionsWord = (count) => (count === 2 ? "both sessions" : tr("all {{count}} sessions", { count }));
 
 /**
  * An option that changes the school hours behind a shared cause, worded by
@@ -572,26 +573,26 @@ const wordHoursOption = (option, cause) => {
   const covered = cause.sessions.filter((session) => ids.includes(session.issue.id));
   let decision;
   const only = cause.sessions[0];
-  if (total === 1) decision = only.kind ? `Fit the ${lower(only.kind.label)}` : "Fit the request";
+  if (total === 1) decision = only.kind ? tr("Fit the {{lower}}", { lower: lower(only.kind.label) }) : tr("Fit the request");
   else if (option.fixes?.all || covered.length === total) decision = `Accommodate ${sessionsWord(total)}`;
   else if (covered.length === 1) {
     const [session] = covered;
     // "morning session" only names it when no other session shares the part of the day.
     const unique = session.part && cause.sessions.filter((other) => other.part === session.part).length === 1;
     decision = `Accommodate ${unique ? `${session.part} session` : `the ${session.time} session`}`;
-  } else decision = `Accommodate ${covered.length} of ${total} sessions`;
+  } else decision = tr("Accommodate {{coveredCount}} of {{total}} sessions", { coveredCount: covered.length, total });
 
   const day = possessive(cause.day);
   const earlier = to.start < from.start;
   const later = to.end > from.end;
   const consequence =
     earlier && later
-      ? `Extend ${day} school hours to ${formatSpan(to)}`
+      ? tr("Extend {{day}} school hours to {{formatSpan}}", { day, formatSpan: formatSpan(to) })
       : earlier
-        ? `Extend ${day} opening time to ${pad(to.start)}`
+        ? tr("Extend {{day}} opening time to {{pad}}", { day, pad: pad(to.start) })
         : later
-          ? `Extend ${day} closing time to ${pad(to.end)}`
-          : `Change ${day} school hours to ${formatSpan(to)}`;
+          ? tr("Extend {{day}} closing time to {{pad}}", { day, pad: pad(to.end) })
+          : tr("Change {{day}} school hours to {{formatSpan}}", { day, formatSpan: formatSpan(to) });
 
   return {
     decision,
@@ -621,7 +622,7 @@ export const wordOption = (option, cause = null) => {
     const kind = kindFromText(keep[1]);
     return { decision: kind ? `Keep ${lower(kind.label)}` : title, consequence };
   }
-  if (SHARED.test(title)) return { decision: "Fix the shared cause", consequence };
+  if (SHARED.test(title)) return { decision: tr("Fix the shared cause"), consequence };
   const change = CHANGE.exec(title);
   if (change) {
     const kind = kindFromText(change[1]);
@@ -637,8 +638,8 @@ export const wordOption = (option, cause = null) => {
   const phrase = steps.length === 1 ? phraseOf(step) : null;
   if (phrase?.decision) decision = phrase.decision;
   else if (steps.length === 1 && step) {
-    if (step.action === "replace") decision = swap.teacher_id ? "Use another teacher" : swap.hall_id ? "Use another hall" : null;
-    else if (step.action === "relax") decision = swap.allow_outside_preference ? "Allow outside preferred hours" : "Raise the limit";
+    if (step.action === "replace") decision = swap.teacher_id ? tr("Use another teacher") : swap.hall_id ? tr("Use another hall") : null;
+    else if (step.action === "relax") decision = swap.allow_outside_preference ? tr("Allow outside preferred hours") : tr("Raise the limit");
     else if (VERB[step.action] && kind) decision = `${VERB[step.action]} ${lower(kind.label)}`;
   }
   // A single move reads best as the change itself: "11:00–12:00 → 14:00–15:00".
@@ -658,7 +659,7 @@ export const wordOption = (option, cause = null) => {
 /** "Resolves both", "Resolves all 3", "Resolves 1 of 2"; nothing when it resolves the only issue. */
 export const fixesText = (fixes) => {
   if (!fixes) return null;
-  if (fixes.all) return fixes.of > 2 ? `Resolves all ${fixes.of}` : fixes.of === 2 ? "Resolves both" : null;
+  if (fixes.all) return fixes.of > 2 ? tr("Resolves all {{of}}", { of: fixes.of }) : fixes.of === 2 ? tr("Resolves both") : null;
   return `Resolves ${fixes.count} of ${fixes.of}`;
 };
 

@@ -113,7 +113,7 @@ function CreateSchoolBranch({ handleClose }) {
   const { data, isLoading, error, refetch } = useGetSchoolBranchCreationOptions();
   const { mutate: createBranch, isPending } = useCreateSchoolBranch(handleClose);
   const { formError, errorBannerRef, setClientError, handleServerError, clearFormError } =
-    useFormError("Couldn't create the branch");
+    useFormError(tr("Couldn't create the branch"));
 
   const options = data?.data;
   const shared = options?.shared;
@@ -192,7 +192,7 @@ function CreateSchoolBranch({ handleClose }) {
   const goNext = async () => {
     if (!canContinue) {
       await touchStep();
-      if (step === 1 && nameTaken) setClientError("Name in use", "This school already has a branch with this name.");
+      if (step === 1 && nameTaken) setClientError(tr("Name in use"), tr("This school already has a branch with this name."));
       return;
     }
     clearFormError();
@@ -210,7 +210,7 @@ function CreateSchoolBranch({ handleClose }) {
   if (error) {
     return (
       <div className="p-3">
-        <QueryErrorState error={error} fallbackTitle="Couldn't load branch options" onRetry={refetch} />
+        <QueryErrorState error={error} fallbackTitle={tr("Couldn't load branch options")} onRetry={refetch} />
       </div>
     );
   }
@@ -223,7 +223,7 @@ function CreateSchoolBranch({ handleClose }) {
         <FormErrorBanner ref={errorBannerRef} error={formError} onDismiss={clearFormError} />
 
         {step === 1 && (
-          <FlowStep number={1} total={STEPS.length} title={tr("Branch")} context={schoolName} tip={`It joins ${schoolName}.`}>
+          <FlowStep number={1} total={STEPS.length} title={tr("Branch")} context={schoolName} tip={tr("It joins {{schoolName}}.", { schoolName })}>
             <div key="branch" className="d-flex flex-column gap-3">
               <Field label={tr("Branch name")}>
                 <TextInput
@@ -287,7 +287,7 @@ function CreateSchoolBranch({ handleClose }) {
         )}
 
         {step === 2 && (
-          <FlowStep number={2} total={STEPS.length} title={tr("Admin")} context={branch.name} tip="They'll run the new branch.">
+          <FlowStep number={2} total={STEPS.length} title={tr("Admin")} context={branch.name} tip={tr("They'll run the new branch.")}>
             <div key="admin" className="d-flex flex-column gap-3">
               <div className="d-flex gap-2">
                 <div className="w-50">
@@ -352,7 +352,7 @@ function CreateSchoolBranch({ handleClose }) {
                 onSelect={() => setMode("shared")}
                 detail={
                   shared?.available
-                    ? `${shared.plan?.name} · until ${shortDate(shared.end_date)} · ${shared.days_left} days left`
+                    ? tr("{{name}} · until {{shortDate}} · {{days_left}} days left", { name: shared.plan?.name, shortDate: shortDate(shared.end_date), days_left: shared.days_left })
                     : shared?.reason
                 }
               >
@@ -365,7 +365,7 @@ function CreateSchoolBranch({ handleClose }) {
               <ChoiceCard
                 icon={CreditCard}
                 title={tr("Its own plan")}
-                detail="Pay for a separate plan for this branch."
+                detail={tr("Pay for a separate plan for this branch.")}
                 selected={mode === "new"}
                 onSelect={() => setMode("new")}
               />
@@ -376,7 +376,7 @@ function CreateSchoolBranch({ handleClose }) {
                   {plansQuery.isLoading ? (
                     <RectangleSkeleton width="100%" height="5rem" />
                   ) : plansQuery.error ? (
-                    <QueryErrorState error={plansQuery.error} fallbackTitle="Couldn't load plans" onRetry={plansQuery.refetch} />
+                    <QueryErrorState error={plansQuery.error} fallbackTitle={tr("Couldn't load plans")} onRetry={plansQuery.refetch} />
                   ) : (
                     <div className="semester-choices d-grid gap-2">
                       {plans.map((item) => (
@@ -431,7 +431,7 @@ function CreateSchoolBranch({ handleClose }) {
                     <span className="d-flex align-items-center gap-1 text-iron-600">
                       <Sparkles size={13} strokeWidth={1.75} />
                       {mode === "shared"
-                        ? `Shares ${shared.plan?.name} until ${shortDate(shared.end_date)}`
+                        ? tr("Shares {{name}} until {{shortDate}}", { name: shared.plan?.name, shortDate: shortDate(shared.end_date) })
                         : `${plan.name} · ${plan.country?.currency} ${formatNumber(parseFloat(plan.price || 0))} via ${method.name}`}
                     </span>
                   </div>
@@ -443,9 +443,9 @@ function CreateSchoolBranch({ handleClose }) {
       </div>
 
       <FlowFooter
-        backLabel={step === 1 ? "School" : STEPS[step - 2]}
+        backLabel={step === 1 ? tr("School") : STEPS[step - 2]}
         onBack={goBack}
-        primaryLabel={step < STEPS.length ? "Next" : mode === "new" && plan ? `Pay & create branch` : "Create branch"}
+        primaryLabel={step < STEPS.length ? tr("Next") : mode === "new" && plan ? tr("Pay & create branch") : tr("Create branch")}
         onPrimary={goNext}
         canContinue={canContinue}
         isPending={isPending}

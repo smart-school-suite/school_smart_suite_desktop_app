@@ -8,7 +8,7 @@ import SearchInput from "../../components/FormComponents/InputComponents/SearchI
 import { useGetAssignedHalls } from "../../hooks/specialtyHall/useGetAssignedHalls";
 import { SpecialtyIcon } from "../../icons/Icons";
 import Button from "../../components/Buttons/Button";
-import T from "../../i18n/T";
+import T, { tr } from "../../i18n/T";
 import { translateServer } from "../../i18n/serverText";
 function ViewAssignedHall({ handleClose = () => {}, drawerData }) {
   const specialtyId = drawerData?.id;
@@ -76,7 +76,7 @@ function ViewAssignedHall({ handleClose = () => {}, drawerData }) {
         </div>
 
         <SearchInput
-          placeholder={"Search Hall............"}
+          placeholder={tr("Search Hall............")}
           value={searchTerm}
           onChange={(val) => setSearchTerm(val ?? "")}
           hotkey="Ctrl+K"
@@ -117,11 +117,11 @@ function ViewAssignedHall({ handleClose = () => {}, drawerData }) {
               <NotFoundError
                 title={
                   translateServer(assignedHallError?.response?.data?.errors?.title) ??
-                  "An Error Occurred"
+                  tr("An Error Occurred")
                 }
                 description={
                   translateServer(assignedHallError?.response?.data?.errors?.description) ??
-                  "Unable to load assigned halls."
+                  tr("Unable to load assigned halls.")
                 }
               />
             ) : filteredHalls.length === 0 ? (
@@ -130,7 +130,7 @@ function ViewAssignedHall({ handleClose = () => {}, drawerData }) {
                   <div className="d-flex flex-column align-items-center gap-2 text-center my-3">
                     <img
                       src="/sss-maskot/404.png"
-                      alt="No matching halls found"
+                      alt={tr("No matching halls found")}
                       style={{
                         height: "120px",
                         width: "120px",
@@ -154,7 +154,7 @@ function ViewAssignedHall({ handleClose = () => {}, drawerData }) {
                   <div className="d-flex flex-column align-items-center gap-2 text-center my-3">
                     <img
                       src="/sss-maskot/404.png"
-                      alt="No assigned halls"
+                      alt={tr("No assigned halls")}
                       style={{
                         height: "120px",
                         width: "120px",
@@ -177,7 +177,7 @@ function ViewAssignedHall({ handleClose = () => {}, drawerData }) {
                     <div className="d-flex flex-column gap-2">
                       <div className="d-flex flex-column gap-2">
                         <span className="font-size-sm fw-semibold">
-                          {item?.name ?? "Unnamed Hall"}
+                          {item?.name ?? tr("Unnamed Hall")}
                         </span>
 
                         <div className="d-flex flex-row align-items-center flex-wrap gap-2">

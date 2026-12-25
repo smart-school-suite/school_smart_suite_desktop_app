@@ -19,7 +19,7 @@ import T, { tr } from "../../i18n/T";
 import { translateServer } from "../../i18n/serverText";
 
 // The stored status (pending / active / expired) in the words used for exams.
-const STATUS_LABEL = { upcoming: "Upcoming", active: "Active", finished: "Ended" };
+const STATUS_LABEL = { get upcoming() { return tr("Upcoming"); }, get active() { return tr("Active"); }, get finished() { return tr("Ended"); } };
 
 /** "15 weeks · 105 days" for long periods, "12 days" for short ones. */
 function durationLabel(days) {

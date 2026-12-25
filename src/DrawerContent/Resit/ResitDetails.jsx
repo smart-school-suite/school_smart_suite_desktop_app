@@ -17,41 +17,41 @@ function detailRows(resit, currency) {
   const level = [resit.level_name, resit.level_number && `(${resit.level_number})`].filter(Boolean).join(" ");
   const score =
     resit.resit_score == null
-      ? "Not evaluated yet"
+      ? tr("Not evaluated yet")
       : [resit.resit_score, resit.resit_grade && `· ${resit.resit_grade}`, resit.resit_grade_status && `· ${resit.resit_grade_status}`]
           .filter(Boolean)
           .join(" ");
 
   return [
-    { label: "Student Name", value: resit.student_name ?? "-" },
-    { label: "Username", value: resit.student_username ? `@${resit.student_username}` : "-" },
-    { label: "Course Title", value: resit.course_title ?? "-" },
-    { label: "Course Code", value: resit.course_code ?? "-" },
-    { label: "Course Credit", value: resit.course_credit ?? "-" },
-    { label: "Exam Name", value: resit.exam_name ?? "-" },
-    { label: "Semester", value: resit.semester ?? "-" },
-    { label: "Academic Year", value: resit.academic_year ?? "-" },
-    { label: "Specialty Name", value: resit.specialty_name ?? "-" },
-    { label: "Level", value: level || "-" },
-    { label: "Carry Over", value: resit.is_carry_over ? tr("Yes") : tr("No") },
-    { label: "Attempts", value: resit.attempts ?? 0 },
-    { label: "Resit Fee", value: money(resit.resit_fee) },
+    { label: tr("Student Name"), value: resit.student_name ?? "-" },
+    { label: tr("Username"), value: resit.student_username ? `@${resit.student_username}` : "-" },
+    { label: tr("Course Title"), value: resit.course_title ?? "-" },
+    { label: tr("Course Code"), value: resit.course_code ?? "-" },
+    { label: tr("Course Credit"), value: resit.course_credit ?? "-" },
+    { label: tr("Exam Name"), value: resit.exam_name ?? "-" },
+    { label: tr("Semester"), value: resit.semester ?? "-" },
+    { label: tr("Academic Year"), value: resit.academic_year ?? "-" },
+    { label: tr("Specialty Name"), value: resit.specialty_name ?? "-" },
+    { label: tr("Level"), value: level || "-" },
+    { label: tr("Carry Over"), value: resit.is_carry_over ? tr("Yes") : tr("No") },
+    { label: tr("Attempts"), value: resit.attempts ?? 0 },
+    { label: tr("Resit Fee"), value: money(resit.resit_fee) },
     // amount_paid and balance are for the current attempt: a failed resit is paid again.
-    { label: "Amount Paid", value: money(resit.amount_paid) },
-    { label: "Balance", value: money(resit.balance) },
+    { label: tr("Amount Paid"), value: money(resit.amount_paid) },
+    { label: tr("Balance"), value: money(resit.balance) },
     ...(resit.total_paid != null && Number(resit.total_paid) !== Number(resit.amount_paid)
-      ? [{ label: "Paid Across All Attempts", value: money(resit.total_paid) }]
+      ? [{ label: tr("Paid Across All Attempts"), value: money(resit.total_paid) }]
       : []),
-    { label: "Payment Status", value: <Badge status={resit.payment_status} /> },
+    { label: tr("Payment Status"), value: <Badge status={resit.payment_status} /> },
     {
-      label: "Payments",
+      label: tr("Payments"),
       value: resit.transactions
-        ? `${resit.transactions} ${resit.transactions === 1 ? "payment" : "payments"} · last on ${when(resit.last_paid_at)}`
-        : "No payments yet",
+        ? tr("{{transactions}} {{value}} · last on {{when}}", { transactions: resit.transactions, value: resit.transactions === 1 ? tr("payment") : tr("payments"), when: when(resit.last_paid_at) })
+        : tr("No payments yet"),
     },
-    { label: "Resit Score", value: score },
-    { label: "Updated At", value: when(resit.updated_at) },
-    { label: "Created At", value: when(resit.created_at) },
+    { label: tr("Resit Score"), value: score },
+    { label: tr("Updated At"), value: when(resit.updated_at) },
+    { label: tr("Created At"), value: when(resit.created_at) },
   ];
 }
 

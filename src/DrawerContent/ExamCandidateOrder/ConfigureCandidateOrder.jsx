@@ -31,7 +31,7 @@ function ConfigureCandidateOrder({ drawerData, handleClose }) {
   if (error) {
     return (
       <div className="p-2">
-        <QueryErrorState error={error} fallbackTitle="Couldn't load this exam's halls" onRetry={refetch} />
+        <QueryErrorState error={error} fallbackTitle={tr("Couldn't load this exam's halls")} onRetry={refetch} />
       </div>
     );
   }

@@ -16,7 +16,7 @@ function BulkDeleteExam({ handleClose, resetAll, rowData, bulkData }) {
       nouns={tr("exams")}
       items={items.map((item) => ({ id: item.id, label: labelOf(item, "exam_name", "exam_type") }))}
       outcomes={OUTCOMES}
-      errorTitle="Failed To Bulk Delete Exam"
+      errorTitle={tr("Failed To Bulk Delete Exam")}
       onDelete={(options) => mutate({ examIds: items.map((item) => ({ exam_id: item.id })) }, options)}
       isPending={isPending}
       handleClose={handleClose}

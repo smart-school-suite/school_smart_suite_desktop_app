@@ -7,6 +7,7 @@ import { formatDuration, formatTime } from "../utils/semesterTimetable/timeUtils
 import { useJointCourseKind } from "./jointCourseKinds";
 import { CautionRow, SEVERITY, schedulingCautions } from "./SchedulingCautionsDrawer";
 import { examNoun, linkedSpecialties, SpecialtyRow } from "./steps/LinkedSpecialtiesDialog";
+import T, { tr } from "../i18n/T";
 
 const card = { backgroundColor: "var(--surface-card, #fff)" };
 
@@ -38,7 +39,7 @@ export default function JointExamDetailsDrawer({ drawerData, handleClose }) {
                 {[course.course?.code, copy.category, course.exam_type?.name].filter(Boolean).join(" · ")}
               </span>
             </div>
-            <Badge variant="success" className="text-nowrap flex-shrink-0">{course.status_label ?? "Time set"}</Badge>
+            <Badge variant="success" className="text-nowrap flex-shrink-0">{course.status_label ?? tr("Time set")}</Badge>
           </div>
           {slot && (
             <div className="border-top px-2 py-2 d-flex flex-column gap-1">
@@ -49,13 +50,13 @@ export default function JointExamDetailsDrawer({ drawerData, handleClose }) {
             </div>
           )}
           <div className="d-flex border-top">
-            <Fact label="Duration" value={slot ? formatDuration(slot.duration_minutes) : null} />
-            <Fact label="Specialties" value={`${included.length} of ${all.length}`} />
-            <Fact label="Candidates" value={candidates || null} last />
+            <Fact label={tr("Duration")} value={slot ? formatDuration(slot.duration_minutes) : null} />
+            <Fact label={tr("Specialties")} value={`${included.length} of ${all.length}`} />
+            <Fact label={tr("Candidates")} value={candidates || null} last />
           </div>
         </section>
 
-        <section className="d-flex flex-column gap-1" aria-label="Participating specialties">
+        <section className="d-flex flex-column gap-1" aria-label={tr("Participating specialties")}>
           <span className="font-size-xs fw-semibold text-iron-500 d-inline-flex align-items-center gap-1">
             <Users size={13} aria-hidden="true" /> Participating specialties · {included.length}
           </span>
@@ -66,16 +67,16 @@ export default function JointExamDetailsDrawer({ drawerData, handleClose }) {
           </ul>
           {excluded.length > 0 && (
             <span className="font-size-xs text-iron-500">
-              Students of a specialty that is not included are not checked for free times.
+              <T>Students of a specialty that is not included are not checked for free times.</T>
             </span>
           )}
         </section>
 
-        <section className="d-flex flex-column gap-1" aria-label="Scheduling cautions">
+        <section className="d-flex flex-column gap-1" aria-label={tr("Scheduling cautions")}>
           <span className="font-size-xs fw-semibold text-iron-500">Scheduling cautions · {cautions.length}</span>
           {cautions.length === 0 ? (
             <span className="d-flex align-items-center gap-2 border rounded-3 p-2 text-fern-600" style={card}>
-              <ShieldCheck size={16} aria-hidden="true" /> Nothing needs attention.
+              <ShieldCheck size={16} aria-hidden="true" /> <T>Nothing needs attention.</T>
             </span>
           ) : (
             <ul className="list-unstyled m-0 border rounded-3 px-2" style={card}>
@@ -91,12 +92,12 @@ export default function JointExamDetailsDrawer({ drawerData, handleClose }) {
 
       <div className="drawer-footer font-size-sm">
         <div className="d-flex flex-row align-items-center justify-content-between gap-2 w-100 p-2 border-top">
-          <Button variant="ghost" onClick={() => handleClose?.()}>Close</Button>
+          <Button variant="ghost" onClick={() => handleClose?.()}><T>Close</T></Button>
           <div className="d-flex flex-row align-items-center gap-2">
             <Button variant="ghost" danger icon={Trash2} disabled={removing} onClick={() => onRemove?.(handleClose)}>
-              {removing ? "Removing…" : "Remove time"}
+              {removing ? tr("Removing…") : tr("Remove time")}
             </Button>
-            <Button icon={Sparkles} onClick={() => onChangeTime?.()}>Change time</Button>
+            <Button icon={Sparkles} onClick={() => onChangeTime?.()}><T>Change time</T></Button>
           </div>
         </div>
       </div>

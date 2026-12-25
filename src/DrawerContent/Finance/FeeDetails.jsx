@@ -227,11 +227,11 @@ export function TuitionFeeDetails({ drawerData, handleClose }) {
     <FeeDetails
       fee={f}
       handleClose={handleClose}
-      feeLabel="Tuition fee"
+      feeLabel={tr("Tuition fee")}
       feeRows={[
-        { label: "Department", value: f.department },
-        { label: "Academic year", value: f.school_year },
-        { label: "Payment format", value: f.payment_format ? (oneTime ? tr("One time") : tr("Installments")) : null },
+        { label: tr("Department"), value: f.department },
+        { label: tr("Academic year"), value: f.school_year },
+        { label: tr("Payment format"), value: f.payment_format ? (oneTime ? tr("One time") : tr("Installments")) : null },
       ]}
       amounts={{ amount: f.tuition_fee_total, paid: f.amount_paid, balance: f.amount_left, status: f.status }}
       payments={payments}
@@ -250,8 +250,8 @@ export function RegistrationFeeDetails({ drawerData, handleClose }) {
     <FeeDetails
       fee={f}
       handleClose={handleClose}
-      feeLabel={f.title || "Registration fee"}
-      feeRows={[{ label: "Academic year", value: f.school_year }]}
+      feeLabel={f.title || tr("Registration fee")}
+      feeRows={[{ label: tr("Academic year"), value: f.school_year }]}
       amounts={{ amount: f.amount, paid: f.amount_paid, balance: f.balance, status: f.status }}
       payments={payments}
     />
@@ -265,10 +265,10 @@ export function AdditionalFeeDetails({ drawerData, handleClose }) {
     <FeeDetails
       fee={f}
       handleClose={handleClose}
-      feeLabel={f.category || "Additional fee"}
+      feeLabel={f.category || tr("Additional fee")}
       feeRows={[
-        { label: "Reason", value: f.reason },
-        { label: "Due date", value: f.due_date ? formatDate(f.due_date, "dd MMM yyyy") : null },
+        { label: tr("Reason"), value: f.reason },
+        { label: tr("Due date"), value: f.due_date ? formatDate(f.due_date, "dd MMM yyyy") : null },
       ]}
       amounts={{ amount: f.amount, paid: f.amount_paid, balance: f.balance, status: f.status }}
       payments={payments}
@@ -283,18 +283,18 @@ export function ResitFeeDetails({ drawerData, handleClose }) {
     <FeeDetails
       fee={f}
       handleClose={handleClose}
-      feeLabel={[f.course_code, f.course_title].filter(Boolean).join(" · ") || "Resit fee"}
+      feeLabel={[f.course_code, f.course_title].filter(Boolean).join(" · ") || tr("Resit fee")}
       feeRows={[
         {
-          label: "Exam",
+          label: tr("Exam"),
           value:
             f.semester && !String(f.exam_name ?? "").toLowerCase().includes(String(f.semester).toLowerCase())
               ? [f.exam_name, f.semester].filter(Boolean).join(" · ")
               : f.exam_name,
         },
-        { label: "Credit", value: f.course_credit ? String(f.course_credit) : null },
-        { label: "Attempts", value: f.attempts ? String(f.attempts) : null },
-        { label: "Academic year", value: f.school_year },
+        { label: tr("Credit"), value: f.course_credit ? String(f.course_credit) : null },
+        { label: tr("Attempts"), value: f.attempts ? String(f.attempts) : null },
+        { label: tr("Academic year"), value: f.school_year },
       ]}
       amounts={{ amount: f.resit_fee, paid: f.amount_paid, balance: f.balance, status: f.payment_status }}
       payments={payments}

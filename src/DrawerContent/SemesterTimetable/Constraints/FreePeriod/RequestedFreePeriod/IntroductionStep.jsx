@@ -10,7 +10,7 @@ function IntroductionStep({ nextStep }) {
   return (
     <WizardStep
       title={tr("See what a free period does")}
-      footer={<WizardFooter onNext={nextStep} nextLabel="Get started" />}
+      footer={<WizardFooter onNext={nextStep} nextLabel={tr("Get started")} />}
     >
       <Section>
         <FreePeriodPlayground />

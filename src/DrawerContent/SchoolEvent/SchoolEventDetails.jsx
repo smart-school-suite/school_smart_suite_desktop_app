@@ -102,7 +102,7 @@ function SchoolEventDetails({ handleClose, drawerData }) {
                     {event?.event_category?.name}
                   </span>
                   <span className="fw-semibold">
-                    {event?.title || "Untitled draft"}
+                    {event?.title || tr("Untitled draft")}
                   </span>
                 </div>
               </div>

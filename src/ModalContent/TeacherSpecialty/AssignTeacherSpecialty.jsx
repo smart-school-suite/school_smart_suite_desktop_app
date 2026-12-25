@@ -25,11 +25,11 @@ function AssignTeacherSpecialty({ handleClose, rowData }) {
   } = useGetAssignableTeachers(rowData?.specialtyId);
   const { mutate: assignTeacher, isPending: isAssigning } = useAssignTeachers();
   const { formError, errorBannerRef, setClientError, handleServerError, clearFormError } =
-    useFormError("Failed To Assign Teacher Specialty");
+    useFormError(tr("Failed To Assign Teacher Specialty"));
   const [selectedTeachers, setSelectedTeachers] = useState([]);
   const handleAssignTeachers = () => {
     if (selectedTeachers.length < 1) {
-      setClientError("Teachers Required", "You must select atleast a one teacher before assigning to this specialty");
+      setClientError(tr("Teachers Required"), tr("You must select atleast a one teacher before assigning to this specialty"));
       return;
     }
     clearFormError();
@@ -233,7 +233,7 @@ function AssignTeacherSpecialty({ handleClose, rowData }) {
                   }
                   description={
                     translateServer(teachersError?.response?.data?.errors?.description) ||
-                    "Something went wrong"
+                    tr("Something went wrong")
                   }
                 />
               ) : (
@@ -264,7 +264,7 @@ function AssignTeacherSpecialty({ handleClose, rowData }) {
               onClick={() => handleAssignTeachers()}
               loading={isAssigning}
             >
-              {`Assign Teacher ${selectedTeachers.length}`}
+              {tr("Assign Teacher {{selectedTeachersCount}}", { selectedTeachersCount: selectedTeachers.length })}
             </Button>
           </div>
         </div>

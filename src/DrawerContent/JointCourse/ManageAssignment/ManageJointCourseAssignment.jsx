@@ -29,7 +29,7 @@ function ManageJointCourseAssignment({ handleClose, drawerData }) {
     useGetJointCourseAssignment(courseId);
   const save = useSaveJointCourseAssignment(courseId);
   const { formError, errorBannerRef, handleServerError, clearFormError } =
-    useFormError("Couldn't update the assignment");
+    useFormError(tr("Couldn't update the assignment"));
 
   const [view, setView] = useState(VIEW.OVERVIEW);
   const [selectedId, setSelectedId] = useState(null);
@@ -91,7 +91,7 @@ function ManageJointCourseAssignment({ handleClose, drawerData }) {
               <RectangleSkeleton width="100%" height="7rem" borderRadius={10} />
             </div>
           ) : error ? (
-            <QueryErrorState error={error} fallbackTitle="Couldn't load this course's assignment" onRetry={refetch} />
+            <QueryErrorState error={error} fallbackTitle={tr("Couldn't load this course's assignment")} onRetry={refetch} />
           ) : (
             <>
               {view === VIEW.OVERVIEW && (

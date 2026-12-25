@@ -73,14 +73,14 @@ function ConfigureFreePeriodsStep({ nextStep, previousStep }) {
         <WizardFooter
           onBack={previousStep}
           onNext={nextStep}
-          nextLabel="Review free periods"
+          nextLabel={tr("Review free periods")}
           nextDisabled={totalPicked === 0}
-          hint="Pick at least one period"
+          hint={tr("Pick at least one period")}
         />
       }
     >
       {days.length === 0 ? (
-        <EmptyState title={tr("No days selected")} text="Go back and choose the days that should include free periods." />
+        <EmptyState title={tr("No days selected")} text={tr("Go back and choose the days that should include free periods.")} />
       ) : (
         <>
           <SegmentedTabs
@@ -98,12 +98,12 @@ function ConfigureFreePeriodsStep({ nextStep, previousStep }) {
             {!layout ? (
               <EmptyState
                 icon="lucide:clock-alert"
-                title={`No periods on ${dayLabel(day)} yet`}
-                text="Set the operating hours and period length first."
+                title={tr("No periods on {{dayLabel}} yet", { dayLabel: dayLabel(day) })}
+                text={tr("Set the operating hours and period length first.")}
               />
             ) : (
               <Section
-                label={picked ? `${picked} of ${layout.periods.length} free` : `Pick the periods to keep free`}
+                label={picked ? `${picked} of ${layout.periods.length} free` : tr("Pick the periods to keep free")}
                 action={
                   current.length > 0 && (
                     <Button
@@ -133,14 +133,14 @@ function ConfigureFreePeriodsStep({ nextStep, previousStep }) {
             )}
 
             {stray.length > 0 && (
-              <Section label={tr("No longer match a period")} hint="These would be skipped. Remove them or pick a period above.">
+              <Section label={tr("No longer match a period")} hint={tr("These would be skipped. Remove them or pick a period above.")}>
                 <ul className="cw-periods" role="list">
                   {stray.map((slot) => (
                     <li key={slot.id} className="cw-period cw-period--stray">
                       <span className="cw-period__range">
                         {slot.start_time?.value && slot.end_time?.value
                           ? rangeLabel(slot.start_time.value, slot.end_time.value)
-                          : "Time not set"}
+                          : tr("Time not set")}
                       </span>
                       <Button
                         variant="ghost"

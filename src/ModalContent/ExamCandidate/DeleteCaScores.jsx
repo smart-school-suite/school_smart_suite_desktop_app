@@ -17,7 +17,7 @@ function DeleteCaScores({ handleClose, rowData }) {
       description={tr("All of {{name}}'s CA scores for this exam will be permanently deleted. This can't be undone.", { name: labelOf(rowData, "student_name") || tr("the candidate") })}
       items={rowData ? [{ id: rowData.id, label: labelOf(rowData, "student_name") }] : []}
       outcomes={OUTCOMES}
-      errorTitle="Failed To Delete Ca Scores"
+      errorTitle={tr("Failed To Delete Ca Scores")}
       onDelete={(options) => mutate(rowData?.id, options)}
       isPending={isPending}
       handleClose={handleClose}

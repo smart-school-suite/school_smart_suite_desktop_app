@@ -3,6 +3,7 @@ import { deleteResitTimetable } from "../../services/resitExamTimetable";
 import toast from "react-hot-toast";
 import ToastDanger from "../../components/Toast/ToastDanger";
 import ToastSuccess from "../../components/Toast/ToastSuccess";
+import { tr } from "../../i18n/T";
 export const useDeleteResitTimetable = (handleClose) => {
   const queryClient = useQueryClient();
   return useMutation({
@@ -16,8 +17,8 @@ export const useDeleteResitTimetable = (handleClose) => {
 
       toast.custom(
         <ToastSuccess
-          title={"Delete Successfull"}
-          description={"Timetable deleted Successfully"}
+          title={tr("Delete Successfull")}
+          description={tr("Timetable deleted Successfully")}
         />
       );
     },

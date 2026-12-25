@@ -4,6 +4,7 @@ import toast from "react-hot-toast";
 import ToastWarning from "../../components/Toast/ToastWarning";
 import ToastSuccess from "../../components/Toast/ToastSuccess";
 import ToastDanger from "../../components/Toast/ToastDanger";
+import { tr } from "../../i18n/T";
 export const useCreateTimetableByPreference = (handleClose) => {
   const queryClient = useQueryClient();
   return useMutation({
@@ -20,8 +21,8 @@ export const useCreateTimetableByPreference = (handleClose) => {
 
       toast.custom(
         <ToastSuccess
-          title={"Timetable Created Successfully"}
-          description={"Your timetable has been created successfully."}
+          title={tr("Timetable Created Successfully")}
+          description={tr("Your timetable has been created successfully.")}
         />
       );
     },

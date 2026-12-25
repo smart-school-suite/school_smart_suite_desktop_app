@@ -41,7 +41,7 @@ function SchoolExpenseDetails({ handleClose, drawerData }) {
             <div className="border rounded-3 d-flex flex-column gap-1 p-2">
               <div className="d-flex flex-row align-items-center justify-content-between gap-2">
                 <span className="font-size-sm fw-semibold text-truncate">
-                  {expense.category_name || "Uncategorised"}
+                  {expense.category_name || tr("Uncategorised")}
                 </span>
                 {expense.category_status && <Badge status={expense.category_status} />}
               </div>

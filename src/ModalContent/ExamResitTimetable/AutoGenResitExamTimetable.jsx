@@ -20,7 +20,7 @@ import { NotFoundError } from "../../components/errors/Error";
 import FormErrorBanner from "../../components/errors/FormErrorBanner";
 import { useFormError } from "../../hooks/form/useFormError";
 import Button from "../../components/Buttons/Button";
-import T from "../../i18n/T";
+import T, { tr } from "../../i18n/T";
 import { translateServer } from "../../i18n/serverText";
 function AutoGenResitExamTimetable({ handleClose, rowData }) {
   const darkMode = useSelector((state) => state.theme.darkMode);
@@ -147,7 +147,7 @@ function TimetableConfig({
             <T>Min Daily Courses</T>
           </label>
           <NumberInput
-            placeholder={"Enter Minimum Daily Courses"}
+            placeholder={tr("Enter Minimum Daily Courses")}
             onChange={(value) =>
               handleSetFormData("value", value, "min_course_per_day")
             }
@@ -161,9 +161,9 @@ function TimetableConfig({
               required: true,
               integerOnly: true,
               messages: {
-                required: "Min Courses Per Day Required",
-                min: "Min Courses Per Day Must Be Atleast 1",
-                max: "Min Courses Per Day Must Not Exceed 10",
+                required: tr("Min Courses Per Day Required"),
+                min: tr("Min Courses Per Day Must Be Atleast 1"),
+                max: tr("Min Courses Per Day Must Not Exceed 10"),
               },
             })}
             ref={minDailyCourseRef}
@@ -174,7 +174,7 @@ function TimetableConfig({
             <T>Max Daily Courses</T>
           </label>
           <NumberInput
-            placeholder={"Enter Maximum Daily Courses"}
+            placeholder={tr("Enter Maximum Daily Courses")}
             onChange={(value) =>
               handleSetFormData("value", value, "max_course_per_day")
             }
@@ -188,9 +188,9 @@ function TimetableConfig({
               required: true,
               integerOnly: true,
               messages: {
-                required: "Max Courses Per Day Required",
-                min: "Max Courses Per Day Must Be Atleast 1",
-                max: "Max Courses Per Day Must Not Exceed 10",
+                required: tr("Max Courses Per Day Required"),
+                min: tr("Max Courses Per Day Must Be Atleast 1"),
+                max: tr("Max Courses Per Day Must Not Exceed 10"),
               },
             })}
             ref={maxDailyCourseRef}
@@ -203,7 +203,7 @@ function TimetableConfig({
         </label>
         <InputGroup
           InputGroupText="min"
-          placeholder={"Enter Course Length In Minutes"}
+          placeholder={tr("Enter Course Length In Minutes")}
           onChange={(value) =>
             handleSetFormData("value", value, "course_duration")
           }
@@ -216,9 +216,9 @@ function TimetableConfig({
             max: 1440,
             required: true,
             messages: {
-              min: "Course Length Must Be Atleast 30 Minutes Long",
-              max: "Course Length Must Not Exceed 1440 Minutes Long (24 Hours Long",
-              required: "Course Length Required",
+              min: tr("Course Length Must Be Atleast 30 Minutes Long"),
+              max: tr("Course Length Must Not Exceed 1440 Minutes Long (24 Hours Long"),
+              required: tr("Course Length Required"),
             },
           })}
           ref={courseLengthRef}
@@ -237,7 +237,7 @@ function TimetableConfig({
           onClick={async () => {
             const prevalidation = await handlePrevalidation();
             if (!allFieldsValid(prevalidation)) {
-              setClientError("Invalid Fields", "Please ensure all fields are valid before Generating Timetable");
+              setClientError(tr("Invalid Fields"), tr("Please ensure all fields are valid before Generating Timetable"));
               return;
             }
             handleToggleActive("timetablePreview");

@@ -10,7 +10,7 @@ function TeacherRequestedSlotIntroductionStep({ nextStep }) {
   return (
     <WizardStep
       title={tr("See what a time window does")}
-      footer={<WizardFooter onNext={nextStep} nextLabel="Get started" />}
+      footer={<WizardFooter onNext={nextStep} nextLabel={tr("Get started")} />}
     >
       <Section>
         <TeacherWindowPlayground />

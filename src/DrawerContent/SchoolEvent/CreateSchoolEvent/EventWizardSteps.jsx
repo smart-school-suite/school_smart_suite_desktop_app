@@ -1,5 +1,6 @@
 import { createContext, useContext } from "react";
 import WizardStepBar from "../../../components/Wizard/WizardStepBar";
+import { tr } from "../../../i18n/T";
 
 /**
  * Shared state of the create / edit-draft event drawer: the steps, where the
@@ -14,5 +15,5 @@ export const useEventWizard = () => useContext(EventWizardContext);
 export function EventWizardStepBar() {
   const wizard = useEventWizard();
   if (!wizard) return null;
-  return <WizardStepBar {...wizard} ariaLabel="Event steps" layoutId="event-wizard-active-step" />;
+  return <WizardStepBar {...wizard} ariaLabel={tr("Event steps")} layoutId="event-wizard-active-step" />;
 }

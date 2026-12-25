@@ -34,7 +34,7 @@ function CoverPreview({ cover, content }) {
             {cover.kind === "saved" ? (
               <img
                 src={eventImageUrl(cover.image.object_key)}
-                alt="Event cover"
+                alt={tr("Event cover")}
                 className="w-100 h-100 object-fit-cover"
               />
             ) : (
@@ -63,10 +63,10 @@ function CoverPreview({ cover, content }) {
         }}
       >
         <span style={{ fontSize: "0.7rem", opacity: 0.85 }}>
-          {content?.category?.value?.name ?? "Event"}
+          {content?.category?.value?.name ?? tr("Event")}
         </span>
         <span className="fw-semibold">
-          {content?.title?.value || "Untitled event"}
+          {content?.title?.value || tr("Untitled event")}
         </span>
         <div
           className="d-flex flex-row align-items-center gap-3"

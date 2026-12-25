@@ -150,7 +150,7 @@ function CreateVersion() {
 
   const create = () => {
     if (!exam) {
-      toast.custom(<ToastWarning title={kind.id === "exam" ? tr("Exam Required") : tr("Resit Exam Required")} description={`Select ${kind.id === "exam" ? "an exam" : "a resit exam"} before creating timetable versions.`} />);
+      toast.custom(<ToastWarning title={kind.id === "exam" ? tr("Exam Required") : tr("Resit Exam Required")} description={tr("Select {{value}} before creating timetable versions.", { value: kind.id === "exam" ? tr("an exam") : tr("a resit exam") })} />);
       return;
     }
     setOpen(true);
@@ -331,7 +331,7 @@ function ConstraintNavigator() {
         ) : error ? (
           <p className="ctl-empty ctl-empty--error"><T>Could not load constraints.</T></p>
         ) : filtered.length === 0 ? (
-          <p className="ctl-empty">{normalised ? `No constraints match “${query.trim()}”.` : tr("No constraints available.")}</p>
+          <p className="ctl-empty">{normalised ? tr("No constraints match “{{value}}”.", { value: query.trim() }) : tr("No constraints available.")}</p>
         ) : (
           filtered.map((category) => {
             const isOpen = Boolean(normalised) || openIds.has(category.id);

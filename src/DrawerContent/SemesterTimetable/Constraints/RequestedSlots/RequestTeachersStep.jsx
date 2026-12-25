@@ -55,7 +55,7 @@ export function RequestTeachersStep({ config, nextStep, previousStep }) {
           onBack={previousStep}
           onNext={nextStep}
           nextDisabled={count === 0}
-          hint="Select at least one teacher"
+          hint={tr("Select at least one teacher")}
         />
       }
     >
@@ -91,8 +91,8 @@ export function RequestTeachersStep({ config, nextStep, previousStep }) {
           isSelected={(teacher) => selected.has(String(teacher.id))}
           onSelect={toggle}
           empty={{
-            title: "No teachers for this semester",
-            description: "Teachers appear here once they are assigned to this specialty and its courses.",
+            title: tr("No teachers for this semester"),
+            description: tr("Teachers appear here once they are assigned to this specialty and its courses."),
           }}
         />
       </div>

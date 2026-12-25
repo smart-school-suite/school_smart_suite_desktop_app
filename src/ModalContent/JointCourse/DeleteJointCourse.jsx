@@ -15,7 +15,7 @@ function DeleteJointCourse({ handleClose, rowData }) {
       nouns={tr("joint courses")}
       items={rowData ? [{ id: rowData.id, label: labelOf(rowData, "course_title", "course_code") }] : []}
       outcomes={OUTCOMES}
-      errorTitle="Failed To Delete Joint Course"
+      errorTitle={tr("Failed To Delete Joint Course")}
       onDelete={(options) => mutate(rowData?.id, options)}
       isPending={isPending}
       handleClose={handleClose}

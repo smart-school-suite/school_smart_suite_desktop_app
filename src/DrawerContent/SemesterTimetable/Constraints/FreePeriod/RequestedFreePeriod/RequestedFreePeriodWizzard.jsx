@@ -7,7 +7,7 @@ function RequestedFreePeriodWizzard(props) {
     <ConstraintWizard
       flow={REQUESTED_FREE_PERIOD_STEP_FLOW}
       title={tr("Requested free periods")}
-      category="Schedule constraint"
+      category={tr("Schedule constraint")}
       type="soft"
       {...props}
     />

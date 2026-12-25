@@ -47,7 +47,7 @@ function ConfigureExceptionStep({ nextStep, previousStep }) {
           onBack={previousStep}
           onNext={nextStep}
           nextDisabled={exceptionDays.length === 0 || !allValid}
-          hint="Every day needs a valid opening and closing time"
+          hint={tr("Every day needs a valid opening and closing time")}
         />
       }
     >
@@ -60,11 +60,11 @@ function ConfigureExceptionStep({ nextStep, previousStep }) {
         </div>
       </Section>
 
-      <Section label={tr("Exception days")} hint={`${exceptionDays.length} to configure`}>
+      <Section label={tr("Exception days")} hint={tr("{{exceptionDaysCount}} to configure", { exceptionDaysCount: exceptionDays.length })}>
         {exceptionDays.length === 0 ? (
           <EmptyState
             title={tr("No exception days selected")}
-            text="Go back and pick the days that follow different hours."
+            text={tr("Go back and pick the days that follow different hours.")}
           />
         ) : (
           exceptionDays.map((day) => {
@@ -77,7 +77,7 @@ function ConfigureExceptionStep({ nextStep, previousStep }) {
                     <TimeSpan
                       start={exception.start_time?.value}
                       end={exception.end_time?.value}
-                      emptyLabel="Hours not set"
+                      emptyLabel={tr("Hours not set")}
                     />
                   </span>
                   <Button

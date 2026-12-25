@@ -24,16 +24,16 @@ const ROWS = [
 const LESSONS = {
   Mon: { p1: "Maths", p2: "English", p3: "Physics", p4: "History" },
   Tue: { p1: "Biology", p2: "Maths", p3: "French", p4: "ICT" },
-  Wed: { p1: "Chemistry", p2: { name: "Statistics", joint: true }, p3: "Maths", p4: "English" },
+  Wed: { p1: "Chemistry", p2: { get name() { return tr("Statistics"); }, joint: true }, p3: "Maths", p4: "English" },
   Thu: { p1: "Physics", p2: "History", p3: "Biology", p4: "Maths" },
   Fri: { p1: "ICT", p2: "Chemistry", p3: "English", p4: "French" },
 };
 
 // Each teacher, the course they bring, and when they already teach another class.
 const TEACHERS = [
-  { id: "abel", name: "Abel N.", course: "Maths", busy: "Tue-p3" },
-  { id: "bih", name: "Bih M.", course: "Physics", busy: "Wed-p1" },
-  { id: "che", name: "Che T.", course: "Chemistry", busy: "Thu-p4" },
+  { id: "abel", name: "Abel N.", get course() { return tr("Maths"); }, busy: "Tue-p3" },
+  { id: "bih", name: "Bih M.", get course() { return tr("Physics"); }, busy: "Wed-p1" },
+  { id: "che", name: "Che T.", get course() { return tr("Chemistry"); }, busy: "Thu-p4" },
 ];
 
 const teacherOf = (id) => TEACHERS.find((teacher) => teacher.id === id);
@@ -51,7 +51,7 @@ function TeacherWindowPlayground() {
   const [requests, setRequests] = useState(() => ({ "Thu-p3": "bih" }));
   const [message, setMessage] = useState({
     tone: "accent",
-    text: "Thu 10:15 – 11:15 is requested for Bih M.: Physics takes the place of Biology.",
+    text: tr("Thu 10:15 – 11:15 is requested for Bih M.: Physics takes the place of Biology."),
     id: 0,
   });
   const [shake, setShake] = useState({ key: null, n: 0 });
@@ -69,31 +69,31 @@ function TeacherWindowPlayground() {
     const where = `${day} ${rangeOf(row)}`;
 
     if (lesson.joint) {
-      refuse(key, "warn", `${lesson.name} is a joint course shared with other classes, so a request for ${teacher.name} at ${where} is skipped and shown in Problems & solutions.`);
+      refuse(key, "warn", tr("{{name}} is a joint course shared with other classes, so a request for {{name2}} at {{where}} is skipped and shown in Problems & solutions.", { name: lesson.name, name2: teacher.name, where }));
       return;
     }
     if (teacher.busy === key) {
-      refuse(key, "warn", `${teacher.name} already teaches another class at ${where}. The request is skipped and shown in Problems & solutions.`);
+      refuse(key, "warn", tr("{{name}} already teaches another class at {{where}}. The request is skipped and shown in Problems & solutions.", { name: teacher.name, where }));
       return;
     }
 
     const next = { ...requests };
     if (next[key] === teacherId) {
       delete next[key];
-      say("info", `${lesson.name} is back at ${where}.`);
+      say("info", tr("{{name}} is back at {{where}}.", { name: lesson.name, where }));
     } else {
       next[key] = teacherId;
       say(
         "accent",
         lesson.name === teacher.course
-          ? `${where} is requested for ${teacher.name}, who teaches ${teacher.course} there.`
-          : `${where} is requested for ${teacher.name}: ${teacher.course} takes the place of ${lesson.name}.`,
+          ? tr("{{where}} is requested for {{name}}, who teaches {{course}} there.", { where, name: teacher.name, course: teacher.course })
+          : tr("{{where}} is requested for {{name}}: {{course}} takes the place of {{name2}}.", { where, name: teacher.name, course: teacher.course, name2: lesson.name }),
       );
     }
     setRequests(next);
   };
 
-  const tapBreak = (day) => refuse(`${day}-brk`, "info", "Nobody teaches during the break. A time window must cover a teaching period.");
+  const tapBreak = (day) => refuse(`${day}-brk`, "info", tr("Nobody teaches during the break. A time window must cover a teaching period."));
 
   const count = Object.keys(requests).length;
 
@@ -101,7 +101,7 @@ function TeacherWindowPlayground() {
     <MotionConfig reducedMotion="user">
       <div className="fpp">
         <SegmentedTabs
-          ariaLabel="Teachers"
+          ariaLabel={tr("Teachers")}
           tabs={TEACHERS.map((item) => ({
             key: item.id,
             label: item.name,

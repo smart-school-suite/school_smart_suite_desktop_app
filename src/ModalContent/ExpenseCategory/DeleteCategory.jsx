@@ -20,7 +20,7 @@ function DeleteCategory({ handleClose, rowData }) {
   const inUse = hasCount && expenseCount > 0;
   const { mutate: deleteCategory, isPending } = useDeleteExpenseCategory(handleClose);
   const { formError, errorBannerRef, handleServerError, clearFormError } =
-    useFormError("Failed To Delete Category");
+    useFormError(tr("Failed To Delete Category"));
   const handleDelete = () => {
     clearFormError();
     deleteCategory(categoryId, { onError: handleServerError });
@@ -46,7 +46,7 @@ function DeleteCategory({ handleClose, rowData }) {
           <div className="d-flex flex-column overflow-hidden flex-grow-1">
             <span className="font-size-sm fw-semibold text-truncate">{name || "—"}</span>
             <span className="font-size-xs text-iron-500 text-truncate">
-              {hasCount ? `${expenses(expenseCount)} filed under it` : htmlToPlainText(description) || "Expense category"}
+              {hasCount ? tr("{{expenses}} filed under it", { expenses: expenses(expenseCount) }) : htmlToPlainText(description) || tr("Expense category")}
             </span>
           </div>
           {status && <Badge status={status} />}

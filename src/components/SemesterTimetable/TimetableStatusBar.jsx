@@ -60,7 +60,7 @@ function TimetableStatusBar({ slotCount }) {
           <span className="fw-semibold">{version?.label}</span>
           {isPartial ? (
             <Badge variant={BADGE_VARIANT.WARNING} icon="lucide:circle-alert">
-              {warnings != null ? `${warnings} ${warnings === 1 ? "request" : "requests"} not honoured` : tr("Some requests not honoured")}
+              {warnings != null ? tr("{{warnings}} {{value}} not honoured", { warnings, value: warnings === 1 ? tr("request") : tr("requests") }) : tr("Some requests not honoured")}
             </Badge>
           ) : (
             <Badge variant={BADGE_VARIANT.SUCCESS} icon="lucide:circle-check-big"><T>All rules respected</T></Badge>

@@ -1,4 +1,5 @@
 import { translateServer } from "../../../i18n/serverText";
+import { tr } from "../../../i18n/T";
 // Pure helpers for the timetable resolution drawer. They read the shape
 // returned by GET semester-timetable/version/{id}/solutions:
 //   { version, summary, days[{ day, day_label, issue_count, problems[] }], setup_problems[] }
@@ -62,12 +63,12 @@ export const toApplyPayload = (selection, problems) =>
 export const apiError = (error) => ({
   title:
     translateServer(error?.response?.data?.errors?.title) ??
-    (error?.response ? "Could not apply solutions" : "Connection problem"),
+    (error?.response ? tr("Could not apply solutions") : tr("Connection problem")),
   description:
     translateServer(error?.response?.data?.errors?.description) ??
     (error?.response
-      ? "Something went wrong while applying the chosen solutions."
-      : "We could not reach the server. Check your connection and try again."),
+      ? tr("Something went wrong while applying the chosen solutions.")
+      : tr("We could not reach the server. Check your connection and try again.")),
   status: error?.response?.status ?? null,
 });
 
@@ -76,13 +77,13 @@ export const apiError = (error) => ({
 export const overallStatus = (insight) => {
   const summary = insight?.summary ?? {};
   const status = insight?.version?.scheduler_status;
-  if (status === "pending") return { label: "Not generated yet", tone: "muted" };
-  if (status === "generating") return { label: "Generating", tone: "muted" };
-  if (summary.blocking_count > 0) return { label: "Not usable", tone: "danger" };
+  if (status === "pending") return { label: tr("Not generated yet"), tone: "muted" };
+  if (status === "generating") return { label: tr("Generating"), tone: "muted" };
+  if (summary.blocking_count > 0) return { label: tr("Not usable"), tone: "danger" };
   // Usable is a success: warnings are requests not honoured, not a broken timetable.
-  if (summary.warning_count > 0) return { label: "Usable", tone: "success" };
-  if (status === "failed" || status === "error") return { label: "Not generated", tone: "danger" };
-  return { label: "Ready", tone: "success" };
+  if (summary.warning_count > 0) return { label: tr("Usable"), tone: "success" };
+  if (status === "failed" || status === "error") return { label: tr("Not generated"), tone: "danger" };
+  return { label: tr("Ready"), tone: "success" };
 };
 
 // What kind of change a step makes, read from its action and changed fields

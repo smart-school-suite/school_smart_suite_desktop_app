@@ -18,7 +18,7 @@ function SchoolAdminTarget() {
           intialState={true}
           label={tr("School Admin")}
           placeholder={tr("Select Individual School Admins")}
-          searchPlaceholder="Search School Admin"
+          searchPlaceholder={tr("Search School Admin")}
           items={schoolAdminAudience?.data || []}
           selectedIds={moduleState.individualIds}
           onChange={(selectedIds) => {

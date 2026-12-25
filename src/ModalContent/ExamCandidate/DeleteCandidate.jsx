@@ -16,7 +16,7 @@ function DeleteExamCandidate({ handleClose, rowData }) {
       nouns={tr("exam candidates")}
       items={rowData ? [{ id: rowData.id, label: labelOf(rowData, "student_name") }] : []}
       outcomes={OUTCOMES}
-      errorTitle="Failed To Delete Exam Candidate"
+      errorTitle={tr("Failed To Delete Exam Candidate")}
       onDelete={(options) => mutate(rowData?.id, options)}
       isPending={isPending}
       handleClose={handleClose}

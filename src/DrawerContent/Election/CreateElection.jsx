@@ -25,17 +25,17 @@ import ElectionDetailsForm, {
 import Button from "../../components/Buttons/Button";
 import T, { tr } from "../../i18n/T";
 const STEPS = [
-  { step: "details", label: "Details" },
-  { step: "voters", label: "Voters" },
-  { step: "candidates", label: "Candidates" },
-  { step: "review", label: "Review" },
+  { step: "details", get label() { return tr("Details"); } },
+  { step: "voters", get label() { return tr("Voters"); } },
+  { step: "candidates", get label() { return tr("Candidates"); } },
+  { step: "review", get label() { return tr("Review"); } },
 ];
 
 const STEP_COPY = {
-  details: { title: "Election details", description: "Choose the election type, academic year and schedule." },
-  voters: { title: "Who can vote", description: "Voters and candidates are configured separately." },
-  candidates: { title: "Who can apply", description: "People in this group can apply to stand for a position." },
-  review: { title: "Review", description: "Check everything before saving the election as a draft." },
+  details: { get title() { return tr("Election details"); }, get description() { return tr("Choose the election type, academic year and schedule."); } },
+  voters: { get title() { return tr("Who can vote"); }, get description() { return tr("Voters and candidates are configured separately."); } },
+  candidates: { get title() { return tr("Who can apply"); }, get description() { return tr("People in this group can apply to stand for a position."); } },
+  review: { get title() { return tr("Review"); }, get description() { return tr("Check everything before saving the election as a draft."); } },
 };
 
 function ReviewRow({ icon: RowIcon, label, children }) {
@@ -101,7 +101,7 @@ function CreateElection({ handleClose }) {
   const detailsRef = useRef();
   const { mutate: createElection, isPending } = useCreateElection(handleClose);
   const { formError, errorBannerRef, setClientError, handleServerError, clearFormError } =
-    useFormError("Failed To Create Election");
+    useFormError(tr("Failed To Create Election"));
 
   // A new election never starts from the eligibility of a previous one.
   useEffect(() => {
@@ -119,7 +119,7 @@ function CreateElection({ handleClose }) {
     if (step.step === "details") {
       const problems = await detailsRef.current?.validate();
       if (problems?.length) {
-        setClientError("Check the election details", problems);
+        setClientError(tr("Check the election details"), problems);
         return false;
       }
     }
@@ -163,7 +163,7 @@ function CreateElection({ handleClose }) {
         stepIndex={stepIndex}
         canJumpTo={(index) => index <= furthestStep}
         navigate={goTo}
-        ariaLabel="Create election steps"
+        ariaLabel={tr("Create election steps")}
         layoutId="create-election-active-step"
       />
       <div className="d-flex flex-row align-items-center justify-content-between px-2 pt-2 font-size-sm flex-shrink-0">

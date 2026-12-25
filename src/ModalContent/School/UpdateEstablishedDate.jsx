@@ -10,7 +10,7 @@ import { dateValidationSchema } from "../../utils/validation";
 import FormErrorBanner from "../../components/errors/FormErrorBanner";
 import { useFormError } from "../../hooks/form/useFormError";
 import Button from "../../components/Buttons/Button";
-import T from "../../i18n/T";
+import T, { tr } from "../../i18n/T";
 function UpdateEstablishedDate({ handleClose }) {
   const [formData, setFormData] = useState({
     established_year: "",
@@ -24,17 +24,17 @@ function UpdateEstablishedDate({ handleClose }) {
   };
   const { mutate: updateEstablishedDate, isPending } = useUpdateSchool(
     handleClose,
-    "Established Date"
+    tr("Established Date")
   );
   const { formError, errorBannerRef, setClientError, handleServerError, clearFormError } =
-    useFormError("Failed To Update Established Date");
+    useFormError(tr("Failed To Update Established Date"));
   const handleUpdateDate = () => {
         if (optionalValidateObject(isValid) == false) {
-          setClientError("Invalid Fields", "Please Ensure All Fields Are Valid Before Submitting");
+          setClientError(tr("Invalid Fields"), tr("Please Ensure All Fields Are Valid Before Submitting"));
           return;
         }
         if (hasNonEmptyValue(formData) == false) {
-          setClientError("Nothing To Update", "Please Ensure Atleast One Field Is Updated Before Submitting");
+          setClientError(tr("Nothing To Update"), tr("Please Ensure Atleast One Field Is Updated Before Submitting"));
           return;
         }
     clearFormError();

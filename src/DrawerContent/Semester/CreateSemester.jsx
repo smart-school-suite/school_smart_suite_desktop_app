@@ -63,7 +63,7 @@ function SemesterChoice({ option, selected, recommended, onSelect }) {
       <span className="font-size-xs text-iron-500">
         {taken
           ? `Added · ${dateSpan(option.existing.start_date, option.existing.end_date)}`
-          : "Available"}
+          : tr("Available")}
       </span>
     </button>
   );
@@ -109,7 +109,7 @@ function LevelCard({ year, selected, semesterId, onSelect, onSelectSemester }) {
           </div>
           <div className="d-flex flex-column overflow-hidden">
             <div className="d-flex align-items-center gap-2 flex-wrap">
-              <span className="fw-semibold">{year.level_name ?? "Level"}</span>
+              <span className="fw-semibold">{year.level_name ?? tr("Level")}</span>
               <Badge
                 status={year.status}
                 context={BADGE_CONTEXT.ACADEMIC_PERIOD}
@@ -171,7 +171,7 @@ function CreateSemester({ handleClose }) {
     setClientError,
     handleServerError,
     clearFormError,
-  } = useFormError("Couldn't create the semester");
+  } = useFormError(tr("Couldn't create the semester"));
 
   const [step, setStep] = useState(1);
   const [yearId, setYearId] = useState(null);
@@ -284,7 +284,7 @@ function CreateSemester({ handleClose }) {
       dateRangeRef.current?.preValidateEnd(),
     ]);
     if (!year || !semester || !startOk || !endOk) {
-      setClientError("Almost there", "Check the highlighted dates.");
+      setClientError(tr("Almost there"), tr("Check the highlighted dates."));
       return;
     }
     clearFormError();
@@ -305,7 +305,7 @@ function CreateSemester({ handleClose }) {
       <div className="p-3">
         <QueryErrorState
           error={error}
-          fallbackTitle="Couldn't load semester options"
+          fallbackTitle={tr("Couldn't load semester options")}
           onRetry={refetch}
         />
       </div>
@@ -322,7 +322,7 @@ function CreateSemester({ handleClose }) {
         />
 
         {step === 1 && (
-          <FlowStep number={1} total={STEPS.length} title={STEPS[0]} tip="Levels come from your academic years.">
+          <FlowStep number={1} total={STEPS.length} title={STEPS[0]} tip={tr("Levels come from your academic years.")}>
             {years.length ? (
               <div className="d-flex flex-column gap-3">
                 <div className="d-flex align-items-center gap-2">
@@ -349,7 +349,7 @@ function CreateSemester({ handleClose }) {
                   <EmptyState
                     mascot="notFound"
                     title={tr("No matching levels")}
-                    description={`Nothing matches "${debouncedQuery}".`}
+                    description={tr("Nothing matches \"{{debouncedQuery}}\".", { debouncedQuery })}
                     height="30dvh"
                     mascotHeight="6rem"
                     actions={
@@ -419,7 +419,7 @@ function CreateSemester({ handleClose }) {
               <SafeRange
                 start={safeRange?.start_date ?? year.start_date}
                 end={safeRange?.end_date ?? year.end_date}
-                points={safeRangePoints(safeRange, "Within the academic year")}
+                points={safeRangePoints(safeRange, tr("Within the academic year"))}
               />
               {startsInPast && <FlowNote><T>Already started? That's fine.</T></FlowNote>}
             </div>
@@ -438,9 +438,9 @@ function CreateSemester({ handleClose }) {
       </div>
 
       <FlowFooter
-        backLabel={step === 1 ? "Semesters" : STEPS[step - 2]}
+        backLabel={step === 1 ? tr("Semesters") : STEPS[step - 2]}
         onBack={goBack}
-        primaryLabel={step < STEPS.length ? "Next" : `Create ${semester?.name ?? "semester"}`}
+        primaryLabel={step < STEPS.length ? tr("Next") : `Create ${semester?.name ?? "semester"}`}
         onPrimary={goNext}
         canContinue={canContinue}
         isPending={isPending}

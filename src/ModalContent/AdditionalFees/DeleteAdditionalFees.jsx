@@ -21,7 +21,7 @@ function DeleteAdditionalFees({ handleClose, rowData }) {
     additionalFeeId,
   );
   const { formError, errorBannerRef, handleServerError, clearFormError } =
-    useFormError("Failed To Delete Additional Fee");
+    useFormError(tr("Failed To Delete Additional Fee"));
   const handleDelete = () => {
     clearFormError();
     deleteAdditionalFee(additionalFeeId, { onError: handleServerError });

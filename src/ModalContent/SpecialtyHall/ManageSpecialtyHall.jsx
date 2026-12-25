@@ -28,9 +28,9 @@ function ManageSpecialtyHall({ handleClose, rowData }) {
   };
 
   const toggleOptions = [
-    { key: "addablePreferences", label: "Assignable Hall" },
-    { key: "removeablePreferences", label: "Removable Halls" },
-    { key: "addedPreferences", label: "Assigned Halls" },
+    { key: "addablePreferences", label: tr("Assignable Hall") },
+    { key: "removeablePreferences", label: tr("Removable Halls") },
+    { key: "addedPreferences", label: tr("Assigned Halls") },
   ];
   return (
     <>
@@ -211,8 +211,8 @@ function AssignableHall({ specialtyId }) {
               {filteredHalls.length === 0 && !isLoading ? (
                 <div className="text-center mt-4">
                   {debouncedSearchTerm
-                    ? "No matching Halls found."
-                    : "No Halls Found available."}
+                    ? tr("No matching Halls found.")
+                    : tr("No Halls Found available.")}
                 </div>
               ) : (
                 filteredHalls.map((item) => (
@@ -452,8 +452,8 @@ function RemovableAssignedHall({ specialtyId }) {
               {filteredHalls.length === 0 && !isLoading ? (
                 <div className="text-center mt-4">
                   {debouncedSearchTerm
-                    ? "No matching Halls found."
-                    : "No Halls Found available."}
+                    ? tr("No matching Halls found.")
+                    : tr("No Halls Found available.")}
                 </div>
               ) : (
                 filteredHalls.map((item) => (
@@ -626,8 +626,8 @@ function AssignedHall({ specialtyId }) {
             {filteredHalls.length === 0 ? (
               <div className="text-center mt-4">
                 {debouncedSearchTerm
-                  ? "No matching Assigned Hall found."
-                  : "No Halls Have Been Assigned to this specialty yet."}
+                  ? tr("No matching Assigned Hall found.")
+                  : tr("No Halls Have Been Assigned to this specialty yet.")}
               </div>
             ) : (
               <div className="d-flex flex-column gap-3">

@@ -15,7 +15,7 @@ function UpdateAnnouncementTag({ handleClose, rowData }) {
   };
   const { mutate: updateTag, isPending } = useUpdateAnnouncementTag();
   const { formError, errorBannerRef, handleServerError, clearFormError } =
-    useFormError("Failed To Update Announcement Tag");
+    useFormError(tr("Failed To Update Announcement Tag"));
   const handleSubmit = async () => {
     clearFormError();
     updateTag({ tagId, updateData:formData }, { onError: handleServerError });

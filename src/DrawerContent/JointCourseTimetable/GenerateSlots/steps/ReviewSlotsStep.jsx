@@ -59,7 +59,7 @@ function ReviewSlotsStep({ previousStep, handleNavigate, handleClose, drawerData
           setSaveError({
             expired: status === 404,
             title: translateServer(error?.response?.data?.errors?.title) ?? tr("Couldn't save the slots"),
-            description: describeError(error, "Something went wrong. Try again."),
+            description: describeError(error, tr("Something went wrong. Try again.")),
             conflicts,
           });
         },
@@ -79,20 +79,20 @@ function ReviewSlotsStep({ previousStep, handleNavigate, handleClose, drawerData
           nextLabel={confirm.isPending ? tr("Saving…") : tr("Save slots")}
           nextIcon={confirm.isPending ? null : "lucide:check"}
           nextDisabled={ordered.length === 0 || confirm.isPending}
-          hint="Pick at least one slot"
+          hint={tr("Pick at least one slot")}
         />
       }
     >
       {ordered.length === 0 ? (
-        <EmptyState title={tr("Nothing to save")} text="Go back and pick the slots you want." />
+        <EmptyState title={tr("Nothing to save")} text={tr("Go back and pick the slots you want.")} />
       ) : (
         <>
           <div className="mb-4">
             <Stats
               items={[
-                { label: "Days", value: days.length },
-                { label: "Slots", value: ordered.length },
-                { label: "Per week", value: formatDuration(weeklyMinutes) },
+                { label: tr("Days"), value: days.length },
+                { label: tr("Slots"), value: ordered.length },
+                { label: tr("Per week"), value: formatDuration(weeklyMinutes) },
               ]}
             />
           </div>
@@ -114,7 +114,7 @@ function ReviewSlotsStep({ previousStep, handleNavigate, handleClose, drawerData
                 <span className="fw-semibold">{saveError.title}</span>
                 <span>
                   {saveError.conflicts.length
-                    ? "Nothing was saved. Some slots were taken after they were found; they're marked below. Go back and pick others."
+                    ? tr("Nothing was saved. Some slots were taken after they were found; they're marked below. Go back and pick others.")
                     : saveError.description}
                 </span>
                 {saveError.expired && (
@@ -149,7 +149,7 @@ function ReviewSlotsStep({ previousStep, handleNavigate, handleClose, drawerData
                             shape="circle"
                             danger
                             icon={X}
-                            aria-label={`Remove the ${dayLabel(day)} ${pick.start_time} slot`}
+                            aria-label={tr("Remove the {{dayLabel}} {{start_time}} slot", { dayLabel: dayLabel(day), start_time: pick.start_time })}
                             title={tr("Remove this slot")}
                             onClick={() => setPicks(picks.filter((item) => item.option_id !== pick.option_id))}
                           />
@@ -160,7 +160,7 @@ function ReviewSlotsStep({ previousStep, handleNavigate, handleClose, drawerData
                             <TriangleAlert size={13} className="flex-shrink-0 mt-1" />
                             <span>
                               {pick.hall.name} seats {pick.hall.capacity ?? "too few"}
-                              {studentCount ? `, fewer than the ${studentCount} students` : ""}.
+                              {studentCount ? tr(", fewer than the {{studentCount}} students", { studentCount }) : ""}.
                             </span>
                           </span>
                         )}

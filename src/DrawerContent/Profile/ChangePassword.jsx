@@ -32,7 +32,7 @@ export default function ChangePassword({ handleClose }) {
   const [showPasswords, setShowPasswords] = useState(false);
   const refs = { current_password: useRef(), new_password: useRef(), new_password_confirmation: useRef() };
   const { formError, errorBannerRef, setClientError, handleServerError, clearFormError } =
-    useFormError("Couldn't change your password");
+    useFormError(tr("Couldn't change your password"));
   const { mutate: changePassword, isPending } = useChangeSchoolAdminPassword(handleClose);
 
   const setField = (field) => (value) => {
@@ -42,21 +42,21 @@ export default function ChangePassword({ handleClose }) {
   const ignoreValidity = () => {};
 
   const schemas = {
-    current_password: passwordSchema({ min: MIN_LENGTH, messages: { required: "Enter your current password." } }),
-    new_password: passwordSchema({ min: MIN_LENGTH, messages: { required: "Choose a new password." } }).notOneOf(
+    current_password: passwordSchema({ min: MIN_LENGTH, messages: { required: tr("Enter your current password.") } }),
+    new_password: passwordSchema({ min: MIN_LENGTH, messages: { required: tr("Choose a new password.") } }).notOneOf(
       [formData.current_password || undefined],
-      "Your new password must be different from the current one.",
+      tr("Your new password must be different from the current one."),
     ),
     new_password_confirmation: Yup.string()
-      .required("Type the new password again.")
-      .oneOf([formData.new_password], "The passwords don't match."),
+      .required(tr("Type the new password again."))
+      .oneOf([formData.new_password], tr("The passwords don't match.")),
   };
 
   const save = async () => {
     clearFormError();
     const results = await Promise.all(Object.values(refs).map((ref) => ref.current?.triggerValidation()));
     if (results.some((valid) => valid === false)) {
-      setClientError("Check the highlighted fields", ["Fix the fields marked in red, then try again."]);
+      setClientError(tr("Check the highlighted fields"), ["Fix the fields marked in red, then try again."]);
       return;
     }
     changePassword(
@@ -95,7 +95,7 @@ export default function ChangePassword({ handleClose }) {
           />
         </Field>
 
-        <Field label={tr("New password")} hint={`At least ${MIN_LENGTH} characters.`}>
+        <Field label={tr("New password")} hint={tr("At least {{MIN_LENGTH}} characters.", { MIN_LENGTH })}>
           <TextInput
             ref={refs.new_password}
             type={type}

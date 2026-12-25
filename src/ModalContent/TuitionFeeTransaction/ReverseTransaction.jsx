@@ -2,13 +2,13 @@ import { useReverseTuitionFeeTransaction } from "../../hooks/FeePayment/useRever
 import FormErrorBanner from "../../components/errors/FormErrorBanner";
 import { useFormError } from "../../hooks/form/useFormError";
 import Button, { CloseButton } from "../../components/Buttons/Button";
-import T from "../../i18n/T";
+import T, { tr } from "../../i18n/T";
 function ReverseTransaction({ handleClose, rowData }) {
   const transactionId = rowData.id;
   const { mutate: reverseTransaction, isPending } =
     useReverseTuitionFeeTransaction(handleClose, transactionId);
   const { formError, errorBannerRef, handleServerError, clearFormError } =
-    useFormError("Failed To Reverse Transaction");
+    useFormError(tr("Failed To Reverse Transaction"));
   const handleReverseTransaction = () => {
     clearFormError();
     reverseTransaction(transactionId, { onError: handleServerError });

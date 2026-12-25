@@ -3,6 +3,7 @@ import { useSelector } from "react-redux";
 import { useGetSemesterHalls } from "../../../../../hooks/semesterTimetableHelper/useGetSemesterHalls";
 import { REQUEST_CONSTRAINTS, requestEntryOf } from "../../../../../utils/semesterTimetable/requestedSlots";
 import { SafePeriodsStep } from "../../RequestedSlots/SafePeriodsStep";
+import { tr } from "../../../../../i18n/T";
 
 const config = REQUEST_CONSTRAINTS.hall_requested_time_windows;
 
@@ -46,7 +47,7 @@ function HallRequestedSlotBuilderStep(props) {
       subjectsLoading={query.isLoading}
       noun={{ one: "hall", many: "halls" }}
       chooseStep="HALL_REQUESTED_SLOT_HALLS"
-      chooseLabel="Choose halls"
+      chooseLabel={tr("Choose halls")}
     />
   );
 }

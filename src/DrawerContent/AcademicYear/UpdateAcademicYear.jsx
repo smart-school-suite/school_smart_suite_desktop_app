@@ -25,12 +25,12 @@ import Button from "../../components/Buttons/Button";
 import T, { tr } from "../../i18n/T";
 import { translateServer } from "../../i18n/serverText";
 const DEPENDENTS = [
-  { key: "students", label: "Students", icon: GraduationCap },
-  { key: "tuition_fees", label: "Tuition records", icon: Wallet, hintKey: "paid_tuition_fees", hint: (n) => `${n} with payments` },
-  { key: "semesters", label: "Semesters", icon: CalendarDays },
-  { key: "exams", label: "Exams", icon: ClipboardList },
-  { key: "resit_exams", label: "Resit exams", icon: RotateCcw },
-  { key: "fee_installments", label: "Fee installments", icon: ReceiptText },
+  { key: "students", get label() { return tr("Students"); }, icon: GraduationCap },
+  { key: "tuition_fees", get label() { return tr("Tuition records"); }, icon: Wallet, hintKey: "paid_tuition_fees", hint: (n) => tr("{{n}} with payments", { n }) },
+  { key: "semesters", get label() { return tr("Semesters"); }, icon: CalendarDays },
+  { key: "exams", get label() { return tr("Exams"); }, icon: ClipboardList },
+  { key: "resit_exams", get label() { return tr("Resit exams"); }, icon: RotateCcw },
+  { key: "fee_installments", get label() { return tr("Fee installments"); }, icon: ReceiptText },
 ];
 
 /** What the academic year is: school year, status, specialty, level and dates. */
@@ -46,7 +46,7 @@ function YearSummary({ rules }) {
         </div>
         <div className="d-flex flex-column flex-grow-1" style={{ minWidth: 0 }}>
           <div className="d-flex flex-row align-items-center gap-2">
-            <span className="fw-semibold text-truncate">{rules.system_academic_year?.name ?? "Academic year"}</span>
+            <span className="fw-semibold text-truncate">{rules.system_academic_year?.name ?? tr("Academic year")}</span>
             <Badge status={rules.status ?? APP_STATUS.UPCOMING} context={BADGE_CONTEXT.ACADEMIC_PERIOD} />
           </div>
           <div className="d-flex flex-row align-items-center text-iron-400 fw-light">
@@ -97,7 +97,7 @@ function UpdateAcademicYearForm({ rules, handleClose }) {
   });
   const { mutate: updateYear, isPending } = useUpdateSchoolAcademicYear(handleClose, rules.id);
   const { formError, errorBannerRef, handleServerError, setClientError, clearFormError } =
-    useFormError("Failed To Update Academic Year");
+    useFormError(tr("Failed To Update Academic Year"));
 
   const systemYearOptions = fields.system_academic_year_id.options ?? [];
   const selectedSystemYear =
@@ -134,7 +134,7 @@ function UpdateAcademicYearForm({ rules, handleClose }) {
 
   const handleSave = () => {
     if (problems.length > 0) {
-      setClientError("Some dates need attention", problems);
+      setClientError(tr("Some dates need attention"), problems);
       return;
     }
     clearFormError();

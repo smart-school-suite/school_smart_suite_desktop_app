@@ -12,7 +12,7 @@ export const selectedJointCourses = (rowData, bulkData) =>
   rowData?.selectedCourses ?? (Array.isArray(bulkData) ? bulkData : bulkData?.selectedCourses) ?? [];
 
 const courseLabel = (course) =>
-  [course?.course_code, course?.course_title].filter(Boolean).join(" · ") || "Untitled course";
+  [course?.course_code, course?.course_title].filter(Boolean).join(" · ") || tr("Untitled course");
 
 /**
  * Confirmation for a bulk joint course action: what will happen, to which

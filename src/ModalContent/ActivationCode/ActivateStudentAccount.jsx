@@ -27,7 +27,7 @@ function YearCard({ year, expiresAt }) {
   return (
     <div className="border rounded-3 d-flex flex-column">
       <div className="d-flex flex-row align-items-center justify-content-between gap-2 p-2 border-bottom">
-        <span className="font-size-sm fw-semibold">{year.name || "School year"}</span>
+        <span className="font-size-sm fw-semibold">{year.name || tr("School year")}</span>
         {year.status && <Badge status={year.status} />}
       </div>
       <div className="d-flex flex-column gap-2 p-2">
@@ -50,7 +50,7 @@ function ActivateStudentAccount({ rowData, handleClose }) {
   const preview = data?.data;
   const { mutate: activateAccount, isPending } = useActivateStudentAccount(handleClose);
   const { formError, errorBannerRef, setClientError, handleServerError, clearFormError } =
-    useFormError("Failed To Activate Student Account");
+    useFormError(tr("Failed To Activate Student Account"));
   const [code, setCode] = useState("");
   const [codeValid, setCodeValid] = useState(null);
 
@@ -59,7 +59,7 @@ function ActivateStudentAccount({ rowData, handleClose }) {
   const handleActivateAccount = async () => {
     const valid = await codeRef.current?.triggerValidation();
     if (!valid || codeValid === false) {
-      setClientError("Invalid Code", "The code should look like XXX-XXXXXXXX. Check it and try again.");
+      setClientError(tr("Invalid Code"), tr("The code should look like XXX-XXXXXXXX. Check it and try again."));
       return;
     }
     clearFormError();
@@ -101,7 +101,7 @@ function ActivateStudentAccount({ rowData, handleClose }) {
         ) : error ? (
           <Notice>
             {translateServer(error?.response?.data?.errors?.description) ||
-              "Could not check this student's academic year. Close and try again."}
+              tr("Could not check this student's academic year. Close and try again.")}
           </Notice>
         ) : (
           <>
@@ -134,7 +134,7 @@ function ActivateStudentAccount({ rowData, handleClose }) {
                   />
               </section>
             ) : (
-              <Notice>{preview?.reason || "This account cannot be activated right now."}</Notice>
+              <Notice>{preview?.reason || tr("This account cannot be activated right now.")}</Notice>
             )}
 
             <ActivationHistory items={preview?.history} />

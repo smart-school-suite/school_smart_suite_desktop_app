@@ -2,13 +2,13 @@ import FormErrorBanner from "../../components/errors/FormErrorBanner";
 import { useFormError } from "../../hooks/form/useFormError";
 import { useDeactivateSchoolAdmin } from "../../hooks/schoolAdmin/useDeactivateSchoolAdmin";
 import Button, { CloseButton } from "../../components/Buttons/Button";
-import T from "../../i18n/T";
+import T, { tr } from "../../i18n/T";
 function DeactivateSchoolAdmin({ handleClose, rowData }) {
   const { id: schoolAdminId } = rowData;
   const { mutate: deactivate, isPending } =
     useDeactivateSchoolAdmin();
   const { formError, errorBannerRef, handleServerError, clearFormError } =
-    useFormError("Failed To Deactivate School Admin");
+    useFormError(tr("Failed To Deactivate School Admin"));
   const handleDeactivate = () => {
     clearFormError();
     deactivate(schoolAdminId, { onError: handleServerError });

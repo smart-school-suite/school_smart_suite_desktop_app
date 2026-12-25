@@ -20,10 +20,10 @@ const PREVIEW = 8;
 
 // Other requests that already claim a period of the class.
 const OTHER_REQUESTS = [
-  { key: "requested_free_periods", label: "Requested free period" },
-  { key: "course_requested_time_slots", label: "Course time slot requested" },
-  { key: "teacher_requested_time_windows", label: "Teacher time window requested" },
-  { key: "hall_requested_time_windows", label: "Hall time window requested" },
+  { key: "requested_free_periods", get label() { return tr("Requested free period"); } },
+  { key: "course_requested_time_slots", get label() { return tr("Course time slot requested"); } },
+  { key: "teacher_requested_time_windows", get label() { return tr("Teacher time window requested"); } },
+  { key: "hall_requested_time_windows", get label() { return tr("Hall time window requested"); } },
 ];
 
 const sameTime = (request, start, end) => timeOf(request.start_time) === start && timeOf(request.end_time) === end;
@@ -126,7 +126,7 @@ function AssignmentOptionsStep({ nextStep, previousStep }) {
 
   let content;
   if (!layout) {
-    content = <EmptyState icon="lucide:clock-alert" title={`No periods on ${dayLabel(day)} yet`} text="Set the operating hours and period length first." />;
+    content = <EmptyState icon="lucide:clock-alert" title={tr("No periods on {{dayLabel}} yet", { dayLabel: dayLabel(day) })} text={tr("Set the operating hours and period length first.")} />;
   } else if (options.isLoading) {
     content = (
       <div className="cw-ao__list" aria-busy="true">
@@ -149,9 +149,9 @@ function AssignmentOptionsStep({ nextStep, previousStep }) {
     );
   } else if (listed.length === 0) {
     content = searching ? (
-      <EmptyState icon="lucide:search-x" title={tr("No matching lesson")} text={`Nothing on ${dayLabel(day)} matches "${query}". Try a course, teacher or hall.`} />
+      <EmptyState icon="lucide:search-x" title={tr("No matching lesson")} text={tr("Nothing on {{dayLabel}} matches \"{{query}}\". Try a course, teacher or hall.", { dayLabel: dayLabel(day), query })} />
     ) : (
-      <EmptyState icon="lucide:calendar-x-2" title={`No lesson can be placed on ${dayLabel(day)}`} text={data?.summary?.message} />
+      <EmptyState icon="lucide:calendar-x-2" title={tr("No lesson can be placed on {{dayLabel}}", { dayLabel: dayLabel(day) })} text={data?.summary?.message} />
     );
   } else {
     content = (
@@ -170,7 +170,7 @@ function AssignmentOptionsStep({ nextStep, previousStep }) {
               {period.stale && (
                 <div className="cw-ao__grid">
                   <OptionCard
-                    option={{ course: { name: period.picked.course_name ?? "Requested lesson" }, teacher: { name: period.picked.teacher_name }, hall: { name: period.picked.hall_name } }}
+                    option={{ course: { name: period.picked.course_name ?? tr("Requested lesson") }, teacher: { name: period.picked.teacher_name }, hall: { name: period.picked.hall_name } }}
                     picked
                     stale
                     onClick={() => toggle(period, null)}
@@ -208,11 +208,11 @@ function AssignmentOptionsStep({ nextStep, previousStep }) {
   return (
     <WizardStep
       footer={
-        <WizardFooter onBack={previousStep} onNext={nextStep} nextLabel={`Review ${config.noun.many}`} nextDisabled={total === 0} hint="Pick at least one lesson" />
+        <WizardFooter onBack={previousStep} onNext={nextStep} nextLabel={`Review ${config.noun.many}`} nextDisabled={total === 0} hint={tr("Pick at least one lesson")} />
       }
     >
       {days.length === 0 ? (
-        <EmptyState title={tr("No days selected")} text="Go back and choose the days these assignments apply to." />
+        <EmptyState title={tr("No days selected")} text={tr("Go back and choose the days these assignments apply to.")} />
       ) : (
         <>
           <SegmentedTabs
@@ -239,7 +239,7 @@ function AssignmentOptionsStep({ nextStep, previousStep }) {
               {content}
               {!options.isLoading && closed.length > 0 && (
                 <Note icon="lucide:info">
-                  {closed.length === 1 ? "1 period isn't" : `${closed.length} periods aren't`} offered:{" "}
+                  {closed.length === 1 ? "1 period isn't" : tr("{{closedCount}} periods aren't", { closedCount: closed.length })} offered:{" "}
                   {closed
                     .map((period) => `${rangeLabel(period.start_time, period.end_time)} (${period.claimedBy ?? period.reasons?.[0] ?? "nothing is free"})`)
                     .join(", ")}

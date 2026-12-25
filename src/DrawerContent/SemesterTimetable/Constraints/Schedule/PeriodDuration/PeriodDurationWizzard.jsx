@@ -7,7 +7,7 @@ function PeriodDurationWizzard(props) {
     <ConstraintWizard
       flow={PERIOD_DURATION_STEP_FLOW}
       title={tr("Period duration")}
-      category="Schedule constraint"
+      category={tr("Schedule constraint")}
       type="hard"
       {...props}
     />

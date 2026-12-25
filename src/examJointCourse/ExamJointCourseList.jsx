@@ -6,6 +6,7 @@ import { useJointCourseKind, useJointCourseState } from "./jointCourseKinds";
 import Button from "../components/Buttons/Button";
 import "../styles/constraintWizard.css";
 import { translateServer } from "../i18n/serverText";
+import T, { tr } from "../i18n/T";
 
 const matches = (course, query) =>
   !query ||
@@ -54,7 +55,7 @@ function ExamJointCourseList() {
 
       <section className="ctl-group ctl-group--constraints">
         <div className="ctl-group__head" role="presentation">
-          <span className="ctl-group__title">Courses</span>
+          <span className="ctl-group__title"><T>Courses</T></span>
           {courses.length > 0 && <span className="ctl-group__count">{courses.length}</span>}
         </div>
 
@@ -64,14 +65,14 @@ function ExamJointCourseList() {
             <input
               type="search"
               className="ctl-search__input"
-              placeholder="Find a course or specialty"
+              placeholder={tr("Find a course or specialty")}
               value={query}
               onChange={(event) => setQuery(event.target.value)}
               onKeyDown={(event) => event.key === "Escape" && setQuery("")}
               aria-label={copy.search}
             />
             {query && (
-              <button type="button" className="ctl-search__clear" onClick={() => setQuery("")} aria-label="Clear search">
+              <button type="button" className="ctl-search__clear" onClick={() => setQuery("")} aria-label={tr("Clear search")}>
                 <Icon icon="lucide:x" width={14} height={14} />
               </button>
             )}
@@ -111,7 +112,7 @@ function ExamJointCourseList() {
                       </span>
                       <span className="ctl-item__meta">
                         <span className={`ctl-tag ${configured ? "ctl-tag--latest" : "ctl-tag--hard"}`}>
-                          {configured ? formatExamDate(course.slot?.date, "d MMM") : "No time"}
+                          {configured ? formatExamDate(course.slot?.date, "d MMM") : tr("No time")}
                         </span>
                       </span>
                     </button>

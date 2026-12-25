@@ -10,10 +10,10 @@ import {
 import FormErrorBanner from "../../../components/errors/FormErrorBanner";
 import { useFormError } from "../../../hooks/form/useFormError";
 import Button from "../../../components/Buttons/Button";
-import T from "../../../i18n/T";
+import T, { tr } from "../../../i18n/T";
 function UpdatePassingGpa({ handleClose, rowData }) {
   const { formError, errorBannerRef, setClientError, handleServerError, clearFormError } =
-    useFormError("Failed To Update Passing Gpa");
+    useFormError(tr("Failed To Update Passing Gpa"));
   const { mutate: updateSetting, isPending } = useUpdateGradeSettings(
     handleClose,
     rowData.id
@@ -31,11 +31,11 @@ function UpdatePassingGpa({ handleClose, rowData }) {
   };
   const handleUpdate = () => {
     if (optionalValidateObject(isValid) == false) {
-      setClientError("Invalid Fields", "Please Ensure All Fields Are Valid Before Submitting");
+      setClientError(tr("Invalid Fields"), tr("Please Ensure All Fields Are Valid Before Submitting"));
       return;
     }
     if (hasNonEmptyValue(formData) == false) {
-      setClientError("Nothing To Update", "Please Ensure Atleast One Field Is Updated Before Submitting");
+      setClientError(tr("Nothing To Update"), tr("Please Ensure Atleast One Field Is Updated Before Submitting"));
       return;
     }
     clearFormError();
@@ -70,8 +70,8 @@ function UpdatePassingGpa({ handleClose, rowData }) {
             required: false,
             integerOnly: false,
             messages: {
-              max: "Pass GPA Must Not Exceed 10.00",
-              min: "Pass GPA Must Be Atleast 0.01",
+              max: tr("Pass GPA Must Not Exceed 10.00"),
+              min: tr("Pass GPA Must Be Atleast 0.01"),
             },
           })}
           value={formData.value}

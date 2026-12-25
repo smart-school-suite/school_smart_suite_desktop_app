@@ -3,6 +3,7 @@ import { autoGenerateTimetable } from "../../services/timetable";
 import toast from "react-hot-toast";
 import ToastSuccess from "../../components/Toast/ToastSuccess";
 import ToastDanger from "../../components/Toast/ToastDanger";
+import { tr } from "../../i18n/T";
 export const useAutoGenerateTimetable = () => {
   return useMutation({
     mutationFn: ({ payload, schoolSemesterId }) =>
@@ -10,9 +11,9 @@ export const useAutoGenerateTimetable = () => {
     onSuccess: () => {
       toast.custom(
         <ToastSuccess
-          title={"Timetable Generated !"}
+          title={tr("Timetable Generated !")}
           description={
-            "Timetable Generated Successfully Please Verify All Slots Before Submitting"
+            tr("Timetable Generated Successfully Please Verify All Slots Before Submitting")
           }
         />
       );

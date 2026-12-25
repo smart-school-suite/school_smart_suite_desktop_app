@@ -14,16 +14,15 @@ const SETUP_OPTIONS = [
   {
     value: "automatic",
     icon: Sparkles,
-    title: "Generate automatically",
-    description:
-      "Build the grades from the maximum score. You can review and change them before saving.",
-    hint: "Recommended",
+    get title() { return tr("Generate automatically"); },
+    get description() { return tr("Build the grades from the maximum score. You can review and change them before saving."); },
+    get hint() { return tr("Recommended"); },
   },
   {
     value: "manual",
     icon: Cog,
-    title: "Configure manually",
-    description: "Set each grade's score range, grade points and result yourself.",
+    get title() { return tr("Configure manually"); },
+    get description() { return tr("Set each grade's score range, grade points and result yourself."); },
   },
 ];
 

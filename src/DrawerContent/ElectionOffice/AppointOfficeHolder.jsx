@@ -35,14 +35,14 @@ export default function AppointOfficeHolder({ handleClose, drawerData }) {
   const { data: years, isLoading: yearsLoading } = useGetAllSystemAcademicYear();
   const { mutate: appoint, isPending } = useAppointOfficeHolder(handleClose);
   const { formError, errorBannerRef, setClientError, handleServerError, clearFormError } =
-    useFormError("Failed To Appoint Office Holder");
+    useFormError(tr("Failed To Appoint Office Holder"));
   const positions = (roles?.data ?? []).filter((role) => role.status === "active");
 
   const handleSubmit = () => {
     clearFormError();
     const valid = [positionRef, holderRef, yearRef].map((ref) => ref.current?.triggerValidation?.());
     if (valid.includes(false)) {
-      setClientError("Missing details", "Choose the position, the person and the academic year their tenure starts.");
+      setClientError(tr("Missing details"), tr("Choose the position, the person and the academic year their tenure starts."));
       return;
     }
     appoint(
@@ -73,7 +73,7 @@ export default function AppointOfficeHolder({ handleClose, drawerData }) {
             value={position}
             onSelect={setPosition}
             error={errors.position}
-            errorMessage="Position required"
+            errorMessage={tr("Position required")}
             onError={(message) => setErrors((prev) => ({ ...prev, position: message }))}
             dropdownWidth="100%"
           />
@@ -99,7 +99,7 @@ export default function AppointOfficeHolder({ handleClose, drawerData }) {
             value={year}
             onSelect={setYear}
             error={errors.year}
-            errorMessage="Academic year required"
+            errorMessage={tr("Academic year required")}
             onError={(message) => setErrors((prev) => ({ ...prev, year: message }))}
             dropdownWidth="100%"
           />

@@ -7,7 +7,7 @@ function CourseRequestedSlotWizzard(props) {
     <ConstraintWizard
       flow={COURSE_REQUESTED_SLOT_STEP_FLOW}
       title={tr("Course requested time slots")}
-      category="Course constraint"
+      category={tr("Course constraint")}
       type="soft"
       {...props}
     />

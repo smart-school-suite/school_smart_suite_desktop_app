@@ -10,10 +10,10 @@ import {
 import FormErrorBanner from "../../../components/errors/FormErrorBanner";
 import { useFormError } from "../../../hooks/form/useFormError";
 import Button from "../../../components/Buttons/Button";
-import T from "../../../i18n/T";
+import T, { tr } from "../../../i18n/T";
 function UpdatePromotionGpa({handleClose, rowData }){
   const { formError, errorBannerRef, setClientError, handleServerError, clearFormError } =
-    useFormError("Failed To Update Promotion Gpa");
+    useFormError(tr("Failed To Update Promotion Gpa"));
      const { mutate: updateSetting, isPending } = useUpdatePromotionSetting(
     handleClose,
     rowData.id
@@ -31,11 +31,11 @@ function UpdatePromotionGpa({handleClose, rowData }){
   };
   const handleUpdate = () => {
     if (optionalValidateObject(isValid) == false) {
-      setClientError("Invalid Fields", "Please Ensure All Fields Are Valid Before Submitting");
+      setClientError(tr("Invalid Fields"), tr("Please Ensure All Fields Are Valid Before Submitting"));
       return;
     }
     if (hasNonEmptyValue(formData) == false) {
-      setClientError("Nothing To Update", "Please Ensure Atleast One Field Is Updated Before Submitting");
+      setClientError(tr("Nothing To Update"), tr("Please Ensure Atleast One Field Is Updated Before Submitting"));
       return;
     }
     clearFormError();
@@ -70,8 +70,8 @@ function UpdatePromotionGpa({handleClose, rowData }){
             required: false,
             integerOnly: false,
             messages: {
-              max: "Promotion GPA Must Not Exceed 10.00",
-              min: "Promotion GPA Must Not Be Less Than 0.00",
+              max: tr("Promotion GPA Must Not Exceed 10.00"),
+              min: tr("Promotion GPA Must Not Be Less Than 0.00"),
             },
           })}
           step="0.01"

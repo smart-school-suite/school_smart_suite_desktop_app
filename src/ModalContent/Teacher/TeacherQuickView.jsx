@@ -17,10 +17,10 @@ function TeacherQuickView({ handleClose, rowData: teacher }) {
   const qualifications = teacher?.qualifications ?? [];
   const levels = teacher?.levels ?? [];
   const stats = [
-    { icon: "ion:book-outline", label: "Courses", value: teacher?.num_assigned_courses },
+    { icon: "ion:book-outline", label: tr("Courses"), value: teacher?.num_assigned_courses },
     {
       icon: "material-symbols:grid-on-outline",
-      label: "Specialties",
+      label: tr("Specialties"),
       value: teacher?.num_assigned_specialties,
     },
   ].filter((stat) => stat.value !== undefined && stat.value !== null);
@@ -51,7 +51,7 @@ function TeacherQuickView({ handleClose, rowData: teacher }) {
           <TeacherAvatar teacher={teacher} size="3rem" />
           <div className="d-flex flex-column flex-grow-1" style={{ minWidth: 0 }}>
             <span className="fw-semibold text-truncate" style={{ fontSize: "1rem" }}>
-              {teacher?.name ?? "Unnamed teacher"}
+              {teacher?.name ?? tr("Unnamed teacher")}
             </span>
             {teacher?.username && (
               <span className="text-iron-500 font-size-xs">@{teacher.username}</span>
@@ -94,12 +94,12 @@ function TeacherQuickView({ handleClose, rowData: teacher }) {
                     </span>
                     <div className="d-flex flex-column" style={{ minWidth: 0 }}>
                       <span className="fw-medium">
-                        {item?.pivot?.field_of_study || item?.name || "Field of study not recorded"}
+                        {item?.pivot?.field_of_study || item?.name || tr("Field of study not recorded")}
                       </span>
                       <span className="font-size-xs text-iron-500">
                         {[item?.abbreviation && item?.name, ...details]
                           .filter(Boolean)
-                          .join(" · ") || "No institution recorded"}
+                          .join(" · ") || tr("No institution recorded")}
                       </span>
                     </div>
                   </div>

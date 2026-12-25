@@ -3,6 +3,7 @@ import ToastWarning from "../../components/Toast/ToastWarning";
 import { breaksIncomplete, usesBreaks } from "./breakMode";
 import { constraintSnapshot } from "./constraintConfig";
 import { buildRequestPayload, REQUEST_CONSTRAINTS } from "./requestedSlots";
+import { tr } from "../../i18n/T";
 export function handleGenerateTimetable(
   hardConstraints,
   generateTimetable,
@@ -20,9 +21,9 @@ export function handleGenerateTimetable(
   ) {
     toast.custom(
       <ToastWarning
-        title={"Operational Period Incomplete"}
+        title={tr("Operational Period Incomplete")}
         description={
-          "Please ensure that both the start and end times for the operational period are set before generating the timetable."
+          tr("Please ensure that both the start and end times for the operational period are set before generating the timetable.")
         }
       />,
     );
@@ -32,9 +33,9 @@ export function handleGenerateTimetable(
   if (!periodDuration.duration_minutes) {
     toast.custom(
       <ToastWarning
-        title={"Period Duration Incomplete"}
+        title={tr("Period Duration Incomplete")}
         description={
-          "Please ensure that the duration for the schedule period is set before generating the timetable."
+          tr("Please ensure that the duration for the schedule period is set before generating the timetable.")
         }
       />,
     );
@@ -45,9 +46,9 @@ export function handleGenerateTimetable(
   if (breaksIncomplete(breakPeriod)) {
     toast.custom(
       <ToastWarning
-        title={"Break Period Not Finished"}
+        title={tr("Break Period Not Finished")}
         description={
-          "Set the default break's start and end time, or choose \"No break periods\" in the break period settings."
+          tr("Set the default break's start and end time, or choose \"No break periods\" in the break period settings.")
         }
       />,
     );

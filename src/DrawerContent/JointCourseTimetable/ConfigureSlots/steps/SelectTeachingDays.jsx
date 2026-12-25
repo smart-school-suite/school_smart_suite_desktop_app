@@ -27,7 +27,7 @@ function SelectTeachingDays({ nextStep, handleClose, drawerData }) {
       footer={
         <WizardFooter
           onNext={nextStep}
-          nextLabel="Set slots per day"
+          nextLabel={tr("Set slots per day")}
           nextDisabled={!hasLecturer || days.length === 0}
           hint={hasLecturer ? tr("Select at least one day") : tr("Assign a lecturer first")}
         />
@@ -63,7 +63,7 @@ function SelectTeachingDays({ nextStep, handleClose, drawerData }) {
         hint={
           days.length
             ? `${days.length} day${days.length === 1 ? "" : "s"}: ${sortDays(days).map(dayLabel).join(", ")}`
-            : "No day selected yet"
+            : tr("No day selected yet")
         }
       >
         <TeachingDaySelector
@@ -90,7 +90,7 @@ function LecturerRequired({ title, onAssign }) {
       <div className="d-flex flex-column gap-1">
         <span className="fw-semibold"><T>A lecturer must be assigned first</T></span>
         <span>
-          {title ?? "This course"} has no lecturer yet. Times are checked against the
+          {title ?? tr("This course")} has no lecturer yet. Times are checked against the
           lecturer's other classes, so assign one through course assignment, then come back
           to set the times.
         </span>

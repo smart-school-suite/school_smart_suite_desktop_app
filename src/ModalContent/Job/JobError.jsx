@@ -37,7 +37,7 @@ function JobError({ handleClose, rowData }) {
       >
         <div className="d-flex flex-column">
           <span className="fw-semibold">
-            {report?.job?.title ?? title ?? "Job"} issues
+            {report?.job?.title ?? title ?? tr("Job")} issues
           </span>
           {report?.summary && (
             <span className="text-muted">{report.summary}</span>

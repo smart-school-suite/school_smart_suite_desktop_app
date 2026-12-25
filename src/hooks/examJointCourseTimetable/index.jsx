@@ -22,7 +22,7 @@ export const EXAM_JOINT_TERM_KEY = "exam-joint-course-term";
  * words its toasts use. The exam and resit joint course timetables share them.
  * `schedulingDataKey` is refreshed too: the timetable page shows each course's joint time.
  */
-export function makeJointCourseHooks(api, { termsKey, termKey, schedulingDataKey }, { Noun = "Joint Exam", noun = "joint exam", owners = "exam(s)" } = {}) {
+export function makeJointCourseHooks(api, { termsKey, termKey, schedulingDataKey }, { Noun = tr("Joint Exam"), noun = "joint exam", owners = "exam(s)" } = {}) {
   const useRefresh = () => {
     const queryClient = useQueryClient();
     return () => {
@@ -54,7 +54,7 @@ export function makeJointCourseHooks(api, { termsKey, termKey, schedulingDataKey
         mutationFn: ({ examJointCourseId, proposalId, optionId }) => api.confirm(examJointCourseId, proposalId, optionId),
         onSuccess: (response) => {
           refresh();
-          toast.custom(<ToastSuccess title={tr("{{Noun}} Time Saved", { Noun })} description={response?.data?.message ?? `The ${noun} time was saved.`} />);
+          toast.custom(<ToastSuccess title={tr("{{Noun}} Time Saved", { Noun })} description={response?.data?.message ?? tr("The {{noun}} time was saved.", { noun })} />);
         },
       });
     },
@@ -65,13 +65,13 @@ export function makeJointCourseHooks(api, { termsKey, termKey, schedulingDataKey
         mutationFn: ({ examJointCourseId }) => api.remove(examJointCourseId),
         onSuccess: (response) => {
           refresh();
-          toast.custom(<ToastSuccess title={tr("{{Noun}} Time Removed", { Noun })} description={response?.data?.message ?? "The time was removed."} />);
+          toast.custom(<ToastSuccess title={tr("{{Noun}} Time Removed", { Noun })} description={response?.data?.message ?? tr("The time was removed.")} />);
         },
         onError: (error) =>
           toast.custom(
             <ToastDanger
-              title={error?.response?.data?.errors?.title ?? "Could Not Remove Time"}
-              description={error?.response?.data?.errors?.description ?? "Please try again."}
+              title={error?.response?.data?.errors?.title ?? tr("Could Not Remove Time")}
+              description={error?.response?.data?.errors?.description ?? tr("Please try again.")}
             />,
           ),
       });
@@ -93,7 +93,7 @@ export function makeJointCourseHooks(api, { termsKey, termKey, schedulingDataKey
         mutationFn: ({ examJointCourseId, token }) => api.applyDateFix(examJointCourseId, token),
         onSuccess: (response) => {
           refresh();
-          toast.custom(<ToastSuccess title={tr("Exam Dates Moved")} description={response?.data?.message ?? "The exam periods now overlap."} />);
+          toast.custom(<ToastSuccess title={tr("Exam Dates Moved")} description={response?.data?.message ?? tr("The exam periods now overlap.")} />);
         },
       });
     },

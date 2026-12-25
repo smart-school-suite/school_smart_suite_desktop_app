@@ -31,12 +31,12 @@ function ConfigureDailySlots({ nextStep, previousStep, drawerData }) {
         <WizardFooter
           onBack={previousStep}
           onNext={nextStep}
-          nextLabel="Set times and halls"
+          nextLabel={tr("Set times and halls")}
           nextDisabled={ordered.length === 0 || unset.length > 0}
           hint={
             ordered.length === 0
-              ? "Go back and select a day"
-              : `Set the slots for ${unset.map(dayLabel).join(", ")}`
+              ? tr("Go back and select a day")
+              : tr("Set the slots for {{value}}", { value: unset.map(dayLabel).join(", ") })
           }
         />
       }
@@ -44,7 +44,7 @@ function ConfigureDailySlots({ nextStep, previousStep, drawerData }) {
       {ordered.length === 0 ? (
         <EmptyState
           title={tr("No teaching days selected")}
-          text="Go back and choose the days this course holds."
+          text={tr("Go back and choose the days this course holds.")}
         />
       ) : (
         <>
@@ -70,9 +70,9 @@ function ConfigureDailySlots({ nextStep, previousStep, drawerData }) {
           <Section label={tr("This week")}>
             <Stats
               items={[
-                { label: "Teaching days", value: ordered.length },
-                { label: "Slots", value: total },
-                { label: "Still to set", value: unset.length },
+                { label: tr("Teaching days"), value: ordered.length },
+                { label: tr("Slots"), value: total },
+                { label: tr("Still to set"), value: unset.length },
               ]}
             />
           </Section>
@@ -90,16 +90,16 @@ function DayCountRow({ day, count, remaining, onChange }) {
       <div className="d-flex flex-column">
         <span className="fw-medium">{dayLabel(day)}</span>
         <span className="jcs-field-hint">
-          {isSet ? `${count} slot${count === 1 ? "" : "s"}` : "Not set yet"}
+          {isSet ? `${count} slot${count === 1 ? "" : "s"}` : tr("Not set yet")}
         </span>
       </div>
-      <div className="jcs-stepper" role="group" aria-label={`Slots on ${dayLabel(day)}`}>
+      <div className="jcs-stepper" role="group" aria-label={tr("Slots on {{dayLabel}}", { dayLabel: dayLabel(day) })}>
         <button
           type="button"
           className="jcs-stepper__btn"
           onClick={() => onChange(count - 1)}
           disabled={!isSet || count <= 1}
-          aria-label={`One fewer slot on ${dayLabel(day)}`}
+          aria-label={tr("One fewer slot on {{dayLabel}}", { dayLabel: dayLabel(day) })}
         >
           <Icon icon="lucide:minus" width={14} height={14} />
         </button>
@@ -110,7 +110,7 @@ function DayCountRow({ day, count, remaining, onChange }) {
           className="jcs-stepper__value"
           value={isSet ? count : ""}
           placeholder="–"
-          aria-label={`Number of slots on ${dayLabel(day)}`}
+          aria-label={tr("Number of slots on {{dayLabel}}", { dayLabel: dayLabel(day) })}
           onChange={(event) => {
             const value = parseInt(event.target.value, 10);
             if (Number.isInteger(value) && value >= 1 && value <= (count ?? 0) + remaining) {
@@ -123,7 +123,7 @@ function DayCountRow({ day, count, remaining, onChange }) {
           className="jcs-stepper__btn"
           onClick={() => onChange(isSet ? count + 1 : 1)}
           disabled={remaining <= 0}
-          aria-label={`One more slot on ${dayLabel(day)}`}
+          aria-label={tr("One more slot on {{dayLabel}}", { dayLabel: dayLabel(day) })}
         >
           <Icon icon="lucide:plus" width={14} height={14} />
         </button>

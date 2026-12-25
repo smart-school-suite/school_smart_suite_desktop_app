@@ -37,7 +37,7 @@ function CustomBreakDayStep({ nextStep, previousStep }) {
   );
 
   const lockedDays = Object.fromEntries(
-    noBreakDays.map((day) => [day, "Set as a day without a break"]),
+    noBreakDays.map((day) => [day, tr("Set as a day without a break")]),
   );
 
   const toggleDay = (day, isSelected) =>
@@ -53,9 +53,9 @@ function CustomBreakDayStep({ nextStep, previousStep }) {
         <WizardFooter
           onBack={previousStep}
           onNext={nextStep}
-          nextLabel="More breaks"
+          nextLabel={tr("More breaks")}
           nextDisabled={!allValid}
-          hint="Each custom day needs a valid break time"
+          hint={tr("Each custom day needs a valid break time")}
         />
       }
     >
@@ -78,7 +78,7 @@ function CustomBreakDayStep({ nextStep, previousStep }) {
         hint={
           customDays.length
             ? `${customDays.length} selected`
-            : "Optional — leave empty to keep the default everywhere"
+            : tr("Optional — leave empty to keep the default everywhere")
         }
       >
         <DayPicker
@@ -99,7 +99,7 @@ function CustomBreakDayStep({ nextStep, previousStep }) {
                   <TimeSpan
                     start={customBreak.start_time.value}
                     end={customBreak.end_time.value}
-                    emptyLabel="Time not set"
+                    emptyLabel={tr("Time not set")}
                   />
                 </span>
                 <Button

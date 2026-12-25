@@ -13,7 +13,7 @@ import { useCreateExpenseCategory } from "../../hooks/expenseCategory/useCreateE
 import { useFormError } from "../../hooks/form/useFormError";
 import { allFieldsValid } from "../../utils/functions";
 import Button from "../../components/Buttons/Button";
-import T from "../../i18n/T";
+import T, { tr } from "../../i18n/T";
 function CreateExpenseCategory({ handleClose }) {
   const titleRef = useRef();
   const descriptionRef = useRef();
@@ -36,7 +36,7 @@ function CreateExpenseCategory({ handleClose }) {
   const { mutate: createCategory, isPending } =
     useCreateExpenseCategory(handleClose);
   const { formError, errorBannerRef, setClientError, handleServerError, clearFormError } =
-    useFormError("Failed To Create Expense Category");
+    useFormError(tr("Failed To Create Expense Category"));
 
   const handleInputChange = (field, value, stateFn) => {
     stateFn((prev) => ({ ...prev, [field]: value }));
@@ -45,11 +45,11 @@ function CreateExpenseCategory({ handleClose }) {
   const handleSubmit = async () => {
     const prevalidation = await handlePrevalidation();
     if (!allFieldsValid(prevalidation)) {
-      setClientError("Please correct the highlighted fields.", "Check the name and description, then try again.");
+      setClientError(tr("Please correct the highlighted fields."), tr("Check the name and description, then try again."));
       return;
     }
     if (!allFieldsValid(isValid)) {
-      setClientError("Please correct the highlighted fields.", "Check the name and description, then try again.");
+      setClientError(tr("Please correct the highlighted fields."), tr("Check the name and description, then try again."));
       return;
     }
     clearFormError();
@@ -78,9 +78,9 @@ function CreateExpenseCategory({ handleClose }) {
                 max: 150,
                 required: true,
                 messages: {
-                  min: "Category Title Must Be Atleast 3 Characters Long",
-                  max: "Category Title Must Not Exceed 150 Characters",
-                  required: "Category Title Required",
+                  min: tr("Category Title Must Be Atleast 3 Characters Long"),
+                  max: tr("Category Title Must Not Exceed 150 Characters"),
+                  required: tr("Category Title Required"),
                 },
               })}
               onValidationChange={(value) =>
@@ -104,15 +104,15 @@ function CreateExpenseCategory({ handleClose }) {
                 max: 500,
                 required: true,
                 messages: {
-                  min: "Description Must Be Atleast 10 Characters Long",
-                  max: "Description Must Not Exceed 500 Characters",
-                  required: "Description Required",
+                  min: tr("Description Must Be Atleast 10 Characters Long"),
+                  max: tr("Description Must Not Exceed 500 Characters"),
+                  required: tr("Description Required"),
                 },
               })}
               onValidationChange={(value) =>
                 handleInputChange("description", value, setIsValid)
               }
-              placeholder={"Enter Category Description"}
+              placeholder={tr("Enter Category Description")}
               value={formData.description}
               ref={descriptionRef}
             />

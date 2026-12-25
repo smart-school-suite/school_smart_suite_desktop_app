@@ -5,18 +5,18 @@ import { useCreateElectionRole } from "../../hooks/electionRole/useCreateElectio
 import { useFormError } from "../../hooks/form/useFormError";
 import PositionForm, { positionFromRole, positionToPayload } from "./PositionForm";
 import Button from "../../components/Buttons/Button";
-import T from "../../i18n/T";
+import T, { tr } from "../../i18n/T";
 function CreateElectionRole({ handleClose, drawerData }) {
   const [form, setForm] = useState(() => positionFromRole({ election_type: drawerData?.electionType }));
   const formRef = useRef();
   const { mutate: createPosition, isPending } = useCreateElectionRole(handleClose);
   const { formError, errorBannerRef, setClientError, handleServerError, clearFormError } =
-    useFormError("Failed To Create Position");
+    useFormError(tr("Failed To Create Position"));
 
   const handleSubmit = async () => {
     clearFormError();
     if (!(await formRef.current?.validate())) {
-      setClientError("Check the position details", "Some fields are missing or invalid.");
+      setClientError(tr("Check the position details"), tr("Some fields are missing or invalid."));
       return;
     }
     createPosition(positionToPayload(form), { onError: handleServerError });

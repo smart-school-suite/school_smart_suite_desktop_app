@@ -4,6 +4,7 @@ import ToastSuccess from "../../components/Toast/ToastSuccess";
 import { activateVersion } from "../../services/semesterTimetable";
 import { ACTIVATION_CHECK_KEY } from "./useGetActivationCheck";
 import { ACTIVE_TIMETABLE_KEY } from "./useGetActiveTimetable";
+import { tr } from "../../i18n/T";
 
 // POST semester-timetable/version/{id}/activate
 // Errors are shown inline by the caller (a 422 conflict carries errors.conflicts).
@@ -17,10 +18,10 @@ export const useActivateSemesterTimetable = () => {
       queryClient.invalidateQueries({ queryKey: ["semester-timetable-versions"] });
       toast.custom(
         <ToastSuccess
-          title={"Timetable Activated"}
+          title={tr("Timetable Activated")}
           description={
             response?.data?.message ??
-            "The selected timetable version is now the active timetable."
+            tr("The selected timetable version is now the active timetable.")
           }
         />,
       );

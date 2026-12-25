@@ -7,12 +7,12 @@ import { useApproveInEligility } from "../../hooks/graduationRecord/useApproveIn
 import FormErrorBanner from "../../components/errors/FormErrorBanner";
 import { useFormError } from "../../hooks/form/useFormError";
 import Button from "../../components/Buttons/Button";
-import T from "../../i18n/T";
+import T, { tr } from "../../i18n/T";
 function ApproveIneligibility({ drawerData = {}, handleClose = () => {} }) {
   const { mutate: approveIneligibility, isPending = false } =
     useApproveInEligility(handleClose) || {};
   const { formError, errorBannerRef, handleServerError, clearFormError } =
-    useFormError("Failed To Approve Ineligibility");
+    useFormError(tr("Failed To Approve Ineligibility"));
   const [error, setError] = useState(null);
   const [formData, setFormData] = useState({
     admin_notes: "",
@@ -34,12 +34,12 @@ function ApproveIneligibility({ drawerData = {}, handleClose = () => {} }) {
   const handleApproveIneligibility = async () => {
     try {
       if (!drawerData?.id) {
-        setError("Invalid record selected. Unable to process ineligibility approval.");
+        setError(tr("Invalid record selected. Unable to process ineligibility approval."));
         return;
       }
 
       if (formData?.admin_notes?.trim() && isValid.admin_notes === false) {
-        setError("Please check your administrative notes and resolve any formatting errors.");
+        setError(tr("Please check your administrative notes and resolve any formatting errors."));
         return;
       }
 
@@ -52,7 +52,7 @@ function ApproveIneligibility({ drawerData = {}, handleClose = () => {} }) {
         approveIneligibility({payload}, { onError: handleServerError });
       }
     } catch {
-      setError("An unexpected error occurred while processing the ineligibility approval. Please try again.");
+      setError(tr("An unexpected error occurred while processing the ineligibility approval. Please try again."));
     }
   };
 
@@ -88,7 +88,7 @@ function ApproveIneligibility({ drawerData = {}, handleClose = () => {} }) {
               >
                 <img
                   src={drawerData?.avatar || "/images/user.png"}
-                  alt={drawerData?.s_full_name || "Student profile"}
+                  alt={drawerData?.s_full_name || tr("Student profile")}
                   className="object-fit-cover w-100 h-100 rounded-circle"
                   onError={(e) => {
                     e.currentTarget.src = "/images/user.png";
@@ -97,7 +97,7 @@ function ApproveIneligibility({ drawerData = {}, handleClose = () => {} }) {
               </div>
               <div className="d-flex flex-column">
                 <span className="fw-medium">
-                  {drawerData?.s_full_name || "Unknown Student"}
+                  {drawerData?.s_full_name || tr("Unknown Student")}
                 </span>
                 <div className="d-flex flex-row align-items-center fw-light text-iron-500">
                   <span>@{drawerData?.s_username || "N/A"}</span>
@@ -126,7 +126,7 @@ function ApproveIneligibility({ drawerData = {}, handleClose = () => {} }) {
                         {drawerData?.specialty_name || drawerData?.s_specialty || "N/A"}
                       </span>
                       <span className="text-iron-500 fw-light">
-                        {drawerData?.level_name || "Current Level"}
+                        {drawerData?.level_name || tr("Current Level")}
                         {drawerData?.level_number
                           ? ` (${drawerData.level_number})`
                           : ""}
@@ -141,7 +141,7 @@ function ApproveIneligibility({ drawerData = {}, handleClose = () => {} }) {
                         <T>Ineligible for Graduation</T>
                       </span>
                       <span className="text-iron-500 fw-light">
-                        {drawerData?.academic_year || "Current Session"}
+                        {drawerData?.academic_year || tr("Current Session")}
                       </span>
                     </div>
                   </div>
@@ -167,7 +167,7 @@ function ApproveIneligibility({ drawerData = {}, handleClose = () => {} }) {
               }
               value={formData?.admin_notes || ""}
               placeholder={
-                "Add a reason or any additional context for the ineligibility approval"
+                tr("Add a reason or any additional context for the ineligibility approval")
               }
               validationSchema={textareaSchema?.({
                 required: false,

@@ -14,15 +14,15 @@ function IntroductionStep({ nextStep }) {
     <WizardStep
       title={tr("When can classes take place?")}
       description={tr("The operational period is the window in which your institution is open for teaching. The timetable generator never places a class outside it.")}
-      footer={<WizardFooter onNext={nextStep} nextLabel="Get started" />}
+      footer={<WizardFooter onNext={nextStep} nextLabel={tr("Get started")} />}
     >
       <Section label={tr("How it works")}>
         <Panel>
           <PointList
             items={[
-              "Classes are only scheduled on the days and between the hours you set here.",
-              "Any time outside these hours is treated as unavailable.",
-              "Days can have their own hours when they do not follow the normal schedule.",
+              tr("Classes are only scheduled on the days and between the hours you set here."),
+              tr("Any time outside these hours is treated as unavailable."),
+              tr("Days can have their own hours when they do not follow the normal schedule."),
             ]}
           />
         </Panel>
@@ -39,16 +39,16 @@ function IntroductionStep({ nextStep }) {
         <Outline
           items={[
             {
-              title: "Operating hours",
-              text: "The opening and closing time used on a typical day.",
+              title: tr("Operating hours"),
+              text: tr("The opening and closing time used on a typical day."),
             },
             {
-              title: "Operating days",
-              text: "The days of the week classes can be scheduled.",
+              title: tr("Operating days"),
+              text: tr("The days of the week classes can be scheduled."),
             },
             {
-              title: "Exceptions",
-              text: "Days that open later, close earlier, or both.",
+              title: tr("Exceptions"),
+              text: tr("Days that open later, close earlier, or both."),
             },
           ]}
         />

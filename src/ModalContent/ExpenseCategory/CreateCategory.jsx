@@ -7,7 +7,7 @@ import { allFieldsValid } from "../../utils/functions";
 import FormErrorBanner from "../../components/errors/FormErrorBanner";
 import { useFormError } from "../../hooks/form/useFormError";
 import Button from "../../components/Buttons/Button";
-import T from "../../i18n/T";
+import T, { tr } from "../../i18n/T";
 function CreateCategory({ handleClose }) {
   const nameRef = useRef();
   const [formData, setFormData] = useState({
@@ -28,15 +28,15 @@ function CreateCategory({ handleClose }) {
   }  
   const { mutate: createCategory, isPending } = useCreateExpenseCategory(handleClose);
   const { formError, errorBannerRef, setClientError, handleServerError, clearFormError } =
-    useFormError("Failed To Create Category");
+    useFormError(tr("Failed To Create Category"));
   const handleCreateCategory = () => {
     const prevalidation = handlePrevalidation();
     if(!allFieldsValid(prevalidation)){
-        setClientError("Invalid Fields", "Please Ensure All Fields Are Valid Before Submitting")
+        setClientError(tr("Invalid Fields"), tr("Please Ensure All Fields Are Valid Before Submitting"))
         return;
     }
      if(!allFieldsValid(isValid)){
-        setClientError("Invalid Fields", "Please Ensure All Fields Are Valid Before Submitting")
+        setClientError(tr("Invalid Fields"), tr("Please Ensure All Fields Are Valid Before Submitting"))
         return;
     }
     clearFormError();
@@ -61,15 +61,15 @@ function CreateCategory({ handleClose }) {
         <div>
           <label htmlFor="categoryName" className="font-size-sm"><T>Category Name</T></label>
           <TextInput 
-            placeholder={"E.g Utility Bills, Maintainance Bills"}
+            placeholder={tr("E.g Utility Bills, Maintainance Bills")}
             validationSchema={nameSchema({
                min:3,
                max:100,
                required:true,
                messages:{
-                 required:"Category Name Required",
-                 min:"Category Name Must Be Atleast 3 Characters",
-                 max:"Category Name Must Not Exceed 100 Characters"
+                 required:tr("Category Name Required"),
+                 min:tr("Category Name Must Be Atleast 3 Characters"),
+                 max:tr("Category Name Must Not Exceed 100 Characters")
                }
             })}
             onChange={(value) => handleStateChange('name', value, setFormData)}

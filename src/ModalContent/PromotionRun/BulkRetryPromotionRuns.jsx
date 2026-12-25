@@ -14,8 +14,8 @@ function BulkRetryPromotionRuns({ handleClose, rowData, bulkData, resetAll }) {
       title={tr("Retry Promotion Runs")}
       icon={RotateCcw}
       description={tr("Runs that failed, finished with issues or were cancelled are queued to run again now. Each student's promotion record is updated, not duplicated.")}
-      confirmLabel="Retry"
-      errorTitle="Failed To Retry Promotion Runs"
+      confirmLabel={tr("Retry")}
+      errorTitle={tr("Failed To Retry Promotion Runs")}
       mutate={mutate}
       isPending={isPending}
       handleClose={handleClose}

@@ -110,7 +110,7 @@ export function RequestCoursesStep({ config, nextStep, previousStep }) {
         height="100%"
         mascotHeight={MASCOT_HEIGHT}
         title={tr("No matching courses")}
-        description={`No course matches "${debouncedSearch}". Try a title, code, type or teacher.`}
+        description={tr("No course matches \"{{debouncedSearch}}\". Try a title, code, type or teacher.", { debouncedSearch })}
         actions={
           <Button variant="secondary" onClick={() => setSearch("")}>
             <T>Clear search</T>
@@ -137,7 +137,7 @@ export function RequestCoursesStep({ config, nextStep, previousStep }) {
   return (
     <WizardStep
       footer={
-        <WizardFooter onBack={previousStep} onNext={nextStep} nextDisabled={count === 0} hint="Select at least one course" />
+        <WizardFooter onBack={previousStep} onNext={nextStep} nextDisabled={count === 0} hint={tr("Select at least one course")} />
       }
     >
       <div className="d-flex flex-column gap-3">

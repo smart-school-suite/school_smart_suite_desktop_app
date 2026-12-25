@@ -4,6 +4,7 @@ import { useGetTeachersSemesterId } from "../../../../../hooks/semesterTimetable
 import { REQUEST_CONSTRAINTS } from "../../../../../utils/semesterTimetable/requestedSlots";
 import { TimelineReviewStep } from "../../RequestedSlots/TimelineReviewStep";
 import { teacherCardsFrom } from "../../RequestedSlots/useRequestOptions";
+import { tr } from "../../../../../i18n/T";
 
 /** Each day with time windows, in full, with the teacher's name in each window. */
 function TeacherRequestedSlotReviewStep(props) {
@@ -22,7 +23,7 @@ function TeacherRequestedSlotReviewStep(props) {
       nameOf={nameOf}
       noun={{ one: "teacher", many: "teachers" }}
       builderStep="TEACHER_REQUESTED_SLOT_BUILDER_STEP"
-      savedTitle="Time windows saved"
+      savedTitle={tr("Time windows saved")}
     />
   );
 }

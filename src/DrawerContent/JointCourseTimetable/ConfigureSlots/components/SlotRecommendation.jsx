@@ -96,8 +96,8 @@ function SlotRecommendation({ entry, onAccept, onRecalculate, onDismiss, onSelec
         {alternatives > 0 && (
           <Button variant="link" onClick={onToggleAlternatives}>
             {entry.showAlternatives
-              ? "Hide alternatives"
-              : `View ${alternatives} alternative${alternatives === 1 ? "" : "s"}`}
+              ? tr("Hide alternatives")
+              : tr("View {{alternatives}} alternative{{value}}", { alternatives, value: alternatives === 1 ? "" : tr("s") })}
           </Button>
         )}
         <Button variant="link" onClick={onRecalculate}>

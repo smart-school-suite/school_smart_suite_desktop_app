@@ -2,13 +2,13 @@ import { useDeactivateEventCategory } from "../../hooks/eventCategory/useDeactiv
 import FormErrorBanner from "../../components/errors/FormErrorBanner";
 import { useFormError } from "../../hooks/form/useFormError";
 import Button, { CloseButton } from "../../components/Buttons/Button";
-import T from "../../i18n/T";
+import T, { tr } from "../../i18n/T";
 function DeactivateEventCategory({ handleClose, rowData }) {
   const { id: categoryId } = rowData;
   const { mutate: deactivateEventCategory, isPending } =
     useDeactivateEventCategory(handleClose);
   const { formError, errorBannerRef, handleServerError, clearFormError } =
-    useFormError("Failed To Deactivate Event Category");
+    useFormError(tr("Failed To Deactivate Event Category"));
   const handleDeactivate = () => {
     clearFormError();
     deactivateEventCategory(categoryId, { onError: handleServerError });

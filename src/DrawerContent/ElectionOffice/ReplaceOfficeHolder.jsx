@@ -23,7 +23,7 @@ export default function ReplaceOfficeHolder({ handleClose, drawerData }) {
   const pickerRef = useRef();
   const { mutate: replace, isPending } = useReplaceOfficeHolder(handleClose);
   const { formError, errorBannerRef, setClientError, handleServerError, clearFormError } =
-    useFormError("Failed To Replace Office Holder");
+    useFormError(tr("Failed To Replace Office Holder"));
 
   const remaining = (current?.tenure_years ?? []).filter(
     (year) => !year.school_academic_year?.end_date || new Date(year.school_academic_year.end_date) >= new Date(new Date().toDateString()),
@@ -32,11 +32,11 @@ export default function ReplaceOfficeHolder({ handleClose, drawerData }) {
   const handleSubmit = () => {
     clearFormError();
     if (pickerRef.current?.triggerValidation?.() === false) {
-      setClientError("Choose the replacement", "Select who takes over the remaining tenure.");
+      setClientError(tr("Choose the replacement"), tr("Select who takes over the remaining tenure."));
       return;
     }
     if (!reason.trim()) {
-      setClientError("Add a reason", "Explain why the current holder is being replaced. It is kept in the office history.");
+      setClientError(tr("Add a reason"), tr("Explain why the current holder is being replaced. It is kept in the office history."));
       return;
     }
     replace(

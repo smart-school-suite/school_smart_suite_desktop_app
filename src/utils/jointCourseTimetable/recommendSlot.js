@@ -4,6 +4,7 @@ import {
 } from "../../services/jointCourseTimetable";
 import { dayLabel, formatDuration, toMinutes } from "../semesterTimetable/timeUtils";
 import { translateServer } from "../../i18n/serverText";
+import { tr } from "../../i18n/T";
 
 /*
  * Builds slot recommendations from the existing API. The server knows lecturer,
@@ -27,14 +28,14 @@ export const describeError = (error, fallback) =>
 
 const explain = ({ hall, mostFree, day, minutes, lecturerName }) => {
   const reasons = [
-    `${lecturerName ?? "The lecturer"} and ${hall.name} are both free`,
+    tr("{{value}} and {{name}} are both free", { value: lecturerName ?? tr("The lecturer"), name: hall.name }),
     "no clash with other timetables or this course's other slots",
   ];
   if (hall.capacity) reasons.push(`seats ${hall.capacity}`);
   const lead =
     hall.free_count === mostFree
-      ? `${hall.name} has the most free ${formatDuration(minutes)} times on ${dayLabel(day)} (${hall.free_count}).`
-      : `${hall.name} has ${hall.free_count} free ${formatDuration(minutes)} time(s) on ${dayLabel(day)}.`;
+      ? tr("{{name}} has the most free {{formatDuration}} times on {{dayLabel}} ({{free_count}}).", { name: hall.name, formatDuration: formatDuration(minutes), dayLabel: dayLabel(day), free_count: hall.free_count })
+      : tr("{{name}} has {{free_count}} free {{formatDuration}} time(s) on {{dayLabel}}.", { name: hall.name, free_count: hall.free_count, formatDuration: formatDuration(minutes), dayLabel: dayLabel(day) });
   return `${lead} ${reasons.join(", ")}.`.replace(/^\w/, (c) => c.toUpperCase());
 };
 
@@ -69,7 +70,7 @@ export async function findSlotOptions({
       options: [],
       message:
         availability?.data?.summary?.message ??
-        `No hall is free for ${formatDuration(minutes)} on ${dayLabel(day)}.`,
+        tr("No hall is free for {{formatDuration}} on {{dayLabel}}.", { formatDuration: formatDuration(minutes), dayLabel: dayLabel(day) }),
     };
   }
 
@@ -112,6 +113,6 @@ export async function findSlotOptions({
     options,
     message: options.length
       ? `${options.length} option(s) on ${dayLabel(day)}.`
-      : `Every free time on ${dayLabel(day)} overlaps another slot of this course. Try another day or change that slot.`,
+      : tr("Every free time on {{dayLabel}} overlaps another slot of this course. Try another day or change that slot.", { dayLabel: dayLabel(day) }),
   };
 }

@@ -2,7 +2,7 @@ import FormErrorBanner from "../../components/errors/FormErrorBanner";
 import { useFormError } from "../../hooks/form/useFormError";
 import { useBulkDeactivateSchoolAdmin } from "../../hooks/schoolAdmin/useBulkDeactivateSchoolAdmin";
 import Button, { CloseButton } from "../../components/Buttons/Button";
-import T from "../../i18n/T";
+import T, { tr } from "../../i18n/T";
 function BulkDeactivateSchoolAdmin({ handleClose, resetAll, rowData }) {
   const { selectedAdmins } = rowData;
   const { mutate: deactivate, isPending } = useBulkDeactivateSchoolAdmin(
@@ -10,7 +10,7 @@ function BulkDeactivateSchoolAdmin({ handleClose, resetAll, rowData }) {
     resetAll,
   );
   const { formError, errorBannerRef, handleServerError, clearFormError } =
-    useFormError("Failed To Bulk Deactivate School Admin");
+    useFormError(tr("Failed To Bulk Deactivate School Admin"));
   const handleDeactivate = () => {
     const formattedData = selectedAdmins.map((items) => ({
       school_admin_id: items.id,

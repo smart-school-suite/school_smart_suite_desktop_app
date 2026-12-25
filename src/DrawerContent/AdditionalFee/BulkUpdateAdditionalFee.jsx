@@ -75,7 +75,7 @@ function BulkUpdateAdditionalFee({ drawerData, handleClose }) {
     resetAll,
   );
   const { formError, errorBannerRef, setClientError, handleServerError, clearFormError } =
-    useFormError("Failed To Bulk Update Additional Fee");
+    useFormError(tr("Failed To Bulk Update Additional Fee"));
 
   // Stable and no-op when unchanged: the inputs call these from effects.
   const setField = useCallback(
@@ -102,8 +102,8 @@ function BulkUpdateAdditionalFee({ drawerData, handleClose }) {
         integerOnly: false,
         required: false,
         messages: {
-          min: "Amount must be greater than zero",
-          max: `Amount must not exceed ${formatMoney(999999.99, currency)}`,
+          min: tr("Amount must be greater than zero"),
+          max: tr("Amount must not exceed {{formatMoney}}", { formatMoney: formatMoney(999999.99, currency) }),
         },
       }),
     [currency],
@@ -119,8 +119,8 @@ function BulkUpdateAdditionalFee({ drawerData, handleClose }) {
         max: REASON_MAX,
         required: false,
         messages: {
-          min: `Reason must be at least ${REASON_MIN} characters long`,
-          max: `Reason must not exceed ${REASON_MAX} characters`,
+          min: tr("Reason must be at least {{REASON_MIN}} characters long", { REASON_MIN }),
+          max: tr("Reason must not exceed {{REASON_MAX}} characters", { REASON_MAX }),
         },
       }),
     [],
@@ -138,10 +138,10 @@ function BulkUpdateAdditionalFee({ drawerData, handleClose }) {
   // a partly paid one keeps its category and can't go below what was paid.
   const blockReason = (fee) => {
     const locks = feeLocks(fee);
-    if (hasAmount && locks.amount) return "Fully paid: the amount can't change";
-    if (hasDueDate && locks.due_date) return "Fully paid: the due date can't change";
+    if (hasAmount && locks.amount) return tr("Fully paid: the amount can't change");
+    if (hasDueDate && locks.due_date) return tr("Fully paid: the due date can't change");
     if (hasCategory && locks.category && formData.category.title !== fee.category) {
-      return "Has payments: the category can't change";
+      return tr("Has payments: the category can't change");
     }
     if (hasAmount && toCents(newAmount) < toCents(Number(fee.amount_paid) || 0)) {
       return `Below the ${money(Number(fee.amount_paid) || 0)} already paid`;
@@ -169,32 +169,32 @@ function BulkUpdateAdditionalFee({ drawerData, handleClose }) {
 
   const handleUpdate = () => {
     if (fees.length === 0) {
-      setClientError("No Fees Selected", "Select at least one additional fee to update.");
+      setClientError(tr("No Fees Selected"), tr("Select at least one additional fee to update."));
       return;
     }
     if (!isValid.amount || !isValid.due_date || !isValid.reason) {
-      setClientError("Invalid Fields", "Please Ensure All Fields Are Valid Before Submitting");
+      setClientError(tr("Invalid Fields"), tr("Please Ensure All Fields Are Valid Before Submitting"));
       return;
     }
     if (formData.due_date && !hasDueDate) {
-      setClientError("Invalid Date", "Enter the due date as YYYY-MM-DD, or clear it.");
+      setClientError(tr("Invalid Date"), tr("Enter the due date as YYYY-MM-DD, or clear it."));
       return;
     }
     if (hasReason && (reason.length < REASON_MIN || reason.length > REASON_MAX)) {
       setClientError(
-        "Invalid Reason",
-        `The reason must be ${REASON_MIN} to ${REASON_MAX} characters long.`,
+        tr("Invalid Reason"),
+        tr("The reason must be {{REASON_MIN}} to {{REASON_MAX}} characters long.", { REASON_MIN, REASON_MAX }),
       );
       return;
     }
     if (changes.length === 0) {
-      setClientError("Nothing To Update", "Fill in at least one field to change.");
+      setClientError(tr("Nothing To Update"), tr("Fill in at least one field to change."));
       return;
     }
     if (blockedFees.length > 0) {
       setClientError(
-        "Some Fees Can't Change Like That",
-        `${blockedFees.length} of the selected fees refuse these changes (marked in red). Change fewer fields or deselect them.`,
+        tr("Some Fees Can't Change Like That"),
+        tr("{{blockedFeesCount}} of the selected fees refuse these changes (marked in red). Change fewer fields or deselect them.", { blockedFeesCount: blockedFees.length }),
       );
       return;
     }
@@ -409,7 +409,7 @@ function BulkUpdateAdditionalFee({ drawerData, handleClose }) {
             <div className="d-flex flex-row align-items-center justify-content-between border-top pt-2 font-size-sm">
               <span className="text-iron-500"><T>Changes</T></span>
               <span className="fw-semibold text-end">
-                {changes.length > 0 ? changes.join(", ") : "None yet"}
+                {changes.length > 0 ? changes.join(", ") : tr("None yet")}
               </span>
             </div>
           </section>
@@ -425,7 +425,7 @@ function BulkUpdateAdditionalFee({ drawerData, handleClose }) {
             <Button onClick={() => handleUpdate()} loading={isPending} disabled={fees.length === 0}>
               {fees.length > 0
                 ? `Update ${fees.length} ${fees.length === 1 ? tr("Fee") : tr("Fees")}`
-                : "Update Additional Fees"}
+                : tr("Update Additional Fees")}
             </Button>
           </div>
         </div>

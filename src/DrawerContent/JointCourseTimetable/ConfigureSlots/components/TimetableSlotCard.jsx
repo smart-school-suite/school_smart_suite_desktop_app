@@ -62,7 +62,7 @@ function TimetableSlotCard({
               {slot.start_time || slot.end_time ? (
                 <TimeSpan start={slot.start_time} end={slot.end_time} />
               ) : (
-                "No time yet"
+                tr("No time yet")
               )}
               {ORIGIN_LABELS[slot.origin] && (
                 <>
@@ -105,8 +105,8 @@ function TimetableSlotCard({
                 recommendations.dismiss(slot.id);
                 dispatch(removeSlot({ courseId, slotId: slot.id }));
               }}
-              aria-label={`Remove this slot (${dayLabel(slot.day)} will have one slot fewer)`}
-              title={`Remove this slot (${dayLabel(slot.day)} will have one slot fewer)`}
+              aria-label={tr("Remove this slot ({{dayLabel}} will have one slot fewer)", { dayLabel: dayLabel(slot.day) })}
+              title={tr("Remove this slot ({{dayLabel}} will have one slot fewer)", { dayLabel: dayLabel(slot.day) })}
             />
           )}
         </div>

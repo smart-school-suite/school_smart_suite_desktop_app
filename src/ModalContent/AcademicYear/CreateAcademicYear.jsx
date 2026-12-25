@@ -35,7 +35,7 @@ function CreateAcademicYear({ handleClose }) {
   const { mutate: createYear, isPending } =
     useCreateSchoolAcademicYear(handleClose);
   const { formError, errorBannerRef, setClientError, handleServerError, clearFormError } =
-    useFormError("Failed To Create Academic Year");
+    useFormError(tr("Failed To Create Academic Year"));
   const handleStateChange = (field, value, stateFn) => {
     if (stateFn === setFormData) clearFormError();
     stateFn((prev) => ({ ...prev, [field]: value }));
@@ -66,11 +66,11 @@ function CreateAcademicYear({ handleClose }) {
   const handleSubmit = async () => {
     const prevalidation = await handlePrevalidation();
     if (!allFieldsValid(prevalidation)) {
-      setClientError("Invalid Fields", "Some Fields Seem To Be Invalid Please Go Through the form and try again");
+      setClientError(tr("Invalid Fields"), tr("Some Fields Seem To Be Invalid Please Go Through the form and try again"));
       return;
     }
     if (!allFieldsValid(isInvalid)) {
-      setClientError("Invalid Fields", "Some Fields Seem To Be Invalid Please Go Through the form and try again");
+      setClientError(tr("Invalid Fields"), tr("Some Fields Seem To Be Invalid Please Go Through the form and try again"));
       return;
     }
     clearFormError();
@@ -133,7 +133,7 @@ function CreateAcademicYear({ handleClose }) {
               placeholder={tr("Select Specialty")}
               error={errors.specialty_id}
               isLoading={isSpecialtyLoading}
-              errorMessage="Specialty Required"
+              errorMessage={tr("Specialty Required")}
               onError={(msg) =>
                 handleStateChange("specialty_id", msg, setErrors)
               }
@@ -156,7 +156,7 @@ function CreateAcademicYear({ handleClose }) {
               placeholder={tr("Select Academic Year")}
               error={errors.system_academic_year_id}
               isLoading={isAcademicYearLoading}
-              errorMessage="System Academic Year Required"
+              errorMessage={tr("System Academic Year Required")}
               onError={(msg) =>
                 handleStateChange("system_academic_year_id", msg, setErrors)
               }

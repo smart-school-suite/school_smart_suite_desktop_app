@@ -10,7 +10,7 @@ import { phoneValidationSchema } from "../../utils/validation";
 import FormErrorBanner from "../../components/errors/FormErrorBanner";
 import { useFormError } from "../../hooks/form/useFormError";
 import Button from "../../components/Buttons/Button";
-import T from "../../i18n/T";
+import T, { tr } from "../../i18n/T";
 function UpdateSchoolBranchContactTwo({ handleClose }) {
   const [formData, setFormData] = useState({
     phone_two: "",
@@ -24,17 +24,17 @@ function UpdateSchoolBranchContactTwo({ handleClose }) {
   };
   const { mutate: update, isPending } = useUpdateSchoolBranch(
     handleClose,
-    "Contact Two"
+    tr("Contact Two")
   );
   const { formError, errorBannerRef, setClientError, handleServerError, clearFormError } =
-    useFormError("Failed To Update School Branch Contact Two");
+    useFormError(tr("Failed To Update School Branch Contact Two"));
   const handleUpdateSchool = () => {
     if (optionalValidateObject(isValid) == false) {
-      setClientError("Invalid Fields", "Please Ensure All Fields Are Valid Before Submitting");
+      setClientError(tr("Invalid Fields"), tr("Please Ensure All Fields Are Valid Before Submitting"));
       return;
     }
     if (hasNonEmptyValue(formData) == false) {
-      setClientError("Nothing To Update", "Please Ensure Atleast One Field Is Updated Before Submitting");
+      setClientError(tr("Nothing To Update"), tr("Please Ensure Atleast One Field Is Updated Before Submitting"));
       return;
     }
     clearFormError();

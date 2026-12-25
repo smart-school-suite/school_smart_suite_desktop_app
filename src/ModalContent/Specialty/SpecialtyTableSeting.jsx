@@ -55,8 +55,8 @@ function SortableItem({ id, label }) {
 export default function SpecialtyTableColumnSettings({ handleClose, rowData }) {
   const {
     tableRef: activeTableRef,
-    title = "Customise Table Columns",
-    subtitle = "Select and reorder columns to display in the table",
+    title = tr("Customise Table Columns"),
+    subtitle = tr("Select and reorder columns to display in the table"),
     excludeFields = [
       "action",
       "actions",

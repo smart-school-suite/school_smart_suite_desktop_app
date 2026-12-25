@@ -2,13 +2,13 @@ import { useActivateElectionType } from "../../hooks/electionType/useActivateEle
 import FormErrorBanner from "../../components/errors/FormErrorBanner";
 import { useFormError } from "../../hooks/form/useFormError";
 import Button, { CloseButton } from "../../components/Buttons/Button";
-import T from "../../i18n/T";
+import T, { tr } from "../../i18n/T";
 function ActivateElectionType({ handleClose, rowData }) {
   const { id: electionId } = rowData;
   const { mutate: activateElectionType, isPending } =
     useActivateElectionType(handleClose);
   const { formError, errorBannerRef, handleServerError, clearFormError } =
-    useFormError("Failed To Activate Election Type");
+    useFormError(tr("Failed To Activate Election Type"));
   const handleActivateElectionType = () => {
     clearFormError();
     activateElectionType(electionId, { onError: handleServerError });

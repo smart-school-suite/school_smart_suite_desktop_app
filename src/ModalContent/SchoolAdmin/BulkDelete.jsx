@@ -17,7 +17,7 @@ function BulkDelete({ handleClose, resetAll, rowData, bulkData }) {
       nouns={tr("school admins")}
       items={items.map((item) => ({ id: item.id, label: labelOf(item, "name", (a) => [a?.first_name, a?.last_name].filter(Boolean).join(" ")) }))}
       outcomes={OUTCOMES}
-      errorTitle="Failed To Bulk Delete"
+      errorTitle={tr("Failed To Bulk Delete")}
       onDelete={(options) => mutate({ schoolAdminIds: items.map((item) => ({ school_admin_id: item.id })) }, options)}
       isPending={isPending}
       handleClose={handleClose}

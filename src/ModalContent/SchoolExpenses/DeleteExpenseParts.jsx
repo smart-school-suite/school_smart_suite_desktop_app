@@ -21,7 +21,7 @@ export function ExpenseRow({ expense, money, bordered = false, showStatus = fals
     >
       <div className="d-flex flex-column overflow-hidden flex-grow-1">
         <span className="font-size-sm fw-semibold text-truncate">
-          {expense.category_name || "Uncategorised"}
+          {expense.category_name || tr("Uncategorised")}
         </span>
         <span className="font-size-xs text-iron-500 text-truncate">
           {[formatExpenseDate(expense.date), htmlToPlainText(expense.description)]

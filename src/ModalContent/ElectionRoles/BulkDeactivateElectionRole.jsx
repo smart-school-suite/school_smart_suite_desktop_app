@@ -2,12 +2,12 @@ import { useBulkDeactivateElectionRole } from "../../hooks/electionRole/useBulkD
 import FormErrorBanner from "../../components/errors/FormErrorBanner";
 import { useFormError } from "../../hooks/form/useFormError";
 import Button, { CloseButton } from "../../components/Buttons/Button";
-import T from "../../i18n/T";
+import T, { tr } from "../../i18n/T";
 function BulkDeactivateElectionRole({ handleClose, bulkData, resetAll }) {
   const { mutate: bulkDeactivateElectionRole, isPending } =
     useBulkDeactivateElectionRole(handleClose, resetAll);
   const { formError, errorBannerRef, handleServerError, clearFormError } =
-    useFormError("Failed To Bulk Deactivate Election Role");
+    useFormError(tr("Failed To Bulk Deactivate Election Role"));
   const handleBulkDeactivateElectionRole = () => {
     const formattedData = bulkData.map((items) => ({
       election_role_id: items.id,

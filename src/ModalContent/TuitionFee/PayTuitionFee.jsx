@@ -20,7 +20,7 @@ function PayStudentTuitionFee({ handleClose, rowData }) {
     currencyState?.schoolDetails?.school?.country?.currency || "";
   const { mutate: payTuitionFee, isPending } = usePayTuitionFee(handleClose);
   const { formError, errorBannerRef, setClientError, handleServerError, clearFormError } =
-    useFormError("Failed To Pay Student Tuition Fee");
+    useFormError(tr("Failed To Pay Student Tuition Fee"));
   const [formData, setFormData] = useState({
     tuition_id: feeId,
     payment_method: "",
@@ -47,11 +47,11 @@ function PayStudentTuitionFee({ handleClose, rowData }) {
   const handleSubmit = async () => {
     const prevalidation = await handlePrevalidation();
     if(!allFieldsValid(prevalidation)){
-       setClientError("Invalid Fields", "Please Ensure All Fields Are Valid Before Submitting")
+       setClientError(tr("Invalid Fields"), tr("Please Ensure All Fields Are Valid Before Submitting"))
        return;
     }
     if(!allFieldsValid(isValid)){
-       setClientError("Invalid Fields", "Please Ensure All Fields Are Valid Before Submitting")
+       setClientError(tr("Invalid Fields"), tr("Please Ensure All Fields Are Valid Before Submitting"))
        return;
     }
     clearFormError();
@@ -86,14 +86,14 @@ function PayStudentTuitionFee({ handleClose, rowData }) {
             required:true,
             integerOnly:false,
             messages:{
-                required: "Amount is required",
-                min: `Amount must be atleast 1 ${userCurrencySymbol}`, 
-                max: `Amount must not exceed ${amountLeft} ${userCurrencySymbol}`,
+                required: tr("Amount is required"),
+                min: tr("Amount must be atleast 1 {{userCurrencySymbol}}", { userCurrencySymbol }), 
+                max: tr("Amount must not exceed {{amountLeft}} {{userCurrencySymbol}}", { amountLeft, userCurrencySymbol }),
             }
           })}
           onValidationChange={(value) => handleStateChange("amount", value, setIsValid)}
           InputGroupText={userCurrencySymbol}
-          placeholder={"Enter Amount Paid"}
+          placeholder={tr("Enter Amount Paid")}
           ref={amountRef}
         />
       </div>
@@ -109,7 +109,7 @@ function PayStudentTuitionFee({ handleClose, rowData }) {
           onError={(value) => handleStateChange("payment_method", value, setErrors)}
           onSelect={(value) => handleStateChange("payment_method", value, setFormData)}
           error={errors.payment_method}
-          errorMessage="Payment Method Required"
+          errorMessage={tr("Payment Method Required")}
           placeholder={tr("Select Payment Method")}
           ref={methodRef}
           value={formData.payment_method}

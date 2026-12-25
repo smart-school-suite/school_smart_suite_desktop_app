@@ -10,14 +10,14 @@ import { formatDate } from "../../utils/functions";
 import FormErrorBanner from "../../components/errors/FormErrorBanner";
 import { useFormError } from "../../hooks/form/useFormError";
 import Button from "../../components/Buttons/Button";
-import T from "../../i18n/T";
+import T, { tr } from "../../i18n/T";
 function CreateTimetable({ handleClose, rowData }) {
   const { id:resitExamId, start_date, end_date, exam_name, } = rowData;
   const dispatch = useDispatch();
   const { mutate, isPending } =
     useCreateResitTimetable(handleClose);
   const { formError, errorBannerRef, handleServerError, clearFormError } =
-    useFormError("Failed To Create Timetable");
+    useFormError(tr("Failed To Create Timetable"));
   const formData = useSelector((state) => state.resitExamTimetable.formData);
   const { data: helperData, isFetching } = useGetResitExamCourse(resitExamId);
   useEffect(() => {

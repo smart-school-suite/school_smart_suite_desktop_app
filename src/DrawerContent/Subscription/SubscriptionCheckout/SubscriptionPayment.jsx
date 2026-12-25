@@ -10,7 +10,7 @@ import { useGetPaymentMethod } from "../../../hooks/paymentMethod/useGetPaymentM
 import { formatNumber } from "../../../utils/functions";
 import { PAYMENT_MAP } from "../../../utils/maps/paymentMethod/paymentMethodMap";
 import { MODAL_SIZE } from "@/constants/ui";
-import T from "../../../i18n/T";
+import T, { tr } from "../../../i18n/T";
 import { translateServer } from "../../../i18n/serverText";
 function SubscriptionPayment({
   handleClose,
@@ -196,7 +196,7 @@ function MethodCard({
                   ? "/images/orange.jpg"
                   : "/images/mtn.jpg")
               }
-              alt={method?.name || "Payment method"}
+              alt={method?.name || tr("Payment method")}
               className="w-100 h-100 object-fit-cover rounded-3"
             />
           </div>

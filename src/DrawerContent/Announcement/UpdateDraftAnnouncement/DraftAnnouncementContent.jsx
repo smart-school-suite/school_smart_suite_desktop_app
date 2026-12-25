@@ -112,17 +112,17 @@ function DraftAnnouncementContent({
     const prevalidation = await handlePrevalidation();
     if (!allFieldsValid(prevalidation)) {
       setErrors({
-        title: "Invalid Fields",
+        title: tr("Invalid Fields"),
         message:
-          "Some Fields are invalid please ensure that all fields are valid before proceeding to the next step",
+          tr("Some Fields are invalid please ensure that all fields are valid before proceeding to the next step"),
       });
       return;
     }
     if (!moduleState?.label?.value?.id) {
       setErrors({
-        title: "Announcement Label Required",
+        title: tr("Announcement Label Required"),
         message:
-          "Announcement Label Required, You must select atleast one label before proceeding to the next step",
+          tr("Announcement Label Required, You must select atleast one label before proceeding to the next step"),
       });
       return;
     }
@@ -246,7 +246,7 @@ function DraftAnnouncementContent({
                   placeholder={tr("Select Announcement Category")}
                   error={moduleState?.category?.error}
                   isLoading={isCategoryLoading}
-                  errorMessage="Announcement Category Required"
+                  errorMessage={tr("Announcement Category Required")}
                   onError={(msg) =>
                     dispatch(
                       setAnnouncementContent({
@@ -436,11 +436,11 @@ function DraftAnnouncementContent({
                   valueKey={["id"]}
                   direction="up"
                   isLoading={isTagLoading}
-                  placeholder={"Select Tags"}
-                  errorMessage={"Announcement Tags Required"}
+                  placeholder={tr("Select Tags")}
+                  errorMessage={tr("Announcement Tags Required")}
                   onSelect={(selectedIds) => {
                     if (selectedIds.length > 5) {
-                      setClientError("Max Amount Reached", "You can only select from 1 - 5 tags maximum");
+                      setClientError(tr("Max Amount Reached"), tr("You can only select from 1 - 5 tags maximum"));
                       return;
                     }
                     dispatch(
@@ -491,9 +491,9 @@ function DraftAnnouncementContent({
                     max: 200,
                     required: true,
                     messages: {
-                      required: "Announcement Title Required",
-                      min: "Announcement Title Must Be Atleast 3 Characters Long",
-                      max: "Announcement Title Must Not Exceed 200 Characters",
+                      required: tr("Announcement Title Required"),
+                      min: tr("Announcement Title Must Be Atleast 3 Characters Long"),
+                      max: tr("Announcement Title Must Not Exceed 200 Characters"),
                     },
                   })}
                   value={moduleState?.title?.value}
@@ -521,15 +521,15 @@ function DraftAnnouncementContent({
                     )
                   }
                   value={moduleState?.content?.value}
-                  placeholder={"Enter Announcement Content"}
+                  placeholder={tr("Enter Announcement Content")}
                   validationSchema={textareaSchema({
                     min: 10,
                     max: 1000,
                     required: true,
                     messages: {
-                      required: "Announcement Description Required",
-                      min: "Announcement Description Must Be Atleast 10 Characters Long",
-                      max: "Announcement Description Must Be Not Exceed 1000 Characters",
+                      required: tr("Announcement Description Required"),
+                      min: tr("Announcement Description Must Be Atleast 10 Characters Long"),
+                      max: tr("Announcement Description Must Be Not Exceed 1000 Characters"),
                     },
                   })}
                   ref={contentRef}

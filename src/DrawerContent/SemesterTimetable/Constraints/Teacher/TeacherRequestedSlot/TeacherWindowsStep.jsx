@@ -4,6 +4,7 @@ import { useGetTeachersSemesterId } from "../../../../../hooks/semesterTimetable
 import { REQUEST_CONSTRAINTS, requestEntryOf } from "../../../../../utils/semesterTimetable/requestedSlots";
 import { SafePeriodsStep } from "../../RequestedSlots/SafePeriodsStep";
 import { teacherCardsFrom } from "../../RequestedSlots/useRequestOptions";
+import { tr } from "../../../../../i18n/T";
 
 const config = REQUEST_CONSTRAINTS.teacher_requested_time_windows;
 
@@ -28,7 +29,7 @@ function TeacherWindowsStep(props) {
       subjectsLoading={query.isLoading}
       noun={{ one: "teacher", many: "teachers" }}
       chooseStep="TEACHER_REQUESTED_SLOT_TEACHERS"
-      chooseLabel="Choose teachers"
+      chooseLabel={tr("Choose teachers")}
     />
   );
 }

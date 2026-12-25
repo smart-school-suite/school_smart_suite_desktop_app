@@ -11,8 +11,8 @@ import { participantsToPayload, validateAudience } from "../../utils/election/pa
 import Button from "../../components/Buttons/Button";
 import T, { tr } from "../../i18n/T";
 const GROUPS = [
-  { step: "voters", label: "Voters" },
-  { step: "candidates", label: "Candidates" },
+  { step: "voters", get label() { return tr("Voters"); } },
+  { step: "candidates", get label() { return tr("Candidates"); } },
 ];
 
 /**
@@ -26,7 +26,7 @@ function ConfigureParticipants({ handleClose, drawerData }) {
   const [index, setIndex] = useState(0);
   const { mutate: save, isPending } = useConfigureElectionParticipants(handleClose);
   const { formError, errorBannerRef, setClientError, handleServerError, clearFormError } =
-    useFormError("Failed To Save Participants");
+    useFormError(tr("Failed To Save Participants"));
 
   useEffect(() => {
     dispatch(loadParticipants({ configuration: election?.participants }));
@@ -59,7 +59,7 @@ function ConfigureParticipants({ handleClose, drawerData }) {
           clearFormError();
           setIndex(next);
         }}
-        ariaLabel="Participant groups"
+        ariaLabel={tr("Participant groups")}
         layoutId="participants-active-group"
       />
       <div className="d-flex flex-column px-2 pt-2 font-size-sm flex-shrink-0">

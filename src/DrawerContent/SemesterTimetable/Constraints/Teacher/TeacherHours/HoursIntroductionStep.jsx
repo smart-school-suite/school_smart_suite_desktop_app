@@ -9,14 +9,14 @@ export function HoursIntroductionStep({ config, nextStep }) {
     <WizardStep
       title={config.intro.title}
       description={tr("Set one maximum for every teacher. Any teacher can have their own.")}
-      footer={<WizardFooter onNext={nextStep} nextLabel="Get started" />}
+      footer={<WizardFooter onNext={nextStep} nextLabel={tr("Get started")} />}
     >
-      <Section label={tr("Example")} hint={`A ${max}-hour maximum ${config.per}`}>
+      <Section label={tr("Example")} hint={tr("A {{max}}-hour maximum {{per}}", { max, per: config.per })}>
         <Panel className="d-flex flex-column gap-2">
           <HoursBar
             max={max}
             elsewhere={elsewhere}
-            label={`${max} hours ${config.per}: ${elsewhere} already taught elsewhere, ${max - elsewhere} left for this timetable`}
+            label={tr("{{max}} hours {{per}}: {{elsewhere}} already taught elsewhere, {{value}} left for this timetable", { max, per: config.per, elsewhere, value: max - elsewhere })}
           />
           <HoursLegend />
         </Panel>

@@ -30,7 +30,7 @@ function PayStudentResitFee({ rowData, handleClose }) {
   });
   const { mutate: payResitFee, isPending } = usePayResit(handleClose);
   const { formError, errorBannerRef, setClientError, handleServerError, clearFormError } =
-    useFormError("Failed To Pay Student Resit Fee");
+    useFormError(tr("Failed To Pay Student Resit Fee"));
   const handlePrevalidation = async () => {
     const amount = await amountRef.current.triggerValidation();
     const paymentMethod = await methodRef.current.triggerValidation();
@@ -46,11 +46,11 @@ function PayStudentResitFee({ rowData, handleClose }) {
   const handleSubmit = async () => {
     const prevalidation = await handlePrevalidation();
     if (!allFieldsValid(prevalidation)) {
-      setClientError("Invalid Fields", "Please Ensure All Fields Are Valid Before Submitting");
+      setClientError(tr("Invalid Fields"), tr("Please Ensure All Fields Are Valid Before Submitting"));
       return;
     }
     if (!allFieldsValid(isValid)) {
-      setClientError("Invalid Fields", "Please Ensure All Fields Are Valid Before Submitting");
+      setClientError(tr("Invalid Fields"), tr("Please Ensure All Fields Are Valid Before Submitting"));
       return;
     }
     clearFormError();
@@ -97,12 +97,12 @@ function PayStudentResitFee({ rowData, handleClose }) {
                 required: true,
                 integerOnly: false,
                 messages: {
-                  required: "Amount is required",
-                  min: `Minimum amount is ${amount} ${userCurrencySymbol}`,
-                  max: `Maximum amount is ${amount} ${userCurrencySymbol}`,
+                  required: tr("Amount is required"),
+                  min: tr("Minimum amount is {{amount}} {{userCurrencySymbol}}", { amount, userCurrencySymbol }),
+                  max: tr("Maximum amount is {{amount}} {{userCurrencySymbol}}", { amount, userCurrencySymbol }),
                 },
               })}
-              placeholder={"Enter Amount Paid"}
+              placeholder={tr("Enter Amount Paid")}
               ref={amountRef}
             />
           </div>
@@ -122,7 +122,7 @@ function PayStudentResitFee({ rowData, handleClose }) {
                 handleStateChange("payment_method", value, setFormData)
               }
               error={errors.payment_method}
-              errorMessage="Payment Method Required"
+              errorMessage={tr("Payment Method Required")}
               placeholder={tr("Select Payment Method")}
               ref={methodRef}
               value={formData.payment_method}

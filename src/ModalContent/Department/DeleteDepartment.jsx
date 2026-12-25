@@ -15,7 +15,7 @@ function DeleteDepartment({ handleClose, rowData }) {
       nouns={tr("departments")}
       items={rowData ? [{ id: rowData.id, label: labelOf(rowData, "department_name") }] : []}
       outcomes={OUTCOMES}
-      errorTitle="Failed To Delete Department"
+      errorTitle={tr("Failed To Delete Department")}
       onDelete={(options) => mutate(rowData?.id, options)}
       isPending={isPending}
       handleClose={handleClose}

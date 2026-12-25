@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from "react";
+import { tr } from "../../../../../i18n/T";
 
 /**
  * Lets a whole-number field be typed into freely. While the field has focus
@@ -116,7 +117,7 @@ export function useNumberDraft({ value, min, max, onChange }) {
       type: "text",
       inputMode: "numeric",
       autoComplete: "off",
-      "aria-keyshortcuts": "ArrowUp ArrowDown + - PageUp PageDown Home End",
+      "aria-keyshortcuts": tr("ArrowUp ArrowDown + - PageUp PageDown Home End"),
       value: draft ?? (current ?? ""),
       "aria-invalid": outOfRange || undefined,
       // Select the number so typing replaces it. On mouse up the browser would

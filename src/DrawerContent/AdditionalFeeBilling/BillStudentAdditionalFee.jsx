@@ -6,7 +6,7 @@ import { useFormError } from "../../hooks/form/useFormError";
 import Button from "../../components/Buttons/Button";
 import { SECTION_HEADING_CLASS } from "../../utils/finance/additionalFeePayment";
 import { BilledStudentRow, BillingFeeFields, useBillingFeeForm } from "./BillingFeeFields";
-import T from "../../i18n/T";
+import T, { tr } from "../../i18n/T";
 
 function BillStudentAdditionalFees({ handleClose, drawerData }) {
   const student = drawerData ?? {};
@@ -14,13 +14,13 @@ function BillStudentAdditionalFees({ handleClose, drawerData }) {
 
   const { mutate: createAdditionalFee, isPending } = useCreateStudentAdditionalFee(handleClose);
   const { formError, errorBannerRef, setClientError, handleServerError, clearFormError } =
-    useFormError("Failed To Bill Student Additional Fee");
+    useFormError(tr("Failed To Bill Student Additional Fee"));
   const form = useBillingFeeForm({ students, clearFormError });
 
   const handleSubmit = () => {
     const problems = form.validate();
     if (problems.length > 0) {
-      setClientError("Check The Billing Details", problems);
+      setClientError(tr("Check The Billing Details"), problems);
       return;
     }
     clearFormError();

@@ -36,10 +36,10 @@ export default function ElectionSettingsDialog({ rowData: election, handleClose,
       </div>
       <div className="px-3 pt-1 pb-2 d-flex flex-column">
         <Row label={tr("Election type")}>{election?.election_type?.election_title}</Row>
-        <Row label={tr("Academic year")} hint="Office terms begin in this academic year.">{election?.system_academic_year?.name}</Row>
-        <Row label={tr("Positions per applicant")} hint="How many positions one person may apply for.">{election?.max_applications_per_participant ?? 1}</Row>
-        <Row label={tr("Self-votes")} hint="Whether candidates may vote for themselves.">{election?.allow_candidate_self_vote ? tr("Allowed") : tr("Not allowed")}</Row>
-        <Row label={tr("Results")}>{election?.results_published_at ? `Published ${formatElectionDateTime(election.results_published_at)}` : "Not published"}</Row>
+        <Row label={tr("Academic year")} hint={tr("Office terms begin in this academic year.")}>{election?.system_academic_year?.name}</Row>
+        <Row label={tr("Positions per applicant")} hint={tr("How many positions one person may apply for.")}>{election?.max_applications_per_participant ?? 1}</Row>
+        <Row label={tr("Self-votes")} hint={tr("Whether candidates may vote for themselves.")}>{election?.allow_candidate_self_vote ? tr("Allowed") : tr("Not allowed")}</Row>
+        <Row label={tr("Results")}>{election?.results_published_at ? `Published ${formatElectionDateTime(election.results_published_at)}` : tr("Not published")}</Row>
         {election?.description && (
           <div className="d-flex flex-column gap-1 py-2">
             <span className="font-size-sm fw-medium"><T>Description</T></span>

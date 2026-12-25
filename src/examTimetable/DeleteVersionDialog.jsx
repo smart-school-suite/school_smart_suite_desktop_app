@@ -29,7 +29,7 @@ export default function DeleteVersionDialog({ version, configuredCount = 0, hand
         {
           tone: "lose",
           text: configuredCount
-            ? `Its constraint settings (${plural(configuredCount, "constraint")} set) are deleted.`
+            ? tr("Its constraint settings ({{plural}} set) are deleted.", { plural: plural(configuredCount, "constraint") })
             : tr("Its constraint settings are deleted."),
         },
         ...(hasGeneratedTimetable(version) || version?.scheduler_status === SCHEDULER_STATUS.FAILED

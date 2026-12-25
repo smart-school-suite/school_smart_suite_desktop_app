@@ -32,7 +32,7 @@ export const formatTime = (value, fallback = "--:--") => {
   if (total === null) return fallback;
   const hours24 = Math.floor(total / 60);
   const minutes = total % 60;
-  const suffix = hours24 >= 12 ? "PM" : "AM";
+  const suffix = hours24 >= 12 ? tr("PM") : tr("AM");
   const hours12 = hours24 % 12 === 0 ? 12 : hours24 % 12;
   return `${hours12}:${String(minutes).padStart(2, "0")} ${suffix}`;
 };

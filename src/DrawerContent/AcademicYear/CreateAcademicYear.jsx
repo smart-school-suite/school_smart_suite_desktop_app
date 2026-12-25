@@ -30,9 +30,9 @@ import T, { tr } from "../../i18n/T";
 const STEPS = ["Year & specialty", "Dates"];
 
 const SOURCE_LABEL = {
-  other_classes: "Same as your other classes",
-  last_year: "Based on last year",
-  typical: "A typical school year",
+  get other_classes() { return tr("Same as your other classes"); },
+  get last_year() { return tr("Based on last year"); },
+  get typical() { return tr("A typical school year"); },
 };
 
 const yearEntry = (specialty, yearId) =>
@@ -123,8 +123,8 @@ function SpecialtyCard({ specialty, entry, selected, onSelect }) {
           {taken
             ? `Added · ${dateSpan(entry.existing.start_date, entry.existing.end_date)}`
             : blocked
-              ? "No free dates left"
-              : "Not added yet"}
+              ? tr("No free dates left")
+              : tr("Not added yet")}
         </span>
         <span className="text-iron-400">
           {specialty.students_count} {specialty.students_count === 1 ? "student" : "students"}
@@ -142,7 +142,7 @@ function CreateAcademicYear({ handleClose }) {
   const { data, isLoading, error, refetch } = useGetSchoolAcademicYearCreationOptions();
   const { mutate: createYear, isPending } = useCreateSchoolAcademicYear(handleClose);
   const { formError, errorBannerRef, setClientError, handleServerError, clearFormError } =
-    useFormError("Couldn't create the academic year");
+    useFormError(tr("Couldn't create the academic year"));
 
   const options = data?.data;
   const years = useMemo(() => options?.academic_years ?? [], [options]);
@@ -226,7 +226,7 @@ function CreateAcademicYear({ handleClose }) {
       dateRangeRef.current?.preValidateEnd(),
     ]);
     if (!ready || !startOk || !endOk) {
-      setClientError("Almost there", "Check the highlighted dates.");
+      setClientError(tr("Almost there"), tr("Check the highlighted dates."));
       return;
     }
     clearFormError();
@@ -258,7 +258,7 @@ function CreateAcademicYear({ handleClose }) {
   if (error) {
     return (
       <div className="p-3">
-        <QueryErrorState error={error} fallbackTitle="Couldn't load academic year options" onRetry={refetch} />
+        <QueryErrorState error={error} fallbackTitle={tr("Couldn't load academic year options")} onRetry={refetch} />
       </div>
     );
   }
@@ -269,7 +269,7 @@ function CreateAcademicYear({ handleClose }) {
         <FormErrorBanner ref={errorBannerRef} error={formError} onDismiss={clearFormError} />
 
         {step === 1 && (
-          <FlowStep number={1} total={STEPS.length} title={STEPS[0]} tip="Pick the year, then the specialty.">
+          <FlowStep number={1} total={STEPS.length} title={STEPS[0]} tip={tr("Pick the year, then the specialty.")}>
             <div className="d-flex flex-column gap-3">
               <div className="semester-choices d-grid gap-2">
                 {years.map((item) => (
@@ -305,7 +305,7 @@ function CreateAcademicYear({ handleClose }) {
                     <EmptyState
                       mascot="notFound"
                       title={tr("No matching specialties")}
-                      description={`Nothing matches "${debouncedQuery}".`}
+                      description={tr("Nothing matches \"{{debouncedQuery}}\".", { debouncedQuery })}
                       height="30dvh"
                       mascotHeight="6rem"
                       actions={<Button variant="secondary" icon={SearchX} onClick={() => setQuery("")}><T>Clear search</T></Button>}
@@ -356,7 +356,7 @@ function CreateAcademicYear({ handleClose }) {
               <SafeRange
                 start={safeRange.start_date}
                 end={safeRange.end_date}
-                points={safeRangePoints(safeRange, `Any time in ${year.year_start} – ${year.year_end}`)}
+                points={safeRangePoints(safeRange, tr("Any time in {{year_start}} – {{year_end}}", { year_start: year.year_start, year_end: year.year_end }))}
               />
               {startsInPast && <FlowNote><T>Already started? That's fine.</T></FlowNote>}
             </div>
@@ -376,9 +376,9 @@ function CreateAcademicYear({ handleClose }) {
       </div>
 
       <FlowFooter
-        backLabel={step === 1 ? "Academic years" : STEPS[step - 2]}
+        backLabel={step === 1 ? tr("Academic years") : STEPS[step - 2]}
         onBack={goBack}
-        primaryLabel={step < STEPS.length ? "Next" : `Create ${year?.name ?? "academic year"}`}
+        primaryLabel={step < STEPS.length ? tr("Next") : `Create ${year?.name ?? "academic year"}`}
         onPrimary={goNext}
         canContinue={canContinue}
         isPending={isPending}

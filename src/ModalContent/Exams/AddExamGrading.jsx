@@ -9,11 +9,11 @@ import { NotFoundError } from "../../components/errors/Error";
 import FormErrorBanner from "../../components/errors/FormErrorBanner";
 import { useFormError } from "../../hooks/form/useFormError";
 import Button from "../../components/Buttons/Button";
-import T from "../../i18n/T";
+import T, { tr } from "../../i18n/T";
 import { translateServer } from "../../i18n/serverText";
 function AddExamGrading({ handleClose, rowData }) {
   const { formError, errorBannerRef, setClientError, handleServerError, clearFormError } =
-    useFormError("Failed To Add Exam Grading");
+    useFormError(tr("Failed To Add Exam Grading"));
   const { id: examId } = rowData;
   const gradeConfigRef = useRef();
   const [errors, setErrors] = useState({
@@ -35,7 +35,7 @@ function AddExamGrading({ handleClose, rowData }) {
   const handleSaveChanges = () => {
     const prevalidationError = handlePrevalidation();
     if (!allFieldsValid(prevalidationError)) {
-      setClientError("Invalid Fields", "Some Fields Seem To Be Invalid Please Go Through the form and try again");
+      setClientError(tr("Invalid Fields"), tr("Some Fields Seem To Be Invalid Please Go Through the form and try again"));
       return;
     }
     clearFormError();
@@ -77,10 +77,10 @@ function AddExamGrading({ handleClose, rowData }) {
                     : []
                 }
                 isLoading={isLoading}
-                placeholder={"Select Grade Config"}
+                placeholder={tr("Select Grade Config")}
                 displayKey={["grade_title", "max_score"]}
                 valueKey={["id"]}
-                errorMessage={"Grade Config Required"}
+                errorMessage={tr("Grade Config Required")}
                 onSelect={(value) => setGradeConfig(value)}
                 ref={gradeConfigRef}
                 onError={(value) =>

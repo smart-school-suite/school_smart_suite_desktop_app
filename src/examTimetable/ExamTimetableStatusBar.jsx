@@ -29,7 +29,7 @@ function ExamTimetableStatusBar({ examCount }) {
 
   const activation = (() => {
     if (isActiveLoading) return { variant: BADGE_VARIANT.NEUTRAL, icon: "lucide:circle-dot", text: tr("Checking activation…") };
-    if (isActive) return { variant: BADGE_VARIANT.SUCCESS, icon: "lucide:calendar-check", text: `Active ${kind.noun} timetable` };
+    if (isActive) return { variant: BADGE_VARIANT.SUCCESS, icon: "lucide:calendar-check", text: tr("Active {{noun}} timetable", { noun: kind.noun }) };
     if (examEnded) return { variant: BADGE_VARIANT.NEUTRAL, icon: "lucide:calendar-x", text: kind.id === "exam" ? tr("Exam has ended") : tr("Resit has ended") };
     if (activeVersion) return { variant: BADGE_VARIANT.NEUTRAL, icon: "lucide:circle-dot", text: tr("Not active · {{label}} is active", { label: activeVersion.label }) };
     return { variant: BADGE_VARIANT.WARNING, icon: "lucide:circle-dot", text: kind.id === "exam" ? tr("Not active · no exam timetable is active yet") : tr("Not active · no resit timetable is active yet") };
@@ -40,7 +40,7 @@ function ExamTimetableStatusBar({ examCount }) {
     : examEnded
       ? kind.id === "exam" ? tr("Timetables of an ended exam can no longer be activated.") : tr("Timetables of an ended resit can no longer be activated.")
       : activeVersion
-        ? `Activate ${version?.label} to replace ${activeVersion.label}.`
+        ? tr("Activate {{label}} to replace {{label2}}.", { label: version?.label, label2: activeVersion.label })
         : tr("Activate {{label}} to publish it and reserve its halls and invigilators.", { label: version?.label });
 
   return (
@@ -50,7 +50,7 @@ function ExamTimetableStatusBar({ examCount }) {
           <span className="fw-semibold">{version?.label}</span>
           {isPartial ? (
             <Badge variant={BADGE_VARIANT.WARNING} icon="lucide:circle-alert">
-              {warnings != null ? `${warnings} ${warnings === 1 ? "request" : "requests"} not honoured` : tr("Some requests not honoured")}
+              {warnings != null ? tr("{{warnings}} {{value}} not honoured", { warnings, value: warnings === 1 ? tr("request") : tr("requests") }) : tr("Some requests not honoured")}
             </Badge>
           ) : (
             <Badge variant={BADGE_VARIANT.SUCCESS} icon="lucide:circle-check-big"><T>All rules respected</T></Badge>

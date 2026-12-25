@@ -23,8 +23,8 @@ function ActivationCodeTransactionDetails({ drawerData, handleClose }) {
   const t = { ...row, ...(data?.data ?? {}) };
   const codes = data?.data?.codes ?? [];
   const lines = [
-    { label: "Teacher codes", count: t.teacher_codes, amount: t.teacher_amount },
-    { label: "Student codes", count: t.student_codes, amount: t.student_amount },
+    { label: tr("Teacher codes"), count: t.teacher_codes, amount: t.teacher_amount },
+    { label: tr("Student codes"), count: t.student_codes, amount: t.student_amount },
   ].filter((line) => Number(line.count) > 0);
 
   return (

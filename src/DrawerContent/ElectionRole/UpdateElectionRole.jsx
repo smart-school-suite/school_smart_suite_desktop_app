@@ -9,7 +9,7 @@ import { useFormError } from "../../hooks/form/useFormError";
 import { serverErrorCopy } from "../../utils/election/electionDisplay";
 import PositionForm, { positionFromRole, positionToPayload } from "./PositionForm";
 import Button from "../../components/Buttons/Button";
-import T from "../../i18n/T";
+import T, { tr } from "../../i18n/T";
 function UpdateElectionRole({ drawerData, handleClose }) {
   const electionRoleId = drawerData?.id;
   const { data, isLoading, error } = useGetElectionRoleDetails(electionRoleId);
@@ -17,7 +17,7 @@ function UpdateElectionRole({ drawerData, handleClose }) {
   const formRef = useRef();
   const { mutate: updatePosition, isPending } = useUpdateElectionRole(handleClose);
   const { formError, errorBannerRef, setClientError, handleServerError, clearFormError } =
-    useFormError("Failed To Update Position");
+    useFormError(tr("Failed To Update Position"));
 
   useEffect(() => {
     if (data?.data && !form) setForm(positionFromRole(data.data));
@@ -26,7 +26,7 @@ function UpdateElectionRole({ drawerData, handleClose }) {
   const handleSubmit = async () => {
     clearFormError();
     if (!(await formRef.current?.validate())) {
-      setClientError("Check the position details", "Some fields are missing or invalid.");
+      setClientError(tr("Check the position details"), tr("Some fields are missing or invalid."));
       return;
     }
     updatePosition({ electionRoleId, data: positionToPayload(form) }, { onError: handleServerError });
@@ -47,7 +47,7 @@ function UpdateElectionRole({ drawerData, handleClose }) {
   if (error) {
     return (
       <div className="drawer-content px-2">
-        <EmptyState mascot="error" height="100%" mascotHeight="6rem" {...serverErrorCopy(error, "Unable to load the position", "Something went wrong while loading this position.")} />
+        <EmptyState mascot="error" height="100%" mascotHeight="6rem" {...serverErrorCopy(error, tr("Unable to load the position"), tr("Something went wrong while loading this position."))} />
       </div>
     );
   }

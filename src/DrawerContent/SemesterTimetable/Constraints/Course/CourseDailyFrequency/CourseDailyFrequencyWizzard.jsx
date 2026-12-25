@@ -4,7 +4,7 @@ import { tr } from "../../../../../i18n/T";
 
 function CourseDailyFrequencyWizzard(props) {
   return (
-    <ConstraintWizard flow={COURSE_DAILY_FREQUENCY_STEP_FLOW} title={tr("Course daily frequency")} category="Course constraint" type="soft" {...props} />
+    <ConstraintWizard flow={COURSE_DAILY_FREQUENCY_STEP_FLOW} title={tr("Course daily frequency")} category={tr("Course constraint")} type="soft" {...props} />
   );
 }
 

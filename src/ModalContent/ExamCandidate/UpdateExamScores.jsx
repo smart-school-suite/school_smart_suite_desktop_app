@@ -19,7 +19,7 @@ function UpdateExamScores({ handleClose, rowData }) {
 
   const helperQuery = useGetExamUpdateHelperData(candidateId);
   const { mutate: updateExamScores, isPending } = useUpdateExamMarks(handleClose, candidateId);
-  const form = useFormError("Failed To Update Exam Scores");
+  const form = useFormError(tr("Failed To Update Exam Scores"));
   const { totalMax, caMax, inputMax } = examScoreLimits(state.maxScore, state.caMaxScore);
   const scores = state.draft.scores;
 
@@ -77,10 +77,10 @@ function UpdateExamScores({ handleClose, rowData }) {
       onSave={save}
       isSaving={isPending}
       canSave={state.isDirty}
-      saveLabel="Save Changes"
+      saveLabel={tr("Save Changes")}
       onClose={handleClose}
-      emptyTitle="No exam scores to update"
-      emptyDescription="This candidate has no recorded exam scores. Add their exam scores instead."
+      emptyTitle={tr("No exam scores to update")}
+      emptyDescription={tr("This candidate has no recorded exam scores. Add their exam scores instead.")}
     />
   );
 }

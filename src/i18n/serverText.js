@@ -62,7 +62,14 @@ const translateValue = (value) => {
   if (typeof value === "string" && i18n.exists(value.trim(), { ns: [SERVER_NS, "pages"], keySeparator: false, lng: language })) {
     return lookup(value.trim(), language);
   }
-  return translateField(value) ?? translateServer(value);
+  const field = translateField(value);
+  if (field) return field;
+  if (typeof value === "string" && value.includes(", ")) {
+    const parts = value.split(", ");
+    const translated = parts.map(translateServer);
+    if (translated.some((part, index) => part !== parts[index])) return translated.join(", ");
+  }
+  return translateServer(value);
 };
 
 export function translateServer(text) {

@@ -3,6 +3,7 @@ import ConstraintWizard from "../../../components/SemesterTimetable/ConstraintWi
 import { useGenerateJointCourseSlots } from "../../../hooks/jointCourseTimetable/useGenerateJointCourseSlots";
 import "../../../styles/jointCourseSlots.css";
 import { GENERATE_SLOTS_STEP_FLOW } from "../../../utils/steps/jointCourseTimetable/generateSlotsStepFlow";
+import { tr } from "../../../i18n/T";
 
 const EMPTY_FORM = { days: [], durationId: null, overrides: {}, schedulingMode: "same" };
 
@@ -46,7 +47,7 @@ function GenerateSlotsDrawer({ handleClose, drawerData }) {
     <ConstraintWizard
       flow={GENERATE_SLOTS_STEP_FLOW}
       title={course.course?.title}
-      category={["Joint course", course.course?.code].filter(Boolean).join(" · ")}
+      category={[tr("Joint course"), course.course?.code].filter(Boolean).join(" · ")}
       meta={<CourseMeta course={course} />}
       handleClose={handleClose}
       drawerData={{
@@ -69,7 +70,7 @@ function CourseMeta({ course }) {
   return (
     <ul className="jcs-meta font-size-xs">
       <li className={teachers.length ? "" : "jcs-meta__warn"}>
-        {teachers.length ? `Lecturer: ${teachers[0].name}` : "No lecturer assigned"}
+        {teachers.length ? `Lecturer: ${teachers[0].name}` : tr("No lecturer assigned")}
       </li>
       {course.course?.credit ? <li>{course.course.credit} credits</li> : null}
       {specialties.length > 0 && (

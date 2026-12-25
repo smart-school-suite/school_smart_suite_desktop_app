@@ -46,7 +46,7 @@ function SelectDaysStep({ nextStep, previousStep }) {
           onBack={previousStep}
           onNext={nextStep}
           nextDisabled={rFDays.length === 0}
-          hint="Select at least one day"
+          hint={tr("Select at least one day")}
         />
       }
     >

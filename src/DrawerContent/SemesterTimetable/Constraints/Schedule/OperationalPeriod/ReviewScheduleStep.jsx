@@ -26,8 +26,8 @@ function ReviewScheduleStep({ handleClose, nextStep, previousStep, goToStep }) {
     handleClose();
     toast.custom(
       <ToastSuccess
-        title={"Configuration Successfully Completed"}
-        description={"Configuration has been successfully completed."}
+        title={tr("Configuration Successfully Completed")}
+        description={tr("Configuration has been successfully completed.")}
       />,
     );
   };
@@ -82,7 +82,7 @@ function ReviewScheduleStep({ handleClose, nextStep, previousStep, goToStep }) {
         ) : (
           <EmptyState
             title={tr("No operating days")}
-            text="Go back and select the days your institution holds classes."
+            text={tr("Go back and select the days your institution holds classes.")}
           />
         )}
       </Section>
@@ -90,9 +90,9 @@ function ReviewScheduleStep({ handleClose, nextStep, previousStep, goToStep }) {
       <Section label={tr("Weekly totals")}>
         <Stats
           items={[
-            { label: "Operating days", value: opDays.length },
+            { label: tr("Operating days"), value: opDays.length },
             {
-              label: "Hours per week",
+              label: tr("Hours per week"),
               value: toHours(dailyMinutes * opDays.length),
               unit: "h",
             },
@@ -105,13 +105,13 @@ function ReviewScheduleStep({ handleClose, nextStep, previousStep, goToStep }) {
           <ChoiceCard
             icon="lucide:calendar-check"
             title={tr("Yes, use the same hours every day")}
-            text={`Every operating day runs ${formatTime(start)} – ${formatTime(end)}. Finish setup.`}
+            text={tr("Every operating day runs {{formatTime}} – {{formatTime2}}. Finish setup.", { formatTime: formatTime(start), formatTime2: formatTime(end) })}
             onClick={finish}
           />
           <ChoiceCard
             icon="lucide:calendar-cog"
             title={tr("No, some days are different")}
-            text="Pick the days that open or close at other times."
+            text={tr("Pick the days that open or close at other times.")}
             onClick={nextStep}
           />
         </div>

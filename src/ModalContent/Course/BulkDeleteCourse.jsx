@@ -16,7 +16,7 @@ function BulkDeleteCourse({ handleClose, resetAll, rowData, bulkData }) {
       nouns={tr("courses")}
       items={items.map((item) => ({ id: item.id, label: labelOf(item, "course_title", "course_code") }))}
       outcomes={OUTCOMES}
-      errorTitle="Failed To Bulk Delete Course"
+      errorTitle={tr("Failed To Bulk Delete Course")}
       onDelete={(options) => mutate({ courseIds: items.map((item) => ({ course_id: item.id })) }, options)}
       isPending={isPending}
       handleClose={handleClose}

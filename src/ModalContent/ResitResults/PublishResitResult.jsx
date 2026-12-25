@@ -8,8 +8,8 @@ import { usePublishResitResult } from "../../hooks/resitResult/usePublishResitRe
 import T, { tr } from "../../i18n/T";
 
 const MODES = [
-  { value: "active", label: "Publish now", hint: "Students see their results right away.", icon: Zap },
-  { value: "scheduled", label: "Schedule", hint: "Release them at a set time.", icon: CalendarClock },
+  { value: "active", get label() { return tr("Publish now"); }, get hint() { return tr("Students see their results right away."); }, icon: Zap },
+  { value: "scheduled", get label() { return tr("Schedule"); }, get hint() { return tr("Release them at a set time."); }, icon: CalendarClock },
 ];
 
 /**
@@ -19,7 +19,7 @@ const MODES = [
 function PublishResitResult({ handleClose, rowData }) {
   const { mutate: publish, isPending } = usePublishResitResult(handleClose, rowData?.id);
   const { formError, errorBannerRef, handleServerError, clearFormError } =
-    useFormError("Failed To Publish Resit Results");
+    useFormError(tr("Failed To Publish Resit Results"));
   const [mode, setMode] = useState("active");
   const [publishAt, setPublishAt] = useState("");
   const [publishAtValid, setPublishAtValid] = useState(false);
@@ -43,8 +43,8 @@ function PublishResitResult({ handleClose, rowData }) {
       icon={Megaphone}
       description={
         ready
-          ? `Results of ${rowData?.exam_name ?? "this resit exam"} for ${rowData?.total_candidates ?? 0} candidates will be released to students. Once released, they stay published.`
-          : `${pending} ${pending === 1 ? "candidate has" : "candidates have"} not been evaluated yet. Evaluate every candidate before publishing.`
+          ? tr("Results of {{value}} for {{value2}} candidates will be released to students. Once released, they stay published.", { value: rowData?.exam_name ?? tr("this resit exam"), value2: rowData?.total_candidates ?? 0 })
+          : tr("{{pending}} {{value}} not been evaluated yet. Evaluate every candidate before publishing.", { pending, value: pending === 1 ? tr("candidate has") : tr("candidates have") })
       }
       confirmLabel={scheduled ? tr("Schedule") : tr("Publish")}
       onConfirm={handleConfirm}

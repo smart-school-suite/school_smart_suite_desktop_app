@@ -17,7 +17,7 @@ function UpdateAnnouncementCategory({ handleClose, rowData }) {
   };
   const {mutate:updateCategory, isPending} = useUpdateAnnouncementCategory();
   const { formError, errorBannerRef, handleServerError, clearFormError } =
-    useFormError("Failed To Update Announcement Category");
+    useFormError(tr("Failed To Update Announcement Category"));
   const handleUpdate = async () => {
      clearFormError();
      updateCategory({ categoryId, updateData:formData }, { onError: handleServerError })

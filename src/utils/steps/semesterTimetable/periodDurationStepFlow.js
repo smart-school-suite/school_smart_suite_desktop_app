@@ -3,36 +3,37 @@ import DefaultDurationStep from "../../../DrawerContent/SemesterTimetable/Constr
 import IntroductionStep from "../../../DrawerContent/SemesterTimetable/Constraints/Schedule/PeriodDuration/IntroductionStep";
 import ReviewStep from "../../../DrawerContent/SemesterTimetable/Constraints/Schedule/PeriodDuration/ReviewStep";
 import ReviewWeeklyScheduleStep from "../../../DrawerContent/SemesterTimetable/Constraints/Schedule/PeriodDuration/ReviewWeeklyScheduleStep";
+import { tr } from "../../../i18n/T";
 
 export const PERIOD_DURATION_STEP_FLOW = [
   {
     step: "PERIOD_DURATION_INTRODUCTION",
-    title: "Overview",
-    label: "Period Duration Introduction",
+    get title() { return tr("Overview"); },
+    get label() { return tr("Period Duration Introduction"); },
     component: IntroductionStep,
   },
   {
     step: "DEFAULT_PERIOD_DURATION",
-    title: "Default duration",
-    label: "Period Duration Default",
+    get title() { return tr("Default duration"); },
+    get label() { return tr("Period Duration Default"); },
     component: DefaultDurationStep,
   },
   {
     step: "REVIEW_WEEKLY_SCHEDULE",
-    title: "Weekly schedule",
-    label: "Review Weekly Schedule",
+    get title() { return tr("Weekly schedule"); },
+    get label() { return tr("Review Weekly Schedule"); },
     component: ReviewWeeklyScheduleStep,
   },
   {
     step: "CUSTOM_DURATION_DAYS",
-    title: "Custom duration days",
-    label: "Custom Duration Days",
+    get title() { return tr("Custom duration days"); },
+    get label() { return tr("Custom Duration Days"); },
     component: CustomDurationDaysStep,
   },
   {
     step: "REVIEW",
-    title: "Review & save",
-    label: "Duration Review",
+    get title() { return tr("Review & save"); },
+    get label() { return tr("Duration Review"); },
     component: ReviewStep,
   },
 ];

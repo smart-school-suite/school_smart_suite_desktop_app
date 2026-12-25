@@ -4,6 +4,7 @@ import { useGetTeachersSemesterId } from "../../../../../hooks/semesterTimetable
 import { dayLabel } from "../../../../../utils/semesterTimetable/timeUtils";
 import { useSchoolDays } from "../../Schedule/DailyClassLimit/dailyClassLimits";
 import { teacherCardsFrom } from "../../RequestedSlots/useRequestOptions";
+import { tr } from "../../../../../i18n/T";
 
 const EMPTY_HOURS = Object.freeze({ enabled: false, max_hours: null, teacher_exceptions: [] });
 
@@ -20,8 +21,8 @@ export const TEACHER_HOURS = {
     upTo: 80,
     example: { max: 18, elsewhere: 6 },
     intro: {
-      title: "How many hours can a teacher teach in a week?",
-      elsewhere: "Lessons in other semesters' timetables and joint courses count too.",
+      get title() { return tr("How many hours can a teacher teach in a week?"); },
+      get elsewhere() { return tr("Lessons in other semesters' timetables and joint courses count too."); },
     },
     elsewhereOf: (teacher) => ({ hours: Number(teacher.busy_hours_elsewhere) || 0, day: null }),
   },
@@ -32,8 +33,8 @@ export const TEACHER_HOURS = {
     upTo: 24,
     example: { max: 6, elsewhere: 2 },
     intro: {
-      title: "How many hours can a teacher teach in a day?",
-      elsewhere: "Lessons that day in other semesters' timetables and joint courses count too.",
+      get title() { return tr("How many hours can a teacher teach in a day?"); },
+      get elsewhere() { return tr("Lessons that day in other semesters' timetables and joint courses count too."); },
     },
     // The busiest school day elsewhere decides how much is left on any day.
     elsewhereOf: (teacher, days) =>

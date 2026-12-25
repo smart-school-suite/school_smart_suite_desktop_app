@@ -8,7 +8,7 @@ import { Fragment } from "react";
 import { Icon } from "@iconify/react";
 import {  RESULT, RESULT_LABEL } from "@/constants";
 import NumberFlow from "@number-flow/react";
-import T from "../../i18n/T";
+import T, { tr } from "../../i18n/T";
 import { translateServer } from "../../i18n/serverText";
 function CaScoreDetails({ drawerData }) {
   const { id: candidateId } = drawerData;
@@ -47,7 +47,7 @@ function CaScoreDetails({ drawerData }) {
                   >
                     <img
                       src="./images/user.png"
-                      alt="User"
+                      alt={tr("User")}
                       className="object-fit-cover w-100 h-100"
                     />
                   </div>
@@ -96,7 +96,7 @@ function CaScoreDetails({ drawerData }) {
               </div>
               <div className="pe-2">
                 <SearchInput
-                  placeholder={"Search course.........."}
+                  placeholder={tr("Search course..........")}
                   hotkey="Ctrl+U"
                 />
               </div>

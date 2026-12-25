@@ -7,12 +7,12 @@ import { useApproveAlumnus } from "../../hooks/graduationRecord/useApproveAlumnu
 import FormErrorBanner from "../../components/errors/FormErrorBanner";
 import { useFormError } from "../../hooks/form/useFormError";
 import Button from "../../components/Buttons/Button";
-import T from "../../i18n/T";
+import T, { tr } from "../../i18n/T";
 function ApproveAlumnus({ drawerData = {}, handleClose = () => {} }) {
   const { mutate: approveAlumnus, isPending = false } =
     useApproveAlumnus(handleClose) || {};
   const { formError, errorBannerRef, handleServerError, clearFormError } =
-    useFormError("Failed To Approve Alumnus");
+    useFormError(tr("Failed To Approve Alumnus"));
   const [error, setError] = useState(null);
   const [formData, setFormData] = useState({
     admin_notes: "",
@@ -34,12 +34,12 @@ function ApproveAlumnus({ drawerData = {}, handleClose = () => {} }) {
   const handleApproveAlumnus = async () => {
     try {
       if (!drawerData?.id) {
-        setError("Invalid record selected. Unable to process alumnus approval.");
+        setError(tr("Invalid record selected. Unable to process alumnus approval."));
         return;
       }
 
       if (formData?.admin_notes?.trim() && isValid.admin_notes === false) {
-        setError("Please check your administrative notes and resolve any formatting errors.");
+        setError(tr("Please check your administrative notes and resolve any formatting errors."));
         return;
       }
 
@@ -52,7 +52,7 @@ function ApproveAlumnus({ drawerData = {}, handleClose = () => {} }) {
         approveAlumnus({payload}, { onError: handleServerError });
       }
     } catch {
-      setError("An unexpected error occurred while processing the alumnus approval. Please try again.");
+      setError(tr("An unexpected error occurred while processing the alumnus approval. Please try again."));
     }
   };
 
@@ -88,7 +88,7 @@ function ApproveAlumnus({ drawerData = {}, handleClose = () => {} }) {
               >
                 <img
                   src={drawerData?.avatar || "/images/user.png"}
-                  alt={drawerData?.s_full_name || "Student profile"}
+                  alt={drawerData?.s_full_name || tr("Student profile")}
                   className="object-fit-cover w-100 h-100 rounded-circle"
                   onError={(e) => {
                     e.currentTarget.src = "/images/user.png";
@@ -97,7 +97,7 @@ function ApproveAlumnus({ drawerData = {}, handleClose = () => {} }) {
               </div>
               <div className="d-flex flex-column">
                 <span className="fw-medium">
-                  {drawerData?.s_full_name || "Unknown Student"}
+                  {drawerData?.s_full_name || tr("Unknown Student")}
                 </span>
                 <div className="d-flex flex-row align-items-center fw-light text-iron-500">
                   <span>@{drawerData?.s_username || "N/A"}</span>
@@ -123,10 +123,10 @@ function ApproveAlumnus({ drawerData = {}, handleClose = () => {} }) {
                     </span>
                     <div className="d-flex flex-column">
                       <span className="fw-medium">
-                        {drawerData?.specialty_name || drawerData?.s_specialty || "Graduating Student"}
+                        {drawerData?.specialty_name || drawerData?.s_specialty || tr("Graduating Student")}
                       </span>
                       <span className="text-iron-500 fw-light">
-                        {drawerData?.batch_name || drawerData?.academic_year || "Final Session"}
+                        {drawerData?.batch_name || drawerData?.academic_year || tr("Final Session")}
                       </span>
                     </div>
                   </div>
@@ -138,7 +138,7 @@ function ApproveAlumnus({ drawerData = {}, handleClose = () => {} }) {
                         <T>Graduated Alumnus</T>
                       </span>
                       <span className="text-iron-500 fw-light">
-                        {drawerData?.graduation_year || "Alumni Directory"}
+                        {drawerData?.graduation_year || tr("Alumni Directory")}
                       </span>
                     </div>
                   </div>
@@ -164,7 +164,7 @@ function ApproveAlumnus({ drawerData = {}, handleClose = () => {} }) {
               }
               value={formData?.admin_notes || ""}
               placeholder={
-                "Add a reason or any additional context for the alumnus approval"
+                tr("Add a reason or any additional context for the alumnus approval")
               }
               validationSchema={textareaSchema?.({
                 required: false,

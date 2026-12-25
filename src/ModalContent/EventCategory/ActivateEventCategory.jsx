@@ -2,13 +2,13 @@ import { useActivateEventCategory } from "../../hooks/eventCategory/useActivateE
 import FormErrorBanner from "../../components/errors/FormErrorBanner";
 import { useFormError } from "../../hooks/form/useFormError";
 import Button, { CloseButton } from "../../components/Buttons/Button";
-import T from "../../i18n/T";
+import T, { tr } from "../../i18n/T";
 function ActivateEventCategory({ handleClose, rowData }) {
   const { id: categoryId } = rowData;
   const { mutate: activeEventCategory, isPending } =
     useActivateEventCategory(handleClose);
   const { formError, errorBannerRef, handleServerError, clearFormError } =
-    useFormError("Failed To Activate Event Category");
+    useFormError(tr("Failed To Activate Event Category"));
   const handleActivate = () => {
     clearFormError();
     activeEventCategory(categoryId, { onError: handleServerError });

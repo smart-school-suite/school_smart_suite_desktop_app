@@ -37,7 +37,7 @@ function BulkPayResitFee({ handleClose, bulkData, resetAll }) {
     resetAll
   );
   const { formError, errorBannerRef, setClientError, handleServerError, clearFormError } =
-    useFormError("Failed To Bulk Pay Resit Fee");
+    useFormError(tr("Failed To Bulk Pay Resit Fee"));
   const handleBulkPayResitFee = () => {
     clearFormError();
     bulkPayResitFee({ paymentData: formattedData }, { onError: handleServerError });
@@ -58,11 +58,11 @@ function BulkPayResitFee({ handleClose, bulkData, resetAll }) {
   const handleSubmit = async () => {
     const prevalidation = await handlePrevalidation();
     if (!allFieldsValid(prevalidation)) {
-      setClientError("Invalid Fields", "Please Ensure All Fields Are Valid Before Submitting");
+      setClientError(tr("Invalid Fields"), tr("Please Ensure All Fields Are Valid Before Submitting"));
       return;
     }
     if (!allFieldsValid(isValid)) {
-      setClientError("Invalid Fields", "Please Ensure All Fields Are Valid Before Submitting");
+      setClientError(tr("Invalid Fields"), tr("Please Ensure All Fields Are Valid Before Submitting"));
       return;
     }
     handleBulkPayResitFee();
@@ -96,12 +96,12 @@ function BulkPayResitFee({ handleClose, bulkData, resetAll }) {
                 required: true,
                 integerOnly: false,
                 messages: {
-                  required: "Amount is required",
-                  min: `Minimum amount is 1 ${userCurrencySymbol}`,
-                  max: `Maximum amount is 50000 ${userCurrencySymbol}`,
+                  required: tr("Amount is required"),
+                  min: tr("Minimum amount is 1 {{userCurrencySymbol}}", { userCurrencySymbol }),
+                  max: tr("Maximum amount is 50000 {{userCurrencySymbol}}", { userCurrencySymbol }),
                 },
               })}
-              placeholder={'Enter Amount Paid'}
+              placeholder={tr("Enter Amount Paid")}
               ref={amountRef}
             />
           </div>
@@ -117,7 +117,7 @@ function BulkPayResitFee({ handleClose, bulkData, resetAll }) {
                 handleStateChange("payment_method", value.value, setFormData)
               }
               error={errors.payment_method}
-              errorMessage="Payment Method Required"
+              errorMessage={tr("Payment Method Required")}
               placeholder={tr("Select Payment Method")}
               ref={methodRef}
             />

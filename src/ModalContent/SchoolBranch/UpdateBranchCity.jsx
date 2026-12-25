@@ -7,7 +7,7 @@ import { hasNonEmptyValue, optionalValidateObject } from "../../utils/functions"
 import FormErrorBanner from "../../components/errors/FormErrorBanner";
 import { useFormError } from "../../hooks/form/useFormError";
 import Button from "../../components/Buttons/Button";
-import T from "../../i18n/T";
+import T, { tr } from "../../i18n/T";
 function UpdateSchoolBranchCity({ handleClose }) {
   const [formData, setFormData] = useState({
     city: "",
@@ -24,14 +24,14 @@ function UpdateSchoolBranchCity({ handleClose }) {
     "city"
   );
   const { formError, errorBannerRef, setClientError, handleServerError, clearFormError } =
-    useFormError("Failed To Update School Branch City");
+    useFormError(tr("Failed To Update School Branch City"));
   const handleUpdate = () => {
     if(optionalValidateObject(isValid) == false){
-          setClientError("Invalid Fields", "Please Ensure All Fields Are Valid Before Submitting")
+          setClientError(tr("Invalid Fields"), tr("Please Ensure All Fields Are Valid Before Submitting"))
           return;
       }
       if(hasNonEmptyValue(formData) == false){
-          setClientError("Nothing To Update", "Please Ensure Atleast One Field Is Updated Before Submitting")
+          setClientError(tr("Nothing To Update"), tr("Please Ensure Atleast One Field Is Updated Before Submitting"))
           return;
       }
     clearFormError();
@@ -59,14 +59,14 @@ function UpdateSchoolBranchCity({ handleClose }) {
              onChange={(value) => handleStateChange('city', value, setFormData)}
              onValidationChange={(value) => handleStateChange('city', value, setIsValid)}
               value={formData.city}
-               placeholder={"Enter City"} 
+               placeholder={tr("Enter City")} 
                validationSchema={nameSchema({
                   required:false,
                   min:2,
                   max:150,
                   messages:{
-                     min:"City Name Must Be Atleast 2 Characters Long",
-                     max:"City Name Must Not Exceed 150 Characters"
+                     min:tr("City Name Must Be Atleast 2 Characters Long"),
+                     max:tr("City Name Must Not Exceed 150 Characters")
                   }
                })} 
                type="city"

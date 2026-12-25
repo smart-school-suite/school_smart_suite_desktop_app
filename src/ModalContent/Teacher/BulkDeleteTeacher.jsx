@@ -16,7 +16,7 @@ function BulkDeleteTeacher({ handleClose, resetAll, rowData, bulkData }) {
       nouns={tr("teachers")}
       items={items.map((item) => ({ id: item.id, label: labelOf(item, "name", (t) => [t?.first_name, t?.last_name].filter(Boolean).join(" ")) }))}
       outcomes={OUTCOMES}
-      errorTitle="Failed To Bulk Delete Teacher"
+      errorTitle={tr("Failed To Bulk Delete Teacher")}
       onDelete={(options) => mutate({ teacherIds: items.map((item) => ({ teacher_id: item.id })) }, options)}
       isPending={isPending}
       handleClose={handleClose}

@@ -34,7 +34,7 @@ function CandidateHallLists({ drawerData, handleClose }) {
   if (error) {
     return (
       <div className="p-2">
-        <QueryErrorState error={error} fallbackTitle="Couldn't load the hall lists" onRetry={refetch} />
+        <QueryErrorState error={error} fallbackTitle={tr("Couldn't load the hall lists")} onRetry={refetch} />
       </div>
     );
   }

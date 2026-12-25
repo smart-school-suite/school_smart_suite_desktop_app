@@ -11,7 +11,7 @@ import {
   plural,
   useBillingFeeForm,
 } from "./BillingFeeFields";
-import T from "../../i18n/T";
+import T, { tr } from "../../i18n/T";
 
 function BulkBillStudentAdditionalFee({ handleClose, drawerData }) {
   const { selectedStudents, resetAll } = drawerData ?? {};
@@ -19,7 +19,7 @@ function BulkBillStudentAdditionalFee({ handleClose, drawerData }) {
 
   const { mutate: billStudents, isPending } = useBulkBillStudentAdditionalFee(handleClose, resetAll);
   const { formError, errorBannerRef, setClientError, handleServerError, clearFormError } =
-    useFormError("Failed To Bulk Bill Student Additional Fee");
+    useFormError(tr("Failed To Bulk Bill Student Additional Fee"));
   const form = useBillingFeeForm({ students, clearFormError });
   const { money, total, studentCount, categoryTitle } = form;
   const owingCount = students.filter((s) => form.owingFor(s)).length;
@@ -27,7 +27,7 @@ function BulkBillStudentAdditionalFee({ handleClose, drawerData }) {
   const handleSubmit = () => {
     const problems = form.validate();
     if (problems.length > 0) {
-      setClientError("Check The Billing Details", problems);
+      setClientError(tr("Check The Billing Details"), problems);
       return;
     }
     clearFormError();
@@ -93,7 +93,7 @@ function BulkBillStudentAdditionalFee({ handleClose, drawerData }) {
               <T>Cancel</T>
             </Button>
             <Button onClick={handleSubmit} loading={isPending} disabled={studentCount === 0}>
-              {studentCount > 0 ? `Bill ${plural(studentCount, "Student")}` : "Bill Students"}
+              {studentCount > 0 ? `Bill ${plural(studentCount, "Student")}` : tr("Bill Students")}
             </Button>
           </div>
         </div>

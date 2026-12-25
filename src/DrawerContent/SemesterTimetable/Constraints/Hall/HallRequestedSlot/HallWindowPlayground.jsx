@@ -24,16 +24,16 @@ const ROWS = [
 const LESSONS = {
   Mon: { p1: "Maths", p2: "English", p3: "Physics", p4: "History" },
   Tue: { p1: "Biology", p2: "Maths", p3: "French", p4: "ICT" },
-  Wed: { p1: "Chemistry", p2: { name: "Statistics", joint: true }, p3: "Maths", p4: "English" },
+  Wed: { p1: "Chemistry", p2: { get name() { return tr("Statistics"); }, joint: true }, p3: "Maths", p4: "English" },
   Thu: { p1: "Physics", p2: "History", p3: "Biology", p4: "Maths" },
   Fri: { p1: "ICT", p2: "Chemistry", p3: "English", p4: "French" },
 };
 
 // Each hall of the specialty, and when another class already uses it.
 const HALLS = [
-  { id: "lab", name: "Lab A", kind: "laboratory", busy: "Tue-p3" },
-  { id: "h1", name: "Hall 1", kind: "lecture hall", busy: "Wed-p1" },
-  { id: "amphi", name: "Amphi", kind: "amphitheatre", busy: "Thu-p4" },
+  { id: "lab", get name() { return tr("Lab A"); }, kind: "laboratory", busy: "Tue-p3" },
+  { id: "h1", get name() { return tr("Hall 1"); }, kind: "lecture hall", busy: "Wed-p1" },
+  { id: "amphi", get name() { return tr("Amphi"); }, kind: "amphitheatre", busy: "Thu-p4" },
 ];
 
 const hallOf = (id) => HALLS.find((hall) => hall.id === id);
@@ -51,7 +51,7 @@ function HallWindowPlayground() {
   const [requests, setRequests] = useState(() => ({ "Fri-p2": "lab" }));
   const [message, setMessage] = useState({
     tone: "accent",
-    text: "Fri 09:00 – 10:00 is requested for Lab A: Chemistry is taught there.",
+    text: tr("Fri 09:00 – 10:00 is requested for Lab A: Chemistry is taught there."),
     id: 0,
   });
   const [shake, setShake] = useState({ key: null, n: 0 });
@@ -69,26 +69,26 @@ function HallWindowPlayground() {
     const where = `${day} ${rangeOf(row)}`;
 
     if (lesson.joint) {
-      refuse(key, "warn", `${lesson.name} is a joint course whose hall is set on the joint course timetable, so ${where} can't be requested for ${hall.name}. The request is skipped and shown in Problems & solutions.`);
+      refuse(key, "warn", tr("{{name}} is a joint course whose hall is set on the joint course timetable, so {{where}} can't be requested for {{name2}}. The request is skipped and shown in Problems & solutions.", { name: lesson.name, where, name2: hall.name }));
       return;
     }
     if (hall.busy === key) {
-      refuse(key, "warn", `${hall.name} is used by another class at ${where}. The request is skipped and shown in Problems & solutions.`);
+      refuse(key, "warn", tr("{{name}} is used by another class at {{where}}. The request is skipped and shown in Problems & solutions.", { name: hall.name, where }));
       return;
     }
 
     const next = { ...requests };
     if (next[key] === hallId) {
       delete next[key];
-      say("info", `${lesson.name} at ${where} goes back to any free hall.`);
+      say("info", tr("{{name}} at {{where}} goes back to any free hall.", { name: lesson.name, where }));
     } else {
       next[key] = hallId;
-      say("accent", `${where} is requested for ${hall.name}: ${lesson.name} is taught there.`);
+      say("accent", tr("{{where}} is requested for {{name}}: {{name2}} is taught there.", { where, name: hall.name, name2: lesson.name }));
     }
     setRequests(next);
   };
 
-  const tapBreak = (day) => refuse(`${day}-brk`, "info", "No lesson runs during the break. A time window must cover a teaching period.");
+  const tapBreak = (day) => refuse(`${day}-brk`, "info", tr("No lesson runs during the break. A time window must cover a teaching period."));
 
   const count = Object.keys(requests).length;
 
@@ -96,7 +96,7 @@ function HallWindowPlayground() {
     <MotionConfig reducedMotion="user">
       <div className="fpp">
         <SegmentedTabs
-          ariaLabel="Halls"
+          ariaLabel={tr("Halls")}
           tabs={HALLS.map((item) => ({
             key: item.id,
             label: item.name,

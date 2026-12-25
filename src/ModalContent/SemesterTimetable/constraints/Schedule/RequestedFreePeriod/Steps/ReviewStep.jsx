@@ -141,7 +141,7 @@ function ReviewStep({
                   <Fragment key={slot.id}>
                     <div className="card font-size-sm rounded-4 p-2 d-flex flex-column gap-2 text-capitalize">
                       <div className="d-flex flex-row align-items-center justify-content-between">
-                        <span>{`Requested Free Period #${index + 1}`}</span>
+                        <span>{tr("Requested Free Period #{{value}}", { value: index + 1 })}</span>
                         <Button
                           variant="ghost"
                           icon={<Icon icon="material-symbols:cancel-outline-rounded" width={20} height={20} />}
@@ -274,9 +274,9 @@ function ReviewStep({
                 handleClose();
                 toast.custom(
                   <ToastSuccess
-                    title={"Configuration Successfully Completed"}
+                    title={tr("Configuration Successfully Completed")}
                     description={
-                      "Configuration has been successfully completed."
+                      tr("Configuration has been successfully completed.")
                     }
                   />,
                 );

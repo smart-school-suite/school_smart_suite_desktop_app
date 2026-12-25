@@ -10,7 +10,7 @@ import { addressSchema } from "../../utils/validation";
 import FormErrorBanner from "../../components/errors/FormErrorBanner";
 import { useFormError } from "../../hooks/form/useFormError";
 import Button from "../../components/Buttons/Button";
-import T from "../../i18n/T";
+import T, { tr } from "../../i18n/T";
 function UpdateSchoolBranchAddress({ handleClose }) {
   const [formData, setFormData] = useState({
     address: "",
@@ -27,14 +27,14 @@ function UpdateSchoolBranchAddress({ handleClose }) {
     "Address"
   );
   const { formError, errorBannerRef, setClientError, handleServerError, clearFormError } =
-    useFormError("Failed To Update School Branch Address");
+    useFormError(tr("Failed To Update School Branch Address"));
   const handleUpdate = () => {
     if (optionalValidateObject(isValid) == false) {
-      setClientError("Invalid Fields", "Please Ensure All Fields Are Valid Before Submitting");
+      setClientError(tr("Invalid Fields"), tr("Please Ensure All Fields Are Valid Before Submitting"));
       return;
     }
     if (hasNonEmptyValue(formData) == false) {
-      setClientError("Nothing To Update", "Please Ensure Atleast One Field Is Updated Before Submitting");
+      setClientError(tr("Nothing To Update"), tr("Please Ensure Atleast One Field Is Updated Before Submitting"));
       return;
     }
     clearFormError();
@@ -68,7 +68,7 @@ function UpdateSchoolBranchAddress({ handleClose }) {
               handleStateChange("address", value, setIsValid)
             }
             type="address"
-            placeholder={"Enter Address"}
+            placeholder={tr("Enter Address")}
             validationSchema={addressSchema({
               required: false,
             })}

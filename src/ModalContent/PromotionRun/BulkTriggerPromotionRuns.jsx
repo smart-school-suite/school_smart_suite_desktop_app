@@ -7,8 +7,8 @@ import PromotionRunBulkConfirm, { selectedPromotionRuns } from "./PromotionRunBu
 import T, { tr } from "../../i18n/T";
 
 const MODES = [
-  { value: "active", label: "Run now", hint: "Queue every run immediately.", icon: Zap },
-  { value: "scheduled", label: "Schedule", hint: "Start them all at a set time.", icon: CalendarClock },
+  { value: "active", get label() { return tr("Run now"); }, get hint() { return tr("Queue every run immediately."); }, icon: Zap },
+  { value: "scheduled", get label() { return tr("Schedule"); }, get hint() { return tr("Start them all at a set time."); }, icon: CalendarClock },
 ];
 
 function BulkTriggerPromotionRuns({ handleClose, rowData, bulkData, resetAll }) {
@@ -28,7 +28,7 @@ function BulkTriggerPromotionRuns({ handleClose, rowData, bulkData, resetAll }) 
       icon={Play}
       description={tr("Each run evaluates its students against the promotion rules and records who is promoted, retained or needs review.")}
       confirmLabel={scheduled ? tr("Schedule") : tr("Run")}
-      errorTitle="Failed To Trigger Promotion Runs"
+      errorTitle={tr("Failed To Trigger Promotion Runs")}
       mutate={mutate}
       isPending={isPending}
       handleClose={handleClose}

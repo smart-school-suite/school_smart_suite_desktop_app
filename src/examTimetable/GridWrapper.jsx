@@ -39,7 +39,7 @@ function GridWrapper({ progress = null }) {
       return (
         <StatusMessage
           image="./sss-maskot/timetable.png"
-          title={`Ready To Generate ${kind.id === "exam" ? tr("An Exam") : tr("A Resit")} Timetable?`}
+          title={tr("Ready To Generate {{value}} Timetable?", { value: kind.id === "exam" ? tr("An Exam") : tr("A Resit") })}
           description={kind.copy.selectOwner}
         />
       );
@@ -175,7 +175,7 @@ function useStartGeneration() {
 
 function GenerateButton({ label, variant = "primary" }) {
   const kind = useTimetableKind();
-  label ??= `Generate ${kind.Noun} Timetable`;
+  label ??= tr("Generate {{Noun}} Timetable", { Noun: kind.Noun });
   const { start, isPending, blockedReason, isSetupLoading } = useStartGeneration();
   return (
     <Button
@@ -232,7 +232,7 @@ function GenerationProgress({ version, progress }) {
         <SingleSpinner classColor={"text-iron-700"} />
         <div className="d-flex flex align-items-center gap-1">
           <span className="font-size-sm fw-bold">
-            {progress?.isFinal ? `Finalizing ${kind.noun} timetable...` : progress?.details || `Generating ${kind.noun} timetable...`}
+            {progress?.isFinal ? tr("Finalizing {{noun}} timetable...", { noun: kind.noun }) : progress?.details || tr("Generating {{noun}} timetable...", { noun: kind.noun })}
           </span>
           <span className="font-size-sm fw-semibold">
             <NumberFlow value={progress?.percentage ?? 0} /> %

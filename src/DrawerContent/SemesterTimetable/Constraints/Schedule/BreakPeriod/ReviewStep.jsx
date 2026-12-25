@@ -29,9 +29,9 @@ import {
 import T, { tr } from "../../../../../i18n/T";
 
 const MODES = [
-  { value: "default", label: "Default" },
-  { value: "custom", label: "Custom" },
-  { value: "none", label: "No break" },
+  { value: "default", get label() { return tr("Default"); } },
+  { value: "custom", get label() { return tr("Custom"); } },
+  { value: "none", get label() { return tr("No break"); } },
 ];
 
 const dayUnit = (count) => (count === 1 ? "day" : "days");
@@ -90,8 +90,8 @@ function ReviewStep({ handleClose, previousStep }) {
     handleClose();
     toast.custom(
       <ToastSuccess
-        title={"Configuration Successful"}
-        description={"Configuration has been successfully completed."}
+        title={tr("Configuration Successful")}
+        description={tr("Configuration has been successfully completed.")}
       />,
     );
   };
@@ -104,19 +104,19 @@ function ReviewStep({ handleClose, previousStep }) {
         <WizardFooter
           onBack={previousStep}
           onNext={save}
-          nextLabel="Save break policy"
+          nextLabel={tr("Save break policy")}
           nextIcon="lucide:check"
           nextDisabled={!allCustomValid || !(breakPeriod.additional_breaks ?? []).every((item) => isValidRange(item.start_time, item.end_time))}
-          hint="Fix the custom break times first"
+          hint={tr("Fix the custom break times first")}
         />
       }
     >
       <Section label={tr("Summary")}>
         <Stats
           items={[
-            { label: "Default break", value: counts.default, unit: dayUnit(counts.default) },
-            { label: "Custom break", value: counts.custom, unit: dayUnit(counts.custom) },
-            { label: "No break", value: counts.none, unit: dayUnit(counts.none) },
+            { label: tr("Default break"), value: counts.default, unit: dayUnit(counts.default) },
+            { label: tr("Custom break"), value: counts.custom, unit: dayUnit(counts.custom) },
+            { label: tr("No break"), value: counts.none, unit: dayUnit(counts.none) },
           ]}
         />
       </Section>
@@ -139,7 +139,7 @@ function ReviewStep({ handleClose, previousStep }) {
                     <TimeSpan
                       start={customBreak.start_time.value}
                       end={customBreak.end_time.value}
-                      emptyLabel="Time not set"
+                      emptyLabel={tr("Time not set")}
                     />
                   ) : (
                     <TimeSpan start={defaultStart} end={defaultEnd} />
@@ -147,7 +147,7 @@ function ReviewStep({ handleClose, previousStep }) {
                 </span>
                 <span className="cw-dayrow__meta">
                   <Segmented
-                    label={`Break for ${dayLabel(day)}`}
+                    label={tr("Break for {{dayLabel}}", { dayLabel: dayLabel(day) })}
                     value={mode}
                     options={MODES}
                     onChange={(nextMode) => changeMode(day, nextMode)}
@@ -208,15 +208,15 @@ function ReviewStep({ handleClose, previousStep }) {
       </Section>
 
       {(breakPeriod.additional_breaks ?? []).length > 0 && (
-        <Section label={tr("More breaks")} hint="Not on days without a break">
+        <Section label={tr("More breaks")} hint={tr("Not on days without a break")}>
           <ul className="cw-daylist">
             {breakPeriod.additional_breaks.map((item, index) => (
               <li key={item.id} className="cw-dayrow">
                 <span className="cw-dayrow__day">{item.name || `Break ${index + 2}`}</span>
                 <span className="cw-dayrow__value d-flex align-items-center gap-2">
-                  <TimeSpan start={item.start_time} end={item.end_time} emptyLabel="Time not set" />
+                  <TimeSpan start={item.start_time} end={item.end_time} emptyLabel={tr("Time not set")} />
                   <span className="cw-muted font-size-xs">
-                    {item.days?.length ? sortDays(item.days).map(dayLabel).join(", ") : "Every day"}
+                    {item.days?.length ? sortDays(item.days).map(dayLabel).join(", ") : tr("Every day")}
                   </span>
                 </span>
               </li>

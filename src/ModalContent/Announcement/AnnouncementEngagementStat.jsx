@@ -8,7 +8,7 @@ import { NotFoundError } from "../../components/errors/Error";
 import { useGetAnnouncementReadUnreadList } from "../../hooks/announcement/useGetAnnouncementReadUnreadList";
 import { formatISODate } from "../../utils/functions";
 import { useSelector } from "react-redux";
-import T from "../../i18n/T";
+import T, { tr } from "../../i18n/T";
 import { translateServer } from "../../i18n/serverText";
 function AnnouncementEngagementStats({ handleClose, rowData }) {
   const { id: announcementId } = rowData;
@@ -168,7 +168,7 @@ function Overview({ announcementId }) {
                   <DoughnutChart
                     compData={[stats.data.total_seen, stats.data.total_unseen]}
                     labels={["read", "unread"]}
-                    label={"Read/Unread"}
+                    label={tr("Read/Unread")}
                   />
                 </div>
               </div>

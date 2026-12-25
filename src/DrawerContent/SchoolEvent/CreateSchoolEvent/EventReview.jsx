@@ -39,19 +39,19 @@ export function getMissingForPublish(moduleState) {
   const content = moduleState?.content ?? {};
   const blank = (field) => String(content?.[field]?.value ?? "").trim() === "";
   const missing = [];
-  if (!content?.category?.value?.id) missing.push({ label: "Category", step: CONTENT_STEP });
-  if (blank("title")) missing.push({ label: "Title", step: CONTENT_STEP });
-  if (blank("description")) missing.push({ label: "Description", step: CONTENT_STEP });
+  if (!content?.category?.value?.id) missing.push({ label: tr("Category"), step: CONTENT_STEP });
+  if (blank("title")) missing.push({ label: tr("Title"), step: CONTENT_STEP });
+  if (blank("description")) missing.push({ label: tr("Description"), step: CONTENT_STEP });
   if (blank("start_date") || blank("end_date"))
-    missing.push({ label: "Start and end date", step: CONTENT_STEP });
-  if (blank("location")) missing.push({ label: "Location", step: CONTENT_STEP });
-  if (blank("organizer")) missing.push({ label: "Organizer", step: CONTENT_STEP });
+    missing.push({ label: tr("Start and end date"), step: CONTENT_STEP });
+  if (blank("location")) missing.push({ label: tr("Location"), step: CONTENT_STEP });
+  if (blank("organizer")) missing.push({ label: tr("Organizer"), step: CONTENT_STEP });
   if (validateEventAudience(moduleState?.audience))
-    missing.push({ label: "Invitees", step: INVITEES_STEP });
+    missing.push({ label: tr("Invitees"), step: INVITEES_STEP });
   return missing;
 }
 
-function NotSet({ label = "Not set yet" }) {
+function NotSet({ label = tr("Not set yet") }) {
   return (
     <span className="fst-italic" style={{ color: "rgba(8,48,73,0.38)" }}>
       {label}
@@ -78,7 +78,7 @@ function PublishChecklist({ missing, onFix }) {
             <div className="d-flex flex-row align-items-center gap-2" style={{ color: "#B54708" }}>
               <CircleAlert size={15} />
               <span className="fw-medium">
-                Finish {missing.length === 1 ? "this detail" : `these ${missing.length} details`} to publish
+                Finish {missing.length === 1 ? "this detail" : tr("these {{missingCount}} details", { missingCount: missing.length })} to publish
               </span>
             </div>
             <div className="d-flex flex-row flex-wrap gap-2">
@@ -114,22 +114,22 @@ function PublishChecklist({ missing, onFix }) {
 }
 
 const AUDIENCE_LABELS = {
-  school_wide: "Everyone in the school",
-  students: "Students",
-  teachers: "Teachers",
+  get school_wide() { return tr("Everyone in the school"); },
+  get students() { return tr("Students"); },
+  get teachers() { return tr("Teachers"); },
   schoolAdmins: "Administrators",
 };
 
 const PUBLICATION_OPTIONS = [
   {
     type: "active",
-    title: "Publish Immediately",
-    description: "Invitees can see the event as soon as it is created",
+    get title() { return tr("Publish Immediately"); },
+    get description() { return tr("Invitees can see the event as soon as it is created"); },
   },
   {
     type: "scheduled",
-    title: "Schedule For Later",
-    description: "Choose when invitees can first see the event",
+    get title() { return tr("Schedule For Later"); },
+    get description() { return tr("Choose when invitees can first see the event"); },
   },
 ];
 
@@ -176,15 +176,15 @@ function EventReview({
     clearFormError();
     if (!canPublish) {
       setClientError(
-        "Event Not Ready To Publish",
-        missing.map((item) => `${item.label} is missing`),
+        tr("Event Not Ready To Publish"),
+        missing.map((item) => tr("{{label}} is missing", { label: item.label })),
       );
       return;
     }
     if (!publication?.type) {
       setClientError(
-        "Publication Required",
-        "Choose whether to publish the event now or schedule it for later.",
+        tr("Publication Required"),
+        tr("Choose whether to publish the event now or schedule it for later."),
       );
       return;
     }
@@ -192,8 +192,8 @@ function EventReview({
       const isValid = await publishedAtRef.current?.triggerValidation();
       if (!isValid) {
         setClientError(
-          "Publication Date Required",
-          "Enter a valid publication date and time for the scheduled event.",
+          tr("Publication Date Required"),
+          tr("Enter a valid publication date and time for the scheduled event."),
         );
         return;
       }
@@ -202,8 +202,8 @@ function EventReview({
         publication?.schedule?.value > content.start_date.value
       ) {
         setClientError(
-          "Invalid Publication Date",
-          "A scheduled event must be published on or before its start date.",
+          tr("Invalid Publication Date"),
+          tr("A scheduled event must be published on or before its start date."),
         );
         return;
       }
@@ -236,8 +236,8 @@ function EventReview({
           </span>
           <p className="text-iron-400">
             {canPublish
-              ? "Everything looks ready. Review the details below before publishing."
-              : "A few details are still missing. Finish them to publish, or save this as a draft."}
+              ? tr("Everything looks ready. Review the details below before publishing.")
+              : tr("A few details are still missing. Finish them to publish, or save this as a draft.")}
           </p>
         </div>
         <div className="d-flex flex-row align-items-center gap-1 fw-semibold text-capitalize font-size-sm">
@@ -272,7 +272,7 @@ function EventReview({
                       ? {
                           key: item.key,
                           src: eventImageUrl(item.image.object_key),
-                          alt: "Event image",
+                          alt: tr("Event image"),
                         }
                       : { key: item.key, file: item.file, alt: item.file.name },
                   )}
@@ -296,7 +296,7 @@ function EventReview({
                     {content?.category?.value?.name}
                   </span>
                   <span className="font-size-sm fw-semibold">
-                    {content?.title?.value || "Untitled draft"}
+                    {content?.title?.value || tr("Untitled draft")}
                   </span>
                 </div>
               </div>
@@ -433,7 +433,7 @@ function EventReview({
                   futureOrToday: true,
                   messages: {
                     required:
-                      "Published Date and Time Required For Scheduled Events",
+                      tr("Published Date and Time Required For Scheduled Events"),
                   },
                 })}
                 ref={publishedAtRef}
@@ -452,13 +452,13 @@ function EventReview({
             <Button
               onClick={() => handleSubmit()}
               disabled={!canPublish}
-              title={canPublish ? undefined : "Finish the missing details to publish"}
+              title={canPublish ? undefined : tr("Finish the missing details to publish")}
               loading={isPending}
             >
               {isDraftEdit ? (
-                "Publish Event"
+                tr("Publish Event")
               ) : (
-                "Create Event"
+                tr("Create Event")
               )}
             </Button>
           </div>

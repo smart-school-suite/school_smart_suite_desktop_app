@@ -18,7 +18,7 @@ function AddCaScore({ handleClose, rowData }) {
 
   const helperQuery = useGetCaEvaluationHelperData(candidateId);
   const { mutate: createCaScores, isPending } = useCreateCaMark(handleClose);
-  const form = useFormError("Failed To Add Ca Score");
+  const form = useFormError(tr("Failed To Add Ca Score"));
 
   const entry = useScoreEntry({
     helperQuery,
@@ -73,8 +73,8 @@ function AddCaScore({ handleClose, rowData }) {
       onSave={save}
       isSaving={isPending}
       onClose={handleClose}
-      emptyTitle="No courses this semester"
-      emptyDescription="No courses are assigned to this specialty for the CA's semester. Assign courses to the specialty, then try again."
+      emptyTitle={tr("No courses this semester")}
+      emptyDescription={tr("No courses are assigned to this specialty for the CA's semester. Assign courses to the specialty, then try again.")}
     />
   );
 }

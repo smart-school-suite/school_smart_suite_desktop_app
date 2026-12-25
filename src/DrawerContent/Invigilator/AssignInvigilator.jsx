@@ -102,7 +102,7 @@ function AssignInvigilator({ handleClose, drawerData }) {
   } = drawerData;
   const { mutate: assignInvigilator, isPending } = useAssign(selectedExam?.id);
   const { formError, errorBannerRef, handleServerError, clearFormError } =
-    useFormError("Failed To Assign Invigilator");
+    useFormError(tr("Failed To Assign Invigilator"));
   const dispatch = useDispatch();
   const selected = useSelector((state) => state.examInvigilator.assignInvigilator.selectedInvigilator);
   const { data: potInvigs, isLoading, error } = usePotential(selectedExam?.id);
@@ -161,7 +161,7 @@ function AssignInvigilator({ handleClose, drawerData }) {
       return (
         <NotFoundError
           title={translateServer(error?.response?.data?.errors?.title) || tr("Error")}
-          description={translateServer(error?.response?.data?.errors?.description) || "Something went wrong"}
+          description={translateServer(error?.response?.data?.errors?.description) || tr("Something went wrong")}
         />
       );
     }

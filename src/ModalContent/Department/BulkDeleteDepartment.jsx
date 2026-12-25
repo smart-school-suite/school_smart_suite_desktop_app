@@ -16,7 +16,7 @@ function BulkDeleteDepartment({ handleClose, resetAll, rowData, bulkData }) {
       nouns={tr("departments")}
       items={items.map((item) => ({ id: item.id, label: labelOf(item, "department_name") }))}
       outcomes={OUTCOMES}
-      errorTitle="Failed To Bulk Delete Department"
+      errorTitle={tr("Failed To Bulk Delete Department")}
       onDelete={(options) => mutate({ departmentIds: items.map((item) => ({ department_id: item.id })) }, options)}
       isPending={isPending}
       handleClose={handleClose}

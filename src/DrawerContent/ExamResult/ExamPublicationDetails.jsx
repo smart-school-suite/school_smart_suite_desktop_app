@@ -23,10 +23,10 @@ export const publicationStatusOf = (publication, exam) => {
 };
 
 const STATUS_NOTE = {
-  published: "Students can see their results.",
-  scheduled: "Students will see their results at the time below.",
-  ready_to_publish: "Every candidate is evaluated. The results can be published.",
-  pending_evaluation: "Results can be published once every candidate is evaluated.",
+  get published() { return tr("Students can see their results."); },
+  get scheduled() { return tr("Students will see their results at the time below."); },
+  get ready_to_publish() { return tr("Every candidate is evaluated. The results can be published."); },
+  get pending_evaluation() { return tr("Results can be published once every candidate is evaluated."); },
 };
 
 /** The exam these details are for, as a quiet header. */

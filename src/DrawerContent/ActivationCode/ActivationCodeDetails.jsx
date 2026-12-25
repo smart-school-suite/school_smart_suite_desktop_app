@@ -40,7 +40,7 @@ function ActivationCodeDetails({ drawerData, handleClose }) {
         <div className="d-flex flex-column gap-3">
           <section className="d-flex flex-column align-items-center gap-1 border rounded-3 p-2 text-center">
             <span className="font-size-xs text-iron-500 text-capitalize">
-              {c.code_type ? `${c.code_type} code` : "Activation code"}
+              {c.code_type ? `${c.code_type} code` : tr("Activation code")}
             </span>
             <button
               type="button"
@@ -64,7 +64,7 @@ function ActivationCodeDetails({ drawerData, handleClose }) {
             <div className="border rounded-3 d-flex flex-column gap-2 p-2">
               <Row label={tr("Price")}>{money(c.price)}</Row>
               <Row label={tr("Access given")}>
-                {isTeacher ? "365 days from use" : "Until the school year ends"}
+                {isTeacher ? "365 days from use" : tr("Until the school year ends")}
               </Row>
               <Row label={tr("Use before")}>{formatDate(c.expires_at, DAY)}</Row>
               {!usage && c.expires_in && <Row label={tr("Expires")}>{c.expires_in}</Row>}

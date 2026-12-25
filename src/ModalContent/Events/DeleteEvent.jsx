@@ -15,7 +15,7 @@ function DeleteEvent({ handleClose, rowData }) {
       nouns={tr("events")}
       items={rowData ? [{ id: rowData.id, label: labelOf(rowData, "title", "name") }] : []}
       outcomes={OUTCOMES}
-      errorTitle="Failed To Delete Event"
+      errorTitle={tr("Failed To Delete Event")}
       onDelete={(options) => mutate(rowData?.id, options)}
       isPending={isPending}
       handleClose={handleClose}

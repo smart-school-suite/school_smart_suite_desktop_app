@@ -3,7 +3,7 @@ import FormErrorBanner from "../../components/errors/FormErrorBanner";
 import { Badge } from "../../components/Renderer/badges";
 import { useSetAdditionalFeeCategoryStatus } from "../../hooks/additionalFee/useSetAdditionalFeeCategoryStatus";
 import { useFormError } from "../../hooks/form/useFormError";
-import T from "../../i18n/T";
+import T, { tr } from "../../i18n/T";
 
 /**
  * Activate or deactivate fee categories, single or bulk. Deactivating only
@@ -15,25 +15,25 @@ const plural = (n, one, many) => (n === 1 ? one : many);
 
 const COPY = {
   active: {
-    title: (n) => plural(n, "Activate Category", "Activate Categories"),
-    confirm: (n) => plural(n, "Activate Category", `Activate ${n} Categories`),
-    error: "Failed To Activate Category",
-    already: "Already active",
+    title: (n) => plural(n, tr("Activate Category"), tr("Activate Categories")),
+    confirm: (n) => plural(n, tr("Activate Category"), tr("Activate {{n}} Categories", { n })),
+    get error() { return tr("Failed To Activate Category"); },
+    get already() { return tr("Already active"); },
     consequences: (n) => [
-      `${plural(n, "The category shows", "The categories show")} again in the Bill and Update drawers, so students can be billed under ${plural(n, "it", "them")}.`,
-      `Fee imports that name ${plural(n, "it", "them")} are accepted again.`,
-      "Fees already billed and their payments are not changed.",
+      tr("{{plural}} again in the Bill and Update drawers, so students can be billed under {{plural2}}.", { plural: plural(n, tr("The category shows"), tr("The categories show")), plural2: plural(n, "it", "them") }),
+      tr("Fee imports that name {{plural}} are accepted again.", { plural: plural(n, "it", "them") }),
+      tr("Fees already billed and their payments are not changed."),
     ],
   },
   inactive: {
-    title: (n) => plural(n, "Deactivate Category", "Deactivate Categories"),
-    confirm: (n) => plural(n, "Deactivate Category", `Deactivate ${n} Categories`),
-    error: "Failed To Deactivate Category",
-    already: "Already inactive",
+    title: (n) => plural(n, tr("Deactivate Category"), tr("Deactivate Categories")),
+    confirm: (n) => plural(n, tr("Deactivate Category"), tr("Deactivate {{n}} Categories", { n })),
+    get error() { return tr("Failed To Deactivate Category"); },
+    get already() { return tr("Already inactive"); },
     consequences: (n) => [
-      `${plural(n, "The category is", "The categories are")} hidden from the Bill and Update drawers, and new fees can't be billed under ${plural(n, "it", "them")}, including by import.`,
-      "Fees already billed stay as they are: students still owe them, and they can still be paid, reversed or updated.",
-      `You can activate ${plural(n, "it", "them")} again at any time.`,
+      tr("{{plural}} hidden from the Bill and Update drawers, and new fees can't be billed under {{plural2}}, including by import.", { plural: plural(n, tr("The category is"), tr("The categories are")), plural2: plural(n, "it", "them") }),
+      tr("Fees already billed stay as they are: students still owe them, and they can still be paid, reversed or updated."),
+      tr("You can activate {{plural}} again at any time.", { plural: plural(n, "it", "them") }),
     ],
   },
 };
@@ -92,7 +92,7 @@ function CategoryStatusModal({ status, categories, handleClose, resetAll }) {
                       ? copy.already
                       : Number.isFinite(fees)
                         ? `${fees} ${plural(fees, "fee", "fees")} billed`
-                        : item.description || "Additional fee category"}
+                        : item.description || tr("Additional fee category")}
                   </span>
                 </div>
                 {item.status && <Badge status={item.status} />}
@@ -132,7 +132,7 @@ function CategoryStatusModal({ status, categories, handleClose, resetAll }) {
           loading={isPending}
           disabled={count === 0}
         >
-          {count === 0 ? "Nothing To Change" : copy.confirm(count)}
+          {count === 0 ? tr("Nothing To Change") : copy.confirm(count)}
         </Button>
       </div>
     </div>

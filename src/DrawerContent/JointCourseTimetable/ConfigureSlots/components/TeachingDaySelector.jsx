@@ -24,8 +24,8 @@ function TeachingDaySelector({ selected, counts, onToggle, disabled = false }) {
               {isSelected
                 ? count
                   ? `${count} slot${count === 1 ? "" : "s"}`
-                  : "Selected"
-                : "Not teaching"}
+                  : tr("Selected")
+                : tr("Not teaching")}
             </span>
             <span className="cw-day__check" aria-hidden="true">
               <Icon icon="lucide:check" width={12} height={12} />

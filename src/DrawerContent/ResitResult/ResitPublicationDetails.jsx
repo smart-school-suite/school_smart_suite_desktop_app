@@ -12,19 +12,19 @@ const when = (value, fallback = "-") => (value ? formatDate(value) : fallback);
 function detailRows(details) {
   const published = ["published", "scheduled"].includes(details.publication_status);
   return [
-    { label: "Resit Exam", value: details.exam_name ?? "-" },
-    { label: "Specialty Name", value: details.specialty_name ?? "-" },
-    { label: "Level Name", value: details.level_name ?? "-" },
-    { label: "Academic Year", value: details.school_year ?? "-" },
-    { label: "Publication Status", value: <Badge status={details.publication_status} context={BADGE_CONTEXT.RESULT_PUBLICATION} /> },
+    { label: tr("Resit Exam"), value: details.exam_name ?? "-" },
+    { label: tr("Specialty Name"), value: details.specialty_name ?? "-" },
+    { label: tr("Level Name"), value: details.level_name ?? "-" },
+    { label: tr("Academic Year"), value: details.school_year ?? "-" },
+    { label: tr("Publication Status"), value: <Badge status={details.publication_status} context={BADGE_CONTEXT.RESULT_PUBLICATION} /> },
     {
       label: details.publication_status === "scheduled" ? tr("Will Be Published On") : tr("Published On"),
-      value: when(details.published_at, "Not published yet"),
+      value: when(details.published_at, tr("Not published yet")),
     },
-    { label: "Published By", value: published ? details.published_by ?? "-" : "Not published yet" },
-    { label: "Candidates", value: details.total_candidates ?? 0 },
-    { label: "Evaluated Candidates", value: details.evaluated_candidates ?? 0 },
-    { label: "Candidates Not Evaluated", value: details.not_evaluated_candidates ?? 0 },
+    { label: tr("Published By"), value: published ? details.published_by ?? "-" : tr("Not published yet") },
+    { label: tr("Candidates"), value: details.total_candidates ?? 0 },
+    { label: tr("Evaluated Candidates"), value: details.evaluated_candidates ?? 0 },
+    { label: tr("Candidates Not Evaluated"), value: details.not_evaluated_candidates ?? 0 },
   ];
 }
 

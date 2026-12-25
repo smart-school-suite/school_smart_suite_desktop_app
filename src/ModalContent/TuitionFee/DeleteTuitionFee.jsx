@@ -32,7 +32,7 @@ function DeleteTuitionFee({ handleClose, rowData }) {
       blocked={
         paid ? tr("{{name}}'s tuition fee can't be deleted: payments have been made towards it.", { name: name || tr("This student") }) : undefined
       }
-      errorTitle="Failed To Delete Tuition Fee"
+      errorTitle={tr("Failed To Delete Tuition Fee")}
       onDelete={(options) => mutate(rowData?.id, options)}
       isPending={isPending}
       handleClose={handleClose}

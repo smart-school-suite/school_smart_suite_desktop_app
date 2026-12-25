@@ -1,4 +1,5 @@
 import { toMinutes } from "../semesterTimetable/timeUtils";
+import { tr } from "../../i18n/T";
 
 /*
  * Helpers for picking generated joint course slots. A proposal from the server
@@ -52,7 +53,7 @@ export const blockedReason = (picks, day, time) => {
   const clash = picks.find(
     (pick) => pick.day === day && pick.start_time !== time.start_time && overlaps(pick, time),
   );
-  if (clash) return "Overlaps another slot you selected on this day";
+  if (clash) return tr("Overlaps another slot you selected on this day");
   const selectedHere = picks.some((pick) => pick.day === day && pick.start_time === time.start_time);
   if (!selectedHere && picks.length >= MAX_PICKS) return `You can select up to ${MAX_PICKS} slots`;
   return null;

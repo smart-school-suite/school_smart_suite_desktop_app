@@ -86,7 +86,7 @@ export function TimelineReviewStep({ config, field, nameOf, labelOf, noun, build
         <>
           <SegmentedTabs
             tabs={[
-              { key: ALL, label: "All", fullLabel: "All days", count: placed },
+              { key: ALL, label: tr("All"), fullLabel: tr("All days"), count: placed },
               ...days.map((day) => ({ key: day, label: dayShortLabel(day), fullLabel: dayLabel(day), count: placedOn(day).length })),
             ]}
             activeKey={active}
@@ -109,7 +109,7 @@ export function TimelineReviewStep({ config, field, nameOf, labelOf, noun, build
                     layout={layouts[day]}
                     highlight={subjectAt(day)}
                     muted={freeAt(day)}
-                    baseLabel="Class"
+                    baseLabel={tr("Class")}
                     label={dayLabel(day)}
                   />
                 </div>

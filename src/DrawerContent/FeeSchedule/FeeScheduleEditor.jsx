@@ -39,7 +39,7 @@ export const rowForInstallment = (installment) => ({
 export function FeeScheduleSummary({ schedule, installmentCount }) {
   const currency = useCurrencySymbol();
   const facts = [
-    { icon: "solar:wallet-money-linear", value: `${formatNumber(Number(schedule?.tuition_fee) || 0)} ${currency}`, label: "Tuition" },
+    { icon: "solar:wallet-money-linear", value: `${formatNumber(Number(schedule?.tuition_fee) || 0)} ${currency}`, label: tr("Tuition") },
     {
       icon: "solar:calendar-linear",
       value: `${formatScheduleDate(schedule?.start_date)} – ${formatScheduleDate(schedule?.end_date)}`,
@@ -62,7 +62,7 @@ export function FeeScheduleSummary({ schedule, installmentCount }) {
         <div className="d-flex flex-column flex-grow-1" style={{ minWidth: 0 }}>
           <div className="d-flex flex-row align-items-center gap-2">
             <span className="fw-semibold text-truncate" title={schedule?.specialty_name}>
-              {schedule?.specialty_name ?? "Specialty"}
+              {schedule?.specialty_name ?? tr("Specialty")}
             </span>
             {schedule?.academic_year && <Badge variant="primary">{schedule.academic_year}</Badge>}
           </div>
@@ -92,10 +92,10 @@ function AllocationMeter({ total, onSplitEvenly, canSplit }) {
   const complete = Math.abs(total - TOTAL_PERCENTAGE) <= 0.01;
   const tone = complete ? "bg-fern-500" : over ? "bg-red-500" : "bg-primary-500";
   const helper = complete
-    ? "The full tuition is allocated."
+    ? tr("The full tuition is allocated.")
     : over
-      ? `${formatNumber(total - TOTAL_PERCENTAGE, 2)}% over the tuition. Reduce a share.`
-      : `${formatNumber(TOTAL_PERCENTAGE - total, 2)}% left to allocate.`;
+      ? tr("{{formatNumber}}% over the tuition. Reduce a share.", { formatNumber: formatNumber(total - TOTAL_PERCENTAGE, 2) })
+      : tr("{{formatNumber}}% left to allocate.", { formatNumber: formatNumber(TOTAL_PERCENTAGE - total, 2) });
 
   return (
     <div className="d-flex flex-column gap-1 font-size-sm">
@@ -157,7 +157,7 @@ const InstallmentRow = forwardRef(function InstallmentRow(
   // and by the academic year end.
   const afterPrevious = nextDay(previous?.due_date);
   const min = afterPrevious && (!bounds.start || afterPrevious > bounds.start)
-    ? { date: afterPrevious, reason: `it must be after the ${previous.installment?.name ?? "previous installment"}` }
+    ? { date: afterPrevious, reason: tr("it must be after the {{value}}", { value: previous.installment?.name ?? tr("previous installment") }) }
     : bounds.start ? { date: bounds.start, reason: "it must fall within the academic year" } : null;
   const max = bounds.end ? { date: bounds.end, reason: "it must fall within the academic year" } : null;
 
@@ -168,9 +168,9 @@ const InstallmentRow = forwardRef(function InstallmentRow(
         min,
         max,
         messages: {
-          required: "Pick a due date",
-          min: min && `Must be on or after ${formatScheduleDate(min.date)}: ${min.reason}`,
-          max: max && `Must be on or before ${formatScheduleDate(max.date)}: ${max.reason}`,
+          required: tr("Pick a due date"),
+          min: min && tr("Must be on or after {{formatScheduleDate}}: {{reason}}", { formatScheduleDate: formatScheduleDate(min.date), reason: min.reason }),
+          max: max && tr("Must be on or before {{formatScheduleDate}}: {{reason}}", { formatScheduleDate: formatScheduleDate(max.date), reason: max.reason }),
         },
       }),
     [min?.date, max?.date], // eslint-disable-line react-hooks/exhaustive-deps
@@ -182,9 +182,9 @@ const InstallmentRow = forwardRef(function InstallmentRow(
         max: TOTAL_PERCENTAGE,
         required: true,
         messages: {
-          required: "Enter a percentage",
-          min: "Must be more than 0%",
-          max: "Cannot exceed 100%",
+          required: tr("Enter a percentage"),
+          min: tr("Must be more than 0%"),
+          max: tr("Cannot exceed 100%"),
         },
       }),
     [],
@@ -324,7 +324,7 @@ export default function FeeScheduleEditor({
       setAttempted(true);
       // Each field shows its own message, as in the app's other forms.
       await Promise.all([...rowRefs.current.values()].map((rowRef) => rowRef?.triggerValidation()));
-      setClientError("This schedule is not ready yet", problems);
+      setClientError(tr("This schedule is not ready yet"), problems);
       return;
     }
     clearFormError();
@@ -386,8 +386,8 @@ export default function FeeScheduleEditor({
               >
                 {isValid
                   ? mode === "update" && !isDirty
-                    ? "No changes yet"
-                    : "Ready to save"
+                    ? tr("No changes yet")
+                    : tr("Ready to save")
                   : problems[0]}
               </span>
               <Button

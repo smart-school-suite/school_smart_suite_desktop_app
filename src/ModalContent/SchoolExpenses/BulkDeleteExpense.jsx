@@ -22,7 +22,7 @@ function BulkDeleteExpense({ handleClose, resetAll, bulkData }) {
   const categories = new Set(expenses.map((expense) => expense.category_name).filter(Boolean)).size;
   const { mutate: deleteAll, isPending } = useBulkDeleteSchoolExpenses(handleClose, resetAll);
   const { formError, errorBannerRef, handleServerError, clearFormError } =
-    useFormError("Failed To Delete Expenses");
+    useFormError(tr("Failed To Delete Expenses"));
   const handleDelete = () => {
     clearFormError();
     deleteAll(

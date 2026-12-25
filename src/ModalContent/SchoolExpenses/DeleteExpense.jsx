@@ -5,7 +5,7 @@ import { useFormError } from "../../hooks/form/useFormError";
 import Button, { CloseButton } from "../../components/Buttons/Button";
 import { formatMoney } from "../../utils/finance/additionalFeePayment";
 import { DeleteExpenseConsequences, ExpenseRow } from "./DeleteExpenseParts";
-import T from "../../i18n/T";
+import T, { tr } from "../../i18n/T";
 
 function DeleteExpense({ handleClose, rowData }) {
   const expense = rowData ?? {};
@@ -15,7 +15,7 @@ function DeleteExpense({ handleClose, rowData }) {
   const money = (value) => formatMoney(value, currency);
   const { mutate: deleteExpense, isPending } = useDeleteSchoolExpense(handleClose);
   const { formError, errorBannerRef, handleServerError, clearFormError } =
-    useFormError("Failed To Delete Expense");
+    useFormError(tr("Failed To Delete Expense"));
   const handleDelete = () => {
     clearFormError();
     deleteExpense(expense.id, { onError: handleServerError });

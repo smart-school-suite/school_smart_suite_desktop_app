@@ -40,7 +40,7 @@ function PickSlotsStep({ nextStep, previousStep, drawerData }) {
   if (!proposal) {
     return (
       <WizardStep footer={<WizardFooter onBack={previousStep} />}>
-        <EmptyState title={tr("No slots yet")} text="Go back, choose the days and duration, and find free slots." />
+        <EmptyState title={tr("No slots yet")} text={tr("Go back, choose the days and duration, and find free slots.")} />
       </WizardStep>
     );
   }
@@ -69,12 +69,12 @@ function PickSlotsStep({ nextStep, previousStep, drawerData }) {
                 </span>
                 <span className={`font-size-xs text-truncate ${expired ? "text-old-lace-700" : ready ? "text-fern-700" : "text-iron-500"}`}>
                   {expired
-                    ? "These slots expired. Find them again."
+                    ? tr("These slots expired. Find them again.")
                     : picks.length === 0
-                      ? "Select at least one period"
+                      ? tr("Select at least one period")
                       : missingHall
-                        ? `${assigned} of ${picks.length} halls assigned · ${missingHall} pending`
-                        : `${assigned} hall${assigned === 1 ? "" : "s"} assigned · Ready for review`}
+                        ? tr("{{assigned}} of {{picksCount}} halls assigned · {{missingHall}} pending", { assigned, picksCount: picks.length, missingHall })
+                        : tr("{{assigned}} hall{{value}} assigned · Ready for review", { assigned, value: assigned === 1 ? "" : tr("s") })}
                 </span>
               </div>
             </div>
@@ -105,7 +105,7 @@ function PickSlotsStep({ nextStep, previousStep, drawerData }) {
           </Chip>
           {minutesLeft !== null && (
             <Chip tone={expired || minutesLeft <= 5 ? "warn" : "muted"}>
-              {expired ? "Expired" : `Expires in ${minutesLeft} min`}
+              {expired ? tr("Expired") : tr("Expires in {{minutesLeft}} min", { minutesLeft })}
             </Chip>
           )}
         </div>

@@ -25,7 +25,7 @@ import {
 } from "../../utils/functions";
 import { RichTextEditor } from "../../components/FormComponents/RichTextEditor/RichTextEditor";
 import Button from "../../components/Buttons/Button";
-import T from "../../i18n/T";
+import T, { tr } from "../../i18n/T";
 import { translateServer } from "../../i18n/serverText";
 function UpdateSpecialty({ handleClose, drawerData }) {
   const { id: specialtyId } = drawerData;
@@ -55,7 +55,7 @@ function UpdateSpecialty({ handleClose, drawerData }) {
     setClientError,
     handleServerError,
     clearFormError,
-  } = useFormError("Failed To Update Specialty");
+  } = useFormError(tr("Failed To Update Specialty"));
   const [formData, setFormData] = useState({
     specialty_name: "",
     registration_fee: "",
@@ -92,15 +92,15 @@ function UpdateSpecialty({ handleClose, drawerData }) {
   const handleSpecialtyUpdate = async () => {
     if (optionalValidateObject(isFieldValid) == false) {
       setClientError(
-        "Invalid Fields",
-        "Please Ensure All Fields Are Valid Before Submitting",
+        tr("Invalid Fields"),
+        tr("Please Ensure All Fields Are Valid Before Submitting"),
       );
       return;
     }
     if (hasNonEmptyValue(formData) == false) {
       setClientError(
-        "Nothing To Update",
-        "Please Ensure Atleast One Field Is Updated Before Submitting",
+        tr("Nothing To Update"),
+        tr("Please Ensure Atleast One Field Is Updated Before Submitting"),
       );
       return;
     }
@@ -177,8 +177,8 @@ function UpdateSpecialty({ handleClose, drawerData }) {
                       max: 150,
                       required: false,
                       messages: {
-                        min: `Specialty Name Must Be Atleast 3 Characters`,
-                        max: `Specialty Name Must Not Exceed 150 Characters`,
+                        min: tr("Specialty Name Must Be Atleast 3 Characters"),
+                        max: tr("Specialty Name Must Not Exceed 150 Characters"),
                       },
                     })}
                   />
@@ -210,8 +210,8 @@ function UpdateSpecialty({ handleClose, drawerData }) {
                         required: false,
                         integerOnly: false,
                         messages: {
-                          min: `Registration Fee Must Be Atleast 1 ${currency}`,
-                          max: `Registration Fee Must Not Exceed 500000 ${currency}`,
+                          min: tr("Registration Fee Must Be Atleast 1 {{currency}}", { currency }),
+                          max: tr("Registration Fee Must Not Exceed 500000 {{currency}}", { currency }),
                         },
                       })}
                       type="number"
@@ -237,8 +237,8 @@ function UpdateSpecialty({ handleClose, drawerData }) {
                         required: false,
                         integerOnly: false,
                         messages: {
-                          min: `Registration Fee Must Be Atleast 1 ${currency}`,
-                          max: `Registration Fee Must Not Exceed  10000000 ${currency}`,
+                          min: tr("Registration Fee Must Be Atleast 1 {{currency}}", { currency }),
+                          max: tr("Registration Fee Must Not Exceed  10000000 {{currency}}", { currency }),
                         },
                       })}
                       type="number"
@@ -260,7 +260,7 @@ function UpdateSpecialty({ handleClose, drawerData }) {
                     onSelect={(value) =>
                       handleStateChange("department_id", value.id, setFormData)
                     }
-                    placeholder={"Select Department"}
+                    placeholder={tr("Select Department")}
                     optional={true}
                     value={formData.department_id}
                   />
@@ -278,7 +278,7 @@ function UpdateSpecialty({ handleClose, drawerData }) {
                     onSelect={(value) =>
                       handleStateChange("level_id", value.id, setFormData)
                     }
-                    placeholder={"Select Level"}
+                    placeholder={tr("Select Level")}
                     optional={true}
                     value={formData.level_id}
                   />
@@ -302,9 +302,9 @@ function UpdateSpecialty({ handleClose, drawerData }) {
                       max: 1000,
                       required: false,
                       messages: {
-                        min: "Description Must Be Atleast 10 Characters",
-                        max: "Description Must Not Exceed 1000 Characters",
-                        required: "Description Is Required",
+                        min: tr("Description Must Be Atleast 10 Characters"),
+                        max: tr("Description Must Not Exceed 1000 Characters"),
+                        required: tr("Description Is Required"),
                       },
                     })}
                     value={formData.description}

@@ -170,7 +170,7 @@ function TermDropdown({ value, onChange, termsQuery, text = SEMESTER_TEXT, meta 
                 ) : error ? (
                   <span className="font-size-sm text-danger"><T>Error loading academic years</T></span>
                 ) : filtered.length === 0 ? (
-                  <span className="font-size-sm">{query ? `Nothing matches "${query}"` : text.empty ?? SEMESTER_TEXT.empty}</span>
+                  <span className="font-size-sm">{query ? tr("Nothing matches \"{{query}}\"", { query }) : text.empty ?? SEMESTER_TEXT.empty}</span>
                 ) : (
                   filtered.map((term, index) => {
                     const isSelected = value?.id === term.id;

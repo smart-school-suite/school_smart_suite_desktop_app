@@ -2,13 +2,13 @@ import { useApprovePromotion } from "../../hooks/promotionRecord/useApprovePromo
 import FormErrorBanner from "../../components/errors/FormErrorBanner";
 import { useFormError } from "../../hooks/form/useFormError";
 import Button, { CloseButton } from "../../components/Buttons/Button";
-import T from "../../i18n/T";
+import T, { tr } from "../../i18n/T";
 function ApprovePromotion({ handleClose, rowData }) {
   const { id: promotionId } = rowData;
   const { mutate: approvePromotion, isPending } =
     useApprovePromotion(handleClose);
   const { formError, errorBannerRef, handleServerError, clearFormError } =
-    useFormError("Failed To Approve Promotion");
+    useFormError(tr("Failed To Approve Promotion"));
   const handleApprovePromotion = () => {
     clearFormError();
     approvePromotion(promotionId, { onError: handleServerError });

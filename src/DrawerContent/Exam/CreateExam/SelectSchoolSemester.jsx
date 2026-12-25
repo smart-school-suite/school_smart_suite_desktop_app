@@ -22,16 +22,16 @@ import { formatScheduleDate } from "../../../utils/feeSchedule/scheduleRules";
 import Button, { CloseButton } from "../../../components/Buttons/Button";
 import T, { tr } from "../../../i18n/T";
 const GROUPS = [
-  { key: "recommended", title: "Recommended", hint: "The next semester of each academic year that still needs exams." },
-  { key: "available", title: "Other semesters", hint: "You can create exams here too." },
-  { key: "unavailable", title: "Not available", hint: "These can't take a new exam; each says why." },
+  { key: "recommended", get title() { return tr("Recommended"); }, get hint() { return tr("The next semester of each academic year that still needs exams."); } },
+  { key: "available", get title() { return tr("Other semesters"); }, get hint() { return tr("You can create exams here too."); } },
+  { key: "unavailable", get title() { return tr("Not available"); }, get hint() { return tr("These can't take a new exam; each says why."); } },
 ];
 
 const groupOf = (semester) => (semester.recommended ? "recommended" : semester.available ? "available" : "unavailable");
 
 // Short names for the two exam components; any other type keeps its own name.
-const COMPONENT_LABEL = { ca: "CA", exam: "Exam" };
-const PERIOD_LABEL = { upcoming: "Upcoming", ongoing: "Ongoing", ended: "Ended" };
+const COMPONENT_LABEL = { ca: "CA", get exam() { return tr("Exam"); } };
+const PERIOD_LABEL = { get upcoming() { return tr("Upcoming"); }, get ongoing() { return tr("Ongoing"); }, get ended() { return tr("Ended"); } };
 
 /** One exam component as an icon and a few words: "CA created", "Exam not created". */
 function ExamStatus({ type }) {
@@ -40,7 +40,7 @@ function ExamStatus({ type }) {
   return (
     <span
       className="d-inline-flex align-items-center gap-1 text-nowrap"
-      title={type.created ? `${type.name} already exists` : type.reasons?.[0] ?? `${type.name} can be created`}
+      title={type.created ? tr("{{name}} already exists", { name: type.name }) : type.reasons?.[0] ?? tr("{{name}} can be created", { name: type.name })}
     >
       <Icon size={13} className={type.created ? "text-fern-600" : "text-iron-400"} aria-hidden="true" />
       <span className={type.created ? "text-iron-700" : "text-iron-500"}>
@@ -279,8 +279,8 @@ function SelectSchoolSemester({ handleClose, nextStep, stepBar }) {
     const current = semesters.find((semester) => semester.id === selectedId);
     if (!current?.available) {
       setStepError({
-        title: "No semester selected.",
-        messages: ["Pick the semester the exam is for to continue."],
+        title: tr("No semester selected."),
+        messages: [tr("Pick the semester the exam is for to continue.")],
       });
       return;
     }
@@ -298,7 +298,7 @@ function SelectSchoolSemester({ handleClose, nextStep, stepBar }) {
       return (
         <QueryErrorState
           error={error}
-          fallbackTitle="Couldn't load the semesters"
+          fallbackTitle={tr("Couldn't load the semesters")}
           title={known?.title}
           description={known?.description}
           onRetry={refetch}
@@ -315,7 +315,7 @@ function SelectSchoolSemester({ handleClose, nextStep, stepBar }) {
           description={
             summary?.findings?.[0]
               ? `${summary.findings[0].text} ${summary.findings[0].next_step}`
-              : "Exams are created for a school semester, which also sets the academic year. Create the semesters of your academic years first."
+              : tr("Exams are created for a school semester, which also sets the academic year. Create the semesters of your academic years first.")
           }
           height="60dvh"
           mascotHeight="7rem"
@@ -334,7 +334,7 @@ function SelectSchoolSemester({ handleClose, nextStep, stepBar }) {
         <EmptyState
           mascot="notFound"
           title={tr("No matching semesters")}
-          description={`Nothing matches "${debouncedQuery}".`}
+          description={tr("Nothing matches \"{{debouncedQuery}}\".", { debouncedQuery })}
           height="40dvh"
           mascotHeight="6rem"
           actions={<Button variant="secondary" icon={SearchX} onClick={() => setQuery("")}><T>Clear search</T></Button>}

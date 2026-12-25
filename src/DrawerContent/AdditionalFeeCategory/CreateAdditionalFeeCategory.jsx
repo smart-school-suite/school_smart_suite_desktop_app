@@ -8,7 +8,7 @@ import {
 import { RichTextEditor } from "../../components/FormComponents/RichTextEditor/RichTextEditor";
 import { useCreateAdditionalFeeCategory } from "../../hooks/additionalFee/useCreateAdditionalFeeCategory";
 import { useFormError } from "../../hooks/form/useFormError";
-import T from "../../i18n/T";
+import T, { tr } from "../../i18n/T";
 import { allFieldsValid } from "../../utils/functions";
 function CreateAdditionalFeeCategory({ handleClose }) {
   const titleRef = useRef();
@@ -36,15 +36,15 @@ function CreateAdditionalFeeCategory({ handleClose }) {
   const { mutate: createCategory, isPending } =
     useCreateAdditionalFeeCategory(handleClose);
   const { formError, errorBannerRef, setClientError, handleServerError, clearFormError } =
-    useFormError("Failed To Create Additional Fee Category");
+    useFormError(tr("Failed To Create Additional Fee Category"));
   const handleCreateCategory = () => {
     const prevalidation = handlePrevalidation();
     if (!allFieldsValid(prevalidation)) {
-      setClientError("Invalid Fields", "Please Ensure All Fields Are Valid Before Submitting");
+      setClientError(tr("Invalid Fields"), tr("Please Ensure All Fields Are Valid Before Submitting"));
       return;
     }
     if (!allFieldsValid(isValid)) {
-      setClientError("Invalid Fields", "Please Ensure All Fields Are Valid Before Submitting");
+      setClientError(tr("Invalid Fields"), tr("Please Ensure All Fields Are Valid Before Submitting"));
       return;
     }
     clearFormError();
@@ -76,9 +76,9 @@ function CreateAdditionalFeeCategory({ handleClose }) {
                 max: 100,
                 required: true,
                 messages: {
-                  min: "Category Name Must Be Atleast 3 Characters Long",
-                  max: "Category Name Must Not Exceed 100 Characters",
-                  required: "Category Name Required",
+                  min: tr("Category Name Must Be Atleast 3 Characters Long"),
+                  max: tr("Category Name Must Not Exceed 100 Characters"),
+                  required: tr("Category Name Required"),
                 },
               })}
               placeholder={"e.g Student Id Card"}
@@ -99,15 +99,15 @@ function CreateAdditionalFeeCategory({ handleClose }) {
                 max: 500,
                 required: true,
                 messages: {
-                  min: "Description Must Be Atleast 10 Characters Long",
-                  max: "Description Must Not Exceed 500 Characters",
-                  required: "Description Required",
+                  min: tr("Description Must Be Atleast 10 Characters Long"),
+                  max: tr("Description Must Not Exceed 500 Characters"),
+                  required: tr("Description Required"),
                 },
               })}
               onValidationChange={(value) =>
                 handleInputChange("description", value, setIsValid)
               }
-              placeholder={"Enter Category Description"}
+              placeholder={tr("Enter Category Description")}
               value={formData.description}
               ref={descriptionRef}
             />

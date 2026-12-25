@@ -51,7 +51,7 @@ function CreateTeacher({ handleClose }) {
   const { mutate: createTeacherMutation, isPending } =
     useCreateTeacher(handleClose);
   const { formError, errorBannerRef, setClientError, handleServerError, clearFormError } =
-    useFormError("Failed To Create Teacher");
+    useFormError(tr("Failed To Create Teacher"));
   const handleStateChange = (field, value, stateFn) => {
     if (stateFn === setFormData) clearFormError();
     stateFn((prev) => ({ ...prev, [field]: value }));
@@ -75,11 +75,11 @@ function CreateTeacher({ handleClose }) {
   const handleCreateTeacher = async () => {
     const prevalidation = await handlePrevalidation();
     if (!allFieldsValid(prevalidation)) {
-      setClientError("Invalid Fields", "Please ensure all fields are valid before creating a teacher.");
+      setClientError(tr("Invalid Fields"), tr("Please ensure all fields are valid before creating a teacher."));
       return;
     }
     if (!allFieldsValid(isFieldValid)) {
-      setClientError("Invalid Fields", "Please ensure all fields are valid before creating a teacher.");
+      setClientError(tr("Invalid Fields"), tr("Please ensure all fields are valid before creating a teacher."));
       return;
     }
     clearFormError();
@@ -105,7 +105,7 @@ function CreateTeacher({ handleClose }) {
               <T>First Name</T>
             </label>
             <TextInput
-              placeholder={"Enter Teacher First Name"}
+              placeholder={tr("Enter Teacher First Name")}
               onChange={(value) =>
                 handleStateChange("first_name", value, setFormData)
               }
@@ -117,9 +117,9 @@ function CreateTeacher({ handleClose }) {
                 max: 50,
                 required: true,
                 message: {
-                  min: "First Name Must Be Atleast 3 Characters Long",
-                  max: "First Name Must Not Exceed 50 Characters",
-                  required: "First Name Required",
+                  min: tr("First Name Must Be Atleast 3 Characters Long"),
+                  max: tr("First Name Must Not Exceed 50 Characters"),
+                  required: tr("First Name Required"),
                 },
               })}
               value={formData.first_name}
@@ -131,7 +131,7 @@ function CreateTeacher({ handleClose }) {
               <T>Last Name</T>
             </label>
             <TextInput
-              placeholder={"Enter Teacher Last Name"}
+              placeholder={tr("Enter Teacher Last Name")}
               onChange={(value) =>
                 handleStateChange("last_name", value, setFormData)
               }
@@ -143,9 +143,9 @@ function CreateTeacher({ handleClose }) {
                 max: 50,
                 required: true,
                 message: {
-                  min: "Last Name Must Be Atleast 3 Characters Long",
-                  max: "Last Name Must Not Exceed 3 Characters",
-                  required: "Last Name Required",
+                  min: tr("Last Name Must Be Atleast 3 Characters Long"),
+                  max: tr("Last Name Must Not Exceed 3 Characters"),
+                  required: tr("Last Name Required"),
                 },
               })}
               value={formData.last_name}
@@ -168,12 +168,12 @@ function CreateTeacher({ handleClose }) {
               max: 150,
               required: true,
               message: {
-                min: "Name Must Be Atleast 3 Characters Long",
-                max: "Name Must Not Exceed 150 Characters",
-                required: "Full Name Required",
+                min: tr("Name Must Be Atleast 3 Characters Long"),
+                max: tr("Name Must Not Exceed 150 Characters"),
+                required: tr("Full Name Required"),
               },
             })}
-            placeholder={"Enter Teacher Full Names"}
+            placeholder={tr("Enter Teacher Full Names")}
             ref={fullNameRef}
           />
         </div>
@@ -209,7 +209,7 @@ function CreateTeacher({ handleClose }) {
             onError={(value) =>
               handleStateChange("gender_id", value, setErrors)
             }
-            errorMessage="Gender Required"
+            errorMessage={tr("Gender Required")}
             error={errors.gender}
             placeholder={tr("Select Gender")}
             ref={genderRef}
@@ -230,7 +230,7 @@ function CreateTeacher({ handleClose }) {
               optional: false,
               prefixes: ["6", "2"],
               messages: {
-                required: "Phone Number Required",
+                required: tr("Phone Number Required"),
               },
             })}
             ref={phoneNumberRef}

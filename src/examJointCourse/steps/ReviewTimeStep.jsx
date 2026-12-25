@@ -26,7 +26,7 @@ function ReviewTimeStep({ previousStep, handleNavigate, handleClose, drawerData 
   if (!pick) {
     return (
       <WizardStep footer={<WizardFooter onBack={previousStep} />}>
-        <EmptyState title="Nothing to save" text="Go back and pick the time of the joint exam." />
+        <EmptyState title={tr("Nothing to save")} text={tr("Go back and pick the time of the joint exam.")} />
       </WizardStep>
     );
   }
@@ -41,7 +41,7 @@ function ReviewTimeStep({ previousStep, handleNavigate, handleClose, drawerData 
           setSaveError({
             expired: error?.response?.status === 404,
             title: translateServer(error?.response?.data?.errors?.title) ?? tr("Couldn't save the time"),
-            description: describeError(error, "Something went wrong. Try again."),
+            description: describeError(error, tr("Something went wrong. Try again.")),
             conflicts: error?.response?.data?.errors?.conflicts ?? [],
           }),
       },
@@ -52,13 +52,13 @@ function ReviewTimeStep({ previousStep, handleNavigate, handleClose, drawerData 
 
   return (
     <WizardStep
-      title="Review and save"
-      description={`When you save, the time is checked again against the students' other exams, hall bookings and invigilators. Every linked ${copy.timetables.replace(/s$/, "")} then places this course at this time.`}
+      title={tr("Review and save")}
+      description={tr("When you save, the time is checked again against the students' other exams, hall bookings and invigilators. Every linked {{value}} then places this course at this time.", { value: copy.timetables.replace(/s$/, "") })}
       footer={
         <WizardFooter
           onBack={previousStep}
           onNext={save}
-          nextLabel={confirm.isPending ? "Saving…" : course.slot ? "Replace the time" : "Save the time"}
+          nextLabel={confirm.isPending ? tr("Saving…") : course.slot ? tr("Replace the time") : tr("Save the time")}
           nextIcon={confirm.isPending ? null : "lucide:check"}
           nextDisabled={confirm.isPending}
         />
@@ -67,9 +67,9 @@ function ReviewTimeStep({ previousStep, handleNavigate, handleClose, drawerData 
       <div className="mb-4">
         <Stats
           items={[
-            { label: "Date", value: formatExamDate(pick.date, "EEE d MMM") },
-            { label: "Length", value: formatDuration(proposal.duration_minutes) },
-            { label: "Candidates", value: pick.seats_needed },
+            { label: tr("Date"), value: formatExamDate(pick.date, "EEE d MMM") },
+            { label: tr("Length"), value: formatDuration(proposal.duration_minutes) },
+            { label: tr("Candidates"), value: pick.seats_needed },
           ]}
         />
       </div>
@@ -91,7 +91,7 @@ function ReviewTimeStep({ previousStep, handleNavigate, handleClose, drawerData 
             <span className="fw-semibold">{saveError.title}</span>
             <span>
               {saveError.conflicts.length
-                ? "Nothing was saved. This time was taken after it was found; see why below, then go back and pick another."
+                ? tr("Nothing was saved. This time was taken after it was found; see why below, then go back and pick another.")
                 : saveError.description}
             </span>
             {saveError.expired && (
@@ -100,14 +100,14 @@ function ReviewTimeStep({ previousStep, handleNavigate, handleClose, drawerData 
                 onClick={() => runGenerate(() => handleNavigate(PICK_STEP_INDEX))}
               >
                 <Icon icon="lucide:refresh-cw" width={14} height={14} />
-                <span>{generate.isPending ? "Finding free times…" : "Find free times again"}</span>
+                <span>{generate.isPending ? tr("Finding free times…") : tr("Find free times again")}</span>
               </Button>
             )}
           </div>
         </div>
       )}
 
-      <Section label={formatExamDate(pick.date, "EEEE d MMMM yyyy")} hint="The joint exam">
+      <Section label={formatExamDate(pick.date, "EEEE d MMMM yyyy")} hint={tr("The joint exam")}>
         <ul className="jcs-summaries">
           <li className="jcs-summary">
             <div className="d-flex flex-row align-items-center gap-3">
@@ -130,7 +130,7 @@ function ReviewTimeStep({ previousStep, handleNavigate, handleClose, drawerData 
         </ul>
       </Section>
 
-      <Section label="Sat together by" hint={`${byExam.length} specialt${byExam.length === 1 ? "y" : "ies"}`}>
+      <Section label={tr("Sat together by")} hint={`${byExam.length} specialt${byExam.length === 1 ? "y" : "ies"}`}>
         <ul className="jcs-summaries">
           {byExam.map((item, index) => (
             <li key={item.exam_id} className="jcs-summary">

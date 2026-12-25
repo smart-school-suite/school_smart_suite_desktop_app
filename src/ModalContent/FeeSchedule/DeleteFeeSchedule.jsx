@@ -16,7 +16,7 @@ function DeleteFeeScheduleSlot({ handleClose, rowData }) {
       nouns={tr("fee schedules")}
       items={rowData ? [{ id: rowData.id, label: labelOf(rowData, "specialty_name", "title") }] : []}
       outcomes={OUTCOMES}
-      errorTitle="Failed To Delete Fee Schedule Slot"
+      errorTitle={tr("Failed To Delete Fee Schedule Slot")}
       onDelete={(options) => mutate(rowData?.id, options)}
       isPending={isPending}
       handleClose={handleClose}

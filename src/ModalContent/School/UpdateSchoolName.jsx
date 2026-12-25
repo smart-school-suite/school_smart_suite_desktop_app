@@ -27,14 +27,14 @@ function UpdateSchoolName({ handleClose }) {
     "school name"
   );
   const { formError, errorBannerRef, setClientError, handleServerError, clearFormError } =
-    useFormError("Failed To Update School Name");
+    useFormError(tr("Failed To Update School Name"));
   const handleUpdateSchool = () => {
     if (optionalValidateObject(isValid) == false) {
-      setClientError("Invalid Fields", "Please Ensure All Fields Are Valid Before Submitting");
+      setClientError(tr("Invalid Fields"), tr("Please Ensure All Fields Are Valid Before Submitting"));
       return;
     }
     if (hasNonEmptyValue(formData) == false) {
-      setClientError("Nothing To Update", "Please Ensure Atleast One Field Is Updated Before Submitting");
+      setClientError(tr("Nothing To Update"), tr("Please Ensure Atleast One Field Is Updated Before Submitting"));
       return;
     }
     clearFormError();
@@ -68,8 +68,8 @@ function UpdateSchoolName({ handleClose }) {
               max: 150,
               required: false,
               message: {
-                min: "School Name Must Be Atleast 3 Characters Long",
-                max: "School Name Must Not Exceed 150 Characters",
+                min: tr("School Name Must Be Atleast 3 Characters Long"),
+                max: tr("School Name Must Not Exceed 150 Characters"),
               },
             })}
             value={formData.name}

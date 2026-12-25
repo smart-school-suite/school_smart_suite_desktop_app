@@ -15,11 +15,11 @@ import { useCreateHall } from "../../hooks/hall/useCreateHall";
 import { useGetHallTypes } from "../../hooks/hall/useGetHallTypes";
 import { allFieldsValid } from "../../utils/functions";
 import Button from "../../components/Buttons/Button";
-import T from "../../i18n/T";
+import T, { tr } from "../../i18n/T";
 function CreateHall({ handleClose }) {
   const { mutate: createHall, isPending } = useCreateHall(handleClose);
   const { formError, errorBannerRef, setClientError, handleServerError, clearFormError } =
-    useFormError("Failed To Create Hall");
+    useFormError(tr("Failed To Create Hall"));
   const { data: hallTypes, isLoading: isHallTypeLoading } = useGetHallTypes();
   const nameRef = useRef();
   const locationRef = useRef();
@@ -61,11 +61,11 @@ function CreateHall({ handleClose }) {
   const handleSubmit = async () => {
     const prevalidation = await handlePrevalidation();
     if (!allFieldsValid(prevalidation)) {
-      setClientError("Invalid Fields", "Some Fields Seem To Be Invalid Please Go Through the form and try again");
+      setClientError(tr("Invalid Fields"), tr("Some Fields Seem To Be Invalid Please Go Through the form and try again"));
       return;
     }
     if (!allFieldsValid(isFieldValid)) {
-      setClientError("Invalid Fields", "Some Fields Seem To Be Invalid Please Go Through the form and try again");
+      setClientError(tr("Invalid Fields"), tr("Some Fields Seem To Be Invalid Please Go Through the form and try again"));
       return;
     }
 
@@ -108,9 +108,9 @@ function CreateHall({ handleClose }) {
                 max: 150,
                 required: true,
                 messages: {
-                  required: "Hall Name Required",
-                  min: "Hall Name Must Be Atleast 3 Characters Long",
-                  max: "Hall Name Must Not Exceed 150 Characters",
+                  required: tr("Hall Name Required"),
+                  min: tr("Hall Name Must Be Atleast 3 Characters Long"),
+                  max: tr("Hall Name Must Not Exceed 150 Characters"),
                 },
               })}
               ref={nameRef}
@@ -134,9 +134,9 @@ function CreateHall({ handleClose }) {
                 max: 150,
                 required: true,
                 messages: {
-                  required: "Hall Location Required",
-                  min: "Hall Location Name Must Be Atleast 3 Characters Long",
-                  max: "Hall Location Name Must Not Exceed 150 Characters",
+                  required: tr("Hall Location Required"),
+                  min: tr("Hall Location Name Must Be Atleast 3 Characters Long"),
+                  max: tr("Hall Location Name Must Not Exceed 150 Characters"),
                 },
               })}
               ref={locationRef}
@@ -160,9 +160,9 @@ function CreateHall({ handleClose }) {
                 max: 5000,
                 required: true,
                 messages: {
-                  required: "Hall Capacity Required",
-                  min: "Hall Capacity Must Be Atleast 1",
-                  max: "Hall Capacity Must Not Exceed 5000",
+                  required: tr("Hall Capacity Required"),
+                  min: tr("Hall Capacity Must Be Atleast 1"),
+                  max: tr("Hall Capacity Must Not Exceed 5000"),
                 },
               })}
               ref={capacityRef}
@@ -180,8 +180,8 @@ function CreateHall({ handleClose }) {
               valueKey={["id"]}
               direction="up"
               isLoading={isHallTypeLoading}
-              placeholder={"Select Hall Type"}
-              errorMessage={"Hall Type Required"}
+              placeholder={tr("Select Hall Type")}
+              errorMessage={tr("Hall Type Required")}
               onSelect={(value) =>
                 handleStateChange("type", value, setFormData)
               }

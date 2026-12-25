@@ -2,12 +2,12 @@ import { useDeactivateTeacher } from "../../hooks/teacher/useDeactivateTeacher";
 import FormErrorBanner from "../../components/errors/FormErrorBanner";
 import { useFormError } from "../../hooks/form/useFormError";
 import Button, { CloseButton } from "../../components/Buttons/Button";
-import T from "../../i18n/T";
+import T, { tr } from "../../i18n/T";
 function DeactivateTeacher({ rowData, handleClose }) {
   const teacherId = rowData.id;
   const { mutate: deactivateTeacher, isPending } = useDeactivateTeacher();
   const { formError, errorBannerRef, handleServerError, clearFormError } =
-    useFormError("Failed To Deactivate Teacher");
+    useFormError(tr("Failed To Deactivate Teacher"));
   const handleDeactivateTeacher = () => {
     clearFormError();
     deactivateTeacher(teacherId, { onError: handleServerError });

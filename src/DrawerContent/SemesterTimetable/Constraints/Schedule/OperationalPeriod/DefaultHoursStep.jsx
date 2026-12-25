@@ -39,7 +39,7 @@ function DefaultHoursStep({ nextStep, previousStep }) {
           onBack={previousStep}
           onNext={nextStep}
           nextDisabled={!canContinue}
-          hint="Enter an opening and closing time"
+          hint={tr("Enter an opening and closing time")}
         />
       }
     >
@@ -72,10 +72,10 @@ function DefaultHoursStep({ nextStep, previousStep }) {
       <Section label={tr("Daily window")}>
         <Stats
           items={[
-            { label: "Opens", value: formatTime(start) },
-            { label: "Closes", value: formatTime(end) },
+            { label: tr("Opens"), value: formatTime(start) },
+            { label: tr("Closes"), value: formatTime(end) },
             {
-              label: "Teaching window",
+              label: tr("Teaching window"),
               value: formatDuration(minutesBetween(start, end)),
             },
           ]}

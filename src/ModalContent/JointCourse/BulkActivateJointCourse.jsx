@@ -14,9 +14,9 @@ function BulkActivateJointCourse({ handleClose, rowData, bulkData, resetAll }) {
       title={tr("Activate Joint Courses")}
       icon={CircleCheck}
       description={tr("Active joint courses can be scheduled on timetables and used in exams for every specialty that shares them.")}
-      note={alreadyActive > 0 ? `${alreadyActive} of these ${alreadyActive === 1 ? "is" : "are"} already active and will stay active.` : null}
+      note={alreadyActive > 0 ? tr("{{alreadyActive}} of these {{value}} already active and will stay active.", { alreadyActive, value: alreadyActive === 1 ? tr("is") : tr("are") }) : null}
       confirmLabel={courses.length === 1 ? tr("Yes, Activate") : tr("Yes, Activate All")}
-      errorTitle="Failed To Activate Joint Courses"
+      errorTitle={tr("Failed To Activate Joint Courses")}
       mutate={mutate}
       isPending={isPending}
       handleClose={handleClose}

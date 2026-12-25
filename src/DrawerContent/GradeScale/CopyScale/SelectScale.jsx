@@ -23,7 +23,7 @@ export const copyTargets = (drawerData) => {
 
 export function CopyTargetSummary({ drawerData }) {
   const { isBulk, targets } = copyTargets(drawerData);
-  if (!isBulk) return <CategorySummary category={targets[0]} label="Copy to" />;
+  if (!isBulk) return <CategorySummary category={targets[0]} label={tr("Copy to")} />;
   const visible = targets.slice(0, 2);
   const more = targets.length - visible.length;
   return (

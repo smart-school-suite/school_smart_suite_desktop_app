@@ -23,7 +23,7 @@ export const PROFILE_FIELDS = ["name", "first_name", "last_name", "username", "e
 const valueOf = (admin, field) => admin?.[field] ?? "";
 
 const SCHEMAS = {
-  name: nameSchema({ min: 3, max: 100, required: false, messages: { min: "Full name must be at least 3 characters." } }),
+  name: nameSchema({ min: 3, max: 100, required: false, messages: { get min() { return tr("Full name must be at least 3 characters."); } } }),
   first_name: nameSchema({ min: 2, max: 50, required: false }),
   last_name: nameSchema({ min: 2, max: 50, required: false }),
   email: emailValidationSchema({ required: false }),
@@ -61,7 +61,7 @@ export default function EditProfile({ handleClose, drawerData }) {
   const [validity, setValidity] = useState({});
   const [usernamePending, setUsernamePending] = useState(false);
   const { formError, errorBannerRef, setClientError, handleServerError, clearFormError } =
-    useFormError("Couldn't update your profile");
+    useFormError(tr("Couldn't update your profile"));
   const { mutate: update, isPending } = useUpdateSchoolAdminProfile(handleClose);
   const photoSources = getAvatarSources(schoolAdmin);
   const photo = useProfilePhoto({ photoSources, name: schoolAdmin?.name, inline: true });
@@ -102,7 +102,7 @@ export default function EditProfile({ handleClose, drawerData }) {
 
   const save = () => {
     if (invalidField) {
-      setClientError("Check your details", "Fix the highlighted fields before saving.");
+      setClientError(tr("Check your details"), tr("Fix the highlighted fields before saving."));
       return;
     }
     clearFormError();
@@ -164,7 +164,7 @@ export default function EditProfile({ handleClose, drawerData }) {
               </Field>
             </div>
           </div>
-          <Field field="username" label={tr("Username")} hint="People in your school can find you by this name.">
+          <Field field="username" label={tr("Username")} hint={tr("People in your school can find you by this name.")}>
             <UsernameInput
               value={formData.username}
               currentUsername={initial.username}
@@ -213,8 +213,8 @@ export default function EditProfile({ handleClose, drawerData }) {
       <div className="drawer-footer border-top px-3 py-2">
         <span className="text-iron-500 font-size-xs me-auto">
           {changedFields.length === 0
-            ? "No changes yet"
-            : `${changedFields.length} ${changedFields.length === 1 ? "change" : "changes"} to save`}
+            ? tr("No changes yet")
+            : tr("{{changedFieldsCount}} {{value}} to save", { changedFieldsCount: changedFields.length, value: changedFields.length === 1 ? tr("change") : tr("changes") })}
         </span>
         <Button variant="secondary" onClick={handleClose} disabled={isPending}>
           <T>Cancel</T>

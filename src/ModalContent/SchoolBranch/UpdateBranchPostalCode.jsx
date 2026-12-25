@@ -24,17 +24,17 @@ function UpdateBranchPostalCode({ handleClose }){
   };
   const { mutate: update, isPending } = useUpdateSchoolBranch(
     handleClose,
-    "Postal Code"
+    tr("Postal Code")
   );
   const { formError, errorBannerRef, setClientError, handleServerError, clearFormError } =
-    useFormError("Failed To Update Branch Postal Code");
+    useFormError(tr("Failed To Update Branch Postal Code"));
   const handleUpdate = () => {
     if (optionalValidateObject(isValid) == false) {
-      setClientError("Invalid Fields", "Please Ensure All Fields Are Valid Before Submitting");
+      setClientError(tr("Invalid Fields"), tr("Please Ensure All Fields Are Valid Before Submitting"));
       return;
     }
     if (hasNonEmptyValue(formData) == false) {
-      setClientError("Nothing To Update", "Please Ensure Atleast One Field Is Updated Before Submitting");
+      setClientError(tr("Nothing To Update"), tr("Please Ensure Atleast One Field Is Updated Before Submitting"));
       return;
     }
     clearFormError();
@@ -66,8 +66,8 @@ function UpdateBranchPostalCode({ handleClose }){
                 max:15,
                 required:false,
                 message:{
-                    min:"Postal Code Must Be Atleast 3 Characters Long",
-                    max:"Postal Code Must Not Exceed 15 Characters"
+                    min:tr("Postal Code Must Be Atleast 3 Characters Long"),
+                    max:tr("Postal Code Must Not Exceed 15 Characters")
                 }
             })}
             value={formData.postal_code}

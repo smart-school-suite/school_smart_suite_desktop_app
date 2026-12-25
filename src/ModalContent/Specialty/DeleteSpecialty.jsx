@@ -16,7 +16,7 @@ function DeleteSpecialty({ handleClose, rowData }) {
       nouns={tr("specialties")}
       items={rowData ? [{ id: rowData.id, label: labelOf(rowData, "specialty_name") }] : []}
       outcomes={OUTCOMES}
-      errorTitle="Failed To Delete Specialty"
+      errorTitle={tr("Failed To Delete Specialty")}
       onDelete={(options) => mutate(rowData?.id, options)}
       isPending={isPending}
       handleClose={handleClose}

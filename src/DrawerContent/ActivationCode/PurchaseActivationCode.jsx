@@ -126,7 +126,7 @@ function PurchaseActivationCode({
               title={translateServer(error?.response?.data?.errors?.title) || tr("Error Loading Data")}
               description={
                 translateServer(error?.response?.data?.errors?.description) ||
-                "Failed to fetch activation code types."
+                tr("Failed to fetch activation code types.")
               }
             />
           ) : (
@@ -155,7 +155,7 @@ function PurchaseActivationCode({
                           <KeyRound size={16} />
                         </div>
                         <div className="d-flex flex-column">
-                          <span className="fw-light">{c?.name || "Code Type"}</span>
+                          <span className="fw-light">{c?.name || tr("Code Type")}</span>
                           <span className="fw-light text-iron-400 text-capitalize">
                             Activation codes for {c?.type || "user"} accounts
                           </span>

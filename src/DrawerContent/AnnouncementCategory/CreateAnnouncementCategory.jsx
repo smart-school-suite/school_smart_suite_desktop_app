@@ -13,7 +13,7 @@ import FormErrorBanner from "../../components/errors/FormErrorBanner";
 import { useFormError } from "../../hooks/form/useFormError";
 import { RichTextEditor } from "../../components/FormComponents/RichTextEditor/RichTextEditor";
 import Button from "../../components/Buttons/Button";
-import T from "../../i18n/T";
+import T, { tr } from "../../i18n/T";
 function CreateAnnouncementCategory({ handleClose }) {
   const titleRef = useRef();
   const descriptionRef = useRef();
@@ -34,7 +34,7 @@ function CreateAnnouncementCategory({ handleClose }) {
   const { mutate: createCategory, isPending } =
     useCreateAnnouncementCategory(handleClose);
   const { formError, errorBannerRef, setClientError, handleServerError, clearFormError } =
-    useFormError("Failed To Create Announcement Category");
+    useFormError(tr("Failed To Create Announcement Category"));
 
   const handleInputChange = (field, value, stateFn) => {
     stateFn((prev) => ({ ...prev, [field]: value }));
@@ -43,11 +43,11 @@ function CreateAnnouncementCategory({ handleClose }) {
   const handleSubmit = async () => {
     const prevalidation = await handlePrevalidation();
     if (!allFieldsValid(prevalidation)) {
-      setClientError("Invalid Fields 1", "Some Fields Seem To Be Invalid Please Go Through the form and try again");
+      setClientError(tr("Invalid Fields 1"), tr("Some Fields Seem To Be Invalid Please Go Through the form and try again"));
       return;
     }
     if (!allFieldsValid(isValid)) {
-      setClientError("Invalid Fields 2", "Some Fields Seem To Be Invalid Please Go Through the form and try again");
+      setClientError(tr("Invalid Fields 2"), tr("Some Fields Seem To Be Invalid Please Go Through the form and try again"));
       return;
     }
     clearFormError();
@@ -76,9 +76,9 @@ function CreateAnnouncementCategory({ handleClose }) {
                 max: 150,
                 required: true,
                 messages: {
-                  min: "Category Title Must Be Atleast 3 Characters Long",
-                  max: "Category Title Must Not Exceed 150 Characters",
-                  required: "Category Title Required",
+                  min: tr("Category Title Must Be Atleast 3 Characters Long"),
+                  max: tr("Category Title Must Not Exceed 150 Characters"),
+                  required: tr("Category Title Required"),
                 },
               })}
               onValidationChange={(value) =>
@@ -102,15 +102,15 @@ function CreateAnnouncementCategory({ handleClose }) {
                 max: 500,
                 required: true,
                 messages: {
-                  min: "Description Must Be Atleast 10 Characters Long",
-                  max: "Description Must Not Exceed 500 Characters",
-                  required: "Description Required",
+                  min: tr("Description Must Be Atleast 10 Characters Long"),
+                  max: tr("Description Must Not Exceed 500 Characters"),
+                  required: tr("Description Required"),
                 },
               })}
               onValidationChange={(value) =>
                 handleInputChange("name", value, setIsValid)
               }
-              placeholder={"Enter Category Description"}
+              placeholder={tr("Enter Category Description")}
               value={formData.description}
               ref={descriptionRef}
             />

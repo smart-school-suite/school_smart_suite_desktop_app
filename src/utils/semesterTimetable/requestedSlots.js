@@ -1,4 +1,5 @@
 import { isCompleteTime, isValidRange } from "./timeUtils";
+import { tr } from "../../i18n/T";
 
 /**
  * Request-based soft constraints. Each one asks the generator to place a
@@ -19,15 +20,14 @@ export const REQUEST_CONSTRAINTS = {
     pickTeachers: true,
     suggest: "recommended",
     noun: { one: "time window", many: "time windows" },
-    title: "When should teachers teach?",
-    description:
-      "Ask the generator to schedule specific teachers inside time windows that suit them, such as mornings only or a fixed afternoon.",
+    get title() { return tr("When should teachers teach?"); },
+    get description() { return tr("Ask the generator to schedule specific teachers inside time windows that suit them, such as mornings only or a fixed afternoon."); },
     points: [
       "Each request names a teacher, a day and a time window.",
       "The generator prefers placing that teacher's lessons inside the window.",
       "This is a soft constraint: it is relaxed only when no valid timetable exists otherwise.",
     ],
-    configureHint: "Pick a teacher to see the times they are free.",
+    get configureHint() { return tr("Pick a teacher to see the times they are free."); },
   },
   hall_requested_time_windows: {
     key: "hall_requested_time_windows",
@@ -37,15 +37,14 @@ export const REQUEST_CONSTRAINTS = {
     pickHalls: true,
     suggest: "recommended",
     noun: { one: "time window", many: "time windows" },
-    title: "When should halls be used?",
-    description:
-      "Reserve halls for specific time windows, for example a laboratory that is only available in the afternoon.",
+    get title() { return tr("When should halls be used?"); },
+    get description() { return tr("Reserve halls for specific time windows, for example a laboratory that is only available in the afternoon."); },
     points: [
       "Each request names a hall, a day and a period.",
       "The lesson in that period is taught in the hall.",
       "Only periods where the hall and a teacher of the class are free are offered.",
     ],
-    configureHint: "Pick a period for each hall.",
+    get configureHint() { return tr("Pick a period for each hall."); },
   },
   course_requested_time_slots: {
     key: "course_requested_time_slots",
@@ -55,15 +54,14 @@ export const REQUEST_CONSTRAINTS = {
     pickCourses: true,
     suggest: "recommended",
     noun: { one: "time slot", many: "time slots" },
-    title: "When should courses run?",
-    description:
-      "Ask the generator to schedule specific courses at preferred times, such as practical courses in the morning.",
+    get title() { return tr("When should courses run?"); },
+    get description() { return tr("Ask the generator to schedule specific courses at preferred times, such as practical courses in the morning."); },
     points: [
       "Each request names a course, a day and a time slot.",
       "Suggestions only show times when at least one teacher of the course is free.",
       "This is a soft constraint: it is relaxed only when no valid timetable exists otherwise.",
     ],
-    configureHint: "Pick a course to see the times its teachers are free.",
+    get configureHint() { return tr("Pick a course to see the times its teachers are free."); },
   },
   requested_assignments: {
     key: "requested_assignments",
@@ -71,22 +69,21 @@ export const REQUEST_CONSTRAINTS = {
     fields: ["course_id", "teacher_id", "hall_id"],
     suggest: "recommended",
     noun: { one: "assignment", many: "assignments" },
-    title: "Place specific lessons yourself",
-    description:
-      "Request an exact lesson: a course, taught by a chosen teacher, in a chosen hall, at a chosen time.",
+    get title() { return tr("Place specific lessons yourself"); },
+    get description() { return tr("Request an exact lesson: a course, taught by a chosen teacher, in a chosen hall, at a chosen time."); },
     points: [
       "Each request fixes the course, teacher, hall, day and period together.",
       "Only lessons whose teacher and hall are both free, in a period the class has free, are offered.",
       "The class has one lesson per period, so picking a lesson closes the period's other lessons.",
     ],
-    configureHint: "Pick a lesson for any period you want to fix.",
+    get configureHint() { return tr("Pick a lesson for any period you want to fix."); },
   },
 };
 
 export const FIELD_LABELS = {
-  teacher_id: "Teacher",
-  hall_id: "Hall",
-  course_id: "Course",
+  get teacher_id() { return tr("Teacher"); },
+  get hall_id() { return tr("Hall"); },
+  get course_id() { return tr("Course"); },
 };
 
 /** Older persisted state stored times as { value, isValid }. */

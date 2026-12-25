@@ -24,7 +24,7 @@ import FormErrorBanner from "../../components/errors/FormErrorBanner";
 import { useFormError } from "../../hooks/form/useFormError";
 import { RichTextEditor } from "../../components/FormComponents/RichTextEditor/RichTextEditor";
 import Button from "../../components/Buttons/Button";
-import T from "../../i18n/T";
+import T, { tr } from "../../i18n/T";
 import { translateServer } from "../../i18n/serverText";
 function UpdateSchoolExpense({ handleClose, drawerData }) {
   const { id: expenseId } = drawerData;
@@ -38,7 +38,7 @@ function UpdateSchoolExpense({ handleClose, drawerData }) {
   } = useGetExpenseDetails(expenseId);
   const { mutate: updateExpense, isPending } = useUpdateExpense(handleClose);
   const { formError, errorBannerRef, setClientError, handleServerError, clearFormError } =
-    useFormError("Failed To Update School Expense");
+    useFormError(tr("Failed To Update School Expense"));
   const { data: expenseCategory, isFetching } = useGetExpensesCategories();
   const [formData, setFormData] = useState({
     date: "",
@@ -73,11 +73,11 @@ function UpdateSchoolExpense({ handleClose, drawerData }) {
   };
   const handleSubmit = () => {
     if (optionalValidateObject(isValid) == false) {
-      setClientError("Invalid Fields", "Please Ensure All Fields Are Valid Before Submitting");
+      setClientError(tr("Invalid Fields"), tr("Please Ensure All Fields Are Valid Before Submitting"));
       return;
     }
     if (hasNonEmptyValue(formData) == false) {
-      setClientError("Nothing To Update", "Please Ensure Atleast One Field Is Updated Before Submitting");
+      setClientError(tr("Nothing To Update"), tr("Please Ensure Atleast One Field Is Updated Before Submitting"));
       return;
     }
     clearFormError();
@@ -144,8 +144,8 @@ function UpdateSchoolExpense({ handleClose, drawerData }) {
                   max: 1000000,
                   required: false,
                   messages: {
-                    min: `Amount must be atleast 1 ${userCurrencySymbol}`,
-                    max: `Amount must not exceed 1000000 ${userCurrencySymbol}`,
+                    min: tr("Amount must be atleast 1 {{userCurrencySymbol}}", { userCurrencySymbol }),
+                    max: tr("Amount must not exceed 1000000 {{userCurrencySymbol}}", { userCurrencySymbol }),
                   },
                 })}
                 onValidationChange={(value) =>
@@ -179,7 +179,7 @@ function UpdateSchoolExpense({ handleClose, drawerData }) {
                   handleStateChange("expenses_category_id", value, setErrors)
                 }
                 error={errors.expenses_category_id}
-                errorMessage="Expenses Category Required"
+                errorMessage={tr("Expenses Category Required")}
                 optional={true}
                 value={formData.expenses_category_id}
               />
@@ -200,8 +200,8 @@ function UpdateSchoolExpense({ handleClose, drawerData }) {
                   max: 1000,
                   required: false,
                   messages: {
-                    max: "Reason Must Be Exceed 1000 Characters Long",
-                    min: "Reason Must Be Atleast 5 Characters Long",
+                    max: tr("Reason Must Be Exceed 1000 Characters Long"),
+                    min: tr("Reason Must Be Atleast 5 Characters Long"),
                   },
                 })}
                 value={formData.description}

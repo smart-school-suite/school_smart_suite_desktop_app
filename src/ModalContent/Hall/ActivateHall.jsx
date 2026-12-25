@@ -2,14 +2,14 @@ import { useActivateHall } from "../../hooks/hall/useActivateHall";
 import FormErrorBanner from "../../components/errors/FormErrorBanner";
 import { useFormError } from "../../hooks/form/useFormError";
 import Button, { CloseButton } from "../../components/Buttons/Button";
-import T from "../../i18n/T";
+import T, { tr } from "../../i18n/T";
 function ActivateHall({ handleClose, rowData }) {
   const { mutate: activateHall, isPending } = useActivateHall(
     handleClose,
     rowData.id
   );
   const { formError, errorBannerRef, handleServerError, clearFormError } =
-    useFormError("Failed To Activate Hall");
+    useFormError(tr("Failed To Activate Hall"));
   const handleActivateHall = () => {
     clearFormError();
     activateHall(rowData.id, { onError: handleServerError });

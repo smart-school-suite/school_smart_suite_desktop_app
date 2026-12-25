@@ -1,6 +1,7 @@
 import GradeList from "../../../DrawerContent/GradeScale/CreateGradeScale/GradeList";
 import ScaleSetup from "../../../DrawerContent/GradeScale/CreateGradeScale/ScaleSetup";
 import GradeEditor from "../../../DrawerContent/GradeScale/CreateGradeScale/GradeEditor";
+import { tr } from "../../../i18n/T";
 
 // The grade list needs the category picked in the setup step; the editor
 // needs a grade that is still in the draft.
@@ -11,9 +12,9 @@ const hasGrade = (state) => {
 };
 
 const flow = () => [
-  { step: "SCALE_SETUP", label: "Setup", component: ScaleSetup },
-  { step: "GRADE_LIST", label: "Grades", component: GradeList, ready: hasCategory },
-  { step: "GRADE_EDITOR", label: "Edit grade", component: GradeEditor, ready: hasGrade },
+  { step: "SCALE_SETUP", label: tr("Setup"), component: ScaleSetup },
+  { step: "GRADE_LIST", label: tr("Grades"), component: GradeList, ready: hasCategory },
+  { step: "GRADE_EDITOR", label: tr("Edit grade"), component: GradeEditor, ready: hasGrade },
 ];
 
 export const GRADE_SCALE_STEP_FLOW = flow();

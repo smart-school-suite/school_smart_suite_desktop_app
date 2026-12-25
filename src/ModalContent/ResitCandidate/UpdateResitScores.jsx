@@ -29,7 +29,7 @@ function UpdateResitScore({ handleClose, rowData }) {
 
   const helperQuery = useGetResitUpdateEvaluationHelper(candidateId);
   const { mutate: updateResitScores, isPending } = useUpdateResitScores(handleClose, candidateId);
-  const form = useFormError("Failed To Update Resit Score");
+  const form = useFormError(tr("Failed To Update Resit Score"));
   const scores = state.draft.scores;
 
   const entry = useScoreEntry({
@@ -83,10 +83,10 @@ function UpdateResitScore({ handleClose, rowData }) {
       onSave={save}
       isSaving={isPending}
       canSave={state.isDirty}
-      saveLabel="Save Changes"
+      saveLabel={tr("Save Changes")}
       onClose={handleClose}
-      emptyTitle="No resit scores to update"
-      emptyDescription="This candidate has no recorded resit scores. Add their resit scores instead."
+      emptyTitle={tr("No resit scores to update")}
+      emptyDescription={tr("This candidate has no recorded resit scores. Add their resit scores instead.")}
     />
   );
 }

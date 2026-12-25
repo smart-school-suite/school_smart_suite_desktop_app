@@ -2,12 +2,12 @@ import { useDeactivateDepartment } from "../../hooks/department/useDeactivateDep
 import FormErrorBanner from "../../components/errors/FormErrorBanner";
 import { useFormError } from "../../hooks/form/useFormError";
 import Button, { CloseButton } from "../../components/Buttons/Button";
-import T from "../../i18n/T";
+import T, { tr } from "../../i18n/T";
 function DeactivateDepartment({ handleClose, rowData }) {
   const { mutate: deactivateDepartment, isPending } =
     useDeactivateDepartment(handleClose);
   const { formError, errorBannerRef, handleServerError, clearFormError } =
-    useFormError("Failed To Deactivate Department");
+    useFormError(tr("Failed To Deactivate Department"));
   const handleDeactivateDeparment = () => {
     clearFormError();
     deactivateDepartment(rowData.id, { onError: handleServerError });

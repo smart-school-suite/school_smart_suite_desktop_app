@@ -7,6 +7,7 @@ import {
   slotStatus,
   validateSlot,
 } from "../../utils/jointCourseTimetable/slotValidation";
+import { tr } from "../../i18n/T";
 
 export const SLOT_CHECK_KEY = "joint-course-slot-check";
 
@@ -68,7 +69,7 @@ export const useSlotChecks = ({ courseId, teacherId, slots, periodMinutes }) => 
       : query.error
         ? {
             status: "error",
-            reasons: [describeError(query.error, "Could not check this slot.")],
+            reasons: [describeError(query.error, tr("Could not check this slot."))],
           }
         : (query.data ?? { status: "checking" });
     bySlot[slot.id] = {

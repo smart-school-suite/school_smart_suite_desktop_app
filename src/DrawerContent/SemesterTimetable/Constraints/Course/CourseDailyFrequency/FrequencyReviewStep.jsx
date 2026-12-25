@@ -21,7 +21,7 @@ function FrequencyReviewStep({ handleClose, previousStep, goToStep }) {
     ...courses.map((course) => ({ id: course.id, title: course.course_title, ...maxFor(limits, course.id) })),
     ...exceptions
       .filter((item) => !listed.has(String(item.course_id)))
-      .map((item) => ({ id: item.course_id, title: item.course_title ?? "Course", max: item.max_frequency, isCustom: true })),
+      .map((item) => ({ id: item.course_id, title: item.course_title ?? tr("Course"), max: item.max_frequency, isCustom: true })),
   ];
 
   const save = () => {
@@ -45,19 +45,19 @@ function FrequencyReviewStep({ handleClose, previousStep, goToStep }) {
         <WizardFooter
           onBack={previousStep}
           onNext={save}
-          nextLabel="Save frequency"
+          nextLabel={tr("Save frequency")}
           nextIcon="lucide:check"
           nextDisabled={!valid}
-          hint="Every maximum needs at least 1 period"
+          hint={tr("Every maximum needs at least 1 period")}
         />
       }
     >
       <Section>
         <Stats
           items={[
-            { label: "Default maximum", value: isValidFrequency(limits.max_frequency) ? formatPeriods(limits.max_frequency) : "—" },
-            { label: "Own maximum", value: exceptions.length },
-            { label: "Longest day", value: dayPeriods !== null ? formatPeriods(dayPeriods) : "—" },
+            { label: tr("Default maximum"), value: isValidFrequency(limits.max_frequency) ? formatPeriods(limits.max_frequency) : "—" },
+            { label: tr("Own maximum"), value: exceptions.length },
+            { label: tr("Longest day"), value: dayPeriods !== null ? formatPeriods(dayPeriods) : "—" },
           ]}
         />
       </Section>

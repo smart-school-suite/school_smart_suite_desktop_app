@@ -49,7 +49,7 @@ function RequiredJointCourse({ handleClose, constraint, drawerData }) {
       <header className="cw-header font-size-sm p-2">
         <div className="cw-header__top">
           <div className="cw-header__titles">
-            <h2 className="cw-title">{constraint?.name ?? "Required joint courses"}</h2>
+            <h2 className="cw-title">{constraint?.name ?? tr("Required joint courses")}</h2>
           </div>
           <Button variant="ghost" size="sm" icon="lucide:x" onClick={handleClose} aria-label={tr("Close")} />
         </div>
@@ -89,7 +89,7 @@ function RequiredJointCourse({ handleClose, constraint, drawerData }) {
             <EmptyState
               icon="lucide:cloud-off"
               title={tr("Could not load the joint courses")}
-              text="Check your connection and try again."
+              text={tr("Check your connection and try again.")}
               action={
                 <Button variant="secondary" onClick={() => refetch()}>
                   <T>Try again</T>
@@ -100,7 +100,7 @@ function RequiredJointCourse({ handleClose, constraint, drawerData }) {
             <EmptyState
               icon="lucide:link-2-off"
               title={tr("No joint courses")}
-              text="None of this semester's courses are shared with another specialty, so the timetable is generated from this specialty's own courses only."
+              text={tr("None of this semester's courses are shared with another specialty, so the timetable is generated from this specialty's own courses only.")}
             />
           ) : (
             <>
@@ -124,9 +124,9 @@ function RequiredJointCourse({ handleClose, constraint, drawerData }) {
               <Section label={tr("Summary")}>
                 <Stats
                   items={[
-                    { label: "Joint courses", value: summary?.course_count ?? courses.length },
-                    { label: "With a time", value: summary?.configured_count ?? courses.length - missing.length },
-                    { label: "Need a time", value: summary?.not_configured_count ?? missing.length },
+                    { label: tr("Joint courses"), value: summary?.course_count ?? courses.length },
+                    { label: tr("With a time"), value: summary?.configured_count ?? courses.length - missing.length },
+                    { label: tr("Need a time"), value: summary?.not_configured_count ?? missing.length },
                   ]}
                 />
               </Section>
@@ -166,8 +166,8 @@ function JointCourseCard({ course, onSetTime }) {
           </span>
           <span className="font-size-xs text-iron-500">
             {sharedWith.length
-              ? `Shared with ${sharedWith.map((specialty) => specialty.label).join(", ")}`
-              : "Shared with other specialties"}
+              ? tr("Shared with {{value}}", { value: sharedWith.map((specialty) => specialty.label).join(", ") })
+              : tr("Shared with other specialties")}
           </span>
         </div>
         {configured ? (

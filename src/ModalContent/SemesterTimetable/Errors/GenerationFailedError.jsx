@@ -4,7 +4,7 @@ import { useSelector } from "react-redux";
 import RectangleSkeleton from "../../../components/SkeletonPageLoader/RectangularSkeleton";
 import { Fragment } from "react";
 import { NotFoundError } from "../../../components/errors/Error";
-import T from "../../../i18n/T";
+import T, { tr } from "../../../i18n/T";
 
 function GenerationFailedError({ handleClose }) {
   const semesterTimetable = useSelector((state) => state.semesterTimetable);
@@ -42,9 +42,9 @@ function GenerationFailedError({ handleClose }) {
           ) : error ? (
             <>
               <NotFoundError
-                title={"Errors Not Found"}
+                title={tr("Errors Not Found")}
                 description={
-                  "Erorrs Not Found Ensure that there is good internet connection and try again"
+                  tr("Erorrs Not Found Ensure that there is good internet connection and try again")
                 }
               ></NotFoundError>
             </>

@@ -33,11 +33,11 @@ export function PublishElectionDialog(props) {
     <LifecycleDialog
       {...props}
       useAction={usePublishElection}
-      fallbackTitle="Failed To Publish Election"
+      fallbackTitle={tr("Failed To Publish Election")}
       icon={Rocket}
       title={tr("Publish election")}
       description={tr("Publishing makes the election visible to its participants. Applications open and voting starts automatically on the scheduled dates.")}
-      confirmLabel="Publish Election"
+      confirmLabel={tr("Publish Election")}
     />
   );
 }
@@ -47,11 +47,11 @@ export function CloseVotingDialog(props) {
     <LifecycleDialog
       {...props}
       useAction={useCloseElectionVoting}
-      fallbackTitle="Failed To Close Voting"
+      fallbackTitle={tr("Failed To Close Voting")}
       icon={Lock}
       title={tr("Close voting now")}
       description={tr("Voting ends immediately, before the scheduled close time. Voters who have not voted yet will not be able to. You can then review and publish the results.")}
-      confirmLabel="Close Voting"
+      confirmLabel={tr("Close Voting")}
       tone="danger"
     />
   );
@@ -62,12 +62,12 @@ export function CancelElectionDialog(props) {
     <LifecycleDialog
       {...props}
       useAction={useCancelElection}
-      fallbackTitle="Failed To Cancel Election"
+      fallbackTitle={tr("Failed To Cancel Election")}
       icon={Ban}
       title={tr("Cancel election")}
       description={tr("The election stops for everyone. Applications, candidates and ballots are kept for history, but nobody can apply or vote any more. This cannot be undone.")}
-      confirmLabel="Cancel Election"
-      cancelLabel="Keep Election"
+      confirmLabel={tr("Cancel Election")}
+      cancelLabel={tr("Keep Election")}
       tone="danger"
     />
   );
@@ -78,11 +78,11 @@ export function DeleteElectionDialog(props) {
     <LifecycleDialog
       {...props}
       useAction={useDeleteElection}
-      fallbackTitle="Failed To Delete Election"
+      fallbackTitle={tr("Failed To Delete Election")}
       icon={Trash2}
       title={tr("Delete election")}
       description={tr("This permanently deletes the election and its applications. Only drafts or cancelled elections without ballots can be deleted.")}
-      confirmLabel="Delete Election"
+      confirmLabel={tr("Delete Election")}
       tone="danger"
     />
   );

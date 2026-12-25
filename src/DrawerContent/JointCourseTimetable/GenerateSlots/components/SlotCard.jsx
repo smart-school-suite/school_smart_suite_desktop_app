@@ -4,7 +4,7 @@ import { ArrowRight, Dot, MapPin, TriangleAlert } from "lucide-react";
 import { formatTime } from "../../../../utils/semesterTimetable/timeUtils";
 import { durationLabel, hallSummary } from "./slotLabels";
 import Button from "../../../../components/Buttons/Button";
-import T from "../../../../i18n/T";
+import T, { tr } from "../../../../i18n/T";
 /**
  * One free teaching period. Click the card to select it; a selected period
  * needs a hall (chosen in the hall picker) before it can be reviewed.
@@ -39,7 +39,7 @@ function SlotCard({ course, teacher, day, time, pick, blocked, disabled, student
       aria-checked={selected}
       aria-disabled={inactive}
       tabIndex={inactive ? -1 : 0}
-      title={blocked && !selected ? blocked : selected ? "Click to unselect this period" : undefined}
+      title={blocked && !selected ? blocked : selected ? tr("Click to unselect this period") : undefined}
       onClick={toggle}
       onKeyDown={(event) => {
         if (event.target !== event.currentTarget) return;

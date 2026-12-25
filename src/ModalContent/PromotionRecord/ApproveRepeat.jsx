@@ -2,12 +2,12 @@ import { useApproveRepeat } from "../../hooks/promotionRecord/useApproveRepeat";
 import FormErrorBanner from "../../components/errors/FormErrorBanner";
 import { useFormError } from "../../hooks/form/useFormError";
 import Button, { CloseButton } from "../../components/Buttons/Button";
-import T from "../../i18n/T";
+import T, { tr } from "../../i18n/T";
 function ApproveRepeat({ handleClose, rowData }) {
   const { id: promotionId } = rowData;
   const { mutate: approveRepeat, isPending } = useApproveRepeat(handleClose);
   const { formError, errorBannerRef, handleServerError, clearFormError } =
-    useFormError("Failed To Approve Repeat");
+    useFormError(tr("Failed To Approve Repeat"));
   const handleApproveRepeat = () => {
     clearFormError();
     approveRepeat(promotionId, { onError: handleServerError });

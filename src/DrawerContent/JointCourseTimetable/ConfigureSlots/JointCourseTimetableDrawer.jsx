@@ -4,6 +4,7 @@ import ConstraintWizard from "../../../components/SemesterTimetable/ConstraintWi
 import { openSlotDraft } from "../../../Slices/jointCourse/jointCourseTimetableSlice";
 import { JOINT_COURSE_SLOT_STEP_FLOW } from "../../../utils/steps/jointCourseTimetable/createJointCourseTimetableStep";
 import "../../../styles/jointCourseSlots.css";
+import { tr } from "../../../i18n/T";
 
 /** Right-side drawer that configures the weekly slots of one joint course. */
 function JointCourseTimetableDrawer({ handleClose, drawerData }) {
@@ -25,7 +26,7 @@ function JointCourseTimetableDrawer({ handleClose, drawerData }) {
     <ConstraintWizard
       flow={JOINT_COURSE_SLOT_STEP_FLOW}
       title={course.course?.title}
-      category={["Joint course", course.course?.code].filter(Boolean).join(" · ")}
+      category={[tr("Joint course"), course.course?.code].filter(Boolean).join(" · ")}
       meta={<CourseMeta course={course} />}
       handleClose={handleClose}
       drawerData={drawerData}
@@ -41,7 +42,7 @@ function CourseMeta({ course }) {
       <li className={teachers.length ? "" : "jcs-meta__warn"}>
         {teachers.length
           ? `Lecturer: ${teachers[0].name}${teachers.length > 1 ? ` +${teachers.length - 1}` : ""}`
-          : "No lecturer assigned"}
+          : tr("No lecturer assigned")}
       </li>
       {course.course?.credit ? <li>{course.course.credit} credits</li> : null}
       {specialties.length > 0 && (

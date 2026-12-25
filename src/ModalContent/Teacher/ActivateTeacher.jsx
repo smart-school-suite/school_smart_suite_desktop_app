@@ -2,12 +2,12 @@ import { useActivateTeacher } from "../../hooks/teacher/useActivateTeacher";
 import FormErrorBanner from "../../components/errors/FormErrorBanner";
 import { useFormError } from "../../hooks/form/useFormError";
 import Button, { CloseButton } from "../../components/Buttons/Button";
-import T from "../../i18n/T";
+import T, { tr } from "../../i18n/T";
 function ActivateTeacher({ rowData, handleClose }) {
   const teacherId = rowData.id;
   const { mutate: activateTeacher, isPending } = useActivateTeacher();
   const { formError, errorBannerRef, handleServerError, clearFormError } =
-    useFormError("Failed To Activate Teacher");
+    useFormError(tr("Failed To Activate Teacher"));
   const handleTeacherActivate = () => {
     clearFormError();
     activateTeacher(teacherId, { onError: handleServerError });

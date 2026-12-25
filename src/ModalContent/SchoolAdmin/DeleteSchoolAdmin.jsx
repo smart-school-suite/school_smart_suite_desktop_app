@@ -16,7 +16,7 @@ function DeleteSchoolAdmin({ handleClose, rowData }) {
       nouns={tr("school admins")}
       items={rowData ? [{ id: rowData.id, label: labelOf(rowData, "name", (a) => [a?.first_name, a?.last_name].filter(Boolean).join(" ")) }] : []}
       outcomes={OUTCOMES}
-      errorTitle="Failed To Delete School Admin"
+      errorTitle={tr("Failed To Delete School Admin")}
       onDelete={(options) => mutate(rowData?.id, options)}
       isPending={isPending}
       handleClose={handleClose}

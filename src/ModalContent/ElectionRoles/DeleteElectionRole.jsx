@@ -15,7 +15,7 @@ function DeleteElectionRole({ handleClose, rowData }) {
       nouns={tr("election roles")}
       items={rowData ? [{ id: rowData.id, label: labelOf(rowData, "name") }] : []}
       outcomes={OUTCOMES}
-      errorTitle="Failed To Delete Election Role"
+      errorTitle={tr("Failed To Delete Election Role")}
       onDelete={(options) => mutate(rowData?.id, options)}
       isPending={isPending}
       handleClose={handleClose}

@@ -7,7 +7,7 @@ function OperationalPeriodWizzard(props) {
     <ConstraintWizard
       flow={OPERATIONAL_PERIOD_STEP_FLOW}
       title={tr("Operational period")}
-      category="Schedule constraint"
+      category={tr("Schedule constraint")}
       type="hard"
       {...props}
     />

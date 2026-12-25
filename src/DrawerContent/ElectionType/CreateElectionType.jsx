@@ -13,12 +13,12 @@ import FormErrorBanner from "../../components/errors/FormErrorBanner";
 import { useFormError } from "../../hooks/form/useFormError";
 import { RichTextEditor } from "../../components/FormComponents/RichTextEditor/RichTextEditor";
 import Button from "../../components/Buttons/Button";
-import T from "../../i18n/T";
+import T, { tr } from "../../i18n/T";
 function CreateElectionType({ handleClose }) {
   const { mutate: createElectionType, isPending } =
     useCreateElectionType(handleClose);
   const { formError, errorBannerRef, setClientError, handleServerError, clearFormError } =
-    useFormError("Failed To Create Election Type");
+    useFormError(tr("Failed To Create Election Type"));
   const [formData, setFormData] = useState({
     title: "",
     description: "",
@@ -44,11 +44,11 @@ function CreateElectionType({ handleClose }) {
   const handleCreateElectionType = async () => {
     const prevalidation = await handlePrevalidation();
     if (!allFieldsValid(prevalidation)) {
-      setClientError("Invalid Fields", "Some Fields Seem To Be Invalid Please Go Through the form and try again");
+      setClientError(tr("Invalid Fields"), tr("Some Fields Seem To Be Invalid Please Go Through the form and try again"));
       return;
     }
     if (!allFieldsValid(isValid)) {
-      setClientError("Invalid Fields", "Some Fields Seem To Be Invalid Please Go Through the form and try again");
+      setClientError(tr("Invalid Fields"), tr("Some Fields Seem To Be Invalid Please Go Through the form and try again"));
       return;
     }
     clearFormError();
@@ -72,7 +72,7 @@ function CreateElectionType({ handleClose }) {
               <T>Title</T>
             </label>
             <TextInput
-              placeholder={"Student Union Government Elections"}
+              placeholder={tr("Student Union Government Elections")}
               onChange={(value) =>
                 handleStateChange("title", value, setFormData)
               }
@@ -84,9 +84,9 @@ function CreateElectionType({ handleClose }) {
                 max: 200,
                 required: true,
                 messages: {
-                  min: "Election Type Title Must Be Aleast 5 Characters Long",
-                  max: "Election Type Title Must Not Exceed 200 Characters",
-                  required: "Election Type Title Required",
+                  min: tr("Election Type Title Must Be Aleast 5 Characters Long"),
+                  max: tr("Election Type Title Must Not Exceed 200 Characters"),
+                  required: tr("Election Type Title Required"),
                 },
               })}
               value={formData.title}
@@ -98,7 +98,7 @@ function CreateElectionType({ handleClose }) {
               <T>Description</T>
             </label>
             <RichTextEditor
-              placeholder={"Write A Short Description of election type"}
+              placeholder={tr("Write A Short Description of election type")}
               onChange={(value) =>
                 handleStateChange("description", value, setFormData)
               }
@@ -110,9 +110,9 @@ function CreateElectionType({ handleClose }) {
                 min: 10,
                 max: 500,
                 messages: {
-                  min: "Election Type Description Must Be Atleast 10 Characters Long",
-                  max: "Election Type Description Should Not Exceed 500 Characters Long",
-                  required: "Election Type Description Required",
+                  min: tr("Election Type Description Must Be Atleast 10 Characters Long"),
+                  max: tr("Election Type Description Should Not Exceed 500 Characters Long"),
+                  required: tr("Election Type Description Required"),
                 },
               })}
               ref={descriptionRef}

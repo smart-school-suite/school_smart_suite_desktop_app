@@ -19,14 +19,14 @@ import { parseServerError } from "../../utils/functions";
 import Button from "../../components/Buttons/Button";
 import T, { tr } from "../../i18n/T";
 const CLASH = {
-  teacher: { icon: User, label: "Teacher clash" },
-  hall: { icon: Building2, label: "Hall clash" },
-  students: { icon: Users, label: "Student clash" },
+  teacher: { icon: User, get label() { return tr("Teacher clash"); } },
+  hall: { icon: Building2, get label() { return tr("Hall clash"); } },
+  students: { icon: Users, get label() { return tr("Student clash"); } },
 };
 const AGAINST = {
-  this_timetable: "Within this timetable",
-  active_timetable: "With another active timetable",
-  joint_course: "With a joint course",
+  get this_timetable() { return tr("Within this timetable"); },
+  get active_timetable() { return tr("With another active timetable"); },
+  get joint_course() { return tr("With a joint course"); },
 };
 
 /**
@@ -39,13 +39,13 @@ function ActivateTimetableVersion({ handleClose, rowData }) {
   const check = useGetActivationCheck(version?.id);
   const activate = useActivateSemesterTimetable();
   const { formError, errorBannerRef, handleServerError, clearFormError } =
-    useFormError("Failed To Activate Timetable");
+    useFormError(tr("Failed To Activate Timetable"));
 
   const result = check.data?.data;
   // A refused activation returns the up-to-date conflicts in errors.conflicts.
   const conflicts =
     activate.error?.response?.data?.errors?.conflicts ?? result?.conflicts ?? [];
-  const checkError = check.isError ? parseServerError(check.error, "Can't Activate This Version") : null;
+  const checkError = check.isError ? parseServerError(check.error, tr("Can't Activate This Version")) : null;
   const canActivate = !!result?.can_activate && conflicts.length === 0;
 
   const handleActivate = () => {
@@ -98,7 +98,7 @@ function ActivateTimetableVersion({ handleClose, rowData }) {
             </span>
 
             <div className="d-flex align-items-center gap-2 border rounded-3 bg-iron-50 px-2 py-2">
-              <VersionBox label={result?.replaces?.label ?? "None"} caption={result?.replaces ? tr("Currently active") : tr("Nothing active yet")} muted />
+              <VersionBox label={result?.replaces?.label ?? tr("None")} caption={result?.replaces ? tr("Currently active") : tr("Nothing active yet")} muted />
               <ArrowRight size={14} className="text-iron-400 flex-shrink-0" />
               <VersionBox label={version?.label} caption={`${result?.slot_count ?? 0} slots`} />
             </div>

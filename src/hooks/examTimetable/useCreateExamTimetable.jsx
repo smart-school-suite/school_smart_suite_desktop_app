@@ -2,6 +2,7 @@ import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { createTimetable } from "../../services/examTimetable";
 import toast from "react-hot-toast";
 import ToastSuccess from "../../components/Toast/ToastSuccess";
+import { tr } from "../../i18n/T";
 export const useCreateExamTimetable = (handleClose) => {
     const queryClient = useQueryClient();
     return useMutation({
@@ -15,8 +16,8 @@ export const useCreateExamTimetable = (handleClose) => {
 
             toast.custom(
                 <ToastSuccess 
-                  title={"Time table created"}
-                  description={"Exam Timetable Created Successfully"}
+                  title={tr("Time table created")}
+                  description={tr("Exam Timetable Created Successfully")}
                 />
             )
          },

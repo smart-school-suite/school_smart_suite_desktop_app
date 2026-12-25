@@ -16,7 +16,7 @@ function BulkDeleteRegistrationFee({ handleClose, resetAll, rowData, bulkData })
       nouns={tr("registration fees")}
       items={items.map((item) => ({ id: item.id, label: labelOf(item, "student_name") }))}
       outcomes={OUTCOMES}
-      errorTitle="Failed To Bulk Delete Registration Fee"
+      errorTitle={tr("Failed To Bulk Delete Registration Fee")}
       onDelete={(options) => mutate({ registrationFeeIds: items.map((item) => ({ registration_fee_id: item.id })) }, options)}
       isPending={isPending}
       handleClose={handleClose}

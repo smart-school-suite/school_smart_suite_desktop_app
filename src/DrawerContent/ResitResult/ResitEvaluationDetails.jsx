@@ -11,8 +11,8 @@ import Button from "../../components/Buttons/Button";
 import T, { tr } from "../../i18n/T";
 import { translateServer } from "../../i18n/serverText";
 const TABS = [
-  { key: "not_evaluated_students", label: "Not evaluated" },
-  { key: "evaluated_students", label: "Evaluated" },
+  { key: "not_evaluated_students", get label() { return tr("Not evaluated"); } },
+  { key: "evaluated_students", get label() { return tr("Evaluated"); } },
 ];
 
 /** Search shows once a list is long enough to need it. */
@@ -115,7 +115,7 @@ function ResitEvaluationDetails({ drawerData, handleClose }) {
               visible.map((student) => (
                 <div key={student.candidate_id} className="d-flex flex-row align-items-center justify-content-between gap-2 py-2 border-top">
                   <div className="d-flex flex-column" style={{ minWidth: 0 }}>
-                    <span className="fw-semibold text-truncate">{student.name ?? "Student"}</span>
+                    <span className="fw-semibold text-truncate">{student.name ?? tr("Student")}</span>
                     {student.username && <span className="font-size-xs text-iron-400">@{student.username}</span>}
                   </div>
                   {tab === "evaluated_students" && (

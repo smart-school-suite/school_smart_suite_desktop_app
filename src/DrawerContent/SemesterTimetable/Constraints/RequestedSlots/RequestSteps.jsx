@@ -38,7 +38,7 @@ export function RequestIntroStep({ config, nextStep }) {
     <WizardStep
       title={config.title}
       description={config.description}
-      footer={<WizardFooter onNext={nextStep} nextLabel="Get started" />}
+      footer={<WizardFooter onNext={nextStep} nextLabel={tr("Get started")} />}
     >
       <Section label={tr("How it works")}>
         <Panel>
@@ -50,23 +50,23 @@ export function RequestIntroStep({ config, nextStep }) {
         <Note icon="lucide:calendar-search">
           <strong><T>Suggested times.</T></strong>{" "}
           {config.suggest === "periods"
-            ? "Each day shows the periods that fit your operating hours and period length, so requests line up with the timetable grid."
-            : "Times are checked against the published timetables and joint courses, so you only pick times that are actually free."}
+            ? tr("Each day shows the periods that fit your operating hours and period length, so requests line up with the timetable grid.")
+            : tr("Times are checked against the published timetables and joint courses, so you only pick times that are actually free.")}
         </Note>
       </Section>
 
       <Section label={tr("What you will set up")}>
         <Outline
           items={[
-            { title: "Days", text: "The days these requests apply to." },
+            { title: tr("Days"), text: tr("The days these requests apply to.") },
             {
               title:
                 config.noun.many[0].toUpperCase() + config.noun.many.slice(1),
-              text: `Who or what, and when: ${config.fields
+              text: tr("Who or what, and when: {{value}} and a time.", { value: config.fields
                 .map((field) => FIELD_LABELS[field].toLowerCase())
-                .join(", ")} and a time.`,
+                .join(", ") }),
             },
-            { title: "Review", text: "Check every request before saving." },
+            { title: tr("Review"), text: tr("Check every request before saving.") },
           ]}
         />
       </Section>
@@ -104,7 +104,7 @@ export function RequestDaysStep({ config, nextStep, previousStep }) {
           onBack={previousStep}
           onNext={nextStep}
           nextDisabled={entry.days.length === 0}
-          hint="Select at least one day"
+          hint={tr("Select at least one day")}
         />
       }
     >
@@ -113,7 +113,7 @@ export function RequestDaysStep({ config, nextStep, previousStep }) {
         hint={
           entry.days.length
             ? `${entry.days.length} selected · ${sortDays(entry.days).map(dayLabel).join(", ")}`
-            : "Only operating days can be selected"
+            : tr("Only operating days can be selected")
         }
       >
         <DayPicker
@@ -158,8 +158,8 @@ export function RequestReviewStep({
     handleClose();
     toast.custom(
       <ToastSuccess
-        title={"Configuration Successful"}
-        description={"Configuration has been successfully completed."}
+        title={tr("Configuration Successful")}
+        description={tr("Configuration has been successfully completed.")}
       />,
     );
   };
@@ -180,7 +180,7 @@ export function RequestReviewStep({
       <Section label={tr("Summary")}>
         <Stats
           items={[
-            { label: "Days", value: days.length },
+            { label: tr("Days"), value: days.length },
             {
               label:
                 config.noun.many[0].toUpperCase() + config.noun.many.slice(1),
@@ -189,7 +189,7 @@ export function RequestReviewStep({
             {
               label:
                 config.fields.length > 1
-                  ? "Distinct lessons"
+                  ? tr("Distinct lessons")
                   : FIELD_LABELS[config.fields[0]] + "s",
               value: subjects.size,
             },
@@ -212,7 +212,7 @@ export function RequestReviewStep({
         {days.length === 0 ? (
           <EmptyState
             title={tr("Nothing to review")}
-            text="No days have been selected."
+            text={tr("No days have been selected.")}
           />
         ) : (
           <ul className="cw-daylist">
