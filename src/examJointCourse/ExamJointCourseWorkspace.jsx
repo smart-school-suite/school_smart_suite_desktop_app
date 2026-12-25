@@ -1,7 +1,10 @@
-import { CircleCheck, ShieldAlert, ShieldCheck, Users } from "lucide-react";
+import { CircleCheck, Clock, ShieldAlert, ShieldCheck, Sparkles, Trash2, Users } from "lucide-react";
 import { useState } from "react";
 import { useDispatch } from "react-redux";
 import DrawerTrigger from "../components/drawer/DrawerTrigger";
+import { Drawer } from "../components/drawer/Drawer";
+import CustomTooltip from "../components/Tooltips/Tooltip";
+import JointExamDetailsDrawer from "./JointExamDetailsDrawer";
 import TermDropdown from "../components/JointCourseTimetable/TermDropdown";
 import { formatExamDate } from "../examTimetable/constraints/fields";
 import GenerateJointExamTimeDrawer from "./GenerateJointExamTimeDrawer";
@@ -60,8 +63,70 @@ function Placeholder({ title, text, children }) {
   );
 }
 
-/** The time card keeps a readable width instead of spanning the page. */
-const CARD_MAX_WIDTH = "40rem";
+/** The time card, in the semester timetable's card size. */
+const CARD_WIDTH = "min(100%, 24rem)";
+
+/** An icon action of the time card, named by the app's tooltip. Clicks don't open the card. */
+function CardAction({ label, icon, onClick, danger, disabled }) {
+  return (
+    <CustomTooltip tooltipText={label} placement="top">
+      <span className="d-inline-flex" onClick={(event) => event.stopPropagation()} onKeyDown={(event) => event.stopPropagation()}>
+        <Button variant="ghost" size="sm" icon={icon} danger={danger} disabled={disabled} aria-label={label} onClick={onClick} />
+      </span>
+    </CustomTooltip>
+  );
+}
+
+/**
+ * The joint exam's time in the semester timetable's card style: the course and
+ * its exam type, the date, then the time pinned to the bottom. Changing and
+ * removing the time are icon actions; clicking the card opens the details.
+ */
+function JointSlotCard({ course, onOpen, onChangeTime, onRemove, removing }) {
+  const { copy } = useJointCourseKind();
+  const slot = course.slot;
+  return (
+    <div
+      role="button"
+      tabIndex={0}
+      aria-label={`${course.course?.title ?? copy.category}: details`}
+      onClick={onOpen}
+      onKeyDown={(event) => {
+        if (event.target === event.currentTarget && (event.key === "Enter" || event.key === " ")) {
+          event.preventDefault();
+          onOpen();
+        }
+      }}
+      className="card font-size-sm p-2 d-flex flex-column gap-2 shadow-sm border-none border pointer-cursor hover-bg-iron-50"
+      style={{ width: CARD_WIDTH, borderRadius: "0.85rem" }}
+    >
+      <div className="d-flex flex-row align-items-start justify-content-between gap-2">
+        <div className="d-flex flex-column" style={{ minWidth: 0 }}>
+          <span className="d-inline-flex align-items-center gap-1 font-size-xs fw-medium text-fern-600">
+            <CircleCheck size={12} aria-hidden="true" /> {course.status_label ?? "Time set"}
+          </span>
+          <span className="fw-semibold text-truncate" title={formatExamDate(slot.date, "EEEE d MMMM yyyy")}>
+            {formatExamDate(slot.date, "EEE d MMM yyyy")}
+          </span>
+          <span className="font-size-xs text-iron-500 text-truncate" title={`${copy.category} · ${course.exam_type?.name ?? ""}`}>
+            {[copy.category, course.exam_type?.name].filter(Boolean).join(" · ")}
+          </span>
+        </div>
+        <div className="d-flex flex-row align-items-center flex-shrink-0" style={{ marginRight: "-0.25rem" }}>
+          <CardAction label="Change time" icon={Sparkles} onClick={onChangeTime} />
+          <CardAction label={removing ? "Removing…" : "Remove time"} icon={Trash2} danger disabled={removing} onClick={onRemove} />
+        </div>
+      </div>
+      <div className="d-flex flex-row align-items-center justify-content-between gap-1">
+        <span className="d-inline-flex align-items-center gap-1">
+          <Clock size={14} aria-hidden="true" className="text-iron-500" />
+          <span className="fw-semibold tabular-nums">{formatTime(slot.start_time)} – {formatTime(slot.end_time)}</span>
+        </span>
+        <span className="font-size-xs text-iron-500">{formatDuration(slot.duration_minutes)}</span>
+      </div>
+    </div>
+  );
+}
 
 /**
  * One summary in the header: an icon, a label and its count. The whole thing is the button that opens the
@@ -94,6 +159,8 @@ function CourseDetails({ course }) {
   const { copy, hooks } = useJointCourseKind();
   const remove = hooks.useRemove();
   const [showSpecialties, setShowSpecialties] = useState(false);
+  // The details drawer, or the find-a-time drawer opened from the card or the details.
+  const [panel, setPanel] = useState(null);
   const slot = course.slot;
   const { included, excluded } = linkedSpecialties(course);
   const cautions = schedulingCautions(course, copy);
@@ -130,27 +197,13 @@ function CourseDetails({ course }) {
       </div>
 
       {slot ? (
-        <div className="card rounded-4 border-1 border-solid border-iron-200 bg-white d-flex flex-row flex-wrap align-items-center justify-content-between gap-3" style={{ padding: "1rem 1.125rem", maxWidth: CARD_MAX_WIDTH }}>
-          <div className="d-flex flex-column" style={{ gap: 2 }}>
-            <span className="d-inline-flex align-items-center gap-1 font-size-xs fw-medium text-fern-600">
-              <CircleCheck size={13} aria-hidden="true" /> {course.status_label ?? "Time set"}
-            </span>
-            <span className="fw-semibold" style={{ fontSize: "1.0625rem" }}>{formatExamDate(slot.date, "EEEE d MMMM yyyy")}</span>
-            <span className="tabular-nums">
-              {formatTime(slot.start_time)} – {formatTime(slot.end_time)}
-              <span className="text-iron-500"> · {formatDuration(slot.duration_minutes)}</span>
-            </span>
-            <span className="font-size-xs text-iron-500">
-              {copy.category} · {course.exam_type?.name}
-            </span>
-          </div>
-          <div className="d-flex flex-row align-items-center gap-2">
-            <Button variant="ghost" size="sm" disabled={remove.isPending} onClick={() => remove.mutate({ examJointCourseId: course.id })}>
-              {remove.isPending ? "Removing…" : "Remove time"}
-            </Button>
-            <FindTimeButton course={course} label="Change time" variant="outline" size="sm" />
-          </div>
-        </div>
+        <JointSlotCard
+          course={course}
+          onOpen={() => setPanel("details")}
+          onChangeTime={() => setPanel("find")}
+          onRemove={() => remove.mutate({ examJointCourseId: course.id })}
+          removing={remove.isPending}
+        />
       ) : (
         <Placeholder title="No time yet" text={copy.noTime}>
           <div className="pt-1">
@@ -158,6 +211,23 @@ function CourseDetails({ course }) {
           </div>
         </Placeholder>
       )}
+
+      <Drawer isOpen={panel === "details"} onClose={() => setPanel(null)} placement="right" title={`${copy.category} details`} size={DRAWER_SIZE.MD}>
+        {panel === "details" && (
+          <JointExamDetailsDrawer
+            handleClose={() => setPanel(null)}
+            drawerData={{
+              course,
+              removing: remove.isPending,
+              onChangeTime: () => setPanel("find"),
+              onRemove: (close) => remove.mutate({ examJointCourseId: course.id }, { onSuccess: close }),
+            }}
+          />
+        )}
+      </Drawer>
+      <Drawer isOpen={panel === "find"} onClose={() => setPanel(null)} placement="right" showHeader={false} closeOnOutsideClick={false} size={DRAWER_SIZE.LG}>
+        {panel === "find" && <GenerateJointExamTimeDrawer drawerData={{ course }} handleClose={() => setPanel(null)} />}
+      </Drawer>
 
       <CustomModal show={showSpecialties} handleClose={() => setShowSpecialties(false)} size={MODAL_SIZE.MD}>
         <LinkedSpecialtiesDialog course={course} title="Participating specialties" handleClose={() => setShowSpecialties(false)} />

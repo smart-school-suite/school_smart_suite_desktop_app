@@ -45,7 +45,7 @@ export function schedulingCautions(course, copy) {
   return [...missing, ...stale];
 }
 
-function CautionRow({ caution, last }) {
+export function CautionRow({ caution, last }) {
   const { icon: SeverityIcon, className } = SEVERITY[caution.severity];
   return (
     <li className={`d-flex flex-row align-items-start gap-2 py-2 ${last ? "" : "border-bottom"}`}>
