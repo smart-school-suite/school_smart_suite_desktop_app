@@ -1,6 +1,6 @@
 [package]
 name = "sss"
-version = "1.4.0"
+version = "2.7.0"
 description = "A Tauri App"
 authors = ["you"]
 edition = "2021"
@@ -10,16 +10,17 @@ name = "edumanage_lib"
 crate-type = ["staticlib", "cdylib", "rlib"]
 
 [build-dependencies]
-tauri-build = { version = "2.0.0", features = [] }
+tauri-build = { version = "2.7", features = [] }
 
 [dependencies]
-tauri = { version = "2.0.0", features = ["protocol-asset", "devtools"] }
+tauri = { version = "2.12", features = ["protocol-asset", "devtools"] }
 tauri-plugin-shell = "2.0.0"
 serde = { version = "1", features = ["derive"] }
 serde_json = "1"
 tauri-plugin-notification = "2"
 tauri-plugin-dialog = "2.7.1"
 reqwest = "=0.13.3"
-tauri-plugin-fs = "2.5.1"
+tauri-plugin-fs = "2.7.1"
 tauri-plugin-secure-keystore = "0.0.2"
-tauri-plugin-http = "2"
+tauri-plugin-http = "2.8.3"
+tauri-plugin-updater = "2.14.1"

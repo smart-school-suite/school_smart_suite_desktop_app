@@ -1,14 +1,16 @@
 {
   "name": "sss-desktop",
   "private": true,
-  "version": "1.4.0",
+  "version": "2.7.0",
   "type": "module",
   "scripts": {
     "dev": "vite",
     "build": "vite build",
     "preview": "vite preview",
     "tauri": "tauri",
-    "sync-version": "node scripts/sync-version-from-tag.mjs"
+    "sync-version": "node scripts/sync-version-from-tag.mjs",
+    "release:keygen": "node scripts/release/generate-signing-key.mjs",
+    "test:release": "node --test scripts/release/*.test.mjs"
   },
   "dependencies": {
     "@ag-grid-community/client-side-row-model": "^32.2.2",
@@ -32,12 +34,12 @@
     "@shadcn/ui": "^0.0.4",
     "@tanstack/react-hotkeys": "^0.10.0",
     "@tanstack/react-query": "^5.81.5",
-    "@tauri-apps/api": ">=2.0.0",
+    "@tauri-apps/api": "~2.12.4",
     "@tauri-apps/plugin-dialog": "^2.7.2",
-    "@tauri-apps/plugin-fs": "^2.5.1",
+    "@tauri-apps/plugin-fs": "~2.7.1",
     "@tauri-apps/plugin-http": "^2.8.3",
     "@tauri-apps/plugin-notification": "^2.3.0",
-    "@tauri-apps/plugin-shell": ">=2.0.0",
+    "@tauri-apps/plugin-shell": "~2.3.5",
     "@tiptap/extension-color": "^2.27.3",
     "@tiptap/extension-image": "^2.27.3",
     "@tiptap/extension-link": "^2.27.3",
@@ -105,7 +107,7 @@
     "yup": "^1.5.0"
   },
   "devDependencies": {
-    "@tauri-apps/cli": "^2.0.3",
+    "@tauri-apps/cli": "~2.12.6",
     "@types/node": "^22.10.2",
     "@types/react": "^18.3.18",
     "@vitejs/plugin-react": "^4.3.4",

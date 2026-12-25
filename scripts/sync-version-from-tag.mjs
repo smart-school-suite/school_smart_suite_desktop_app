@@ -1,8 +1,8 @@
 #!/usr/bin/env node
 /**
  * Sync app version from a Git tag (e.g. v1.4.0 → 1.4.0) into:
- * - package.json
- * - src-tauri/Cargo.toml
+ * - package.json and package-lock.json
+ * - src-tauri/Cargo.toml and src-tauri/Cargo.lock
  * - src-tauri/tauri.conf.json
  *
  * Usage: node scripts/sync-version-from-tag.mjs [tag]
@@ -58,8 +58,32 @@ function patchCargoToml(relativePath) {
   writeFileSync(full, next);
 }
 
+/** The app's own entry in Cargo.lock; no other package is touched. */
+function patchCargoLock(relativePath) {
+  const full = resolve(root, relativePath);
+  const content = readFileSync(full, "utf8");
+  const next = content.replace(
+    /(\[\[package\]\]\r?\nname = "sss"\r?\nversion = ")[^"]*(")/,
+    (_, start, end) => `${start}${version}${end}`
+  );
+  if (!next.includes(`name = "sss"`)) {
+    throw new Error(`Could not find the app in ${relativePath}`);
+  }
+  writeFileSync(full, next);
+}
+
+function patchPackageLock(relativePath) {
+  const full = resolve(root, relativePath);
+  const lock = JSON.parse(readFileSync(full, "utf8"));
+  lock.version = version;
+  lock.packages[""].version = version;
+  writeFileSync(full, `${JSON.stringify(lock, null, 2)}\n`);
+}
+
 patchVersionField("package.json");
+patchPackageLock("package-lock.json");
 patchVersionField("src-tauri/tauri.conf.json");
 patchCargoToml("src-tauri/Cargo.toml");
+patchCargoLock("src-tauri/Cargo.lock");
 
 console.log(`Synced version to ${version} from tag ${rawTag}`);
