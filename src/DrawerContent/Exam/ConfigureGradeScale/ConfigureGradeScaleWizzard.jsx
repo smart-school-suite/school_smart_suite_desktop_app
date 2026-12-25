@@ -1,28 +1,35 @@
-import { useState } from "react";
-import { CONFIGURE_GRADE_SCALE_STEP_FLOW } from "../../../utils/steps/exam/configureGradeScaleStepFlow";
+import { BookOpenCheck } from "lucide-react";
+import LinkGradeScaleDrawer from "../../../components/GradeScale/LinkGradeScaleDrawer";
+import { useAddExamGradeScale } from "../../../hooks/exam/useAddExamGradeScale";
+import { useGetExamDetails } from "../../../hooks/exam/useGetExamDetails";
+import { tr } from "../../../i18n/T";
+
+/** Links a grade scale to an exam or CA; locked once candidates are evaluated. */
 function ConfigureGradeScaleWizzard({ handleClose, drawerData }) {
-  const [stepIndex, setStepIndex] = useState(0);
-  const currentStep = CONFIGURE_GRADE_SCALE_STEP_FLOW[stepIndex];
+  const { data: details } = useGetExamDetails(drawerData?.id);
+  const { mutate: addGradeScale, isPending } = useAddExamGradeScale(handleClose);
+  const exam = details?.data;
+  const type = exam?.exam_type?.type ?? drawerData?.exam_type;
+  const isCa = String(type ?? "").toLowerCase() === "ca";
+  const currentScaleId = exam?.grades_category_id ?? null;
 
-  const CurrentComponent = currentStep.component;
-  const nextStep = () => {
-    setStepIndex((prev) => prev + 1);
-  };
-
-  const previousStep = () => {
-    setStepIndex((prev) => prev - 1);
-  };
   return (
-    <>
-      <CurrentComponent
-        handleClose={handleClose}
-        currentStep={stepIndex + 1}
-        nextStep={nextStep}
-        previousStep={previousStep}
-        fullStep={CONFIGURE_GRADE_SCALE_STEP_FLOW.length}
-        drawerData={drawerData}
-      />
-    </>
+    <LinkGradeScaleDrawer
+      owner={{
+        icon: BookOpenCheck,
+        name: exam?.exam_type?.exam_name ?? drawerData?.exam_name ?? tr("Exam"),
+        noun: isCa ? tr("CA") : tr("exam"),
+        nounPlural: isCa ? tr("CAs") : tr("exams"),
+        examType: type,
+        maxScore: exam?.max_score ?? drawerData?.max_score,
+        currentScaleId,
+        locked: Boolean(exam?.has_evaluated_candidates) && Boolean(currentScaleId),
+        lockText: tr("Candidates have already been evaluated with the current grade scale, so it can no longer change."),
+      }}
+      onLink={(scaleId, options) => addGradeScale({ examId: drawerData.id, gradeScaleCategoryId: scaleId }, options)}
+      isPending={isPending}
+      handleClose={handleClose}
+    />
   );
 }
 export default ConfigureGradeScaleWizzard;

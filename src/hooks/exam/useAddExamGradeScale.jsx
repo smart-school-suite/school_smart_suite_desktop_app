@@ -8,8 +8,9 @@ export const useAddExamGradeScale = (handleClose) => {
   return useMutation({
     mutationFn: ({ examId, gradeScaleCategoryId }) =>
       addExamGradeScale(examId, gradeScaleCategoryId),
-    onSuccess: () => {
+    onSuccess: (_response, { examId }) => {
       queryClient.invalidateQueries({ queryKey: ["exams"] });
+      queryClient.invalidateQueries({ queryKey: ["exam", examId] });
 
       if (handleClose) {
         handleClose();
