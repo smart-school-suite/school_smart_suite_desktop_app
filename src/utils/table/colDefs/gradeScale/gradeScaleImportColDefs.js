@@ -6,51 +6,52 @@ import {
   numberColumn,
 } from "@/utils/table/columns";
 import TextComponent from "../../../../components/DataTableComponents/TextComponent";
+import { tr } from "../../../../i18n/T";
 export function gradeScaleImportColDefs() {
   return [
     textColumn({
       field: "grade_title",
-      headerName: "Grade Title",
+      headerName: tr("Grade Title"),
       cellRenderer: TextComponent,
     }),
     textColumn({
       field: "exam_type",
-      headerName: "Exam Type",
+      headerName: tr("Exam Type"),
       cellRenderer: TextComponent,
     }),
      textColumn({
       field: "grade_max_score",
-      headerName: "Grade Max Score",
+      headerName: tr("Grade Max Score"),
       cellRenderer: TextComponent,
     }),
     textColumn({
       field: "max_score",
-      headerName: "Max Score",
+      headerName: tr("Max Score"),
       cellRenderer: TextComponent,
     }),
     textColumn({
       field: "min_score",
-      headerName: "Min Score",
+      headerName: tr("Min Score"),
       cellRenderer: TextComponent,
     }),
     textColumn({
       field: "grade",
-      headerName: "Grade",
+      headerName: tr("Grade"),
       cellRenderer: TextComponent,
     }),
     textColumn({
       field: "resit_result",
-      headerName: "Resit Result",
+      headerName: tr("Resit Result"),
       cellRenderer: BadgeRenderer,
     }),
     textColumn({
       field: "result",
-      headerName: "Result",
+      headerName: tr("Result"),
       cellRenderer: BadgeRenderer,
     }),
     textColumn({
       field: "performance",
-      headerName: "Performance",
+      headerName: tr("Performance"),
       cellRenderer: TextComponent,
     }),
   ];

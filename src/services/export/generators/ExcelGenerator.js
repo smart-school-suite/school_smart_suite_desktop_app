@@ -3,6 +3,7 @@ import BaseGenerator from "./BaseGenerator";
 import ExportFormats from "../constants/ExportFormats";
 import MimeTypes from "../constants/MimeTypes";
 import FileExtensions from "../constants/FileExtensions";
+import { tr } from "../../../i18n/T";
 
 class ExcelGenerator extends BaseGenerator {
     async generate(payload) {
@@ -23,7 +24,7 @@ class ExcelGenerator extends BaseGenerator {
                 }
 
                 if (typeof value === "boolean") {
-                    return value ? "Yes" : "No";
+                    return value ? tr("Yes") : tr("No");
                 }
 
                 return value;

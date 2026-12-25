@@ -7,57 +7,58 @@ import {
 } from "@/utils/table/columns";
 import TextComponent from "../../../../components/DataTableComponents/TextComponent";
 import RepeatableGroupRenderer from "../../../../components/DataTableComponents/RepeatableGroupRenderer";
+import { tr } from "../../../../i18n/T";
 
 export function teacherImportColDefs() {
   return [
     textColumn({
       field: "first_name",
-      headerName: "First Name",
+      headerName: tr("First Name"),
       cellRenderer: TextComponent,
     }),
 
     textColumn({
       field: "last_name",
-      headerName: "Last Name",
+      headerName: tr("Last Name"),
       cellRenderer: TextComponent,
     }),
 
     textColumn({
       field: "full_names",
-      headerName: "Full Names",
+      headerName: tr("Full Names"),
       cellRenderer: TextComponent,
     }),
 
     textColumn({
       field: "email",
-      headerName: "Email",
+      headerName: tr("Email"),
       cellRenderer: TextComponent,
     }),
 
     textColumn({
       field: "phone",
-      headerName: "Phone",
+      headerName: tr("Phone"),
       cellRenderer: TextComponent,
     }),
 
     textColumn({
       field: "gender",
-      headerName: "Gender",
+      headerName: tr("Gender"),
       cellRenderer: TextComponent,
     }),
 
     textColumn({
       field: "address",
-      headerName: "Address",
+      headerName: tr("Address"),
       cellRenderer: TextComponent,
     }),
 
     textColumn({
       field: "allowed_levels",
-      headerName: "Allowed Levels",
+      headerName: tr("Allowed Levels"),
       cellRenderer: RepeatableGroupRenderer,
       cellRendererParams: {
-        label: "Allowed Levels",
+        label: tr("Allowed Levels"),
         displayFields: ["allowed_level"],
         maxVisible: 3,
       },
@@ -65,10 +66,10 @@ export function teacherImportColDefs() {
 
     textColumn({
       field: "qualifications",
-      headerName: "Qualifications",
+      headerName: tr("Qualifications"),
       cellRenderer: RepeatableGroupRenderer,
       cellRendererParams: {
-        label: "Qualifications",
+        label: tr("Qualifications"),
         displayFields: ["qualification", "field_of_study"],
         maxVisible: 2,
         detailFields: [

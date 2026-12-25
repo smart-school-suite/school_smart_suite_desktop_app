@@ -4,6 +4,7 @@ import ImportWizzard from "../../ModalContent/Import/ImportWizzard";
 import { ADDITIONAL_FEE_COLUMNS } from "../../utils/additionalFee/additionalFeeColumns";
 import Button from "../../components/Buttons/Button";
 import { MODAL_SIZE } from "@/constants/ui";
+import T, { tr } from "../../i18n/T";
 function AdditionalFeeImportTrigger() {
   return (
     <ModalButton
@@ -13,11 +14,11 @@ function AdditionalFeeImportTrigger() {
       rowData={{
         moduleState: "additionalFee",
         moduleColumns: ADDITIONAL_FEE_COLUMNS,
-        module: { name: "Additional Fees" },
+        module: { name: tr("Additional Fees") },
       }}
     >
       <Button variant="secondary" iconRight={ArrowUpFromLine}>
-        Import
+        <T>Import</T>
       </Button>
     </ModalButton>
   );

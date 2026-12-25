@@ -5,6 +5,7 @@ import {
   numberColumn,
 } from "@/utils/table/columns";
 import TextComponent from "../../../../components/DataTableComponents/TextComponent";
+import { tr } from "../../../../i18n/T";
 
 export function departmentImportColDefs() {
   return [
@@ -16,7 +17,7 @@ export function departmentImportColDefs() {
 
     textColumn({
       field: "description",
-      headerName: "Description",
+      headerName: tr("Description"),
       cellRenderer: TextComponent,
     })
   ];

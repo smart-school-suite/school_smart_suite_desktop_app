@@ -1,5 +1,6 @@
 import { Check, ChevronRight } from "lucide-react";
 import { useLayoutEffect, useRef, useState } from "react";
+import { tr } from "../../i18n/T";
 
 /**
  * A quiet step indicator: one line of small numbered steps and a 2px progress
@@ -20,7 +21,7 @@ export default function ImportSteps({
   stepIndex,
   canJumpTo = () => false,
   navigate = () => {},
-  ariaLabel = "Import steps",
+  ariaLabel = tr("Import steps"),
   className = "",
 }) {
   const progress = steps.length > 1 ? (stepIndex / (steps.length - 1)) * 100 : 100;
@@ -146,10 +147,10 @@ function StepItem({ step, index, stepIndex, last, clickable = false, showLabel, 
         onClick={() => clickable && onClick?.()}
         disabled={!clickable}
         aria-current={active && !measure ? "step" : undefined}
-        aria-label={`Step ${index + 1}: ${step.label}`}
+        aria-label={tr("Step {{number}}: {{label}}", { number: index + 1, label: step.label })}
         className="border-0 bg-transparent p-0 d-flex flex-row align-items-center gap-1 text-nowrap"
         style={{ cursor: clickable ? "pointer" : "default", fontSize: "0.75rem", lineHeight: 1.2 }}
-        title={clickable ? `Back to ${step.label}` : showLabel ? undefined : step.label}
+        title={clickable ? tr("Back to {{label}}", { label: step.label }) : showLabel ? undefined : step.label}
       >
         <StepDot index={index} active={active} done={done} />
         {showLabel && (
@@ -171,7 +172,7 @@ function Counter({ stepIndex, total, measure = false }) {
       style={{ fontSize: "0.75rem", fontWeight: 400, color: "var(--text-muted, var(--iron-400))" }}
       aria-hidden="true"
     >
-      Step {stepIndex + 1} of {total}
+      {tr("Step {{number}} of {{total}}", { number: stepIndex + 1, total })}
     </li>
   );
 }

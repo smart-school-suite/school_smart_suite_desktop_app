@@ -12,6 +12,7 @@ import { teacherCourseImportColDefs } from "../../utils/table/colDefs/teachers/t
 import { TEACHER_COURSE_COLUMNS } from "../../utils/teacher/teacherCourseColumns";
 import Button from "../../components/Buttons/Button";
 import { MODAL_SIZE } from "@/constants/ui";
+import T, { tr } from "../../i18n/T";
 function TeacherCourseImportTrigger() {
   return (
     <>
@@ -28,12 +29,12 @@ function TeacherCourseImportTrigger() {
           setColumnMapping: setColumnMapping,
           setStandardGroupValue: setStandardGroupValue,
           moduleInstanceMap: [],
-          module: { name: "Teacher Course" },
+          module: { name: tr("Teacher Course") },
           importModuleColDefs: teacherCourseImportColDefs,
         }}
       >
         <Button variant="secondary" iconRight={ArrowUpFromLine}>
-          Import
+          <T>Import</T>
         </Button>
       </ModalButton>
     </>

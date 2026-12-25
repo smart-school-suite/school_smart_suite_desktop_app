@@ -1,4 +1,5 @@
 import autoTable from "jspdf-autotable";
+import { tr } from "../../../../i18n/T";
 
 /**
  * ------------------------------------------------------------
@@ -156,7 +157,7 @@ class PdfTable {
         }
 
         if (typeof value === "boolean") {
-            return value ? "Yes" : "No";
+            return value ? tr("Yes") : tr("No");
         }
 
         if (value instanceof Date) {

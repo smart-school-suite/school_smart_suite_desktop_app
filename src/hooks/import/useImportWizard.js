@@ -8,6 +8,7 @@ import {
   parseImportFile,
   splitColumns,
 } from "../../utils/file/importSpreadsheet";
+import { tr } from "../../i18n/T";
 
 const EMPTY_MAPPING = { standardFields: {}, repeatableGroups: {} };
 
@@ -53,8 +54,8 @@ export function useImportWizard(columns = []) {
         setSheet(null);
         setMapping(EMPTY_MAPPING);
         setFileError({
-          title: error?.title ?? "The file could not be read",
-          description: error?.description ?? "Check the file and try again.",
+          title: error?.title ?? tr("The file could not be read"),
+          description: error?.description ?? tr("Check the file and try again."),
         });
         setStatus("error");
       }

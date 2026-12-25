@@ -11,6 +11,7 @@ import {
 import { TEACHER_PREF_TIME_SLOT_COLUMNS } from "../../utils/teacher/teacherPrefTimeSlotColumns";
 import Button from "../../components/Buttons/Button";
 import { MODAL_SIZE } from "@/constants/ui";
+import T, { tr } from "../../i18n/T";
 function TeacherTimePrefImportTrigger() {
   return (
     <>
@@ -27,12 +28,12 @@ function TeacherTimePrefImportTrigger() {
           setColumnMapping: setColumnMapping,
           setStandardGroupValue: setStandardGroupValue,
           moduleInstanceMap: [],
-          module: { name: "Teacher Time Preference" },
+          module: { name: tr("Teacher Time Preference") },
           importModuleColDefs: [],
         }}
       >
         <Button variant="secondary" iconRight={ArrowUpFromLine}>
-          Import
+          <T>Import</T>
         </Button>
       </ModalButton>
     </>

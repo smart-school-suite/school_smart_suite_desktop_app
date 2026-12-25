@@ -15,6 +15,7 @@ import {
 import { courseInstanceMap } from "../../utils/maps/course/courseInstanceMap";
 import Button from "../../components/Buttons/Button";
 import { MODAL_SIZE } from "@/constants/ui";
+import T, { tr } from "../../i18n/T";
 function CourseImportTrigger() {
   return (
     <>
@@ -34,12 +35,12 @@ function CourseImportTrigger() {
           removeRepeatableGroup: removeRepeatableGroup,
           setRepeatableGroupValue: setRepeatableGroupValue,
           moduleInstanceMap: courseInstanceMap,
-          module: { name: "Course" },
+          module: { name: tr("Course") },
           importModuleColDefs: courseImportColDefs,
         }}
       >
         <Button variant="secondary" iconRight="tabler:arrow-down">
-          Import
+          <T>Import</T>
         </Button>
       </ModalButton>
     </>

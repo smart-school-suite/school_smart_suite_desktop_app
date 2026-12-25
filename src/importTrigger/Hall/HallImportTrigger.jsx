@@ -15,6 +15,7 @@ import { HALL_COLUMNS } from "../../utils/hall/hallColumns";
 import { hallImportColDefs } from "../../utils/table/colDefs/hall/hallImportColDefs";
 import Button from "../../components/Buttons/Button";
 import { MODAL_SIZE } from "@/constants/ui";
+import T, { tr } from "../../i18n/T";
 function HallImportTrigger() {
   return (
     <ModalButton
@@ -33,12 +34,12 @@ function HallImportTrigger() {
         removeRepeatableGroup,
         setRepeatableGroupValue,
         moduleInstanceMap: [],
-        module: { name: "Hall" },
+        module: { name: tr("Hall") },
         importModuleColDefs: hallImportColDefs,
       }}
     >
       <Button variant="secondary" iconRight={ArrowUpFromLine}>
-        Import
+        <T>Import</T>
       </Button>
     </ModalButton>
   );

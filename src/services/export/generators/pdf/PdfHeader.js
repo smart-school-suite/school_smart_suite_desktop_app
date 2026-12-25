@@ -1,3 +1,4 @@
+import { tr } from "../../../../i18n/T";
 /**
  * ------------------------------------------------------------
  * PDF Header Renderer
@@ -26,7 +27,7 @@ class PdfHeader {
     static render(pdf, options = {}) {
 
         const {
-            title = "Export Report",
+            title = tr("Export Report"),
             subtitle = "",
             generatedAt = new Date(),
             margin = 14,

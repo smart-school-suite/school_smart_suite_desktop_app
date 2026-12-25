@@ -14,9 +14,9 @@ import ImportReview from "./ImportReview";
 import Button from "../../components/Buttons/Button";
 import T, { tr } from "../../i18n/T";
 const STEPS = [
-  { step: "upload", label: "Choose file" },
-  { step: "match", label: "Match columns" },
-  { step: "review", label: "Review" },
+  { step: "upload", get label() { return tr("Choose file"); } },
+  { step: "match", get label() { return tr("Match columns"); } },
+  { step: "review", get label() { return tr("Review"); } },
 ];
 
 /**
@@ -34,12 +34,12 @@ function ImportWizzard({ rowData = {}, handleClose }) {
   const { moduleState, moduleColumns, module = {} } = rowData;
   const config = IMPORT_CONFIG_MAP[moduleState];
   const template = module.template ?? config?.template;
-  const moduleName = module.name ?? config?.title?.replace(/ Import$/, "") ?? "Records";
+  const moduleName = module.name ?? (config?.title ? tr(config.title.replace(/ Import$/, "")) : tr("Records"));
 
   const wizard = useImportWizard(moduleColumns);
   const [stepIndex, setStepIndex] = useState(0);
   const [confirmingClose, setConfirmingClose] = useState(false);
-  const { formError, errorBannerRef, handleServerError, clearFormError } = useFormError(`${moduleName} import could not be started`);
+  const { formError, errorBannerRef, handleServerError, clearFormError } = useFormError(tr("{{moduleName}} import could not be started", { moduleName }));
 
   // Without a config the module cannot be imported; say so instead of crashing.
   const importModule = useImportModule(config ? moduleState : null, handleClose);
@@ -80,9 +80,9 @@ function ImportWizzard({ rowData = {}, handleClose }) {
   };
 
   const primary = [
-    { label: "Match columns", icon: ArrowRight, disabled: !wizard.canMatch, action: () => goTo(1), hint: wizard.status === "reading" ? "Reading the file…" : !wizard.canMatch ? "Choose a file to continue" : null },
-    { label: "Review rows", icon: ArrowRight, disabled: !wizard.canReview, action: () => goTo(2), hint: wizard.problems.length ? `${wizard.problems.length} left to fix` : null },
-    { label: rowsToImport > 0 ? `Import ${rowsToImport.toLocaleString()} ${rowsToImport === 1 ? "row" : "rows"}` : "Nothing to import", icon: UploadCloud, disabled: rowsToImport === 0 || busy, action: submit, hint: null },
+    { label: tr("Match columns"), icon: ArrowRight, disabled: !wizard.canMatch, action: () => goTo(1), hint: wizard.status === "reading" ? tr("Reading the file…") : !wizard.canMatch ? tr("Choose a file to continue") : null },
+    { label: tr("Review rows"), icon: ArrowRight, disabled: !wizard.canReview, action: () => goTo(2), hint: wizard.problems.length ? tr("{{count}} left to fix", { count: wizard.problems.length }) : null },
+    { label: rowsToImport > 0 ? tr(rowsToImport === 1 ? "Import {{count}} row" : "Import {{count}} rows", { count: rowsToImport.toLocaleString() }) : tr("Nothing to import"), icon: UploadCloud, disabled: rowsToImport === 0 || busy, action: submit, hint: null },
   ][stepIndex];
 
   if (!config || !Array.isArray(moduleColumns) || moduleColumns.length === 0) {
@@ -101,7 +101,7 @@ function ImportWizzard({ rowData = {}, handleClose }) {
       <DialogHeader
         icon={FileUp}
         title={tr("Import {{moduleName}}", { moduleName })}
-        description={wizard.sheet?.info ? `${wizard.sheet.info.name} · ${wizard.sheet.info.rows.toLocaleString()} rows` : "Add many records at once from a spreadsheet"}
+        description={wizard.sheet?.info ? tr("{{name}} · {{count}} rows", { name: wizard.sheet.info.name, count: wizard.sheet.info.rows.toLocaleString() }) : tr("Add many records at once from a spreadsheet")}
         onClose={requestClose}
         closeDisabled={busy}
       />
@@ -136,7 +136,7 @@ function ImportWizzard({ rowData = {}, handleClose }) {
               onClick={() => (stepIndex === 0 ? requestClose() : goTo(stepIndex - 1))}
               disabled={busy}
             >
-              {stepIndex === 0 ? "Cancel" : (<><ArrowLeft size={14} /> <T>Back</T></>)}
+              {stepIndex === 0 ? tr("Cancel") : (<><ArrowLeft size={14} /> <T>Back</T></>)}
             </Button>
             <div className="d-flex flex-row align-items-center gap-3">
               {primary.hint && <span className="text-iron-500 font-size-xs">{primary.hint}</span>}
