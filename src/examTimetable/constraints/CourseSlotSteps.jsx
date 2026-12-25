@@ -347,7 +347,8 @@ export function makeCourseSlotSteps(rowsOf, key = "course_requested_slot") {
                   <span className="font-size-xs text-iron-500">
                     {[course?.course_code, tr("{{length}} exam", { length: formatDuration(length) })].filter(Boolean).join(" · ")}
                   </span>
-                  {chosen?.halls?.length > 0 && (
+                  {/* Only an assignment shows halls and invigilators: its next step edits them. */}
+                  {assignment && chosen?.halls?.length > 0 && (
                     <span className="font-size-xs d-flex align-items-center gap-1 text-truncate" style={{ minWidth: 0 }} title={hallSummary(chosen.halls)}>
                       <Users size={12} className="flex-shrink-0 text-primary-500" />
                       <span className="text-truncate">{hallSummary(chosen.halls)}</span>
@@ -414,7 +415,7 @@ export function makeCourseSlotSteps(rowsOf, key = "course_requested_slot") {
                         >
                           {usable.map((option) => {
                             const selected = current?.date === date && current?.start_time === option.start;
-                            const where = option.halls?.length ? hallSummary(option.halls) : null;
+                            const where = assignment && option.halls?.length ? hallSummary(option.halls) : null;
                             return (
                               <li key={option.start} style={{ minWidth: 0 }}>
                                 <button
@@ -428,10 +429,16 @@ export function makeCourseSlotSteps(rowsOf, key = "course_requested_slot") {
                                 >
                                   <span className="cw-period__text" style={{ minWidth: 0 }}>
                                     <span className="cw-period__range">{option.start} – {option.end}</span>
-                                    <span className="cw-period__length text-truncate">
-                                      {option.blocked ? tr("No longer works") : option.halls?.[0]?.hall_name ?? formatDuration(length)}
-                                      {!option.blocked && option.halls?.length > 1 ? ` +${option.halls.length - 1}` : ""}
-                                    </span>
+                                    {option.blocked ? (
+                                      <span className="cw-period__length text-truncate">{tr("No longer works")}</span>
+                                    ) : (
+                                      assignment && option.halls?.length > 0 && (
+                                        <span className="cw-period__length text-truncate">
+                                          {option.halls[0].hall_name ?? tr("Hall")}
+                                          {option.halls.length > 1 ? ` +${option.halls.length - 1}` : ""}
+                                        </span>
+                                      )
+                                    )}
                                   </span>
                                   {/* On the corner, so the time keeps its one line. */}
                                   {selected && (
