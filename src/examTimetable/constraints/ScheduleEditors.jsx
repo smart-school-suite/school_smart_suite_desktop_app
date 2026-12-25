@@ -4,7 +4,7 @@ import { CalendarRange, Check, Clock } from "lucide-react";
 import { useState } from "react";
 import { useDispatch } from "react-redux";
 import LimitInput from "../../DrawerContent/SemesterTimetable/Constraints/Schedule/DailyClassLimit/LimitInput";
-import { Note, OptionTile, Section, Stats } from "../../components/SemesterTimetable/ConstraintWizard/WizardPrimitives";
+import { Note, OptionTile, SegmentedTabs, Section, Stats } from "../../components/SemesterTimetable/ConstraintWizard/WizardPrimitives";
 import { isRange, toMinutes } from "../../utils/examTimetable/buildRequest";
 import { formatDuration } from "../../utils/semesterTimetable/timeUtils";
 import { makeExamConstraintEditor } from "./ExamConstraintWizard";
@@ -935,39 +935,104 @@ export const DailyLoadEditor = makeExamConstraintEditor({
 /* Candidates per invigilator                                                 */
 /* -------------------------------------------------------------------------- */
 
-const RATIOS = [null, 20, 30, 40, 50];
+const DEFAULT_RATIO = 30;
+
+/**
+ * About how generation staffs the exam: the candidates fill the largest halls
+ * first, and each hall used gets one invigilator per `ratio` candidates (at
+ * least one), or exactly one without a ratio. Generation decides the real
+ * halls; this is for seeing the effect of the number.
+ */
+const staffingOf = (halls, candidates, ratio) => {
+  let left = candidates;
+  const used = [];
+  [...halls]
+    .filter((hall) => Number(hall.capacity) > 0)
+    .sort((a, b) => Number(b.capacity) - Number(a.capacity))
+    .forEach((hall) => {
+      if (left <= 0) return;
+      const seated = Math.min(left, Number(hall.capacity));
+      left -= seated;
+      used.push({ ...hall, seated, invigilators: ratio ? Math.max(1, Math.ceil(seated / ratio)) : 1 });
+    });
+  return { used, unseated: Math.max(0, left), total: used.reduce((sum, hall) => sum + hall.invigilators, 0) };
+};
 
 function InvigilationStep({ setup }) {
   const kind = useTimetableKind();
   const dispatch = useDispatch();
-  const ratio = useConstraint("candidates_per_invigilator");
-  const candidates = setup.setup?.exam?.candidate_count ?? 0;
+  const ratio = Number(useConstraint("candidates_per_invigilator")) || null;
+  const candidates = Number(setup.setup?.exam?.candidate_count) || 0;
+  const available = setup.invigilators.length;
+  const set = (value) => dispatch(kind.actions.setConstraint({ key: "candidates_per_invigilator", value }));
+  const plan = candidates > 0 ? staffingOf(setup.halls ?? [], candidates, ratio) : null;
+  const short = plan ? Math.max(0, plan.total - available) : 0;
 
   return (
     <>
-      <Section label={tr("One invigilator for every")} hint={tr("Each hall always gets at least one invigilator.")}>
-        <div className="cw-options" role="radiogroup" aria-label={tr("Invigilators per hall")}>
-          {RATIOS.map((value) => (
-            <OptionTile
-              key={value ?? "hall"}
-              selected={(ratio ?? null) === value}
-              onClick={() => dispatch(kind.actions.setConstraint({ key: "candidates_per_invigilator", value }))}
-              title={value ? `${value} candidates` : tr("Each hall")}
-              meta={value ? (candidates ? `${Math.ceil(candidates / value)} for ${candidates} candidates` : undefined) : tr("One per hall")}
-            />
-          ))}
-        </div>
+      <Section label={tr("How invigilators are given out")}>
+        <SegmentedTabs
+          ariaLabel={tr("How invigilators are given out")}
+          activeKey={ratio ? "ratio" : "hall"}
+          onChange={(key) => set(key === "ratio" ? ratio ?? DEFAULT_RATIO : null)}
+          tabs={[
+            { key: "hall", label: tr("One per hall") },
+            { key: "ratio", label: tr("By candidates") },
+          ]}
+        />
       </Section>
-      {candidates > 0 && (
+
+      {ratio ? (
         <Section>
-          <Stats
-            items={[
-              { label: tr("Candidates"), value: candidates },
-              { label: tr("Invigilators available"), value: setup.invigilators.length },
-            ]}
-          />
+          <LimitInput
+            label={tr("One invigilator for every")}
+            unit={tr("candidates")}
+            value={ratio}
+            min={5}
+            max={200}
+            onChange={set}
+          >
+            <span className="font-size-xs text-iron-500">{tr("Every hall still gets at least one.")}</span>
+          </LimitInput>
+        </Section>
+      ) : (
+        <Section>
+          <Note><T>Each hall used by an exam gets one invigilator, however many candidates it seats.</T></Note>
         </Section>
       )}
+
+      {plan && plan.used.length > 0 && (
+        <Section label={tr("For this exam")} hint={tr("{{count}} candidates, filling the largest halls first.", { count: candidates })}>
+          <ul className="list-unstyled m-0 rounded-3 border d-flex flex-column font-size-sm" style={{ backgroundColor: "var(--surface-card, #fff)" }}>
+            {plan.used.map((hall, index) => (
+              <li key={hall.hall_id ?? hall.hall_name} className={`d-flex align-items-center gap-2 p-2 ${index ? "border-top" : ""}`} style={{ minWidth: 0 }}>
+                <span className="d-flex flex-column flex-grow-1" style={{ minWidth: 0 }}>
+                  <span className="fw-medium text-truncate" title={hall.hall_name}>{hall.hall_name ?? tr("Hall")}</span>
+                  <span className="font-size-xs text-iron-500 tabular-nums">{tr("{{seated}} of {{capacity}} seats", { seated: hall.seated, capacity: hall.capacity })}</span>
+                </span>
+                <span className="font-size-xs fw-semibold tabular-nums text-nowrap">
+                  {hall.invigilators === 1 ? tr("1 invigilator") : tr("{{count}} invigilators", { count: hall.invigilators })}
+                </span>
+              </li>
+            ))}
+            <li className="d-flex align-items-center justify-content-between gap-2 p-2 border-top">
+              <span className="text-iron-500"><T>Needed</T></span>
+              <span className={`fw-semibold tabular-nums ${short ? "text-warning-emphasis" : ""}`}>
+                {tr("{{needed}} of {{available}} available", { needed: plan.total, available })}
+              </span>
+            </li>
+          </ul>
+          {short > 0 && (
+            <Note icon="lucide:triangle-alert">
+              {tr("{{count}} more invigilators are needed than this exam has. Raise the number of candidates each, or add invigilators to the exam.", { count: short })}
+            </Note>
+          )}
+          {plan.unseated > 0 && (
+            <Note icon="lucide:triangle-alert">{tr("The halls seat {{count}} fewer candidates than sit the exam.", { count: plan.unseated })}</Note>
+          )}
+        </Section>
+      )}
+
       <Section>
         <Note><T>Nobody invigilates an exam for a course they teach. That rule is always applied.</T></Note>
       </Section>
@@ -992,7 +1057,7 @@ export const InvigilationEditor = makeExamConstraintEditor({
       step: "RATIO",
       get label() { return tr("Invigilators"); },
       get title() { return tr("Invigilators per hall"); },
-      get description() { return tr("One per hall, or one for a number of candidates."); },
+      get description() { return tr("One per hall, or one for every so many candidates."); },
       get outline() { return tr("How many candidates one invigilator watches."); },
       Component: InvigilationStep,
     },
