@@ -9,6 +9,10 @@ export const getResitTimetableConstraints = async () => (await axiosInstance.get
 export const getResitSchedulingData = async (resitExamId) =>
   (await axiosInstance.get(`${BASE}/resit-exam/${resitExamId}/scheduling-data`)).data;
 
+// The times each course's resit can be requested at, checked as generation would place them.
+export const getResitCourseSlotOptions = async (resitExamId, body) =>
+  (await axiosInstance.post(`${BASE}/resit-exam/${resitExamId}/course-slot-options`, body)).data;
+
 export const getResitTimetableVersions = async (resitExamId) =>
   (await axiosInstance.get(`${BASE}/resit-exam/${resitExamId}/versions`)).data;
 

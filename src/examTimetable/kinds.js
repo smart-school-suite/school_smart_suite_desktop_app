@@ -13,6 +13,8 @@ import {
 } from "../Slices/ExamTimetable/examTimetableSlice";
 import { resitTimetableActions } from "../Slices/ResitTimetable/resitTimetableSlice";
 import { ExamDropdown, ResitExamDropdown } from "./OwnerDropdown";
+import { getExamCourseSlotOptions } from "../services/examTimetableGeneration";
+import { getResitCourseSlotOptions } from "../services/resitTimetableGeneration";
 import { tr } from "../i18n/T";
 
 /**
@@ -29,6 +31,8 @@ export const EXAM_TIMETABLE_KIND = Object.freeze({
   keys: EXAM_TIMETABLE_KEYS,
   queries: examTimetableQueries,
   mutations: examTimetableMutations,
+  // Checks each requested time as generation would place it.
+  getSlotOptions: getExamCourseSlotOptions,
   actions: {
     setOwner: setTimetableExam,
     setVersion: setExamTimetableVersion,
@@ -74,6 +78,7 @@ export const RESIT_TIMETABLE_KIND = Object.freeze({
   keys: RESIT_TIMETABLE_KEYS,
   queries: resitTimetableQueries,
   mutations: resitTimetableMutations,
+  getSlotOptions: getResitCourseSlotOptions,
   actions: {
     setOwner: resitTimetableActions.setTimetableExam,
     setVersion: resitTimetableActions.setExamTimetableVersion,
