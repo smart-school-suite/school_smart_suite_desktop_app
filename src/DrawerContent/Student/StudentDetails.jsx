@@ -11,7 +11,7 @@ import { assetUrl } from "../../utils/assets";
 import { Fact, Section, show } from "../../components/Details/DetailParts";
 import { Row, formatDate } from "../Finance/FeeTransactionDetails";
 import T, { tr } from "../../i18n/T";
-import { translateServer } from "../../i18n/serverText";
+import { translateServer, translateName } from "../../i18n/serverText";
 
 // Activation (sub_status) in the words the activation code pages use.
 const ACTIVATION_LABEL = {
@@ -129,7 +129,7 @@ function StudentDetails({ handleClose, drawerData }) {
                   {show(PAYMENT_FORMAT_LABEL[s.payment_format] ?? s.payment_format)}
                 </Row>
                 <Row label={tr("Admitted")}>{formatDate(s.created_at, DAY)}</Row>
-                <Row label={tr("Heard about us")}>{show(s.student_source?.name)}</Row>
+                <Row label={tr("Heard about us")}>{show(translateName(s.student_source?.name))}</Row>
               </div>
             </Section>
 
@@ -161,7 +161,7 @@ function StudentDetails({ handleClose, drawerData }) {
                       [tr("Phone"), guardian.phone],
                       [tr("Email"), guardian.email],
                       [tr("Address"), guardian.address],
-                      [tr("Language"), capitalize(guardian.preferred_language)],
+                      [tr("Language"), capitalize(translateName(guardian.preferred_language))],
                     ].map(([label, value]) => (
                       <Fragment key={label}>
                         <Row label={label}>{show(value)}</Row>

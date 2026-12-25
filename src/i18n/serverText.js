@@ -84,6 +84,18 @@ export function translateServer(text) {
   return text;
 }
 
+const titleCase = (value) => value.replace(/\b\w/g, (letter) => letter.toUpperCase());
+
+export function translateName(value) {
+  if (typeof value !== "string" || !value.trim()) return value;
+  const language = i18n.language;
+  const trimmed = value.trim();
+  const candidate = [trimmed, trimmed.toLowerCase(), titleCase(trimmed.toLowerCase())].find((text) =>
+    i18n.exists(text, { ns: [SERVER_NS, "pages"], keySeparator: false, lng: language }),
+  );
+  return candidate ? lookup(candidate, language) : value;
+}
+
 export const translateServerError = (error) =>
   error
     ? {

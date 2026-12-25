@@ -23,7 +23,7 @@ import FormErrorBanner from "../../components/errors/FormErrorBanner";
 import { useFormError } from "../../hooks/form/useFormError";
 import Button from "../../components/Buttons/Button";
 import T, { tr } from "../../i18n/T";
-import { translateServer } from "../../i18n/serverText";
+import { translateServer, translateName } from "../../i18n/serverText";
 function UpdateGuardian({ handleClose, drawerData }) {
   const { id: parentId } = drawerData;
   const {
@@ -179,8 +179,8 @@ function UpdateGuardian({ handleClose, drawerData }) {
                 <T>Preferred Contact Method</T>
               </label>
               <CustomDropdown
-                data={contactMethod}
-                displayKey={["name"]}
+                data={contactMethod.map((item) => ({ ...item, label: translateName(item.name) }))}
+                displayKey={["label"]}
                 valueKey={["name"]}
                 direction="up"
                 onSelect={(value) =>
@@ -200,8 +200,8 @@ function UpdateGuardian({ handleClose, drawerData }) {
                 <T>Preferred Language of Communication</T>
               </label>
               <CustomDropdown
-                data={languages}
-                displayKey={["name"]}
+                data={languages.map((item) => ({ ...item, label: translateName(item.name) }))}
+                displayKey={["label"]}
                 valueKey={["name"]}
                 direction="up"
                 onSelect={(value) =>

@@ -39,12 +39,14 @@ export function parentColDefs({ ActionComponent }) {
       headerName: tr("Contact Method"),
       hide: false,
       cellRenderer: TextComponent,
+      cellRendererParams: { translate: true },
     }),
     textColumn({
       field: "language",
       headerName: tr("Language"),
       hide: false,
       cellRenderer: TextComponent,
+      cellRendererParams: { translate: true },
     }),
     dateColumn({
       field: "created_at",

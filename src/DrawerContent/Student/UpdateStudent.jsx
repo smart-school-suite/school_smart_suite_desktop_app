@@ -24,7 +24,7 @@ import FormErrorBanner from "../../components/errors/FormErrorBanner";
 import { useFormError } from "../../hooks/form/useFormError";
 import Button from "../../components/Buttons/Button";
 import T, { tr } from "../../i18n/T";
-import { translateServer } from "../../i18n/serverText";
+import { translateServer, translateName } from "../../i18n/serverText";
 function UpdateStudent({ drawerData, handleClose }) {
   const { id: studentId } = drawerData;
   const {
@@ -297,8 +297,8 @@ function UpdateStudent({ drawerData, handleClose }) {
                     <T>Student Source</T> <span className="text-iron-400 fw-normal">(optional)</span>
                   </label>
                   <CustomDropdown
-                    data={studentSource?.data || []}
-                    displayKey={["name", "description"]}
+                    data={(studentSource?.data || []).map((source) => ({ ...source, label: translateName(source.name), note: translateName(source.description) }))}
+                    displayKey={["label", "note"]}
                     valueKey={["id"]}
                     direction="up"
                     onSelect={(value) =>
