@@ -56,7 +56,7 @@ function CreateJointCourse({ handleClose }) {
   const { mutate: createCourseMutation, isPending } =
     useCreateJointCourse(handleClose);
   const { formError, errorBannerRef, setClientError, handleServerError, clearFormError } =
-    useFormError("Failed To Create Joint Course");
+    useFormError(tr("Failed To Create Joint Course"));
   const { data: specialty, isFetching: isSpecailtyLoading } =
     useGetSpecialties();
   const { data: semesters, isLoading: isSemesterLoading } = useGetSemester();
@@ -87,11 +87,11 @@ function CreateJointCourse({ handleClose }) {
   const handleSubmit = async () => {
     const prevalidation = await handlePrevalidation();
     if (!allFieldsValid(prevalidation)) {
-      setClientError("Invalid Fields", "Some Fields Seem To Be Invalid Please Go Through the form and try again");
+      setClientError(tr("Invalid Fields"), tr("Some Fields Seem To Be Invalid Please Go Through the form and try again"));
       return;
     }
     if (!allFieldsValid(isFieldValid)) {
-      setClientError("Invalid Fields", "Some Fields Seem To Be Invalid Please Go Through the form and try again");
+      setClientError(tr("Invalid Fields"), tr("Some Fields Seem To Be Invalid Please Go Through the form and try again"));
       return;
     }
     clearFormError();
@@ -136,9 +136,9 @@ function CreateJointCourse({ handleClose }) {
                 max: 150,
                 required: true,
                 messages: {
-                  required: "Course Title Required",
-                  min: "Course Title Must Be Atleast 3 Characters Long",
-                  max: "Course Title Must Not Exceed 150 Characters",
+                  required: tr("Course Title Required"),
+                  min: tr("Course Title Must Be Atleast 3 Characters Long"),
+                  max: tr("Course Title Must Not Exceed 150 Characters"),
                 },
               })}
               ref={courseTitleRef}
@@ -163,9 +163,9 @@ function CreateJointCourse({ handleClose }) {
                   max: 10,
                   required: true,
                   messages: {
-                    required: "Course Code Required",
-                    min: "Course Code Must Be Atleast 3 Characters Long",
-                    max: "Course Code Must Not Exceed 10 Characters",
+                    required: tr("Course Code Required"),
+                    min: tr("Course Code Must Be Atleast 3 Characters Long"),
+                    max: tr("Course Code Must Not Exceed 10 Characters"),
                   },
                 })}
                 ref={courseCodeRef}
@@ -190,9 +190,9 @@ function CreateJointCourse({ handleClose }) {
                   required: true,
                   integerOnly: true,
                   messages: {
-                    required: "Course Credit Required",
-                    min: "Course Credit Must Be Atleast 1",
-                    max: "Course Credit Must Not Exceed 100",
+                    required: tr("Course Credit Required"),
+                    min: tr("Course Credit Must Be Atleast 1"),
+                    max: tr("Course Credit Must Not Exceed 100"),
                   },
                 })}
                 ref={courseCreditRef}
@@ -211,8 +211,8 @@ function CreateJointCourse({ handleClose }) {
               valueKey={["id"]}
               direction="up"
               isLoading={isCourseTypeLoading}
-              placeholder={"Select Course Type"}
-              errorMessage={"Course Type Required"}
+              placeholder={tr("Select Course Type")}
+              errorMessage={tr("Course Type Required")}
               onSelect={(value) =>
                 handleStateChange("type", value, setFormData)
               }
@@ -236,7 +236,7 @@ function CreateJointCourse({ handleClose }) {
               }
               isLoading={isSemesterLoading}
               error={errors.semester_id}
-              errorMessage="Semester Required"
+              errorMessage={tr("Semester Required")}
               onError={(msg) =>
                 handleStateChange("semester_id", msg, setErrors)
               }
@@ -257,8 +257,8 @@ function CreateJointCourse({ handleClose }) {
               valueKey={["id"]}
               direction="up"
               isLoading={isSpecailtyLoading}
-              placeholder={"Select Specialties"}
-              errorMessage={"Specialty Required"}
+              placeholder={tr("Select Specialties")}
+              errorMessage={tr("Specialty Required")}
               onSelect={(value) =>
                 handleStateChange("specialties", value, setFormData)
               }
@@ -280,9 +280,9 @@ function CreateJointCourse({ handleClose }) {
                 min: 10,
                 max: 1000,
                 messages: {
-                  required: "Course Description Required",
-                  min: "Course Description Must Be Atleast 10 Characters Long",
-                  max: "Course Description Must Not Exceed 1000 Characters",
+                  required: tr("Course Description Required"),
+                  min: tr("Course Description Must Be Atleast 10 Characters Long"),
+                  max: tr("Course Description Must Not Exceed 1000 Characters"),
                 },
               })}
               onValidationChange={(value) =>
@@ -290,8 +290,8 @@ function CreateJointCourse({ handleClose }) {
               }
               placeholder={
                 formData.course_title
-                  ? `Enter A Short Description For ${formData.course_title}`
-                  : "Enter A Short Description Of The Course"
+                  ? tr("Enter A Short Description For {{course_title}}", { course_title: formData.course_title })
+                  : tr("Enter A Short Description Of The Course")
               }
               ref={descriptionRef}
               value={formData.description}

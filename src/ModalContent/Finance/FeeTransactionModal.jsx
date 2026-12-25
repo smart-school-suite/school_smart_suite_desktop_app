@@ -56,29 +56,29 @@ const COPY = {
   reverse: {
     title: (single) => (single ? tr("Reverse Payment") : tr("Reverse Payments")),
     confirm: (single) => (single ? tr("Reverse Payment") : tr("Reverse Payments")),
-    error: "Failed To Reverse Payment",
+    get error() { return tr("Failed To Reverse Payment"); },
     consequences: (single, fee) => [
       single
-        ? `The amount is taken off the ${fee}, which goes back to unpaid or partially paid.`
-        : `The amounts are taken off their ${fee}s, which go back to unpaid or partially paid.`,
-      `${single ? tr("The student is") : tr("Each student is")} notified that the payment was reversed.`,
-      "The transaction is removed and can't be restored. To take the money again, record a new payment.",
+        ? tr("The amount is taken off the {{fee}}, which goes back to unpaid or partially paid.", { fee })
+        : tr("The amounts are taken off their {{fee}}s, which go back to unpaid or partially paid.", { fee }),
+      tr("{{value}} notified that the payment was reversed.", { value: single ? tr("The student is") : tr("Each student is") }),
+      tr("The transaction is removed and can't be restored. To take the money again, record a new payment."),
     ],
   },
   delete: {
     title: (single) => (single ? tr("Delete Transaction") : tr("Delete Transactions")),
     confirm: (single) => (single ? tr("Delete Transaction") : tr("Delete Transactions")),
-    error: "Failed To Delete Transaction",
+    get error() { return tr("Failed To Delete Transaction"); },
     consequences: (single, fee, balanceSynced = true) => [
       balanceSynced
         ? single
-          ? `The record is removed and the ${fee}'s balance and status are recalculated from the payments left.`
-          : `The records are removed and each ${fee}'s balance and status are recalculated from the payments left.`
+          ? tr("The record is removed and the {{fee}}'s balance and status are recalculated from the payments left.", { fee })
+          : tr("The records are removed and each {{fee}}'s balance and status are recalculated from the payments left.", { fee })
         : single
-          ? `Only the record is removed: the amount already counted as paid on the ${fee} stays as it is. To take the money off the ${fee}, reverse the payment instead.`
-          : `Only the records are removed: the amounts already counted as paid on the ${fee}s stay as they are. To take the money off the ${fee}s, reverse the payments instead.`,
-      "No notification is sent. Use this for payments entered by mistake; to undo a real payment, reverse it.",
-      "This can't be undone.",
+          ? tr("Only the record is removed: the amount already counted as paid on the {{fee}} stays as it is. To take the money off the {{fee}}, reverse the payment instead.", { fee })
+          : tr("Only the records are removed: the amounts already counted as paid on the {{fee}}s stay as they are. To take the money off the {{fee}}s, reverse the payments instead.", { fee }),
+      tr("No notification is sent. Use this for payments entered by mistake; to undo a real payment, reverse it."),
+      tr("This can't be undone."),
     ],
   },
 };

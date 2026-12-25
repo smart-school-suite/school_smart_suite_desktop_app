@@ -15,7 +15,7 @@ function DeleteElectionType({ handleClose, rowData }) {
       nouns={tr("election types")}
       items={rowData ? [{ id: rowData.id, label: labelOf(rowData, "election_title", "name") }] : []}
       outcomes={OUTCOMES}
-      errorTitle="Failed To Delete Election Type"
+      errorTitle={tr("Failed To Delete Election Type")}
       onDelete={(options) => mutate(rowData?.id, options)}
       isPending={isPending}
       handleClose={handleClose}

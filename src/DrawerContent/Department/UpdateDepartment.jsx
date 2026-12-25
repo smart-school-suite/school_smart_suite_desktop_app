@@ -19,7 +19,7 @@ import {
 } from "../../utils/functions";
 import { RichTextEditor } from "../../components/FormComponents/RichTextEditor/RichTextEditor";
 import Button from "../../components/Buttons/Button";
-import T from "../../i18n/T";
+import T, { tr } from "../../i18n/T";
 import { translateServer } from "../../i18n/serverText";
 function UpdateDepartment({ handleClose, drawerData }) {
   const { mutate: updateDepartment, isPending } =
@@ -30,7 +30,7 @@ function UpdateDepartment({ handleClose, drawerData }) {
     setClientError,
     handleServerError,
     clearFormError,
-  } = useFormError("Failed To Update Department");
+  } = useFormError(tr("Failed To Update Department"));
   const { id: departmentId, department_name, description } = drawerData;
   const {
     data: departmentDetails,
@@ -64,16 +64,16 @@ function UpdateDepartment({ handleClose, drawerData }) {
   const handleDepartmentUpdate = () => {
     if (optionalValidateObject(isFieldValid) == false) {
       setClientError(
-        "Invalid Fields",
-        "Please ensure all fields are valid before updating.",
+        tr("Invalid Fields"),
+        tr("Please ensure all fields are valid before updating."),
       );
       return;
     }
 
     if (hasNonEmptyValue(formData) == false) {
       setClientError(
-        "Nothing to Update",
-        "Please ensure all fields are filled before updating.",
+        tr("Nothing to Update"),
+        tr("Please ensure all fields are filled before updating."),
       );
       return;
     }
@@ -133,8 +133,8 @@ function UpdateDepartment({ handleClose, drawerData }) {
                       max: 100,
                       required: false,
                       messages: {
-                        min: "Department Name Must Be Atleast 3 characters Long",
-                        max: "Department Description Must Not Exceed 100 Characters",
+                        min: tr("Department Name Must Be Atleast 3 characters Long"),
+                        max: tr("Department Description Must Not Exceed 100 Characters"),
                       },
                     })}
                     value={formData.department_name}
@@ -156,8 +156,8 @@ function UpdateDepartment({ handleClose, drawerData }) {
                       max: 1000,
                       required: false,
                       messages: {
-                        min: "Description Must Be Atleast 10 characters long",
-                        max: "Description Must Not Exceed 1000 characters",
+                        min: tr("Description Must Be Atleast 10 characters long"),
+                        max: tr("Description Must Not Exceed 1000 characters"),
                       },
                     })}
                     value={formData.description}

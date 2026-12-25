@@ -3,6 +3,7 @@ import { useSelector } from "react-redux";
 import { useSemesterCourses } from "../../../../../hooks/semesterTimetableHelper/useSlotSuggestions";
 import { REQUEST_CONSTRAINTS } from "../../../../../utils/semesterTimetable/requestedSlots";
 import { TimelineReviewStep } from "../../RequestedSlots/TimelineReviewStep";
+import { tr } from "../../../../../i18n/T";
 
 const listOf = (response) => (Array.isArray(response?.data) ? response.data : Array.isArray(response) ? response : []);
 
@@ -23,7 +24,7 @@ function CourseRequestedSlotReviewStep(props) {
       nameOf={nameOf}
       noun={{ one: "course", many: "courses" }}
       builderStep="COURSE_REQUESTED_SLOT_BUILDER_STEP"
-      savedTitle="Time slots saved"
+      savedTitle={tr("Time slots saved")}
     />
   );
 }

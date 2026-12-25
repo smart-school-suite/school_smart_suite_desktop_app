@@ -144,10 +144,10 @@ export function ResitFeeTransactionDetails({ drawerData, handleClose }) {
     <FeeTransactionDetails
       transaction={t}
       handleClose={handleClose}
-      feeLabel="Resit fee"
+      feeLabel={tr("Resit fee")}
       feeRows={[
-        { label: "Course", value: [t.course_code, t.course_title].filter(Boolean).join(" · ") },
-        { label: "Exam", value: t.exam_name },
+        { label: tr("Course"), value: [t.course_code, t.course_title].filter(Boolean).join(" · ") },
+        { label: tr("Exam"), value: t.exam_name },
       ]}
       fee={{ amount: t.resit_fee, paid: t.amount_paid, balance: t.balance, status: t.payment_status }}
     />
@@ -160,11 +160,11 @@ export function AdditionalFeeTransactionDetails({ drawerData, handleClose }) {
     <FeeTransactionDetails
       transaction={t}
       handleClose={handleClose}
-      feeLabel="Additional fee"
+      feeLabel={tr("Additional fee")}
       feeRows={[
-        { label: "Category", value: t.category },
-        { label: "Reason", value: t.reason },
-        { label: "Due date", value: t.due_date ? formatDate(t.due_date, "dd MMM yyyy") : null },
+        { label: tr("Category"), value: t.category },
+        { label: tr("Reason"), value: t.reason },
+        { label: tr("Due date"), value: t.due_date ? formatDate(t.due_date, "dd MMM yyyy") : null },
       ]}
       fee={{ amount: t.additional_fees, paid: t.amount_paid, balance: t.balance, status: t.fee_status }}
     />
@@ -177,8 +177,8 @@ export function RegistrationFeeTransactionDetails({ drawerData, handleClose }) {
     <FeeTransactionDetails
       transaction={t}
       handleClose={handleClose}
-      feeLabel="Registration fee"
-      feeRows={[{ label: "Academic year", value: t.school_year }]}
+      feeLabel={tr("Registration fee")}
+      feeRows={[{ label: tr("Academic year"), value: t.school_year }]}
       fee={{ amount: t.registration_fee, paid: t.amount_paid, balance: t.balance, status: t.fee_status }}
     />
   );
@@ -190,10 +190,10 @@ export function TuitionFeeTransactionDetails({ drawerData, handleClose }) {
     <FeeTransactionDetails
       transaction={t}
       handleClose={handleClose}
-      feeLabel="Tuition fee"
+      feeLabel={tr("Tuition fee")}
       feeRows={[
-        { label: "Department", value: t.department_name },
-        { label: "Academic year", value: t.school_year },
+        { label: tr("Department"), value: t.department_name },
+        { label: tr("Academic year"), value: t.school_year },
       ]}
       fee={{ amount: t.tuition_fee, paid: t.amount_paid, balance: t.balance, status: t.fee_status }}
     />

@@ -2,13 +2,13 @@ import { useBulkReverserResitTransactions } from "../../hooks/studentResit/useBu
 import FormErrorBanner from "../../components/errors/FormErrorBanner";
 import { useFormError } from "../../hooks/form/useFormError";
 import Button, { CloseButton } from "../../components/Buttons/Button";
-import T from "../../i18n/T";
+import T, { tr } from "../../i18n/T";
 function BulkReverseResitFeeTransaction({ handleClose, bulkData, resetAll }) {
   const formattedData = bulkData.map((items) => ({ transaction_id: items.id }));
   const { mutate: reverseTransaction, isPending } =
     useBulkReverserResitTransactions(handleClose, resetAll);
   const { formError, errorBannerRef, handleServerError, clearFormError } =
-    useFormError("Failed To Bulk Reverse Resit Fee Transaction");
+    useFormError(tr("Failed To Bulk Reverse Resit Fee Transaction"));
   const handleBulkReverseTransaction = () => {
     clearFormError();
     reverseTransaction({ transactionIds: formattedData }, { onError: handleServerError });

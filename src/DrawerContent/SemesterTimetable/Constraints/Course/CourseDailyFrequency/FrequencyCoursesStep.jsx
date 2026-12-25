@@ -68,7 +68,7 @@ function FrequencyCoursesStep({ nextStep, previousStep }) {
         height="100%"
         mascotHeight={MASCOT_HEIGHT}
         title={tr("No matching courses")}
-        description={`No course matches "${debouncedSearch}". Try a title, code, type or teacher.`}
+        description={tr("No course matches \"{{debouncedSearch}}\". Try a title, code, type or teacher.", { debouncedSearch })}
         actions={
           <Button variant="secondary" onClick={() => setSearch("")}>
             <T>Clear search</T>
@@ -91,14 +91,14 @@ function FrequencyCoursesStep({ nextStep, previousStep }) {
   return (
     <WizardStep
       title={tr("Courses with their own maximum")}
-      description={`Optional. Every other course keeps ${isValidFrequency(limits.max_frequency) ? formatPeriods(limits.max_frequency) : "the default"} a day.`}
+      description={tr("Optional. Every other course keeps {{isValidFrequency}} a day.", { isValidFrequency: isValidFrequency(limits.max_frequency) ? formatPeriods(limits.max_frequency) : tr("the default") })}
       footer={
         <WizardFooter
           onBack={previousStep}
           onNext={nextStep}
-          nextLabel="Review limits"
+          nextLabel={tr("Review limits")}
           nextDisabled={!allValid}
-          hint="Each course needs a maximum of at least 1 period"
+          hint={tr("Each course needs a maximum of at least 1 period")}
         />
       }
     >
@@ -122,7 +122,7 @@ function FrequencyCoursesStep({ nextStep, previousStep }) {
         </Section>
       )}
 
-      <Section label={tr("Courses")} hint="Pick a course to give it its own maximum">
+      <Section label={tr("Courses")} hint={tr("Pick a course to give it its own maximum")}>
         <div className="d-flex flex-column gap-3">
           <SearchInput
             placeholder={tr("Search by title, code, type or teacher")}

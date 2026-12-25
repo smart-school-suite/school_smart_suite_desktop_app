@@ -79,7 +79,7 @@ function LimitInput({ label, scope, unit, hint, value, onChange, min = 0, max = 
     size: "lg",
     icon: direction > 0 ? Plus : Minus,
     "aria-label": `${direction > 0 ? tr("Increase") : tr("Decrease")} ${label.toLowerCase()}`,
-    title: direction > 0 ? `Increase (↑ or +, up to ${max})` : `Decrease (↓ or −, down to ${min})`,
+    title: direction > 0 ? tr("Increase (↑ or +, up to {{max}})", { max }) : tr("Decrease (↓ or −, down to {{min}})", { min }),
     disabled: direction > 0 ? atMax : atMin,
     onPointerDown: hold(direction),
     onPointerUp: stop,

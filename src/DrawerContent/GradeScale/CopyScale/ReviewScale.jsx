@@ -50,7 +50,7 @@ function ReviewScale({ stepBar, handleClose, requestClose, previousStep, drawerD
       <div className="drawer-content p-2 font-size-sm" style={{ paddingBottom: "6rem" }}>
         <div className="d-flex flex-column gap-3">
           <div className="d-flex flex-row align-items-center justify-content-between gap-3 flex-wrap">
-            <CategorySummary category={source} label="Copy from" />
+            <CategorySummary category={source} label={tr("Copy from")} />
             <CopyTargetSummary drawerData={drawerData} />
           </div>
 

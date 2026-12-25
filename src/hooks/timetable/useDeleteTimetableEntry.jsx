@@ -4,6 +4,7 @@ import toast from "react-hot-toast";
 import ToastSuccess from "../../components/Toast/ToastSuccess";
 import ToastWarning from "../../components/Toast/ToastWarning";
 import ToastDanger from "../../components/Toast/ToastDanger";
+import { tr } from "../../i18n/T";
 export const useDeleteTimetableEntry = (handleClose) => {
   const queryClient = useQueryClient();
   return useMutation({
@@ -14,8 +15,8 @@ export const useDeleteTimetableEntry = (handleClose) => {
       });
       toast.custom(
         <ToastSuccess
-          title={"Timetable Entry Deleted Successfully"}
-          description={"Your timetable entry has been deleted successfully."}
+          title={tr("Timetable Entry Deleted Successfully")}
+          description={tr("Your timetable entry has been deleted successfully.")}
         />
       );
     },

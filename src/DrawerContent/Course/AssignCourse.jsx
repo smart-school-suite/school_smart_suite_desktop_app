@@ -18,7 +18,7 @@ function AssignCourse({ handleClose, drawerData }) {
     handleClose,
   );
   const { formError, errorBannerRef, handleServerError, clearFormError } =
-    useFormError("Failed To Assign Course");
+    useFormError(tr("Failed To Assign Course"));
 
   const [selected, setSelected] = useState(null);
   const [search, setSearch] = useState("");
@@ -102,7 +102,7 @@ function AssignCourse({ handleClose, drawerData }) {
               disabled={!selected}
               loading={isPending}
             >
-              {selected ? `Assign ${selected.name}` : "Assign Teacher"}
+              {selected ? `Assign ${selected.name}` : tr("Assign Teacher")}
             </Button>
           </div>
         </div>

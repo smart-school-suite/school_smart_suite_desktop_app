@@ -166,8 +166,8 @@ function RemovePermissions({ schoolAdminId }) {
           {filteredPermissions.length === 0 && !isFetching ? (
             <div className="text-center mt-4">
               {debouncedSearchTerm
-                ? "No matching permissions found."
-                : "No assignable permissions found."}
+                ? tr("No matching permissions found.")
+                : tr("No assignable permissions found.")}
             </div>
           ) : (
             filteredPermissions.map((category) => {
@@ -213,7 +213,7 @@ function RemovePermissions({ schoolAdminId }) {
                       <div className="d-flex flex-column">
                         <span className="font-size-sm">{permission.name}</span>
                         <span className="font-size-sm fw-light">
-                          {permission.description || "Permission Description"}
+                          {permission.description || tr("Permission Description")}
                         </span>
                       </div>
                       <div>
@@ -247,7 +247,7 @@ function RemovePermissions({ schoolAdminId }) {
                 });
               });
               return (
-                allPermissionsMap.get(id) || `Unknown Permission (ID: ${id})`
+                allPermissionsMap.get(id) || tr("Unknown Permission (ID: {{id}})", { id })
               );
             });
             revokePermissions({
@@ -467,8 +467,8 @@ function AssignablePermissions({ schoolAdminId }) {
           {filteredPermissions.length === 0 && !isFetching ? (
             <div className="text-center mt-4">
               {debouncedSearchTerm
-                ? "No matching permissions found."
-                : "No assignable permissions found."}
+                ? tr("No matching permissions found.")
+                : tr("No assignable permissions found.")}
             </div>
           ) : (
             filteredPermissions.map((category) => {
@@ -514,7 +514,7 @@ function AssignablePermissions({ schoolAdminId }) {
                       <div className="d-flex flex-column">
                         <span className="font-size-sm">{permission.name}</span>
                         <span className="font-size-sm fw-light">
-                          {permission.description || "Permission Description"}
+                          {permission.description || tr("Permission Description")}
                         </span>
                       </div>
                       <div>
@@ -548,7 +548,7 @@ function AssignablePermissions({ schoolAdminId }) {
                 });
               });
               return (
-                allPermissionsMap.get(id) || `Unknown Permission (ID: ${id})`
+                allPermissionsMap.get(id) || tr("Unknown Permission (ID: {{id}})", { id })
               );
             });
 
@@ -582,9 +582,9 @@ function ManagePermission({ rowData, handleClose }) {
   };
 
   const toggleOptions = [
-    { key: "assignablePermission", label: "Assignable Permissions" },
-    { key: "removablePermission", label: "Removable Permissions" },
-    { key: "assignedPermission", label: "Assigned Permissions" },
+    { key: "assignablePermission", label: tr("Assignable Permissions") },
+    { key: "removablePermission", label: tr("Removable Permissions") },
+    { key: "assignedPermission", label: tr("Assigned Permissions") },
   ];
 
   return (

@@ -3,10 +3,10 @@ import { formatLimit, formatMoney } from "../../utils/subscription/planDisplay";
 import { tr } from "../../i18n/T";
 
 const changeLook = (baseline, monochrome) => ({
-  up: { icon: TrendingUp, className: monochrome ? "text-iron-800" : "text-primary-600", label: `More than ${baseline}` },
-  same: { icon: Check, className: monochrome ? "text-iron-500" : "text-fern-500", label: `Same as ${baseline}` },
-  down: { icon: ArrowDown, className: "text-iron-400", label: `Less than ${baseline}` },
-  included: { icon: Check, className: monochrome ? "text-iron-600" : "text-fern-500", label: "Included" },
+  up: { icon: TrendingUp, className: monochrome ? "text-iron-800" : "text-primary-600", label: tr("More than {{baseline}}", { baseline }) },
+  same: { icon: Check, className: monochrome ? "text-iron-500" : "text-fern-500", label: tr("Same as {{baseline}}", { baseline }) },
+  down: { icon: ArrowDown, className: "text-iron-400", label: tr("Less than {{baseline}}", { baseline }) },
+  included: { icon: Check, className: monochrome ? "text-iron-600" : "text-fern-500", label: tr("Included") },
 });
 
 /**

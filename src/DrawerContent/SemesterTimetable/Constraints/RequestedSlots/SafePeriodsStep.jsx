@@ -130,12 +130,12 @@ export function SafePeriodsStep({ config, field, subjects, subjectsLoading, noun
           onNext={nextStep}
           nextLabel={`Review ${config.noun.many}`}
           nextDisabled={total === 0}
-          hint="Pick at least one period"
+          hint={tr("Pick at least one period")}
         />
       }
     >
       {days.length === 0 ? (
-        <EmptyState title={tr("No days selected")} text={`Go back and choose the days these ${config.noun.many} apply to.`} />
+        <EmptyState title={tr("No days selected")} text={tr("Go back and choose the days these {{many}} apply to.", { many: config.noun.many })} />
       ) : (
         <>
           <SegmentedTabs
@@ -151,7 +151,7 @@ export function SafePeriodsStep({ config, field, subjects, subjectsLoading, noun
 
           <TabPanel panelKey={day}>
             {!layout ? (
-              <EmptyState icon="lucide:clock-alert" title={`No periods on ${dayLabel(day)} yet`} text="Set the operating hours and period length first." />
+              <EmptyState icon="lucide:clock-alert" title={tr("No periods on {{dayLabel}} yet", { dayLabel: dayLabel(day) })} text={tr("Set the operating hours and period length first.")} />
             ) : subjects.length === 0 && !subjectsLoading ? (
               <EmptyState
                 icon="lucide:list-checks"
@@ -165,8 +165,8 @@ export function SafePeriodsStep({ config, field, subjects, subjectsLoading, noun
             ) : !loading && visible.length === 0 ? (
               <EmptyState
                 icon="lucide:calendar-x-2"
-                title={`No selected ${noun.one} has a free period on ${dayLabel(day)}`}
-                text={`Every period is already taken for them. Try another day or other ${noun.many}.`}
+                title={tr("No selected {{one}} has a free period on {{dayLabel}}", { one: noun.one, dayLabel: dayLabel(day) })}
+                text={tr("Every period is already taken for them. Try another day or other {{many}}.", { many: noun.many })}
               />
             ) : (
               <div className="d-flex flex-column gap-3">
@@ -221,7 +221,7 @@ function SubjectPeriods({ row, onToggle }) {
                     <span className="cw-period__text">
                       <span className="cw-period__range">{rangeLabel(period.startTime, period.endTime)}</span>
                       <span className="cw-period__length">
-                        {period.request && !period.safe ? "No longer free" : blocked ? period.takenBy : spellDuration(period.end - period.start)}
+                        {period.request && !period.safe ? tr("No longer free") : blocked ? period.takenBy : spellDuration(period.end - period.start)}
                       </span>
                     </span>
                     {period.request && (
@@ -236,7 +236,7 @@ function SubjectPeriods({ row, onToggle }) {
           </ul>
           {unsafe.length > 0 && (
             <Note icon="lucide:triangle-alert">
-              {unsafe.length === 1 ? "One picked period is" : `${unsafe.length} picked periods are`} no longer free for {subject.name}. Click {unsafe.length === 1 ? "it" : "them"} to remove.
+              {unsafe.length === 1 ? tr("One picked period is") : tr("{{unsafeCount}} picked periods are", { unsafeCount: unsafe.length })} no longer free for {subject.name}. Click {unsafe.length === 1 ? "it" : "them"} to remove.
             </Note>
           )}
         </>

@@ -14,7 +14,7 @@ import {
 } from "../../../../Slices/SemesterTimetable/semesterTimetableSlice";
 import { useDispatch, useSelector } from "react-redux";
 import { timeRangeSchema } from "../../../../utils/validation";
-import T from "../../../../i18n/T";
+import T, { tr } from "../../../../i18n/T";
 function OperationalPeriod({ handleClose }) {
   const daysOfWeekRef = useRef();
   const operationalPeriodState = useSelector(
@@ -79,8 +79,8 @@ function OperationalPeriod({ handleClose }) {
               valueKey={["value"]}
               direction="up"
               isLoading={false}
-              placeholder={"Select Operational Days"}
-              errorMessage={"Operational Days Required"}
+              placeholder={tr("Select Operational Days")}
+              errorMessage={tr("Operational Days Required")}
               value={operationalPeriodState.operational_days}
               onError={(error) => {}}
               error={null}

@@ -77,7 +77,7 @@ function UpdateJointCourse({ handleClose, drawerData }) {
     setClientError,
     handleServerError,
     clearFormError,
-  } = useFormError("Failed To Update Joint Course");
+  } = useFormError(tr("Failed To Update Joint Course"));
 
   useEffect(() => {
     if (courseDetails?.data) {
@@ -107,15 +107,15 @@ function UpdateJointCourse({ handleClose, drawerData }) {
   const handleSubmit = async () => {
     if (optionalValidateObject(isValid) == false) {
       setClientError(
-        "Invalid Fields",
-        "Please Ensure All Fields Are Valid Before Submitting",
+        tr("Invalid Fields"),
+        tr("Please Ensure All Fields Are Valid Before Submitting"),
       );
       return;
     }
     if (hasNonEmptyValue(formData) == false) {
       setClientError(
-        "Nothing To Update",
-        "Please Ensure Atleast One Field Is Updated Before Submitting",
+        tr("Nothing To Update"),
+        tr("Please Ensure Atleast One Field Is Updated Before Submitting"),
       );
       return;
     }
@@ -188,8 +188,8 @@ function UpdateJointCourse({ handleClose, drawerData }) {
                       max: 150,
                       required: false,
                       messages: {
-                        min: "Course Title Must Be Atleast 3 Characters Long",
-                        max: "Course Title Must Not Exceed 150 Characters",
+                        min: tr("Course Title Must Be Atleast 3 Characters Long"),
+                        max: tr("Course Title Must Not Exceed 150 Characters"),
                       },
                     })}
                     value={formData.course_title}
@@ -212,8 +212,8 @@ function UpdateJointCourse({ handleClose, drawerData }) {
                         min: 3,
                         max: 10,
                         messages: {
-                          min: "Course Code Must Be Atleast 3 Characters Long",
-                          max: "Course Code Must Not Exceed 10 Characters",
+                          min: tr("Course Code Must Be Atleast 3 Characters Long"),
+                          max: tr("Course Code Must Not Exceed 10 Characters"),
                         },
                       })}
                       value={formData.course_code}
@@ -236,8 +236,8 @@ function UpdateJointCourse({ handleClose, drawerData }) {
                         required: false,
                         integerOnly: true,
                         messages: {
-                          min: "Course Credit Must Be Atleast 1",
-                          max: "Course Code Must Not Exceed 10",
+                          min: tr("Course Credit Must Be Atleast 1"),
+                          max: tr("Course Code Must Not Exceed 10"),
                         },
                       })}
                       value={formData.credit}
@@ -255,8 +255,8 @@ function UpdateJointCourse({ handleClose, drawerData }) {
                     valueKey={["id"]}
                     direction="up"
                     isLoading={isCourseTypeLoading}
-                    placeholder={"Select Course Type"}
-                    errorMessage={"Course Type Required"}
+                    placeholder={tr("Select Course Type")}
+                    errorMessage={tr("Course Type Required")}
                     onSelect={(value) =>
                       handleStateChange("type", value, setFormData)
                     }
@@ -301,8 +301,8 @@ function UpdateJointCourse({ handleClose, drawerData }) {
                     valueKey={["id"]}
                     direction="up"
                     isLoading={isSpecailtyLoading}
-                    placeholder={"Select Specialties"}
-                    errorMessage={"Specialty Required"}
+                    placeholder={tr("Select Specialties")}
+                    errorMessage={tr("Specialty Required")}
                     onSelect={(value) =>
                       handleStateChange("specialties", value, setFormData)
                     }
@@ -326,8 +326,8 @@ function UpdateJointCourse({ handleClose, drawerData }) {
                       max: 1000,
                       required: false,
                       messages: {
-                        min: "Description Must Be Atleast 10 Characters Long",
-                        max: "Description Must Not Exceed 1000 Characters",
+                        min: tr("Description Must Be Atleast 10 Characters Long"),
+                        max: tr("Description Must Not Exceed 1000 Characters"),
                       },
                     })}
                     onValidationChange={(value) =>

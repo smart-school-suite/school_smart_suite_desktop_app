@@ -49,11 +49,11 @@ function FeeScheduleSlots({ handleClose, rowData: schedule }) {
             mascotHeight="6rem"
             title={
               translateServer(error?.response?.data?.errors?.title) ??
-              "This schedule could not be loaded"
+              tr("This schedule could not be loaded")
             }
             description={
               translateServer(error?.response?.data?.errors?.description) ??
-              "Check your connection and try again."
+              tr("Check your connection and try again.")
             }
           />
         ) : slots.length === 0 ? (
@@ -88,7 +88,7 @@ function FeeScheduleSlots({ handleClose, rowData: schedule }) {
                   style={{ minWidth: 0 }}
                 >
                   <span className="fw-semibold text-truncate">
-                    {slot.installment?.name ?? "Installment"}
+                    {slot.installment?.name ?? tr("Installment")}
                   </span>
                   <span className="font-size-xs text-iron-400">
                     Due {formatScheduleDate(slot.due_date)}

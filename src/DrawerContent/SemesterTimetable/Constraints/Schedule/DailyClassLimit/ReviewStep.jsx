@@ -33,10 +33,10 @@ function ReviewStep({ handleClose, previousStep, goToStep }) {
         <WizardFooter
           onBack={previousStep}
           onNext={save}
-          nextLabel="Save class limits"
+          nextLabel={tr("Save class limits")}
           nextIcon="lucide:check"
           nextDisabled={!valid}
-          hint="Every limit needs the fewest not above the most"
+          hint={tr("Every limit needs the fewest not above the most")}
         />
       }
     >

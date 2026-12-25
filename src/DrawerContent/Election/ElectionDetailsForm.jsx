@@ -107,17 +107,17 @@ const ElectionDetailsForm = forwardRef(function ElectionDetailsForm(
         lockStructure ? true : yearRef.current?.triggerValidation?.(),
       ]);
       if (checks.some((ok) => ok === false) || Object.values(dateValidity).some((ok) => ok === false)) {
-        problems.push("Some fields are missing or invalid. Check the highlighted fields.");
+        problems.push(tr("Some fields are missing or invalid. Check the highlighted fields."));
       }
       if (value.application_end && value.voting_start && value.application_end > value.voting_start) {
-        problems.push("Voting cannot start before the application period ends.");
+        problems.push(tr("Voting cannot start before the application period ends."));
       }
       const year = value.system_academic_year;
       if (year?.year_start && value.application_start && Number(value.application_start.slice(0, 4)) < Number(year.year_start)) {
-        problems.push(`The schedule must fall within the ${year.name} academic year.`);
+        problems.push(tr("The schedule must fall within the {{name}} academic year.", { name: year.name }));
       }
       if (year?.year_end && value.voting_end && Number(value.voting_end.slice(0, 4)) > Number(year.year_end)) {
-        problems.push(`Voting must end within the ${year.name} academic year.`);
+        problems.push(tr("Voting must end within the {{name}} academic year.", { name: year.name }));
       }
       return problems;
     },
@@ -136,7 +136,7 @@ const ElectionDetailsForm = forwardRef(function ElectionDetailsForm(
         <span className="form-layout__heading">
           <T>Election</T>
         </span>
-        <Field label={tr("Election type")} hint="Positions on the ballot come from the election type.">
+        <Field label={tr("Election type")} hint={tr("Positions on the ballot come from the election type.")}>
           {lockStructure ? (
             <div className="border rounded-3 px-2 py-2 bg-iron-50 font-size-sm">{value.election_type?.election_title ?? "—"}</div>
           ) : (
@@ -150,13 +150,13 @@ const ElectionDetailsForm = forwardRef(function ElectionDetailsForm(
               value={value.election_type}
               onSelect={(next) => set("election_type", next)}
               error={dropdownErrors.type}
-              errorMessage="Election type required"
+              errorMessage={tr("Election type required")}
               onError={(message) => setDropdownErrors((prev) => ({ ...prev, type: message }))}
               dropdownWidth="100%"
             />
           )}
         </Field>
-        <Field label={tr("Academic year")} hint="Office terms begin in this academic year.">
+        <Field label={tr("Academic year")} hint={tr("Office terms begin in this academic year.")}>
           {lockStructure ? (
             <div className="border rounded-3 px-2 py-2 bg-iron-50 font-size-sm">{value.system_academic_year?.name ?? "—"}</div>
           ) : (
@@ -170,13 +170,13 @@ const ElectionDetailsForm = forwardRef(function ElectionDetailsForm(
               value={value.system_academic_year}
               onSelect={(next) => set("system_academic_year", next)}
               error={dropdownErrors.year}
-              errorMessage="Academic year required"
+              errorMessage={tr("Academic year required")}
               onError={(message) => setDropdownErrors((prev) => ({ ...prev, year: message }))}
               dropdownWidth="100%"
             />
           )}
         </Field>
-        <Field label={tr("Title")} hint="Optional. Defaults to the election type and academic year.">
+        <Field label={tr("Title")} hint={tr("Optional. Defaults to the election type and academic year.")}>
           <TextInput
             value={value.title}
             placeholder="e.g. Student Union Government 2026–2027"
@@ -207,9 +207,9 @@ const ElectionDetailsForm = forwardRef(function ElectionDetailsForm(
           onEndDateTimeChange={(next) => set("application_end", next)}
           onStartDateTimeValidationChange={(ok) => setDateValidity((prev) => ({ ...prev, application_start: ok }))}
           onEndDateTimeValidationChange={(ok) => setDateValidity((prev) => ({ ...prev, application_end: ok }))}
-          validationSchema={rangeSchema("Application start required", "Application end required")}
-          startDateLabel="Applications open"
-          endDateLabel="Applications close"
+          validationSchema={rangeSchema(tr("Application start required"), tr("Application end required"))}
+          startDateLabel={tr("Applications open")}
+          endDateLabel={tr("Applications close")}
         />
         <DateTimeRangeInput
           ref={votingRef}
@@ -219,9 +219,9 @@ const ElectionDetailsForm = forwardRef(function ElectionDetailsForm(
           onEndDateTimeChange={(next) => set("voting_end", next)}
           onStartDateTimeValidationChange={(ok) => setDateValidity((prev) => ({ ...prev, voting_start: ok }))}
           onEndDateTimeValidationChange={(ok) => setDateValidity((prev) => ({ ...prev, voting_end: ok }))}
-          validationSchema={rangeSchema("Voting start required", "Voting end required")}
-          startDateLabel="Voting opens"
-          endDateLabel="Voting closes"
+          validationSchema={rangeSchema(tr("Voting start required"), tr("Voting end required"))}
+          startDateLabel={tr("Voting opens")}
+          endDateLabel={tr("Voting closes")}
         />
       </div>
 
@@ -229,7 +229,7 @@ const ElectionDetailsForm = forwardRef(function ElectionDetailsForm(
         <span className="form-layout__heading">
           <T>Settings</T>
         </span>
-        <Field label={tr("Positions per applicant")} hint="How many positions one person may apply for in this election.">
+        <Field label={tr("Positions per applicant")} hint={tr("How many positions one person may apply for in this election.")}>
           <NumberInput
             value={value.max_applications_per_participant}
             onChange={(next) => set("max_applications_per_participant", next)}

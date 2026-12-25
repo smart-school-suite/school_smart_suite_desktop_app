@@ -15,10 +15,10 @@ import Button from "../../components/Buttons/Button";
 import T, { tr } from "../../i18n/T";
 import { translateServer } from "../../i18n/serverText";
 const COUNTS = [
-  { key: "total", label: "Students" },
-  { key: "promoted", label: "Promoted" },
-  { key: "retained", label: "Retained" },
-  { key: "needs_review", label: "Need review" },
+  { key: "total", get label() { return tr("Students"); } },
+  { key: "promoted", get label() { return tr("Promoted"); } },
+  { key: "retained", get label() { return tr("Retained"); } },
+  { key: "needs_review", get label() { return tr("Need review"); } },
 ];
 
 /** Search shows students only once the list is long enough to need it. */
@@ -41,7 +41,7 @@ function RunHeader({ run }) {
         <GraduationCap size={18} />
       </div>
       <div className="d-flex flex-column" style={{ minWidth: 0 }}>
-        <span className="fw-semibold text-truncate">{run?.specialty ?? "Promotion run"}</span>
+        <span className="fw-semibold text-truncate">{run?.specialty ?? tr("Promotion run")}</span>
         <div className="d-flex flex-row align-items-center text-iron-400 fw-light" style={{ minWidth: 0 }}>
           <span className="text-nowrap">{run?.level_name ?? "-"}</span>
           <Dot size={16} className="flex-shrink-0" />
@@ -78,7 +78,7 @@ function StudentRow({ student }) {
   return (
     <div className="d-flex flex-column gap-1 py-2">
       <div className="d-flex flex-row align-items-center justify-content-between gap-2">
-        <span className="fw-semibold text-truncate" title={student.name}>{student.name ?? "Student"}</span>
+        <span className="fw-semibold text-truncate" title={student.name}>{student.name ?? tr("Student")}</span>
         <Badge status={student.outcome} context={BADGE_CONTEXT.PROMOTION_OUTCOME} />
       </div>
       {student.problems.length > 0 ? (

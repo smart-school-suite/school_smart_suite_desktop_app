@@ -10,7 +10,7 @@ import {
 import FormErrorBanner from "../../components/errors/FormErrorBanner";
 import { useFormError } from "../../hooks/form/useFormError";
 import Button from "../../components/Buttons/Button";
-import T from "../../i18n/T";
+import T, { tr } from "../../i18n/T";
 function UpdateCategory({ handleClose, rowData }) {
   const { id: categoryId, name } = rowData;
   const [formData, setFormData] = useState({
@@ -25,14 +25,14 @@ function UpdateCategory({ handleClose, rowData }) {
   }
   const { mutate: updateCategory, isPending } = useUpdateExpenseCategory();
   const { formError, errorBannerRef, setClientError, handleServerError, clearFormError } =
-    useFormError("Failed To Update Category");
+    useFormError(tr("Failed To Update Category"));
   const handleUpdate = () => {
     if (optionalValidateObject(isValid) == false) {
-      setClientError("Invalid Fields", "Please Ensure All Fields Are Valid Before Submitting");
+      setClientError(tr("Invalid Fields"), tr("Please Ensure All Fields Are Valid Before Submitting"));
       return;
     }
     if (hasNonEmptyValue(formData) == false) {
-      setClientError("Nothing To Update", "Please Ensure Atleast One Field Is Updated Before Submitting");
+      setClientError(tr("Nothing To Update"), tr("Please Ensure Atleast One Field Is Updated Before Submitting"));
       return;
     }
     clearFormError();
@@ -62,8 +62,8 @@ function UpdateCategory({ handleClose, rowData }) {
               max: 100,
               required: false,
               messages: {
-                min: "Category Name Must Be Atleast 3 Characters",
-                max: "Category Name Must Not Exceed 100 Characters",
+                min: tr("Category Name Must Be Atleast 3 Characters"),
+                max: tr("Category Name Must Not Exceed 100 Characters"),
               },
             })}
             placeholder={name}

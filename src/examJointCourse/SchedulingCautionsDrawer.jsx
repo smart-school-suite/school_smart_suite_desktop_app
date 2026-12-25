@@ -1,12 +1,13 @@
 import { Info, OctagonX, ShieldCheck, TriangleAlert } from "lucide-react";
 import Button from "../components/Buttons/Button";
 import { examNoun, exclusionAction, exclusionTitle } from "./steps/LinkedSpecialtiesDialog";
+import T, { tr } from "../i18n/T";
 
 /** How serious a caution is, most serious first. Only the levels a joint exam actually has are shown. */
 export const SEVERITY = Object.freeze({
-  blocking: { label: "Blocking", icon: OctagonX, className: "text-red-500" },
-  warning: { label: "Warnings", icon: TriangleAlert, className: "text-old-lace-700" },
-  info: { label: "Notices", icon: Info, className: "text-primary-500" },
+  blocking: { get label() { return tr("Blocking"); }, icon: OctagonX, className: "text-red-500" },
+  warning: { get label() { return tr("Warnings"); }, icon: TriangleAlert, className: "text-old-lace-700" },
+  info: { get label() { return tr("Notices"); }, icon: Info, className: "text-primary-500" },
 });
 
 /**
@@ -25,8 +26,8 @@ export function schedulingCautions(course, copy) {
     severity: "warning",
     title: exclusionTitle(item, noun),
     affects: item.label,
-    explanation: item.message ? `Takes ${title}. ${item.message}` : `Takes ${title} but has no ${examName} yet.`,
-    impact: `Its students are left out of the free-time search and don't sit this ${copy.noun}.`,
+    explanation: item.message ? `Takes ${title}. ${item.message}` : tr("Takes {{title}} but has no {{examName}} yet.", { title, examName }),
+    impact: tr("Its students are left out of the free-time search and don't sit this {{noun}}.", { noun: copy.noun }),
     action: exclusionAction(item, examName),
   }));
 
@@ -35,11 +36,11 @@ export function schedulingCautions(course, copy) {
     .map((item) => ({
       key: `stale-${item.exam_id}`,
       severity: "warning",
-      title: "Timetable out of date",
+      title: tr("Timetable out of date"),
       affects: item.label,
-      explanation: `Generated before this ${copy.noun}'s time was set.`,
-      impact: `It may not show the ${copy.noun} at its current time.`,
-      action: "Generate this timetable again.",
+      explanation: tr("Generated before this {{noun}}'s time was set.", { noun: copy.noun }),
+      impact: tr("It may not show the {{noun}} at its current time.", { noun: copy.noun }),
+      action: tr("Generate this timetable again."),
     }));
 
   return [...missing, ...stale];
@@ -58,12 +59,12 @@ export function CautionRow({ caution, last }) {
         <span className="font-size-xs text-iron-500">{caution.explanation}</span>
         <dl className="m-0 d-flex flex-column font-size-xs" style={{ gap: 2 }}>
           <div className="d-flex flex-row gap-1">
-            <dt className="fw-medium flex-shrink-0">Impact:</dt>
+            <dt className="fw-medium flex-shrink-0"><T>Impact:</T></dt>
             <dd className="m-0 text-iron-500">{caution.impact}</dd>
           </div>
           {caution.action && (
             <div className="d-flex flex-row gap-1">
-              <dt className="fw-medium flex-shrink-0">Next:</dt>
+              <dt className="fw-medium flex-shrink-0"><T>Next:</T></dt>
               <dd className="m-0 text-iron-500">{caution.action}</dd>
             </div>
           )}
@@ -91,7 +92,7 @@ export default function SchedulingCautionsDrawer({ drawerData, handleClose }) {
           {groups.length === 0 ? (
             <div className="d-flex flex-row align-items-center gap-2 text-fern-600">
               <ShieldCheck size={16} aria-hidden="true" />
-              Nothing needs attention.
+              <T>Nothing needs attention.</T>
             </div>
           ) : (
             groups.map(({ severity, meta, items }) => (
@@ -112,7 +113,7 @@ export default function SchedulingCautionsDrawer({ drawerData, handleClose }) {
       <div className="drawer-footer font-size-sm">
         <div className="d-flex flex-row align-items-center justify-content-end w-100 p-2 border-top">
           <Button variant="ghost" onClick={() => handleClose?.()}>
-            Close
+            <T>Close</T>
           </Button>
         </div>
       </div>

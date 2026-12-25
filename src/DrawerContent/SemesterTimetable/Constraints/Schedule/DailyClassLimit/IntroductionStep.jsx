@@ -11,9 +11,9 @@ function IntroductionStep({ nextStep }) {
     <WizardStep
       title={tr("How many classes in a day?")}
       description={tr("Set the fewest and most classes per day. Any day can have its own.")}
-      footer={<WizardFooter onNext={nextStep} nextLabel="Get started" />}
+      footer={<WizardFooter onNext={nextStep} nextLabel={tr("Get started")} />}
     >
-      <Section label={tr("Example")} hint="An 8-period day with 4–6 classes">
+      <Section label={tr("Example")} hint={tr("An 8-period day with 4–6 classes")}>
         <Panel className="d-flex flex-column gap-2">
           <PeriodCells {...SAMPLE} label="8 periods: at least 4 classes, up to 6, the last 2 left free" />
           <CellLegend min={SAMPLE.min_periods} max={SAMPLE.max_periods} />

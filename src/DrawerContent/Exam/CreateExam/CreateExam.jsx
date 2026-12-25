@@ -13,7 +13,7 @@ import { boundsFor, dateError } from "../../../utils/updateRules/dateRules";
 import { SelectedSemester } from "./SelectExamType";
 import Button, { CloseButton } from "../../../components/Buttons/Button";
 import T, { tr } from "../../../i18n/T";
-const TYPE_LABEL = { ca: "Continuous Assessment", exam: "Semester Exam" };
+const TYPE_LABEL = { get ca() { return tr("Continuous Assessment"); }, get exam() { return tr("Semester Exam"); } };
 
 const scoreSchema = numberSchema({
   min: 1,
@@ -21,9 +21,9 @@ const scoreSchema = numberSchema({
   required: true,
   integerOnly: false,
   messages: {
-    required: "Exam Score Required",
-    min: "Exam Mark Must Be Atleast 1",
-    max: "Exam Mark Must Not Exceed 500",
+    get required() { return tr("Exam Score Required"); },
+    get min() { return tr("Exam Mark Must Be Atleast 1"); },
+    get max() { return tr("Exam Mark Must Not Exceed 500"); },
   },
 });
 
@@ -39,8 +39,8 @@ function ScoreCalculation({ caMax, examMax }) {
         <span><T>Exam score calculation</T></span>
       </div>
       {[
-        ["CA maximum", caMax, "primary-background-200"],
-        ["Exam maximum", examMax, "primary-background-400"],
+        [tr("CA maximum"), caMax, "primary-background-200"],
+        [tr("Exam maximum"), examMax, "primary-background-400"],
       ].map(([label, value, tone]) => (
         <div key={label} className="d-flex flex-row justify-content-between">
           <div className="d-flex flex-row align-items-center gap-2">
@@ -76,7 +76,7 @@ function CreateExam({ handleClose, previousStep, stepBar }) {
   const [scoreValid, setScoreValid] = useState(false);
   const { mutate: createExam, isPending } = useCreateExam(handleClose);
   const { formError, errorBannerRef, handleServerError, setClientError, clearFormError } =
-    useFormError("Failed To Create Exam");
+    useFormError(tr("Failed To Create Exam"));
 
   const startBounds = useMemo(
     () => boundsFor("start_date", fields.start_date, { start: form.start_date, end: form.end_date, sameDay: true }),
@@ -100,16 +100,16 @@ function CreateExam({ handleClose, previousStep, stepBar }) {
   const handleSubmit = () => {
     clearFormError();
     if (!semester?.id || !examType?.id) {
-      setClientError("Missing selection.", ["Go back and pick a semester and an exam type."]);
+      setClientError(tr("Missing selection."), ["Go back and pick a semester and an exam type."]);
       return;
     }
     const problems = [
       dateError("start date", form.start_date, startBounds),
       dateError("end date", form.end_date, endBounds),
-      !scoreValid ? "Enter a max score between 1 and 500." : null,
+      !scoreValid ? tr("Enter a max score between 1 and 500.") : null,
     ].filter(Boolean);
     if (problems.length > 0) {
-      setClientError("Please correct these before creating the exam.", problems);
+      setClientError(tr("Please correct these before creating the exam."), problems);
       return;
     }
 

@@ -57,7 +57,7 @@ function CreateSchoolExpense({ handleClose }) {
   const { mutate: createExpenses, isPending } =
     useCreateSchoolExpense(handleClose);
   const { formError, errorBannerRef, setClientError, handleServerError, clearFormError } =
-    useFormError("Failed To Create School Expense");
+    useFormError(tr("Failed To Create School Expense"));
   const handleStateChange = (field, value, stateFn) => {
     if (stateFn === setFormData) clearFormError();
     stateFn((prev) => ({ ...prev, [field]: value }));
@@ -65,11 +65,11 @@ function CreateSchoolExpense({ handleClose }) {
   const handleSubmit = () => {
     const prevalidation = handlePrevalidation();
     if (!allFieldsValid(prevalidation)) {
-      setClientError("Invalid Fields", "Please Ensure All Fields Are Valid Before Submitting");
+      setClientError(tr("Invalid Fields"), tr("Please Ensure All Fields Are Valid Before Submitting"));
       return;
     }
     if (!allFieldsValid(isValid)) {
-      setClientError("Invalid Fields", "Please Ensure All Fields Are Valid Before Submitting");
+      setClientError(tr("Invalid Fields"), tr("Please Ensure All Fields Are Valid Before Submitting"));
       return;
     }
     clearFormError();
@@ -123,9 +123,9 @@ function CreateSchoolExpense({ handleClose }) {
                 max: 10000000,
                 required: true,
                 messages: {
-                  required: "Amount Required",
-                  min: `Amount Must Be Atleast 1 ${userCurrencySymbol}`,
-                  max: `Amount Must Not Exceed 10000000 ${userCurrencySymbol}`,
+                  required: tr("Amount Required"),
+                  min: tr("Amount Must Be Atleast 1 {{userCurrencySymbol}}", { userCurrencySymbol }),
+                  max: tr("Amount Must Not Exceed 10000000 {{userCurrencySymbol}}", { userCurrencySymbol }),
                 },
               })}
               placeholder={"E.g 1,00,000"}
@@ -151,7 +151,7 @@ function CreateSchoolExpense({ handleClose }) {
                 handleStateChange("expenses_category_id", value, setErrors)
               }
               error={errors.expenses_category_id}
-              errorMessage="Expenses Category Required"
+              errorMessage={tr("Expenses Category Required")}
               placeholder={tr("Select Category")}
               ref={categoryRef}
               value={formData.expenses_category_id}
@@ -168,15 +168,15 @@ function CreateSchoolExpense({ handleClose }) {
               onValidationChange={(value) =>
                 handleStateChange("description", value, setIsValid)
               }
-              placeholder={"Enter The Reason for the spending"}
+              placeholder={tr("Enter The Reason for the spending")}
               validationSchema={textareaSchema({
                 min: 5,
                 max: 1000,
                 required: true,
                 messages: {
-                  required: "Reason For Expenses Required",
-                  max: "Reason Must Be Exceed 1000 Characters Long",
-                  min: "Reason Must Be Atleast 5 Characters Long",
+                  required: tr("Reason For Expenses Required"),
+                  max: tr("Reason Must Be Exceed 1000 Characters Long"),
+                  min: tr("Reason Must Be Atleast 5 Characters Long"),
                 },
               })}
               ref={descriptionRef}

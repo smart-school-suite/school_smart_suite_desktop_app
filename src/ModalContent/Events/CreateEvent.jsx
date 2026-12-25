@@ -113,7 +113,7 @@ export function hasDraftContent(moduleState, images = []) {
 }
 
 export const EMPTY_DRAFT_ERROR = {
-  title: "Nothing To Save Yet",
+  get title() { return tr("Nothing To Save Yet"); },
   messages: [
     "Add at least one detail (for example a title, description, date, image or invitee) before saving a draft.",
   ],
@@ -169,7 +169,7 @@ export function EventWizardHeader({
   const isDirty = Boolean(moduleState?.isDirty);
   const { saveDraft, isSaving } = useSaveEventDraft(handleClose);
   const { formError, handleServerError, setFormError, clearFormError } =
-    useFormError("Failed To Save Draft");
+    useFormError(tr("Failed To Save Draft"));
   const title = isDraft ? tr("Update Draft School Event") : tr("Create School Event");
   const savedLabel = lastSavedLabel(moduleState?.draftUpdatedAt);
   const isBusy = disabled || isSaving;
@@ -220,7 +220,7 @@ export function EventWizardHeader({
               style={{ fontSize: "0.72rem" }}
             >
               {isDirty
-                ? "Unsaved changes"
+                ? tr("Unsaved changes")
                 : isDraft && savedLabel
                   ? `Saved ${savedLabel}`
                   : ""}
@@ -359,7 +359,7 @@ function EventDiscardWarning({ handleClose, rowData }) {
     setFormError,
     handleServerError,
     clearFormError,
-  } = useFormError("Failed To Save School Event");
+  } = useFormError(tr("Failed To Save School Event"));
 
   const handleDiscard = () => {
     handleClose();
@@ -411,8 +411,8 @@ function EventDiscardWarning({ handleClose, rowData }) {
           <span className="fw-semibold"><T>Save This School Event As A Draft?</T></span>
           <p>
             {isDraftEdit
-              ? "You have unsaved changes to this draft. Save them to the draft, or discard them and keep the draft as it was."
-              : "You have unsaved changes. Save this school event as a draft to finish it later, or discard it. Discarded changes cannot be recovered."}
+              ? tr("You have unsaved changes to this draft. Save them to the draft, or discard them and keep the draft as it was.")
+              : tr("You have unsaved changes. Save this school event as a draft to finish it later, or discard it. Discarded changes cannot be recovered.")}
           </p>
         </div>
         <div className="mt-auto border-top p-2" style={{ height: "8dvh" }}>

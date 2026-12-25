@@ -9,7 +9,7 @@ import { NotFoundError } from "../../components/errors/Error";
 import FormErrorBanner from "../../components/errors/FormErrorBanner";
 import { useFormError } from "../../hooks/form/useFormError";
 import Button from "../../components/Buttons/Button";
-import T from "../../i18n/T";
+import T, { tr } from "../../i18n/T";
 import { translateServer } from "../../i18n/serverText";
 function BulkAddExamGrading({ handleClose, resetAll, bulkData }) {
   const gradeConfigRef = useRef();
@@ -27,7 +27,7 @@ function BulkAddExamGrading({ handleClose, resetAll, bulkData }) {
     resetAll
   );
   const { formError, errorBannerRef, setClientError, handleServerError, clearFormError } =
-    useFormError("Failed To Bulk Add Exam Grading");
+    useFormError(tr("Failed To Bulk Add Exam Grading"));
   const handlePrevalidation = async () => {
     const gradeConfig = await gradeConfigRef.current.triggerValidation();
     return {
@@ -39,7 +39,7 @@ function BulkAddExamGrading({ handleClose, resetAll, bulkData }) {
     // a grade scale crashed on gradeConfig.id.
     const prevalidationError = await handlePrevalidation();
     if (!allFieldsValid(prevalidationError) || !gradeConfig?.id) {
-      setClientError("Invalid Fields", "Some Fields Seem To Be Invalid Please Go Through the form and try again");
+      setClientError(tr("Invalid Fields"), tr("Some Fields Seem To Be Invalid Please Go Through the form and try again"));
       return;
     }
     const formattedData = bulkData.map((items) => ({
@@ -84,10 +84,10 @@ function BulkAddExamGrading({ handleClose, resetAll, bulkData }) {
                     : []
                 }
                 isLoading={isLoading}
-                placeholder={"Select Grade Config"}
+                placeholder={tr("Select Grade Config")}
                 displayKey={["grade_title", "max_score"]}
                 valueKey={["id"]}
-                errorMessage={"Grade Config Required"}
+                errorMessage={tr("Grade Config Required")}
                 onSelect={(value) => setGradeConfig(value)}
                 ref={gradeConfigRef}
                 onError={(value) =>

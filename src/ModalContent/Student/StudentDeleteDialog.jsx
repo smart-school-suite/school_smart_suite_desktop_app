@@ -1,3 +1,4 @@
+import { translateServer } from "../../i18n/serverText";
 import { Trash2 } from "lucide-react";
 import ChipRow from "../../components/Card/ChipRow";
 import ConfirmDialog from "../../components/Modals/ConfirmDialog";
@@ -26,7 +27,7 @@ function BlockedStudent({ student }) {
   return (
     <li className="d-flex flex-column py-1">
       <span className="fw-medium text-iron-800 text-truncate">{student.name}</span>
-      <span className="font-size-xs text-iron-500">Has {blockerText(student.blockers)}</span>
+      <span className="font-size-xs text-iron-500">{tr("Has {{blockers}}", { blockers: blockerText(student.blockers) })}</span>
     </li>
   );
 }
@@ -48,7 +49,7 @@ export default function StudentDeleteDialog({ students, onDelete, isPending, han
   const results = check?.students ?? [];
   const deletable = results.filter((student) => student.deletable);
   const blocked = results.filter((student) => !student.deletable);
-  const removes = [tr("Their account and profile"), ...(check?.removes ?? [])];
+  const removes = [tr("Their account and profile"), ...(check?.removes ?? []).map(translateServer)];
 
   // If the check fails, let the server decide: it refuses students with history.
   const idsToDelete = check ? deletable.map((student) => student.id) : isError ? ids : [];

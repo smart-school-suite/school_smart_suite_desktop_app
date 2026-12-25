@@ -125,7 +125,7 @@ function UpdateAdditionalFee({ handleClose, drawerData }) {
 
   const { mutate: updateAdditionalFee, isPending } = useUpdateAdditionalFee(handleClose, additionalFeeId);
   const { formError, errorBannerRef, setClientError, handleServerError, clearFormError } =
-    useFormError("Failed To Update Additional Fee");
+    useFormError(tr("Failed To Update Additional Fee"));
 
   // Stable and no-op when unchanged: the inputs call these from effects.
   const setField = useCallback(
@@ -153,9 +153,9 @@ function UpdateAdditionalFee({ handleClose, drawerData }) {
         required: false,
         messages: {
           min: paid > 0
-            ? `Amount can't be below the ${formatMoney(paid, currency)} already paid`
-            : "Amount must be greater than zero",
-          max: `Amount must not exceed ${formatMoney(AMOUNT_MAX, currency)}`,
+            ? tr("Amount can't be below the {{formatMoney}} already paid", { formatMoney: formatMoney(paid, currency) })
+            : tr("Amount must be greater than zero"),
+          max: tr("Amount must not exceed {{formatMoney}}", { formatMoney: formatMoney(AMOUNT_MAX, currency) }),
         },
       }),
     [paid, currency],
@@ -171,8 +171,8 @@ function UpdateAdditionalFee({ handleClose, drawerData }) {
         max: REASON_MAX,
         required: false,
         messages: {
-          min: `Reason must be at least ${REASON_MIN} characters long`,
-          max: `Reason must not exceed ${REASON_MAX} characters`,
+          min: tr("Reason must be at least {{REASON_MIN}} characters long", { REASON_MIN }),
+          max: tr("Reason must not exceed {{REASON_MAX}} characters", { REASON_MAX }),
         },
       }),
     [],
@@ -232,7 +232,7 @@ function UpdateAdditionalFee({ handleClose, drawerData }) {
       label: `In ${days} days`,
       value: toIso(addDays(today, days)),
     }));
-    options.push({ key: "eom", label: "End of month", value: toIso(endOfMonth(today)) });
+    options.push({ key: "eom", label: tr("End of month"), value: toIso(endOfMonth(today)) });
     return options.filter(
       (o, i, all) =>
         all.findIndex((x) => x.value === o.value) === i && !sameDay(o.value, currentDueDate),
@@ -244,7 +244,7 @@ function UpdateAdditionalFee({ handleClose, drawerData }) {
       .filter((row) => row.category === categoryTitle && row.id !== additionalFeeId)
       .map((row) => String(row.reason ?? "").trim())
       .filter((text) => text.length >= REASON_MIN && text !== String(currentReason ?? "").trim());
-    const template = categoryTitle ? `${categoryTitle} fee for ${format(new Date(), "MMMM yyyy")}` : "";
+    const template = categoryTitle ? tr("{{categoryTitle}} fee for {{format}}", { categoryTitle, format: format(new Date(), "MMMM yyyy") }) : "";
     return [...new Set([...used, template].filter(Boolean))].slice(0, 3);
   }, [history, categoryTitle, additionalFeeId, currentReason]);
 
@@ -265,22 +265,22 @@ function UpdateAdditionalFee({ handleClose, drawerData }) {
   const handleUpdate = () => {
     const problems = [];
     if (formData.amount !== "" && !locks.amount) {
-      if (!Number.isFinite(newAmount) || newAmount <= 0) problems.push("Enter an amount greater than zero.");
-      else if (toCents(newAmount) < toCents(paid)) problems.push(`The amount can't be below the ${money(paid)} already paid.`);
-      else if (toCents(newAmount) > toCents(AMOUNT_MAX)) problems.push(`The amount can't exceed ${money(AMOUNT_MAX)}.`);
+      if (!Number.isFinite(newAmount) || newAmount <= 0) problems.push(tr("Enter an amount greater than zero."));
+      else if (toCents(newAmount) < toCents(paid)) problems.push(tr("The amount can't be below the {{money}} already paid.", { money: money(paid) }));
+      else if (toCents(newAmount) > toCents(AMOUNT_MAX)) problems.push(tr("The amount can't exceed {{money}}.", { money: money(AMOUNT_MAX) }));
     }
     if (dueDate && !locks.due_date && (!DATE_PATTERN.test(dueDate) || !isValid.due_date)) {
-      problems.push("Enter the due date as YYYY-MM-DD, today or later, or leave it empty.");
+      problems.push(tr("Enter the due date as YYYY-MM-DD, today or later, or leave it empty."));
     }
     if (reason.length > 0 && (reason.length < REASON_MIN || reason.length > REASON_MAX)) {
-      problems.push(`Write a reason of ${REASON_MIN} to ${REASON_MAX} characters, or leave it empty.`);
+      problems.push(tr("Write a reason of {{REASON_MIN}} to {{REASON_MAX}} characters, or leave it empty.", { REASON_MIN, REASON_MAX }));
     }
     if (problems.length > 0) {
-      setClientError("Check The Changes", problems);
+      setClientError(tr("Check The Changes"), problems);
       return;
     }
     if (changes.length === 0) {
-      setClientError("Nothing To Update", "Change at least one field; empty fields keep their current value.");
+      setClientError(tr("Nothing To Update"), tr("Change at least one field; empty fields keep their current value."));
       return;
     }
     clearFormError();
@@ -299,10 +299,10 @@ function UpdateAdditionalFee({ handleClose, drawerData }) {
   };
 
   const editable = isPaid
-    ? "Fully paid, so only the reason can change. Changing the amount or due date would reopen a settled fee."
+    ? tr("Fully paid, so only the reason can change. Changing the amount or due date would reopen a settled fee.")
     : paid > 0
-      ? `${money(paid)} has been paid, so the category is fixed (receipts name it) and the amount can't go below ${money(paid)}. The amount, due date and reason can change.`
-      : "Nothing has been paid yet, so everything can change.";
+      ? tr("{{money}} has been paid, so the category is fixed (receipts name it) and the amount can't go below {{money}}. The amount, due date and reason can change.", { money: money(paid) })
+      : tr("Nothing has been paid yet, so everything can change.");
 
   return (
     <>
@@ -357,7 +357,7 @@ function UpdateAdditionalFee({ handleClose, drawerData }) {
                 <label htmlFor="amount" className="font-size-sm">
                   Amount{" "}
                   <span className="text-iron-400">
-                    {paid > 0 ? `(at least ${money(paid)})` : "(optional)"}
+                    {paid > 0 ? tr("(at least {{money}})", { money: money(paid) }) : "(optional)"}
                   </span>
                 </label>
                 <InputGroup
@@ -410,7 +410,7 @@ function UpdateAdditionalFee({ handleClose, drawerData }) {
                   optional
                   showFeedback={false}
                   onSelect={(_, item) => setField("category", item ?? null)}
-                  placeholder={currentCategory || "Select a category"}
+                  placeholder={currentCategory || tr("Select a category")}
                   value={formData.category}
                 />
               </div>
@@ -462,7 +462,7 @@ function UpdateAdditionalFee({ handleClose, drawerData }) {
                 className="h-auto"
                 rows={3}
                 value={formData.reason}
-                placeholder={currentReason || "Write a short reason for the charge"}
+                placeholder={currentReason || tr("Write a short reason for the charge")}
                 validationSchema={reasonSchema}
                 onChange={(value) => setField("reason", value)}
                 onValidationChange={onReasonValid}
@@ -490,7 +490,7 @@ function UpdateAdditionalFee({ handleClose, drawerData }) {
 
             <div className="d-flex flex-column gap-2 border-top pt-2">
               <SummaryRow label={tr("Changing")}>
-                {changes.length > 0 ? changes.join(", ") : "Nothing yet"}
+                {changes.length > 0 ? changes.join(", ") : tr("Nothing yet")}
               </SummaryRow>
               {amountChanged && (
                 <>

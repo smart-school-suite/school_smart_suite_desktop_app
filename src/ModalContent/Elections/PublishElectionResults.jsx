@@ -16,7 +16,7 @@ export default function PublishElectionResults({ rowData, handleClose }) {
   const tied = useMemo(() => results.filter((position) => position.requires_tie_resolution), [results]);
   const [choices, setChoices] = useState({});
   const { mutate: publish, isPending } = usePublishElectionResults(handleClose);
-  const { formError, errorBannerRef, handleServerError, clearFormError } = useFormError("Failed To Publish Results");
+  const { formError, errorBannerRef, handleServerError, clearFormError } = useFormError(tr("Failed To Publish Results"));
 
   const openSeats = (position) =>
     position.seats - position.candidates.filter((c) => c.is_winner).length;
@@ -57,7 +57,7 @@ export default function PublishElectionResults({ rowData, handleClose }) {
       icon={Crown}
       title={tr("Publish results")}
       description={tr("Publishing finalises the election: participants can see the results and the winners become office holders for their tenure. This cannot be undone.")}
-      confirmLabel={unresolved.length ? `Resolve ${unresolved.length} tie${unresolved.length > 1 ? "s" : ""} first` : "Publish Results"}
+      confirmLabel={unresolved.length ? tr("Resolve {{unresolvedCount}} tie{{value}} first", { unresolvedCount: unresolved.length, value: unresolved.length > 1 ? tr("s") : "" }) : tr("Publish Results")}
       confirmDisabled={unresolved.length > 0}
       onConfirm={handlePublish}
       onCancel={handleClose}

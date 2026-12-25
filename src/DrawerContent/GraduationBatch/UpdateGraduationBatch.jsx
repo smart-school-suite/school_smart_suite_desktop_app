@@ -48,7 +48,7 @@ function UpdateGraduationBatch({ drawerData = {}, handleClose = () => {} }) {
   const { mutate: updateBatch, isPending = false } =
     useUpdateGraduationBatch(handleClose) || {};
   const { formError, errorBannerRef, handleServerError, clearFormError } =
-    useFormError("Failed To Update Graduation Batch");
+    useFormError(tr("Failed To Update Graduation Batch"));
 
   const handleStateChange = useCallback((field, value, stateFn) => {
     if (typeof stateFn === "function") {
@@ -73,7 +73,7 @@ function UpdateGraduationBatch({ drawerData = {}, handleClose = () => {} }) {
   const handleUpdateBatch = async () => {
     try {
       if (!batchId) {
-        setSubmitError("Invalid batch selected. Unable to process update.");
+        setSubmitError(tr("Invalid batch selected. Unable to process update."));
         return;
       }
 
@@ -82,7 +82,7 @@ function UpdateGraduationBatch({ drawerData = {}, handleClose = () => {} }) {
       );
 
       if (hasInvalidField) {
-        setSubmitError("Please correct the highlighted errors before submitting.");
+        setSubmitError(tr("Please correct the highlighted errors before submitting."));
         return;
       }
 
@@ -99,7 +99,7 @@ function UpdateGraduationBatch({ drawerData = {}, handleClose = () => {} }) {
         updateBatch({payload, batchId}, { onError: handleServerError });
       }
     } catch {
-      setSubmitError("An unexpected error occurred while updating the graduation batch. Please try again.");
+      setSubmitError(tr("An unexpected error occurred while updating the graduation batch. Please try again."));
     }
   };
 
@@ -126,7 +126,7 @@ function UpdateGraduationBatch({ drawerData = {}, handleClose = () => {} }) {
             title={translateServer(error?.response?.data?.errors?.title) || tr("Graduation Batch Not Found")}
             description={
               translateServer(error?.response?.data?.errors?.description) ||
-              "Unable to load graduation batch details. Please try again."
+              tr("Unable to load graduation batch details. Please try again.")
             }
           />
         ) : (
@@ -146,11 +146,11 @@ function UpdateGraduationBatch({ drawerData = {}, handleClose = () => {} }) {
                   min: 3,
                   max: 150,
                   messages: {
-                    max: "Graduation Batch Title must not exceed 150 characters",
-                    min: "Graduation Batch Title must be at least 3 characters long",
+                    max: tr("Graduation Batch Title must not exceed 150 characters"),
+                    min: tr("Graduation Batch Title must be at least 3 characters long"),
                   },
                 })}
-                placeholder={"E.g. Class of 2026"}
+                placeholder={tr("E.g. Class of 2026")}
               />
             </div>
 
@@ -173,8 +173,8 @@ function UpdateGraduationBatch({ drawerData = {}, handleClose = () => {} }) {
                 required: false,
                 futureOrNow: true,
                 messages: {
-                  startRequired: "Event start time required",
-                  endRequired: "Event end time required",
+                  startRequired: tr("Event start time required"),
+                  endRequired: tr("Event end time required"),
                 },
               })}
             />
@@ -197,11 +197,11 @@ function UpdateGraduationBatch({ drawerData = {}, handleClose = () => {} }) {
                   min: 3,
                   max: 150,
                   messages: {
-                    max: "Location must not exceed 150 characters",
-                    min: "Location must be at least 3 characters long",
+                    max: tr("Location must not exceed 150 characters"),
+                    min: tr("Location must be at least 3 characters long"),
                   },
                 })}
-                placeholder={"E.g. EXHIST Hall"}
+                placeholder={tr("E.g. EXHIST Hall")}
               />
             </div>
 
@@ -215,7 +215,7 @@ function UpdateGraduationBatch({ drawerData = {}, handleClose = () => {} }) {
                   handleStateChange("description", value, setIsValid)
                 }
                 value={formData?.description || ""}
-                placeholder={"Add Graduation Batch Description"}
+                placeholder={tr("Add Graduation Batch Description")}
                 validationSchema={textareaSchema?.({
                   required: false,
                 })}

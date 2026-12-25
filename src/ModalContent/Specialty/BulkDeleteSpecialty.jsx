@@ -17,7 +17,7 @@ function BulkDeleteSpecialty({ handleClose, resetAll, rowData, bulkData }) {
       nouns={tr("specialties")}
       items={items.map((item) => ({ id: item.id, label: labelOf(item, "specialty_name") }))}
       outcomes={OUTCOMES}
-      errorTitle="Failed To Bulk Delete Specialty"
+      errorTitle={tr("Failed To Bulk Delete Specialty")}
       onDelete={(options) => mutate({ specialtyIds: items.map((item) => ({ specialty_id: item.id })) }, options)}
       isPending={isPending}
       handleClose={handleClose}

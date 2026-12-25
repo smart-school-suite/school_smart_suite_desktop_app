@@ -1,14 +1,14 @@
 import { Badge, BADGE_VARIANT } from "@/components/Renderer/badges";
 import { DayList, DayRow } from "../../../../../components/SemesterTimetable/ConstraintWizard/WizardPrimitives";
 import { dayCells, dayFit, formatLimits, isValidLimit } from "./dailyClassLimits";
-import T from "../../../../../i18n/T";
+import T, { tr } from "../../../../../i18n/T";
 
 const CELL_LABEL = {
-  least: "Class",
-  upto: "Class if needed",
-  free: "Left free",
-  short: "No period for this class",
-  unset: "Period",
+  get least() { return tr("Class"); },
+  get upto() { return tr("Class if needed"); },
+  get free() { return tr("Left free"); },
+  get short() { return tr("No period for this class"); },
+  get unset() { return tr("Period"); },
 };
 
 /**
@@ -30,10 +30,10 @@ export function PeriodCells({ periods, min_periods, max_periods, label }) {
 /** The key to a preview, with the numbers in it; `short` adds the missing-period cell. */
 export function CellLegend({ min, max, short = false }) {
   const items = [
-    ["least", Number.isInteger(min) ? `At least ${min}` : "At least"],
-    ["upto", Number.isInteger(max) ? `Up to ${max}` : "Up to"],
-    ["free", "Left free"],
-    ...(short ? [["short", "No period"]] : []),
+    ["least", Number.isInteger(min) ? tr("At least {{min}}", { min }) : tr("At least")],
+    ["upto", Number.isInteger(max) ? tr("Up to {{max}}", { max }) : tr("Up to")],
+    ["free", tr("Left free")],
+    ...(short ? [["short", tr("No period")]] : []),
   ];
   return (
     <span className="cw-legend">

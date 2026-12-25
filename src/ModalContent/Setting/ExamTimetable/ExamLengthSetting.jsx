@@ -100,8 +100,8 @@ function ExamLengthSetting({ handleClose, rowData }) {
               required: true,
               integerOnly: true,
               messages: {
-                min: "An exam lasts at least 30 minutes.",
-                max: "An exam lasts at most 8 hours (480 minutes).",
+                min: tr("An exam lasts at least 30 minutes."),
+                max: tr("An exam lasts at most 8 hours (480 minutes)."),
               },
             })}
             step="15"

@@ -102,7 +102,7 @@ function HallRequestedSlotHallsStep({ nextStep, previousStep }) {
         height="100%"
         mascotHeight={MASCOT_HEIGHT}
         title={tr("No matching halls")}
-        description={`No hall matches "${debouncedSearch}". Try a name, location or hall type.`}
+        description={tr("No hall matches \"{{debouncedSearch}}\". Try a name, location or hall type.", { debouncedSearch })}
         actions={
           <Button variant="secondary" onClick={() => setSearch("")}>
             <T>Clear search</T>
@@ -129,7 +129,7 @@ function HallRequestedSlotHallsStep({ nextStep, previousStep }) {
 
   return (
     <WizardStep
-      footer={<WizardFooter onBack={previousStep} onNext={nextStep} nextDisabled={count === 0} hint="Select at least one hall" />}
+      footer={<WizardFooter onBack={previousStep} onNext={nextStep} nextDisabled={count === 0} hint={tr("Select at least one hall")} />}
     >
       <div className="d-flex flex-column gap-3">
         <SearchInput

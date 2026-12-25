@@ -48,10 +48,10 @@ export default function ParticipantHistoryDialog({ rowData, handleClose }) {
         {isLoading ? (
           [...Array(3)].map((_, index) => <RectangleSkeleton key={index} height="3rem" />)
         ) : error ? (
-          <EmptyState mascot="error" height="14rem" mascotHeight="6rem" {...serverErrorCopy(error, "Unable to load history", "Something went wrong while loading this person's election history.")} />
+          <EmptyState mascot="error" height="14rem" mascotHeight="6rem" {...serverErrorCopy(error, tr("Unable to load history"), tr("Something went wrong while loading this person's election history."))} />
         ) : (
           <>
-            <Section title={tr("Offices held")} count={history?.offices?.length ?? 0} empty="Has not held an office yet.">
+            <Section title={tr("Offices held")} count={history?.offices?.length ?? 0} empty={tr("Has not held an office yet.")}>
               {history?.offices?.map((office) => (
                 <Row
                   key={office.id}
@@ -61,12 +61,12 @@ export default function ParticipantHistoryDialog({ rowData, handleClose }) {
                 />
               ))}
             </Section>
-            <Section title={tr("Candidacies")} count={history?.candidacies?.length ?? 0} empty="Has not stood as a candidate.">
+            <Section title={tr("Candidacies")} count={history?.candidacies?.length ?? 0} empty={tr("Has not stood as a candidate.")}>
               {history?.candidacies?.map((candidacy) => (
                 <Row key={candidacy.id} title={candidacy.position?.name} subtitle={candidacy.election?.title} pill={<Badge status={candidacy.status} context={BADGE_CONTEXT.ELECTION_CANDIDATE} />} />
               ))}
             </Section>
-            <Section title={tr("Applications")} count={history?.applications?.length ?? 0} empty="Has not applied for a position.">
+            <Section title={tr("Applications")} count={history?.applications?.length ?? 0} empty={tr("Has not applied for a position.")}>
               {history?.applications?.map((application) => (
                 <Row key={application.id} title={application.position?.name} subtitle={application.election?.title} pill={<Badge status={application.application_status} context={BADGE_CONTEXT.ELECTION_APPLICATION} />} />
               ))}

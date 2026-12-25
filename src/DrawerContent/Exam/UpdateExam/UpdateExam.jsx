@@ -25,18 +25,18 @@ import Button from "../../../components/Buttons/Button";
 import T, { tr } from "../../../i18n/T";
 import { translateServer } from "../../../i18n/serverText";
 const FIELD_LABELS = {
-  school_year_id: "Academic year",
-  exam_type_id: "Exam type",
-  start_date: "Start date",
-  end_date: "End date",
-  max_score: "Max score",
+  get school_year_id() { return tr("Academic year"); },
+  get exam_type_id() { return tr("Exam type"); },
+  get start_date() { return tr("Start date"); },
+  get end_date() { return tr("End date"); },
+  get max_score() { return tr("Max score"); },
 };
 
 const DEPENDENTS = [
-  { key: "candidates", label: "Candidates", icon: Users },
-  { key: "scores", label: "Recorded scores", icon: ClipboardCheck },
-  { key: "timetable_slots", label: "Timetabled papers", icon: CalendarClock },
-  { key: "linked_exams", label: "Exams including this CA", icon: Link2 },
+  { key: "candidates", get label() { return tr("Candidates"); }, icon: Users },
+  { key: "scores", get label() { return tr("Recorded scores"); }, icon: ClipboardCheck },
+  { key: "timetable_slots", get label() { return tr("Timetabled papers"); }, icon: CalendarClock },
+  { key: "linked_exams", get label() { return tr("Exams including this CA"); }, icon: Link2 },
 ];
 
 const round = (value) => Math.round(Number(value) * 100) / 100;
@@ -45,8 +45,8 @@ const round = (value) => Math.round(Number(value) * 100) / 100;
 const windowLimits = (window) =>
   window && {
     kind: "window",
-    min: window.start_date && { date: window.start_date, reason: `${window.label} starts on ${formatScheduleDate(window.start_date)}` },
-    max: window.end_date && { date: window.end_date, reason: `${window.label} ends on ${formatScheduleDate(window.end_date)}` },
+    min: window.start_date && { date: window.start_date, reason: tr("{{label}} starts on {{formatScheduleDate}}", { label: window.label, formatScheduleDate: formatScheduleDate(window.start_date) }) },
+    max: window.end_date && { date: window.end_date, reason: tr("{{label}} ends on {{formatScheduleDate}}", { label: window.label, formatScheduleDate: formatScheduleDate(window.end_date) }) },
   };
 
 /** What the exam is: name, status, academic year, specialty, level and dates. */
@@ -63,7 +63,7 @@ function ExamSummary({ rules }) {
         </div>
         <div className="d-flex flex-column flex-grow-1" style={{ minWidth: 0 }}>
           <div className="d-flex flex-row align-items-center gap-2">
-            <span className="fw-semibold text-truncate">{rules.exam_type?.name ?? "Exam"}</span>
+            <span className="fw-semibold text-truncate">{rules.exam_type?.name ?? tr("Exam")}</span>
             <Badge status={rules.status ?? APP_STATUS.UPCOMING} context={BADGE_CONTEXT.ACADEMIC_PERIOD} />
           </div>
           <div className="d-flex flex-row align-items-center text-iron-400 fw-light" style={{ minWidth: 0 }}>
@@ -118,7 +118,7 @@ function UpdateExamForm({ rules, handleClose }) {
   const [scoreValid, setScoreValid] = useState(true);
   const { mutate: updateExam, isPending } = useUpdateExam(handleClose, rules.id);
   const { formError, errorBannerRef, handleServerError, setClientError, clearFormError } =
-    useFormError("Failed To Update Exam");
+    useFormError(tr("Failed To Update Exam"));
 
   const typeChanged = form.examType?.id !== currentType.id;
   // A new exam type brings its semester's dates; the API re-checks on save.
@@ -146,7 +146,7 @@ function UpdateExamForm({ rules, handleClose }) {
   // Dates are checked when they change, or when a new exam type moves the window.
   const startError = changes.start_date !== undefined || typeChanged ? dateError("start date", form.start_date, startBounds) : null;
   const endError = changes.end_date !== undefined || typeChanged ? dateError("end date", form.end_date, endBounds) : null;
-  const scoreError = scoreChanged && !scoreValid ? "Enter a valid max score." : null;
+  const scoreError = scoreChanged && !scoreValid ? tr("Enter a valid max score.") : null;
   const problems = [startError, endError, scoreError].filter(Boolean);
 
   const set = (field, value) => {
@@ -156,7 +156,7 @@ function UpdateExamForm({ rules, handleClose }) {
 
   const handleSave = () => {
     if (problems.length > 0) {
-      setClientError("Some fields need attention", problems);
+      setClientError(tr("Some fields need attention"), problems);
       return;
     }
     clearFormError();
@@ -169,7 +169,7 @@ function UpdateExamForm({ rules, handleClose }) {
         min: 1,
         max: fields.max_score.max ?? 999,
         required: false,
-        messages: { min: "Must be at least 1", max: `Must not exceed ${fields.max_score.max}` },
+        messages: { min: tr("Must be at least 1"), max: tr("Must not exceed {{max}}", { max: fields.max_score.max }) },
       }),
     [fields.max_score.max],
   );

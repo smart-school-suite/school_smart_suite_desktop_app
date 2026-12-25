@@ -62,11 +62,11 @@ function DecisionDialog({ decision, rowData, bulkData, handleClose, resetAll }) 
   return (
     <ConfirmDialog
       icon={approve ? CircleCheck : CircleX}
-      title={approve ? (isBulk ? `Approve ${items.length} applications` : "Approve application") : isBulk ? `Reject ${items.length} applications` : "Reject application"}
+      title={approve ? (isBulk ? tr("Approve {{itemsCount}} applications", { itemsCount: items.length }) : tr("Approve application")) : isBulk ? tr("Reject {{itemsCount}} applications", { itemsCount: items.length }) : tr("Reject application")}
       description={
         approve
-          ? "Approved applicants become candidates and appear on the ballot when voting opens. Term limits for the position are checked again."
-          : "Rejected applicants are not placed on the ballot. Your remarks are shared with them, so be specific and kind."
+          ? tr("Approved applicants become candidates and appear on the ballot when voting opens. Term limits for the position are checked again.")
+          : tr("Rejected applicants are not placed on the ballot. Your remarks are shared with them, so be specific and kind.")
       }
       confirmLabel={approve ? tr("Approve") : tr("Reject")}
       tone={approve ? "primary" : "danger"}
@@ -92,7 +92,7 @@ export const RejectApplicationDialog = (props) => <DecisionDialog decision="reje
 
 export function DeleteApplicationDialog({ rowData, handleClose }) {
   const { mutate, isPending } = useDeleteApplications(handleClose);
-  const { formError, errorBannerRef, handleServerError, clearFormError } = useFormError("Failed To Delete Application");
+  const { formError, errorBannerRef, handleServerError, clearFormError } = useFormError(tr("Failed To Delete Application"));
   return (
     <ConfirmDialog
       icon={Trash2}

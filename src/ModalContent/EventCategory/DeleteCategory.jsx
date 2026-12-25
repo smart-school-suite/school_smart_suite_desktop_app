@@ -15,7 +15,7 @@ function DeleteCategory({ handleClose, rowData }) {
       nouns={tr("event categories")}
       items={rowData ? [{ id: rowData.id, label: labelOf(rowData, "name") }] : []}
       outcomes={OUTCOMES}
-      errorTitle="Failed To Delete Category"
+      errorTitle={tr("Failed To Delete Category")}
       onDelete={(options) => mutate(rowData?.id, options)}
       isPending={isPending}
       handleClose={handleClose}

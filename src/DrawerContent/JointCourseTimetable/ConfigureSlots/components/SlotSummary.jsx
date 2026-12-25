@@ -4,7 +4,7 @@ import { TimeSpan } from "../../../../components/SemesterTimetable/ConstraintWiz
 import { SLOT_STATUS } from "../../../../utils/jointCourseTimetable/slotValidation";
 import { ORIGIN_LABELS } from "./TimetableSlotCard";
 import Button from "../../../../components/Buttons/Button";
-import T from "../../../../i18n/T";
+import T, { tr } from "../../../../i18n/T";
 /** Read-only row for the review step, with the slot's issues underneath. */
 function SlotSummary({ slot, number, check, serverConflicts = [], onEdit }) {
   const issues = [
@@ -22,10 +22,10 @@ function SlotSummary({ slot, number, check, serverConflicts = [], onEdit }) {
       <div className="jcs-summary__row">
         <span className="jcs-slot__index">{number}</span>
         <span className="jcs-summary__time">
-          <TimeSpan start={slot.start_time} end={slot.end_time} emptyLabel="No time" />
+          <TimeSpan start={slot.start_time} end={slot.end_time} emptyLabel={tr("No time")} />
         </span>
         <span className={`jcs-summary__hall ${slot.hall_id ? "" : "is-missing"}`}>
-          {slot.hall_id ? (slot.hall_name ?? "Hall selected") : "No hall"}
+          {slot.hall_id ? (slot.hall_name ?? tr("Hall selected")) : tr("No hall")}
         </span>
         <span className="jcs-field-hint jcs-summary__origin">{ORIGIN_LABELS[slot.origin] ?? ""}</span>
         <Badge status={serverConflicts.length ? SLOT_STATUS.CONFLICT : check.status} context={BADGE_CONTEXT.SLOT_CHECK} showIcon={false} />

@@ -37,7 +37,7 @@ function PeriodOptions({ value, onSelect, compact = false }) {
         }
         text={
           translateServer(error?.response?.data?.errors?.description) ??
-          "Check your connection and reopen this drawer."
+          tr("Check your connection and reopen this drawer.")
         }
       />
     );

@@ -16,7 +16,7 @@ import {
     optionalValidateObject,
 } from "../../utils/functions";
 import Button from "../../components/Buttons/Button";
-import T from "../../i18n/T";
+import T, { tr } from "../../i18n/T";
 import { translateServer } from "../../i18n/serverText";
 function UpdateSchoolAdmin({ handleClose, drawerData }) {
   const { id: schoolAdminId } = drawerData;
@@ -32,7 +32,7 @@ function UpdateSchoolAdmin({ handleClose, drawerData }) {
     setClientError,
     handleServerError,
     clearFormError,
-  } = useFormError("Failed To Update School Admin");
+  } = useFormError(tr("Failed To Update School Admin"));
   const [formData, setFormData] = useState({
     name: "",
     first_name: "",
@@ -65,15 +65,15 @@ function UpdateSchoolAdmin({ handleClose, drawerData }) {
   const handleAdminUpdate = () => {
     if (optionalValidateObject(isFieldValid) == false) {
       setClientError(
-        "Invalid Fields",
-        "Please ensure all fields are valid before updating.",
+        tr("Invalid Fields"),
+        tr("Please ensure all fields are valid before updating."),
       );
       return;
     }
     if (hasNonEmptyValue(formData) == false) {
       setClientError(
-        "Nothing to Update",
-        "Please ensure all fields are filled before updating.",
+        tr("Nothing to Update"),
+        tr("Please ensure all fields are filled before updating."),
       );
       return;
     }
@@ -122,8 +122,8 @@ function UpdateSchoolAdmin({ handleClose, drawerData }) {
                     max: 50,
                     required: false,
                     messages: {
-                      min: "First Name Must Be Atleast 3 characters Long",
-                      max: "First Name Must Not Exceed 50 Characters",
+                      min: tr("First Name Must Be Atleast 3 characters Long"),
+                      max: tr("First Name Must Not Exceed 50 Characters"),
                     },
                   })}
                   onValidationChange={(value) =>
@@ -145,8 +145,8 @@ function UpdateSchoolAdmin({ handleClose, drawerData }) {
                     max: 50,
                     required: false,
                     messages: {
-                      min: "Last Name Must Be Atleast 3 Characters Long",
-                      max: "Last Name Must Not Exceed 50 Characters",
+                      min: tr("Last Name Must Be Atleast 3 Characters Long"),
+                      max: tr("Last Name Must Not Exceed 50 Characters"),
                     },
                   })}
                   onValidationChange={(value) =>
@@ -168,8 +168,8 @@ function UpdateSchoolAdmin({ handleClose, drawerData }) {
                     max: 150,
                     required: false,
                     messages: {
-                      min: "Full Names Must Be Atleast 3 Characters Long",
-                      max: "Full Names Must Not Exceed 150 Characters",
+                      min: tr("Full Names Must Be Atleast 3 Characters Long"),
+                      max: tr("Full Names Must Not Exceed 150 Characters"),
                     },
                   })}
                   onValidationChange={(value) =>

@@ -25,6 +25,7 @@ import {
   removeResitInvigilators,
   resitTimetableActivationCheck,
 } from "../../services/resitTimetableGeneration";
+import { tr } from "../../i18n/T";
 
 export const RESIT_TIMETABLE_KEYS = Object.freeze({
   versions: "resit-timetable-versions",
@@ -91,7 +92,7 @@ const dangerToast = (error, title) =>
   toast.custom(
     createElement(ToastDanger, {
       title: error?.response?.data?.errors?.title ?? title,
-      description: error?.response?.data?.errors?.description ?? "Something went wrong. Please try again.",
+      description: error?.response?.data?.errors?.description ?? tr("Something went wrong. Please try again."),
     }),
   );
 
@@ -103,7 +104,7 @@ export const useAssignResitInvigilators = () => {
     mutationFn: assignResitInvigilators,
     onSuccess: () => {
       invalidate();
-      toast.custom(createElement(ToastSuccess, { title: "Assignment Successful", description: "Invigilators assigned to the resit exam." }));
+      toast.custom(createElement(ToastSuccess, { title: tr("Assignment Successful"), description: tr("Invigilators assigned to the resit exam.") }));
       dispatch(resetAssignInvigilatorState());
     },
   });
@@ -115,9 +116,9 @@ export const useRemoveResitInvigilators = () => {
     mutationFn: removeResitInvigilators,
     onSuccess: () => {
       invalidate();
-      toast.custom(createElement(ToastSuccess, { title: "Removal Successful", description: "Invigilator removed from the resit exam." }));
+      toast.custom(createElement(ToastSuccess, { title: tr("Removal Successful"), description: tr("Invigilator removed from the resit exam.") }));
     },
-    onError: (error) => dangerToast(error, "Could Not Remove Invigilator"),
+    onError: (error) => dangerToast(error, tr("Could Not Remove Invigilator")),
   });
 };
 

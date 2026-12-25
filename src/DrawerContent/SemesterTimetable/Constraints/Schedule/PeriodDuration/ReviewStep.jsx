@@ -39,8 +39,8 @@ function ReviewStep({ handleClose, previousStep, goToStep }) {
     handleClose();
     toast.custom(
       <ToastSuccess
-        title={"Configuration Successful"}
-        description={"Configuration has been successfully completed."}
+        title={tr("Configuration Successful")}
+        description={tr("Configuration has been successfully completed.")}
       />,
     );
   };
@@ -53,7 +53,7 @@ function ReviewStep({ handleClose, previousStep, goToStep }) {
         <WizardFooter
           onBack={previousStep}
           onNext={save}
-          nextLabel="Save period policy"
+          nextLabel={tr("Save period policy")}
           nextIcon="lucide:check"
         />
       }
@@ -61,15 +61,15 @@ function ReviewStep({ handleClose, previousStep, goToStep }) {
       <Section label={tr("Summary")}>
         <Stats
           items={[
-            { label: "Default", value: pD, unit: "min" },
-            { label: "Custom days", value: rows.filter((row) => row.isCustom).length },
+            { label: tr("Default"), value: pD, unit: "min" },
+            { label: tr("Custom days"), value: rows.filter((row) => row.isCustom).length },
             {
-              label: "Shortest",
+              label: tr("Shortest"),
               value: durations.length ? Math.min(...durations) : "—",
               unit: durations.length ? "min" : null,
             },
             {
-              label: "Longest",
+              label: tr("Longest"),
               value: durations.length ? Math.max(...durations) : "—",
               unit: durations.length ? "min" : null,
             },

@@ -7,7 +7,7 @@ import { usePurchaseActivationCode } from "../../hooks/activationCode/usePurchas
 import FormErrorBanner from "../../components/errors/FormErrorBanner";
 import { useFormError } from "../../hooks/form/useFormError";
 import Button, { CloseButton } from "../../components/Buttons/Button";
-import T from "../../i18n/T";
+import T, { tr } from "../../i18n/T";
 function OrangeMobileMoneyPayment({ handleClose, rowData }) {
   const { method = {}, handleCloseDrawer } = rowData || {};
   const moduleState = useSelector(
@@ -54,12 +54,12 @@ function OrangeMobileMoneyPayment({ handleClose, rowData }) {
     const prevalidation = await handlePrevalidation();
 
     if (!allFieldsValid(prevalidation)) {
-      setClientError("Invalid Fields", "Some fields seem to be invalid. Please go through the form and try again.");
+      setClientError(tr("Invalid Fields"), tr("Some fields seem to be invalid. Please go through the form and try again."));
       return;
     }
 
     if (!allFieldsValid(isValid)) {
-      setClientError("Invalid Fields", "Please ensure all fields are valid before submitting.");
+      setClientError(tr("Invalid Fields"), tr("Please ensure all fields are valid before submitting."));
       return;
     }
 
@@ -98,7 +98,7 @@ function OrangeMobileMoneyPayment({ handleClose, rowData }) {
         <div className="d-flex flex-row align-items-center justify-content-between">
           <div>
             <span className="font-size-sm fw-semibold">
-              {method?.name || "Payment Method"}
+              {method?.name || tr("Payment Method")}
             </span>
           </div>
           <CloseButton onClick={() => handleClose?.()} />
@@ -121,7 +121,7 @@ function OrangeMobileMoneyPayment({ handleClose, rowData }) {
 
         <div className="d-flex flex-column gap-1">
           <span className="fw-semibold">
-            {method?.name ? `${method.name} Number` : "Phone Number"}
+            {method?.name ? `${method.name} Number` : tr("Phone Number")}
           </span>
           <PhoneNumberInput
             onChange={(value) =>

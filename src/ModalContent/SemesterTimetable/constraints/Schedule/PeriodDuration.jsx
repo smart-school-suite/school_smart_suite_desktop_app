@@ -55,9 +55,9 @@ function PeriodDuration({ handleClose }) {
                 min: 1,
                 max: 1440,
                 messages:{
-                  required:"Period Duration is required",
-                  min:"Period Duration must be at least 1 minute",
-                  max:"Period Duration cannot exceed 1440 minutes (24 hours)"
+                  required:tr("Period Duration is required"),
+                  min:tr("Period Duration must be at least 1 minute"),
+                  max:tr("Period Duration cannot exceed 1440 minutes (24 hours)")
                 }
               })}
             />

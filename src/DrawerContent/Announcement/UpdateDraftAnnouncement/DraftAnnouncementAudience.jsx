@@ -277,42 +277,42 @@ function DraftAnnouncementAudience({
     {
       key: "school_wide",
       icon: School,
-      title: "School-wide",
+      title: tr("School-wide"),
       description:
-        "Everyone in this school — students, teachers, and administrators — will be able to see this announcement.",
+        tr("Everyone in this school — students, teachers, and administrators — will be able to see this announcement."),
       count: 2480,
       countLabel: "recipients",
-      footer: { type: "info", label: "Reaches everyone — no targeting needed" },
+      footer: { type: "info", label: tr("Reaches everyone — no targeting needed") },
     },
     {
       key: "students",
       icon: GraduationCap,
-      title: "Students",
+      title: tr("Students"),
       description:
-        "Reach students across your academic structure. Target by department, specialty, level, or individual students.",
+        tr("Reach students across your academic structure. Target by department, specialty, level, or individual students."),
       count: 1842,
       countLabel: "students",
-      footer: { type: "action", label: "Configure targeting" },
+      footer: { type: "action", label: tr("Configure targeting") },
     },
     {
       key: "teachers",
       icon: Users,
-      title: "Teachers",
+      title: tr("Teachers"),
       description:
-        "Share information with teaching staff. Target by department or select individual teachers.",
+        tr("Share information with teaching staff. Target by department or select individual teachers."),
       count: 126,
       countLabel: "teachers",
-      footer: { type: "action", label: "Configure targeting" },
+      footer: { type: "action", label: tr("Configure targeting") },
     },
     {
       key: "schoolAdmins",
       icon: ShieldCheck,
-      title: "Administrators",
+      title: tr("Administrators"),
       description:
-        "Reach school administrators responsible for managing and coordinating school operations.",
+        tr("Reach school administrators responsible for managing and coordinating school operations."),
       count: 18,
       countLabel: "administrators",
-      footer: { type: "action", label: "Select administrators" },
+      footer: { type: "action", label: tr("Select administrators") },
     },
   ];
 
@@ -323,9 +323,9 @@ function DraftAnnouncementAudience({
   const handleNext = () => {
     if (moduleState.types.length == 0) {
       setError({
-        title: "Student Audience Required",
+        title: tr("Student Audience Required"),
         message:
-          "Student Audience Required, to create announcement you must select atleast one group of people to create announcement",
+          tr("Student Audience Required, to create announcement you must select atleast one group of people to create announcement"),
       });
       return;
     }
@@ -338,9 +338,9 @@ function DraftAnnouncementAudience({
         moduleState.types.includes("students")
       ) {
         setError({
-          title: "Audience Target Required",
+          title: tr("Audience Target Required"),
           message:
-            "Student Audience Target Not Configured Configure Student Target Audience Before Continueing",
+            tr("Student Audience Target Not Configured Configure Student Target Audience Before Continueing"),
         });
         return;
       }
@@ -352,9 +352,9 @@ function DraftAnnouncementAudience({
         moduleState.types.includes("teachers")
       ) {
         setError({
-          title: "Teacher Audience Target Required",
+          title: tr("Teacher Audience Target Required"),
           message:
-            "Teacher Audience Target Not Configured Configure Teacher Target Audience Before Continueing",
+            tr("Teacher Audience Target Not Configured Configure Teacher Target Audience Before Continueing"),
         });
         return;
       }
@@ -363,9 +363,9 @@ function DraftAnnouncementAudience({
         moduleState.types.includes("schoolAdmins")
       ) {
         setError({
-          title: "Administrator Target Required",
+          title: tr("Administrator Target Required"),
           message:
-            "Administrator Audience Target Not Configured Configure Administrator Target Audience Before Continueing",
+            tr("Administrator Audience Target Not Configured Configure Administrator Target Audience Before Continueing"),
         });
         return;
       }

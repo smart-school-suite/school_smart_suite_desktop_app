@@ -15,8 +15,8 @@ import { translateServer } from "../../i18n/serverText";
 import { ExamResultHeader } from "./ExamPublicationDetails";
 
 const TABS = [
-  { key: "not_evaluated_students", label: "Not evaluated", count: "total_not_evaluated" },
-  { key: "evaluated_students", label: "Evaluated", count: "total_evaluated" },
+  { key: "not_evaluated_students", get label() { return tr("Not evaluated"); }, count: "total_not_evaluated" },
+  { key: "evaluated_students", get label() { return tr("Evaluated"); }, count: "total_evaluated" },
 ];
 
 /** Search shows once a list is long enough to need it. */

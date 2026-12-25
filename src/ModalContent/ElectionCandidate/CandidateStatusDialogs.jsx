@@ -46,8 +46,8 @@ function CandidateDialog({ action, rowData, bulkData, handleClose, resetAll }) {
       title={`${disqualify ? tr("Disqualify") : tr("Reinstate")} ${isBulk ? `${items.length} candidates` : "candidate"}`}
       description={
         disqualify
-          ? "Disqualified candidates are removed from the ballot and cannot win. Votes they already received stay recorded."
-          : "The candidate returns to the ballot and can receive votes again."
+          ? tr("Disqualified candidates are removed from the ballot and cannot win. Votes they already received stay recorded.")
+          : tr("The candidate returns to the ballot and can receive votes again.")
       }
       confirmLabel={disqualify ? tr("Disqualify") : tr("Reinstate")}
       tone={disqualify ? "danger" : "primary"}

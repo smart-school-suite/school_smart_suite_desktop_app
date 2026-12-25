@@ -7,7 +7,7 @@ function RequestedAssignmentWizzard(props) {
     <ConstraintWizard
       flow={REQUESTED_ASSIGNMENT_STEP_FLOW}
       title={tr("Requested assignments")}
-      category="Assignment constraint"
+      category={tr("Assignment constraint")}
       type="soft"
       {...props}
     />

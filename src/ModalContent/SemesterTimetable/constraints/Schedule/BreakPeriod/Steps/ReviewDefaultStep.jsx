@@ -6,7 +6,7 @@ import ToastSuccess from "../../../../../../components/Toast/ToastSuccess";
 import VerticalDashedLine from "../../../../../../components/DashedLine/VerticalDashedLine";
 import { parse, format, differenceInMinutes } from "date-fns";
 import Button from "../../../../../../components/Buttons/Button";
-import T from "../../../../../../i18n/T";
+import T, { tr } from "../../../../../../i18n/T";
 function ReviewDefaultStep({
   handleClose,
   nextStep,
@@ -146,9 +146,9 @@ function ReviewDefaultStep({
                 handleClose();
                 toast.custom(
                   <ToastSuccess
-                    title={"Configuration Successfully Completed"}
+                    title={tr("Configuration Successfully Completed")}
                     description={
-                      "Configuration has been successfully completed."
+                      tr("Configuration has been successfully completed.")
                     }
                   />,
                 );

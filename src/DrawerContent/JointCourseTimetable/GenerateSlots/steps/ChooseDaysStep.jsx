@@ -39,8 +39,8 @@ function ChooseDaysStep({ nextStep, handleClose, drawerData }) {
     {
       id: SAME_DURATION,
       label: defaultDuration
-        ? `Same as above (${defaultDuration.minutes} min)`
-        : "Same as above",
+        ? tr("Same as above ({{minutes}} min)", { minutes: defaultDuration.minutes })
+        : tr("Same as above"),
     },
     ...durations
       .filter((duration) => duration.id !== form.durationId)
@@ -92,10 +92,10 @@ function ChooseDaysStep({ nextStep, handleClose, drawerData }) {
           }
           hint={
             !hasLecturer
-              ? "Assign a lecturer first"
+              ? tr("Assign a lecturer first")
               : days.length === 0
-                ? "Choose at least one day"
-                : "Choose a period duration"
+                ? tr("Choose at least one day")
+                : tr("Choose a period duration")
           }
         />
       }
@@ -119,12 +119,12 @@ function ChooseDaysStep({ nextStep, handleClose, drawerData }) {
             <div className="d-flex flex-column gap-1">
               <span className="fw-semibold">
                 {translateServer(generate.error?.response?.data?.errors?.title) ??
-                  "Couldn't find free slots"}
+                  tr("Couldn't find free slots")}
               </span>
               <span>
                 {describeError(
                   generate.error,
-                  "Something went wrong. Try again.",
+                  tr("Something went wrong. Try again."),
                 )}
               </span>
             </div>
@@ -380,7 +380,7 @@ function LecturerRequired({ title, onAssign }) {
       <div className="d-flex flex-column gap-1">
         <span className="fw-semibold"><T>A lecturer must be assigned first</T></span>
         <span>
-          {title ?? "This course"} has no lecturer yet. Slots are found around
+          {title ?? tr("This course")} has no lecturer yet. Slots are found around
           the lecturer's other classes, so assign one from the joint course's
           Manage Assignment, then come back.
         </span>

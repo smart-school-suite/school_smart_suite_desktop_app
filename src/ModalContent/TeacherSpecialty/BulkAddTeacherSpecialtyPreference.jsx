@@ -33,7 +33,7 @@ function BulkAddTeacherSpecialtyPreference({
   const { mutate: bulkAddTeacherSpecialtyPreference, isPending } =
     useBulkAddTeacherSpecialtyPreference(handleClose, resetAll);
   const { formError, errorBannerRef, handleServerError, clearFormError } =
-    useFormError("Failed To Bulk Add Teacher Specialty Preference");
+    useFormError(tr("Failed To Bulk Add Teacher Specialty Preference"));
   const darkMode = useSelector((state) => state.theme.darkMode);
 
   const [selectedSpecialtyIds, setSelectedSpecialtyIds] = useState(new Set());
@@ -153,8 +153,8 @@ function BulkAddTeacherSpecialtyPreference({
           {filteredSpecialties.length === 0 && !isLoading ? (
             <div className="text-center mt-4">
               {debouncedSearchTerm
-                ? "No matching specialties found."
-                : "No specialties available."}
+                ? tr("No matching specialties found.")
+                : tr("No specialties available.")}
             </div>
           ) : (
             filteredSpecialties.map((item) => (

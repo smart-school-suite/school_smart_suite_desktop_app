@@ -15,7 +15,7 @@ function DeleteTeacher({ handleClose, rowData }) {
       nouns={tr("teachers")}
       items={rowData ? [{ id: rowData.id, label: labelOf(rowData, "name", (t) => [t?.first_name, t?.last_name].filter(Boolean).join(" ")) }] : []}
       outcomes={OUTCOMES}
-      errorTitle="Failed To Delete Teacher"
+      errorTitle={tr("Failed To Delete Teacher")}
       onDelete={(options) => mutate(rowData?.id, options)}
       isPending={isPending}
       handleClose={handleClose}

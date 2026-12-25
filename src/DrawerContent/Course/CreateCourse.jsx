@@ -49,7 +49,7 @@ function SemesterOption({ semester, stats, selected, onSelect }) {
     >
       <span className="fw-medium text-capitalize text-truncate w-100">{semester.name}</span>
       <span className="font-size-xs text-iron-500">
-        {stats?.courses_count ? `${coursesLabel(stats.courses_count)} · ${stats.credits} credits` : "No courses yet"}
+        {stats?.courses_count ? `${coursesLabel(stats.courses_count)} · ${stats.credits} credits` : tr("No courses yet")}
       </span>
     </button>
   );
@@ -190,7 +190,7 @@ function CreateCourse({ handleClose }) {
   const { data, isLoading, error, refetch } = useGetCourseCreationOptions();
   const { data: typesData } = useGetCourseTypes();
   const { formError, errorBannerRef, setClientError, handleServerError, clearFormError } =
-    useFormError("Couldn't create the course");
+    useFormError(tr("Couldn't create the course"));
 
   const [step, setStep] = useState(1);
   const [specialtyId, setSpecialtyId] = useState(null);
@@ -219,9 +219,9 @@ function CreateCourse({ handleClose }) {
 
   const schemas = useMemo(
     () => ({
-      title: titleSchema({ min: 3, max: 150, required: true, messages: { required: "Title required" } }),
-      code: courseCodeSchema({ min: 3, max: 10, required: true, messages: { required: "Code required" } }),
-      credit: numberSchema({ min: 1, max: 10, required: true, integerOnly: true, messages: { required: "Credit required", max: "Max 10 credits" } }),
+      title: titleSchema({ min: 3, max: 150, required: true, messages: { required: tr("Title required") } }),
+      code: courseCodeSchema({ min: 3, max: 10, required: true, messages: { required: tr("Code required") } }),
+      credit: numberSchema({ min: 1, max: 10, required: true, integerOnly: true, messages: { required: tr("Credit required"), max: tr("Max 10 credits") } }),
       description: textareaSchema({ min: 10, max: 500, required: false }),
     }),
     [],
@@ -275,7 +275,7 @@ function CreateCourse({ handleClose }) {
       descriptionRef.current?.triggerValidation(),
     ]);
     if (!ready || checks.some((ok) => ok === false) || !course.types.length) {
-      setClientError("Almost there", course.types.length ? tr("Check the highlighted fields.") : tr("Pick at least one course type."));
+      setClientError(tr("Almost there"), course.types.length ? tr("Check the highlighted fields.") : tr("Pick at least one course type."));
       return;
     }
     clearFormError();
@@ -324,7 +324,7 @@ function CreateCourse({ handleClose }) {
   if (error) {
     return (
       <div className="p-3">
-        <QueryErrorState error={error} fallbackTitle="Couldn't load course options" onRetry={refetch} />
+        <QueryErrorState error={error} fallbackTitle={tr("Couldn't load course options")} onRetry={refetch} />
       </div>
     );
   }
@@ -359,7 +359,7 @@ function CreateCourse({ handleClose }) {
                   <EmptyState
                     mascot="notFound"
                     title={tr("No matching specialties")}
-                    description={`Nothing matches "${debouncedQuery}".`}
+                    description={tr("Nothing matches \"{{debouncedQuery}}\".", { debouncedQuery })}
                     height="30dvh"
                     mascotHeight="6rem"
                     actions={<Button variant="secondary" icon={SearchX} onClick={() => setQuery("")}><T>Clear search</T></Button>}
@@ -472,11 +472,11 @@ function CreateCourse({ handleClose }) {
       </div>
 
       <FlowFooter
-        backLabel={step === 1 ? "Courses" : STEPS[0]}
+        backLabel={step === 1 ? tr("Courses") : STEPS[0]}
         onBack={goBack}
-        secondaryLabel={step === 2 ? "Save & add another" : null}
+        secondaryLabel={step === 2 ? tr("Save & add another") : null}
         onSecondary={() => submit(true)}
-        primaryLabel={step === 1 ? "Next" : canFinish ? "Done" : addedHere.length ? tr("Save & finish") : tr("Create course")}
+        primaryLabel={step === 1 ? tr("Next") : canFinish ? tr("Done") : addedHere.length ? tr("Save & finish") : tr("Create course")}
         onPrimary={goNext}
         canContinue={canContinue}
         canSecondary={step === 2 && ready && fieldsOk && !isPending}

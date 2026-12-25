@@ -15,7 +15,7 @@ function DeleteStudentResit({ handleClose, rowData }) {
       nouns={tr("student resits")}
       items={rowData ? [{ id: rowData.id, label: labelOf(rowData, "student_name") }] : []}
       outcomes={OUTCOMES}
-      errorTitle="Failed To Delete Student Resit"
+      errorTitle={tr("Failed To Delete Student Resit")}
       onDelete={(options) => mutate(rowData?.id, options)}
       isPending={isPending}
       handleClose={handleClose}

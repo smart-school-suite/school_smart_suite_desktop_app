@@ -2,6 +2,7 @@ import { CircleCheck, Clock, TriangleAlert, Users } from "lucide-react";
 import Button from "../../components/Buttons/Button";
 import { DialogHeader } from "../../components/Modals/ConfirmDialog";
 import { formatExamDate } from "../../examTimetable/constraints/fields";
+import T, { tr } from "../../i18n/T";
 
 /** "CA" for a continuous assessment, "exam" otherwise: the word for what a specialty is still missing. */
 export const examNoun = (examType) => (/\bCA\b/i.test(examType?.name ?? "") ? "CA" : "exam");
@@ -19,7 +20,7 @@ const plural = (count, one, many) => `${count} ${count === 1 ? one : many}`;
  * have none): its exam is for another academic year, it has none, or it exists but isn't linked yet.
  */
 export function exclusionReason(item, noun) {
-  return item?.message ?? `No ${noun} yet.`;
+  return item?.message ?? tr("No {{noun}} yet.", { noun });
 }
 
 /** A short title for that reason. */
@@ -40,7 +41,7 @@ export function exclusionAction(item, noun) {
     case "other_year":
       return `Create its ${noun} for this academic year, then find times again.`;
     case "not_linked":
-      return "Reload the page; it is linked when the joint exams are loaded.";
+      return tr("Reload the page; it is linked when the joint exams are loaded.");
     default:
       return `Create its ${noun} for this academic year, then find times again.`;
   }
@@ -81,14 +82,14 @@ export function SpecialtyRow({ specialty, noun, last }) {
         </div>
         <span className="d-flex flex-row align-items-center gap-1 flex-shrink-0 font-size-xs fw-medium text-old-lace-700" style={{ marginTop: 2 }}>
           <Clock size={13} aria-hidden="true" />
-          Not included
+          <T>Not included</T>
         </span>
       </li>
     );
   }
   const periodText =
     period?.start_date
-      ? `Exam period ${formatExamDate(period.start_date, "d MMM")} – ${formatExamDate(period.end_date, "d MMM yyyy")}`
+      ? tr("Exam period {{formatExamDate}} – {{formatExamDate2}}", { formatExamDate: formatExamDate(period.start_date, "d MMM"), formatExamDate2: formatExamDate(period.end_date, "d MMM yyyy") })
       : null;
   return (
     <li className={`d-flex flex-row align-items-start gap-3 py-2 ${last ? "" : "border-bottom"}`}>
@@ -106,7 +107,7 @@ export function SpecialtyRow({ specialty, noun, last }) {
       </div>
       <span className="d-flex flex-row align-items-center gap-1 flex-shrink-0 font-size-xs fw-medium text-fern-600" style={{ marginTop: 2 }}>
         <CircleCheck size={13} aria-hidden="true" />
-        Eligible
+        <T>Eligible</T>
       </span>
     </li>
   );
@@ -116,7 +117,7 @@ export function SpecialtyRow({ specialty, noun, last }) {
  * The specialties sitting a joint exam, with whether each one's students
  * are part of the free-time search. Opened from the scheduling step.
  */
-export default function LinkedSpecialtiesDialog({ course, handleClose, title = "Linked specialties" }) {
+export default function LinkedSpecialtiesDialog({ course, handleClose, title = tr("Linked specialties") }) {
   const noun = examNoun(course?.exam_type);
   const { all, included, excluded } = linkedSpecialties(course);
 
@@ -136,7 +137,7 @@ export default function LinkedSpecialtiesDialog({ course, handleClose, title = "
           <span className="d-flex flex-row align-items-start gap-2 font-size-xs text-old-lace-700" style={{ lineHeight: 1.5 }}>
             <TriangleAlert size={13} className="flex-shrink-0" style={{ marginTop: 2 }} aria-hidden="true" />
             <span>
-              {excluded.length === 1 ? "This specialty isn't" : "These specialties aren't"} part of this joint {noun}, so{" "}
+              {excluded.length === 1 ? tr("This specialty isn't") : tr("These specialties aren't")} part of this joint {noun}, so{" "}
               {excluded.length === 1 ? "its" : "their"} students aren&apos;t checked when finding free times. The reason is under{" "}
               {excluded.length === 1 ? "it" : "each"}.
             </span>
@@ -150,7 +151,7 @@ export default function LinkedSpecialtiesDialog({ course, handleClose, title = "
       </div>
       <div className="border-top px-3 py-2 mt-2 d-flex flex-row justify-content-end">
         <Button variant="secondary" onClick={handleClose}>
-          Close
+          <T>Close</T>
         </Button>
       </div>
     </div>

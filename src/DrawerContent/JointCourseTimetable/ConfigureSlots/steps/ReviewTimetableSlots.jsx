@@ -81,7 +81,7 @@ function ReviewTimetableSlots({ previousStep, goToStep, handleClose, drawerData 
           }
           setSaveError({
             title: translateServer(error?.response?.data?.errors?.title) ?? tr("Couldn't save the times"),
-            description: describeError(error, "Something went wrong. Try again."),
+            description: describeError(error, tr("Something went wrong. Try again.")),
           });
         },
       },
@@ -103,10 +103,10 @@ function ReviewTimetableSlots({ previousStep, goToStep, handleClose, drawerData 
           nextDisabled={nextDisabled}
           hint={
             slots.length === 0
-              ? "There are no slots to save"
+              ? tr("There are no slots to save")
               : isChecking
-                ? "Checking availability…"
-                : `${blocking} slot${blocking === 1 ? " needs" : "s need"} attention`
+                ? tr("Checking availability…")
+                : tr("{{blocking}} slot{{value}} attention", { blocking, value: blocking === 1 ? " needs" : tr("s need") })
           }
         />
       }
@@ -114,17 +114,17 @@ function ReviewTimetableSlots({ previousStep, goToStep, handleClose, drawerData 
       {slots.length === 0 ? (
         <EmptyState
           title={tr("Nothing to review")}
-          text="Go back and add the teaching days and slots for this course."
+          text={tr("Go back and add the teaching days and slots for this course.")}
         />
       ) : (
         <>
           <div className="mb-4">
           <Stats
             items={[
-              { label: "Days", value: ordered.length },
-              { label: "Slots", value: slots.length },
-              { label: "Per week", value: formatDuration(weeklyMinutes) },
-              { label: "Ready", value: `${ready}/${slots.length}` },
+              { label: tr("Days"), value: ordered.length },
+              { label: tr("Slots"), value: slots.length },
+              { label: tr("Per week"), value: formatDuration(weeklyMinutes) },
+              { label: tr("Ready"), value: `${ready}/${slots.length}` },
             ]}
           />
           </div>
@@ -136,7 +136,7 @@ function ReviewTimetableSlots({ previousStep, goToStep, handleClose, drawerData 
                 <span className="fw-semibold">{saveError.title}</span>
                 <span>
                   {hasServerConflicts
-                    ? "Nothing was saved. The slots marked below clash with other classes; edit them and save again."
+                    ? tr("Nothing was saved. The slots marked below clash with other classes; edit them and save again.")
                     : saveError.description}
                 </span>
               </div>

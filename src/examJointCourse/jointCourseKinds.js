@@ -6,6 +6,7 @@ import { resitJointCourseHooks } from "../hooks/resitJointCourseTimetable";
 import { useGetAllResitExams } from "../hooks/resitExam/useGetResitExams";
 import { setExamJointCourseTerm, setSelectedExamJointCourse } from "../Slices/ExamJointCourse/examJointCourseTimetableSlice";
 import { resitJointCourseTimetableActions } from "../Slices/ResitJointCourse/resitJointCourseTimetableSlice";
+import { tr } from "../i18n/T";
 
 /**
  * A joint course timetable: exams shared by several specialties, or resits
@@ -23,29 +24,29 @@ export const EXAM_JOINT_COURSE_KIND = Object.freeze({
     return (data?.data ?? []).filter((exam) => exam.exam_type !== "resit").map((exam) => exam.id);
   },
   copy: {
-    listTitle: "Joint exams",
-    find: "Find joint exams",
-    finding: "Finding joint exams…",
-    findHint: "Links every exam to the courses it shares with other specialties. New exams are linked when they are created.",
-    search: "Find a joint exam",
-    choose: "Choose an academic year and exam above.",
-    loadError: "Could not load joint exams.",
-    category: "Joint exam",
+    get listTitle() { return tr("Joint exams"); },
+    get find() { return tr("Find joint exams"); },
+    get finding() { return tr("Finding joint exams…"); },
+    get findHint() { return tr("Links every exam to the courses it shares with other specialties. New exams are linked when they are created."); },
+    get search() { return tr("Find a joint exam"); },
+    get choose() { return tr("Choose an academic year and exam above."); },
+    get loadError() { return tr("Could not load joint exams."); },
+    get category() { return tr("Joint exam"); },
     noun: "joint exam",
     timetables: "exam timetables",
     sitsTogether: "specialties sit it together",
-    selectHint: "Select a joint exam from the list to see and set its time.",
-    noTermHint: "Choose an academic year and exam to see the courses several specialties sit together.",
-    noTime: "Find the times every linked specialty is free, then pick one.",
-    period: "Exam period",
+    get selectHint() { return tr("Select a joint exam from the list to see and set its time."); },
+    get noTermHint() { return tr("Choose an academic year and exam to see the courses several specialties sit together."); },
+    get noTime() { return tr("Find the times every linked specialty is free, then pick one."); },
+    get period() { return tr("Exam period"); },
     term: {
-      title: "Select academic year and exam",
-      hint: "Choose which exam's joint courses to schedule",
-      search: "Search academic year or exam",
-      empty: "No exams found. Create an exam first.",
+      get title() { return tr("Select academic year and exam"); },
+      get hint() { return tr("Choose which exam's joint courses to schedule"); },
+      get search() { return tr("Search academic year or exam"); },
+      get empty() { return tr("No exams found. Create an exam first."); },
     },
     termMeta: (term) =>
-      term.joint_course_count === 0 ? "No joint exams" : `${term.configured_count} of ${term.joint_course_count} joint exams set`,
+      term.joint_course_count === 0 ? tr("No joint exams") : tr("{{configured_count}} of {{joint_course_count}} joint exams set", { configured_count: term.configured_count, joint_course_count: term.joint_course_count }),
   },
 });
 
@@ -59,29 +60,29 @@ export const RESIT_JOINT_COURSE_KIND = Object.freeze({
     return (data?.data ?? []).map((resitExam) => resitExam.id);
   },
   copy: {
-    listTitle: "Joint resits",
-    find: "Find joint resits",
-    finding: "Finding joint resits…",
-    findHint: "Checks who resits what and links every resit exam to the courses other specialties resit too. Opening a term does this as well.",
-    search: "Find a joint resit",
-    choose: "Choose an academic year and resit exam above.",
-    loadError: "Could not load joint resits.",
-    category: "Joint resit",
+    get listTitle() { return tr("Joint resits"); },
+    get find() { return tr("Find joint resits"); },
+    get finding() { return tr("Finding joint resits…"); },
+    get findHint() { return tr("Checks who resits what and links every resit exam to the courses other specialties resit too. Opening a term does this as well."); },
+    get search() { return tr("Find a joint resit"); },
+    get choose() { return tr("Choose an academic year and resit exam above."); },
+    get loadError() { return tr("Could not load joint resits."); },
+    get category() { return tr("Joint resit"); },
     noun: "joint resit",
     timetables: "resit timetables",
     sitsTogether: "specialties resit it together",
-    selectHint: "Select a joint resit from the list to see and set its time.",
-    noTermHint: "Choose an academic year and resit exam to see the courses students of several specialties resit together.",
-    noTime: "Find the times every candidate is free, then pick one.",
-    period: "Resit period",
+    get selectHint() { return tr("Select a joint resit from the list to see and set its time."); },
+    get noTermHint() { return tr("Choose an academic year and resit exam to see the courses students of several specialties resit together."); },
+    get noTime() { return tr("Find the times every candidate is free, then pick one."); },
+    get period() { return tr("Resit period"); },
     term: {
-      title: "Select academic year and resit exam",
-      hint: "Choose which resit exam's joint courses to schedule",
-      search: "Search academic year or resit exam",
-      empty: "No resit exams found. Resit exams are created when students fail courses.",
+      get title() { return tr("Select academic year and resit exam"); },
+      get hint() { return tr("Choose which resit exam's joint courses to schedule"); },
+      get search() { return tr("Search academic year or resit exam"); },
+      get empty() { return tr("No resit exams found. Resit exams are created when students fail courses."); },
     },
     termMeta: (term) =>
-      term.joint_course_count === 0 ? "No joint resits yet" : `${term.configured_count} of ${term.joint_course_count} joint resits set`,
+      term.joint_course_count === 0 ? tr("No joint resits yet") : tr("{{configured_count}} of {{joint_course_count}} joint resits set", { configured_count: term.configured_count, joint_course_count: term.joint_course_count }),
   },
 });
 

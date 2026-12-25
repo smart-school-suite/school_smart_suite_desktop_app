@@ -44,7 +44,7 @@ export function HoursReviewStep({ config, handleClose, previousStep, goToStep })
   return (
     <WizardStep
       title={tr("Review {{name}}", { name: config.name })}
-      description={`Every teacher with their maximum and the hours they teach elsewhere${isDaily ? " on their busiest day" : ""}.`}
+      description={tr("Every teacher with their maximum and the hours they teach elsewhere{{value}}.", { value: isDaily ? " on their busiest day" : "" })}
       footer={
         <WizardFooter
           onBack={previousStep}
@@ -52,16 +52,16 @@ export function HoursReviewStep({ config, handleClose, previousStep, goToStep })
           nextLabel={`Save ${config.name}`}
           nextIcon="lucide:check"
           nextDisabled={!valid}
-          hint="Every maximum needs at least 1 hour"
+          hint={tr("Every maximum needs at least 1 hour")}
         />
       }
     >
       <Section>
         <Stats
           items={[
-            { label: "Default maximum", value: isValidHours(hours.max_hours) ? formatHours(hours.max_hours) : "—" },
-            { label: "Own maximum", value: exceptions.length },
-            { label: "No hours left", value: usedUp.length },
+            { label: tr("Default maximum"), value: isValidHours(hours.max_hours) ? formatHours(hours.max_hours) : "—" },
+            { label: tr("Own maximum"), value: exceptions.length },
+            { label: tr("No hours left"), value: usedUp.length },
           ]}
         />
       </Section>

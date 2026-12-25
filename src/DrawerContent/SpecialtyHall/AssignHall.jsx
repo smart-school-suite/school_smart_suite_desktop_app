@@ -11,7 +11,7 @@ import { SpecialtyIcon } from "../../icons/Icons";
 import FormErrorBanner from "../../components/errors/FormErrorBanner";
 import { useFormError } from "../../hooks/form/useFormError";
 import Button from "../../components/Buttons/Button";
-import T from "../../i18n/T";
+import T, { tr } from "../../i18n/T";
 import { translateServer } from "../../i18n/serverText";
 function AssignHall({ handleClose = () => {}, drawerData }) {
   const specialtyId = drawerData?.id;
@@ -25,7 +25,7 @@ function AssignHall({ handleClose = () => {}, drawerData }) {
   const { mutate: assignSpecialtyHall, isPending } =
     useAssignSpecialtyHall(specialtyId);
   const { formError, errorBannerRef, handleServerError, clearFormError } =
-    useFormError("Failed To Assign Hall");
+    useFormError(tr("Failed To Assign Hall"));
 
   const [selectedHallIds, setSelectedHallIds] = useState(new Set());
   const [searchTerm, setSearchTerm] = useState("");
@@ -138,7 +138,7 @@ function AssignHall({ handleClose = () => {}, drawerData }) {
           </div>
         </div>
         <SearchInput
-          placeholder={"Search Hall............"}
+          placeholder={tr("Search Hall............")}
           value={searchTerm}
           onChange={(val) => setSearchTerm(val ?? "")}
           hotkey="Ctrl+K"
@@ -196,11 +196,11 @@ function AssignHall({ handleClose = () => {}, drawerData }) {
               <NotFoundError
                 title={
                   translateServer(assignableHallError?.response?.data?.errors?.title) ??
-                  "An Error Occurred"
+                  tr("An Error Occurred")
                 }
                 description={
                   translateServer(assignableHallError?.response?.data?.errors?.description) ??
-                  "Unable to load assignable halls."
+                  tr("Unable to load assignable halls.")
                 }
               />
             ) : filteredHalls.length === 0 ? (
@@ -210,7 +210,7 @@ function AssignHall({ handleClose = () => {}, drawerData }) {
                   <div className="d-flex flex-column align-items-center gap-2 text-center my-3">
                     <img
                       src="/sss-maskot/404.png"
-                      alt="No matching halls found"
+                      alt={tr("No matching halls found")}
                       style={{
                         height: "120px",
                         width: "120px",
@@ -234,7 +234,7 @@ function AssignHall({ handleClose = () => {}, drawerData }) {
                   <div className="d-flex flex-column align-items-center gap-2 text-center my-3">
                     <img
                       src="/sss-maskot/404.png"
-                      alt="No assignable halls"
+                      alt={tr("No assignable halls")}
                       style={{
                         height: "120px",
                         width: "120px",
@@ -258,7 +258,7 @@ function AssignHall({ handleClose = () => {}, drawerData }) {
                     <div className="d-flex flex-column gap-2">
                       <div className="d-flex flex-column gap-2">
                         <span className="font-size-sm fw-semibold">
-                          {item?.name ?? "Unnamed Hall"}
+                          {item?.name ?? tr("Unnamed Hall")}
                         </span>
 
                         <div className="d-flex flex-row align-items-center flex-wrap gap-2">

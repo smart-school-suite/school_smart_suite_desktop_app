@@ -10,8 +10,8 @@ function BulkApprovePromotion(props) {
       title={tr("Approve Promotions")}
       icon={LayerArrowUp}
       description={tr("Each student moves to the same specialty at the next level and is billed for it. This decision is final.")}
-      confirmLabel="Promote"
-      errorTitle="Failed To Approve Promotions"
+      confirmLabel={tr("Promote")}
+      errorTitle={tr("Failed To Approve Promotions")}
     />
   );
 }

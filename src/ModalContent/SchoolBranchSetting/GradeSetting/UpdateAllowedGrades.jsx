@@ -9,11 +9,11 @@ import { NotFoundError } from "../../../components/errors/Error";
 import FormErrorBanner from "../../../components/errors/FormErrorBanner";
 import { useFormError } from "../../../hooks/form/useFormError";
 import Button from "../../../components/Buttons/Button";
-import T from "../../../i18n/T";
+import T, { tr } from "../../../i18n/T";
 import { translateServer } from "../../../i18n/serverText";
 function UpdateAllowedGrades({ handleClose, rowData }) {
   const { formError, errorBannerRef, setClientError, handleServerError, clearFormError } =
-    useFormError("Failed To Update Allowed Grades");
+    useFormError(tr("Failed To Update Allowed Grades"));
   const { id: schoolBranchSettingId } = rowData;
   const [formData, setFormData] = useState({
     school_branch_setting_id: rowData.id,
@@ -53,7 +53,7 @@ function UpdateAllowedGrades({ handleClose, rowData }) {
 
   const handleUpdate = async () => {
      if(formData.value.length <= 0) {
-         setClientError("No Grades Selected", "You Must Select Alteast 1 Letter Grade")
+         setClientError(tr("No Grades Selected"), tr("You Must Select Alteast 1 Letter Grade"))
      return 
      }
      const payload = {
@@ -113,8 +113,8 @@ function UpdateAllowedGrades({ handleClose, rowData }) {
               valueKey={["id"]}
               direction="up"
               isLoading={isLetterGradesLoading}
-              placeholder={"Select Letter Grades"}
-              errorMessage={"Teacher Reciepient Required"}
+              placeholder={tr("Select Letter Grades")}
+              errorMessage={tr("Teacher Reciepient Required")}
               onSelect={(value) =>
                 handleStateChange("value", value, setFormData)
               }

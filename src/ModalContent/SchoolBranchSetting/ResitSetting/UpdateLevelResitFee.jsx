@@ -6,7 +6,7 @@ import { Icon } from "@iconify/react";
 import { NumberInput } from "../../../components/FormComponents/InputComponents";
 import { useEffect, useState } from "react";
 import { numberSchema } from "../../../utils/validation";
-import T from "../../../i18n/T";
+import T, { tr } from "../../../i18n/T";
 import { translateServer } from "../../../i18n/serverText";
 function UpdateLevelResitFee({ handleClose, rowData }) {
   const { id: schoolBranchSettingId } = rowData;
@@ -101,15 +101,15 @@ function UpdateLevelResitFee({ handleClose, rowData }) {
                   <td>
                     <div>
                       <NumberInput
-                        placeholder={"Enter Amount e.g 3000"}
+                        placeholder={tr("Enter Amount e.g 3000")}
                         validationSchema={numberSchema({
                           min: 1,
                           max: 100000,
                           required: false,
                           integerOnly: false,
                           messages: {
-                            min: "Resit Fee Must Be Alteast 1 XAF",
-                            max: "Resit Fee Must Not Exceed 100,000 XAF",
+                            min: tr("Resit Fee Must Be Alteast 1 XAF"),
+                            max: tr("Resit Fee Must Not Exceed 100,000 XAF"),
                           },
                         })}
                         step={"0.01"}

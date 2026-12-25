@@ -106,7 +106,7 @@ function PayTuitionFee({ handleClose, drawerData }) {
   });
   const { mutate: payTuitionFee, isPending } = usePayTuitionFee(handleClose);
   const { formError, errorBannerRef, setClientError, handleServerError, clearFormError } =
-    useFormError("Failed To Pay Tuition Fee");
+    useFormError(tr("Failed To Pay Tuition Fee"));
   const enteredAmount = Number(formData.amount);
   const hasEnteredAmount =
     formData.amount !== "" && Number.isFinite(enteredAmount) && enteredAmount > 0;
@@ -143,29 +143,29 @@ function PayTuitionFee({ handleClose, drawerData }) {
     formData.payment_method?.value === method.value;
   const handleSubmit = async () => {
     if (isPaid) {
-      setClientError("Fee Already Paid", "This tuition fee has already been paid in full.");
+      setClientError(tr("Fee Already Paid"), tr("This tuition fee has already been paid in full."));
       return;
     }
     const prevalidation = await handlePrevalidation();
     if (!allFieldsValid(prevalidation) || !allFieldsValid(isValid)) {
-      setClientError("Invalid Fields", "Please Ensure All Fields Are Valid Before Submitting");
+      setClientError(tr("Invalid Fields"), tr("Please Ensure All Fields Are Valid Before Submitting"));
       return;
     }
     if (!hasEnteredAmount) {
-      setClientError("Invalid Amount", "Enter an amount greater than zero.");
+      setClientError(tr("Invalid Amount"), tr("Enter an amount greater than zero."));
       return;
     }
     if (toCents(enteredAmount) > toCents(balance)) {
       setClientError(
-        "Amount Too High",
-        `The amount paid cannot be more than the balance of ${money(balance)}.`,
+        tr("Amount Too High"),
+        tr("The amount paid cannot be more than the balance of {{money}}.", { money: money(balance) }),
       );
       return;
     }
     if (oneTime && toCents(enteredAmount) !== toCents(balance)) {
       setClientError(
-        "Full Payment Required",
-        `This student pays in one time, so the full balance of ${money(balance)} is due.`,
+        tr("Full Payment Required"),
+        tr("This student pays in one time, so the full balance of {{money}} is due.", { money: money(balance) }),
       );
       return;
     }
@@ -285,12 +285,12 @@ function PayTuitionFee({ handleClose, drawerData }) {
                     required: true,
                     integerOnly: false,
                     messages: {
-                      required: "Amount is required",
-                      min: "Amount must be greater than zero",
-                      max: `Amount cannot be more than the balance of ${money(balance)}`,
+                      required: tr("Amount is required"),
+                      min: tr("Amount must be greater than zero"),
+                      max: tr("Amount cannot be more than the balance of {{money}}", { money: money(balance) }),
                     },
                   })}
-                  placeholder={"Enter Amount Paid"}
+                  placeholder={tr("Enter Amount Paid")}
                   InputGroupText={userCurrencySymbol}
                   ref={amountRef}
                 />
@@ -335,7 +335,7 @@ function PayTuitionFee({ handleClose, drawerData }) {
                   handleStateChange("payment_method", value, setFormData)
                 }
                 error={errors.payment_method}
-                errorMessage="Payment Method Required"
+                errorMessage={tr("Payment Method Required")}
                 className="h-auto"
                 placeholder={tr("Select Payment Method")}
                 ref={methodRef}
@@ -358,10 +358,10 @@ function PayTuitionFee({ handleClose, drawerData }) {
               disabled={isPaid}
             >
               {isPaid
-                ? "Already Paid"
+                ? tr("Already Paid")
                 : hasEnteredAmount && toCents(enteredAmount) <= toCents(balance)
                   ? `Pay ${money(enteredAmount)}`
-                  : "Pay Tuition Fee"}
+                  : tr("Pay Tuition Fee")}
             </Button>
           </div>
         </div>

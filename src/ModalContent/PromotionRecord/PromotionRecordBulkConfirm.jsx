@@ -74,8 +74,8 @@ export default function PromotionRecordBulkConfirm({
       <div className="d-flex flex-column gap-2">
         <span className="font-size-xs text-iron-500">
           {eligible.length === 0
-            ? "None of the selected students allow this decision."
-            : `${eligible.length} of ${records.length} selected ${records.length === 1 ? "student" : "students"} will be affected`}
+            ? tr("None of the selected students allow this decision.")
+            : tr("{{eligibleCount}} of {{recordsCount}} selected {{value}} will be affected", { eligibleCount: eligible.length, recordsCount: records.length, value: records.length === 1 ? tr("student") : tr("students") })}
         </span>
         {eligible.length > 0 && (
           <ChipRow
@@ -93,7 +93,7 @@ export default function PromotionRecordBulkConfirm({
               <div key={record.id} className="d-flex flex-column px-3 py-1 font-size-xs" style={{ minWidth: 0 }}>
                 <span className="text-iron-700 text-truncate" title={studentLabel(record)}>{studentLabel(record)}</span>
                 <span className="text-iron-500">
-                  {record?.available_actions?.[action]?.reason ?? "Not allowed for this record."}
+                  {record?.available_actions?.[action]?.reason ?? tr("Not allowed for this record.")}
                 </span>
               </div>
             ))}

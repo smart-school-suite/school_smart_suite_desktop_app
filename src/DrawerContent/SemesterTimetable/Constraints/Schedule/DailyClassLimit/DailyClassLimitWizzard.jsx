@@ -7,7 +7,7 @@ function DailyClassLimitWizzard(props) {
     <ConstraintWizard
       flow={DAILY_CLASS_LIMIT_STEP_FLOW}
       title={tr("Classes per day")}
-      category="Schedule constraint"
+      category={tr("Schedule constraint")}
       type="soft"
       {...props}
     />

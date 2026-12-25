@@ -357,7 +357,7 @@ function Export({ handleClose, rowData }) {
             <SearchInput
               value={query}
               onChange={setQuery}
-              placeholder={`Search ${columns.length} columns`}
+              placeholder={tr("Search {{columnsCount}} columns", { columnsCount: columns.length })}
               enableShortcut={false}
               size="sm"
             />

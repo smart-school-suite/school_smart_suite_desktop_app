@@ -29,13 +29,13 @@ function CustomLimitDaysStep({ nextStep, previousStep }) {
         <WizardFooter
           onBack={previousStep}
           onNext={nextStep}
-          nextLabel="Review limits"
+          nextLabel={tr("Review limits")}
           nextDisabled={!allValid}
-          hint="Each day needs both limits, the fewest not above the most"
+          hint={tr("Each day needs both limits, the fewest not above the most")}
         />
       }
     >
-      <Section label={tr("Days")} hint={`Other days keep ${formatLimits(limits)}`}>
+      <Section label={tr("Days")} hint={tr("Other days keep {{formatLimits}}", { formatLimits: formatLimits(limits) })}>
         <DayPicker
           selected={selectedDays}
           available={days}
@@ -69,7 +69,7 @@ function CustomLimitDaysStep({ nextStep, previousStep }) {
                     <ClassCountInput
                       compact
                       size="sm"
-                      label={`Fewest classes on ${dayLabel(row.day)}`}
+                      label={tr("Fewest classes on {{dayLabel}}", { dayLabel: dayLabel(row.day) })}
                       value={row.min_periods}
                       max={Number.isInteger(row.max_periods) ? row.max_periods : 20}
                       onChange={(value) => dispatch(setDailyClassLimitDay({ day: row.day, min_periods: value }))}
@@ -78,14 +78,14 @@ function CustomLimitDaysStep({ nextStep, previousStep }) {
                     <ClassCountInput
                       compact
                       size="sm"
-                      label={`Most classes on ${dayLabel(row.day)}`}
+                      label={tr("Most classes on {{dayLabel}}", { dayLabel: dayLabel(row.day) })}
                       value={row.max_periods}
                       min={Number.isInteger(row.min_periods) ? row.min_periods : 0}
                       onChange={(value) => dispatch(setDailyClassLimitDay({ day: row.day, max_periods: value }))}
                     />
                   </span>
                   {row.periods !== null && (
-                    <PeriodCells {...row} label={`${row.periods} periods on ${dayLabel(row.day)}`} />
+                    <PeriodCells {...row} label={tr("{{periods}} periods on {{dayLabel}}", { periods: row.periods, dayLabel: dayLabel(row.day) })} />
                   )}
                 </span>
               </DayRow>

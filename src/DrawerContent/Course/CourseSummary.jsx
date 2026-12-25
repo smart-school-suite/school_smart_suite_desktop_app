@@ -23,7 +23,7 @@ export default function CourseSummary({ course }) {
         </div>
         <div className="d-flex flex-column flex-grow-1" style={{ minWidth: 0 }}>
           <div className="d-flex flex-row align-items-center gap-2">
-            <span className="fw-semibold text-truncate">{course?.course_title ?? "Course"}</span>
+            <span className="fw-semibold text-truncate">{course?.course_title ?? tr("Course")}</span>
             <Badge status={course?.assignment_status ?? APP_STATUS.UNASSIGNED} />
           </div>
           <div className="d-flex flex-row align-items-center text-iron-400 fw-light">

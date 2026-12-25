@@ -9,7 +9,7 @@ import Button from "../../components/Buttons/Button";
 import T, { tr } from "../../i18n/T";
 function BulkUpdate({ handleClose, data }) {
   const { formError, errorBannerRef, setClientError, clearFormError } =
-    useFormError("Failed To Bulk Update");
+    useFormError(tr("Failed To Bulk Update"));
   const [isUpdating, setIsUpdating] = useState(false);
   const [bulkUpdateSchoolAdmin] = useBulkUpdateSchoolAdminMutation();
   const [formData, setFormData] = useState({
@@ -39,14 +39,14 @@ function BulkUpdate({ handleClose, data }) {
         handleClose();
         toast.custom(
             <ToastSuccess 
-              title={"Updated Successfully"}
-              description={"School Admin Updated Sucessfully"}
+              title={tr("Updated Successfully")}
+              description={tr("School Admin Updated Sucessfully")}
             />
         )
      }
      catch(e){
         setIsUpdating(false);
-        setClientError("Update Failed", "An error occurred while trying to update Admin")
+        setClientError(tr("Update Failed"), tr("An error occurred while trying to update Admin"))
      }
   }
   return (

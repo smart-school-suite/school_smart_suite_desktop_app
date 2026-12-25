@@ -2,7 +2,7 @@ import { useReverseResitFeeTransactionMutation } from "../../Slices/Asynslices/d
 import { SingleSpinner } from "../../components/Spinners";
 import { useState } from "react";
 import Button from "../../components/Buttons/Button";
-import T from "../../i18n/T";
+import T, { tr } from "../../i18n/T";
 function ReverseTransaction({ row_id:transactionId, handleClose }){
       const [feedback, setFeedback] = useState({
         message: "",
@@ -17,13 +17,13 @@ function ReverseTransaction({ row_id:transactionId, handleClose }){
         try {
           await reverseResitFeeTransaction(transactionId).unwrap();
           setFeedback({
-            message: "Transaction Reversed Successfully",
+            message: tr("Transaction Reversed Successfully"),
             type: "success",
             loading: false,
           });
         } catch (e) {
           setFeedback({
-            message: "Oops, Couldn't Reverse Transaction",
+            message: tr("Oops, Couldn't Reverse Transaction"),
             type: "error",
             loading: false,
           });

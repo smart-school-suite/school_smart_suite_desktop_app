@@ -4,6 +4,7 @@ import { useSemesterCourses } from "../../../../../hooks/semesterTimetableHelper
 import { isCourseAssigned } from "../../../../../utils/course/courseFilters";
 import { REQUEST_CONSTRAINTS, requestEntryOf } from "../../../../../utils/semesterTimetable/requestedSlots";
 import { SafePeriodsStep } from "../../RequestedSlots/SafePeriodsStep";
+import { tr } from "../../../../../i18n/T";
 
 const config = REQUEST_CONSTRAINTS.course_requested_time_slots;
 
@@ -52,7 +53,7 @@ function CourseSlotsStep(props) {
       subjectsLoading={query.isLoading}
       noun={{ one: "course", many: "courses" }}
       chooseStep="COURSE_REQUESTED_SLOT_COURSES"
-      chooseLabel="Choose courses"
+      chooseLabel={tr("Choose courses")}
     />
   );
 }

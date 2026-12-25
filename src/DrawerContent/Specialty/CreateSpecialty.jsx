@@ -52,7 +52,7 @@ function CreateSpecialty({ handleClose }) {
   const { mutate: createSpecialtyMutation, isPending } =
     useCreateSpecialty(handleClose);
   const { formError, errorBannerRef, setClientError, handleServerError, clearFormError } =
-    useFormError("Failed To Create Specialty");
+    useFormError(tr("Failed To Create Specialty"));
   const { data: educationLevels, isLoading: educationIsLoading } =
     useGetLevels();
 
@@ -119,11 +119,11 @@ function CreateSpecialty({ handleClose }) {
   const handleSubmit = async () => {
     const prevalidation = await handlePrevalidation();
     if (!allFieldsValid(prevalidation)) {
-      setClientError("Invalid Fields", "Some Fields Seem To Be Invalid Please Go Through the form and try again");
+      setClientError(tr("Invalid Fields"), tr("Some Fields Seem To Be Invalid Please Go Through the form and try again"));
       return;
     }
     if (!allFieldsValid(isFieldValid)) {
-      setClientError("Invalid Fields", "Some Fields Seem To Be Invalid Please Go Through the form and try again");
+      setClientError(tr("Invalid Fields"), tr("Some Fields Seem To Be Invalid Please Go Through the form and try again"));
       return;
     }
     const payload = {
@@ -165,9 +165,9 @@ function CreateSpecialty({ handleClose }) {
                 max: 150,
                 required: true,
                 messages: {
-                  required: "Specialty Name Required",
-                  min: `Specialty Name Must Be Atleast 3 Characters`,
-                  max: `Specialty Name Must Not Exceed 150 Characters`,
+                  required: tr("Specialty Name Required"),
+                  min: tr("Specialty Name Must Be Atleast 3 Characters"),
+                  max: tr("Specialty Name Must Not Exceed 150 Characters"),
                 },
               })}
               value={formData.specialty_name}
@@ -193,9 +193,9 @@ function CreateSpecialty({ handleClose }) {
                   max: 500000,
                   required: true,
                   messages: {
-                    max: `Registration Fees Must Not Exceed 500000 ${currency}`,
-                    min: `Registration Fees Must Be Atleast 1 ${currency}`,
-                    required: "Registration Fees Required",
+                    max: tr("Registration Fees Must Not Exceed 500000 {{currency}}", { currency }),
+                    min: tr("Registration Fees Must Be Atleast 1 {{currency}}", { currency }),
+                    required: tr("Registration Fees Required"),
                   },
                 })}
                 InputGroupText={currency}
@@ -221,9 +221,9 @@ function CreateSpecialty({ handleClose }) {
                   max: 1000000,
                   integerOnly: false,
                   messages: {
-                    max: `School Fee Must Not Exceeed 1000000  ${currency}`,
-                    min: `School Fee Must Be Atleast 1 ${currency}`,
-                    required: "School Fee Required",
+                    max: tr("School Fee Must Not Exceeed 1000000  {{currency}}", { currency }),
+                    min: tr("School Fee Must Be Atleast 1 {{currency}}", { currency }),
+                    required: tr("School Fee Required"),
                   },
                 })}
                 type="number"
@@ -252,7 +252,7 @@ function CreateSpecialty({ handleClose }) {
               onError={(value) =>
                 handleStateChange("department_id", value, setErrors)
               }
-              errorMessage="Department Required"
+              errorMessage={tr("Department Required")}
               ref={departmentRef}
               value={formData.department_id}
             />
@@ -278,7 +278,7 @@ function CreateSpecialty({ handleClose }) {
               onError={(value) =>
                 handleStateChange("level_id", value, setErrors)
               }
-              errorMessage="Level Required"
+              errorMessage={tr("Level Required")}
               ref={educationLevelRef}
               value={formData.level_id}
             />
@@ -296,17 +296,17 @@ function CreateSpecialty({ handleClose }) {
               }
               placeholder={
                 formData.specialty_name === null || ""
-                  ? "Write A short Description Of Specialty"
-                  : ` Write A short Description Of ${formData.specialty_name}`
+                  ? tr("Write A short Description Of Specialty")
+                  : tr(" Write A short Description Of {{specialty_name}}", { specialty_name: formData.specialty_name })
               }
               validationSchema={textareaSchema({
                 min: 10,
                 max: 1000,
                 required: true,
                 messages: {
-                  min: "Description Must Be Atleast 10 Characters",
-                  max: "Description Must Not Exceed 1000 Characters",
-                  required: "Description Is Required",
+                  min: tr("Description Must Be Atleast 10 Characters"),
+                  max: tr("Description Must Not Exceed 1000 Characters"),
+                  required: tr("Description Is Required"),
                 },
               })}
               value={formData.description}

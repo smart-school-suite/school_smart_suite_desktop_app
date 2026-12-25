@@ -73,7 +73,7 @@ function ReviewGradeScale({
             </div>
 
             <span className="text-end fw-medium text-capitalize">
-              {`step ${currentStep} of ${fullStep} completed`}
+              {tr("step {{currentStep}} of {{fullStep}} completed", { currentStep, fullStep })}
             </span>
           </div>
 

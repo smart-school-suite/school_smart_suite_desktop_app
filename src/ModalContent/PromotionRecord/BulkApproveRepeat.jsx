@@ -10,8 +10,8 @@ function BulkApproveRepeat(props) {
       title={tr("Approve Repeats")}
       icon={RotateCcw}
       description={tr("Each student stays in their current specialty and level for another year. This decision is final.")}
-      confirmLabel="Repeat"
-      errorTitle="Failed To Approve Repeats"
+      confirmLabel={tr("Repeat")}
+      errorTitle={tr("Failed To Approve Repeats")}
     />
   );
 }

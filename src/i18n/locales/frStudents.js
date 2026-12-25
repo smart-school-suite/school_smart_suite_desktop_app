@@ -93,6 +93,7 @@ const frStudents = {
   "students": "élèves",
   "guardian": "tuteur",
   "guardians": "tuteurs",
+  "Has {{blockers}}": "A {{blockers}}",
 };
 
 export default frStudents;

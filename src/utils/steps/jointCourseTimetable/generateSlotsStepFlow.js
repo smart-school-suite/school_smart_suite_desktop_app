@@ -1,6 +1,7 @@
 import ChooseDaysStep from "../../../DrawerContent/JointCourseTimetable/GenerateSlots/steps/ChooseDaysStep";
 import PickSlotsStep from "../../../DrawerContent/JointCourseTimetable/GenerateSlots/steps/PickSlotsStep";
 import ReviewSlotsStep from "../../../DrawerContent/JointCourseTimetable/GenerateSlots/steps/ReviewSlotsStep";
+import { tr } from "../../../i18n/T";
 
 export const GENERATE_SLOTS_STEPS = {
   CHOOSE_DAYS: "CHOOSE_DAYS",
@@ -9,7 +10,7 @@ export const GENERATE_SLOTS_STEPS = {
 };
 
 export const GENERATE_SLOTS_STEP_FLOW = [
-  { step: GENERATE_SLOTS_STEPS.CHOOSE_DAYS, label: "Days and duration", component: ChooseDaysStep },
-  { step: GENERATE_SLOTS_STEPS.PICK_SLOTS, label: "Pick slots", component: PickSlotsStep },
-  { step: GENERATE_SLOTS_STEPS.REVIEW_SLOTS, label: "Review and save", component: ReviewSlotsStep },
+  { step: GENERATE_SLOTS_STEPS.CHOOSE_DAYS, get label() { return tr("Days and duration"); }, component: ChooseDaysStep },
+  { step: GENERATE_SLOTS_STEPS.PICK_SLOTS, get label() { return tr("Pick slots"); }, component: PickSlotsStep },
+  { step: GENERATE_SLOTS_STEPS.REVIEW_SLOTS, get label() { return tr("Review and save"); }, component: ReviewSlotsStep },
 ];

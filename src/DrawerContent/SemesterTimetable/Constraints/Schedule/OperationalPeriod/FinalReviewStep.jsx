@@ -48,8 +48,8 @@ function FinalReviewStep({ handleClose, previousStep, goToStep }) {
     handleClose();
     toast.custom(
       <ToastSuccess
-        title={"Configuration Successfully Completed"}
-        description={"Configuration has been successfully completed."}
+        title={tr("Configuration Successfully Completed")}
+        description={tr("Configuration has been successfully completed.")}
       />,
     );
   };
@@ -62,19 +62,19 @@ function FinalReviewStep({ handleClose, previousStep, goToStep }) {
         <WizardFooter
           onBack={previousStep}
           onNext={finish}
-          nextLabel="Save schedule"
+          nextLabel={tr("Save schedule")}
           nextIcon="lucide:check"
           nextDisabled={opDays.length === 0}
-          hint="Add at least one operating day"
+          hint={tr("Add at least one operating day")}
         />
       }
     >
       <Section label={tr("Summary")}>
         <Stats
           items={[
-            { label: "Operating days", value: opDays.length },
-            { label: "With custom hours", value: exceptionCount },
-            { label: "Hours per week", value: toHours(totalMinutes), unit: "h" },
+            { label: tr("Operating days"), value: opDays.length },
+            { label: tr("With custom hours"), value: exceptionCount },
+            { label: tr("Hours per week"), value: toHours(totalMinutes), unit: "h" },
           ]}
         />
       </Section>
@@ -143,7 +143,7 @@ function FinalReviewStep({ handleClose, previousStep, goToStep }) {
         ) : (
           <EmptyState
             title={tr("No operating days")}
-            text="Without operating days the generator has nowhere to place classes."
+            text={tr("Without operating days the generator has nowhere to place classes.")}
           />
         )}
       </Section>

@@ -15,6 +15,7 @@ import CustomModal from "../components/Modals/Modal";
 import { formatDuration, formatTime } from "../utils/semesterTimetable/timeUtils";
 import LinkedSpecialtiesDialog, { examNoun, linkedSpecialties } from "./steps/LinkedSpecialtiesDialog";
 import SchedulingCautionsDrawer, { schedulingCautions } from "./SchedulingCautionsDrawer";
+import { tr } from "../i18n/T";
 /** Right side of the joint exam page: the selected joint exam and its one time. */
 function ExamJointCourseWorkspace() {
   const kind = useJointCourseKind();
@@ -103,7 +104,7 @@ function JointSlotCard({ course, onOpen, onChangeTime, onRemove, removing }) {
       <div className="d-flex flex-row align-items-start justify-content-between gap-2">
         <div className="d-flex flex-column" style={{ minWidth: 0 }}>
           <span className="d-inline-flex align-items-center gap-1 font-size-xs fw-medium text-fern-600">
-            <CircleCheck size={12} aria-hidden="true" /> {course.status_label ?? "Time set"}
+            <CircleCheck size={12} aria-hidden="true" /> {course.status_label ?? tr("Time set")}
           </span>
           <span className="fw-semibold text-truncate" title={formatExamDate(slot.date, "EEEE d MMMM yyyy")}>
             {formatExamDate(slot.date, "EEE d MMM yyyy")}
@@ -113,8 +114,8 @@ function JointSlotCard({ course, onOpen, onChangeTime, onRemove, removing }) {
           </span>
         </div>
         <div className="d-flex flex-row align-items-center flex-shrink-0" style={{ marginRight: "-0.25rem" }}>
-          <CardAction label="Change time" icon={Sparkles} onClick={onChangeTime} />
-          <CardAction label={removing ? "Removing…" : "Remove time"} icon={Trash2} danger disabled={removing} onClick={onRemove} />
+          <CardAction label={tr("Change time")} icon={Sparkles} onClick={onChangeTime} />
+          <CardAction label={removing ? tr("Removing…") : tr("Remove time")} icon={Trash2} danger disabled={removing} onClick={onRemove} />
         </div>
       </div>
       <div className="d-flex flex-row align-items-center justify-content-between gap-1">
@@ -180,18 +181,18 @@ function CourseDetails({ course }) {
         <div className="d-flex flex-row flex-wrap align-items-center row-gap-1" style={{ columnGap: "0.5rem" }}>
           <SummaryItem
             icon={Users}
-            label="Participating specialties"
+            label={tr("Participating specialties")}
             count={included.length}
             title={`View the ${included.length + excluded.length} specialties${excluded.length ? ` (${excluded.length} without a ${noun})` : ""}`}
             onClick={() => setShowSpecialties(true)}
           />
           <span aria-hidden="true" className="border-start align-self-stretch my-1" />
           {cautions.length > 0 ? (
-            <DrawerTrigger drawerChildren={SchedulingCautionsDrawer} drawerData={{ course, copy }} title="Scheduling cautions" size={DRAWER_SIZE.MD}>
-              <SummaryItem icon={ShieldAlert} tone="text-old-lace-700" label="Scheduling cautions" count={cautions.length} title="View the scheduling cautions" />
+            <DrawerTrigger drawerChildren={SchedulingCautionsDrawer} drawerData={{ course, copy }} title={tr("Scheduling cautions")} size={DRAWER_SIZE.MD}>
+              <SummaryItem icon={ShieldAlert} tone="text-old-lace-700" label={tr("Scheduling cautions")} count={cautions.length} title={tr("View the scheduling cautions")} />
             </DrawerTrigger>
           ) : (
-            <SummaryItem icon={ShieldCheck} label="Scheduling cautions" count="None" title="Nothing needs attention" interactive={false} />
+            <SummaryItem icon={ShieldCheck} label={tr("Scheduling cautions")} count={tr("None")} title={tr("Nothing needs attention")} interactive={false} />
           )}
         </div>
       </div>
@@ -205,14 +206,14 @@ function CourseDetails({ course }) {
           removing={remove.isPending}
         />
       ) : (
-        <Placeholder title="No time yet" text={copy.noTime}>
+        <Placeholder title={tr("No time yet")} text={copy.noTime}>
           <div className="pt-1">
-            <FindTimeButton course={course} label="Find a time" />
+            <FindTimeButton course={course} label={tr("Find a time")} />
           </div>
         </Placeholder>
       )}
 
-      <Drawer isOpen={panel === "details"} onClose={() => setPanel(null)} placement="right" title={`${copy.category} details`} size={DRAWER_SIZE.MD}>
+      <Drawer isOpen={panel === "details"} onClose={() => setPanel(null)} placement="right" title={tr("{{category}} details", { category: copy.category })} size={DRAWER_SIZE.MD}>
         {panel === "details" && (
           <JointExamDetailsDrawer
             handleClose={() => setPanel(null)}
@@ -230,7 +231,7 @@ function CourseDetails({ course }) {
       </Drawer>
 
       <CustomModal show={showSpecialties} handleClose={() => setShowSpecialties(false)} size={MODAL_SIZE.MD}>
-        <LinkedSpecialtiesDialog course={course} title="Participating specialties" handleClose={() => setShowSpecialties(false)} />
+        <LinkedSpecialtiesDialog course={course} title={tr("Participating specialties")} handleClose={() => setShowSpecialties(false)} />
       </CustomModal>
     </section>
   );

@@ -16,13 +16,13 @@ import {
   textareaSchema,
   titleSchema
 } from "../../utils/validation";
-import T from "../../i18n/T";
+import T, { tr } from "../../i18n/T";
 function UpdateCategory({ drawerData, handleClose }) {
   const { id: categoryId, name, description } = drawerData;
   const { mutate: updateEventCategory, isPending } =
     useUpdateEventCategory(handleClose);
   const { formError, errorBannerRef, setClientError, handleServerError, clearFormError } =
-    useFormError("Failed To Update Category");
+    useFormError(tr("Failed To Update Category"));
   const [formData, setFormData] = useState({
     name: name  || "",
     description: description || "",
@@ -37,11 +37,11 @@ function UpdateCategory({ drawerData, handleClose }) {
   };
   const handleSubmit = () => {
     if (optionalValidateObject(isValid) == false) {
-      setClientError("Invalid Fields", "Please Ensure All Fields Are Valid Before Submitting");
+      setClientError(tr("Invalid Fields"), tr("Please Ensure All Fields Are Valid Before Submitting"));
       return;
     }
     if (hasNonEmptyValue(formData) == false) {
-      setClientError("Nothing To Update", "Please Ensure Atleast One Field Is Updated Before Submitting");
+      setClientError(tr("Nothing To Update"), tr("Please Ensure Atleast One Field Is Updated Before Submitting"));
       return;
     }
     clearFormError();
@@ -73,9 +73,9 @@ function UpdateCategory({ drawerData, handleClose }) {
                 max: 150,
                 required: false,
                 messages: {
-                  min: "Category Name Must Be Atleast 3 Characters Long",
-                  max: "Category Name Must Not Exceed 150 Characters",
-                  required: "Category Name Required",
+                  min: tr("Category Name Must Be Atleast 3 Characters Long"),
+                  max: tr("Category Name Must Not Exceed 150 Characters"),
+                  required: tr("Category Name Required"),
                 },
               })}
               value={formData.name}
@@ -100,8 +100,8 @@ function UpdateCategory({ drawerData, handleClose }) {
                 max: 1000,
                 required: false,
                 messages: {
-                  min: "Event Category Description Must Be Atleast 10 Characters Long",
-                  max: "Event Category Description Must Not Exceed 1000 Charactes",
+                  min: tr("Event Category Description Must Be Atleast 10 Characters Long"),
+                  max: tr("Event Category Description Must Not Exceed 1000 Charactes"),
                 },
               })}
             />

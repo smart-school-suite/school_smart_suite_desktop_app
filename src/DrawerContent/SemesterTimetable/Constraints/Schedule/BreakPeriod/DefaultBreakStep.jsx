@@ -51,7 +51,7 @@ function DefaultBreakStep({ nextStep, previousStep }) {
           onBack={previousStep}
           onNext={nextStep}
           nextDisabled={!canContinue}
-          hint="Enter a start and end time"
+          hint={tr("Enter a start and end time")}
         />
       }
     >
@@ -90,10 +90,10 @@ function DefaultBreakStep({ nextStep, previousStep }) {
       <Section label={tr("Break summary")}>
         <Stats
           items={[
-            { label: "Starts", value: formatTime(start) },
-            { label: "Ends", value: formatTime(end) },
+            { label: tr("Starts"), value: formatTime(start) },
+            { label: tr("Ends"), value: formatTime(end) },
             {
-              label: "Length",
+              label: tr("Length"),
               value: formatDuration(minutesBetween(start, end)),
             },
           ]}

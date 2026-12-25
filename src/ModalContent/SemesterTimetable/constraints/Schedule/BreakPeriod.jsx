@@ -9,7 +9,7 @@ import {
 } from "../../../../Slices/SemesterTimetable/semesterTimetableSlice";
 import { useDispatch, useSelector } from "react-redux";
 import { timeRangeSchema } from "../../../../utils/validation";
-import T from "../../../../i18n/T";
+import T, { tr } from "../../../../i18n/T";
 function BreakPeriod({ handleClose }) {
   const daysOfWeekRef = useRef();
   const breakPeriodState = useSelector(
@@ -72,7 +72,7 @@ function BreakPeriod({ handleClose }) {
               valueKey={["value"]}
               direction="up"
               isLoading={false}
-              placeholder={"Select Operational Days"}
+              placeholder={tr("Select Operational Days")}
               errorMessage={null}
               value={breakPeriodState.no_break_exceptions}
               onError={(error) => {}}

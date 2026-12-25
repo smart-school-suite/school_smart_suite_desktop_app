@@ -38,7 +38,7 @@ function StudentTarget({
           intialState={true}
           label={tr("Department")}
           placeholder={tr("Select Student By Department")}
-          searchPlaceholder="Search Department"
+          searchPlaceholder={tr("Search Department")}
           items={sDepartmentAudience?.data || []}
           selectedIds={moduleState.criteria.departmentIds.map(
             (items) => items.id,
@@ -80,7 +80,7 @@ function StudentTarget({
         <MultiSelectAccordion
           label={tr("Level")}
           placeholder={tr("Select Student By Level")}
-          searchPlaceholder="Search Level"
+          searchPlaceholder={tr("Search Level")}
           items={sLevelAudience?.data || []}
           selectedIds={moduleState.criteria.levelIds.map((items) => items.id)}
           onChange={(selectedIds) => {
@@ -125,7 +125,7 @@ function StudentTarget({
         <MultiSelectAccordion
           label={tr("Specialty")}
           placeholder={tr("Select Student By Specialty")}
-          searchPlaceholder="Search Specialty"
+          searchPlaceholder={tr("Search Specialty")}
           items={sSpecialtyAudience?.data || []}
           selectedIds={moduleState.criteria.specialtyIds.map((items) => items.id)}
           onChange={(selectedIds) => {
@@ -172,7 +172,7 @@ function StudentTarget({
         <MultiSelectAccordion
           label={tr("Student")}
           placeholder={tr("Select Individual Students")}
-          searchPlaceholder="Search Student"
+          searchPlaceholder={tr("Search Student")}
           items={studentAudience?.data || []}
           selectedIds={moduleState.individualIds}
           onChange={(selectedIds) => {

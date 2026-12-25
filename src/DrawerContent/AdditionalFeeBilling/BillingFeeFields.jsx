@@ -129,9 +129,9 @@ export function useBillingFeeForm({ students, clearFormError }) {
         max: AMOUNT_MAX,
         required: true,
         messages: {
-          required: "Amount is required",
-          min: "Amount must be greater than zero",
-          max: `Amount must not exceed ${formatMoney(AMOUNT_MAX, currency)}`,
+          required: tr("Amount is required"),
+          min: tr("Amount must be greater than zero"),
+          max: tr("Amount must not exceed {{formatMoney}}", { formatMoney: formatMoney(AMOUNT_MAX, currency) }),
         },
       }),
       reason: textareaSchema({
@@ -139,9 +139,9 @@ export function useBillingFeeForm({ students, clearFormError }) {
         max: REASON_MAX,
         required: true,
         messages: {
-          required: "Reason is required",
-          min: `Reason must be at least ${REASON_MIN} characters long`,
-          max: `Reason must not exceed ${REASON_MAX} characters`,
+          required: tr("Reason is required"),
+          min: tr("Reason must be at least {{REASON_MIN}} characters long", { REASON_MIN }),
+          max: tr("Reason must not exceed {{REASON_MAX}} characters", { REASON_MAX }),
         },
       }),
       date: dateValidationSchema({ required: false, futureOrToday: true }),
@@ -180,7 +180,7 @@ export function useBillingFeeForm({ students, clearFormError }) {
       inCategory.map((fee) => String(fee.reason ?? "").trim()).filter((r) => r.length >= REASON_MIN),
     );
     const template = categoryTitle
-      ? `${categoryTitle} fee for ${format(new Date(), "MMMM yyyy")}`
+      ? tr("{{categoryTitle}} fee for {{format}}", { categoryTitle, format: format(new Date(), "MMMM yyyy") })
       : "";
     return [...new Set([...used, template].filter(Boolean))].slice(0, 3);
   }, [inCategory, categoryTitle]);
@@ -192,7 +192,7 @@ export function useBillingFeeForm({ students, clearFormError }) {
       label: `In ${days} days`,
       value: toIso(addDays(today, days)),
     }));
-    options.push({ key: "eom", label: "End of month", value: toIso(endOfMonth(today)) });
+    options.push({ key: "eom", label: tr("End of month"), value: toIso(endOfMonth(today)) });
     return options.filter(
       (option, index, all) => all.findIndex((o) => o.value === option.value) === index,
     );
@@ -241,18 +241,18 @@ export function useBillingFeeForm({ students, clearFormError }) {
 
   const validate = () => {
     const problems = [];
-    if (studentCount === 0) problems.push("Select at least one student.");
+    if (studentCount === 0) problems.push(tr("Select at least one student."));
     if (!selectedCategory?.id) {
-      setCategoryError("Category is required");
-      problems.push("Choose a category.");
+      setCategoryError(tr("Category is required"));
+      problems.push(tr("Choose a category."));
     }
-    if (!hasAmount) problems.push("Enter an amount greater than zero.");
-    else if (toCents(amount) > toCents(AMOUNT_MAX)) problems.push(`The amount can't exceed ${money(AMOUNT_MAX)}.`);
+    if (!hasAmount) problems.push(tr("Enter an amount greater than zero."));
+    else if (toCents(amount) > toCents(AMOUNT_MAX)) problems.push(tr("The amount can't exceed {{money}}.", { money: money(AMOUNT_MAX) }));
     if (reason.length < REASON_MIN || reason.length > REASON_MAX) {
-      problems.push(`Write a reason of ${REASON_MIN} to ${REASON_MAX} characters.`);
+      problems.push(tr("Write a reason of {{REASON_MIN}} to {{REASON_MAX}} characters.", { REASON_MIN, REASON_MAX }));
     }
     if (dueDate && (!DATE_PATTERN.test(dueDate) || !isValid.due_date)) {
-      problems.push("Enter the due date as YYYY-MM-DD, today or later, or leave it empty.");
+      problems.push(tr("Enter the due date as YYYY-MM-DD, today or later, or leave it empty."));
     }
     if (problems.length === 0) rememberCategory(selectedCategory.id);
     return problems;
@@ -340,7 +340,7 @@ export function BillingFeeFields({ form, amountLabel = "Amount" }) {
           onSelect={(_, item) => pickCategory(item)}
           onError={setCategoryError}
           error={categoryError}
-          errorMessage="Category is required"
+          errorMessage={tr("Category is required")}
           showFeedback={false}
           placeholder={tr("Select a category")}
           value={selectedCategory}
@@ -484,7 +484,7 @@ export function BillingFeeFields({ form, amountLabel = "Amount" }) {
         <span className="text-iron-500">
           {hasAmount && studentCount > 1
             ? `${money(amount)} × ${plural(studentCount, "student")}`
-            : "Total"}
+            : tr("Total")}
         </span>
         <span className="fw-semibold">{money(total)}</span>
       </div>

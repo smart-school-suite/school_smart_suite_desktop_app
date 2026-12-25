@@ -82,7 +82,7 @@ function ImportWizzard({ rowData = {}, handleClose }) {
   const primary = [
     { label: tr("Match columns"), icon: ArrowRight, disabled: !wizard.canMatch, action: () => goTo(1), hint: wizard.status === "reading" ? tr("Reading the file…") : !wizard.canMatch ? tr("Choose a file to continue") : null },
     { label: tr("Review rows"), icon: ArrowRight, disabled: !wizard.canReview, action: () => goTo(2), hint: wizard.problems.length ? tr("{{count}} left to fix", { count: wizard.problems.length }) : null },
-    { label: rowsToImport > 0 ? tr(rowsToImport === 1 ? "Import {{count}} row" : "Import {{count}} rows", { count: rowsToImport.toLocaleString() }) : tr("Nothing to import"), icon: UploadCloud, disabled: rowsToImport === 0 || busy, action: submit, hint: null },
+    { label: rowsToImport > 0 ? tr(rowsToImport === 1 ? tr("Import {{count}} row") : tr("Import {{count}} rows"), { count: rowsToImport.toLocaleString() }) : tr("Nothing to import"), icon: UploadCloud, disabled: rowsToImport === 0 || busy, action: submit, hint: null },
   ][stepIndex];
 
   if (!config || !Array.isArray(moduleColumns) || moduleColumns.length === 0) {

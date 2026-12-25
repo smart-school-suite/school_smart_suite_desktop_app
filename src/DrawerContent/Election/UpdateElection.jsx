@@ -5,7 +5,7 @@ import { useUpdateElection } from "../../hooks/election/useUpdateElection";
 import { useFormError } from "../../hooks/form/useFormError";
 import ElectionDetailsForm, { detailsFromElection, detailsToPayload } from "./ElectionDetailsForm";
 import Button from "../../components/Buttons/Button";
-import T from "../../i18n/T";
+import T, { tr } from "../../i18n/T";
 /**
  * Edit an election's details. The type and academic year are locked once
  * applications exist (the API enforces the same rule).
@@ -16,7 +16,7 @@ function UpdateElection({ handleClose, drawerData }) {
   const formRef = useRef();
   const { mutate: updateElection, isPending } = useUpdateElection(handleClose);
   const { formError, errorBannerRef, setClientError, handleServerError, clearFormError } =
-    useFormError("Failed To Update Election");
+    useFormError(tr("Failed To Update Election"));
   const lockStructure = (election?.applications_count ?? 0) > 0;
   const isPublished = election?.status && election.status !== "draft";
 
@@ -24,7 +24,7 @@ function UpdateElection({ handleClose, drawerData }) {
     clearFormError();
     const problems = await formRef.current?.validate();
     if (problems?.length) {
-      setClientError("Check the election details", problems);
+      setClientError(tr("Check the election details"), problems);
       return;
     }
     const payload = detailsToPayload(details);

@@ -82,14 +82,14 @@ function UpdateAnnouncementContent({ handleClose, rowData }) {
   const { mutate: updateContent, isPending } =
     useUpdateAnnouncementContent(handleClose, announcementId);
   const { formError, errorBannerRef, setClientError, handleServerError, clearFormError } =
-    useFormError("Failed To Update Announcement Content");
+    useFormError(tr("Failed To Update Announcement Content"));
   const handleUpdateContent = () => {
      if(optionalValidateObject(isValid) == false){
-          setClientError("Invalid Fields", "Please Ensure All Fields Are Valid Before Submitting")
+          setClientError(tr("Invalid Fields"), tr("Please Ensure All Fields Are Valid Before Submitting"))
           return;
         }
         if(hasNonEmptyValue(formData) == false){
-          setClientError("Nothing To Update", "Please Ensure Atleast One Field Is Updated Before Submitting")
+          setClientError(tr("Nothing To Update"), tr("Please Ensure Atleast One Field Is Updated Before Submitting"))
           return;
         }
     const payload = {
@@ -140,8 +140,8 @@ function UpdateAnnouncementContent({ handleClose, rowData }) {
                   max: 200,
                   required: false,
                   messages: {
-                    min: "Announcement Title Must Be Atleast 3 Characters Long",
-                    max: "Announcement Title Must Not Exceed 200 Characters",
+                    min: tr("Announcement Title Must Be Atleast 3 Characters Long"),
+                    max: tr("Announcement Title Must Not Exceed 200 Characters"),
                   },
                 })}
                 onChange={(value) =>
@@ -170,7 +170,7 @@ function UpdateAnnouncementContent({ handleClose, rowData }) {
                 placeholder={tr("Select Announcement Label")}
                 error={errors.label_id}
                 isLoading={isLabelLoading}
-                errorMessage="Announcement Label Required"
+                errorMessage={tr("Announcement Label Required")}
                 onError={(msg) => handleStateChange("label_id", msg, setErrors)}
                 optional={true}
                 value={formData.label_id}
@@ -192,7 +192,7 @@ function UpdateAnnouncementContent({ handleClose, rowData }) {
                 placeholder={tr("Select Announcement Category")}
                 error={errors.category_id}
                 isLoading={isCategoryLoading}
-                errorMessage="Announcement Category Required"
+                errorMessage={tr("Announcement Category Required")}
                 onError={(msg) =>
                   handleStateChange("category_id", msg, setErrors)
                 }
@@ -210,15 +210,15 @@ function UpdateAnnouncementContent({ handleClose, rowData }) {
                 valueKey={["id"]}
                 direction="up"
                 isLoading={isTagLoading}
-                placeholder={"Select Tags"}
-                errorMessage={"Announcement Tags Required"}
+                placeholder={tr("Select Tags")}
+                errorMessage={tr("Announcement Tags Required")}
                 onSelect={(value) => {
                   if (value.length >= 5) {
                     toast.custom(
                       <ToastSuccess
-                        title={"Max Amount Reached"}
+                        title={tr("Max Amount Reached")}
                         description={
-                          "You can only select from 1 - 5 tags maximum"
+                          tr("You can only select from 1 - 5 tags maximum")
                         }
                       />
                     );
@@ -242,8 +242,8 @@ function UpdateAnnouncementContent({ handleClose, rowData }) {
                   max: 1000,
                   required: false,
                   messages: {
-                    min: "Announcement Content Must Be Atleast 10 Characters Long",
-                    max: "Announcement Content Must Not Exceed 1000 Characters Long",
+                    min: tr("Announcement Content Must Be Atleast 10 Characters Long"),
+                    max: tr("Announcement Content Must Not Exceed 1000 Characters Long"),
                   },
                 })}
                 onChange={(value) =>

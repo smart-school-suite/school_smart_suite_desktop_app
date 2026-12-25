@@ -7,12 +7,12 @@ import { allFieldsValid, objectHasEmpty } from "../../utils/functions";
 import FormErrorBanner from "../../components/errors/FormErrorBanner";
 import { useFormError } from "../../hooks/form/useFormError";
 import Button from "../../components/Buttons/Button";
-import T from "../../i18n/T";
+import T, { tr } from "../../i18n/T";
 function CreateSchoolAdmin({ handleClose }) {
   const { mutate: createAdmin, isPending } =
     useCreateSchoolAdmin(handleClose);
   const { formError, errorBannerRef, setClientError, handleServerError, clearFormError } =
-    useFormError("Failed To Create School Admin");
+    useFormError(tr("Failed To Create School Admin"));
   const emailRef = useRef();
   const firstNameRef = useRef();
   const lastNameRef = useRef();
@@ -48,11 +48,11 @@ function CreateSchoolAdmin({ handleClose }) {
   const handleCreateSchoolAdmin = async () => {
     const prevalidation = await handlePrevalidation();
     if(!allFieldsValid(prevalidation)){
-        setClientError("Invalid Fields", "Please ensure all fields are valid before creating a school admin.")
+        setClientError(tr("Invalid Fields"), tr("Please ensure all fields are valid before creating a school admin."))
         return;
     }
     if(!allFieldsValid(isFieldValid)){
-       setClientError("Invalid Fields", "Please ensure all fields are valid before creating a school admin.")
+       setClientError(tr("Invalid Fields"), tr("Please ensure all fields are valid before creating a school admin."))
         return;
     }
     clearFormError();
@@ -80,15 +80,15 @@ function CreateSchoolAdmin({ handleClose }) {
             onChange={(value) => {
               handleStateChange("first_name", value, setFormData);
             }}
-            placeholder={"Enter First Name"}
+            placeholder={tr("Enter First Name")}
             validationSchema={nameSchema({
                min:3,
                max:50,
                required:true,
                 messages:{
-                  required:"First Name Required",
-                  min:"First Name Must Be Atleast 3 characters Long",
-                  max:"First Name Must Not Exceed 50 Characters"
+                  required:tr("First Name Required"),
+                  min:tr("First Name Must Be Atleast 3 characters Long"),
+                  max:tr("First Name Must Not Exceed 50 Characters")
                 }
             })}
             onValidationChange={(value) => handleStateChange("first_name", value, setFieldValid)}
@@ -102,7 +102,7 @@ function CreateSchoolAdmin({ handleClose }) {
           </label>
           <TextInput
             onChange={(value) => handleStateChange("last_name", value, setFormData)}
-            placeholder={"Enter Last Name"}
+            placeholder={tr("Enter Last Name")}
             onValidationChange={(value) =>
              handleStateChange("last_name", value, setFieldValid)
             }
@@ -111,9 +111,9 @@ function CreateSchoolAdmin({ handleClose }) {
               max: 50,
               required: true,
               messages: {
-                required: "Last Name Required",
-                min: "Last Name Must Be Atleast 3 Characters Long",
-                max: "Last Name Must Not Exceed 50 Characters",
+                required: tr("Last Name Required"),
+                min: tr("Last Name Must Be Atleast 3 Characters Long"),
+                max: tr("Last Name Must Not Exceed 50 Characters"),
               },
             })}
             value={formData.last_name}
@@ -126,16 +126,16 @@ function CreateSchoolAdmin({ handleClose }) {
           </label>
           <TextInput
             onChange={(value) => handleStateChange("name", value, setFormData)}
-            placeholder={"Enter Full Names"}
+            placeholder={tr("Enter Full Names")}
             onValidationChange={(value) => handleStateChange("name", value, setFieldValid)}
             validationSchema={nameSchema({
               min: 3,
               max: 150,
               required: true,
               messages: {
-                required: "Full Name Required",
-                min: "Full Names Must Be Atleast 3 Characters Long",
-                max: "Full Names Must Not Exceed 150 Characters",
+                required: tr("Full Name Required"),
+                min: tr("Full Names Must Be Atleast 3 Characters Long"),
+                max: tr("Full Names Must Not Exceed 150 Characters"),
               },
             })}
             value={formData.name}

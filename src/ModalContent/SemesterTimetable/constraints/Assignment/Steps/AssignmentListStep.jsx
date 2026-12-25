@@ -310,7 +310,7 @@ function SelectTeacherStep({
               )
             }
             error={error}
-            errorMessage="Semester Required"
+            errorMessage={tr("Semester Required")}
             onError={(msg) => handleStateChange("semester_id", msg, setErrors)}
             value={slot?.teacher_id}
             optional={true}
@@ -851,27 +851,27 @@ function ReviewStep({
 function Wizzard({ day, slotId, count }) {
   const steps = [
     {
-      title: "Select Teacher",
+      title: tr("Select Teacher"),
       step_number: 1,
       component: SelectTeacherStep,
     },
     {
-      title: "Select Course",
+      title: tr("Select Course"),
       step_number: 2,
       component: SelectCourseStep,
     },
     {
-      title: "Select Time",
+      title: tr("Select Time"),
       step_number: 3,
       component: SelectTimeStep,
     },
     {
-      title: "Select Hall Step",
+      title: tr("Select Hall Step"),
       step_number: 4,
       component: SelectHallStep,
     },
     {
-      title: "Requested Assignment Preview",
+      title: tr("Requested Assignment Preview"),
       step_number: 5,
       component: ReviewStep,
     },

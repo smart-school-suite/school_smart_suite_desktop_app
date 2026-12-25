@@ -10,15 +10,15 @@ import { isEmptyListError } from "../../utils/teacher/teacherFilters";
 import Button from "../../components/Buttons/Button";
 import T, { tr } from "../../i18n/T";
 const RESULT = {
-  failed: { icon: CircleX, className: "text-red-500", label: "Not met" },
-  needs_review: { icon: CircleAlert, className: "text-old-lace-600", label: "Needs review" },
-  passed: { icon: CircleCheck, className: "text-fern-600", label: "Met" },
+  failed: { icon: CircleX, className: "text-red-500", get label() { return tr("Not met"); } },
+  needs_review: { icon: CircleAlert, className: "text-old-lace-600", get label() { return tr("Needs review"); } },
+  passed: { icon: CircleCheck, className: "text-fern-600", get label() { return tr("Met"); } },
 };
 
 const COUNTS = [
-  { key: "failed", label: "Not met" },
-  { key: "needs_review", label: "Need review" },
-  { key: "passed", label: "Met" },
+  { key: "failed", get label() { return tr("Not met"); } },
+  { key: "needs_review", get label() { return tr("Need review"); } },
+  { key: "passed", get label() { return tr("Met"); } },
 ];
 
 const levelLabel = (name, level) => [name, level].filter(Boolean).join(" · ");
@@ -36,7 +36,7 @@ function RecordHeader({ record }) {
             onError={(e) => { e.currentTarget.src = "/images/user.png"; }}
           />
           <div className="d-flex flex-column" style={{ minWidth: 0 }}>
-            <span className="fw-semibold text-truncate">{record?.s_full_name ?? "Student"}</span>
+            <span className="fw-semibold text-truncate">{record?.s_full_name ?? tr("Student")}</span>
             <span className="text-iron-400 fw-light text-truncate">
               {record?.s_username ? `@${record.s_username}` : ""}{record?.academic_year ? ` · ${record.academic_year}` : ""}
             </span>
@@ -47,7 +47,7 @@ function RecordHeader({ record }) {
       <div className="d-flex flex-row align-items-center gap-2 text-iron-500 font-size-xs">
         <span className="text-truncate">{levelLabel(record?.from_spec_name, record?.from_level_name) || "-"}</span>
         <ArrowRight size={14} className="flex-shrink-0" />
-        <span className="text-truncate">{levelLabel(record?.to_spec_name, record?.to_level_name) || "Not decided yet"}</span>
+        <span className="text-truncate">{levelLabel(record?.to_spec_name, record?.to_level_name) || tr("Not decided yet")}</span>
       </div>
     </div>
   );

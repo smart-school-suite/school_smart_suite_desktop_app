@@ -27,14 +27,14 @@ function UpdateSchoolBranchState({ handleClose }) {
     "state"
   );
   const { formError, errorBannerRef, setClientError, handleServerError, clearFormError } =
-    useFormError("Failed To Update School Branch State");
+    useFormError(tr("Failed To Update School Branch State"));
   const handleUpdate = () => {
     if (optionalValidateObject(isValid) == false) {
-          setClientError("Invalid Fields", "Please Ensure All Fields Are Valid Before Submitting");
+          setClientError(tr("Invalid Fields"), tr("Please Ensure All Fields Are Valid Before Submitting"));
           return;
         }
         if (hasNonEmptyValue(formData) == false) {
-          setClientError("Nothing To Update", "Please Ensure Atleast One Field Is Updated Before Submitting");
+          setClientError(tr("Nothing To Update"), tr("Please Ensure Atleast One Field Is Updated Before Submitting"));
           return;
         }
     clearFormError();
@@ -66,8 +66,8 @@ function UpdateSchoolBranchState({ handleClose }) {
                 max:100,
                 required:false,
                 message:{
-                    min:"State Name Must Be Atleast 3 Characters Long",
-                    max:"State Name Must Not Exceed 150 Characters"
+                    min:tr("State Name Must Be Atleast 3 Characters Long"),
+                    max:tr("State Name Must Not Exceed 150 Characters")
                 }
             })}
             value={formData.state}

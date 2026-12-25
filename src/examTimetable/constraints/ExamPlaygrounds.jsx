@@ -377,9 +377,9 @@ export function InvigilationPlayground() {
   const [ratio, setRatio] = useState(30);
   const [message, say] = useSay({ tone: "accent", text: tr("One per 30 candidates: the Main Hall with 70 gets 3 invigilators.") });
   const halls = [
-    { name: "Main Hall", candidates: 70 },
-    { name: "Room B12", candidates: 35 },
-    { name: "Lab 2", candidates: 12 },
+    { name: tr("Main Hall"), candidates: 70 },
+    { name: tr("Room B12"), candidates: 35 },
+    { name: tr("Lab 2"), candidates: 12 },
   ];
   const pool = PEOPLE.filter((person) => person !== TEACHER);
   let next = 0;
@@ -456,7 +456,7 @@ const TIMES = [
   { start: 11 * 60, end: 13 * 60 },
   { start: 14 * 60, end: 16 * 60 },
 ];
-const JOINT = { day: "Wed", row: 1, course: "Statistics" };
+const JOINT = { get day() { return tr("Wed"); }, row: 1, get course() { return tr("Statistics"); } };
 
 /** Requested time: Maths is pinned where you click; the scheduler places the other exams around it. */
 export function CourseRequestedPlayground() {
@@ -528,15 +528,15 @@ export function CourseRequestedPlayground() {
 /* ----------------------------------------------------- Requested assignment */
 
 const ASSIGN_HALLS = [
-  { name: "Main Hall", seats: 120 },
-  { name: "Room B12", seats: 40 },
-  { name: "Lab 2", seats: 30 },
+  { get name() { return tr("Main Hall"); }, seats: 120 },
+  { get name() { return tr("Room B12"); }, seats: 40 },
+  { get name() { return tr("Lab 2"); }, seats: 30 },
 ];
 
 /** Requested assignment: Physics (70 candidates) with the halls and invigilators you pick; the scheduler adds what's missing. */
 export function RequestedAssignmentPlayground() {
-  const [halls, setHalls] = useState(() => new Set(["Room B12"]));
-  const [people, setPeople] = useState(() => new Set(["Ngwa Brenda"]));
+  const [halls, setHalls] = useState(() => new Set([tr("Room B12")]));
+  const [people, setPeople] = useState(() => new Set([tr("Ngwa Brenda")]));
   const [message, say] = useSay({ tone: "accent", text: tr("Physics, Tue 10:00, 70 candidates. Pick its halls and invigilators.") });
   const [shake, refuse] = useShake();
   const candidates = 70;
@@ -567,7 +567,7 @@ export function RequestedAssignmentPlayground() {
             key={hall.name}
             className={halls.has(hall.name) ? "is-requested" : ""}
             pressed={halls.has(hall.name)}
-            label={`${hall.name}, ${hall.seats} seats`}
+            label={tr("{{name}}, {{seats}} seats", { name: hall.name, seats: hall.seats })}
             onClick={() => toggle(setHalls, halls, hall.name, tr("{{hall}} is used for Physics.", { hall: hall.name }), tr("{{hall}} is no longer requested.", { hall: hall.name }))}
           >
             <span className="fpp__content">{hall.name}</span>
@@ -697,9 +697,9 @@ function SubjectRequestPlayground({ subject, teaches, initial, intro }) {
 }
 
 export const HallRequestedPlayground = () => (
-  <SubjectRequestPlayground subject="Main Hall" initial="Wed-0" intro={tr("ICT on Wed at 08:00 uses the Main Hall first, when it is free.")} />
+  <SubjectRequestPlayground subject={tr("Main Hall")} initial={"Wed-0"} intro={tr("ICT on Wed at 08:00 uses the Main Hall first, when it is free.")} />
 );
 
 export const InvigilatorRequestedPlayground = () => (
-  <SubjectRequestPlayground subject="Mr Tabi" teaches="Biology" initial="Thu-0" intro={tr("Mr Tabi is picked first to invigilate Economics on Thu at 08:00.")} />
+  <SubjectRequestPlayground subject={tr("Mr Tabi")} teaches={tr("Biology")} initial={"Thu-0"} intro={tr("Mr Tabi is picked first to invigilate Economics on Thu at 08:00.")} />
 );

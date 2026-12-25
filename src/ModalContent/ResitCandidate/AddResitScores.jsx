@@ -35,7 +35,7 @@ function AddResitScores({ handleClose, rowData }) {
   const unpaidCourses = helperQuery.data?.data?.unpaid_courses ?? [];
   const allUnpaid = unpaidCourses.length > 0;
   const { mutate: createResitScores, isPending } = useCreateResitScore(handleClose, candidateId);
-  const form = useFormError("Failed To Add Resit Scores");
+  const form = useFormError(tr("Failed To Add Resit Scores"));
 
   const entry = useScoreEntry({
     helperQuery,
@@ -92,11 +92,11 @@ function AddResitScores({ handleClose, rowData }) {
       isSaving={isPending}
       onClose={handleClose}
       notice={<UnpaidResitsNotice courses={unpaidCourses} currency={currency} />}
-      emptyTitle={allUnpaid ? "No paid resits to evaluate" : "No resits to evaluate"}
+      emptyTitle={allUnpaid ? tr("No paid resits to evaluate") : tr("No resits to evaluate")}
       emptyDescription={
         allUnpaid
-          ? "This school only evaluates paid resits, and none of this candidate's resits are paid for this attempt."
-          : "This candidate has no outstanding resits for the exams this resit covers."
+          ? tr("This school only evaluates paid resits, and none of this candidate's resits are paid for this attempt.")
+          : tr("This candidate has no outstanding resits for the exams this resit covers.")
       }
     />
   );

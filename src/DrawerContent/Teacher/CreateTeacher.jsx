@@ -72,7 +72,7 @@ const parseServerError = (error) => {
 
   if (errors && (errors.title || errors.description)) {
     return {
-      title: errors.title || data?.message || "Failed To Create Teacher",
+      title: errors.title || data?.message || tr("Failed To Create Teacher"),
       messages: errors.description ? [errors.description] : [],
     };
   }
@@ -86,7 +86,7 @@ const parseServerError = (error) => {
     title:
       data?.message ||
       error?.message ||
-      "Something went wrong while creating the teacher. Please try again.",
+      tr("Something went wrong while creating the teacher. Please try again."),
     messages: fieldMessages,
   };
 };
@@ -284,11 +284,11 @@ function CreateTeacher({ handleClose }) {
     const validation = await handlePrevalidation();
     if (!isValidationSuccessful(validation)) {
       const messages = [];
-      if (!hasLevels) messages.push("Select at least one teaching level.");
-      if (!hasQualifications) messages.push("Add at least one qualification.");
+      if (!hasLevels) messages.push(tr("Select at least one teaching level."));
+      if (!hasQualifications) messages.push(tr("Add at least one qualification."));
       setClientError({
         title:
-          "Please correct the highlighted fields before creating a teacher.",
+          tr("Please correct the highlighted fields before creating a teacher."),
         messages,
       });
       return;
@@ -368,7 +368,7 @@ function CreateTeacher({ handleClose }) {
                   <T>First Name</T>
                 </label>
                 <TextInput
-                  placeholder={"Enter Teacher First Name"}
+                  placeholder={tr("Enter Teacher First Name")}
                   onChange={(value) => handleFormChange("first_name", value)}
                   onValidationChange={(value) =>
                     handleStateChange("first_name", value, setFieldValid)
@@ -378,9 +378,9 @@ function CreateTeacher({ handleClose }) {
                     max: 50,
                     required: true,
                     messages: {
-                      min: "First Name Must Be Atleast 3 Characters Long",
-                      max: "First Name Must Not Exceed 50 Characters",
-                      required: "First Name Required",
+                      min: tr("First Name Must Be Atleast 3 Characters Long"),
+                      max: tr("First Name Must Not Exceed 50 Characters"),
+                      required: tr("First Name Required"),
                     },
                   })}
                   value={formData.first_name}
@@ -392,7 +392,7 @@ function CreateTeacher({ handleClose }) {
                   <T>Last Name</T>
                 </label>
                 <TextInput
-                  placeholder={"Enter Teacher Last Name"}
+                  placeholder={tr("Enter Teacher Last Name")}
                   onChange={(value) => handleFormChange("last_name", value)}
                   onValidationChange={(value) =>
                     handleStateChange("last_name", value, setFieldValid)
@@ -402,9 +402,9 @@ function CreateTeacher({ handleClose }) {
                     max: 50,
                     required: true,
                     messages: {
-                      min: "Last Name Must Be Atleast 3 Characters Long",
-                      max: "Last Name Must Not Exceed 50 Characters",
-                      required: "Last Name Required",
+                      min: tr("Last Name Must Be Atleast 3 Characters Long"),
+                      max: tr("Last Name Must Not Exceed 50 Characters"),
+                      required: tr("Last Name Required"),
                     },
                   })}
                   value={formData.last_name}
@@ -427,12 +427,12 @@ function CreateTeacher({ handleClose }) {
                   max: 50,
                   required: true,
                   messages: {
-                    min: "Name Must Be Atleast 3 Characters Long",
-                    max: "Name Must Not Exceed 50 Characters",
-                    required: "Full Name Required",
+                    min: tr("Name Must Be Atleast 3 Characters Long"),
+                    max: tr("Name Must Not Exceed 50 Characters"),
+                    required: tr("Full Name Required"),
                   },
                 })}
-                placeholder={"Enter Teacher Full Names"}
+                placeholder={tr("Enter Teacher Full Names")}
                 ref={fullNameRef}
               />
             </div>
@@ -467,9 +467,9 @@ function CreateTeacher({ handleClose }) {
                   max: 200,
                   required: true,
                   messages: {
-                    min: "Address Must Be Atleast 5 Characters Long",
-                    max: "Address Must Not Exceed 200 Characters",
-                    required: "Address Required",
+                    min: tr("Address Must Be Atleast 5 Characters Long"),
+                    max: tr("Address Must Not Exceed 200 Characters"),
+                    required: tr("Address Required"),
                   },
                 })}
                 value={formData.address}
@@ -492,7 +492,7 @@ function CreateTeacher({ handleClose }) {
                   onError={(value) =>
                     handleStateChange("gender", value, setErrors)
                   }
-                  errorMessage="Gender Required"
+                  errorMessage={tr("Gender Required")}
                   error={errors.gender}
                   placeholder={tr("Select Gender")}
                   ref={genderRef}
@@ -518,7 +518,7 @@ function CreateTeacher({ handleClose }) {
                 validationSchema={phoneValidationSchema({
                   optional: false,
                   prefixes: ["6", "2"],
-                  messages: { required: "Phone Number Required" },
+                  messages: { required: tr("Phone Number Required") },
                 })}
                 ref={phoneNumberRef}
               />
@@ -539,7 +539,7 @@ function CreateTeacher({ handleClose }) {
                     <span className="font-size-sm text-muted">
                       {formData.allowed_levels.length > 0
                         ? `${formData.allowed_levels.length} Level(s) Selected`
-                        : "Selected Levels Will Appear Here"}
+                        : tr("Selected Levels Will Appear Here")}
                     </span>
                   </div>
                   {isFieldValid.allowed_levels === false && (
@@ -677,7 +677,7 @@ function CreateTeacher({ handleClose }) {
                           <div className="d-flex flex-column gap-1 w-100">
                             <span className="fw-semibold"><T>Field of Study</T></span>
                             <TextInput
-                              placeholder={"Enter Field of Study"}
+                              placeholder={tr("Enter Field of Study")}
                               onChange={(value) =>
                                 handleQualificationChange(
                                   qualification.id,
@@ -690,9 +690,9 @@ function CreateTeacher({ handleClose }) {
                                 max: 200,
                                 required: true,
                                 messages: {
-                                  min: "Field of Study Must Be Atleast 3 Characters Long",
-                                  max: "Field of Study Must Not Exceed 200 Characters",
-                                  required: "Field of Study Required",
+                                  min: tr("Field of Study Must Be Atleast 3 Characters Long"),
+                                  max: tr("Field of Study Must Not Exceed 200 Characters"),
+                                  required: tr("Field of Study Required"),
                                 },
                               })}
                               ref={createDynamicRefCallback(
@@ -716,7 +716,7 @@ function CreateTeacher({ handleClose }) {
                           <div className="d-flex flex-column gap-1 w-100">
                             <span className="fw-semibold"><T>Institution</T></span>
                             <TextInput
-                              placeholder={"Enter Institution"}
+                              placeholder={tr("Enter Institution")}
                               onChange={(value) =>
                                 handleQualificationChange(
                                   qualification.id,
@@ -729,9 +729,9 @@ function CreateTeacher({ handleClose }) {
                                 max: 150,
                                 required: true,
                                 messages: {
-                                  min: "Institution Must Be Atleast 3 Characters Long",
-                                  max: "Institution Must Not Exceed 150 Characters",
-                                  required: "Institution Required",
+                                  min: tr("Institution Must Be Atleast 3 Characters Long"),
+                                  max: tr("Institution Must Not Exceed 150 Characters"),
+                                  required: tr("Institution Required"),
                                 },
                               })}
                               ref={createDynamicRefCallback(
@@ -769,7 +769,7 @@ function CreateTeacher({ handleClose }) {
                               validationSchema={academicYearSchema({
                                 required: true,
                                 messages: {
-                                  required: "Academic Year Required",
+                                  required: tr("Academic Year Required"),
                                 },
                               })}
                               ref={createDynamicRefCallback(
@@ -813,7 +813,7 @@ function CreateTeacher({ handleClose }) {
                                   )
                                 }
                                 error={errors.qualifications[qualification.id]}
-                                errorMessage="Qualification Required"
+                                errorMessage={tr("Qualification Required")}
                                 placeholder={tr("Select Qualification")}
                                 value={
                                   qualification.qualification_id?.id ||

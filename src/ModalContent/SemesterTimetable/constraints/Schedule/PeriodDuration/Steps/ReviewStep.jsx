@@ -8,7 +8,7 @@ import { daysOfWeek } from "../../../../../../data/data";
 import toast from "react-hot-toast";
 import ToastSuccess from "../../../../../../components/Toast/ToastSuccess";
 import Button from "../../../../../../components/Buttons/Button";
-import T from "../../../../../../i18n/T";
+import T, { tr } from "../../../../../../i18n/T";
 function ReviewStep({
   handleClose,
   nextStep,
@@ -223,9 +223,9 @@ function ReviewStep({
                 handleClose();
                 toast.custom(
                   <ToastSuccess
-                    title={"Configuration Successful"}
+                    title={tr("Configuration Successful")}
                     description={
-                      "Configuration has been successfully completed."
+                      tr("Configuration has been successfully completed.")
                     }
                   />,
                 );

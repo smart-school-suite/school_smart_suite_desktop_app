@@ -6,11 +6,12 @@ import "../styles/jointCourseSlots.css";
 import ChooseDurationStep from "./steps/ChooseDurationStep";
 import PickTimeStep from "./steps/PickTimeStep";
 import ReviewTimeStep from "./steps/ReviewTimeStep";
+import { tr } from "../i18n/T";
 
 const FLOW = [
-  { step: "CHOOSE", label: "Dates, length and hours", component: ChooseDurationStep },
-  { step: "PICK", label: "Pick a time", component: PickTimeStep },
-  { step: "REVIEW", label: "Review and save", component: ReviewTimeStep },
+  { step: "CHOOSE", get label() { return tr("Dates, length and hours"); }, component: ChooseDurationStep },
+  { step: "PICK", get label() { return tr("Pick a time"); }, component: PickTimeStep },
+  { step: "REVIEW", get label() { return tr("Review and save"); }, component: ReviewTimeStep },
 ];
 
 /** The dates inside the exam period of every linked specialty. */

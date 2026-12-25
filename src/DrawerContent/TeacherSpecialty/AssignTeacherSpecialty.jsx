@@ -34,10 +34,10 @@ function SpecialtySummary({ specialtyId }) {
   }
 
   const stats = [
-    { icon: "ion:book-outline", label: "Courses", value: specialty?.total_courses },
-    { icon: "streamline-flex:city-hall", label: "Halls", value: specialty?.total_halls },
-    { icon: "solar:user-linear", label: "Teachers", value: specialty?.total_teachers },
-    { icon: "ph:student-light", label: "Students", value: specialty?.total_students },
+    { icon: "ion:book-outline", label: tr("Courses"), value: specialty?.total_courses },
+    { icon: "streamline-flex:city-hall", label: tr("Halls"), value: specialty?.total_halls },
+    { icon: "solar:user-linear", label: tr("Teachers"), value: specialty?.total_teachers },
+    { icon: "ph:student-light", label: tr("Students"), value: specialty?.total_students },
   ];
 
   return (
@@ -52,7 +52,7 @@ function SpecialtySummary({ specialtyId }) {
         <div className="d-flex flex-column flex-grow-1" style={{ minWidth: 0 }}>
           <div className="d-flex flex-row align-items-center gap-2">
             <span className="fw-semibold text-truncate">
-              {specialty?.specialty_name ?? "Specialty"}
+              {specialty?.specialty_name ?? tr("Specialty")}
             </span>
             {specialty?.status && (
               <span className="pill-sm-success text-capitalize">{specialty.status}</span>
@@ -91,7 +91,7 @@ export default function AssignTeacherSpecialty({ handleClose, drawerData }) {
   } = useGetAssignableTeachers(specialtyId);
   const { mutate: assignTeacher, isPending: isAssigning } = useAssignTeachers();
   const { formError, errorBannerRef, handleServerError, clearFormError } = useFormError(
-    "Failed To Assign Teacher Specialty",
+    tr("Failed To Assign Teacher Specialty"),
   );
 
   const [selectedIds, setSelectedIds] = useState(() => new Set());
@@ -159,9 +159,9 @@ export default function AssignTeacherSpecialty({ handleClose, drawerData }) {
   const empty = schoolHasNoTeachers
     ? {
         mascot: "sad",
-        title: "No teachers created yet",
+        title: tr("No teachers created yet"),
         description:
-          "Your school has no teachers yet. Create teachers first, then come back to assign them to this specialty.",
+          tr("Your school has no teachers yet. Create teachers first, then come back to assign them to this specialty."),
         actions: (
           <Button icon={Plus} onClick={goToTeachers}>
             <T>Go to Teachers</T>
@@ -170,10 +170,10 @@ export default function AssignTeacherSpecialty({ handleClose, drawerData }) {
       }
     : {
         mascot: "empty",
-        title: "No teachers available to assign",
+        title: tr("No teachers available to assign"),
         description:
-          "Every teacher who teaches this specialty's level is already assigned to it.",
-        hint: "Teachers only appear here when one of their teaching levels matches the specialty's level.",
+          tr("Every teacher who teaches this specialty's level is already assigned to it."),
+        hint: tr("Teachers only appear here when one of their teaching levels matches the specialty's level."),
       };
 
   const hasTeachers = !isTeachersLoading && teachers.length > 0;
@@ -250,9 +250,9 @@ export default function AssignTeacherSpecialty({ handleClose, drawerData }) {
                 loading={isAssigning}
               >
                 {selectedIds.size > 1 ? (
-                  `Assign ${selectedIds.size} Teachers`
+                  tr("Assign {{size}} Teachers", { size: selectedIds.size })
                 ) : (
-                  "Assign Teacher"
+                  tr("Assign Teacher")
                 )}
               </Button>
             </div>

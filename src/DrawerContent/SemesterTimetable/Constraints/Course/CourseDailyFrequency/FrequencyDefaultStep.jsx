@@ -18,13 +18,13 @@ function FrequencyDefaultStep({ nextStep, previousStep }) {
       title={tr("Most periods a day")}
       description={tr("For every course of this timetable.")}
       footer={
-        <WizardFooter onBack={previousStep} onNext={nextStep} nextDisabled={!isValidFrequency(max)} hint="Set the maximum" />
+        <WizardFooter onBack={previousStep} onNext={nextStep} nextDisabled={!isValidFrequency(max)} hint={tr("Set the maximum")} />
       }
     >
       <Section>
         <LimitInput
           label={tr("Daily limit")}
-          scope="For all courses"
+          scope={tr("For all courses")}
           unit="periods a day"
           value={max}
           min={1}

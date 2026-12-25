@@ -308,7 +308,7 @@ function DraftAnnouncementReview({
                   futureOrToday: true,
                   messages: {
                     required:
-                      "Published Date and Time Required For Scheduled Announcements",
+                      tr("Published Date and Time Required For Scheduled Announcements"),
                   },
                 })}
                 ref={publishedAtRef}

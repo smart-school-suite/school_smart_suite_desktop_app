@@ -16,7 +16,7 @@ function BulkDeleteHall({ handleClose, resetAll, rowData, bulkData }) {
       nouns={tr("halls")}
       items={items.map((item) => ({ id: item.id, label: labelOf(item, "name") }))}
       outcomes={OUTCOMES}
-      errorTitle="Failed To Delete Halls"
+      errorTitle={tr("Failed To Delete Halls")}
       onDelete={(options) => mutate({ hallIds: items.map((item) => ({ hall_id: item.id })) }, options)}
       isPending={isPending}
       handleClose={handleClose}

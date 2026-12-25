@@ -18,33 +18,33 @@ const breakdown = (counts, labels) =>
   Object.entries(labels)
     .filter(([key]) => (counts?.[key] ?? 0) > 0)
     .map(([key, label]) => `${count(counts[key])} ${label}`)
-    .join(" · ") || "None yet";
+    .join(" · ") || tr("None yet");
 
 function detailRows(batch) {
   const year = batch.academic_year;
   return [
-    { label: "Batch Name", value: batch.name ?? "-" },
-    { label: "Description", value: batch.description ? <RichTextContent content={batch.description} /> : "No description" },
-    { label: "Academic Year", value: year ? `${year.name}${year.year_start ? ` (${year.year_start} – ${year.year_end})` : ""}` : "-" },
-    { label: "Ceremony", value: <Badge status={batch.ceremony_status ?? APP_STATUS.NOT_SCHEDULED} context={BADGE_CONTEXT.GRADUATION_CEREMONY} /> },
-    { label: "Location", value: batch.location || "Not set" },
-    { label: "Graduation Starts", value: when(batch.graduation_start_date, "Not scheduled") },
-    { label: "Graduation Ends", value: when(batch.graduation_end_date, "Not scheduled") },
-    { label: "Graduates", value: count(batch.total_graduates) },
+    { label: tr("Batch Name"), value: batch.name ?? "-" },
+    { label: tr("Description"), value: batch.description ? <RichTextContent content={batch.description} /> : tr("No description") },
+    { label: tr("Academic Year"), value: year ? `${year.name}${year.year_start ? ` (${year.year_start} – ${year.year_end})` : ""}` : "-" },
+    { label: tr("Ceremony"), value: <Badge status={batch.ceremony_status ?? APP_STATUS.NOT_SCHEDULED} context={BADGE_CONTEXT.GRADUATION_CEREMONY} /> },
+    { label: tr("Location"), value: batch.location || tr("Not set") },
+    { label: tr("Graduation Starts"), value: when(batch.graduation_start_date, tr("Not scheduled")) },
+    { label: tr("Graduation Ends"), value: when(batch.graduation_end_date, tr("Not scheduled")) },
+    { label: tr("Graduates"), value: count(batch.total_graduates) },
     {
-      label: "Graduation Status",
+      label: tr("Graduation Status"),
       value: breakdown(batch.status_counts, { alumni: "alumni", continuing: "continuing", pending: "pending" }),
     },
     {
-      label: "Eligibility",
+      label: tr("Eligibility"),
       value: breakdown(batch.eligibility_counts, { eligible: "eligible", pending_review: "pending review", ineligible: "ineligible" }),
     },
     {
-      label: "Clearance",
+      label: tr("Clearance"),
       value: breakdown(batch.clearance_counts, { cleared: "cleared", pending: "pending", blocked: "blocked" }),
     },
-    { label: "Updated At", value: when(batch.updated_at) },
-    { label: "Created At", value: when(batch.created_at) },
+    { label: tr("Updated At"), value: when(batch.updated_at) },
+    { label: tr("Created At"), value: when(batch.created_at) },
   ];
 }
 
@@ -99,7 +99,7 @@ function GraduationBatchDetails({ drawerData, handleClose }) {
                     {batch.specialties.map((specialty) => (
                       <div key={specialty.specialty_id} className="d-flex flex-row align-items-center justify-content-between gap-2">
                         <span className="text-truncate">
-                          {specialty.specialty_name ?? "Unknown specialty"}
+                          {specialty.specialty_name ?? tr("Unknown specialty")}
                           {specialty.level_name && <span className="text-iron-400"> · {specialty.level_name}</span>}
                         </span>
                         <span className="fw-semibold flex-shrink-0">{count(specialty.graduates)}</span>

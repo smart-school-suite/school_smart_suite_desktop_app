@@ -41,7 +41,7 @@ function ExceptionDaysStep({ nextStep, previousStep }) {
           onBack={previousStep}
           onNext={nextStep}
           nextDisabled={exceptionDays.length === 0}
-          hint="Select at least one day"
+          hint={tr("Select at least one day")}
         />
       }
     >
@@ -60,7 +60,7 @@ function ExceptionDaysStep({ nextStep, previousStep }) {
         hint={
           exceptionDays.length
             ? `${exceptionDays.length} selected · ${selectedSummary}`
-            : "Only operating days can be selected"
+            : tr("Only operating days can be selected")
         }
       >
         <DayPicker

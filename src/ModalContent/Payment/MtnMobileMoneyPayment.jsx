@@ -12,7 +12,7 @@ import {
 import { useAuth } from "../../context/authContext";
 import { allFieldsValid, formatNumber } from "../../utils/functions";
 import Button, { CloseButton } from "../../components/Buttons/Button";
-import T from "../../i18n/T";
+import T, { tr } from "../../i18n/T";
 function MtnMobileMoneyPayment({ handleClose, rowData }) {
   const { method, handleCloseDrawer, plan } = rowData;
   const dispatch = useDispatch();
@@ -60,7 +60,7 @@ function MtnMobileMoneyPayment({ handleClose, rowData }) {
 
     if (!allFieldsValid(prevalidation)) {
       setClientError(
-        "Some fields seem to be invalid. Please check the form and try again."
+        tr("Some fields seem to be invalid. Please check the form and try again.")
       );
       return;
     }
@@ -73,7 +73,7 @@ function MtnMobileMoneyPayment({ handleClose, rowData }) {
         : !allFieldsValid(isValid)
     ) {
       setClientError(
-        "Some fields seem to be invalid. Please check the form and try again."
+        tr("Some fields seem to be invalid. Please check the form and try again.")
       );
       return;
     }
@@ -88,7 +88,7 @@ function MtnMobileMoneyPayment({ handleClose, rowData }) {
           dispatch
         );
       } catch (err) {
-        setClientError("An unexpected error occurred during subscription processing.");
+        setClientError(tr("An unexpected error occurred during subscription processing."));
       }
     }
   };
@@ -154,7 +154,7 @@ function MtnMobileMoneyPayment({ handleClose, rowData }) {
             </span>
           </div>
           <TextInput
-            placeholder={"Enter Promocode"}
+            placeholder={tr("Enter Promocode")}
             onChange={(value) =>
               handleStateChange("promo_code", value, setFormData)
             }
@@ -166,8 +166,8 @@ function MtnMobileMoneyPayment({ handleClose, rowData }) {
               max: 10,
               required: false,
               messages: {
-                min: "Promo Code Must Be At least 1 Character Long",
-                max: "Promo Code Must Not Exceed 10 Characters",
+                min: tr("Promo Code Must Be At least 1 Character Long"),
+                max: tr("Promo Code Must Not Exceed 10 Characters"),
               },
             })}
             value={formData.promo_code}

@@ -18,7 +18,7 @@ const errorToast = (error, fallbackTitle) =>
       title={error?.response?.data?.errors?.title ?? fallbackTitle}
       description={
         error?.response?.data?.errors?.description ??
-        "Something went wrong. Please try again."
+        tr("Something went wrong. Please try again.")
       }
     />,
   );
@@ -39,7 +39,7 @@ export function makeTimetableMutations(api, keys, { Noun = "Exam", noun = "exam"
             <ToastSuccess title={tr("{{Noun}} Timetable Version Created", { Noun })} description={tr("The new {{noun}} timetable version was created.", { noun })} />,
           );
         },
-        onError: (error) => errorToast(error, "Could Not Create Version"),
+        onError: (error) => errorToast(error, tr("Could Not Create Version")),
       });
     },
 
@@ -49,9 +49,9 @@ export function makeTimetableMutations(api, keys, { Noun = "Exam", noun = "exam"
         mutationFn: api.deleteVersion,
         onSuccess: () => {
           queryClient.invalidateQueries({ queryKey: [keys.versions] });
-          toast.custom(<ToastSuccess title="Version Deleted" description={tr("The {{noun}} timetable version was deleted.", { noun })} />);
+          toast.custom(<ToastSuccess title={tr("Version Deleted")} description={tr("The {{noun}} timetable version was deleted.", { noun })} />);
         },
-        onError: (error) => errorToast(error, "Could Not Delete Version"),
+        onError: (error) => errorToast(error, tr("Could Not Delete Version")),
       });
     },
 
@@ -75,7 +75,7 @@ export function makeTimetableMutations(api, keys, { Noun = "Exam", noun = "exam"
           if (error?.response?.data?.errors?.joint_courses) {
             queryClient.invalidateQueries({ queryKey: [keys.schedulingData] });
           }
-          errorToast(error, "Could Not Start Generation");
+          errorToast(error, tr("Could Not Start Generation"));
         },
       });
     },
@@ -107,7 +107,7 @@ export function makeTimetableMutations(api, keys, { Noun = "Exam", noun = "exam"
           toast.custom(
             <ToastSuccess
               title={tr("{{Noun}} Timetable Activated", { Noun })}
-              description={response?.data?.message ?? `The selected version is now the ${noun} timetable in use.`}
+              description={response?.data?.message ?? tr("The selected version is now the {{noun}} timetable in use.", { noun })}
             />,
           );
         },

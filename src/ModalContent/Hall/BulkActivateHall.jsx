@@ -2,19 +2,19 @@ import FormErrorBanner from "../../components/errors/FormErrorBanner";
 import { useBulkActivateHall } from "../../hooks/hall/useBulkActivateHall";
 import { useFormError } from "../../hooks/form/useFormError";
 import Button, { CloseButton } from "../../components/Buttons/Button";
-import T from "../../i18n/T";
+import T, { tr } from "../../i18n/T";
 function BulkActivateHall({ handleClose, resetAll, rowData, bulkData }) {
   const selectedHalls = rowData?.selectedHalls ?? bulkData ?? [];
   const { mutate: bulkActivateHall, isPending } = useBulkActivateHall(handleClose, resetAll);
   const { formError, errorBannerRef, handleServerError, clearFormError } =
-    useFormError("Failed To Activate Halls");
+    useFormError(tr("Failed To Activate Halls"));
   const formattedData = selectedHalls.map((items) => ({
     hall_id: items.id,
   }));
   const hallLabel =
     selectedHalls.length === 1
       ? "the selected hall"
-      : `the ${selectedHalls.length} selected halls`;
+      : tr("the {{selectedHallsCount}} selected halls", { selectedHallsCount: selectedHalls.length });
   const handleBulkActivate = () => {
     clearFormError();
     bulkActivateHall({ hallIds: formattedData }, { onError: handleServerError });

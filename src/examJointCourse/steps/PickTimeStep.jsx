@@ -29,7 +29,7 @@ function ExpiryRing({ msLeft, totalMs }) {
   const length = 2 * Math.PI * radius;
   const fraction = totalMs > 0 ? Math.min(1, msLeft / totalMs) : 0;
   return (
-    <span className="d-inline-flex align-items-center gap-2" role="timer" aria-label={expired ? "Results expired" : `Results expire in ${minutesLeft} min`}>
+    <span className="d-inline-flex align-items-center gap-2" role="timer" aria-label={expired ? tr("Results expired") : tr("Results expire in {{minutesLeft}} min", { minutesLeft })}>
       <svg width={RING.size} height={RING.size} viewBox={`0 0 ${RING.size} ${RING.size}`} aria-hidden="true" className="flex-shrink-0" style={{ transform: "rotate(-90deg)" }}>
         <circle cx={RING.size / 2} cy={RING.size / 2} r={radius} fill="none" stroke="var(--cw-line)" strokeWidth={RING.stroke} />
         <circle
@@ -46,7 +46,7 @@ function ExpiryRing({ msLeft, totalMs }) {
         />
       </svg>
       <span aria-hidden="true" style={expired || minutesLeft <= 5 ? { color: tone } : undefined}>
-        {expired ? "Expired" : `${minutesLeft} min left`}
+        {expired ? tr("Expired") : tr("{{minutesLeft}} min left", { minutesLeft })}
       </span>
     </span>
   );
@@ -94,7 +94,7 @@ function ExamTimeCard({ time, selected, recommended, disabled, onSelect, invigil
           {recommended && (
             <span className="d-inline-flex align-items-center gap-1 font-size-xs fw-medium text-fern-600">
               <ThumbsUp size={12} strokeWidth={2} aria-hidden="true" />
-              Recommended
+              <T>Recommended</T>
             </span>
           )}
           {selected ? (
@@ -106,19 +106,19 @@ function ExamTimeCard({ time, selected, recommended, disabled, onSelect, invigil
       </div>
 
       <div className="d-flex flex-column font-size-sm" style={{ color: "var(--cw-ink-3)", gap: "0.375rem" }}>
-        <Fact icon={DoorOpen} title={`Free seats in all exam halls at this time. ${time.seats_needed} needed.`}>
+        <Fact icon={DoorOpen} title={tr("Free seats in all exam halls at this time. {{seats_needed}} needed.", { seats_needed: time.seats_needed })}>
           {plural(time.seats_free, "free seat")} · {plural(time.halls_needed, "hall")} needed
         </Fact>
         {(invigilatorsChecked || time.min_break_minutes != null) && (
           <div className="d-flex flex-row flex-wrap row-gap-1" style={{ columnGap: "1.25rem" }}>
             {invigilatorsChecked && (
-              <Fact icon={UserRoundCheck} title={`${time.invigilators_needed} needed`}>
+              <Fact icon={UserRoundCheck} title={tr("{{invigilators_needed}} needed", { invigilators_needed: time.invigilators_needed })}>
                 {plural(time.invigilators_free, "invigilator")} free
               </Fact>
             )}
             {time.min_break_minutes != null && (
-              <Fact icon={Coffee} title="Shortest break between this exam and the students' other exam that day">
-                {time.min_break_minutes > 0 ? `${formatDuration(time.min_break_minutes)} from other exam` : "Right next to other exam"}
+              <Fact icon={Coffee} title={tr("Shortest break between this exam and the students' other exam that day")}>
+                {time.min_break_minutes > 0 ? tr("{{formatDuration}} from other exam", { formatDuration: formatDuration(time.min_break_minutes) }) : tr("Right next to other exam")}
               </Fact>
             )}
           </div>
@@ -150,13 +150,13 @@ function DateStrip({ dates, activeDate, onChange }) {
   };
 
   return (
-    <div ref={listRef} role="tablist" aria-label="Exam dates" onKeyDown={move} className="d-flex flex-row flex-nowrap gap-2 overflow-x-auto scroll-bar-sm p-1 mb-2">
+    <div ref={listRef} role="tablist" aria-label={tr("Exam dates")} onKeyDown={move} className="d-flex flex-row flex-nowrap gap-2 overflow-x-auto scroll-bar-sm p-1 mb-2">
       {dates.map((item, index) => {
         const active = item.date === activeDate;
         const count = item.times.length;
         // Show the month on the first date and where a new month starts.
         const newMonth = index === 0 || item.date.slice(0, 7) !== dates[index - 1].date.slice(0, 7);
-        const countLabel = count ? `${count} time${count === 1 ? "" : "s"}` : "No times";
+        const countLabel = count ? `${count} time${count === 1 ? "" : "s"}` : tr("No times");
         return (
           <button
             key={item.date}
@@ -294,24 +294,24 @@ function SchedulingSummary({ course, proposal, form, pick, msLeft }) {
   const noun = examNoun(course.exam_type);
   const invigilatorsUnchecked = proposal.checks?.invigilators === false;
   const hasLimitations = invigilatorsUnchecked || missing.length > 0;
-  const missingNames = missing.length === 1 ? specialtyName(missing[0].label) : `${specialtyName(missing[0]?.label)} and ${missing.length - 1} more`;
+  const missingNames = missing.length === 1 ? specialtyName(missing[0].label) : tr("{{specialtyName}} and {{value}} more", { specialtyName: specialtyName(missing[0]?.label), value: missing.length - 1 });
 
   return (
-    <section className="d-flex flex-column gap-3 mb-3" style={{ paddingBottom: "0.75rem", borderBottom: "1px solid var(--cw-line)" }} aria-label="Search summary">
+    <section className="d-flex flex-column gap-3 mb-3" style={{ paddingBottom: "0.75rem", borderBottom: "1px solid var(--cw-line)" }} aria-label={tr("Search summary")}>
       <div className="card rounded-4 border-1 border-solid border-iron-200 bg-white" style={{ padding: "0.875rem 1rem" }}>
         <SpreadRow>
-          <Stat label="Candidates" title={(proposal.candidates?.by_exam ?? []).map((item) => `${item.specialty}: ${item.candidate_count}`).join("\n")}>
+          <Stat label={tr("Candidates")} title={(proposal.candidates?.by_exam ?? []).map((item) => `${item.specialty}: ${item.candidate_count}`).join("\n")}>
             {candidates.toLocaleString()}
           </Stat>
-          <Stat label="Duration">{formatDuration(proposal.duration_minutes)}</Stat>
-          <Stat label="Search window">
+          <Stat label={tr("Duration")}>{formatDuration(proposal.duration_minutes)}</Stat>
+          <Stat label={tr("Search window")}>
             {formatTime(form.start_time)} – {formatTime(form.end_time)}
           </Stat>
-          <Stat label="Selected" style={pick ? undefined : muted}>
-            {pick ? "1 time" : "None"}
+          <Stat label={tr("Selected")} style={pick ? undefined : muted}>
+            {pick ? "1 time" : tr("None")}
           </Stat>
           {msLeft !== null && (
-            <Stat label="Results" title="Free times can change, so the results are only kept for a short while.">
+            <Stat label={tr("Results")} title={tr("Free times can change, so the results are only kept for a short while.")}>
               <ExpiryRing msLeft={msLeft} totalMs={totalMs} />
             </Stat>
           )}
@@ -323,8 +323,8 @@ function SchedulingSummary({ course, proposal, form, pick, msLeft }) {
           {invigilatorsUnchecked && (
             <Limitation
               icon={UserRound}
-              title="Invigilators"
-              description="Assigned during timetable generation."
+              title={tr("Invigilators")}
+              description={tr("Assigned during timetable generation.")}
               aside={<span style={muted}>· Not checked</span>}
             />
           )}
@@ -332,11 +332,11 @@ function SchedulingSummary({ course, proposal, form, pick, msLeft }) {
             <Limitation
               icon={TriangleAlert}
               tone="warn"
-              title={`${missing.length} specialt${missing.length === 1 ? "y" : "ies"} excluded`}
-              description={missing.length === 1 ? `${missingNames}: ${exclusionReason(missing[0], noun)}` : `${missingNames}. See why in Details.`}
+              title={tr("{{missingCount}} specialt{{value}} excluded", { missingCount: missing.length, value: missing.length === 1 ? tr("y") : tr("ies") })}
+              description={missing.length === 1 ? `${missingNames}: ${exclusionReason(missing[0], noun)}` : tr("{{missingNames}}. See why in Details.", { missingNames })}
               aside={
                 <Button variant="link" size="sm" iconRight={ArrowRight} onClick={() => setOpen(true)} aria-haspopup="dialog">
-                  Details
+                  <T>Details</T>
                 </Button>
               }
             />
@@ -362,7 +362,7 @@ function PickTimeStep({ nextStep, previousStep, drawerData }) {
   if (!proposal) {
     return (
       <WizardStep footer={<WizardFooter onBack={previousStep} />}>
-        <EmptyState title="No times yet" text="Go back, choose the dates, length and hours, and find free times." />
+        <EmptyState title={tr("No times yet")} text={tr("Go back, choose the dates, length and hours, and find free times.")} />
       </WizardStep>
     );
   }
@@ -377,7 +377,7 @@ function PickTimeStep({ nextStep, previousStep, drawerData }) {
         <WizardFooter
           onBack={previousStep}
           onNext={nextStep}
-          nextLabel="Review"
+          nextLabel={tr("Review")}
           nextDisabled={!pick || expired}
         />
       }
@@ -394,17 +394,17 @@ function PickTimeStep({ nextStep, previousStep, drawerData }) {
         <div role="alert">
           <EmptyState
             icon="lucide:timer-off"
-            title="These times have expired"
-            text="Free times change as other exams are scheduled. Search again to see what is free now; your current pick will be cleared."
+            title={tr("These times have expired")}
+            text={tr("Free times change as other exams are scheduled. Search again to see what is free now; your current pick will be cleared.")}
             action={
               <Button variant="primary" icon={RefreshCw} onClick={() => runGenerate()} disabled={generate.isPending} className="mt-2">
-                {generate.isPending ? "Finding free times…" : "Find free times again"}
+                {generate.isPending ? tr("Finding free times…") : tr("Find free times again")}
               </Button>
             }
           />
         </div>
       ) : dates.length === 0 ? (
-        <EmptyState icon="lucide:calendar-x-2" title="No shared exam dates" text={proposal.summary?.message} />
+        <EmptyState icon="lucide:calendar-x-2" title={tr("No shared exam dates")} text={proposal.summary?.message} />
       ) : (
         <>
           <DateStrip dates={dates} activeDate={date?.date} onChange={setActiveDate} />
@@ -416,15 +416,15 @@ function PickTimeStep({ nextStep, previousStep, drawerData }) {
                 action={
                   !expired && (
                     <Button variant="ghost" size="sm" icon="lucide:refresh-cw" onClick={() => runGenerate()}>
-                      {generate.isPending ? "Finding…" : "Find again"}
+                      {generate.isPending ? tr("Finding…") : tr("Find again")}
                     </Button>
                   )
                 }
               >
                 {date.times.length === 0 ? (
-                  <EmptyState icon="lucide:calendar-x-2" title={`No free time on ${formatExamDate(date.date)}`} text={date.message} />
+                  <EmptyState icon="lucide:calendar-x-2" title={tr("No free time on {{formatExamDate}}", { formatExamDate: formatExamDate(date.date) })} text={date.message} />
                 ) : (
-                  <div className="row g-2" role="radiogroup" aria-label={`Free times on ${formatExamDate(date.date, "EEEE d MMMM")}`}>
+                  <div className="row g-2" role="radiogroup" aria-label={tr("Free times on {{formatExamDate}}", { formatExamDate: formatExamDate(date.date, "EEEE d MMMM") })}>
                     {date.times.map((time) => (
                       <div key={time.option_id} className="col-12 col-xl-6">
                         <ExamTimeCard

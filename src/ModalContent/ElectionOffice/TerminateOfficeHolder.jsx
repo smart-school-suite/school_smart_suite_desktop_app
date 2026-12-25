@@ -10,13 +10,13 @@ import T, { tr } from "../../i18n/T";
 export default function TerminateOfficeHolder({ rowData: holder, handleClose }) {
   const [remarks, setRemarks] = useState("");
   const { mutate, isPending } = useTerminateOfficeHolder(handleClose);
-  const { formError, errorBannerRef, handleServerError, clearFormError } = useFormError("Failed To End Tenure");
+  const { formError, errorBannerRef, handleServerError, clearFormError } = useFormError(tr("Failed To End Tenure"));
   return (
     <ConfirmDialog
       icon={UserX}
       title={tr("End tenure early")}
       description={tr("{{name}} stops holding {{name2}} today. The tenure stays in the office history. To hand over the remaining years, use Replace instead.", { name: holder?.name ?? tr("This holder"), name2: holder?.position?.name ?? tr("the position") })}
-      confirmLabel="End Tenure"
+      confirmLabel={tr("End Tenure")}
       tone="danger"
       confirmDisabled={!remarks.trim()}
       onConfirm={() => {

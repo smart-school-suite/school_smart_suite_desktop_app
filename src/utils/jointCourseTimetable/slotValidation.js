@@ -7,6 +7,7 @@ import {
   toMinutes,
 } from "../semesterTimetable/timeUtils";
 import { slotDuration, slotNumber } from "./slotDraft";
+import { tr } from "../../i18n/T";
 
 // Mirrors SaveJointCourseSlotsRequest / RecommendJointCourseSlotsRequest on the API.
 export const MIN_SLOT_MINUTES = 15;
@@ -43,26 +44,26 @@ export const validateSlot = (slot, slots, periodMinutes) => {
   const hasStart = isCompleteTime(slot.start_time);
   const hasEnd = isCompleteTime(slot.end_time);
 
-  if (!hasStart) errors.push({ type: "missing_start", message: "Set a start time." });
-  if (!hasEnd) errors.push({ type: "missing_end", message: "Set an end time." });
-  if (!slot.hall_id) errors.push({ type: "missing_hall", message: "Choose a hall." });
+  if (!hasStart) errors.push({ type: "missing_start", message: tr("Set a start time.") });
+  if (!hasEnd) errors.push({ type: "missing_end", message: tr("Set an end time.") });
+  if (!slot.hall_id) errors.push({ type: "missing_hall", message: tr("Choose a hall.") });
 
   if (hasStart && hasEnd) {
     const minutes = toMinutes(slot.end_time) - toMinutes(slot.start_time);
     if (minutes <= 0) {
       errors.push({
         type: "time_order",
-        message: "The end time must be after the start time.",
+        message: tr("The end time must be after the start time."),
       });
     } else if (minutes < MIN_SLOT_MINUTES || minutes > MAX_SLOT_MINUTES) {
       errors.push({
         type: "duration",
-        message: `A slot must last between ${MIN_SLOT_MINUTES} minutes and ${MAX_SLOT_MINUTES / 60} hours. This one lasts ${formatDuration(minutes)}.`,
+        message: tr("A slot must last between {{MIN_SLOT_MINUTES}} minutes and {{value}} hours. This one lasts {{formatDuration}}.", { MIN_SLOT_MINUTES, value: MAX_SLOT_MINUTES / 60, formatDuration: formatDuration(minutes) }),
       });
     } else if (periodMinutes && minutes % periodMinutes !== 0) {
       warnings.push({
         type: "alignment",
-        message: `${formatDuration(minutes)} is not a whole number of ${periodMinutes}-minute periods.`,
+        message: tr("{{formatDuration}} is not a whole number of {{periodMinutes}}-minute periods.", { formatDuration: formatDuration(minutes), periodMinutes }),
       });
     }
 

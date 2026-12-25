@@ -3,6 +3,7 @@ import ToastDanger from "../../components/Toast/ToastDanger";
 import ToastSuccess from "../../components/Toast/ToastSuccess";
 import toast from "react-hot-toast";
 import { createSemesterTimetableVersion } from "../../services/semesterTimetable";
+import { tr } from "../../i18n/T";
 
 export const useCreateSemesterTimetableVersion = () => {
   const queryClient = useQueryClient();
@@ -14,9 +15,9 @@ export const useCreateSemesterTimetableVersion = () => {
       });
       toast.custom(
         <ToastSuccess
-          title={"Timetable Version Created"}
+          title={tr("Timetable Version Created")}
           description={
-            "The new timetable version has been successfully created."
+            tr("The new timetable version has been successfully created.")
           }
         />,
       );

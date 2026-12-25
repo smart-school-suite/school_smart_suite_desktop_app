@@ -14,7 +14,7 @@ function CreateAnnouncementTag({ handleClose, rowData }) {
   };
   const { mutate: createTag, isPending } = useCreateAnnouncementTag(handleClose);
   const { formError, errorBannerRef, handleServerError, clearFormError } =
-    useFormError("Failed To Create Announcement Tag");
+    useFormError(tr("Failed To Create Announcement Tag"));
   const handleSubmit = async () => {
     clearFormError();
     createTag(formData, { onError: handleServerError });

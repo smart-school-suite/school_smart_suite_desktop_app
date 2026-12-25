@@ -17,7 +17,7 @@ import {
 import FormErrorBanner from "../../components/errors/FormErrorBanner";
 import { useFormError } from "../../hooks/form/useFormError";
 import Button from "../../components/Buttons/Button";
-import T from "../../i18n/T";
+import T, { tr } from "../../i18n/T";
 function UpdateResitExam({ handleClose, rowData }) {
   const { id: examId } = rowData;
   const [isValid, setIsValid] = useState({
@@ -36,18 +36,18 @@ function UpdateResitExam({ handleClose, rowData }) {
   });
   const { mutate: updateExam, isPending } = useUpdateResitExam(handleClose);
   const { formError, errorBannerRef, setClientError, handleServerError, clearFormError } =
-    useFormError("Failed To Update Resit Exam");
+    useFormError(tr("Failed To Update Resit Exam"));
   const handleStateChange = (field, value, stateFn) => {
     if (stateFn === setFormData) clearFormError();
     stateFn((prev) => ({ ...prev, [field]: value }));
   };
   const handleExamUpdate = async () => {
     if (optionalValidateObject(isValid) == false) {
-      setClientError("Invalid Fields", "Please Ensure All Fields Are Valid Before Submitting");
+      setClientError(tr("Invalid Fields"), tr("Please Ensure All Fields Are Valid Before Submitting"));
       return;
     }
     if (hasNonEmptyValue(formData) == false) {
-      setClientError("Nothing To Update", "Please Ensure Atleast One Field Is Updated Before Submitting");
+      setClientError(tr("Nothing To Update"), tr("Please Ensure Atleast One Field Is Updated Before Submitting"));
       return;
     }
     clearFormError();
@@ -107,8 +107,8 @@ function UpdateResitExam({ handleClose, rowData }) {
             min: 1,
             max: 500,
             messages: {
-              min: "Exam Score must be greater than 0",
-              max: "Exam Score must be less than 500",
+              min: tr("Exam Score must be greater than 0"),
+              max: tr("Exam Score must be less than 500"),
             },
           })}
         />

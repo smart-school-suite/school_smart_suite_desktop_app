@@ -48,15 +48,15 @@ function NoSharedDates({ course, onFixed }) {
     <>
       <EmptyState
         icon="lucide:calendar-x-2"
-        title={undated.length ? "Exam dates missing" : "The exam periods don't overlap"}
+        title={undated.length ? tr("Exam dates missing") : tr("The exam periods don't overlap")}
         text={
           undated.length
-            ? `Set the exam dates of ${undated.map(name).join(", ")} first, so a shared day can be found.`
-            : `${periods.length === 2 ? periods.join(" and ") : periods.join(", ")} have no day in common, so their students can't sit this exam together.`
+            ? tr("Set the exam dates of {{value}} first, so a shared day can be found.", { value: undated.map(name).join(", ") })
+            : tr("{{value}} have no day in common, so their students can't sit this exam together.", { value: periods.length === 2 ? periods.join(" and ") : periods.join(", ") })
         }
         action={
           <Button variant="primary" icon={Wand2} onClick={() => setOpen(true)} aria-haspopup="dialog">
-            See how to fix
+            <T>See how to fix</T>
           </Button>
         }
       />
@@ -84,7 +84,7 @@ function LengthPicker({ lengths, value, onChange }) {
   };
 
   return (
-    <div role="radiogroup" aria-label="Exam length" className="d-grid gap-2" style={{ gridTemplateColumns: "repeat(auto-fill, minmax(7rem, 1fr))" }}>
+    <div role="radiogroup" aria-label={tr("Exam length")} className="d-grid gap-2" style={{ gridTemplateColumns: "repeat(auto-fill, minmax(7rem, 1fr))" }}>
       {lengths.map((length, index) => {
         const isSelected = value === length;
         return (
@@ -130,12 +130,12 @@ function ChooseDurationStep({ nextStep, drawerData }) {
 
   return (
     <WizardStep
-      title="When can the joint exam take place?"
-      description="Choose dates to find a suitable shared exam time."
+      title={tr("When can the joint exam take place?")}
+      description={tr("Choose dates to find a suitable shared exam time.")}
       footer={
         <WizardFooter
           onNext={handleNext}
-          nextLabel={generate.isPending ? "Finding free times…" : "Find free times"}
+          nextLabel={generate.isPending ? tr("Finding free times…") : tr("Find free times")}
           nextDisabled={!valid || generate.isPending}
           nextIcon="lucide:sparkles"
         />
@@ -150,16 +150,16 @@ function ChooseDurationStep({ nextStep, drawerData }) {
             <Icon icon="lucide:circle-x" width={18} height={18} className="jcs-alert__icon" />
             <div className="d-flex flex-column gap-1">
               <span className="fw-semibold">{translateServer(generate.error?.response?.data?.errors?.title) ?? tr("Couldn't find free times")}</span>
-              <span>{describeError(generate.error, "Something went wrong. Try again.")}</span>
+              <span>{describeError(generate.error, tr("Something went wrong. Try again."))}</span>
             </div>
           </div>
         )}
 
         <div className="d-flex flex-column gap-2">
-          <Heading number="01" title="Exam Dates" text="The dates inside every linked specialty's exam period." />
+          <Heading number="01" title={tr("Exam Dates")} text={tr("The dates inside every linked specialty's exam period.")} />
           {(
             <>
-              <div className="jcs-days" role="group" aria-label="Exam dates">
+              <div className="jcs-days" role="group" aria-label={tr("Exam dates")}>
                 {dates.map((date, index) => {
                   const isSelected = form.dates.includes(date);
                   return (
@@ -186,7 +186,7 @@ function ChooseDurationStep({ nextStep, drawerData }) {
                   icon="lucide:check-check"
                   onClick={() => updateForm({ dates })}
                 >
-                  All dates
+                  <T>All dates</T>
                 </Button>
                 <Button
                   variant="ghost"
@@ -194,7 +194,7 @@ function ChooseDurationStep({ nextStep, drawerData }) {
                   icon="lucide:eraser"
                   onClick={() => updateForm({ dates: [] })}
                 >
-                  Clear
+                  <T>Clear</T>
                 </Button>
               </div>
             </>
@@ -202,12 +202,12 @@ function ChooseDurationStep({ nextStep, drawerData }) {
         </div>
 
         <div className="d-flex flex-column gap-2">
-          <Heading number="02" title="Exam Length" text="How long should the exam last?" />
+          <Heading number="02" title={tr("Exam Length")} text={tr("How long should the exam last?")} />
           <LengthPicker lengths={lengths} value={minutes} onChange={(length) => updateForm({ duration: length })} />
         </div>
 
         <div className="d-flex flex-column gap-2">
-          <Heading number="03" title="Exam Hours" text="The exam starts and ends inside these hours on every chosen date." />
+          <Heading number="03" title={tr("Exam Hours")} text={tr("The exam starts and ends inside these hours on every chosen date.")} />
           <TimeRange
             start={form.start_time}
             end={form.end_time}

@@ -24,22 +24,22 @@ import Button from "../../components/Buttons/Button";
 import T, { tr } from "../../i18n/T";
 import { translateServer } from "../../i18n/serverText";
 const FIELD_LABELS = {
-  school_year_id: "Academic year",
-  semester_id: "Semester",
-  start_date: "Start date",
-  end_date: "End date",
+  get school_year_id() { return tr("Academic year"); },
+  get semester_id() { return tr("Semester"); },
+  get start_date() { return tr("Start date"); },
+  get end_date() { return tr("End date"); },
 };
 
 const DEPENDENTS = [
-  { key: "exams", label: "Exams", icon: ClipboardList },
+  { key: "exams", get label() { return tr("Exams"); }, icon: ClipboardList },
   {
     key: "timetables",
-    label: "Timetable versions",
+    get label() { return tr("Timetable versions"); },
     icon: CalendarClock,
     hint: (counts) => (counts.timetable_published ? tr("Timetable published") : tr("Not published yet")),
   },
-  { key: "joint_courses", label: "Joint courses", icon: Layers },
-  { key: "teacher_availabilities", label: "Teacher availabilities", icon: UserRoundCheck },
+  { key: "joint_courses", get label() { return tr("Joint courses"); }, icon: Layers },
+  { key: "teacher_availabilities", get label() { return tr("Teacher availabilities"); }, icon: UserRoundCheck },
 ];
 
 /** What the semester is: name, status, academic year, specialty, level and dates. */
@@ -56,7 +56,7 @@ function SemesterSummary({ rules }) {
         </div>
         <div className="d-flex flex-column flex-grow-1" style={{ minWidth: 0 }}>
           <div className="d-flex flex-row align-items-center gap-2">
-            <span className="fw-semibold text-truncate">{rules.semester?.name ?? "Semester"}</span>
+            <span className="fw-semibold text-truncate">{rules.semester?.name ?? tr("Semester")}</span>
             <Badge status={rules.status ?? APP_STATUS.UPCOMING} context={BADGE_CONTEXT.ACADEMIC_PERIOD} />
           </div>
           <div className="d-flex flex-row align-items-center text-iron-400 fw-light" style={{ minWidth: 0 }}>
@@ -110,7 +110,7 @@ function UpdateSemesterForm({ rules, handleClose }) {
   });
   const { mutate: updateSemester, isPending } = useUpdateSchoolSemester(handleClose, rules.id);
   const { formError, errorBannerRef, handleServerError, setClientError, clearFormError } =
-    useFormError("Failed To Update Semester");
+    useFormError(tr("Failed To Update Semester"));
 
   const semesterOptions = fields.semester_id.options ?? [];
   const semesterChanged = form.semester?.id !== rules.semester?.id;
@@ -142,7 +142,7 @@ function UpdateSemesterForm({ rules, handleClose }) {
 
   const handleSave = () => {
     if (problems.length > 0) {
-      setClientError("Some dates need attention", problems);
+      setClientError(tr("Some dates need attention"), problems);
       return;
     }
     clearFormError();

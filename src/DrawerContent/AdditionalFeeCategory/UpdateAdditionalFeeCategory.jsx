@@ -8,7 +8,7 @@ import {
 import { RichTextEditor } from "../../components/FormComponents/RichTextEditor/RichTextEditor";
 import { useUpdateAdditionalFeeCategory } from "../../hooks/additionalFee/useUpdateAdditionalFeeCategory";
 import { useFormError } from "../../hooks/form/useFormError";
-import T from "../../i18n/T";
+import T, { tr } from "../../i18n/T";
 import {
   hasNonEmptyValue,
   optionalValidateObject,
@@ -18,7 +18,7 @@ function UpdateAdditionalFeeCategory({ handleClose, drawerData }) {
   const { mutate: updateCategory, isPending } =
     useUpdateAdditionalFeeCategory(handleClose);
   const { formError, errorBannerRef, setClientError, handleServerError, clearFormError } =
-    useFormError("Failed To Update Additional Fee Category");
+    useFormError(tr("Failed To Update Additional Fee Category"));
   const [formData, setFormData] = useState({
     title: title || "",
     description: description || "",
@@ -33,12 +33,12 @@ function UpdateAdditionalFeeCategory({ handleClose, drawerData }) {
   };
   const handleUpdate = () => {
     if (optionalValidateObject(isFieldValid) == false) {
-      setClientError("Invalid Fields", "Please ensure all fields are valid before updating.");
+      setClientError(tr("Invalid Fields"), tr("Please ensure all fields are valid before updating."));
       return;
     }
 
     if (hasNonEmptyValue(formData) == false) {
-      setClientError("Nothing to Update", "Please ensure all fields are filled before updating.");
+      setClientError(tr("Nothing to Update"), tr("Please ensure all fields are filled before updating."));
       return;
     }
     clearFormError();
@@ -70,8 +70,8 @@ function UpdateAdditionalFeeCategory({ handleClose, drawerData }) {
                 max: 100,
                 required: false,
                 messages: {
-                  min: "Category Name Must Be Atleast 3 characters Long",
-                  max: "Category Name Must Not Exceed 100 Characters",
+                  min: tr("Category Name Must Be Atleast 3 characters Long"),
+                  max: tr("Category Name Must Not Exceed 100 Characters"),
                 },
               })}
               value={formData.title}
@@ -93,8 +93,8 @@ function UpdateAdditionalFeeCategory({ handleClose, drawerData }) {
                 max: 1000,
                 required: false,
                 messages: {
-                  min: "Category Description Must Be Atleast 10 characters long",
-                  max: "Category Description Must Not Exceed 1000 characters",
+                  min: tr("Category Description Must Be Atleast 10 characters long"),
+                  max: tr("Category Description Must Not Exceed 1000 characters"),
                 },
               })}
               value={formData.description}

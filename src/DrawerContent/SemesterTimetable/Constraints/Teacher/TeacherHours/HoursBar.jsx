@@ -1,5 +1,5 @@
 import { formatHours, isValidHours } from "./teacherHours";
-import T from "../../../../../i18n/T";
+import T, { tr } from "../../../../../i18n/T";
 
 /**
  * A teacher's week against their maximum: hours already taught elsewhere,
@@ -29,9 +29,9 @@ function HoursBar({ max, elsewhere = 0, label, scaleTo, elsewhereDay = null }) {
 // `elsewhereDay` names the day the hours elsewhere fall on (daily hours).
 const summary = (limit, elsewhere, left, elsewhereDay) => {
   const busy = `${formatHours(elsewhere)} elsewhere${elsewhereDay ? ` ${elsewhereDay}` : ""}`;
-  if (limit === null) return elsewhere > 0 ? busy : "No maximum";
-  if (left === 0) return elsewhere > 0 ? `${busy}, none left` : "None left";
-  return elsewhere > 0 ? `${formatHours(left)} left · ${busy}` : `Up to ${formatHours(limit)}`;
+  if (limit === null) return elsewhere > 0 ? busy : tr("No maximum");
+  if (left === 0) return elsewhere > 0 ? tr("{{busy}}, none left", { busy }) : tr("None left");
+  return elsewhere > 0 ? `${formatHours(left)} left · ${busy}` : tr("Up to {{formatHours}}", { formatHours: formatHours(limit) });
 };
 
 export function HoursLegend() {

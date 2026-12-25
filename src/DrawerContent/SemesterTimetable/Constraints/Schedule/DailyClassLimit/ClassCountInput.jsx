@@ -39,7 +39,7 @@ function ClassCountInput({ label, value, onChange, min = 0, max = 20, size = "md
           style={{ width: size === "sm" ? "3.5rem" : "4.5rem", fontWeight: 600, backgroundImage: "none", paddingRight: undefined }}
           placeholder="—"
           aria-label={`${label}, ${min} to ${max}`}
-          title={field.error ?? `Type a number from ${min} to ${max}`}
+          title={field.error ?? tr("Type a number from {{min}} to {{max}}", { min, max })}
         />
         <Button
           variant="secondary"

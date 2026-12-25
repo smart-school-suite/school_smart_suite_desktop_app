@@ -18,12 +18,12 @@ import { allFieldsValid } from "../../utils/functions";
 import FormErrorBanner from "../../components/errors/FormErrorBanner";
 import { useFormError } from "../../hooks/form/useFormError";
 import Button from "../../components/Buttons/Button";
-import T from "../../i18n/T";
+import T, { tr } from "../../i18n/T";
 function TriggerPromotionRun({ drawerData = {}, handleClose = () => {} }) {
   const { mutate: triggerPromotionRun, isPending = false } =
     useTriggerPromotionRun(handleClose) || {};
   const { formError, errorBannerRef, handleServerError, clearFormError } =
-    useFormError("Failed To Trigger Promotion Run");
+    useFormError(tr("Failed To Trigger Promotion Run"));
 
   const publishedAtRef = useRef(null);
   const [error, setError] = useState(null);
@@ -58,7 +58,7 @@ function TriggerPromotionRun({ drawerData = {}, handleClose = () => {} }) {
   const handleSubmit = async () => {
     try {
       if (!formData?.status) {
-        setError("Please select an execution method before proceeding.");
+        setError(tr("Please select an execution method before proceeding."));
         return;
       }
 
@@ -68,13 +68,13 @@ function TriggerPromotionRun({ drawerData = {}, handleClose = () => {} }) {
         const isFieldValidState = allFieldsValid?.(isFieldValid) ?? true;
 
         if (!formData.published_at) {
-          setError("Please select a date and time for the scheduled promotion run.");
+          setError(tr("Please select a date and time for the scheduled promotion run."));
           return;
         }
 
         if (!isPrevalid || !isFieldValidState) {
           setError(
-            "The selected publication date and time is invalid. Please check and try again."
+            tr("The selected publication date and time is invalid. Please check and try again.")
           );
           return;
         }
@@ -89,14 +89,14 @@ function TriggerPromotionRun({ drawerData = {}, handleClose = () => {} }) {
         }, { onError: handleServerError });
       }
     } catch {
-      setError("An unexpected error occurred. Please try again.");
+      setError(tr("An unexpected error occurred. Please try again."));
     }
   };
 
   const getButtonText = () => {
-    if (formData?.status === "active") return "Run Promotion Now";
-    if (formData?.status === "scheduled") return "Schedule Promotion Run";
-    return "Trigger Promotion Run";
+    if (formData?.status === "active") return tr("Run Promotion Now");
+    if (formData?.status === "scheduled") return tr("Schedule Promotion Run");
+    return tr("Trigger Promotion Run");
   };
 
   return (
@@ -129,7 +129,7 @@ function TriggerPromotionRun({ drawerData = {}, handleClose = () => {} }) {
             </div>
             <div className="d-flex flex-column">
               <span className="fw-medium">
-                {drawerData?.specialty || "General"} Promotion Run
+                {drawerData?.specialty || tr("General")} Promotion Run
               </span>
               <div className="d-flex flex-row align-items-center gap-1 text-iron-500 fw-normal">
                 <span>
@@ -289,7 +289,7 @@ function TriggerPromotionRun({ drawerData = {}, handleClose = () => {} }) {
                             futureOrToday: true,
                             messages: {
                               required:
-                                "Publication date and time are required for scheduled promotions.",
+                                tr("Publication date and time are required for scheduled promotions."),
                             },
                           })}
                           ref={publishedAtRef}

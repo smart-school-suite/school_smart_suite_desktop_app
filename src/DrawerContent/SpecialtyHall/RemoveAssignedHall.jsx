@@ -11,7 +11,7 @@ import { SpecialtyIcon } from "../../icons/Icons";
 import FormErrorBanner from "../../components/errors/FormErrorBanner";
 import { useFormError } from "../../hooks/form/useFormError";
 import Button from "../../components/Buttons/Button";
-import T from "../../i18n/T";
+import T, { tr } from "../../i18n/T";
 import { translateServer } from "../../i18n/serverText";
 function RemoveAssignedHall({ drawerData, handleClose = () => {} }) {
   const specialtyId = drawerData?.id;
@@ -25,7 +25,7 @@ function RemoveAssignedHall({ drawerData, handleClose = () => {} }) {
   const { mutate: removeAssignedHall, isPending } =
     useRemoveAssignedSpecialtyHall(specialtyId);
   const { formError, errorBannerRef, handleServerError, clearFormError } =
-    useFormError("Failed To Remove Assigned Hall");
+    useFormError(tr("Failed To Remove Assigned Hall"));
 
   const [selectedHallIds, setSelectedHallIds] = useState(new Set());
   const [searchTerm, setSearchTerm] = useState("");
@@ -140,7 +140,7 @@ function RemoveAssignedHall({ drawerData, handleClose = () => {} }) {
         </div>
 
         <SearchInput
-          placeholder={"Search Hall............"}
+          placeholder={tr("Search Hall............")}
           value={searchTerm}
           onChange={(val) => setSearchTerm(val ?? "")}
           hotkey="Ctrl+K"
@@ -198,11 +198,11 @@ function RemoveAssignedHall({ drawerData, handleClose = () => {} }) {
               <NotFoundError
                 title={
                   translateServer(assignedHallError?.response?.data?.errors?.title) ??
-                  "An Error Occurred"
+                  tr("An Error Occurred")
                 }
                 description={
                   translateServer(assignedHallError?.response?.data?.errors?.description) ??
-                  "Unable to load assigned halls."
+                  tr("Unable to load assigned halls.")
                 }
               />
             ) : filteredHalls.length === 0 ? (
@@ -212,7 +212,7 @@ function RemoveAssignedHall({ drawerData, handleClose = () => {} }) {
                   <div className="d-flex flex-column align-items-center gap-2 text-center my-3">
                     <img
                       src="/sss-maskot/404.png"
-                      alt="No matching halls found"
+                      alt={tr("No matching halls found")}
                       style={{
                         height: "120px",
                         width: "120px",
@@ -234,7 +234,7 @@ function RemoveAssignedHall({ drawerData, handleClose = () => {} }) {
                   <div className="d-flex flex-column align-items-center gap-2 text-center my-3">
                     <img
                       src="/sss-maskot/404.png"
-                      alt="No assigned halls"
+                      alt={tr("No assigned halls")}
                       style={{
                         height: "120px",
                         width: "120px",
@@ -257,7 +257,7 @@ function RemoveAssignedHall({ drawerData, handleClose = () => {} }) {
                     <div className="d-flex flex-column gap-2">
                       <div className="d-flex flex-column gap-2">
                         <span className="font-size-sm fw-semibold">
-                          {item?.name ?? "Unnamed Hall"}
+                          {item?.name ?? tr("Unnamed Hall")}
                         </span>
 
                         <div className="d-flex flex-row align-items-center flex-wrap gap-2">

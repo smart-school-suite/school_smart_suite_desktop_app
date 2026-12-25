@@ -2,12 +2,12 @@ import { useActivateSpecialty } from "../../hooks/specialty/useActivateSpecialty
 import FormErrorBanner from "../../components/errors/FormErrorBanner";
 import { useFormError } from "../../hooks/form/useFormError";
 import Button, { CloseButton } from "../../components/Buttons/Button";
-import T from "../../i18n/T";
+import T, { tr } from "../../i18n/T";
 function ActivateSpecialty({ handleClose, rowData }) {
   const specialtyId = rowData.id;
   const { mutate: activateSpecialty, isPending } = useActivateSpecialty();
   const { formError, errorBannerRef, handleServerError, clearFormError } =
-    useFormError("Failed To Activate Specialty");
+    useFormError(tr("Failed To Activate Specialty"));
   const handleActivateSpecialty = () => {
     clearFormError();
     activateSpecialty(specialtyId, { onError: handleServerError });

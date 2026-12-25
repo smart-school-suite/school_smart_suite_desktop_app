@@ -61,7 +61,7 @@ function CourseAssignmentSummary({ course }) {
               style={{ width: "fit-content" }}
               className="bg-primary-50 text-primary-500 rounded-pill font-size-xs px-2 py-1"
             >
-              {course.type_label ?? "Joint Course"}
+              {course.type_label ?? tr("Joint Course")}
             </span>
           </div>
           <div>

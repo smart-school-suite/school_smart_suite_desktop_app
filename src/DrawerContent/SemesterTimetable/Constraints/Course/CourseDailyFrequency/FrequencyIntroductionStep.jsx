@@ -8,9 +8,9 @@ function FrequencyIntroductionStep({ nextStep }) {
     <WizardStep
       title={tr("How often can a course come up in a day?")}
       description={tr("Set the most periods any course gets in one day. Any course can have its own.")}
-      footer={<WizardFooter onNext={nextStep} nextLabel="Get started" />}
+      footer={<WizardFooter onNext={nextStep} nextLabel={tr("Get started")} />}
     >
-      <Section label={tr("Example")} hint="At most 2 periods a day">
+      <Section label={tr("Example")} hint={tr("At most 2 periods a day")}>
         <Panel className="d-flex flex-column gap-2">
           <FrequencyCells max={2} periods={8} label={tr("An 8-period day: the course gets at most 2, the other 6 go to other courses")} />
           <FrequencyLegend />

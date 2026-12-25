@@ -214,7 +214,7 @@ function useStartGeneration() {
       toast.custom(
         <ToastWarning
           title={tr("Joint Courses Need A Time")}
-          description={`${missingJoint} joint course${missingJoint === 1 ? "" : "s"} of this semester ${missingJoint === 1 ? "has" : "have"} no time yet. Set ${missingJoint === 1 ? "it" : "them"} on the joint course timetable, then generate.`}
+          description={tr("{{missingJoint}} joint course{{value}} of this semester {{value2}} no time yet. Set {{value3}} on the joint course timetable, then generate.", { missingJoint, value: missingJoint === 1 ? "" : tr("s"), value2: missingJoint === 1 ? tr("has") : tr("have"), value3: missingJoint === 1 ? tr("it") : tr("them") })}
         />,
       );
       return;

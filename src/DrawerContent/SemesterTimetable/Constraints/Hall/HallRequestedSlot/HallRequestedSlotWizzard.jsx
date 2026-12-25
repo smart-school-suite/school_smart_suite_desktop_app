@@ -7,7 +7,7 @@ function HallRequestedSlotWizzard(props) {
     <ConstraintWizard
       flow={HALL_REQUESTED_SLOT_STEP_FLOW}
       title={tr("Hall requested time windows")}
-      category="Hall constraint"
+      category={tr("Hall constraint")}
       type="soft"
       {...props}
     />

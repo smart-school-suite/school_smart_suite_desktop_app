@@ -36,7 +36,7 @@ import T, { tr } from "../../i18n/T";
 const amountError = (raw, balance) => {
   if (raw === "" || raw === null || raw === undefined) return "";
   const value = Number(raw);
-  if (!Number.isFinite(value) || value <= 0) return "Enter an amount above zero";
+  if (!Number.isFinite(value) || value <= 0) return tr("Enter an amount above zero");
   if (toCents(value) > toCents(balance)) return `More than the balance`;
   return "";
 };
@@ -74,7 +74,7 @@ function BulkPayRegistrationFees({ drawerData, handleClose }) {
     resetAll,
   );
   const { formError, errorBannerRef, setClientError, handleServerError, clearFormError } =
-    useFormError("Failed To Bulk Pay Registration Fees");
+    useFormError(tr("Failed To Bulk Pay Registration Fees"));
 
   const rowErrors = Object.fromEntries(
     payable.map((fee) => [fee.id, amountError(amounts[fee.id], fee.owed)]),
@@ -112,22 +112,22 @@ function BulkPayRegistrationFees({ drawerData, handleClose }) {
   const handleSubmit = async () => {
     const methodValid = await methodRef.current.triggerValidation();
     if (payable.length === 0) {
-      setClientError("Nothing To Pay", "Every selected registration fee is already paid.");
+      setClientError(tr("Nothing To Pay"), tr("Every selected registration fee is already paid."));
       return;
     }
     if (Object.values(rowErrors).some(Boolean)) {
       setClientError(
-        "Invalid Amounts",
-        "Each amount must be above zero and no more than that fee's balance.",
+        tr("Invalid Amounts"),
+        tr("Each amount must be above zero and no more than that fee's balance."),
       );
       return;
     }
     if (filled.length === 0) {
-      setClientError("No Amounts", "Enter an amount for at least one fee, or pick a suggestion.");
+      setClientError(tr("No Amounts"), tr("Enter an amount for at least one fee, or pick a suggestion."));
       return;
     }
     if (!methodValid || !paymentMethod?.value) {
-      setClientError("Invalid Fields", "Please select a payment method.");
+      setClientError(tr("Invalid Fields"), tr("Please select a payment method."));
       return;
     }
     clearFormError();
@@ -199,7 +199,7 @@ function BulkPayRegistrationFees({ drawerData, handleClose }) {
                           step="0.01"
                           min="0"
                           inputMode="decimal"
-                          aria-label={`Amount for ${fee.student_name || "this fee"}`}
+                          aria-label={tr("Amount for {{value}}", { value: fee.student_name || "this fee" })}
                           placeholder={userCurrencySymbol || "0"}
                           value={amounts[fee.id] ?? ""}
                           onChange={(e) => handleAmountChange(fee.id, e.target.value)}
@@ -287,7 +287,7 @@ function BulkPayRegistrationFees({ drawerData, handleClose }) {
                     setPaymentMethod(value);
                   }}
                   error={methodError}
-                  errorMessage="Payment Method Required"
+                  errorMessage={tr("Payment Method Required")}
                   className="h-auto"
                   placeholder={tr("Select Payment Method")}
                   ref={methodRef}
@@ -318,10 +318,10 @@ function BulkPayRegistrationFees({ drawerData, handleClose }) {
               disabled={payable.length === 0}
             >
               {payable.length === 0
-                ? "Already Paid"
+                ? tr("Already Paid")
                 : totalToPay > 0
                   ? `Pay ${money(totalToPay)}`
-                  : "Pay Registration Fees"}
+                  : tr("Pay Registration Fees")}
             </Button>
           </div>
         </div>

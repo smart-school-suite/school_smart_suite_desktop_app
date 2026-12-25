@@ -72,7 +72,7 @@ const PositionForm = forwardRef(function PositionForm({ value, onChange }, ref) 
             placeholder="e.g. President"
             onChange={(next) => set("name", next)}
             onValidationChange={(ok) => setValidity((prev) => ({ ...prev, name: ok }))}
-            validationSchema={nameSchema({ required: true, messages: { required: "Position name required" } })}
+            validationSchema={nameSchema({ required: true, messages: { required: tr("Position name required") } })}
           />
         </Field>
         <Field label={tr("Election type")}>
@@ -86,12 +86,12 @@ const PositionForm = forwardRef(function PositionForm({ value, onChange }, ref) 
             value={value.election_type}
             onSelect={(next) => set("election_type", next)}
             error={typeError}
-            errorMessage="Election type required"
+            errorMessage={tr("Election type required")}
             onError={setTypeError}
             dropdownWidth="100%"
           />
         </Field>
-        <Field label={tr("Seats")} hint="How many people hold this position at the same time (e.g. 2 senators).">
+        <Field label={tr("Seats")} hint={tr("How many people hold this position at the same time (e.g. 2 senators).")}>
           <NumberInput value={value.seats} onChange={(next) => set("seats", next)} onValidationChange={() => {}} />
         </Field>
         <Field label={tr("Description")}>
@@ -101,7 +101,7 @@ const PositionForm = forwardRef(function PositionForm({ value, onChange }, ref) 
             placeholder={tr("Responsibilities of this position")}
             onChange={(next) => set("description", next)}
             onValidationChange={(ok) => setValidity((prev) => ({ ...prev, description: ok }))}
-            validationSchema={textareaSchema({ required: true, messages: { required: "Description required" } })}
+            validationSchema={textareaSchema({ required: true, messages: { required: tr("Description required") } })}
           />
         </Field>
       </div>
@@ -110,7 +110,7 @@ const PositionForm = forwardRef(function PositionForm({ value, onChange }, ref) 
         <span className="text-iron-500 font-size-xs fw-semibold text-uppercase" style={{ letterSpacing: "0.04em" }}>
           <T>Office term</T>
         </span>
-        <Field label={tr("Tenure length (academic years)")} hint="Tenure ends with the holder's real academic-year end date.">
+        <Field label={tr("Tenure length (academic years)")} hint={tr("Tenure ends with the holder's real academic-year end date.")}>
           <NumberInput
             value={value.duration_academic_years}
             onChange={(next) => set("duration_academic_years", next)}
@@ -125,7 +125,7 @@ const PositionForm = forwardRef(function PositionForm({ value, onChange }, ref) 
           <Switch checked={Boolean(value.allow_reelection)} onChange={(checked) => set("allow_reelection", checked)} aria-label={tr("Allow re-election")} />
         </div>
         {value.allow_reelection && (
-          <Field label={tr("Maximum terms")} hint="Leave empty for no limit.">
+          <Field label={tr("Maximum terms")} hint={tr("Leave empty for no limit.")}>
             <NumberInput value={value.maximum_terms} optional onChange={(next) => set("maximum_terms", next)} onValidationChange={() => {}} />
           </Field>
         )}

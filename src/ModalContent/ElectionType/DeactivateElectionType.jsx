@@ -2,12 +2,12 @@ import { useDeactivateElectionType } from "../../hooks/electionType/useDeactivat
 import FormErrorBanner from "../../components/errors/FormErrorBanner";
 import { useFormError } from "../../hooks/form/useFormError";
 import Button, { CloseButton } from "../../components/Buttons/Button";
-import T from "../../i18n/T";
+import T, { tr } from "../../i18n/T";
 function DeactivateElectionType({ handleClose, rowData }) {
   const { mutate: deactivateElectionType, isPending } =
     useDeactivateElectionType(handleClose);
   const { formError, errorBannerRef, handleServerError, clearFormError } =
-    useFormError("Failed To Deactivate Election Type");
+    useFormError(tr("Failed To Deactivate Election Type"));
   const { id: electionId } = rowData;
   const handleDeactivateElectionType = () => {
     clearFormError();

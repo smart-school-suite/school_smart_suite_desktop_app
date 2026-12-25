@@ -35,7 +35,7 @@ function OperatingDaysStep({ nextStep, previousStep }) {
           onBack={previousStep}
           onNext={nextStep}
           nextDisabled={opDays.length === 0}
-          hint="Select at least one day"
+          hint={tr("Select at least one day")}
         />
       }
     >
@@ -44,7 +44,7 @@ function OperatingDaysStep({ nextStep, previousStep }) {
         hint={
           summary
             ? `${opDays.length} selected · ${summary}`
-            : "Nothing selected yet"
+            : tr("Nothing selected yet")
         }
       >
         <DayPicker selected={opDays} onToggle={toggleDay} />

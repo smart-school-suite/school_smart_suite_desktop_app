@@ -2,7 +2,7 @@ import FormErrorBanner from "../../components/errors/FormErrorBanner";
 import { useFormError } from "../../hooks/form/useFormError";
 import { useBulkActivateSpecialty } from "../../hooks/specialty/useBulkActivateSpecialties";
 import Button, { CloseButton } from "../../components/Buttons/Button";
-import T from "../../i18n/T";
+import T, { tr } from "../../i18n/T";
 function BulkActivateSpecialty({ handleClose, rowData, resetAll }) {
   const { selectedSpecialties } = rowData;
   const { mutate: bulkActivateSpecialty, isPending } = useBulkActivateSpecialty(
@@ -10,7 +10,7 @@ function BulkActivateSpecialty({ handleClose, rowData, resetAll }) {
     resetAll,
   );
   const { formError, errorBannerRef, handleServerError, clearFormError } =
-    useFormError("Failed To Bulk Activate Specialty");
+    useFormError(tr("Failed To Bulk Activate Specialty"));
   const formattedData = selectedSpecialties.map((items) => ({
     specialty_id: items.id,
   }));

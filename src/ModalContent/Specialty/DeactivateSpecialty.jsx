@@ -2,12 +2,12 @@ import { useDeactivateSpecialty } from "../../hooks/specialty/useDeactivateSpeci
 import FormErrorBanner from "../../components/errors/FormErrorBanner";
 import { useFormError } from "../../hooks/form/useFormError";
 import Button, { CloseButton } from "../../components/Buttons/Button";
-import T from "../../i18n/T";
+import T, { tr } from "../../i18n/T";
 function DeactivateSpecialty({ handleClose, rowData }) {
   const specialtyId = rowData.id;
   const { mutate: deactivateSpecialty, isPending } = useDeactivateSpecialty();
   const { formError, errorBannerRef, handleServerError, clearFormError } =
-    useFormError("Failed To Deactivate Specialty");
+    useFormError(tr("Failed To Deactivate Specialty"));
   const handleDeactivateSpecialty = () => {
     clearFormError();
     deactivateSpecialty(specialtyId, { onError: handleServerError });

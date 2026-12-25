@@ -7,7 +7,7 @@ function BreakPeriodWizzard(props) {
     <ConstraintWizard
       flow={BREAK_PERIOD_STEP_FLOW}
       title={tr("Break period")}
-      category="Schedule constraint"
+      category={tr("Schedule constraint")}
       type="hard"
       {...props}
     />

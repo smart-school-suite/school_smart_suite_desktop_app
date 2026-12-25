@@ -8,7 +8,7 @@ import {
   MIN_SLOT_MINUTES,
 } from "../../../../utils/jointCourseTimetable/slotValidation";
 import { dayLabel } from "../../../../utils/semesterTimetable/timeUtils";
-import T from "../../../../i18n/T";
+import T, { tr } from "../../../../i18n/T";
 
 const DISPLAY_KEY = ["name", "meta"];
 const VALUE_KEY = ["id"];
@@ -38,11 +38,11 @@ function HallSelect({ courseId, teacherId, slot, periodMinutes, onSelect }) {
         const free = hall.free_count > 0;
         const availability = exact
           ? free
-            ? "Free at this time"
-            : "Not free at this time"
+            ? tr("Free at this time")
+            : tr("Not free at this time")
           : free
-            ? `${hall.free_count} free time${hall.free_count === 1 ? "" : "s"} on ${dayLabel(slot.day)}`
-            : `No free time on ${dayLabel(slot.day)}`;
+            ? tr("{{free_count}} free time{{value}} on {{dayLabel}}", { free_count: hall.free_count, value: hall.free_count === 1 ? "" : tr("s"), dayLabel: dayLabel(slot.day) })
+            : tr("No free time on {{dayLabel}}", { dayLabel: dayLabel(slot.day) });
         return {
           ...hall,
           meta: [hall.capacity ? `${hall.capacity} seats` : null, hall.location, availability]
@@ -54,14 +54,14 @@ function HallSelect({ courseId, teacherId, slot, periodMinutes, onSelect }) {
   );
 
   const placeholder = !payload
-    ? "Set a time to see halls"
+    ? tr("Set a time to see halls")
     : isLoading
-      ? "Loading halls…"
+      ? tr("Loading halls…")
       : error
-        ? "Could not load halls"
+        ? tr("Could not load halls")
         : halls.length === 0
-          ? "No available hall"
-          : "Choose a hall";
+          ? tr("No available hall")
+          : tr("Choose a hall");
 
   return (
     <div className="jcs-hall d-flex flex-column gap-1">
@@ -79,7 +79,7 @@ function HallSelect({ courseId, teacherId, slot, periodMinutes, onSelect }) {
       />
       {error && (
         <span className="jcs-field-hint jcs-field-hint--danger">
-          {describeError(error, "Could not load halls.")}
+          {describeError(error, tr("Could not load halls."))}
         </span>
       )}
       {!error && data?.data?.summary?.message && halls.length === 0 && (

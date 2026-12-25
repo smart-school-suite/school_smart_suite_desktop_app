@@ -13,7 +13,7 @@ export function InstallmentsUnavailable({ error }) {
         mascotHeight="7rem"
         title={tr("No installment plans available")}
         description={tr("A payment schedule is built from installment plans (1st, 2nd, 3rd…). None are active yet.")}
-        hint="Installment plans are managed by your system administrator. Ask them to activate at least one, then come back."
+        hint={tr("Installment plans are managed by your system administrator. Ask them to activate at least one, then come back.")}
       />
     );
   }

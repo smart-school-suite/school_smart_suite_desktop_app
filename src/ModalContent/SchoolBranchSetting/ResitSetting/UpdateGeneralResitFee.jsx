@@ -11,10 +11,10 @@ import {
 import FormErrorBanner from "../../../components/errors/FormErrorBanner";
 import { useFormError } from "../../../hooks/form/useFormError";
 import Button from "../../../components/Buttons/Button";
-import T from "../../../i18n/T";
+import T, { tr } from "../../../i18n/T";
 function UpdateGeneralResitFee({ handleClose, rowData }) {
   const { formError, errorBannerRef, setClientError, handleServerError, clearFormError } =
-    useFormError("Failed To Update General Resit Fee");
+    useFormError(tr("Failed To Update General Resit Fee"));
   const { mutate: updateSetting, isPending } = useUpdateResitSetting(
     handleClose,
     rowData.id
@@ -35,11 +35,11 @@ function UpdateGeneralResitFee({ handleClose, rowData }) {
   );
   const handleUpdate = () => {
     if (optionalValidateObject(isValid) == false) {
-      setClientError("Invalid Fields", "Please Ensure All Fields Are Valid Before Submitting");
+      setClientError(tr("Invalid Fields"), tr("Please Ensure All Fields Are Valid Before Submitting"));
       return;
     }
     if (hasNonEmptyValue(formData) == false) {
-      setClientError("Nothing To Update", "Please Ensure Atleast One Field Is Updated Before Submitting");
+      setClientError(tr("Nothing To Update"), tr("Please Ensure Atleast One Field Is Updated Before Submitting"));
       return;
     }
     clearFormError();
@@ -74,8 +74,8 @@ function UpdateGeneralResitFee({ handleClose, rowData }) {
             max: 500000,
             required: false,
             messages: {
-              max: `Resit Fees Must Not Exceed 100000 ${currency}`,
-              min: `Resit Fees Must Be Atleast 1 ${currency}`,
+              max: tr("Resit Fees Must Not Exceed 100000 {{currency}}", { currency }),
+              min: tr("Resit Fees Must Be Atleast 1 {{currency}}", { currency }),
             },
           })}
           InputGroupText={currency}

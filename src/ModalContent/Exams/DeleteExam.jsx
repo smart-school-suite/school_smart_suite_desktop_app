@@ -15,7 +15,7 @@ function DeleteExam({ handleClose, rowData }) {
       nouns={tr("exams")}
       items={rowData ? [{ id: rowData.id, label: labelOf(rowData, "exam_name", "exam_type") }] : []}
       outcomes={OUTCOMES}
-      errorTitle="Failed To Delete Exam"
+      errorTitle={tr("Failed To Delete Exam")}
       onDelete={(options) => mutate(rowData?.id, options)}
       isPending={isPending}
       handleClose={handleClose}

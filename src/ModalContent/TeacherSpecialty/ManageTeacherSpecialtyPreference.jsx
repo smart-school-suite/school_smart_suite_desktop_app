@@ -29,9 +29,9 @@ function ManageTeacherSpecialtyPreference({ rowData, handleClose }) {
   };
 
   const toggleOptions = [
-    { key: "addablePreferences", label: "Addable Preferences" },
-    { key: "removeablePreferences", label: "Removable Preferences" },
-    { key: "addedPreferences", label: "Added Preferences" },
+    { key: "addablePreferences", label: tr("Addable Preferences") },
+    { key: "removeablePreferences", label: tr("Removable Preferences") },
+    { key: "addedPreferences", label: tr("Added Preferences") },
   ];
   return (
     <>
@@ -211,8 +211,8 @@ function AddablePreferences({ teacherId }) {
               {filteredSpecialties.length === 0 && !isFetching ? (
                 <div className="text-center mt-4">
                   {debouncedSearchTerm
-                    ? "No matching specialties found."
-                    : "No specialties available."}
+                    ? tr("No matching specialties found.")
+                    : tr("No specialties available.")}
                 </div>
               ) : (
                 filteredSpecialties.map((item) => (
@@ -409,8 +409,8 @@ function RemovablePreferences({ teacherId }) {
               {filteredSpecialties.length === 0 && !isFetching ? (
                 <div className="text-center mt-4">
                   {debouncedSearchTerm
-                    ? "No matching specialties found."
-                    : "No specialties available."}
+                    ? tr("No matching specialties found.")
+                    : tr("No specialties available.")}
                 </div>
               ) : (
                 filteredSpecialties.map((item) => (
@@ -541,8 +541,8 @@ function AddedPreferences({ teacherId }) {
             {filteredSpecialties.length === 0 ? (
               <div className="text-center mt-4">
                 {debouncedSearchTerm
-                  ? "No matching added specialties found."
-                  : "No specialties added yet."}
+                  ? tr("No matching added specialties found.")
+                  : tr("No specialties added yet.")}
               </div>
             ) : (
               <div className="d-flex flex-column gap-2">

@@ -2,7 +2,7 @@ import FormErrorBanner from "../../components/errors/FormErrorBanner";
 import { useBulkActivateDepartment } from "../../hooks/department/useBulkActivateDepartment";
 import { useFormError } from "../../hooks/form/useFormError";
 import Button, { CloseButton } from "../../components/Buttons/Button";
-import T from "../../i18n/T";
+import T, { tr } from "../../i18n/T";
 function BulkActivateDepartment({ handleClose, rowData, resetAll }) {
   const { selectedDepartments } = rowData;
   const { mutate: activateDepartment, isPending } = useBulkActivateDepartment(
@@ -10,7 +10,7 @@ function BulkActivateDepartment({ handleClose, rowData, resetAll }) {
     resetAll,
   );
   const { formError, errorBannerRef, handleServerError, clearFormError } =
-    useFormError("Failed To Bulk Activate Department");
+    useFormError(tr("Failed To Bulk Activate Department"));
   const formattedData = selectedDepartments.map((items) => ({
     department_id: items.id,
   }));

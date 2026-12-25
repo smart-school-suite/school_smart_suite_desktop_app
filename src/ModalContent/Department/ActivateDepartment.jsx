@@ -2,12 +2,12 @@ import { useActivateDepartment } from "../../hooks/department/useActivateDepartm
 import FormErrorBanner from "../../components/errors/FormErrorBanner";
 import { useFormError } from "../../hooks/form/useFormError";
 import Button, { CloseButton } from "../../components/Buttons/Button";
-import T from "../../i18n/T";
+import T, { tr } from "../../i18n/T";
 function ActivateDepartment({ handleClose, rowData }) {
   const { mutate: deactivateDepartment, isPending } =
     useActivateDepartment(handleClose);
   const { formError, errorBannerRef, handleServerError, clearFormError } =
-    useFormError("Failed To Activate Department");
+    useFormError(tr("Failed To Activate Department"));
   const handleActivateDepartment = () => {
     clearFormError();
     deactivateDepartment(rowData.id, { onError: handleServerError });

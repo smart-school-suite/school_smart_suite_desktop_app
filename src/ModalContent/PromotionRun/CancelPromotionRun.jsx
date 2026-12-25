@@ -2,13 +2,13 @@ import { useCancelPromotionRun } from "../../hooks/promotionRun/useCancelPromoti
 import FormErrorBanner from "../../components/errors/FormErrorBanner";
 import { useFormError } from "../../hooks/form/useFormError";
 import Button, { CloseButton } from "../../components/Buttons/Button";
-import T from "../../i18n/T";
+import T, { tr } from "../../i18n/T";
 function CancelPromotionRun({ handleClose, rowData }) {
   const { id: promotionId } = rowData;
   const { mutate: cancelPromotionRun, isPending } =
     useCancelPromotionRun(handleClose);
   const { formError, errorBannerRef, handleServerError, clearFormError } =
-    useFormError("Failed To Cancel Promotion Run");
+    useFormError(tr("Failed To Cancel Promotion Run"));
   const handleCancelPromotion = () => {
     clearFormError();
     cancelPromotionRun(promotionId, { onError: handleServerError });

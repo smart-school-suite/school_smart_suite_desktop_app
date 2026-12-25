@@ -10,7 +10,7 @@ import { nameSchema } from "../../utils/validation";
 import FormErrorBanner from "../../components/errors/FormErrorBanner";
 import { useFormError } from "../../hooks/form/useFormError";
 import Button from "../../components/Buttons/Button";
-import T from "../../i18n/T";
+import T, { tr } from "../../i18n/T";
 function UpdateSchoolBranchAbbreviation({ handleClose }) {
   const [formData, setFormData] = useState({
     abbreviation: "",
@@ -27,14 +27,14 @@ function UpdateSchoolBranchAbbreviation({ handleClose }) {
     "Abbreviation"
   );
   const { formError, errorBannerRef, setClientError, handleServerError, clearFormError } =
-    useFormError("Failed To Update School Branch Abbreviation");
+    useFormError(tr("Failed To Update School Branch Abbreviation"));
   const handleUpdate = () => {
     if (optionalValidateObject(isValid) == false) {
-      setClientError("Invalid Fields", "Please Ensure All Fields Are Valid Before Submitting");
+      setClientError(tr("Invalid Fields"), tr("Please Ensure All Fields Are Valid Before Submitting"));
       return;
     }
     if (hasNonEmptyValue(formData) == false) {
-      setClientError("Nothing To Update", "Please Ensure Atleast One Field Is Updated Before Submitting");
+      setClientError(tr("Nothing To Update"), tr("Please Ensure Atleast One Field Is Updated Before Submitting"));
       return;
     }
     clearFormError();
@@ -68,14 +68,14 @@ function UpdateSchoolBranchAbbreviation({ handleClose }) {
               handleStateChange("abbreviation", value, setIsvalid)
             }
             value={formData.abbreviation}
-            placeholder={"Enter Abbreviation"}
+            placeholder={tr("Enter Abbreviation")}
             validationSchema={nameSchema({
               min: 2,
               max: 10,
               required: false,
               messages: {
-                min: "Abbreviation Must Be Atleast 2 Characters Long",
-                max: "Abbreviation Must Not Exceed 10 Characters",
+                min: tr("Abbreviation Must Be Atleast 2 Characters Long"),
+                max: tr("Abbreviation Must Not Exceed 10 Characters"),
               },
             })}
           />

@@ -21,14 +21,14 @@ const ACTIONS = [
   {
     id: "update",
     icon: ArrowRightLeft,
-    title: "Change Teacher",
-    description: "Give this course to another teacher in the specialty.",
+    get title() { return tr("Change Teacher"); },
+    get description() { return tr("Give this course to another teacher in the specialty."); },
   },
   {
     id: "remove",
     icon: UserMinus,
-    title: "Remove Assignment",
-    description: "Leave this course without a teacher for now.",
+    get title() { return tr("Remove Assignment"); },
+    get description() { return tr("Leave this course without a teacher for now."); },
   },
 ];
 
@@ -117,7 +117,7 @@ function ChangeTeacher({ drawerData, handleClose }) {
   const { data, isLoading, error } = useGetTeacherBySpecialty(specialtyId);
   const { mutate: changeTeacher, isPending } = useChangeTeacherCourse(handleClose);
   const { formError, errorBannerRef, handleServerError, clearFormError } =
-    useFormError("Failed To Change Teacher");
+    useFormError(tr("Failed To Change Teacher"));
 
   const [selected, setSelected] = useState(null);
   const [search, setSearch] = useState("");
@@ -140,8 +140,8 @@ function ChangeTeacher({ drawerData, handleClose }) {
   const empty = onlyCurrentTeacher
     ? {
         mascot: "empty",
-        title: "No other teachers in this specialty",
-        description: `${currentTeacher?.name ?? "The current teacher"} is the only teacher in this specialty. Assign more teachers to the specialty to hand this course over.`,
+        title: tr("No other teachers in this specialty"),
+        description: tr("{{value}} is the only teacher in this specialty. Assign more teachers to the specialty to hand this course over.", { value: currentTeacher?.name ?? tr("The current teacher") }),
         actions: (
           <Button
             icon={UserPlus}
@@ -216,7 +216,7 @@ function ChangeTeacher({ drawerData, handleClose }) {
           disabled={!selected}
           loading={isPending}
         >
-          {selected ? `Change to ${selected.name}` : "Change Teacher"}
+          {selected ? tr("Change to {{name}}", { name: selected.name }) : tr("Change Teacher")}
         </Button>
       </Footer>
     </>
@@ -229,7 +229,7 @@ function RemoveAssignment({ drawerData, handleClose, onBack }) {
     handleClose,
   );
   const { formError, errorBannerRef, handleServerError, clearFormError } =
-    useFormError("Failed To Remove Assignment");
+    useFormError(tr("Failed To Remove Assignment"));
 
   const handleRemove = () => {
     clearFormError();

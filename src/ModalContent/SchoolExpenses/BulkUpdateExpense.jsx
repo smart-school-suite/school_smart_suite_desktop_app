@@ -45,7 +45,7 @@ function BulkUpdateExpense({ handleClose, resetAll, bulkData }) {
     resetAll
   );
   const { formError, errorBannerRef, setClientError, handleServerError, clearFormError } =
-    useFormError("Failed To Bulk Update Expense");
+    useFormError(tr("Failed To Bulk Update Expense"));
   const { data: expenseCategory, isFetching } = useGetExpensesCategories();
 
   const handleStateChange = (field, value, stateFn) => {
@@ -54,11 +54,11 @@ function BulkUpdateExpense({ handleClose, resetAll, bulkData }) {
   };
   const handleSubmit = () => {
     if (optionalValidateObject(isValid) == false) {
-      setClientError("Invalid Fields", "Please Ensure All Fields Are Valid Before Submitting");
+      setClientError(tr("Invalid Fields"), tr("Please Ensure All Fields Are Valid Before Submitting"));
       return;
     }
     if (hasNonEmptyValue(formData) == false) {
-      setClientError("Nothing To Update", "Please Ensure Atleast One Field Is Updated Before Submitting");
+      setClientError(tr("Nothing To Update"), tr("Please Ensure Atleast One Field Is Updated Before Submitting"));
       return;
     }
     const formattedData = bulkData.map((items) => ({
@@ -113,8 +113,8 @@ function BulkUpdateExpense({ handleClose, resetAll, bulkData }) {
               max: 1000000,
               required: false,
               messages: {
-                min: `Amount must be atleast 1 ${userCurrencySymbol}`,
-                max: `Amount must not exceed 1000000 ${userCurrencySymbol}`,
+                min: tr("Amount must be atleast 1 {{userCurrencySymbol}}", { userCurrencySymbol }),
+                max: tr("Amount must not exceed 1000000 {{userCurrencySymbol}}", { userCurrencySymbol }),
               },
             })}
             onValidationChange={(value) =>
@@ -142,7 +142,7 @@ function BulkUpdateExpense({ handleClose, resetAll, bulkData }) {
             }
             error={errors.expenses_category_id}
             placeholder={tr("Select Category")}
-            errorMessage="Expenses Category Required"
+            errorMessage={tr("Expenses Category Required")}
             optional={true}
           />
         </div>
@@ -162,11 +162,11 @@ function BulkUpdateExpense({ handleClose, resetAll, bulkData }) {
               max: 1000,
               required: false,
               messages: {
-                max: "Reason Must Be Exceed 1000 Characters Long",
-                min: "Reason Must Be Atleast 5 Characters Long",
+                max: tr("Reason Must Be Exceed 1000 Characters Long"),
+                min: tr("Reason Must Be Atleast 5 Characters Long"),
               },
             })}
-            placeholder={"Enter The Reason for the spending"}
+            placeholder={tr("Enter The Reason for the spending")}
           />
         </div>
       </div>

@@ -27,8 +27,8 @@ function ReviewDefaultStep({ handleClose, nextStep, previousStep, goToStep }) {
     handleClose();
     toast.custom(
       <ToastSuccess
-        title={"Configuration Successfully Completed"}
-        description={"Configuration has been successfully completed."}
+        title={tr("Configuration Successfully Completed")}
+        description={tr("Configuration has been successfully completed.")}
       />,
     );
   };
@@ -38,8 +38,8 @@ function ReviewDefaultStep({ handleClose, nextStep, previousStep, goToStep }) {
       title={tr("How the break applies across the week")}
       description={
         usingFullWeek
-          ? "No operating days are set yet, so the break is shown for the full week."
-          : "Every operating day currently uses the default break."
+          ? tr("No operating days are set yet, so the break is shown for the full week.")
+          : tr("Every operating day currently uses the default break.")
       }
       footer={<WizardFooter onBack={previousStep} />}
     >
@@ -58,25 +58,25 @@ function ReviewDefaultStep({ handleClose, nextStep, previousStep, goToStep }) {
 
       <Section
         label={tr("Is the break the same every day?")}
-        hint="For example no break on a short day, or a later break on Fridays."
+        hint={tr("For example no break on a short day, or a later break on Fridays.")}
       >
         <div className="cw-choices">
           <ChoiceCard
             icon="lucide:calendar-check"
             title={tr("No, every day uses this break")}
-            text="Apply the default break to all operating days and finish."
+            text={tr("Apply the default break to all operating days and finish.")}
             onClick={finish}
           />
           <ChoiceCard
             icon="lucide:calendar-cog"
             title={tr("Yes, some days are different")}
-            text="Remove the break from some days or give them another time."
+            text={tr("Remove the break from some days or give them another time.")}
             onClick={nextStep}
           />
           <ChoiceCard
             icon="lucide:coffee"
             title={tr("Add more breaks")}
-            text="The day has other breaks too, such as a morning break or lunch."
+            text={tr("The day has other breaks too, such as a morning break or lunch.")}
             onClick={() => goToStep("BREAK_PERIOD_ADDITIONAL_BREAKS")}
           />
         </div>

@@ -10,10 +10,10 @@ import {
 import FormErrorBanner from "../../../components/errors/FormErrorBanner";
 import { useFormError } from "../../../hooks/form/useFormError";
 import Button from "../../../components/Buttons/Button";
-import T from "../../../i18n/T";
+import T, { tr } from "../../../i18n/T";
 function UpdateMaxCarryOvers({ handleClose, rowData }) {
   const { formError, errorBannerRef, setClientError, handleServerError, clearFormError } =
-    useFormError("Failed To Update Max Carry Overs");
+    useFormError(tr("Failed To Update Max Carry Overs"));
   const { mutate: updateSetting, isPending } = useUpdatePromotionSetting(
     handleClose,
     rowData.id
@@ -31,11 +31,11 @@ function UpdateMaxCarryOvers({ handleClose, rowData }) {
   };
   const handleUpdate = () => {
     if (optionalValidateObject(isValid) == false) {
-      setClientError("Invalid Fields", "Please Ensure All Fields Are Valid Before Submitting");
+      setClientError(tr("Invalid Fields"), tr("Please Ensure All Fields Are Valid Before Submitting"));
       return;
     }
     if (hasNonEmptyValue(formData) == false) {
-      setClientError("Nothing To Update", "Please Ensure Atleast One Field Is Updated Before Submitting");
+      setClientError(tr("Nothing To Update"), tr("Please Ensure Atleast One Field Is Updated Before Submitting"));
       return;
     }
     clearFormError();
@@ -70,8 +70,8 @@ function UpdateMaxCarryOvers({ handleClose, rowData }) {
             required: false,
             integerOnly: true,
             messages: {
-              max: "Carry Overs Must Not Exceed 10",
-              min: "Carry Overs Must Not Be Less Than 0",
+              max: tr("Carry Overs Must Not Exceed 10"),
+              min: tr("Carry Overs Must Not Be Less Than 0"),
             },
           })}
           value={formData.value}

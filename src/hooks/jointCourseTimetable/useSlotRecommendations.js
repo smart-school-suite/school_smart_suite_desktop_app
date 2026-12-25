@@ -6,6 +6,7 @@ import {
   findSlotOptions,
 } from "../../utils/jointCourseTimetable/recommendSlot";
 import { SLOT_ORIGIN, slotDuration } from "../../utils/jointCourseTimetable/slotDraft";
+import { tr } from "../../i18n/T";
 
 /*
  * Recommendation state for the slots of one draft:
@@ -40,7 +41,7 @@ export const useSlotRecommendations = ({ courseId, teacher, periodMinutes, slots
         status: "error",
         options: [],
         message:
-          "Set a start and end time first, or set the period duration in App Configuration, so we know how long a slot is.",
+          tr("Set a start and end time first, or set the period duration in App Configuration, so we know how long a slot is."),
       });
       return null;
     }
@@ -68,7 +69,7 @@ export const useSlotRecommendations = ({ courseId, teacher, periodMinutes, slots
       setFor(slot.id, {
         status: "error",
         options: [],
-        message: describeError(error, "We couldn't get recommendations. Try again."),
+        message: describeError(error, tr("We couldn't get recommendations. Try again.")),
       });
       return null;
     }

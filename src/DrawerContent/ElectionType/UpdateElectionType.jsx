@@ -17,7 +17,7 @@ import FormErrorBanner from "../../components/errors/FormErrorBanner";
 import { useFormError } from "../../hooks/form/useFormError";
 import { RichTextEditor } from "../../components/FormComponents/RichTextEditor/RichTextEditor";
 import Button from "../../components/Buttons/Button";
-import T from "../../i18n/T";
+import T, { tr } from "../../i18n/T";
 function UpdateElectionType({ drawerData, handleClose }) {
   const {
     id: electionTypeId,
@@ -27,7 +27,7 @@ function UpdateElectionType({ drawerData, handleClose }) {
   const { mutate: updateElectionType, isPending } =
     useUpdateElectionType(handleClose);
   const { formError, errorBannerRef, setClientError, handleServerError, clearFormError } =
-    useFormError("Failed To Update Election Type");
+    useFormError(tr("Failed To Update Election Type"));
   const [formData, setFormData] = useState({
     election_title: electionName || "",
     description: description || "",
@@ -42,11 +42,11 @@ function UpdateElectionType({ drawerData, handleClose }) {
   };
   const handleUpdate = () => {
     if (optionalValidateObject(isValid) == false) {
-      setClientError("Invalid Fields", "Please Ensure All Fields Are Valid Before Submitting");
+      setClientError(tr("Invalid Fields"), tr("Please Ensure All Fields Are Valid Before Submitting"));
       return;
     }
     if (hasNonEmptyValue(formData) == false) {
-      setClientError("Nothing To Update", "Please Ensure Atleast One Field Is Updated Before Submitting");
+      setClientError(tr("Nothing To Update"), tr("Please Ensure Atleast One Field Is Updated Before Submitting"));
       return;
     }
     clearFormError();
@@ -90,9 +90,9 @@ function UpdateElectionType({ drawerData, handleClose }) {
                 max: 200,
                 required: true,
                 messages: {
-                  min: "Election Type Title Must Be Aleast 5 Characters Long",
-                  max: "Election Type Title Must Not Exceed 200 Characters",
-                  required: "Election Type Title Required",
+                  min: tr("Election Type Title Must Be Aleast 5 Characters Long"),
+                  max: tr("Election Type Title Must Not Exceed 200 Characters"),
+                  required: tr("Election Type Title Required"),
                 },
               })}
               value={formData.title}
@@ -115,9 +115,9 @@ function UpdateElectionType({ drawerData, handleClose }) {
                 min: 10,
                 max: 500,
                 messages: {
-                  min: "Election Type Description Must Be Atleast 10 Characters Long",
-                  max: "Election Type Description Should Not Exceed 500 Characters Long",
-                  required: "Election Type Description Required",
+                  min: tr("Election Type Description Must Be Atleast 10 Characters Long"),
+                  max: tr("Election Type Description Should Not Exceed 500 Characters Long"),
+                  required: tr("Election Type Description Required"),
                 },
               })}
               value={formData.description}

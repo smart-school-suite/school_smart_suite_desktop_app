@@ -47,9 +47,9 @@ function CustomDurationDaysStep({ nextStep, previousStep }) {
         <WizardFooter
           onBack={previousStep}
           onNext={nextStep}
-          nextLabel="Review duration policy"
+          nextLabel={tr("Review duration policy")}
           nextDisabled={!allChosen}
-          hint="Choose a length for every selected day"
+          hint={tr("Choose a length for every selected day")}
         />
       }
     >
@@ -65,7 +65,7 @@ function CustomDurationDaysStep({ nextStep, previousStep }) {
         hint={
           selectedDays.length
             ? `${selectedDays.length} selected`
-            : "Optional — leave empty to keep the default everywhere"
+            : tr("Optional — leave empty to keep the default everywhere")
         }
       >
         <DayPicker

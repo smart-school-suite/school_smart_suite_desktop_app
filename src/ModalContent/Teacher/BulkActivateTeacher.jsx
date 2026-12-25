@@ -2,7 +2,7 @@ import FormErrorBanner from "../../components/errors/FormErrorBanner";
 import { useFormError } from "../../hooks/form/useFormError";
 import { useBulkActivateTeacher } from "../../hooks/teacher/useBulkActivateTeacher";
 import Button, { CloseButton } from "../../components/Buttons/Button";
-import T from "../../i18n/T";
+import T, { tr } from "../../i18n/T";
 function BulkActivateTeacher({ handleClose, rowData, resetAll }) {
   const { selectedTeachers } = rowData;
   const { mutate: bulkActivateTeacher, isPending } = useBulkActivateTeacher(
@@ -10,7 +10,7 @@ function BulkActivateTeacher({ handleClose, rowData, resetAll }) {
     resetAll,
   );
   const { formError, errorBannerRef, handleServerError, clearFormError } =
-    useFormError("Failed To Bulk Activate Teacher");
+    useFormError(tr("Failed To Bulk Activate Teacher"));
   const formattedData = selectedTeachers.map((items) => ({
     teacher_id: items.id,
   }));

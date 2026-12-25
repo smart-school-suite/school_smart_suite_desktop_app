@@ -5,7 +5,7 @@ import { SLOT_STATUS } from "../../../../utils/jointCourseTimetable/slotValidati
 import { dayLabel } from "../../../../utils/semesterTimetable/timeUtils";
 import TimetableSlotCard from "./TimetableSlotCard";
 import Button from "../../../../components/Buttons/Button";
-import T from "../../../../i18n/T";
+import T, { tr } from "../../../../i18n/T";
 /** All slots of one teaching day. Adding a slot here also raises that day's count. */
 function DaySlotSection({
   courseId,
@@ -24,7 +24,7 @@ function DaySlotSection({
     <Section
       className="jcs-daysection"
       label={dayLabel(day)}
-      hint={`${slots.length} slot${slots.length === 1 ? "" : "s"} · ${ready} ready`}
+      hint={tr("{{slotsCount}} slot{{value}} · {{ready}} ready", { slotsCount: slots.length, value: slots.length === 1 ? "" : tr("s"), ready })}
       action={
         canAdd && (
           <Button

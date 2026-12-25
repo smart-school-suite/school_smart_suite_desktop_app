@@ -21,7 +21,7 @@ function DeleteCategory({ handleClose, rowData }) {
   const { mutate: deleteCategory, isPending } =
     useDeleteAdditionalFeeCategory(handleClose);
   const { formError, errorBannerRef, handleServerError, clearFormError } =
-    useFormError("Failed To Delete Category");
+    useFormError(tr("Failed To Delete Category"));
   const handleDelete = () => {
     clearFormError();
     deleteCategory(categoryId, { onError: handleServerError });
@@ -47,7 +47,7 @@ function DeleteCategory({ handleClose, rowData }) {
           <div className="d-flex flex-column overflow-hidden flex-grow-1">
             <span className="font-size-sm fw-semibold text-truncate">{title || "—"}</span>
             <span className="font-size-xs text-iron-500 text-truncate">
-              {hasCount ? `${fees(feeCount)} billed` : description || "Additional fee category"}
+              {hasCount ? `${fees(feeCount)} billed` : description || tr("Additional fee category")}
             </span>
           </div>
           {status && <Badge status={status} />}
@@ -55,7 +55,7 @@ function DeleteCategory({ handleClose, rowData }) {
         {inUse ? (
           <Notice>
             {fees(feeCount)} {feeCount === 1 ? "was" : "were"} billed under this category
-            {unpaidCount > 0 ? ` (${unpaidCount} not fully paid)` : ""}, so it can&apos;t be
+            {unpaidCount > 0 ? tr(" ({{unpaidCount}} not fully paid)", { unpaidCount }) : ""}, so it can&apos;t be
             deleted without wiping students&apos; charges and payment history. Delete its fees first
             if you really need it gone.
           </Notice>

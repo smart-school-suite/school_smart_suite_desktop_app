@@ -33,7 +33,7 @@ function NoBreakDayStep({ nextStep, previousStep }) {
   const lockedDays = Object.fromEntries(
     breakPeriod.day_exceptions.map((item) => [
       item.day,
-      "Has a custom break. Remove it in the next step first.",
+      tr("Has a custom break. Remove it in the next step first."),
     ]),
   );
 
@@ -64,7 +64,7 @@ function NoBreakDayStep({ nextStep, previousStep }) {
         hint={
           noBreakDays.length
             ? `${noBreakDays.length} selected · ${sortDays(noBreakDays).map(dayLabel).join(", ")}`
-            : "No days selected — every day keeps its break"
+            : tr("No days selected — every day keeps its break")
         }
       >
         <DayPicker

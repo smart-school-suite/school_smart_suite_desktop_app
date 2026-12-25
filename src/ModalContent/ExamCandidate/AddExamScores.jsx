@@ -19,7 +19,7 @@ function AddExamScores({ handleClose, rowData }) {
 
   const helperQuery = useGetExamEvaluationHelperData(candidateId);
   const { mutate: createExamScores, isPending } = useCreateExamMarks(handleClose);
-  const form = useFormError("Failed To Add Exam Scores");
+  const form = useFormError(tr("Failed To Add Exam Scores"));
   const { totalMax, caMax, inputMax } = examScoreLimits(state.maxScore, state.caMaxScore);
 
   const entry = useScoreEntry({
@@ -79,8 +79,8 @@ function AddExamScores({ handleClose, rowData }) {
       onSave={save}
       isSaving={isPending}
       onClose={handleClose}
-      emptyTitle="No CA scores to build on"
-      emptyDescription="Exam scores are added to the candidate's CA scores, and none were found. Add the CA scores first."
+      emptyTitle={tr("No CA scores to build on")}
+      emptyDescription={tr("Exam scores are added to the candidate's CA scores, and none were found. Add the CA scores first.")}
     />
   );
 }

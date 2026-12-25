@@ -2,14 +2,14 @@ import FormErrorBanner from "../../components/errors/FormErrorBanner";
 import { useFormError } from "../../hooks/form/useFormError";
 import { useDeactivateHall } from "../../hooks/hall/useDeactivateHall";
 import Button, { CloseButton } from "../../components/Buttons/Button";
-import T from "../../i18n/T";
+import T, { tr } from "../../i18n/T";
 function DeactivateHall({ handleClose, rowData }) {
   const { mutate: deactivateHall, isPending } = useDeactivateHall(
     handleClose,
     rowData.id,
   );
   const { formError, errorBannerRef, handleServerError, clearFormError } =
-    useFormError("Failed To Deactivate Hall");
+    useFormError(tr("Failed To Deactivate Hall"));
   const handleDeactivateHall = () => {
     clearFormError();
     deactivateHall(rowData.id, { onError: handleServerError });

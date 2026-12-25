@@ -12,7 +12,7 @@ import { allFieldsValid } from "../../utils/functions";
 import { activationCodePaymentMethodComp } from "../../constants/activationCodePaymentMethod";
 import FormErrorBanner from "../../components/errors/FormErrorBanner";
 import { useFormError } from "../../hooks/form/useFormError";
-import T from "../../i18n/T";
+import T, { tr } from "../../i18n/T";
 import { translateServer } from "../../i18n/serverText";
 function PurchaseActivationCode({ handleClose }) {
   const {
@@ -39,7 +39,7 @@ function PurchaseActivationCode({ handleClose }) {
     teacher_code_count: "",
   });
     const { formError, errorBannerRef, setClientError, clearFormError } =
-      useFormError("Failed To Purchase Activation Code");
+      useFormError(tr("Failed To Purchase Activation Code"));
   const handleStateChange = (field, value, stateFn) => {
     if (stateFn === setFormData) clearFormError();
     stateFn((prev) => ({ ...prev, [field]: value }));
@@ -48,15 +48,15 @@ function PurchaseActivationCode({ handleClose }) {
   const handleValidation = async () => {
     if (formData.student_code_count == 0 && formData.teacher_code_count == 0) {
       setClientError(
-        "No Recipients Selected",
-        "Please add at least one student or teacher code to proceed.",
+        tr("No Recipients Selected"),
+        tr("Please add at least one student or teacher code to proceed."),
       );
       return;
     }
     if (validateParticipants(formData, isFieldValid)) {
       setClientError(
-        "Invalid Fields",
-        "Please check the highlighted fields and try again.",
+        tr("Invalid Fields"),
+        tr("Please check the highlighted fields and try again."),
       );
     }
   };
@@ -244,9 +244,9 @@ function PurchaseActivationCode({ handleClose }) {
                         required: true,
                         integerOnly: true,
                         messages: {
-                          required: "Code Count Required",
-                          min: "Code Count Must Be Atleast 1",
-                          max: "Code Count Must Not Exceed 1000",
+                          required: tr("Code Count Required"),
+                          min: tr("Code Count Must Be Atleast 1"),
+                          max: tr("Code Count Must Not Exceed 1000"),
                         },
                       })}
                       value={formData.teacher_code_count}
@@ -276,9 +276,9 @@ function PurchaseActivationCode({ handleClose }) {
                         required: true,
                         integerOnly: true,
                         messages: {
-                          required: "Code Count Required",
-                          min: "Code Count Must Be Atleast 1",
-                          max: "Code Count Must Not Exceed 1000",
+                          required: tr("Code Count Required"),
+                          min: tr("Code Count Must Be Atleast 1"),
+                          max: tr("Code Count Must Not Exceed 1000"),
                         },
                       })}
                       value={formData.student_code_count}

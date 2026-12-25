@@ -121,11 +121,11 @@ export default function TableColumnSetting(props) {
 
   // Support both direct props and the legacy `rowData` bag.
   const tableRef = propsTableRef ?? rowData.tableRef;
-  const title = propsTitle ?? rowData.title ?? "Customise Table Columns";
+  const title = propsTitle ?? rowData.title ?? tr("Customise Table Columns");
   const subtitle =
     propsSubtitle ??
     rowData.subtitle ??
-    "Select and reorder columns to display in the table";
+    tr("Select and reorder columns to display in the table");
   const excludeFields =
     propsExcludeFields ?? rowData.excludeFields ?? DEFAULT_EXCLUDED_FIELDS;
   const onSaveSuccess = propsOnSaveSuccess ?? rowData.onSaveSuccess;
@@ -236,7 +236,7 @@ export default function TableColumnSetting(props) {
         <div className="w-50 d-flex flex-column gap-2">
           <PanelHeading
             title={tr("Columns")}
-            hint="Tick the columns to show"
+            hint={tr("Tick the columns to show")}
             count={`${visibleColumns.length} of ${columns.length} shown`}
           />
           <SearchInput
@@ -291,7 +291,7 @@ export default function TableColumnSetting(props) {
         <div className="w-50 d-flex flex-column gap-2">
           <PanelHeading
             title={tr("Order")}
-            hint="Drag to reorder the shown columns"
+            hint={tr("Drag to reorder the shown columns")}
             count={`${visibleColumns.length} shown`}
           />
           <SearchInput
@@ -307,8 +307,8 @@ export default function TableColumnSetting(props) {
             {filteredRightColumns.length === 0 ? (
               <EmptyText>
                 {rightSearch.isSearching
-                  ? "No matching columns"
-                  : "No columns shown. Tick a column on the left."}
+                  ? tr("No matching columns")
+                  : tr("No columns shown. Tick a column on the left.")}
               </EmptyText>
             ) : (
               <DndContext

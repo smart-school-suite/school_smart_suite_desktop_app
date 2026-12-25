@@ -17,17 +17,17 @@ import { BREAK_MODE, breakMode } from "../../../../../utils/semesterTimetable/br
 import T, { tr } from "../../../../../i18n/T";
 
 const WITHOUT_BREAK = [
-  { time: "10:00", label: "Chemistry" },
-  { time: "11:00", label: "Biology" },
-  { time: "12:00", label: "Physics" },
-  { time: "13:00", label: "History" },
+  { time: "10:00", get label() { return tr("Chemistry"); } },
+  { time: "11:00", get label() { return tr("Biology"); } },
+  { time: "12:00", get label() { return tr("Physics"); } },
+  { time: "13:00", get label() { return tr("History"); } },
 ];
 
 const WITH_BREAK = [
-  { time: "10:00", label: "Chemistry" },
-  { time: "11:00", label: "Biology" },
-  { time: "12:00", label: "Break", highlight: true },
-  { time: "13:00", label: "Physics" },
+  { time: "10:00", get label() { return tr("Chemistry"); } },
+  { time: "11:00", get label() { return tr("Biology"); } },
+  { time: "12:00", get label() { return tr("Break"); }, highlight: true },
+  { time: "13:00", get label() { return tr("Physics"); } },
 ];
 
 function IntroductionStep({ nextStep, handleClose }) {
@@ -47,8 +47,8 @@ function IntroductionStep({ nextStep, handleClose }) {
     handleClose?.();
     toast.custom(
       <ToastSuccess
-        title={"No Break Periods"}
-        description={"Classes will be scheduled back to back through the school day."}
+        title={tr("No Break Periods")}
+        description={tr("Classes will be scheduled back to back through the school day.")}
       />,
     );
   };
@@ -62,10 +62,10 @@ function IntroductionStep({ nextStep, handleClose }) {
           nextDisabled
           hint={
             mode === BREAK_MODE.NONE
-              ? "Currently: no break periods."
+              ? tr("Currently: no break periods.")
               : mode === BREAK_MODE.BREAKS
-                ? "Currently: the school has breaks."
-                : "Choose an option above to continue."
+                ? tr("Currently: the school has breaks.")
+                : tr("Choose an option above to continue.")
           }
         />
       }
@@ -75,14 +75,14 @@ function IntroductionStep({ nextStep, handleClose }) {
           <ChoiceCard
             icon="lucide:coffee"
             title={tr("Yes, we have breaks")}
-            text="Set a default break, days without one and any further breaks such as lunch."
+            text={tr("Set a default break, days without one and any further breaks such as lunch.")}
             onClick={useBreaks}
             emphasis={mode === BREAK_MODE.BREAKS}
           />
           <ChoiceCard
             icon="lucide:arrow-right-to-line"
             title={tr("No break periods")}
-            text="Classes follow each other through the day. You can add breaks later."
+            text={tr("Classes follow each other through the day. You can add breaks later.")}
             onClick={skipBreaks}
             emphasis={mode === BREAK_MODE.NONE}
           />
@@ -96,10 +96,10 @@ function IntroductionStep({ nextStep, handleClose }) {
         <Panel>
           <PointList
             items={[
-              "The timetable generator never schedules a class inside a break.",
-              "One default break applies to every operating day, and you can add more, such as lunch.",
-              "Breaks keep their time: the next class starts as soon as a break ends.",
-              "Individual days can skip the breaks or use a different time.",
+              tr("The timetable generator never schedules a class inside a break."),
+              tr("One default break applies to every operating day, and you can add more, such as lunch."),
+              tr("Breaks keep their time: the next class starts as soon as a break ends."),
+              tr("Individual days can skip the breaks or use a different time."),
             ]}
           />
         </Panel>
@@ -107,8 +107,8 @@ function IntroductionStep({ nextStep, handleClose }) {
 
       <Section label={tr("Effect on a school day")}>
         <div className="cw-samples">
-          <SampleDay caption="Without a break" rows={WITHOUT_BREAK} />
-          <SampleDay caption="With a 12:00 break" rows={WITH_BREAK} />
+          <SampleDay caption={tr("Without a break")} rows={WITHOUT_BREAK} />
+          <SampleDay caption={tr("With a 12:00 break")} rows={WITH_BREAK} />
         </div>
       </Section>
 
@@ -116,24 +116,24 @@ function IntroductionStep({ nextStep, handleClose }) {
         <Outline
           items={[
             {
-              title: "Default break",
-              text: "The break time used on a normal day.",
+              title: tr("Default break"),
+              text: tr("The break time used on a normal day."),
             },
             {
-              title: "Days without a break",
-              text: "Days where classes continue without a pause.",
+              title: tr("Days without a break"),
+              text: tr("Days where classes continue without a pause."),
             },
             {
-              title: "Custom break days",
-              text: "Days where the break starts or ends at another time.",
+              title: tr("Custom break days"),
+              text: tr("Days where the break starts or ends at another time."),
             },
             {
-              title: "More breaks",
-              text: "Other breaks in the day, such as a morning break or lunch.",
+              title: tr("More breaks"),
+              text: tr("Other breaks in the day, such as a morning break or lunch."),
             },
             {
-              title: "Review",
-              text: "Confirm the break policy for the whole week.",
+              title: tr("Review"),
+              text: tr("Confirm the break policy for the whole week."),
             },
           ]}
         />

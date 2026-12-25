@@ -23,7 +23,7 @@ export const useDeleteSemesterTimetableVersion = () => {
       });
       toast.custom(
         <ToastSuccess
-          title={"Timetable Version Deleted"}
+          title={tr("Timetable Version Deleted")}
           description={tr("{{label}} and its settings were deleted.", { label: version.label })}
         />,
       );
@@ -33,10 +33,10 @@ export const useDeleteSemesterTimetableVersion = () => {
       queryClient.invalidateQueries({ queryKey: ["semester-timetable-versions"] });
       toast.custom(
         <ToastDanger
-          title={error?.response?.data?.errors?.title ?? "Version Not Deleted"}
+          title={error?.response?.data?.errors?.title ?? tr("Version Not Deleted")}
           description={
             error?.response?.data?.errors?.description ??
-            "The version could not be deleted. Please try again."
+            tr("The version could not be deleted. Please try again.")
           }
         />,
       );

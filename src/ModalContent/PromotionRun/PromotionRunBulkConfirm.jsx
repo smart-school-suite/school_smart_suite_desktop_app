@@ -12,7 +12,7 @@ export const selectedPromotionRuns = (rowData, bulkData) =>
   rowData?.selectedRuns ?? (Array.isArray(bulkData) ? bulkData : bulkData?.selectedRuns) ?? [];
 
 export const runLabel = (run) =>
-  [run?.specialty, run?.level_name, run?.academic_year].filter(Boolean).join(" · ") || "Promotion run";
+  [run?.specialty, run?.level_name, run?.academic_year].filter(Boolean).join(" · ") || tr("Promotion run");
 
 /** Splits runs by whether the server says the action is allowed (run.available_actions). */
 export const partitionRuns = (runs, action) => ({
@@ -67,8 +67,8 @@ export default function PromotionRunBulkConfirm({
       <div className="d-flex flex-column gap-2">
         <span className="font-size-xs text-iron-500">
           {eligible.length === 0
-            ? "None of the selected runs allow this action."
-            : `${eligible.length} of ${runs.length} selected ${runs.length === 1 ? "run" : "runs"} will be affected`}
+            ? tr("None of the selected runs allow this action.")
+            : tr("{{eligibleCount}} of {{runsCount}} selected {{value}} will be affected", { eligibleCount: eligible.length, runsCount: runs.length, value: runs.length === 1 ? tr("run") : tr("runs") })}
         </span>
         {eligible.length > 0 && (
           <ChipRow items={eligible.map((run) => ({ key: run.id, label: runLabel(run) }))} variant="primary" label={tr("Affected runs")} />
@@ -81,7 +81,7 @@ export default function PromotionRunBulkConfirm({
             {skipped.map((run) => (
               <div key={run.id} className="d-flex flex-column px-3 py-1 font-size-xs" style={{ minWidth: 0 }}>
                 <span className="text-iron-700 text-truncate" title={runLabel(run)}>{runLabel(run)}</span>
-                <span className="text-iron-500">{run?.available_actions?.[action]?.reason ?? "Not allowed in its current status."}</span>
+                <span className="text-iron-500">{run?.available_actions?.[action]?.reason ?? tr("Not allowed in its current status.")}</span>
               </div>
             ))}
             <span className="pb-2" />

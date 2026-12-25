@@ -29,38 +29,34 @@ const audiences = [
   {
     key: "school_wide",
     icon: School,
-    title: "School-wide",
-    description:
-      "Everyone in this school — students, teachers, and administrators — will be invited to this event.",
+    get title() { return tr("School-wide"); },
+    get description() { return tr("Everyone in this school — students, teachers, and administrators — will be invited to this event."); },
     countLabel: "invitees",
-    footer: { type: "info", label: "Invites everyone — no targeting needed" },
+    footer: { type: "info", get label() { return tr("Invites everyone — no targeting needed"); } },
   },
   {
     key: "students",
     icon: GraduationCap,
-    title: "Students",
-    description:
-      "Invite students across your academic structure. Target by department, specialty, level, or individual students.",
+    get title() { return tr("Students"); },
+    get description() { return tr("Invite students across your academic structure. Target by department, specialty, level, or individual students."); },
     countLabel: "students",
-    footer: { type: "action", label: "Configure targeting" },
+    footer: { type: "action", get label() { return tr("Configure targeting"); } },
   },
   {
     key: "teachers",
     icon: Users,
-    title: "Teachers",
-    description:
-      "Invite teaching staff. Target by department, specialty, level or select individual teachers.",
+    get title() { return tr("Teachers"); },
+    get description() { return tr("Invite teaching staff. Target by department, specialty, level or select individual teachers."); },
     countLabel: "teachers",
-    footer: { type: "action", label: "Configure targeting" },
+    footer: { type: "action", get label() { return tr("Configure targeting"); } },
   },
   {
     key: "schoolAdmins",
     icon: ShieldCheck,
-    title: "Administrators",
-    description:
-      "Invite school administrators responsible for managing and coordinating school operations.",
+    get title() { return tr("Administrators"); },
+    get description() { return tr("Invite school administrators responsible for managing and coordinating school operations."); },
     countLabel: "administrators",
-    footer: { type: "action", label: "Select administrators" },
+    footer: { type: "action", get label() { return tr("Select administrators"); } },
   },
 ];
 
@@ -68,9 +64,9 @@ const audiences = [
 export function validateEventAudience(audience) {
   if (!audience?.types?.length) {
     return {
-      title: "Invitees Required",
+      title: tr("Invitees Required"),
       message:
-        "Select at least one group of invitees (or make the event school-wide) before continuing.",
+        tr("Select at least one group of invitees (or make the event school-wide) before continuing."),
     };
   }
   if (audience.types.includes("school_wide")) return null;
@@ -82,16 +78,16 @@ export function validateEventAudience(audience) {
 
   if (audience.types.includes("students") && noCriteria(students)) {
     return {
-      title: "Student Invitees Not Configured",
+      title: tr("Student Invitees Not Configured"),
       message:
-        "Configure which students are invited before continuing.",
+        tr("Configure which students are invited before continuing."),
     };
   }
   if (audience.types.includes("teachers") && noCriteria(teachers)) {
     return {
-      title: "Teacher Invitees Not Configured",
+      title: tr("Teacher Invitees Not Configured"),
       message:
-        "Configure which teachers are invited before continuing.",
+        tr("Configure which teachers are invited before continuing."),
     };
   }
   if (
@@ -99,9 +95,9 @@ export function validateEventAudience(audience) {
     administrators.individualIds.length === 0
   ) {
     return {
-      title: "Administrator Invitees Not Configured",
+      title: tr("Administrator Invitees Not Configured"),
       message:
-        "Select the administrators who are invited before continuing.",
+        tr("Select the administrators who are invited before continuing."),
     };
   }
   return null;

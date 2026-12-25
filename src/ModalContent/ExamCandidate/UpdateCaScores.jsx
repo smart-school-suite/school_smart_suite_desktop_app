@@ -18,7 +18,7 @@ function UpdateCaScores({ handleClose, rowData }) {
 
   const helperQuery = useGetCaUpdateHelperData(candidateId);
   const { mutate: updateCaScores, isPending } = useUpdateCaMarks(handleClose, candidateId);
-  const form = useFormError("Failed To Update Ca Scores");
+  const form = useFormError(tr("Failed To Update Ca Scores"));
   const scores = state.draft.scores;
 
   const entry = useScoreEntry({
@@ -71,10 +71,10 @@ function UpdateCaScores({ handleClose, rowData }) {
       onSave={save}
       isSaving={isPending}
       canSave={state.isDirty}
-      saveLabel="Save Changes"
+      saveLabel={tr("Save Changes")}
       onClose={handleClose}
-      emptyTitle="No CA scores to update"
-      emptyDescription="This candidate has no recorded CA scores. Add their CA scores instead."
+      emptyTitle={tr("No CA scores to update")}
+      emptyDescription={tr("This candidate has no recorded CA scores. Add their CA scores instead.")}
     />
   );
 }

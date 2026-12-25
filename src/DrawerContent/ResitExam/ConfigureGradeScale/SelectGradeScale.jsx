@@ -67,13 +67,13 @@ function SelectGradeScale({
               </div>
 
               <span className="text-end fw-medium text-capitalize">
-                {`step ${currentStep} of ${fullStep} completed`}
+                {tr("step {{currentStep}} of {{fullStep}} completed", { currentStep, fullStep })}
               </span>
             </div>
           </div>
           <div className="d-flex flex-column gap-1">
             <span className="fw-medium"><T>Search Scale</T></span>
-            <SearchInput placeholder={"Search Scale"} />
+            <SearchInput placeholder={tr("Search Scale")} />
           </div>
           <div className="d-flex flex-column gap-2">
             <span className="fw-medium"><T>Available Scales</T></span>

@@ -19,7 +19,7 @@ function BulkUpdateSemester({ handleClose, resetAll, bulkData }) {
         useGetSemester();
       const { mutate:updateSchoolSemester, isPending } = useBulkUpdateSchoolSemester(handleClose, resetAll);
       const { formError, errorBannerRef, setClientError, handleServerError, clearFormError } =
-        useFormError("Failed To Bulk Update Semester");
+        useFormError(tr("Failed To Bulk Update Semester"));
       const [formData, setFormData] = useState({
         start_date: "",
         end_date: "",
@@ -40,11 +40,11 @@ function BulkUpdateSemester({ handleClose, resetAll, bulkData }) {
       };
       const handleUpdateSchoolSemester = () => {
         if(optionalValidateObject(isValid) == false){
-              setClientError("Invalid Fields", "Please Ensure All Fields Are Valid Before Submitting")
+              setClientError(tr("Invalid Fields"), tr("Please Ensure All Fields Are Valid Before Submitting"))
               return;
             }
             if(hasNonEmptyValue(formData) == false){
-              setClientError("Nothing To Update", "Please Ensure Atleast One Field Is Updated Before Submitting")
+              setClientError(tr("Nothing To Update"), tr("Please Ensure Atleast One Field Is Updated Before Submitting"))
               return;
             }
           const formattedData = bulkData.map((items) => ({ 
@@ -119,7 +119,7 @@ function BulkUpdateSemester({ handleClose, resetAll, bulkData }) {
               handleStateChange("semester_id", value.id, setFormData)
             }
             error={errors.semester_id}
-            errorMessage="Semester Required"
+            errorMessage={tr("Semester Required")}
             onError={(msg) => handleStateChange("semester_id", msg, setErrors)}
             optional={true}
             placeholder={tr("Select Semester")}

@@ -366,7 +366,7 @@ function SummaryHeader({ insight, version, isFetching, problems = [] }) {
   return (
     <header className="d-flex flex-column px-2 pt-2" style={{ lineHeight: 1.35 }}>
       <span className="font-size-xs text-iron-500 d-flex align-items-center gap-2">
-        {insight?.version?.label ?? version?.label ?? "Timetable version"}
+        {insight?.version?.label ?? version?.label ?? tr("Timetable version")}
         {isFetching && <span className="spinner-border text-iron-400" style={spinner("0.6rem")} aria-label={tr("Refreshing")} />}
       </span>
       <div className="d-flex align-items-baseline flex-wrap column-gap-2">
@@ -871,7 +871,7 @@ function SolutionList({ problem, cause, selected, claimed, onSelect }) {
   const { grouped, byConsequence, groups } = useMemo(() => groupOptions(options, cause), [options, cause]);
 
   return (
-    <section className="d-flex flex-column gap-2 border-top mt-3 pt-3" aria-label={`Solutions for ${problem.title}`}>
+    <section className="d-flex flex-column gap-2 border-top mt-3 pt-3" aria-label={tr("Solutions for {{title}}", { title: problem.title })}>
       <div className="d-flex align-items-baseline justify-content-between gap-2">
         <span className="fw-semibold">{options.length ? tr("Choose a solution") : tr("No automatic solution")}</span>
         {options.length > 1 && (
@@ -881,7 +881,7 @@ function SolutionList({ problem, cause, selected, claimed, onSelect }) {
       {options.length === 0 ? (
         <span className="text-iron-600"><T>Adjust the related constraints manually, then generate again.</T></span>
       ) : (
-        <div className="d-flex flex-column gap-3" style={BLEED} role="radiogroup" aria-label={`Solutions for ${problem.title}`}>
+        <div className="d-flex flex-column gap-3" style={BLEED} role="radiogroup" aria-label={tr("Solutions for {{title}}", { title: problem.title })}>
           {groups.map((group) => (
             <div
               key={group.decision ?? "all"}

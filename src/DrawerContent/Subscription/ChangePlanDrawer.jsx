@@ -38,11 +38,11 @@ export default function ChangePlanDrawer({ handleClose, drawerData }) {
   const handleConfirm = () => {
     clearFormError();
     if (!methodId) {
-      setClientError("Choose how to pay", ["Pick a payment method to continue."]);
+      setClientError(tr("Choose how to pay"), ["Pick a payment method to continue."]);
       return;
     }
     if (!/^\+?\d{8,15}$/.test(phone.replace(/\s/g, ""))) {
-      setClientError("Check the phone number", ["Enter the mobile money number that will pay, e.g. 6XXXXXXXX."]);
+      setClientError(tr("Check the phone number"), ["Enter the mobile money number that will pay, e.g. 6XXXXXXXX."]);
       return;
     }
     const payload = { payment_method_id: methodId, phone_number: phone.replace(/\s/g, "") };
@@ -216,8 +216,8 @@ export default function ChangePlanDrawer({ handleClose, drawerData }) {
         <span className="d-flex flex-row align-items-center gap-1 text-iron-500" style={{ fontSize: "0.75rem" }}>
           <Lock size={11} aria-hidden="true" />
           {isRenew
-            ? "Approve the request on your phone to finish. Nothing changes in your school."
-            : "Approve the request on your phone. New limits apply right away, and all your data stays."}
+            ? tr("Approve the request on your phone to finish. Nothing changes in your school.")
+            : tr("Approve the request on your phone. New limits apply right away, and all your data stays.")}
         </span>
       </div>
       </div>

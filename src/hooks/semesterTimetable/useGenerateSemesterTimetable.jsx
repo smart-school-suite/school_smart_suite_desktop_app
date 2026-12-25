@@ -2,6 +2,7 @@ import { useMutation, useQueryClient } from "@tanstack/react-query";
 import ToastSuccess from "../../components/Toast/ToastSuccess";
 import toast from "react-hot-toast";
 import { generateSemesterTimetable } from "../../services/semesterTimetable";
+import { tr } from "../../i18n/T";
 export const useGenerateSemesterTimetable = () => {
   const queryClient = useQueryClient();
   return useMutation({
@@ -16,9 +17,9 @@ export const useGenerateSemesterTimetable = () => {
       });
       toast.custom(
         <ToastSuccess
-          title={"Timetable Generating..."}
+          title={tr("Timetable Generating...")}
           description={
-            "Your timetable is being generated with preferences. This may take a while."
+            tr("Your timetable is being generated with preferences. This may take a while.")
           }
         />,
       );

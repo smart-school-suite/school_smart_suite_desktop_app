@@ -16,7 +16,7 @@ function BulkDeleteElectionRole({ handleClose, resetAll, rowData, bulkData }) {
       nouns={tr("election roles")}
       items={items.map((item) => ({ id: item.id, label: labelOf(item, "name") }))}
       outcomes={OUTCOMES}
-      errorTitle="Failed To Bulk Delete Election Role"
+      errorTitle={tr("Failed To Bulk Delete Election Role")}
       onDelete={(options) => mutate({ electionRoleIds: items.map((item) => ({ election_role_id: item.id })) }, options)}
       isPending={isPending}
       handleClose={handleClose}

@@ -32,14 +32,14 @@ export function HoursTeachersStep({ config, nextStep, previousStep }) {
   return (
     <WizardStep
       title={tr("Teachers with their own maximum")}
-      description={`Optional. Everyone else keeps ${isValidHours(hours.max_hours) ? formatHours(hours.max_hours) : "the default"} ${config.per}.`}
+      description={tr("Optional. Everyone else keeps {{isValidHours}} {{per}}.", { isValidHours: isValidHours(hours.max_hours) ? formatHours(hours.max_hours) : tr("the default"), per: config.per })}
       footer={
         <WizardFooter
           onBack={previousStep}
           onNext={nextStep}
-          nextLabel="Review hours"
+          nextLabel={tr("Review hours")}
           nextDisabled={!allValid}
-          hint="Each teacher needs a maximum of at least 1 hour"
+          hint={tr("Each teacher needs a maximum of at least 1 hour")}
         />
       }
     >
@@ -52,7 +52,7 @@ export function HoursTeachersStep({ config, nextStep, previousStep }) {
               return (
                 <TeacherHoursRow
                   key={item.teacher_id}
-                  name={teacher?.name ?? item.teacher_name ?? "Teacher"}
+                  name={teacher?.name ?? item.teacher_name ?? tr("Teacher")}
                   max={item.max_hours}
                   elsewhere={elsewhere.hours}
                   elsewhereDay={elsewhereDay(elsewhere)}
@@ -69,7 +69,7 @@ export function HoursTeachersStep({ config, nextStep, previousStep }) {
         </Section>
       )}
 
-      <Section label={tr("Teachers")} hint="Pick a teacher to give them their own maximum">
+      <Section label={tr("Teachers")} hint={tr("Pick a teacher to give them their own maximum")}>
         <div className="d-flex flex-column gap-3">
           <SearchInput
             placeholder={tr("Search by name, qualification or level")}
@@ -97,8 +97,8 @@ export function HoursTeachersStep({ config, nextStep, previousStep }) {
               </>
             )}
             empty={{
-              title: "No teachers for this semester",
-              description: "Teachers appear here once they are assigned to this specialty and its courses.",
+              title: tr("No teachers for this semester"),
+              description: tr("Teachers appear here once they are assigned to this specialty and its courses."),
             }}
           />
         </div>

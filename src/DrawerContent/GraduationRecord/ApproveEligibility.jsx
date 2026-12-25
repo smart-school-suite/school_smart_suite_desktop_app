@@ -7,12 +7,12 @@ import { useApproveEligibility } from "../../hooks/graduationRecord/useApproveEl
 import FormErrorBanner from "../../components/errors/FormErrorBanner";
 import { useFormError } from "../../hooks/form/useFormError";
 import Button from "../../components/Buttons/Button";
-import T from "../../i18n/T";
+import T, { tr } from "../../i18n/T";
 function ApproveEligibility({ drawerData = {}, handleClose = () => {} }) {
   const { mutate: approveEligibility, isPending = false } =
     useApproveEligibility(handleClose) || {};
   const { formError, errorBannerRef, handleServerError, clearFormError } =
-    useFormError("Failed To Approve Eligibility");
+    useFormError(tr("Failed To Approve Eligibility"));
   const [error, setError] = useState(null);
   const [formData, setFormData] = useState({
     admin_notes: "",
@@ -34,12 +34,12 @@ function ApproveEligibility({ drawerData = {}, handleClose = () => {} }) {
   const handleApproveEligibility = async () => {
     try {
       if (!drawerData?.id) {
-        setError("Invalid record selected. Unable to process eligibility approval.");
+        setError(tr("Invalid record selected. Unable to process eligibility approval."));
         return;
       }
 
       if (formData?.admin_notes?.trim() && isValid.admin_notes === false) {
-        setError("Please check your administrative notes and resolve any formatting errors.");
+        setError(tr("Please check your administrative notes and resolve any formatting errors."));
         return;
       }
 
@@ -52,7 +52,7 @@ function ApproveEligibility({ drawerData = {}, handleClose = () => {} }) {
         approveEligibility({payload}, { onError: handleServerError });
       }
     } catch {
-      setError("An unexpected error occurred while processing the eligibility approval. Please try again.");
+      setError(tr("An unexpected error occurred while processing the eligibility approval. Please try again."));
     }
   };
 
@@ -88,7 +88,7 @@ function ApproveEligibility({ drawerData = {}, handleClose = () => {} }) {
               >
                 <img
                   src={drawerData?.avatar || "/images/user.png"}
-                  alt={drawerData?.s_full_name || "Student profile"}
+                  alt={drawerData?.s_full_name || tr("Student profile")}
                   className="object-fit-cover w-100 h-100 rounded-circle"
                   onError={(e) => {
                     e.currentTarget.src = "/images/user.png";
@@ -97,7 +97,7 @@ function ApproveEligibility({ drawerData = {}, handleClose = () => {} }) {
               </div>
               <div className="d-flex flex-column">
                 <span className="fw-medium">
-                  {drawerData?.s_full_name || "Unknown Student"}
+                  {drawerData?.s_full_name || tr("Unknown Student")}
                 </span>
                 <div className="d-flex flex-row align-items-center fw-light text-iron-500">
                   <span>@{drawerData?.s_username || "N/A"}</span>
@@ -126,7 +126,7 @@ function ApproveEligibility({ drawerData = {}, handleClose = () => {} }) {
                         {drawerData?.specialty || drawerData?.s_specialty || "N/A"}
                       </span>
                       <span className="text-iron-500 fw-light">
-                        {drawerData?.level_name || "Final Year"}
+                        {drawerData?.level_name || tr("Final Year")}
                         {drawerData?.level_number
                           ? ` (${drawerData.level_number})`
                           : ""}
@@ -138,10 +138,10 @@ function ApproveEligibility({ drawerData = {}, handleClose = () => {} }) {
                     <span className="text-iron-500 fw-light"><T>Graduation Status</T></span>
                     <div className="d-flex flex-column align-items-start">
                       <span className="fw-medium">
-                        {drawerData?.batch_name || "Graduation Eligible"}
+                        {drawerData?.batch_name || tr("Graduation Eligible")}
                       </span>
                       <span className="text-iron-500 fw-light">
-                        {drawerData?.academic_year || "Current Session"}
+                        {drawerData?.academic_year || tr("Current Session")}
                       </span>
                     </div>
                   </div>
@@ -167,7 +167,7 @@ function ApproveEligibility({ drawerData = {}, handleClose = () => {} }) {
               }
               value={formData?.admin_notes || ""}
               placeholder={
-                "Add a reason or any additional context for the eligibility approval"
+                tr("Add a reason or any additional context for the eligibility approval")
               }
               validationSchema={textareaSchema?.({
                 required: false,

@@ -10,7 +10,7 @@ import { motion, AnimatePresence } from "framer-motion";
 import { ACTIVATION_CODE_PAYMENT_MAP } from "../../utils/maps/paymentMethod/activationCodePaymentMethodMap";
 import CustomModal from "../../components/Modals/Modal";
 import { MODAL_SIZE } from "@/constants/ui";
-import T from "../../i18n/T";
+import T, { tr } from "../../i18n/T";
 import { translateServer } from "../../i18n/serverText";
 function ActivationCodePayment({
   handleClose,
@@ -187,7 +187,7 @@ function MethodCard({
                   ? "/images/orange.jpg"
                   : "/images/mtn.jpg")
               }
-              alt={method?.name || "Payment method"}
+              alt={method?.name || tr("Payment method")}
               className="w-100 h-100 object-fit-cover rounded-3"
             />
           </div>

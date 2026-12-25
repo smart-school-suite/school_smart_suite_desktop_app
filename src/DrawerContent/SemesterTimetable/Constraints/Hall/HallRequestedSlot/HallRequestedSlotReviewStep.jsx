@@ -3,6 +3,7 @@ import { useSelector } from "react-redux";
 import { useGetSemesterHalls } from "../../../../../hooks/semesterTimetableHelper/useGetSemesterHalls";
 import { REQUEST_CONSTRAINTS } from "../../../../../utils/semesterTimetable/requestedSlots";
 import { TimelineReviewStep } from "../../RequestedSlots/TimelineReviewStep";
+import { tr } from "../../../../../i18n/T";
 
 const listOf = (response) => (Array.isArray(response?.data) ? response.data : Array.isArray(response) ? response : []);
 
@@ -23,7 +24,7 @@ function HallRequestedSlotReviewStep(props) {
       nameOf={nameOf}
       noun={{ one: "hall", many: "halls" }}
       builderStep="HALL_REQUESTED_SLOT_BUILDER_STEP"
-      savedTitle="Time windows saved"
+      savedTitle={tr("Time windows saved")}
     />
   );
 }

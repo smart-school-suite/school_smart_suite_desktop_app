@@ -21,7 +21,7 @@ import {
   optionalValidateObject,
 } from "../../utils/functions";
 import Button from "../../components/Buttons/Button";
-import T from "../../i18n/T";
+import T, { tr } from "../../i18n/T";
 import { translateServer } from "../../i18n/serverText";
 function UpdateHall({ handleClose, drawerData }) {
   const { id: hallId } = drawerData;
@@ -67,15 +67,15 @@ function UpdateHall({ handleClose, drawerData }) {
 
   const { mutate: updateHall, isPending } = useUpdateHall(handleClose, hallId);
   const { formError, errorBannerRef, setClientError, handleServerError, clearFormError } =
-    useFormError("Failed To Update Hall");
+    useFormError(tr("Failed To Update Hall"));
 
   const handleUpdateHall = async () => {
     if (optionalValidateObject(isFieldValid) == false) {
-      setClientError("Invalid Fields", "Please Ensure All Fields Are Valid Before Submitting");
+      setClientError(tr("Invalid Fields"), tr("Please Ensure All Fields Are Valid Before Submitting"));
       return;
     }
     if (hasNonEmptyValue(formData) == false) {
-      setClientError("Nothing To Update", "Please Ensure Atleast One Field Is Updated Before Submitting");
+      setClientError(tr("Nothing To Update"), tr("Please Ensure Atleast One Field Is Updated Before Submitting"));
       return;
     }
     const payload = {
@@ -136,8 +136,8 @@ function UpdateHall({ handleClose, drawerData }) {
                       max: 150,
                       required: false,
                       messages: {
-                        min: "Hall Name Must Be Atleast 3 Characters Long",
-                        max: "Hall Name Must Not Exceed 150 Characters",
+                        min: tr("Hall Name Must Be Atleast 3 Characters Long"),
+                        max: tr("Hall Name Must Not Exceed 150 Characters"),
                       },
                     })}
                     value={formData.name}
@@ -160,8 +160,8 @@ function UpdateHall({ handleClose, drawerData }) {
                       max: 150,
                       required: false,
                       messages: {
-                        min: "Hall Location Name Must Be Atleast 3 Characters Long",
-                        max: "Hall Location Name Must Not Exceed 150 Characters",
+                        min: tr("Hall Location Name Must Be Atleast 3 Characters Long"),
+                        max: tr("Hall Location Name Must Not Exceed 150 Characters"),
                       },
                     })}
                     value={formData.location}
@@ -184,8 +184,8 @@ function UpdateHall({ handleClose, drawerData }) {
                       max: 5000,
                       required: false,
                       messages: {
-                        min: "Hall Capacity Must Be Atleast 1",
-                        max: "Hall Capacity Must Not Exceed 5000",
+                        min: tr("Hall Capacity Must Be Atleast 1"),
+                        max: tr("Hall Capacity Must Not Exceed 5000"),
                       },
                     })}
                     value={formData.capacity}
@@ -202,8 +202,8 @@ function UpdateHall({ handleClose, drawerData }) {
                     valueKey={["id"]}
                     direction="up"
                     isLoading={isHallTypeLoading}
-                    placeholder={"Select Hall Type"}
-                    errorMessage={"Hall Type Required"}
+                    placeholder={tr("Select Hall Type")}
+                    errorMessage={tr("Hall Type Required")}
                     onSelect={(value) =>
                       handleStateChange("type", value, setFormData)
                     }

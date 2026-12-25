@@ -191,7 +191,7 @@ function UpdateContent({
   isValid,
 }) {
   const { formError, errorBannerRef, setClientError, clearFormError } =
-    useFormError("Failed To Update Content");
+    useFormError(tr("Failed To Update Content"));
   const titleRef = useRef();
   const contentRef = useRef();
   const tagRef = useRef();
@@ -225,7 +225,7 @@ function UpdateContent({
   const handleNext = async () => {
     const prevalidation = await handlePrevalidation();
     if (!allFieldsValid(prevalidation)) {
-      setClientError("Invalid Fields", "Some Fields Seem To Be Invalid Please Go Through the form and try again");
+      setClientError(tr("Invalid Fields"), tr("Some Fields Seem To Be Invalid Please Go Through the form and try again"));
       return;
     }
     if (isValid.title != null || isValid.content != null) {
@@ -235,7 +235,7 @@ function UpdateContent({
           content: isValid.content ? isValid.content : true,
         })
       ) {
-        setClientError("Invalid Fields", "Some Fields Seem To Be Invalid Please Go Through the form and try again");
+        setClientError(tr("Invalid Fields"), tr("Some Fields Seem To Be Invalid Please Go Through the form and try again"));
         return;
       }
     }
@@ -255,8 +255,8 @@ function UpdateContent({
                 max: 200,
                 required: false,
                 messages: {
-                  min: "Announcement Title Must Be Atleast 3 Characters Long",
-                  max: "Announcement Title Must Not Exceed 200 Characters",
+                  min: tr("Announcement Title Must Be Atleast 3 Characters Long"),
+                  max: tr("Announcement Title Must Not Exceed 200 Characters"),
                 },
               })}
               onChange={(value) =>
@@ -266,7 +266,7 @@ function UpdateContent({
                 handleStateChange("title", value, setIsValid)
               }
               value={formData?.title}
-              placeholder={formData?.title || "Enter Announcement Title"}
+              placeholder={formData?.title || tr("Enter Announcement Title")}
               ref={titleRef}
             />
           </div>
@@ -285,7 +285,7 @@ function UpdateContent({
               placeholder={tr("Select Announcement Label")}
               error={errors?.label_id}
               isLoading={isLabelLoading}
-              errorMessage="Announcement Label Required"
+              errorMessage={tr("Announcement Label Required")}
               onError={(msg) => handleStateChange("label_id", msg, setErrors)}
               ref={labelRef}
               value={formData.label_id}
@@ -307,7 +307,7 @@ function UpdateContent({
               placeholder={tr("Select Announcement Category")}
               error={errors.category_id}
               isLoading={isCategoryLoading}
-              errorMessage="Announcement Category Required"
+              errorMessage={tr("Announcement Category Required")}
               onError={(msg) =>
                 handleStateChange("category_id", msg, setErrors)
               }
@@ -325,15 +325,15 @@ function UpdateContent({
               valueKey={["id"]}
               direction="up"
               isLoading={isTagLoading}
-              placeholder={"Select Tags"}
-              errorMessage={"Announcement Tags Required"}
+              placeholder={tr("Select Tags")}
+              errorMessage={tr("Announcement Tags Required")}
               onSelect={(value) => {
                 if (value.length > 5) {
                   toast.custom(
                     <ToastSuccess
-                      title={"Max Amount Reached"}
+                      title={tr("Max Amount Reached")}
                       description={
-                        "You can only select from 1 - 5 tags maximum"
+                        tr("You can only select from 1 - 5 tags maximum")
                       }
                     />
                   );
@@ -359,8 +359,8 @@ function UpdateContent({
                 max: 1000,
                 required: false,
                 messages: {
-                  min: "Announcement Content Must Be Atleast 10 Characters Long",
-                  max: "Announcement Content Must Not Exceed 1000 Characters Long",
+                  min: tr("Announcement Content Must Be Atleast 10 Characters Long"),
+                  max: tr("Announcement Content Must Not Exceed 1000 Characters Long"),
                 },
               })}
               onChange={(value) =>
@@ -370,7 +370,7 @@ function UpdateContent({
                 handleStateChange("content", value, setIsValid)
               }
               value={formData?.content}
-              placeholder={formData?.content || "Enter Announcement Content"}
+              placeholder={formData?.content || tr("Enter Announcement Content")}
               ref={contentRef}
             />
           </div>
@@ -498,7 +498,7 @@ function CreateAnnouncement({
   const { mutate: updateDraftAnnouncement, isPending } =
     useUpdateAnnouncementDraft(announcementId, handleClose);
   const { formError, errorBannerRef, setClientError, handleServerError, clearFormError } =
-    useFormError("Failed To Create Announcement");
+    useFormError(tr("Failed To Create Announcement"));
   const darkMode = useSelector((state) => state.theme.darkMode);
   const dateRef = useRef();
   const timeRef = useRef();
@@ -509,7 +509,7 @@ function CreateAnnouncement({
       formData.school_admin_ids.length === 0 &&
       formData.teacher_ids === 0
     ) {
-      setClientError("You Must Have At Least One Recipient", "You must select at least one recipient from either the students, school admins, or teachers.");
+      setClientError(tr("You Must Have At Least One Recipient"), tr("You must select at least one recipient from either the students, school admins, or teachers."));
       return;
     }
     const result = {};
@@ -523,7 +523,7 @@ function CreateAnnouncement({
     if (formData.status == "scheduled") {
       const prevalidation = await handlePrevalidation();
       if (!allFieldsValid(prevalidation)) {
-        setClientError("Invalid Fields", "Some Fields Seem To Be Invalid Please Go Through the form and try again");
+        setClientError(tr("Invalid Fields"), tr("Some Fields Seem To Be Invalid Please Go Through the form and try again"));
         return;
       }
       if (
@@ -532,7 +532,7 @@ function CreateAnnouncement({
           published_time: isValid.published_time,
         })
       ) {
-        setClientError("Invalid Fields", "Some Fields Seem To Be Invalid Please Go Through the form and try again");
+        setClientError(tr("Invalid Fields"), tr("Some Fields Seem To Be Invalid Please Go Through the form and try again"));
         return;
       }
     }
@@ -581,8 +581,8 @@ function CreateAnnouncement({
               valueKey={["id"]}
               direction="up"
               isLoading={isSpecialtyLoading}
-              placeholder={"Select Student Reciepient"}
-              errorMessage={"Student Reciepient Required"}
+              placeholder={tr("Select Student Reciepient")}
+              errorMessage={tr("Student Reciepient Required")}
               onSelect={(value) =>
                 handleStateChange("student_audience", value, setFormData)
               }
@@ -604,8 +604,8 @@ function CreateAnnouncement({
               valueKey={["id"]}
               direction="up"
               isLoading={isTeacherLoading}
-              placeholder={"Select Teacher Reciepient"}
-              errorMessage={"Teacher Reciepient Required"}
+              placeholder={tr("Select Teacher Reciepient")}
+              errorMessage={tr("Teacher Reciepient Required")}
               onSelect={(value) =>
                 handleStateChange("teacher_ids", value, setFormData)
               }
@@ -627,8 +627,8 @@ function CreateAnnouncement({
               valueKey={["id"]}
               direction="up"
               isLoading={isSchoolAdminLoading}
-              placeholder={"Select school Admin Reciepient"}
-              errorMessage={"School Admin Reciepient Required"}
+              placeholder={tr("Select school Admin Reciepient")}
+              errorMessage={tr("School Admin Reciepient Required")}
               onSelect={(value) =>
                 handleStateChange("school_admin_ids", value, setFormData)
               }
@@ -682,7 +682,7 @@ function CreateAnnouncement({
                     required: true,
                     futureOrToday: true,
                     messages: {
-                      required: "Published Date Required",
+                      required: tr("Published Date Required"),
                     },
                   })}
                   ref={publishedAtRef}

@@ -54,7 +54,7 @@ function DefaultDurationStep({ nextStep, previousStep }) {
           onBack={previousStep}
           onNext={nextStep}
           nextDisabled={!pD}
-          hint="Choose a period length"
+          hint={tr("Choose a period length")}
         />
       }
     >
@@ -70,20 +70,20 @@ function DefaultDurationStep({ nextStep, previousStep }) {
       {pD && (
         <Section
           label={tr("Daily impact")}
-          hint="Estimated from your operating hours and breaks, if any."
+          hint={tr("Estimated from your operating hours and breaks, if any.")}
         >
           <Stats
             items={[
               {
-                label: "First period",
+                label: tr("First period"),
                 value: `${formatTime(sampleStart)} – ${formatTime(sampleEnd)}`,
               },
               {
-                label: "Operating window",
+                label: tr("Operating window"),
                 value: formatDuration(dailyWindow),
               },
               {
-                label: "Periods per day",
+                label: tr("Periods per day"),
                 value: periodsPerDay ?? "—",
               },
             ]}

@@ -15,7 +15,7 @@ function DeleteRegistrationFee({ handleClose, rowData }) {
       nouns={tr("registration fees")}
       items={rowData ? [{ id: rowData.id, label: labelOf(rowData, "student_name") }] : []}
       outcomes={OUTCOMES}
-      errorTitle="Failed To Delete Registration Fee"
+      errorTitle={tr("Failed To Delete Registration Fee")}
       onDelete={(options) => mutate(rowData?.id, options)}
       isPending={isPending}
       handleClose={handleClose}

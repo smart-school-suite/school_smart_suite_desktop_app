@@ -13,12 +13,12 @@ import {
   textareaSchema,
   titleSchema
 } from "../../utils/validation";
-import T from "../../i18n/T";
+import T, { tr } from "../../i18n/T";
 function CreateCategory({ handleClose }) {
   const { mutate: createCategory, isPending } =
     useCreateEventCategory(handleClose);
   const { formError, errorBannerRef, setClientError, handleServerError, clearFormError } =
-    useFormError("Failed To Create Category");
+    useFormError(tr("Failed To Create Category"));
   const [formData, setFormData] = useState({
     name: "",
     description: "",
@@ -46,11 +46,11 @@ function CreateCategory({ handleClose }) {
   const handleSubmit = async () => {
     const prevalidation = await handlePrevalidation();
     if (!allFieldsValid(prevalidation)) {
-      setClientError("Invalid Fields", "Some Fields Seem To Be Invalid Please Go Through the form and try again");
+      setClientError(tr("Invalid Fields"), tr("Some Fields Seem To Be Invalid Please Go Through the form and try again"));
       return;
     }
     if (!allFieldsValid(isValid)) {
-      setClientError("Invalid Fields", "Some Fields Seem To Be Invalid Please Go Through the form and try again");
+      setClientError(tr("Invalid Fields"), tr("Some Fields Seem To Be Invalid Please Go Through the form and try again"));
       return;
     }
     clearFormError();
@@ -82,13 +82,13 @@ function CreateCategory({ handleClose }) {
                 max: 150,
                 required: true,
                 messages: {
-                  min: "Category Name Must Be Atleast 3 Characters Long",
-                  max: "Category Name Must Not Exceed 150 Characters",
-                  required: "Category Name Required",
+                  min: tr("Category Name Must Be Atleast 3 Characters Long"),
+                  max: tr("Category Name Must Not Exceed 150 Characters"),
+                  required: tr("Category Name Required"),
                 },
               })}
               value={formData.name}
-              placeholder={"E.g Sports Day"}
+              placeholder={tr("E.g Sports Day")}
               ref={nameRef}
             />
           </div>
@@ -97,7 +97,7 @@ function CreateCategory({ handleClose }) {
               <T>Description</T>
             </label>
             <RichTextEditor
-              placeholder={"Enter Event Category Description"}
+              placeholder={tr("Enter Event Category Description")}
               onChange={(value) =>
                 handleStateChange("description", value, setFormData)
               }
@@ -110,9 +110,9 @@ function CreateCategory({ handleClose }) {
                 max: 1000,
                 required: true,
                 messages: {
-                  required: "Event Category Description Required",
-                  min: "Event Category Description Must Be Atleast 10 Characters Long",
-                  max: "Event Category Description Must Not Exceed 1000 Charactes",
+                  required: tr("Event Category Description Required"),
+                  min: tr("Event Category Description Must Be Atleast 10 Characters Long"),
+                  max: tr("Event Category Description Must Not Exceed 1000 Charactes"),
                 },
               })}
               ref={descriptionRef}

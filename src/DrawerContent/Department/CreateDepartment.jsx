@@ -13,7 +13,7 @@ import { useCreateDepartment } from "../../hooks/department/useCreateDepartment"
 import { useFormError } from "../../hooks/form/useFormError";
 import { allFieldsValid } from "../../utils/functions";
 import Button from "../../components/Buttons/Button";
-import T from "../../i18n/T";
+import T, { tr } from "../../i18n/T";
 function CreateDepartment({ handleClose }) {
   const departmentNameRef = useRef();
   const descriptionRef = useRef();
@@ -28,7 +28,7 @@ function CreateDepartment({ handleClose }) {
   const { mutate: createDepartmentMutation, isPending } =
     useCreateDepartment(handleClose);
   const { formError, errorBannerRef, setClientError, handleServerError, clearFormError } =
-    useFormError("Failed To Create Department");
+    useFormError(tr("Failed To Create Department"));
   const handleStateChange = (field, value, stateFn) => {
     if (stateFn === setFormData) clearFormError();
     stateFn((prev) => ({ ...prev, [field]: value }));
@@ -44,11 +44,11 @@ function CreateDepartment({ handleClose }) {
   const handleSubmit = async () => {
     const prevalidation = await handlePrevalidation();
     if (!allFieldsValid(prevalidation)) {
-      setClientError("Invalid Fields", "Please ensure all fields are valid before creating a department.");
+      setClientError(tr("Invalid Fields"), tr("Please ensure all fields are valid before creating a department."));
       return;
     }
     if (!allFieldsValid(isFieldValid)) {
-      setClientError("Invalid Fields", "Please ensure all fields are valid before creating a department.");
+      setClientError(tr("Invalid Fields"), tr("Please ensure all fields are valid before creating a department."));
       return;
     }
     clearFormError();
@@ -80,9 +80,9 @@ function CreateDepartment({ handleClose }) {
               max: 100,
               required: true,
               messages: {
-                required: "Department Name Required",
-                min: "Department Name Must Be Atleast 3 characters Long",
-                max: "Department Description Must Not Exceed 100 Characters",
+                required: tr("Department Name Required"),
+                min: tr("Department Name Must Be Atleast 3 characters Long"),
+                max: tr("Department Description Must Not Exceed 100 Characters"),
               },
             })}
             value={formData.value}
@@ -94,7 +94,7 @@ function CreateDepartment({ handleClose }) {
             <T>Department Description</T>
           </label>
           <RichTextEditor
-            placeholder={`Write a short description of ${formData.department_name}`}
+            placeholder={tr("Write a short description of {{department_name}}", { department_name: formData.department_name })}
             onChange={(value) =>
               handleStateChange("description", value, setFormData)
             }
@@ -106,9 +106,9 @@ function CreateDepartment({ handleClose }) {
               max: 1000,
               required: true,
               messages: {
-                required: "Department Description Required!",
-                min: "Description Must Be Atleast 10 characters long",
-                max: "Description Must Not Exceed 1000 characters",
+                required: tr("Department Description Required!"),
+                min: tr("Description Must Be Atleast 10 characters long"),
+                max: tr("Description Must Not Exceed 1000 characters"),
               },
             })}
             ref={descriptionRef}

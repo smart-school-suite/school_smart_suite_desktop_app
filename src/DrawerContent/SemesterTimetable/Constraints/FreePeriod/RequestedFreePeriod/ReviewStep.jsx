@@ -46,7 +46,7 @@ function ReviewStep({ handleClose, previousStep, goToStep }) {
   return (
     <WizardStep
       footer={
-        <WizardFooter onBack={previousStep} onNext={save} nextLabel="Save free periods" nextIcon="lucide:check" />
+        <WizardFooter onBack={previousStep} onNext={save} nextLabel={tr("Save free periods")} nextIcon="lucide:check" />
       }
     >
       {days.length === 0 ? (
@@ -63,7 +63,7 @@ function ReviewStep({ handleClose, previousStep, goToStep }) {
         <>
           <SegmentedTabs
             tabs={[
-              { key: ALL, label: "All", fullLabel: "All days", count: placed },
+              { key: ALL, label: tr("All"), fullLabel: tr("All days"), count: placed },
               ...days.map((day) => ({ key: day, label: dayShortLabel(day), fullLabel: dayLabel(day), count: freeCount(day) })),
             ]}
             activeKey={active}
@@ -72,7 +72,7 @@ function ReviewStep({ handleClose, previousStep, goToStep }) {
 
           <TabPanel panelKey={active}>
             <Section
-              label={`${placed} free ${placed === 1 ? "period" : "periods"} on ${days.length} ${days.length === 1 ? "day" : "days"}`}
+              label={tr("{{placed}} free {{value}} on {{daysCount}} {{value2}}", { placed, value: placed === 1 ? tr("period") : tr("periods"), daysCount: days.length, value2: days.length === 1 ? tr("day") : tr("days") })}
               action={
                 <Button variant="ghost" size="sm" icon="lucide:pencil" onClick={() => goToStep("CONFIGURE_FREE_PERIOD")}>
                   <T>Change periods</T>
@@ -85,8 +85,8 @@ function ReviewStep({ handleClose, previousStep, goToStep }) {
                   <DayTimeline
                     layout={layouts[day]}
                     highlight={isFreeOn(day)}
-                    highlightLabel="Free"
-                    baseLabel="Class"
+                    highlightLabel={tr("Free")}
+                    baseLabel={tr("Class")}
                     label={dayLabel(day)}
                   />
                 </div>

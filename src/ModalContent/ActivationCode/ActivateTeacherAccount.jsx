@@ -25,7 +25,7 @@ function ActivateTeacherAccount({ rowData, handleClose }) {
   const preview = data?.data;
   const { mutate: activateAccount, isPending } = useActivateTeacherAccount(handleClose);
   const { formError, errorBannerRef, setClientError, handleServerError, clearFormError } =
-    useFormError("Failed To Activate Teacher Account");
+    useFormError(tr("Failed To Activate Teacher Account"));
   const [code, setCode] = useState("");
   const [codeValid, setCodeValid] = useState(null);
 
@@ -35,7 +35,7 @@ function ActivateTeacherAccount({ rowData, handleClose }) {
   const handleActivateAccount = async () => {
     const valid = await codeRef.current?.triggerValidation();
     if (!valid || codeValid === false) {
-      setClientError("Invalid Code", "The code should look like XXX-XXXXXXXX. Check it and try again.");
+      setClientError(tr("Invalid Code"), tr("The code should look like XXX-XXXXXXXX. Check it and try again."));
       return;
     }
     clearFormError();
@@ -71,7 +71,7 @@ function ActivateTeacherAccount({ rowData, handleClose }) {
         ) : error ? (
           <Notice>
             {translateServer(error?.response?.data?.errors?.description) ||
-              "Could not check this teacher's subscription. Close and try again."}
+              tr("Could not check this teacher's subscription. Close and try again.")}
           </Notice>
         ) : (
           <>
@@ -112,7 +112,7 @@ function ActivateTeacherAccount({ rowData, handleClose }) {
                 </section>
               </>
             ) : (
-              <Notice>{preview?.reason || "This account cannot be activated right now."}</Notice>
+              <Notice>{preview?.reason || tr("This account cannot be activated right now.")}</Notice>
             )}
 
             <ActivationHistory items={preview?.history} />

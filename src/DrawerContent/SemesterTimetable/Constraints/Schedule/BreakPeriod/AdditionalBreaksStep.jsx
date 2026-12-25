@@ -47,21 +47,21 @@ function AdditionalBreaksStep({ nextStep, previousStep }) {
         <WizardFooter
           onBack={previousStep}
           onNext={nextStep}
-          nextLabel="Review break policy"
+          nextLabel={tr("Review break policy")}
           nextDisabled={!allValid}
-          hint="Each break needs a valid start and end time"
+          hint={tr("Each break needs a valid start and end time")}
         />
       }
     >
       <Section
         label={tr("Other breaks")}
-        hint={breaks.length ? `${breaks.length} added` : "Optional — skip if the school has only one break"}
+        hint={breaks.length ? `${breaks.length} added` : tr("Optional — skip if the school has only one break")}
       >
         {breaks.length === 0 ? (
           <EmptyState
             icon="lucide:coffee"
             title={tr("No other breaks")}
-            text="Only the default break is used. Add another if the day has a morning break, lunch or an afternoon break."
+            text={tr("Only the default break is used. Add another if the day has a morning break, lunch or an afternoon break.")}
           />
         ) : (
           breaks.map((item, index) => (
@@ -72,13 +72,13 @@ function AdditionalBreaksStep({ nextStep, previousStep }) {
                     type="text"
                     className="form-control form-control-sm font-size-sm"
                     style={{ maxWidth: "14rem", fontWeight: 500 }}
-                    placeholder={`Break ${index + 2} name (e.g. Lunch)`}
+                    placeholder={tr("Break {{value}} name (e.g. Lunch)", { value: index + 2 })}
                     value={item.name ?? ""}
                     maxLength={60}
                     onChange={(event) => update(item.id, { name: event.target.value })}
                     aria-label={tr("Break name")}
                   />
-                  <TimeSpan start={item.start_time} end={item.end_time} emptyLabel="Time not set" />
+                  <TimeSpan start={item.start_time} end={item.end_time} emptyLabel={tr("Time not set")} />
                 </span>
                 <Button
                   variant="ghost"
@@ -101,7 +101,7 @@ function AdditionalBreaksStep({ nextStep, previousStep }) {
               </TimeField>
               <div className="d-flex flex-column gap-1">
                 <span className="cw-muted font-size-xs">
-                  {item.days?.length ? `Only on ${sortDays(item.days).map(dayLabel).join(", ")}` : "Every school day — pick days to limit it"}
+                  {item.days?.length ? tr("Only on {{sortDays}}", { sortDays: sortDays(item.days).map(dayLabel).join(", ") }) : tr("Every school day — pick days to limit it")}
                 </span>
                 <DayPicker
                   selected={item.days ?? []}
@@ -158,7 +158,7 @@ function DayPreview({ breakPeriod, operationalPeriod, durationMinutes, days }) {
   const idleMinutes = layout.idle.reduce((sum, item) => sum + item.end - item.start, 0);
 
   return (
-    <Section label={`Preview · ${dayLabel(day)}`} hint={`${layout.periods.length} periods of ${formatDuration(duration)}`}>
+    <Section label={`Preview · ${dayLabel(day)}`} hint={tr("{{periodsCount}} periods of {{formatDuration}}", { periodsCount: layout.periods.length, formatDuration: formatDuration(duration) })}>
       <div className="d-flex flex-row flex-wrap gap-1">
         {items.map((item) => (
           <span
@@ -167,16 +167,16 @@ function DayPreview({ breakPeriod, operationalPeriod, durationMinutes, days }) {
               item.kind === "break" ? "bg-old-lace-50 text-old-lace-700" : item.kind === "idle" ? "bg-iron-50 text-iron-400" : "bg-primary-50 text-primary-700"
             }`}
             style={{ fontWeight: 500 }}
-            title={item.kind === "idle" ? "Too short for a full period, left free" : undefined}
+            title={item.kind === "idle" ? tr("Too short for a full period, left free") : undefined}
           >
-            {item.kind === "break" ? `${item.name} ` : item.kind === "idle" ? "Free " : ""}
+            {item.kind === "break" ? `${item.name} ` : item.kind === "idle" ? tr("Free ") : ""}
             {fromMinutes(item.start)}–{fromMinutes(item.end)}
           </span>
         ))}
       </div>
       <Note>
         Breaks keep their time and the next lesson starts as soon as a break ends.
-        {idleMinutes > 0 && ` ${formatDuration(idleMinutes)} too short for a full period is left free.`}
+        {idleMinutes > 0 && tr(" {{formatDuration}} too short for a full period is left free.", { formatDuration: formatDuration(idleMinutes) })}
       </Note>
     </Section>
   );

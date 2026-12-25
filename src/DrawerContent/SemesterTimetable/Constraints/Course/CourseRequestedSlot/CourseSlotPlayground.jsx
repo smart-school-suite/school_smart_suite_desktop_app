@@ -25,16 +25,16 @@ const ROWS = [
 const LESSONS = {
   Mon: { p1: "Maths", p2: "English", p3: "Physics", p4: "History" },
   Tue: { p1: "Biology", p2: "Maths", p3: "French", p4: "ICT" },
-  Wed: { p1: "Chemistry", p2: { name: "Statistics", joint: true }, p3: "Maths", p4: "English" },
+  Wed: { p1: "Chemistry", p2: { get name() { return tr("Statistics"); }, joint: true }, p3: "Maths", p4: "English" },
   Thu: { p1: "Physics", p2: "History", p3: "Biology", p4: "Maths" },
   Fri: { p1: "ICT", p2: "Chemistry", p3: "English", p4: "French" },
 };
 
 // Each course, who teaches it, and when that teacher teaches another class.
 const COURSES = [
-  { id: "maths", name: "Maths", teacher: "Abel N.", busy: "Tue-p3" },
-  { id: "physics", name: "Physics", teacher: "Bih M.", busy: "Wed-p1" },
-  { id: "chem", name: "Chemistry", teacher: "Che T.", busy: "Thu-p4" },
+  { id: "maths", get name() { return tr("Maths"); }, teacher: "Abel N.", busy: "Tue-p3" },
+  { id: "physics", get name() { return tr("Physics"); }, teacher: "Bih M.", busy: "Wed-p1" },
+  { id: "chem", get name() { return tr("Chemistry"); }, teacher: "Che T.", busy: "Thu-p4" },
 ];
 
 // Every hall of the specialty is in use by other classes then.
@@ -55,7 +55,7 @@ function CourseSlotPlayground() {
   const [requests, setRequests] = useState(() => ({ "Mon-p1": "chem" }));
   const [message, setMessage] = useState({
     tone: "accent",
-    text: "Mon 08:00 – 09:00 is requested for Chemistry: Che T. teaches it in place of Maths.",
+    text: tr("Mon 08:00 – 09:00 is requested for Chemistry: Che T. teaches it in place of Maths."),
     id: 0,
   });
   const [shake, setShake] = useState({ key: null, n: 0 });
@@ -73,35 +73,35 @@ function CourseSlotPlayground() {
     const where = `${day} ${rangeOf(row)}`;
 
     if (lesson.joint) {
-      refuse(key, "warn", `${lesson.name} is a joint course shared with other classes, so ${course.name} can't take ${where}. The request is skipped and shown in Problems & solutions.`);
+      refuse(key, "warn", tr("{{name}} is a joint course shared with other classes, so {{name2}} can't take {{where}}. The request is skipped and shown in Problems & solutions.", { name: lesson.name, name2: course.name, where }));
       return;
     }
     if (key === NO_HALL) {
-      refuse(key, "warn", `Every hall of this specialty is in use at ${where}, so ${course.name} has nowhere to meet. The request is skipped and shown in Problems & solutions.`);
+      refuse(key, "warn", tr("Every hall of this specialty is in use at {{where}}, so {{name}} has nowhere to meet. The request is skipped and shown in Problems & solutions.", { where, name: course.name }));
       return;
     }
     if (course.busy === key) {
-      refuse(key, "warn", `${course.teacher}, who teaches ${course.name}, already teaches another class at ${where}. The request is skipped and shown in Problems & solutions.`);
+      refuse(key, "warn", tr("{{teacher}}, who teaches {{name}}, already teaches another class at {{where}}. The request is skipped and shown in Problems & solutions.", { teacher: course.teacher, name: course.name, where }));
       return;
     }
 
     const next = { ...requests };
     if (next[key] === courseId) {
       delete next[key];
-      say("info", `${lesson.name} is back at ${where}.`);
+      say("info", tr("{{name}} is back at {{where}}.", { name: lesson.name, where }));
     } else {
       next[key] = courseId;
       say(
         "accent",
         lesson.name === course.name
-          ? `${where} is requested for ${course.name}, which already runs there.`
-          : `${where} is requested for ${course.name}: ${course.teacher} teaches it in place of ${lesson.name}.`,
+          ? tr("{{where}} is requested for {{name}}, which already runs there.", { where, name: course.name })
+          : tr("{{where}} is requested for {{name}}: {{teacher}} teaches it in place of {{name2}}.", { where, name: course.name, teacher: course.teacher, name2: lesson.name }),
       );
     }
     setRequests(next);
   };
 
-  const tapBreak = (day) => refuse(`${day}-brk`, "info", "No course runs during the break. A time slot must cover a teaching period.");
+  const tapBreak = (day) => refuse(`${day}-brk`, "info", tr("No course runs during the break. A time slot must cover a teaching period."));
 
   const count = Object.keys(requests).length;
 
@@ -109,11 +109,11 @@ function CourseSlotPlayground() {
     <MotionConfig reducedMotion="user">
       <div className="fpp">
         <SegmentedTabs
-          ariaLabel="Courses"
+          ariaLabel={tr("Courses")}
           tabs={COURSES.map((item) => ({
             key: item.id,
             label: item.name,
-            fullLabel: `${item.name}, taught by ${item.teacher}`,
+            fullLabel: tr("{{name}}, taught by {{teacher}}", { name: item.name, teacher: item.teacher }),
             count: Object.values(requests).filter((id) => id === item.id).length,
           }))}
           activeKey={courseId}

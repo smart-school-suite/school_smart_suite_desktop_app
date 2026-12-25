@@ -2,13 +2,13 @@ import { useBulkReverseTuitionFeeTransactions } from "../../hooks/FeePayment/use
 import FormErrorBanner from "../../components/errors/FormErrorBanner";
 import { useFormError } from "../../hooks/form/useFormError";
 import Button, { CloseButton } from "../../components/Buttons/Button";
-import T from "../../i18n/T";
+import T, { tr } from "../../i18n/T";
 function BulkReverseTuitionFeeTransaction({ bulkData, handleClose, resetAll }) {
   const formattedData = bulkData?.selectedTransactions?.map((items) => ({ transaction_id: items.id }));
   const { mutate: bulkReverseTransaction, isPending } =
     useBulkReverseTuitionFeeTransactions(handleClose, resetAll);
   const { formError, errorBannerRef, handleServerError, clearFormError } =
-    useFormError("Failed To Bulk Reverse Tuition Fee Transaction");
+    useFormError(tr("Failed To Bulk Reverse Tuition Fee Transaction"));
   const handleBulkReverseTransaction = () => {
     clearFormError();
     bulkReverseTransaction({ transactionIds: formattedData }, { onError: handleServerError });

@@ -39,8 +39,8 @@ function ReviewWeeklyScheduleStep({ handleClose, nextStep, previousStep }) {
     handleClose();
     toast.custom(
       <ToastSuccess
-        title={"Configuration Successful"}
-        description={"Configuration has been successfully completed."}
+        title={tr("Configuration Successful")}
+        description={tr("Configuration has been successfully completed.")}
       />,
     );
   };
@@ -54,10 +54,10 @@ function ReviewWeeklyScheduleStep({ handleClose, nextStep, previousStep }) {
       <Section label={tr("Summary")}>
         <Stats
           items={[
-            { label: "Default duration", value: pD, unit: "min" },
-            { label: "Days", value: days.length },
+            { label: tr("Default duration"), value: pD, unit: "min" },
+            { label: tr("Days"), value: days.length },
             {
-              label: "Periods per week",
+              label: tr("Periods per week"),
               value: knownWeekly ? weeklyPeriods : "—",
             },
           ]}
@@ -84,19 +84,19 @@ function ReviewWeeklyScheduleStep({ handleClose, nextStep, previousStep }) {
 
       <Section
         label={tr("Do any days use a different length?")}
-        hint="For example longer practical sessions or shorter activity days."
+        hint={tr("For example longer practical sessions or shorter activity days.")}
       >
         <div className="cw-choices">
           <ChoiceCard
             icon="lucide:calendar-check"
             title={tr("No, every day uses the same length")}
-            text={`Apply ${pD}-minute periods to all days and finish.`}
+            text={tr("Apply {{pD}}-minute periods to all days and finish.", { pD })}
             onClick={finish}
           />
           <ChoiceCard
             icon="lucide:calendar-cog"
             title={tr("Yes, some days are different")}
-            text="Set a custom period length for selected days."
+            text={tr("Set a custom period length for selected days.")}
             onClick={nextStep}
           />
         </div>
