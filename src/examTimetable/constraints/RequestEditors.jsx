@@ -169,12 +169,20 @@ function makeRequestEditor(config) {
             ...(config.assignment
               ? [
                   {
-                    step: "ASSIGN",
-                    get label() { return tr("Halls & invigilators"); },
-                    get title() { return tr("Choose the halls and invigilators"); },
-                    get description() { return tr("Each exam starts with what generation would use at its time."); },
-                    get outline() { return tr("The halls and invigilators of each exam."); },
-                    Component: slotSteps.AssignStep,
+                    step: "HALLS",
+                    get label() { return tr("Halls"); },
+                    get title() { return tr("Where is each exam?"); },
+                    get description() { return tr("Pick a group of halls that seats everyone, or choose halls yourself."); },
+                    get outline() { return tr("The halls of each exam."); },
+                    Component: slotSteps.HallsStep,
+                  },
+                  {
+                    step: "INVIGILATORS",
+                    get label() { return tr("Invigilators"); },
+                    get title() { return tr("Who invigilates each exam?"); },
+                    get description() { return tr("Pick from those free at the exam's time."); },
+                    get outline() { return tr("The invigilators of each exam."); },
+                    Component: slotSteps.InvigilatorsStep,
                   },
                 ]
               : []),
