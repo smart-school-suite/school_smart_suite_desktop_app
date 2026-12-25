@@ -7,7 +7,6 @@ import HallCard from "../../components/Card/HallCard";
 import TeacherAvatar from "../../components/Card/TeacherAvatar";
 import Button from "../../components/Buttons/Button";
 import { fromMinutes, isRange, toMinutes } from "../../utils/examTimetable/buildRequest";
-import { formatDuration } from "../../utils/semesterTimetable/timeUtils";
 import { formatExamDate, SetupNotice } from "./fields";
 import { useTimetableKind } from "../TimetableKindContext";
 import T, { tr } from "../../i18n/T";
@@ -58,6 +57,9 @@ export function fixedExamsOn(setup, constraints, date) {
       })),
   ].sort((a, b) => a.start - b.start);
 }
+
+// Time pills: as wide as their text, wrapping onto more rows as needed.
+const PILL_ROW = { display: "flex", flexDirection: "row", flexWrap: "wrap", gap: "0.375rem" };
 
 /**
  * The windows offered on a date: every fixed exam's time, then sessions of the
@@ -308,33 +310,39 @@ export function makeResourceSlotSteps(config, rowsOf) {
                       </span>
                       {own.length > 0 && <span className="cw-tw__count">{tr("{{count}} picked", { count: own.length })}</span>}
                     </header>
-                    <ul className="cw-periods cw-periods--grid" aria-label={tr("Times for {{name}}", { name: nameOf(subject) })}>
-                      {periods.map((period) => (
-                        <li key={`${period.start}-${period.end}`}>
-                          <button
-                            type="button"
-                            aria-pressed={Boolean(period.request)}
-                            disabled={Boolean(period.blocked)}
-                            title={period.blocked ?? (period.exams.length ? period.exams.map((exam) => exam.name).join(", ") : undefined)}
-                            className={`cw-period cw-period--pick ${period.request ? "is-free" : ""} ${period.blocked ? "is-busy" : ""} ${period.stale ? "is-stale" : ""}`}
-                            onClick={() => toggle(id, period, period.request)}
-                          >
-                            <span className="cw-period__text">
-                              <span className="cw-period__range">{fromMinutes(period.start)} – {fromMinutes(period.end)}</span>
-                              <span className="cw-period__length">
-                                {period.blocked ??
-                                  (period.stale ? tr("Not an exam session") : period.exams.length ? period.exams.map((exam) => exam.name).join(", ") : formatDuration(period.end - period.start))}
-                              </span>
-                            </span>
-                            {period.request && (
-                              <span className="cw-period__check" aria-hidden="true">
-                                <Check size={11} strokeWidth={3.5} />
-                              </span>
-                            )}
-                          </button>
-                        </li>
-                      ))}
-                    </ul>
+                    {/* Only the times without a conflict, plus what is already picked. */}
+                    {periods.some((period) => period.request || !period.blocked) ? (
+                      <ul className="cw-periods" style={PILL_ROW} aria-label={tr("Times for {{name}}", { name: nameOf(subject) })}>
+                        {periods
+                          .filter((period) => period.request || !period.blocked)
+                          .map((period) => (
+                            <li key={`${period.start}-${period.end}`}>
+                              <button
+                                type="button"
+                                aria-pressed={Boolean(period.request)}
+                                title={period.stale ? tr("Not an exam session") : undefined}
+                                className={`cw-period cw-period--pick px-2 py-1 position-relative ${period.request ? "is-free" : ""} ${period.stale ? "is-stale" : ""}`}
+                                style={{ width: "auto" }}
+                                onClick={() => toggle(id, period, period.request)}
+                              >
+                                <span
+                                  className={`cw-period__range text-nowrap ${period.request ? "fw-semibold" : "fw-medium"}`}
+                                  style={{ fontSize: "0.8125rem" }}
+                                >
+                                  {fromMinutes(period.start)} – {fromMinutes(period.end)}
+                                </span>
+                                {period.request && (
+                                  <span className="cw-period__check position-absolute" style={{ top: "-0.375rem", right: "-0.375rem" }} aria-hidden="true">
+                                    <Check size={11} strokeWidth={3.5} />
+                                  </span>
+                                )}
+                              </button>
+                            </li>
+                          ))}
+                      </ul>
+                    ) : (
+                      <span className="cw-muted font-size-xs">{tr("No time works on this date.")}</span>
+                    )}
                   </section>
                 );
               })}
