@@ -1,4 +1,4 @@
-import { Check, CircleSlash, Lock, Users } from "lucide-react";
+import { Check, CircleSlash, Lock } from "lucide-react";
 import { keepPreviousData, useQuery } from "@tanstack/react-query";
 import { useState } from "react";
 import { useDispatch } from "react-redux";
@@ -112,15 +112,6 @@ function useServerOptions({ courses, dates, constraints }) {
   });
   return { enabled, ...query, data: query.data?.data };
 }
-
-/** "Main Hall · Annex · 2 invigilators" for the halls generation would use. */
-const hallSummary = (halls) => {
-  const invigilators = halls.reduce((sum, hall) => sum + (hall.invigilators?.length ?? 0), 0);
-  return [
-    halls.map((hall) => `${hall.hall_name ?? tr("Hall")} (${hall.candidate_count})`).join(" · "),
-    invigilators === 1 ? tr("1 invigilator") : tr("{{count}} invigilators", { count: invigilators }),
-  ].join(" · ");
-};
 
 /**
  * `key` is the list the steps fill: "course_requested_slot", or
@@ -348,13 +339,6 @@ export function makeCourseSlotSteps(rowsOf, key = "course_requested_slot") {
                   <span className="font-size-xs text-iron-500">
                     {[course?.course_code, tr("{{length}} exam", { length: formatDuration(length) })].filter(Boolean).join(" · ")}
                   </span>
-                  {/* Only an assignment shows halls and invigilators: its next step edits them. */}
-                  {assignment && chosen?.halls?.length > 0 && (
-                    <span className="font-size-xs d-flex align-items-center gap-1 text-truncate" style={{ minWidth: 0 }} title={hallSummary(chosen.halls)}>
-                      <Users size={12} className="flex-shrink-0 text-primary-500" />
-                      <span className="text-truncate">{hallSummary(chosen.halls)}</span>
-                    </span>
-                  )}
                   {checked && chosen?.blocked && (
                     <span className="font-size-xs text-warning-emphasis">{tr("This time no longer works: {{reason}}", { reason: chosen.blocked })}</span>
                   )}
@@ -416,30 +400,20 @@ export function makeCourseSlotSteps(rowsOf, key = "course_requested_slot") {
                         >
                           {usable.map((option) => {
                             const selected = current?.date === date && current?.start_time === option.start;
-                            const where = assignment && option.halls?.length ? hallSummary(option.halls) : null;
                             return (
                               <li key={option.start}>
                                 <button
                                   type="button"
                                   role="radio"
                                   aria-checked={selected}
-                                  title={option.blocked ? tr("This time no longer works: {{reason}}", { reason: option.blocked }) : where ?? undefined}
+                                  title={option.blocked ? tr("This time no longer works: {{reason}}", { reason: option.blocked }) : undefined}
                                   onClick={() => pick(courseId, date, option)}
                                   className={`cw-period cw-period--pick px-2 py-1 position-relative ${selected ? "is-free" : ""} ${option.blocked ? "is-stale" : ""}`}
                                   style={{ width: "auto" }}
                                 >
                                   <span className="cw-period__text" style={{ minWidth: 0 }}>
                                     <span className={`cw-period__range text-nowrap ${selected ? "fw-semibold" : "fw-medium"}`} style={{ fontSize: "0.8125rem" }}>{option.start} – {option.end}</span>
-                                    {option.blocked ? (
-                                      <span className="cw-period__length text-truncate">{tr("No longer works")}</span>
-                                    ) : (
-                                      assignment && option.halls?.length > 0 && (
-                                        <span className="cw-period__length text-truncate">
-                                          {option.halls[0].hall_name ?? tr("Hall")}
-                                          {option.halls.length > 1 ? ` +${option.halls.length - 1}` : ""}
-                                        </span>
-                                      )
-                                    )}
+                                    {option.blocked && <span className="cw-period__length text-truncate">{tr("No longer works")}</span>}
                                   </span>
                                   {/* On the corner, so the time keeps its one line. */}
                                   {selected && (
