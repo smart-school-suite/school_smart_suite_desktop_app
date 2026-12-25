@@ -18,12 +18,12 @@ function DefaultDueDaysSetting({ handleClose, rowData }) {
     setError(null);
 
     if (isValid === false) {
-      setError("Please fix the validation errors before updating.");
+      setError(tr("Please fix the validation errors before updating."));
       return;
     }
     if (days === rowData?.value) {
       setError(
-        "The new value is the same as the current value. No changes to update.",
+        tr("The new value is the same as the current value. No changes to update."),
       );
       return;
     }
@@ -81,8 +81,8 @@ function DefaultDueDaysSetting({ handleClose, rowData }) {
                 required: true,
                 integerOnly: true,
                 messages: {
-                  min: "The due period cannot be negative.",
-                  max: "The due period cannot be more than 365 days.",
+                  min: tr("The due period cannot be negative."),
+                  max: tr("The due period cannot be more than 365 days."),
                 },
               })}
               step="1"

@@ -97,7 +97,7 @@ function TuitionFeeLevelSetting({ handleClose = () => {}, drawerData }) {
 
     if (hasEmptyFields) {
       setError(
-        "Please enter a tuition fee for all listed levels before saving."
+        tr("Please enter a tuition fee for all listed levels before saving.")
       );
       return;
     }
@@ -105,7 +105,7 @@ function TuitionFeeLevelSetting({ handleClose = () => {}, drawerData }) {
     const hasInvalidFields = levelList.some((l) => isValid[l.id] === false);
 
     if (hasInvalidFields) {
-      setError("Please fix all input errors before saving.");
+      setError(tr("Please fix all input errors before saving."));
       return;
     }
 
@@ -117,7 +117,7 @@ function TuitionFeeLevelSetting({ handleClose = () => {}, drawerData }) {
 
     if (isUnchanged) {
       setError(
-        "You haven't made any changes yet. Please update at least one level tuition fee to save."
+        tr("You haven't made any changes yet. Please update at least one level tuition fee to save.")
       );
       return;
     }
@@ -171,14 +171,14 @@ function TuitionFeeLevelSetting({ handleClose = () => {}, drawerData }) {
               }
               description={
                 translateServer(levelError?.response?.data?.errors?.description) ??
-                "Unable to load levels."
+                tr("Unable to load levels.")
               }
             />
           ) : (
             levels?.data?.map((l) => (
               <Fragment key={l.id}>
                 <div className="d-flex flex-column gap-1">
-                  <span className="fw-medium">{l?.name} Tuition Fee</span>
+                  <span className="fw-medium">{tr("{{level}} Tuition Fee", { level: translateServer(l?.name) })}</span>
                   <NumberInput
                     placeholder={"E.g 50000, 100000, 250000"}
                     value={formData[l?.id] ?? ""}
@@ -194,9 +194,9 @@ function TuitionFeeLevelSetting({ handleClose = () => {}, drawerData }) {
                       required: true,
                       integerOnly: false,
                       messages: {
-                        required: `Please enter a tuition fee for ${l?.name}`,
-                        min: `${l?.name} Tuition Fee must be at least 1 ${currency}`,
-                        max: `${l?.name} Tuition Fee must not exceed 500,000 ${currency}`,
+                        required: tr("Please enter a tuition fee for {{level}}", { level: translateServer(l?.name) }),
+                        min: tr("{{level}} Tuition Fee must be at least 1 {{currency}}", { level: translateServer(l?.name), currency }),
+                        max: tr("{{level}} Tuition Fee must not exceed 500,000 {{currency}}", { level: translateServer(l?.name), currency }),
                       },
                     })}
                   />

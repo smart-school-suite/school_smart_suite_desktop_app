@@ -15,7 +15,7 @@ import UpdateSchoolBranchState from "../../ModalContent/SchoolBranch/UpdateBranc
 import UpdateSchoolBranchWebsite from "../../ModalContent/SchoolBranch/UpdateBranchWebsite";
 import { SettingsDivider } from "../../components/Settings/SettingsSection";
 import Button from "../../components/Buttons/Button";
-import T from "../../i18n/T";
+import T, { tr } from "../../i18n/T";
 function SchoolBranch() {
   const darkMode = useSelector((state) => state.theme.darkMode);
   const { data: schoolBranch, isLoading, error } = useGetSchoolBranchDetails();
@@ -100,7 +100,7 @@ function SchoolBranch() {
                     <span className="fw-semibold"><T>Address</T></span>
                     <span className="gainsboro-color fw-light">
                       {schoolBranch.data.address === null
-                        ? "Add School Branch Address"
+                        ? tr("Add School Branch Address")
                         : schoolBranch.data.address}
                     </span>
                   </div>
@@ -119,7 +119,7 @@ function SchoolBranch() {
                     <span className="fw-semibold"><T>State/Region</T></span>
                     <span className="gainsboro-color fw-light">
                       {schoolBranch.data.state === null
-                        ? "Add State Or Region"
+                        ? tr("Add State Or Region")
                         : schoolBranch.data.state}
                     </span>
                   </div>
@@ -138,7 +138,7 @@ function SchoolBranch() {
                     <span className="fw-semibold"><T>City</T></span>
                     <span className="gainsboro-color fw-light">
                       {schoolBranch.data.city === null
-                        ? "Add City"
+                        ? tr("Add City")
                         : schoolBranch.data.city}
                     </span>
                   </div>
@@ -157,7 +157,7 @@ function SchoolBranch() {
                     <span className="fw-semibold"><T>Postal Code</T></span>
                     <span className="gainsboro-color fw-light">
                       {schoolBranch.data.postal_code === null
-                        ? "Add Postal Code"
+                        ? tr("Add Postal Code")
                         : schoolBranch.data.postal_code}
                     </span>
                   </div>
@@ -192,7 +192,7 @@ function SchoolBranch() {
                     </span>
                     <span className="gainsboro-color fw-light">
                       {schoolBranch.data.phone_one === null
-                        ? "Add Phone Number"
+                        ? tr("Add Phone Number")
                         : schoolBranch.data.phone_one}
                     </span>
                   </div>
@@ -213,7 +213,7 @@ function SchoolBranch() {
                     </span>
                     <span className="gainsboro-color fw-light">
                       {schoolBranch.data.phone_two === null
-                        ? "Add Phone Number"
+                        ? tr("Add Phone Number")
                         : schoolBranch.data.phone_two}
                     </span>
                   </div>
@@ -233,7 +233,7 @@ function SchoolBranch() {
                       <span className="fw-semibold"><T>School E-mail</T></span>
                       <span className="gainsboro-color fw-light">
                         {schoolBranch.data.email === null
-                          ? "Add E-mail"
+                          ? tr("Add E-mail")
                           : schoolBranch.data.email}
                       </span>
                     </div>
@@ -254,7 +254,7 @@ function SchoolBranch() {
                       <span className="fw-semibold"><T>Website</T></span>
                       <span className="gainsboro-color fw-light">
                         {schoolBranch.data.website === null
-                          ? "Add Website"
+                          ? tr("Add Website")
                           : schoolBranch.data.website}
                       </span>
                     </div>

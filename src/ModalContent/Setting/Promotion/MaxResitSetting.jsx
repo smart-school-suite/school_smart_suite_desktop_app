@@ -124,7 +124,7 @@ function AllowedLetterGradeSetting({ handleClose = () => {}, drawerData }) {
 
     // Check if nothing is selected
     if (selectedGradeIds.size === 0) {
-      setError("Please select at least one letter grade before saving.");
+      setError(tr("Please select at least one letter grade before saving."));
       return;
     }
 
@@ -135,7 +135,7 @@ function AllowedLetterGradeSetting({ handleClose = () => {}, drawerData }) {
 
     if (isUnchanged) {
       setError(
-        "You haven't made any changes yet. Please select different letter grades to update."
+        tr("You haven't made any changes yet. Please select different letter grades to update.")
       );
       return;
     }
@@ -218,11 +218,11 @@ function AllowedLetterGradeSetting({ handleClose = () => {}, drawerData }) {
               <NotFoundError
                 title={
                   translateServer(letterGradesError?.response?.data?.errors?.title) ??
-                  "An Error Occurred"
+                  tr("An Error Occurred")
                 }
                 description={
                   translateServer(letterGradesError?.response?.data?.errors?.description) ??
-                  "Unable to load letter grades."
+                  tr("Unable to load letter grades.")
                 }
               />
             ) : filteredGrades.length === 0 ? (

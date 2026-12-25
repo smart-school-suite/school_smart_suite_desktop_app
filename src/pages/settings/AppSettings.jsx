@@ -123,7 +123,7 @@ function AppSettings() {
             description={
               translateServer(error?.response?.data?.errors?.description) ||
               error?.message ||
-              "Something went wrong while fetching school branch settings."
+              tr("Something went wrong while fetching school branch settings.")
             }
           />
         ) : (
@@ -132,7 +132,7 @@ function AppSettings() {
               key={category.category_id}
               className="d-flex flex-column gap-1 font-size-sm"
             >
-              <span className="fw-semibold">{category.category_name}</span>
+              <span className="fw-semibold">{translateServer(category.category_name)}</span>
               <div className="bg-white card border w-100 d-flex flex-column rounded-4 gap-2 p-3 font-size-sm">
                 {orderSettings(category?.setting).map((setting, index, ordered) => {
                   const resolvedMap = resolveSetting(setting.key);
@@ -180,12 +180,12 @@ function AppSettings() {
                       >
                         <div className="d-flex flex-column gap-1">
                           <span className="fw-medium font-size-sm">
-                            {setting.name}
+                            {translateServer(setting.name)}
                           </span>
                           {setting.data_type === "boolean" ||
                           setting.data_type === "json" ? (
                             <span className="w-75 font-size-sm text-iron-400">
-                              {setting.description}
+                              {translateServer(setting.description)}
                             </span>
                           ) : (
                             <span className="w-75 font-size-sm text-iron-400">
@@ -218,7 +218,7 @@ function AppSettings() {
                       {isDisabled && (
                         <div className="d-flex flex-row gap-1 align-items-center text-iron-500 font-size-xs">
                           <Info size={12} />
-                          <span>{disabledReason}</span>
+                          <span>{translateServer(disabledReason)}</span>
                         </div>
                       )}
                       {!isLastElement(index, ordered) && (

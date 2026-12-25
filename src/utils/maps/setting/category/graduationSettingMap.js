@@ -1,6 +1,7 @@
 import Switch from "../../../../components/FormComponents/InputComponents/Switch";
 import GraduationFeeByLevelSetting from "../../../../DrawerContent/Setting/Graduation/GraduationFeeByLevelSetting";
 import GeneralGraduationFeeSetting from "../../../../ModalContent/Setting/Graduation/GeneralGraduationFeeSetting";
+import { tr } from "../../../../i18n/T";
 
 const FEE_ENABLED_KEY = "graduation.fee_enabled";
 const LEVEL_FEES_ENABLED_KEY = "graduation.level_graduation_fee_enabled";
@@ -11,12 +12,12 @@ const FEE_OFF_REASON = "Turn on Charge a Graduation Fee to change this setting."
 // either the standard fee or the per-level fees apply: "Use Different
 // Graduation Fees by Academic Level" chooses which, so only that fee can be
 // edited.
-const whileFeeEnabled = (values) => (values[FEE_ENABLED_KEY] ? null : FEE_OFF_REASON);
+const whileFeeEnabled = (values) => (values[FEE_ENABLED_KEY] ? null : tr(FEE_OFF_REASON));
 
 const whileStandardFee = (values) => {
   if (!values[FEE_ENABLED_KEY]) return FEE_OFF_REASON;
   return values[LEVEL_FEES_ENABLED_KEY]
-    ? "Turn off Use Different Graduation Fees by Academic Level to change this setting."
+    ? tr("Turn off Use Different Graduation Fees by Academic Level to change this setting.")
     : null;
 };
 
@@ -24,7 +25,7 @@ const whileLevelFees = (values) => {
   if (!values[FEE_ENABLED_KEY]) return FEE_OFF_REASON;
   return values[LEVEL_FEES_ENABLED_KEY]
     ? null
-    : "Turn on Use Different Graduation Fees by Academic Level to change this setting.";
+    : tr("Turn on Use Different Graduation Fees by Academic Level to change this setting.");
 };
 
 export const graduationSettingMap = {

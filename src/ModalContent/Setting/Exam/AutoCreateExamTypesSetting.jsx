@@ -3,17 +3,17 @@ import { useUpdateSetting } from "../../../hooks/schoolBranchSetting/useUpdateSe
 import FormErrorBanner from "../../../components/errors/FormErrorBanner";
 import { useFormError } from "../../../hooks/form/useFormError";
 import Button, { CloseButton } from "../../../components/Buttons/Button";
-import T from "../../../i18n/T";
+import T, { tr } from "../../../i18n/T";
 export const EXAM_TYPE_OPTIONS = [
   {
     value: "ca_and_exam",
-    label: "CA and Exam",
-    description: "Both the CA and the Exam are created for matching semesters.",
+    get label() { return tr("CA and Exam"); },
+    get description() { return tr("Both the CA and the Exam are created for matching semesters."); },
   },
   {
     value: "ca_only",
-    label: "CA only",
-    description: "Only the CA is copied. Each specialty's Exam is created by hand.",
+    get label() { return tr("CA only"); },
+    get description() { return tr("Only the CA is copied. Each specialty's Exam is created by hand."); },
   },
 ];
 
@@ -33,7 +33,7 @@ function AutoCreateExamTypesSetting({ handleClose = () => {}, rowData }) {
 
   const handleUpdate = () => {
     if (selected === initial) {
-      setError("You haven't made any changes yet. Pick the other option to update.");
+      setError(tr("You haven't made any changes yet. Pick the other option to update."));
       return;
     }
     clearFormError();
@@ -90,7 +90,7 @@ function AutoCreateExamTypesSetting({ handleClose = () => {}, rowData }) {
             />
             <span className="d-flex flex-column">
               <span className="fw-medium">{option.label}</span>
-              <span className="text-iron-400">{option.description}</span>
+              <span className="text-iron-400">{tr(option.description)}</span>
             </span>
           </label>
         ))}

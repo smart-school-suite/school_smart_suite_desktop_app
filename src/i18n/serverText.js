@@ -1,6 +1,7 @@
 import i18n from "./index";
 
 const SERVER_NS = "server";
+const FIELD_NS = "serverFields";
 const patternCache = new Map();
 
 const escapeRegExp = (value) => value.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
@@ -31,6 +32,31 @@ const patternsFor = (language) => {
 const lookup = (text, language) =>
   i18n.t(text, { ns: [SERVER_NS, "pages"], keySeparator: false, lng: language });
 
+const fieldLabel = (name, language) =>
+  i18n.exists(name, { ns: FIELD_NS, keySeparator: false, lng: language })
+    ? i18n.t(name, { ns: FIELD_NS, keySeparator: false, lng: language })
+    : null;
+
+export function translateField(name) {
+  if (typeof name !== "string" || !/^[\w *]+(\.[\w *]+)*$/.test(name.trim())) return null;
+  const language = i18n.language;
+  const parts = name.trim().split(".");
+  const last = parts[parts.length - 1];
+  const label = fieldLabel(last, language) ?? fieldLabel(last.replace(/_/g, " "), language);
+  if (!label) return null;
+  const index = [...parts].reverse().find((part) => /^\d+$/.test(part));
+  if (index === undefined) return label;
+  return i18n.t("{{field}} (row {{row}})", {
+    ns: "pages",
+    keySeparator: false,
+    lng: language,
+    field: label,
+    row: Number(index) + 1,
+  });
+}
+
+const translateValue = (value) => translateField(value) ?? translateServer(value);
+
 export function translateServer(text) {
   if (typeof text !== "string" || !text.trim()) return text;
   const language = i18n.language;
@@ -43,7 +69,7 @@ export function translateServer(text) {
     const match = trimmed.match(regex);
     if (!match) continue;
     const values = Object.fromEntries(
-      names.map((name, index) => [name, translateServer(match[index + 1])]),
+      names.map((name, index) => [name, translateValue(match[index + 1])]),
     );
     return i18n.t(key, { ns: SERVER_NS, keySeparator: false, lng: language, ...values });
   }

@@ -48,7 +48,7 @@ const formatEstablished = (value, pattern) => {
   return isValid(date) ? format(date, pattern) : String(value);
 };
 
-const SCHOOL_TYPE_LABEL = { private: "Private school", government: "Government school" };
+const SCHOOL_TYPE_LABEL = { get private() { return tr("Private school"); }, get government() { return tr("Government school"); } };
 
 function EditableRow({ modal, ...row }) {
   return (

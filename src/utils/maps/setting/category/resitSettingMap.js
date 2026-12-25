@@ -3,6 +3,8 @@ import LevelResitBillingFeeSetting from "../../../../DrawerContent/Setting/Resit
 import GeneralResitFeeSetting from "../../../../ModalContent/Setting/Resit/GeneralResitFeeSetting";
 import ResitScheduleSetting, { resitScheduleLabel } from "../../../../ModalContent/Setting/Resit/ResitScheduleSetting";
 import LevelResitScheduleSetting from "../../../../DrawerContent/Setting/Resit/LevelResitScheduleSetting";
+import { tr } from "../../../../i18n/T";
+import { translateServer } from "../../../../i18n/serverText";
 
 const GENERAL_BILLING_KEY = "resitFee.generalBilling";
 const LEVEL_BILLING_KEY = "resitFee.levelBilling";
@@ -15,7 +17,7 @@ const SCHEDULE_KEY = "resit.schedule";
 const whileBillingOn = (billingKey, billingLabel) => (values) =>
   values[billingKey]
     ? null
-    : `Turn on ${billingLabel} to change this setting.`;
+    : tr("Turn on {{setting}} to change this setting.", { setting: translateServer(billingLabel) });
 
 export const resitSettingMap = {
   [GENERAL_BILLING_KEY]: {
@@ -67,6 +69,6 @@ export const resitSettingMap = {
     disabledReason: (values) =>
       values[SCHEDULE_KEY] === "by_level"
         ? null
-        : "Set When Resits Are Written to By level to change this setting.",
+        : tr("Set When Resits Are Written to By level to change this setting."),
   },
 };

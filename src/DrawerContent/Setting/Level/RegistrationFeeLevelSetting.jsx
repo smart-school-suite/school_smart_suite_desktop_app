@@ -97,7 +97,7 @@ function RegistrationFeeLevelSetting({ handleClose = () => {}, drawerData }) {
 
     if (hasEmptyFields) {
       setError(
-        "Please enter a registration fee for all listed levels before saving."
+        tr("Please enter a registration fee for all listed levels before saving.")
       );
       return;
     }
@@ -105,7 +105,7 @@ function RegistrationFeeLevelSetting({ handleClose = () => {}, drawerData }) {
     const hasInvalidFields = levelList.some((l) => isValid[l.id] === false);
 
     if (hasInvalidFields) {
-      setError("Please fix all input errors before saving.");
+      setError(tr("Please fix all input errors before saving."));
       return;
     }
 
@@ -117,7 +117,7 @@ function RegistrationFeeLevelSetting({ handleClose = () => {}, drawerData }) {
 
     if (isUnchanged) {
       setError(
-        "You haven't made any changes yet. Please update at least one level registration fee to save."
+        tr("You haven't made any changes yet. Please update at least one level registration fee to save.")
       );
       return;
     }
@@ -172,14 +172,14 @@ function RegistrationFeeLevelSetting({ handleClose = () => {}, drawerData }) {
               }
               description={
                 translateServer(levelError?.response?.data?.errors?.description) ??
-                "Unable to load levels."
+                tr("Unable to load levels.")
               }
             />
           ) : (
             levels?.data?.map((l) => (
               <Fragment key={l.id}>
                 <div className="d-flex flex-column gap-1">
-                  <span className="fw-medium">{l?.name} Registration Fee</span>
+                  <span className="fw-medium">{tr("{{level}} Registration Fee", { level: translateServer(l?.name) })}</span>
                   <NumberInput
                     placeholder={"E.g 2000, 4000, 5000"}
                     value={formData[l?.id] ?? ""}
@@ -195,9 +195,9 @@ function RegistrationFeeLevelSetting({ handleClose = () => {}, drawerData }) {
                       required: true,
                       integerOnly: false,
                       messages: {
-                        required: `Please enter a registration fee for ${l?.name}`,
-                        min: `${l?.name} Registration Fee must be at least 1 ${currency}`,
-                        max: `${l?.name} Registration Fee must not exceed 500,000 ${currency}`,
+                        required: tr("Please enter a registration fee for {{level}}", { level: translateServer(l?.name) }),
+                        min: tr("{{level}} Registration Fee must be at least 1 {{currency}}", { level: translateServer(l?.name), currency }),
+                        max: tr("{{level}} Registration Fee must not exceed 500,000 {{currency}}", { level: translateServer(l?.name), currency }),
                       },
                     })}
                   />

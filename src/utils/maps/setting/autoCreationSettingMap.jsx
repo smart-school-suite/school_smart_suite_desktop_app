@@ -1,5 +1,7 @@
 import Switch from "../../../components/FormComponents/InputComponents/Switch";
 import AutoCreateLevelsSetting from "../../../ModalContent/Setting/AutoCreation/AutoCreateLevelsSetting";
+import { translateServer } from "../../../i18n/serverText";
+import { tr } from "../../../i18n/T";
 
 export const AUTO_CREATE_SCOPES = [
   "across_levels",
@@ -13,7 +15,7 @@ const isOn = (value) => value === true || value === 1 || value === "1" || value 
 export const createAutoCreationSettingMap = ({ prefix, label, noun }) => {
   const key = (name) => `${prefix}${name}`;
   const enabledKey = key("enabled");
-  const whileEnabled = (values) => (isOn(values[enabledKey]) ? null : `Turn on ${label} to change this setting.`);
+  const whileEnabled = (values) => (isOn(values[enabledKey]) ? null : tr("Turn on {{setting}} to change this setting.", { setting: translateServer(label) }));
 
   const LevelsSetting = (props) => <AutoCreateLevelsSetting {...props} noun={noun} />;
   const switchEntry = (name, order, disabledReason) => ({

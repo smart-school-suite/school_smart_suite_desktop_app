@@ -44,8 +44,8 @@ function LevelStartSetting({ handleClose = () => {}, rowData }){
     const selectedPeriod = levelTypes.data.find((l) => l.id === levelStart?.id);
 
     if (!levelStart?.id) {
-      setError("Please select a starting level for your school before saving.");
-      setLevelStartError("Start Level  Required");
+      setError(tr("Please select a starting level for your school before saving."));
+      setLevelStartError(tr("Start Level Required"));
       return;
     }
 
@@ -53,7 +53,7 @@ function LevelStartSetting({ handleClose = () => {}, rowData }){
 
     if (isUnchanged) {
       setError(
-        "You haven't made any changes yet. Please select a different Starting Level  to update."
+        tr("You haven't made any changes yet. Please select a different Starting Level to update.")
       );
       return;
     }
@@ -121,7 +121,7 @@ function LevelStartSetting({ handleClose = () => {}, rowData }){
               direction="up"
               placeholder={tr("Select Start Level")}
               error={levelStartError}
-              errorMessage="Level Start Required"
+              errorMessage={tr("Level Start Required")}
               onError={(msg) => setLevelStartError(msg)}
               value={levelStart?.id}
               disabled={isPending}
