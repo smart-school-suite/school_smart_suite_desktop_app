@@ -14,7 +14,7 @@ import CandidateHallLists from "../../DrawerContent/ExamCandidateOrder/Candidate
 import ConfigureCandidateOrder from "../../DrawerContent/ExamCandidateOrder/ConfigureCandidateOrder";
 import PaperSeating from "../../DrawerContent/ExamCandidateOrder/PaperSeating";
 import { methodLabel } from "../../DrawerContent/ExamCandidateOrder/candidateOrder";
-import { useCandidateOrderExams } from "../../hooks/examCandidateOrder";
+import { CANDIDATE_ORDER_SOURCES, CandidateOrderSourceProvider, useCandidateOrderExams, useCandidateOrderSource } from "../../hooks/examCandidateOrder";
 import T, { tr } from "../../i18n/T";
 import { examCandidateOrderColDefs } from "../../utils/table/colDefs/exam/examCandidateOrderColDefs";
 
@@ -24,11 +24,25 @@ import { examCandidateOrderColDefs } from "../../utils/table/colDefs/exam/examCa
  * decides who sits in which hall.
  */
 function ExamCandidateOrder() {
+  return <CandidateOrderPage source={CANDIDATE_ORDER_SOURCES.exam} />;
+}
+
+/** The candidate order page for exams or resit exams; `source` says which. */
+export function CandidateOrderPage({ source }) {
+  return (
+    <CandidateOrderSourceProvider value={source}>
+      <CandidateOrderTable />
+    </CandidateOrderSourceProvider>
+  );
+}
+
+function CandidateOrderTable() {
+  const source = useCandidateOrderSource();
   const { data, isLoading, error, refetch } = useCandidateOrderExams();
   const tableRef = useRef();
   const tableWrapperRef = useRef(null);
-  const filters = useTableFilters("exam/candidate-order", tableRef);
-  const colDefs = useMemo(() => examCandidateOrderColDefs({ ActionComponent }), []);
+  const filters = useTableFilters(`${source.id}/candidate-order`, tableRef);
+  const colDefs = useMemo(() => examCandidateOrderColDefs({ ActionComponent, examHeader: source.examHeader }), [source]);
   const rows = useMemo(
     () =>
       (data?.data ?? []).map((exam) => ({
@@ -48,15 +62,15 @@ function ExamCandidateOrder() {
       <EmptyState
         mascot="empty"
         height="60dvh"
-        title={tr("No exam timetables yet")}
-        description={tr("Exams appear here once their timetable is activated. Then you can decide which candidates sit in which hall.")}
+        title={source.emptyTitle}
+        description={source.emptyText}
       />
     );
   }
 
   return (
     <div className="d-flex flex-column gap-2 h-100 pt-2">
-      <TableToolbar filters={filters} tableRef={tableRef} searchPlaceholder="Search exam" />
+      <TableToolbar filters={filters} tableRef={tableRef} searchPlaceholder={source.id === "resit" ? "Search resit exam" : "Search exam"} />
       <TableFilterLayout filters={filters} tableWrapperRef={tableWrapperRef}>
         <Table {...filters.gridProps} colDefs={colDefs} rowData={rows} ref={tableRef} />
       </TableFilterLayout>

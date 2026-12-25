@@ -3,9 +3,9 @@ import { actionsColumn, dateColumn, numberColumn, textColumn } from "@/utils/tab
 import TextComponent from "../../../../components/DataTableComponents/TextComponent";
 
 /** The exams with an active timetable and whether their candidates have been given halls. */
-export function examCandidateOrderColDefs({ ActionComponent }) {
+export function examCandidateOrderColDefs({ ActionComponent, examHeader = "Exam" }) {
   return [
-    textColumn({ field: "exam_name", headerName: "Exam", cellRenderer: TextComponent }),
+    textColumn({ field: "exam_name", headerName: examHeader, cellRenderer: TextComponent }),
     textColumn({ field: "specialty_name", headerName: "Specialty", cellRenderer: TextComponent }),
     textColumn({ field: "level_name", headerName: "Level", cellRenderer: TextComponent }),
     textColumn({ field: "semester", headerName: "Semester", hide: true, cellRenderer: TextComponent }),
