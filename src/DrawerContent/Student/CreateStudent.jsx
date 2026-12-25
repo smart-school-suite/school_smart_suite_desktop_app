@@ -24,6 +24,7 @@ import { useGetStudentCreationOptions } from "../../hooks/student/useGetStudentC
 import Button from "../../components/Buttons/Button";
 import "../../styles/formLayout.css";
 import T, { tr } from "../../i18n/T";
+import { translateName } from "../../i18n/serverText";
 
 /*
  * Add students in two steps: pick the specialty they are admitted into,
@@ -642,7 +643,7 @@ function CreateStudent({ handleClose }) {
                       {sources.length > 0 && (
                         <Field label={tr("How did they hear about the school?")} optional>
                           <ChoiceChips
-                            items={sources}
+                            items={sources.map((source) => ({ ...source, name: translateName(source.name), description: translateName(source.description) }))}
                             value={shared.source_id}
                             onChange={(id) => updateShared("source_id", id)}
                             disabled={isPending}

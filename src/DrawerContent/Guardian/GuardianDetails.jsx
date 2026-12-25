@@ -10,7 +10,7 @@ import { assetUrl } from "../../utils/assets";
 import { SECTION_HEADING_CLASS } from "../../utils/finance/additionalFeePayment";
 import { Row, formatDate } from "../Finance/FeeTransactionDetails";
 import T, { tr } from "../../i18n/T";
-import { translateServer } from "../../i18n/serverText";
+import { translateServer, translateName } from "../../i18n/serverText";
 
 const show = (value) => (value === null || value === undefined || value === "" ? "—" : value);
 const capitalize = (value) =>
@@ -154,8 +154,8 @@ function GuardianDetails({ handleClose, drawerData }) {
                   label={tr("Students")}
                   value={students.length === current.length ? students.length : `${current.length} of ${students.length} current`}
                 />
-                <Fact label={tr("Language")} value={capitalize(g.preferred_language)} />
-                <Fact label={tr("Prefers")} value={capitalize(g.preferred_contact_method)} last />
+                <Fact label={tr("Language")} value={capitalize(translateName(g.preferred_language))} />
+                <Fact label={tr("Prefers")} value={capitalize(translateName(g.preferred_contact_method))} last />
               </div>
             </section>
 
@@ -167,7 +167,7 @@ function GuardianDetails({ handleClose, drawerData }) {
                 <ContactLine
                   icon={MessageSquareText}
                   label={tr("Preferred contact method")}
-                  value={capitalize(g.preferred_contact_method)}
+                  value={capitalize(translateName(g.preferred_contact_method))}
                 />
               </div>
             </Section>
