@@ -1,5 +1,5 @@
 import { Icon } from "@iconify/react";
-import { Users } from "lucide-react";
+import { DoorOpen, UserCheck, Users } from "lucide-react";
 import { Badge } from "../components/Renderer/badges";
 import TeacherAvatar from "../components/Card/TeacherAvatar";
 import { useTimetableKind } from "./TimetableKindContext";
@@ -38,7 +38,8 @@ export const sessionInvigilators = (halls = []) => {
  * timetable's lecture card style. A joint exam (shared with other
  * specialties, fixed before generation) carries a badge. The halls and
  * their seats are in the details only, and so is the full invigilator list:
- * the card shows the first invigilator's avatar and how many more there are.
+ * the card shows the first invigilator's avatar and how many halls and
+ * invigilators the exam has.
  * `onOpen` makes the whole card a button that opens them.
  */
 function ExamSessionCard({ slot, onOpen }) {
@@ -106,19 +107,18 @@ function ExamSessionCard({ slot, onOpen }) {
         </div>
       </div>
 
-      {/* The first invigilator with an initials avatar, as on the course cards; everyone is in the details. */}
+      {/* The first invigilator with an initials avatar, as on the course cards, then the hall and
+          invigilator counts; the halls and everyone invigilating are in the details. */}
+      <div className="d-flex flex-row align-items-center gap-2" style={{ minWidth: 0 }}>
       <div
-        className="d-flex flex-row align-items-center gap-2"
+        className="d-flex flex-row align-items-center gap-2 flex-grow-1"
         style={{ minWidth: 0 }}
         title={invigilators.length ? `${invigilatorNames}. ${tr("Invigilators never invigilate a course they teach.")}` : undefined}
       >
         {first ? (
           <>
             <TeacherAvatar teacher={first} size="1.75rem" />
-            <span className="fw-medium text-truncate">
-              {first.name ?? tr("Invigilator")}
-              {invigilators.length > 1 && <span className="text-iron-500 fw-normal"> {tr("+{{count}} more", { count: invigilators.length - 1 })}</span>}
-            </span>
+            <span className="fw-medium text-truncate">{first.name ?? tr("Invigilator")}</span>
           </>
         ) : (
           <>
@@ -126,6 +126,23 @@ function ExamSessionCard({ slot, onOpen }) {
             <span className="font-size-xs text-iron-400">{tr("No invigilator")}</span>
           </>
         )}
+      </div>
+      <div className="d-flex flex-row align-items-center gap-2 flex-shrink-0 font-size-xs text-iron-500 tabular-nums">
+        <span
+          className="d-inline-flex align-items-center gap-1"
+          title={tr("{{count}} halls", { count: halls.length })}
+          aria-label={tr("{{count}} halls", { count: halls.length })}
+        >
+          <DoorOpen size={13} aria-hidden="true" /> {halls.length}
+        </span>
+        <span
+          className="d-inline-flex align-items-center gap-1"
+          title={tr("{{count}} invigilators", { count: invigilators.length })}
+          aria-label={tr("{{count}} invigilators", { count: invigilators.length })}
+        >
+          <UserCheck size={13} aria-hidden="true" /> {invigilators.length}
+        </span>
+      </div>
       </div>
 
       {/* Pinned to the bottom, so times line up across a row of cards with titles of different lengths. */}
