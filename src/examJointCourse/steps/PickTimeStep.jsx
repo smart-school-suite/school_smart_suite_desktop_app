@@ -7,7 +7,7 @@ import { EmptyState, Section, TabPanel, TimeSpan, WizardFooter, WizardStep } fro
 import { formatExamDate } from "../../examTimetable/constraints/fields";
 import { formatDuration, formatTime } from "../../utils/semesterTimetable/timeUtils";
 import Button from "../../components/Buttons/Button";
-import { tr } from "../../i18n/T";
+import T, { tr } from "../../i18n/T";
 /** Milliseconds until the proposal expires, refreshed every 15 seconds. */
 const useTimeLeft = (expiresAt) => {
   const [now, setNow] = useState(() => Date.now());
