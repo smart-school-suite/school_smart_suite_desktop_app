@@ -6,8 +6,10 @@ export const useUpdateResitExam = (handleClose) => {
     const queryClient = useQueryClient();
     return useMutation({ 
         mutationFn:({ resitExamId, updateData }) => updateResitExam({resitExamId, updateData}),
-        onSuccess:() => {
+        onSuccess:(_response, { resitExamId }) => {
             queryClient.invalidateQueries({ queryKey:["resitExams"] })
+            queryClient.invalidateQueries({ queryKey:["resitExam", resitExamId] })
+            queryClient.removeQueries({ queryKey:["resit-exam-update-rules", resitExamId] })
              if(handleClose){
                 handleClose();
              }

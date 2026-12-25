@@ -30,6 +30,12 @@ export const getResitExamDetails = async (resitExamId) => {
   return response.data;
 };
 
+/** What can change on a resit exam, why the rest can't, and the allowed dates. */
+export const getResitExamUpdateRules = async (resitExamId) => {
+  const response = await axiosInstance.get(`resit-exam/${resitExamId}/update-rules`);
+  return response.data;
+};
+
 export const updateResitExam = async ({ resitExamId, updateData }) => {
   const response = await axiosInstance.put(
     `resit-exam/${resitExamId}`,

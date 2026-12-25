@@ -251,7 +251,7 @@ export function ActionComponent(props) {
               title: "Update Resit Exam",
               closeOnOutsideClick: false,
               showHeader: true,
-              size: "md",
+              size: "lg",
             })
           }
         >
