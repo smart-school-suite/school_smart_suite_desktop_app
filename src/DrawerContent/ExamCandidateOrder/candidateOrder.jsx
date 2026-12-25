@@ -29,11 +29,14 @@ export const paperDate = (paper) => {
 /**
  * Papers with the same halls and seat counts get the same candidates in each
  * hall, so they are shown once. Each group keeps its papers in timetable order.
+ * A resit paper (with its own `candidate_count`) seats only its course's
+ * students, so it is never grouped with another.
  */
 export function groupPapers(papers = []) {
   const groups = new Map();
   papers.forEach((paper) => {
-    const key = paper.halls.map((hall) => `${hall.hall_id}:${hall.seats}`).join("|") || `empty-${paper.id}`;
+    const halls = paper.halls.map((hall) => `${hall.hall_id}:${hall.seats}`).join("|");
+    const key = paper.candidate_count != null || !halls ? `paper-${paper.id}` : halls;
     if (!groups.has(key)) groups.set(key, { key, papers: [], halls: paper.halls, unplaced: paper.unplaced ?? [] });
     groups.get(key).papers.push(paper);
   });

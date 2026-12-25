@@ -8,7 +8,7 @@ import EmptyState from "../../components/errors/EmptyState";
 import QueryErrorState from "../../components/errors/QueryErrorState";
 import SearchInput from "../../components/FormComponents/InputComponents/SearchInput";
 import { Badge, BADGE_CONTEXT } from "../../components/Renderer/badges";
-import { useCandidateOrder } from "../../hooks/examCandidateOrder";
+import { useCandidateOrder, useCandidateOrderSource } from "../../hooks/examCandidateOrder";
 import T, { tr } from "../../i18n/T";
 import { groupPapers, HallLine, methodLabel, paperDate, papersLabel } from "./candidateOrder";
 
@@ -22,7 +22,7 @@ export const matches = (candidate, query) =>
  * halls share one list. A search finds the hall a candidate sits in.
  */
 function CandidateHallLists({ drawerData, handleClose }) {
-  const examId = drawerData?.exam_id;
+  const examId = useCandidateOrderSource().idOf(drawerData);
   const { data, isLoading, error, refetch } = useCandidateOrder(examId);
   const order = data?.data;
   const groups = useMemo(() => groupPapers(order?.papers), [order?.papers]);

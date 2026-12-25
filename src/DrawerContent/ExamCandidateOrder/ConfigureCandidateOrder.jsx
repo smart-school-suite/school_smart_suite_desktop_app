@@ -2,7 +2,7 @@ import { CircleCheck, TriangleAlert } from "lucide-react";
 import { useMemo, useState } from "react";
 import { FlowFooter, FlowNote, FlowSkeleton, FlowStep } from "../../components/CreationFlow/CreationFlow";
 import QueryErrorState from "../../components/errors/QueryErrorState";
-import { useCandidateOrder, useConfigureCandidateOrder } from "../../hooks/examCandidateOrder";
+import { useCandidateOrder, useCandidateOrderSource, useConfigureCandidateOrder } from "../../hooks/examCandidateOrder";
 import T, { tr } from "../../i18n/T";
 import CandidateHallLists from "./CandidateHallLists";
 import { groupPapers, HallLine, hallRanges, ORDER_METHODS, paperDate, papersLabel } from "./candidateOrder";
@@ -15,7 +15,8 @@ const STEPS = ["Order", "Hall split"];
  * shows the hall lists.
  */
 function ConfigureCandidateOrder({ drawerData, handleClose }) {
-  const examId = drawerData?.exam_id;
+  const source = useCandidateOrderSource();
+  const examId = source.idOf(drawerData);
   const { data, isLoading, error, refetch } = useCandidateOrder(examId);
   const { mutate: configure, isPending } = useConfigureCandidateOrder();
   const order = data?.data;
@@ -36,7 +37,8 @@ function ConfigureCandidateOrder({ drawerData, handleClose }) {
   }
 
   const candidateCount = order?.candidate_count ?? 0;
-  const short = (order?.papers ?? []).filter((paper) => paper.seat_count < candidateCount);
+  // A resit paper is sat only by the students resitting its course.
+  const short = (order?.papers ?? []).filter((paper) => paper.seat_count < (paper.candidate_count ?? candidateCount));
   const state = order?.order ?? {};
   const context = [order?.exam?.exam_name, order?.exam?.specialty_name].filter(Boolean).join(" · ");
   const save = () =>
@@ -49,10 +51,15 @@ function ConfigureCandidateOrder({ drawerData, handleClose }) {
           <FlowStep number={1} total={STEPS.length} title={tr("How should candidates be ordered?")} context={context}>
             <div className="d-flex flex-column gap-3">
               <span className="text-iron-500">
-                {tr(
-                  "{{count}} candidates fill each paper's halls in this order: the first hall takes the first ones up to its seats, then the next hall.",
-                  { count: candidateCount },
-                )}
+                {source.perPaper
+                  ? tr(
+                      "{{count}} students resit at least one course. Each paper's halls take the students resitting it, in this order: the first hall takes the first ones up to its seats, then the next hall.",
+                      { count: candidateCount },
+                    )
+                  : tr(
+                      "{{count}} candidates fill each paper's halls in this order: the first hall takes the first ones up to its seats, then the next hall.",
+                      { count: candidateCount },
+                    )}
               </span>
               <div className="d-flex flex-column gap-2" role="radiogroup" aria-label={tr("Candidate order")}>
                 {ORDER_METHODS.map((option) => (
@@ -136,7 +143,9 @@ function MethodCard({ option, selected, onSelect }) {
 }
 
 /** One set of papers that use the same halls, and which places of the order each hall takes. */
-export function HallSplit({ group, candidateCount }) {
+export function HallSplit({ group, candidateCount: examCount }) {
+  // A resit paper counts only its own students.
+  const candidateCount = group.papers[0]?.candidate_count ?? examCount;
   const ranges = hallRanges(group.halls, candidateCount);
   const seats = group.halls.reduce((sum, hall) => sum + hall.seats, 0);
   const unplaced = Math.max(0, candidateCount - seats);
@@ -153,7 +162,11 @@ export function HallSplit({ group, candidateCount }) {
         </span>
         <span className="font-size-xs text-iron-500 text-truncate">
           {group.papers.length === 1
-            ? `${dates[0]} · ${group.papers[0].start_time} – ${group.papers[0].end_time}`
+            ? [
+                dates[0],
+                `${group.papers[0].start_time} – ${group.papers[0].end_time}`,
+                group.papers[0].candidate_count != null ? tr("{{count}} candidates", { count: group.papers[0].candidate_count }) : null,
+              ].filter(Boolean).join(" · ")
             : tr("{{count}} papers · {{dates}}", { count: group.papers.length, dates: dates.join(", ") })}
         </span>
       </div>
@@ -185,8 +198,10 @@ export function HallSplit({ group, candidateCount }) {
   );
 }
 
-function ShortNote({ papers, candidateCount }) {
+function ShortNote({ papers, candidateCount: examCount }) {
   const fewest = Math.min(...papers.map((paper) => paper.seat_count));
+  // With resits, the paper short of seats the most says how many it has.
+  const candidateCount = papers.find((paper) => paper.seat_count === fewest)?.candidate_count ?? examCount;
   return (
     <div className="d-flex align-items-start gap-2 rounded-3 border p-2 font-size-xs" style={{ backgroundColor: "var(--surface-card, #fff)" }}>
       <TriangleAlert size={14} className="text-old-lace-500 flex-shrink-0 mt-1" />

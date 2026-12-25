@@ -6,7 +6,7 @@ import { Fact } from "../../components/Details/DetailParts";
 import EmptyState from "../../components/errors/EmptyState";
 import QueryErrorState from "../../components/errors/QueryErrorState";
 import SearchInput from "../../components/FormComponents/InputComponents/SearchInput";
-import { useCandidateOrder } from "../../hooks/examCandidateOrder";
+import { useCandidateOrder, useCandidateOrderSource } from "../../hooks/examCandidateOrder";
 import T, { tr } from "../../i18n/T";
 import { CandidateList, HallCard, matches } from "./CandidateHallLists";
 import { paperDate } from "./candidateOrder";
@@ -28,7 +28,7 @@ function papersByDate(papers = []) {
  * finds the paper and hall a candidate sits in on every date.
  */
 function PaperSeating({ drawerData, handleClose }) {
-  const examId = drawerData?.exam_id;
+  const examId = useCandidateOrderSource().idOf(drawerData);
   const { data, isLoading, error, refetch } = useCandidateOrder(examId);
   const order = data?.data;
   const dates = useMemo(() => papersByDate(order?.papers), [order?.papers]);

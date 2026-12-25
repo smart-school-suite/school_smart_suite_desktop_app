@@ -14,6 +14,7 @@ const ResitInvigilator = React.lazy(
 );
 const ResitResult = React.lazy(() => import("../../pages/Resit/ResitResult"));
 const ResitJointCourseTimetable = React.lazy(() => import("../../pages/Resit/ResitJointCourseTimetable"));
+const ResitCandidateOrder = React.lazy(() => import("../../pages/Resit/ResitCandidateOrder"));
 const ResitRoutes = [
   <Route
     key="ResitCandidate"
@@ -67,6 +68,15 @@ const ResitRoutes = [
       element={
         <Suspense>
           <ResitJointCourseTimetable />
+        </Suspense>
+      }
+    />
+    <Route
+      key="ResitCandidateOrder"
+      path="/resit-timetable/candidate-order"
+      element={
+        <Suspense>
+          <ResitCandidateOrder />
         </Suspense>
       }
     />
