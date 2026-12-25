@@ -1,4 +1,5 @@
 import { parseISO } from "date-fns";
+import { DailyLoadPlayground, InvigilationPlayground, OperationalPeriodPlayground, SessionDurationPlayground } from "./ExamPlaygrounds";
 import { CalendarRange, Check, Clock } from "lucide-react";
 import { useState } from "react";
 import { useDispatch } from "react-redux";
@@ -280,6 +281,7 @@ function DifferentHoursStep({ setup }) {
 export const OperationalPeriodEditor = makeExamConstraintEditor({
   intro: {
     get title() { return tr("When can exams take place?"); },
+    Playground: OperationalPeriodPlayground,
     get description() { return tr("The hours of each exam date. The scheduler never places an exam outside them."); },
     points: [
       tr("Every exam starts and ends between the daily start and end time."),
@@ -550,6 +552,7 @@ function CourseLengthsStep({ setup }) {
 export const SessionDurationEditor = makeExamConstraintEditor({
   intro: {
     get title() { return tr("How long does an exam last?"); },
+    Playground: SessionDurationPlayground,
     get description() { return tr("One length for every exam, with courses that need more or less time."); },
     points: [
       tr("Each course's exam is placed as one sitting of this length."),
@@ -805,6 +808,7 @@ const validLoad = (load) => Number.isInteger(load.max_sessions) && load.max_sess
 export const DailyLoadEditor = makeExamConstraintEditor({
   intro: {
     get title() { return tr("How many exams a day?"); },
+    Playground: DailyLoadPlayground,
     get description() { return tr("Set the fewest and most exams the students sit in one day. Any date can have its own limit."); },
     points: [
       tr("Dates are filled up to the most before more exams go on another date."),
@@ -974,6 +978,7 @@ function InvigilationStep({ setup }) {
 export const InvigilationEditor = makeExamConstraintEditor({
   intro: {
     get title() { return tr("How many invigilators per hall?"); },
+    Playground: InvigilationPlayground,
     get description() { return tr("How many candidates one invigilator watches over."); },
     points: [
       tr("Every hall used by an exam gets its own invigilators, at least one."),

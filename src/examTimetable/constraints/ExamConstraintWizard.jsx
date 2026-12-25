@@ -23,14 +23,15 @@ import T, { tr } from "../../i18n/T";
 /**
  * Every exam constraint drawer follows the semester constraint drawers:
  *
- * 1. An introduction that asks the question the constraint answers, says how the scheduler uses it, gives an
+ * 1. An introduction that asks the question the constraint answers and shows it on an example week to click
+ *    (intro.Playground, see ExamPlaygrounds); without one, it says how the scheduler uses it, gives an
  *    example and outlines the steps.
  * 2. One step per decision (the main value first, then its exceptions).
  * 3. A review of the whole result with a "Change" link back to each step, a named save button and, for a
  *    constraint that can be switched off, a way to stop it.
  *
  * `editor`:
- *   intro: { title, description, points, example }
+ *   intro: { title, description, Playground?, points, example }
  *   steps: [{ step, label, title, description, outline, Component, valid?(ctx) }]
  *     Component gets { setup, constraint, constraints, state, setState, goToStep }.
  *   review: { description, sections(ctx) => [{ label, hint, step, rows: [{ label, value, muted }], empty, render? }] }
@@ -40,7 +41,18 @@ import T, { tr } from "../../i18n/T";
  * ctx is { constraints, setup, state }.
  */
 export function makeExamConstraintEditor(editor) {
-  const Intro = ({ nextStep, drawerData }) => (
+  const Intro = ({ nextStep, drawerData }) =>
+    editor.intro?.Playground ? (
+      <WizardStep
+        title={editor.intro.title ?? drawerData.constraint?.name}
+        description={editor.intro.description ?? drawerData.constraint?.description}
+        footer={<WizardFooter onNext={nextStep} nextLabel={tr("Get started")} />}
+      >
+        <Section label={tr("Try it")}>
+          <editor.intro.Playground />
+        </Section>
+      </WizardStep>
+    ) : (
     <WizardStep
       title={editor.intro?.title ?? drawerData.constraint?.name}
       description={editor.intro?.description ?? drawerData.constraint?.description}
