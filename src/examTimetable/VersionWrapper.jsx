@@ -7,6 +7,7 @@ import { Drawer } from "../components/drawer/Drawer";
 import ToastSuccess from "../components/Toast/ToastSuccess";
 import ToastWarning from "../components/Toast/ToastWarning";
 import { defaultConstraints } from "../Slices/ExamTimetable/examTimetableSlice";
+import { useApplyExamTimetableDefaults } from "../hooks/examTimetableGeneration/useExamTimetableDefaults";
 import { constraintCount } from "../utils/examTimetable/buildRequest";
 import { SCHEDULER_STATUS } from "../utils/semesterTimetable/schedulerStatus";
 import { examTimetableConstraintMap } from "./constraints/constraintMap";
@@ -34,6 +35,8 @@ const collapse = {
 /** Left panel of the exam timetable page: versions of the selected exam and its constraints. */
 function VersionWrapper() {
   const kind = useTimetableKind();
+  // The constraints start from the school's Exam Timetable Settings.
+  useApplyExamTimetableDefaults(kind);
   return (
     <aside className="ctl" aria-label={tr("{{Noun}} timetable versions and constraints", { Noun: kind.Noun })}>
       <div className="ctl-top">
@@ -157,15 +160,16 @@ const CLEARABLE = [
 /**
  * Whether a constraint is set: a request list with entries, the exams-per-day
  * limit turned on, a ratio, or the exam hours and exam length changed from
- * their defaults (they always apply, so clearing them restores the default).
+ * their defaults, the school's Exam Timetable Settings (they always apply, so
+ * clearing them restores the default).
  */
-const isConfigured = (constraints, key) => {
+const isConfigured = (constraints, key, defaults) => {
   const value = constraints?.[key];
   if (Array.isArray(value)) return value.length > 0;
   if (key === "student_daily_load_range") return Boolean(value?.enabled);
   if (key === "candidates_per_invigilator") return Number(value) > 0;
   if (key === "operational_period" || key === "session_duration") {
-    const base = defaultConstraints()[key];
+    const base = defaultConstraints(defaults ?? undefined)[key];
     return Object.keys(base).some((field) => JSON.stringify(value?.[field] ?? null) !== JSON.stringify(base[field]));
   }
   return false;
@@ -179,6 +183,7 @@ function ConstraintNavigator() {
   const { data, isLoading, error } = kind.queries.useConstraints();
   const exam = useKindState((state) => state.exam);
   const values = useKindState((state) => state.constraints);
+  const defaults = useKindState((state) => state.defaults);
   const [query, setQuery] = useState("");
   const [openIds, setOpenIds] = useState(() => new Set(["schedule_constraint"]));
   const [active, setActive] = useState(null);
@@ -208,7 +213,7 @@ function ConstraintNavigator() {
 
   const dispatch = useDispatch();
   const store = useStore();
-  const configured = new Set(CLEARABLE.filter((key) => isConfigured(values, key)));
+  const configured = new Set(CLEARABLE.filter((key) => isConfigured(values, key, defaults)));
   const current = () => store.getState()[kind.stateKey];
 
   // Clearing acts at once and offers Undo, so a click is never lost to a confirm
@@ -243,7 +248,7 @@ function ConstraintNavigator() {
     );
   };
 
-  const reset = (key) => dispatch(kind.actions.setConstraint({ key, value: defaultConstraints()[key] }));
+  const reset = (key) => dispatch(kind.actions.setConstraint({ key, value: defaultConstraints(defaults ?? undefined)[key] }));
 
   const removeConstraint = (constraint) => {
     const previous = { [constraint.key]: current()?.constraints?.[constraint.key] };
