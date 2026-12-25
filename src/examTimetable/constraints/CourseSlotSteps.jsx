@@ -563,7 +563,7 @@ export function makeCourseSlotSteps(rowsOf, key = "course_requested_slot") {
   /**
    * Step 4 of a requested assignment: each exam's halls. Ready-made groups of
    * halls that seat every candidate come first; halls can also be picked one
-   * by one, or left to the scheduler.
+   * by one. Clicking the picked group again unpicks it.
    */
   function HallsStep({ setup, constraints, state }) {
     const kind = useTimetableKind();
@@ -603,18 +603,12 @@ export function makeCourseSlotSteps(rowsOf, key = "course_requested_slot") {
               summary={
                 hallIds.length
                   ? `${namesOf(hallIds)} · ${tr("{{seats}} seats", { seats })}`
-                  : tr("{{count}} candidates · halls chosen by the scheduler", { count: candidates })
+                  : tr("{{count}} candidates · no halls picked yet", { count: candidates })
               }
             >
               <span className="font-size-xs text-iron-500">{tr("{{count}} candidates to seat.", { count: candidates })}</span>
 
               <div className="d-flex flex-column gap-1" role="radiogroup" aria-label={tr("Halls")}>
-                <HallOption
-                  selected={!hallIds.length}
-                  title={tr("Let the scheduler choose")}
-                  caption={tr("The halls with free seats when the timetable is generated.")}
-                  onClick={() => choose([])}
-                />
                 {loading && !groups.length && <span className="cw-tw__skeleton rounded-3" style={{ height: "3rem" }} />}
                 {groups.map((group) => (
                   <HallOption
@@ -628,7 +622,7 @@ export function makeCourseSlotSteps(rowsOf, key = "course_requested_slot") {
                       group.invigilators_needed ? (group.invigilators_needed === 1 ? tr("1 invigilator") : tr("{{count}} invigilators", { count: group.invigilators_needed })) : null,
                     ].filter(Boolean).join(" · ")}
                     tag={group.shared ? tr("Shared") : null}
-                    onClick={() => choose(group.hall_ids)}
+                    onClick={() => choose(matches === group ? [] : group.hall_ids)}
                   />
                 ))}
                 {!loading && groups.length === 0 && (
