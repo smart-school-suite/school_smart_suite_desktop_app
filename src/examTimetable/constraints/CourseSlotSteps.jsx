@@ -10,7 +10,6 @@ import { fromMinutes, isRange, toMinutes } from "../../utils/examTimetable/build
 import { formatDuration } from "../../utils/semesterTimetable/timeUtils";
 import { formatExamDate, SetupNotice } from "./fields";
 import { buildGenerateRequest } from "../../utils/examTimetable/buildRequest";
-import { getExamCourseSlotOptions } from "../../services/examTimetableGeneration";
 import { useKindState } from "../TimetableKindContext";
 import { useTimetableKind } from "../TimetableKindContext";
 import T, { tr } from "../../i18n/T";
@@ -91,22 +90,22 @@ const optionsFor = ({ hours, length, busy, full }) => {
 
 /**
  * The exam timetable checks each time on the server, halls and invigilators
- * included (resit timetables keep the local options). Asked again whenever the
+ * included, for exams and resits alike. Asked again whenever the
  * constraints change, so a pick for one course updates the others' options.
  */
 function useServerOptions({ courses, dates, constraints }) {
   const kind = useTimetableKind();
   const exam = useKindState((state) => state.exam);
-  const enabled = kind.id === "exam" && Boolean(exam?.id) && courses.length > 0 && dates.length > 0;
-  const request = enabled ? buildGenerateRequest(exam, null, constraints) : null;
+  const enabled = Boolean(kind.getSlotOptions) && Boolean(exam?.id) && courses.length > 0 && dates.length > 0;
+  const request = enabled ? buildGenerateRequest(exam, null, constraints, kind.ownerKey) : null;
   if (request) {
-    delete request.exam_id;
+    delete request[kind.ownerKey];
     delete request.version_id;
   }
   const body = request && { ...request, course_ids: courses, dates };
   const query = useQuery({
-    queryKey: ["exam-course-slot-options", exam?.id, body],
-    queryFn: () => getExamCourseSlotOptions(exam.id, body),
+    queryKey: ["course-slot-options", kind.id, exam?.id, body],
+    queryFn: () => kind.getSlotOptions(exam.id, body),
     enabled,
     placeholderData: keepPreviousData,
     staleTime: 30_000,
@@ -130,9 +129,9 @@ const invigilatorsFor = (halls, candidates, ratio) => {
 };
 
 /**
- * Hall groups from capacities alone, for when the server does not check the
- * time (resits): one to three halls seating everyone, none it could do
- * without, fewest halls and fewest empty seats first.
+ * Hall groups from capacities alone, for when the server's check of the time
+ * is not there (it failed, or is still loading): one to three halls seating
+ * everyone, none it could do without, fewest halls and fewest empty seats first.
  */
 const localGroups = (halls, candidates) => {
   if (!candidates) return [];
