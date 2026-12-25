@@ -53,8 +53,9 @@ const dailyMax = (constraints, date) => {
 
 const overlaps = (a, b) => a.start < b.end && b.start < a.end;
 
-// Time tiles: as many as fit a row, each wide enough for "08:00 – 10:00".
-const TILE_GRID = { display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(7.5rem, 1fr))", gap: "0.375rem" };
+// Time pills: as wide as their text, wrapping onto more rows as needed.
+const TILE_ROW = { display: "flex", flexDirection: "row", flexWrap: "wrap", gap: "0.375rem" };
+const SKELETON = { width: "6.5rem", height: "2rem", padding: 0 };
 
 /** "9", "09", "9:3" or "13:30" as the start of a time ("09", "09:3", "13:30"); null for anything else. */
 const asTimeQuery = (text) => {
@@ -395,8 +396,8 @@ export function makeCourseSlotSteps(rowsOf, key = "course_requested_slot") {
                         <span className="font-size-xs text-iron-500">{formatExamDate(date, "MMM")}</span>
                       </span>
                       {loading ? (
-                        <ul className="cw-periods flex-grow-1" style={TILE_GRID} aria-busy="true">
-                          {[0, 1, 2].map((item) => <li key={item} className="cw-period cw-tw__skeleton" />)}
+                        <ul className="cw-periods flex-grow-1" style={TILE_ROW} aria-busy="true">
+                          {[0, 1, 2].map((item) => <li key={item} className="cw-period cw-tw__skeleton" style={SKELETON} />)}
                         </ul>
                       ) : usable.length === 0 ? (
                         <span className={`font-size-xs pt-1 ${full ? "text-warning-emphasis" : "text-iron-500"}`}>
@@ -409,7 +410,7 @@ export function makeCourseSlotSteps(rowsOf, key = "course_requested_slot") {
                       ) : (
                         <ul
                           className="cw-periods flex-grow-1"
-                          style={TILE_GRID}
+                          style={TILE_ROW}
                           role="radiogroup"
                           aria-label={tr("Times on {{date}}", { date: formatExamDate(date, "EEEE d MMMM") })}
                         >
@@ -417,7 +418,7 @@ export function makeCourseSlotSteps(rowsOf, key = "course_requested_slot") {
                             const selected = current?.date === date && current?.start_time === option.start;
                             const where = assignment && option.halls?.length ? hallSummary(option.halls) : null;
                             return (
-                              <li key={option.start} style={{ minWidth: 0 }}>
+                              <li key={option.start}>
                                 <button
                                   type="button"
                                   role="radio"
@@ -425,10 +426,10 @@ export function makeCourseSlotSteps(rowsOf, key = "course_requested_slot") {
                                   title={option.blocked ? tr("This time no longer works: {{reason}}", { reason: option.blocked }) : where ?? undefined}
                                   onClick={() => pick(courseId, date, option)}
                                   className={`cw-period cw-period--pick px-2 py-1 position-relative ${selected ? "is-free" : ""} ${option.blocked ? "is-stale" : ""}`}
-                                  style={{ minWidth: 0 }}
+                                  style={{ width: "auto" }}
                                 >
                                   <span className="cw-period__text" style={{ minWidth: 0 }}>
-                                    <span className="cw-period__range">{option.start} – {option.end}</span>
+                                    <span className={`cw-period__range text-nowrap ${selected ? "fw-semibold" : "fw-medium"}`} style={{ fontSize: "0.8125rem" }}>{option.start} – {option.end}</span>
                                     {option.blocked ? (
                                       <span className="cw-period__length text-truncate">{tr("No longer works")}</span>
                                     ) : (
