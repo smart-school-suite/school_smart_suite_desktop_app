@@ -1,5 +1,5 @@
 import { BadgeRenderer } from "@/components/Renderer/badges";
-import { TeacherAvatarComponent } from "../../../../components/DataTableComponents/TeacherTableAvatar";
+import { AvatarRenderer } from "../../../../components/Renderer/AvatarRenderer";
 import {
   textColumn,
   actionsColumn,
@@ -14,7 +14,7 @@ export function teacherPrefTimeColDefs({ ActionComponent }) {
     textColumn({
       field: "profile_picture",
       headerName: "Avatar",
-      cellRenderer: TeacherAvatarComponent,
+      cellRenderer: AvatarRenderer,
     }),
     textColumn({
       field: "name",
