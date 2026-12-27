@@ -13,6 +13,7 @@ import {
   Rows3,
   Timer,
   User,
+  UserCheck,
   Users,
 } from "lucide-react";
 import { tr } from "../../../i18n/T";
@@ -40,6 +41,18 @@ const KINDS = [
   { key: "operational_period", group: "schedule", name: "operational period", get label() { return tr("School hours"); }, icon: Clock },
   { key: "schedule_period_duration_minutes", group: "schedule", name: "period duration", get label() { return tr("Lesson length"); }, icon: Timer },
   { key: null, group: "teacher", name: "teacher outside preferred hours", get label() { return tr("Preferred hours"); }, icon: Clock },
+  // Exam and resit timetables: the exam scheduler's definition names. Their
+  // exam hours arrive as `exam_operational_period` (see DiagnosticWrapper), so
+  // they don't read as school hours.
+  { key: "course_requested_slot", group: "course", name: "requested exam time", get label() { return tr("Requested exam time"); }, icon: BookOpen },
+  { key: "requested_assignment", group: "course", name: "requested exam assignment", get label() { return tr("Requested assignment"); }, icon: CalendarClock },
+  { key: "hall_requested_slot", group: "room", name: "hall request", get label() { return tr("Hall request"); }, icon: Building2 },
+  { key: "invigilator_requested_slot", group: "invigilator", name: "invigilator request", get label() { return tr("Invigilator request"); }, icon: UserCheck },
+  { key: null, group: "course", name: "joint course exam", get label() { return tr("Joint course"); }, icon: GraduationCap },
+  { key: "course_placement", group: "course", name: "course exam", get label() { return tr("Course exam"); }, icon: BookOpen },
+  { key: "exam_operational_period", group: "schedule", name: "exam hours", get label() { return tr("Exam hours"); }, icon: Clock },
+  { key: "session_duration", group: "schedule", name: "exam length", get label() { return tr("Exam length"); }, icon: Timer },
+  { key: "student_daily_load_range", group: "limit", name: "daily exam load", get label() { return tr("Exams per day"); }, icon: Rows3 },
 ];
 // Longest names first, so "requested free period" wins over shorter overlaps.
 const BY_NAME = [...KINDS].sort((a, b) => b.name.length - a.name.length);
@@ -58,8 +71,11 @@ export const kindFromText = (text) => {
   return BY_NAME.find((kind) => haystack.includes(kind.name)) ?? null;
 };
 
+// A violation is reported under its constraint's key with this suffix.
+const baseType = (type) => String(type ?? "").replace(/_violation$/, "");
+
 export const kindOfIssue = (issue) =>
-  KINDS.find((kind) => kind.key && kind.key === issue?.type) ?? kindFromText(issue?.title);
+  KINDS.find((kind) => kind.key && kind.key === baseType(issue?.type)) ?? kindFromText(issue?.title);
 
 // "the teacher requested slot (Emmanuel Ndi) on Tuesday" → "Emmanuel Ndi"
 // Balanced, so "Algorithms (CSC201)" survives inside the outer parentheses.
@@ -94,6 +110,8 @@ const possessive = (day) => (day ? `${day}'s` : "the");
 // The obstacle definitions' reason() for school hours:
 // "The school day on Tuesday only runs 10:00 – 14:00".
 const SCHOOL_DAY = /^The school day on (\w+) only runs (\d{1,2}:\d{2}\s*[–-]\s*\d{1,2}:\d{2})$/;
+// The exam scheduler's: "Exams on Monday 11 January can only run 08:00 – 12:00".
+const EXAM_DAY = /^Exams on (.+) can only run (\d{1,2}:\d{2}\s*[–-]\s*\d{1,2}:\d{2})$/;
 
 /** Where a session sits against the school day, in the words of a timetabler. */
 const positionIn = (span, window) => {
@@ -126,7 +144,8 @@ export const sharedCause = (problem) => {
   const common = (issues[0].reasons ?? []).filter((reason) => issues.every((issue) => issue.reasons?.includes(reason)));
   if (!common.length) return null;
 
-  const hours = common.map((reason) => SCHOOL_DAY.exec(reason)).find(Boolean);
+  const examHours = common.map((reason) => EXAM_DAY.exec(reason)).find(Boolean);
+  const hours = examHours ?? common.map((reason) => SCHOOL_DAY.exec(reason)).find(Boolean);
   const window = hours ? toSpan(hours[2]) : null;
   const day = hours?.[1] ?? problem?.day_label ?? null;
   const sessions = issues.map((issue) => {
@@ -145,6 +164,19 @@ export const sharedCause = (problem) => {
     const count = issues.length;
     const locked = issues.every((issue) => issue.can_be_changed === false);
     const courses = sessions.every((session) => session.kind?.group === "course");
+    if (examHours) {
+      return {
+        kind: "school_hours",
+        day,
+        window,
+        reasons: common,
+        heading: tr("Exam hours conflict with requested exams"),
+        sentence: tr("{{countWord}} {{value}}exam{{plural}} {{verb}} outside the exam hours of {{day}}.", { countWord: countWord(count), value: locked ? tr("locked ") : "", plural: count === 1 ? "" : "s", verb: count === 1 ? tr("falls") : tr("fall"), day }),
+        constraint: `${tr("Exam hours on {{day}}", { day })}: ${formatSpan(window)}`,
+        constraintLabel: tr("Exam hours on {{day}}", { day }),
+        sessions,
+      };
+    }
     const noun = `${courses ? "course " : ""}session${count === 1 ? "" : "s"}`;
     return {
       kind: "school_hours",
@@ -178,12 +210,17 @@ export const sharedCause = (problem) => {
 /* ------------------------------------------------------------------ */
 
 /** One icon per kind of entity, used the same way everywhere in the drawer. */
-export const ENTITY_ICONS = { teacher: User, course: BookOpen, hall: Building2 };
-const ENTITY_ORDER = { course: 0, teacher: 1, hall: 2 };
-export const ENTITY_LABELS = { get teacher() { return tr("Teacher"); }, get course() { return tr("Course"); }, get hall() { return tr("Hall"); } };
+export const ENTITY_ICONS = { teacher: User, course: BookOpen, hall: Building2, invigilator: UserCheck };
+const ENTITY_ORDER = { course: 0, teacher: 1, invigilator: 1, hall: 2 };
+export const ENTITY_LABELS = {
+  get teacher() { return tr("Teacher"); },
+  get course() { return tr("Course"); },
+  get hall() { return tr("Hall"); },
+  get invigilator() { return tr("Invigilator"); },
+};
 
-// Text::course/teacher/hall fall back to these when a name is unknown; they say nothing.
-const PLACEHOLDER = /^(the |a )?(course|teacher|hall)$/i;
+// Text::course/teacher/hall/invigilator fall back to these when a name is unknown; they say nothing.
+const PLACEHOLDER = /^(the |a |an )?(course|teacher|hall|invigilator|another)$/i;
 const named = (name) => (name && !PLACEHOLDER.test(name.trim()) ? name.trim() : null);
 
 const TIME = String.raw`(\d{1,2}:\d{2}\s*[–-]\s*\d{1,2}:\d{2}|that time)`;
@@ -201,6 +238,111 @@ const at = (time) => [{ value: tidySpan(time) }];
  * Unknown wording becomes a plain-text fact, so nothing is ever dropped.
  */
 const FACTS = [
+  // ── Exam and resit timetables (the exam scheduler's reasons) ──────────
+  {
+    re: rx(String.raw`Exams on (.+) can only run TIME`),
+    make: ([, day, time]) => ({ key: "school_hours", icon: Clock, label: tr("Exam hours on {{day}}", { day }), day, window: toSpan(time), values: at(time), title: tr("Outside the exam hours") }),
+  },
+  {
+    re: rx(String.raw`(.+) already invigilates (?:the (.+) exam|another exam) at TIME`),
+    make: ([, who, course, time]) => ({ key: "invigilator_busy", icon: UserCheck, entity: entity("invigilator", who), label: course ? tr("Invigilating {{course}}", { course }) : tr("Invigilating elsewhere"), values: at(time), title: tr("Invigilator double-booked") }),
+  },
+  {
+    re: rx(String.raw`(.+?) teach(?:es)? (.+), so they cannot invigilate its exam`),
+    make: ([, who, course]) => ({ key: "invigilator_teaches", icon: UserCheck, entity: / and |, /.test(who) ? null : entity("invigilator", who), label: tr("Teaches the course"), values: [{ value: course }], note: / and |, /.test(who) ? who : null, title: tr("Invigilator teaches the course") }),
+  },
+  {
+    re: rx(String.raw`Only (\d+) of the (\d+) invigilators needed are free(?: on .+?)?(?: \((\d+) more are free but teach the course\))?`),
+    make: ([, free, needed, teach]) => ({
+      key: "invigilators_short",
+      icon: Users,
+      label: tr("Invigilators"),
+      values: [{ label: tr("Needed"), value: needed }, { label: tr("Free"), value: free, over: true }],
+      note: teach ? tr("{{count}} more are free but teach the course", { count: teach }) : null,
+      title: tr("Not enough invigilators"),
+    }),
+  },
+  {
+    re: rx(String.raw`Only (\d+) of the (\d+) seats needed are free(?: on .+)?`),
+    make: ([, free, needed]) => ({
+      key: "seats_short",
+      icon: Building2,
+      label: tr("Seats"),
+      values: [{ label: tr("Needed"), value: needed }, { label: tr("Free"), value: free, over: true }],
+      title: tr("Not enough free seats"),
+    }),
+  },
+  {
+    re: rx(String.raw`The requested halls seat (\d+) candidate\(s\) but (\d+) sit the exam`),
+    make: ([, seats, candidates]) => ({
+      key: "halls_small",
+      icon: Building2,
+      label: tr("Requested halls"),
+      values: [{ label: tr("Candidates"), value: candidates }, { label: tr("Seats"), value: seats, over: true }],
+      title: tr("Requested halls are too small"),
+    }),
+  },
+  {
+    re: rx(String.raw`(.+) is already used (?:by the (.+) exam|by another exam) at TIME`),
+    make: ([, hall, course, time]) => ({ key: "hall_busy", icon: Building2, entity: entity("hall", hall), label: course ? tr("Used by {{course}}", { course }) : tr("In use"), values: at(time), title: tr("Hall already in use") }),
+  },
+  {
+    re: rx(String.raw`(.+) of this exam sit other exams at every time left in the period`),
+    make: ([, who]) => ({ key: "candidates_full", icon: Users, label: tr("Candidates"), values: [{ value: who.replace(/^Some candidates$/, tr("Some")) }], note: tr("They sit other exams at every time left"), title: tr("Candidates have no free time left") }),
+  },
+  {
+    re: rx(String.raw`(.+) of this exam already sit (?:the (.+) exam|another exam) on (.+?)(?: at TIME)?`),
+    make: ([, who, course, day, time]) => ({
+      key: "candidates_busy",
+      icon: Users,
+      entity: entity("course", course),
+      label: tr("Candidates sitting another exam"),
+      values: [{ value: who }, time ? { value: tidySpan(time) } : { value: day }].filter(Boolean),
+      title: tr("Candidates sit another exam then"),
+    }),
+  },
+  {
+    re: rx(String.raw`(.+) has (\d+) exam\(s\), fewer than the minimum of (\d+)`),
+    make: ([, day, count, min]) => ({ key: "exam_load_min", icon: Rows3, label: tr("Exams on {{day}}", { day }), day, values: [{ label: tr("Minimum"), value: min }, { label: tr("Placed"), value: count, over: true }], title: tr("Too few exams in a day") }),
+  },
+  {
+    re: rx(String.raw`(.+) already has the maximum of (\d+) exam\(s\)`),
+    make: ([, day, max]) => ({ key: "exam_load_max", icon: Rows3, label: tr("Exams on {{day}}", { day }), day, values: [{ label: tr("Limit"), value: max }], title: tr("Daily exam limit reached") }),
+  },
+  {
+    re: rx("(.+) is requested at TIME that day"),
+    make: ([, course, time]) => ({ key: "course_requested", icon: BookOpen, entity: entity("course", course), label: tr("Requested exam time"), values: at(time), title: tr("Clashes with a requested exam time") }),
+  },
+  {
+    re: rx("(.+) is assigned to TIME that day"),
+    make: ([, course, time]) => ({ key: "requested_assignment", icon: CalendarClock, entity: entity("course", course), label: tr("Requested assignment"), values: at(time), title: tr("Clashes with a requested assignment") }),
+  },
+  {
+    re: rx(String.raw`(.+) already has its exam on (.+) from an earlier request`),
+    make: ([, course, when]) => ({ key: "course_placed", icon: BookOpen, entity: entity("course", course), label: tr("Already placed"), values: [{ value: tidySpan(when) }], title: tr("Course already has an exam") }),
+  },
+  {
+    re: rx("The joint course exam (.+) is fixed at TIME and cannot be moved"),
+    make: ([, course, time]) => ({ key: "joint_course", icon: GraduationCap, entity: entity("course", course), label: tr("Joint course"), locked: true, values: at(time), title: tr("Clashes with a joint course") }),
+  },
+  {
+    re: rx(String.raw`The (.+) exam lasts (\d+) minutes, but (\d+) were requested`),
+    make: ([, course, allowed, requested]) => ({ key: "exam_length", icon: Timer, entity: entity("course", course), label: tr("Exam length"), values: [{ label: tr("Exam"), value: `${allowed} min` }, { label: tr("Requested"), value: `${requested} min`, over: true }], title: tr("Requested time doesn't match the exam length") }),
+  },
+  { re: rx("No exam takes place on (.+)"), make: ([, when]) => ({ key: "no_exam", icon: CalendarX, label: tr("No exam then"), values: [{ value: tidySpan(when) }], title: tr("No exam at that time") }) },
+  {
+    re: rx(String.raw`(.+) is outside the exam period(?: \((.+) to (.+)\))?`),
+    make: ([, day, from, to]) => ({ key: "outside_period", icon: CalendarX, label: tr("Exam period"), values: from ? [{ value: `${from} – ${to}` }] : [], note: tr("{{day}} is outside it", { day }), title: tr("Outside the exam period") }),
+  },
+  { re: rx("No exams are allowed on (.+)"), make: ([, day]) => ({ key: "date_excluded", icon: CalendarX, label: tr("Excluded date"), values: [{ value: day }], title: tr("Date excluded from exams") }) },
+  { re: rx("The exam has no valid start and end dates"), make: () => ({ key: "no_period", icon: CalendarX, label: tr("Exam period"), values: [{ value: tr("Not set") }], title: tr("The exam has no dates") }) },
+  { re: rx("Every date of the exam period is excluded"), make: () => ({ key: "all_excluded", icon: CalendarX, label: tr("Exam period"), values: [{ value: tr("Every date excluded") }], title: tr("No date left for exams") }) },
+  {
+    re: rx(String.raw`The longest exam day only has (\d+) minutes`),
+    make: ([, minutes]) => ({ key: "day_short", icon: Hourglass, label: tr("Longest exam day"), values: [{ value: `${minutes} min`, over: true }], title: tr("Exam longer than the day") }),
+  },
+  { re: rx("No date has a free time long enough for this exam"), make: () => ({ key: "no_time", icon: Hourglass, label: tr("Free time"), values: [{ value: tr("None long enough") }], title: tr("No free time long enough") }) },
+  // ── Semester timetable ────────────────────────────────────────────────
   {
     re: rx(String.raw`The school day on (\w+) only runs TIME`),
     make: ([, day, time]) => ({ key: "school_hours", icon: Clock, label: tr("{{day}} school hours", { day }), day, window: toSpan(time), values: at(time), title: tr("Outside school hours") }),
@@ -338,6 +480,15 @@ const KIND_TITLES = {
   get break_period() { return tr("Break doesn't fit the school day"); },
   get operational_period() { return tr("School day too short"); },
   get schedule_period_duration_minutes() { return tr("Lessons don't fit the day"); },
+  // Exam and resit timetables
+  get course_requested_slot() { return tr("Requested exam time not honoured"); },
+  get requested_assignment() { return tr("Requested assignment can't be used"); },
+  get hall_requested_slot() { return tr("Hall request not honoured"); },
+  get invigilator_requested_slot() { return tr("Invigilator request not honoured"); },
+  get course_placement() { return tr("Course has no exam time"); },
+  get exam_operational_period() { return tr("Exam hours need a change"); },
+  get session_duration() { return tr("Exam longer than the day"); },
+  get student_daily_load_range() { return tr("Exams per day out of range"); },
 };
 
 const entitiesOf = (issue) =>
@@ -408,7 +559,7 @@ export const describeProblem = (problem) => {
   const type = issues[0]?.type;
   let heading;
   if (conflict) heading = conflict.cause?.kind === "school_hours" || conflict.clash ? conflict.heading : titles.length === 1 ? titles[0] : conflict.heading;
-  else heading = titles.length === 1 ? titles[0] : KIND_TITLES[type] ?? problem?.title;
+  else heading = titles.length === 1 ? titles[0] : KIND_TITLES[baseType(type)] ?? problem?.title;
 
   return { heading: heading ?? problem?.title, causes, shared, rows, conflict };
 };
@@ -419,12 +570,16 @@ export const describeProblem = (problem) => {
 
 // What a clash is about, by the kind of request involved. When every request
 // is of one group the heading names it; mixed requests are scheduling requests.
+// Causes that hold every request up on their own: requests that share one aren't competing.
+const SHARED_NOT_CLASH = new Set(["no_exam", "outside_period", "date_excluded", "all_excluded", "no_period"]);
+
 const CONFLICT_BY_GROUP = {
   get teacher() { return tr("Teacher availability conflict"); },
   get room() { return tr("Room allocation conflict"); },
   get course() { return tr("Overlapping course assignments"); },
   get limit() { return tr("Conflicting daily limits"); },
   get schedule() { return tr("Conflicting school hours"); },
+  get invigilator() { return tr("Invigilator availability conflict"); },
 };
 
 const joinLabels = (labels) =>
@@ -453,9 +608,11 @@ export const describeConnected = (problem) => {
   const count = issues.length;
 
   // A shared obstacle explains the group better than any overlap between the
-  // requests: two locked sessions both outside school hours are not a clash.
+  // requests: two locked sessions both outside school hours are not a clash,
+  // nor are a hall and an invigilator requested when no exam takes place.
   const cause = sharedCause(problem);
-  if (cause && (cause.kind === "school_hours" || !overlap)) {
+  const notAClash = cause?.reasons?.length > 0 && cause.reasons.every((reason) => SHARED_NOT_CLASH.has(factOf(reason).key));
+  if (cause && (cause.kind === "school_hours" || !overlap || notAClash)) {
     return { clash: false, heading: cause.heading, subject: null, slot: null, sentence: cause.sentence, cause };
   }
 
@@ -503,7 +660,8 @@ export const shortStep = (step) => {
 
   switch (step?.action) {
     case "move": {
-      const to = [change.day?.to, change.time?.to && tidySpan(change.time.to)].filter(Boolean).join(" ");
+      // Semester moves change the day, exam moves the date.
+      const to = [(change.day ?? change.date)?.to, change.time?.to && tidySpan(change.time.to)].filter(Boolean).join(" ");
       if (target && to) return `Move ${target} to ${to}`;
       break;
     }
@@ -511,8 +669,8 @@ export const shortStep = (step) => {
       if (target) return `Drop the ${target}`;
       break;
     case "replace": {
-      const swap = change.teacher_id ?? change.hall_id;
-      if (swap) return `${change.teacher_id ? tr("Teacher") : tr("Hall")} ${swap.to} instead of ${swap.from}`;
+      const swap = change.teacher_id ?? change.invigilator_id ?? change.hall_id;
+      if (swap) return `${change.teacher_id ? tr("Teacher") : change.invigilator_id ? tr("Invigilator") : tr("Hall")} ${swap.to} instead of ${swap.from}`;
       break;
     }
     case "relax":
@@ -541,6 +699,16 @@ const STEP_PHRASES = [
   [rx(String.raw`Use (teacher|hall) (.+) instead for this class on .+`), ([, , name]) => tr("Use {{name}} instead", { name }), null],
   [rx(String.raw`Move the break on (\w+) to TIME`), ([, day, time]) => tr("Move {{day}}'s break to {{tidySpan}}", { day, tidySpan: tidySpan(time) }), "Move the break"],
   [rx(String.raw`Have no break on (\w+)`), ([, day]) => tr("No break on {{day}}", { day }), "Remove the break"],
+  // Exam and resit timetables
+  [rx(String.raw`Open (.+) for exams from (.+) \(it is (.+) now\)`), ([, day, to]) => tr("Exam hours on {{day}}: {{to}}", { day, to: tidySpan(to) }), "Extend the exam hours"],
+  [rx(String.raw`Allow exams on (.+) \(it is excluded now\)`), ([, day]) => tr("Allow exams on {{day}}", { day }), "Allow the excluded date"],
+  [rx("Allow exams on the excluded dates of the exam period"), () => tr("Allow exams on the excluded dates"), "Allow the excluded dates"],
+  [rx(String.raw`Use the normal exam hours on (.+)`), ([, day]) => tr("Normal exam hours on {{day}}", { day }), "Use the normal exam hours"],
+  [rx(String.raw`Make the (.+) exam last (\d+) minutes \(it is (\d+) now\)`), ([, course, n, from]) => tr("{{course}}: {{from}} → {{n}} min", { course, from, n }), "Change the exam length"],
+  [rx(String.raw`Use one invigilator per (\d+) candidates \(it is one per (\d+) now\)`), ([, n, from]) => tr("One invigilator per {{n}} candidates (now {{from}})", { n, from }), "Need fewer invigilators"],
+  [rx(String.raw`Add (.+) to the assignment so every candidate has a seat`), ([, halls]) => tr("Add {{halls}}", { halls }), "Add halls"],
+  [rx(String.raw`Change the requested time to TIME to match the (\d+)-minute exam`), ([, time, n]) => tr("Request {{time}} ({{n}} min)", { time: tidySpan(time), n }), "Fit the requested time"],
+  [rx(String.raw`Use (?:hall|invigilator) (.+?)(?: instead of (.+))?`), ([, name, from]) => (from ? tr("{{name}} instead of {{from}}", { name, from }) : tr("Use {{name}}", { name })), null],
 ];
 const phraseOf = (step) => {
   for (const [re, say, decision] of STEP_PHRASES) {
@@ -638,15 +806,18 @@ export const wordOption = (option, cause = null) => {
   const phrase = steps.length === 1 ? phraseOf(step) : null;
   if (phrase?.decision) decision = phrase.decision;
   else if (steps.length === 1 && step) {
-    if (step.action === "replace") decision = swap.teacher_id ? tr("Use another teacher") : swap.hall_id ? tr("Use another hall") : null;
+    if (step.action === "replace") decision = swap.teacher_id ? tr("Use another teacher") : swap.invigilator_id ? tr("Use another invigilator") : swap.hall_id || swap.hall_ids ? tr("Use another hall") : null;
     else if (step.action === "relax") decision = swap.allow_outside_preference ? tr("Allow outside preferred hours") : tr("Raise the limit");
     else if (VERB[step.action] && kind) decision = `${VERB[step.action]} ${lower(kind.label)}`;
   }
-  // A single move reads best as the change itself: "11:00–12:00 → 14:00–15:00".
+  // A single move reads best as the change itself: "11:00–12:00 → 14:00–15:00",
+  // or for an exam moved to another date "Monday 11 January → Tuesday 12 January".
   const moved = steps.length === 1 && step.action === "move" && kind && swap.time?.from && swap.time?.to;
+  const movedDate = steps.length === 1 && step.action === "move" && kind && !moved && swap.date?.from && swap.date?.to;
   let sentence =
     phrase?.text ??
-    (moved ? [swap.day?.to && `${swap.day.to},`, `${tidySpan(swap.time.from)} → ${tidySpan(swap.time.to)}`].filter(Boolean).join(" ") : null) ??
+    (moved ? [(swap.day ?? swap.date)?.to && `${(swap.day ?? swap.date).to},`, `${tidySpan(swap.time.from)} → ${tidySpan(swap.time.to)}`].filter(Boolean).join(" ") : null) ??
+    (movedDate ? `${swap.date.from} → ${swap.date.to}` : null) ??
     friendly(option?.summary || title);
   // "Remove free period on Tuesday 13:00–14:00" only restates "Drop free period"
   // inside a problem that already names the day and time.
@@ -693,7 +864,7 @@ export const groupOptions = (options = [], cause = null) => {
 
 // Everything a problem says about itself: its titles and description, the
 // kinds of request involved, each issue's reasons, time and the teachers,
-// courses and halls it affects. Solutions are left out on purpose, so a
+// invigilators, courses and halls it affects. Solutions are left out on purpose, so a
 // search for a teacher finds their problems, not every swap proposing them.
 const problemText = (problem) => {
   const issues = problem?.issues ?? [];

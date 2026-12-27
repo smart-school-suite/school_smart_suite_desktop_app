@@ -113,7 +113,12 @@ export default SemesterTimetableError;
  * and `normalize` turns another timetable's response into the semester shape
  * ({ summary, days[{ day, day_label, problems[] }], setup_problems[] }).
  */
-export function TimetableResolution({ version, query, apply, onOpenVersion, handleClose, normalize }) {
+const SEMESTER_COPY = {
+  get searchPlaceholder() { return tr("Search teachers, courses or problems…"); },
+  get searchHint() { return tr("Try a teacher, course, hall or problem name."); },
+};
+
+export function TimetableResolution({ version, query, apply, onOpenVersion, handleClose, normalize, copy = SEMESTER_COPY }) {
   const versionId = version?.id;
   const { data, isLoading, isFetching, error, refetch } = query;
   const insight = useMemo(() => (normalize ? normalize(data?.data) : data?.data), [data, normalize]);
@@ -223,6 +228,7 @@ export function TimetableResolution({ version, query, apply, onOpenVersion, hand
                   onRecommend={selectRecommended}
                   query={search}
                   onQuery={setSearch}
+                  searchPlaceholder={copy.searchPlaceholder}
                 />
                 <div className="d-flex flex-column gap-3 px-2 pt-1 pb-3">
                   {visibleDays.length === 0 && (
@@ -231,7 +237,7 @@ export function TimetableResolution({ version, query, apply, onOpenVersion, hand
                       <span className="font-size-xs text-iron-500">
                         {dayFilter !== "all" && matchedDays.some((day) => day.problems?.length)
                           ? tr("Other days have matches. Choose All to see them.")
-                          : tr("Try a teacher, course, hall or problem name.")}
+                          : copy.searchHint}
                       </span>
                       <Button variant="link" size="sm" className="px-0 font-size-xs" onClick={() => setSearch("")}>
                         <T>Clear search</T>
@@ -437,7 +443,7 @@ export function SetupProblems({ problems, onNavigate }) {
  * under the drawer header, which sits outside it) while the summary scrolls
  * away. A hairline appears only once it is stuck, so nothing shifts.
  */
-function Toolbar({ days, dayFilter, onDayFilter, canRecommend, onRecommend, query, onQuery }) {
+function Toolbar({ days, dayFilter, onDayFilter, canRecommend, onRecommend, query, onQuery, searchPlaceholder }) {
   const ref = useRef(null);
   const sentinel = useRef(null);
   const searchButton = useRef(null);
@@ -584,7 +590,7 @@ function Toolbar({ days, dayFilter, onDayFilter, canRecommend, onRecommend, quer
                   size="sm"
                   value={query}
                   onChange={onQuery}
-                  placeholder={tr("Search teachers, courses or problems…")}
+                  placeholder={searchPlaceholder}
                   enableShortcut={false}
                   autoFocus={searchOpen && !query}
                 />
