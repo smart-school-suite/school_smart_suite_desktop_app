@@ -97,7 +97,7 @@ function ProblemActions() {
   return (
     <div className="d-flex flex-row align-items-center gap-2">
       <GenerateButton label={tr("Try Again")} variant="outline" />
-      <DrawerTrigger title={tr("Problems & solutions")} drawerChildren={DiagnosticWrapper}>
+      <DrawerTrigger title={tr("Problems & solutions")} size={DRAWER_SIZE.LG} drawerChildren={DiagnosticWrapper}>
         <Button><T>View and Fix Problems</T></Button>
       </DrawerTrigger>
     </div>
