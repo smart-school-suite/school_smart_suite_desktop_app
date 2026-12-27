@@ -14,9 +14,10 @@ import {
   useOrderManyCandidateOrders,
 } from "../../hooks/examCandidateOrder";
 import T, { tr } from "../../i18n/T";
-import { downloadCandidateSheets, sittingDate, sittingTime } from "./candidateSheetsPdf";
+import { downloadCandidateSheets, sheetPages, sittingDate, sittingTime } from "./candidateSheetsPdf";
+import SheetPreview from "./SheetPreview";
 
-const STEPS = 3;
+const STEPS = 4;
 
 /** The exams grouped by what they are (one exam type in one year), every specialty together. */
 function examGroups(exams = []) {
@@ -99,6 +100,7 @@ function DownloadCandidateLists({ handleClose }) {
 
   const sittings = (sheets.data?.data?.sittings ?? []).filter((sitting) => dates.includes(sitting.date));
   const chosen = sittings.filter((sitting) => !skipped.includes(sitting.key));
+  const pages = sheetPages(chosen, { door, entrance });
   const notReady = (sheets.data?.data?.exams ?? []).filter((exam) => exam.order?.status !== "configured");
   const examLabel = examLabelOf(group);
   const toggleDate = (date) => setDates((current) => (current.includes(date) ? current.filter((d) => d !== date) : [...current, date].sort()));
@@ -128,7 +130,8 @@ function DownloadCandidateLists({ handleClose }) {
   const primary = {
     1: { label: tr("Next"), can: Boolean(group), run: () => setStep(2) },
     2: { label: tr("Next"), can: dates.length > 0, run: () => setStep(3) },
-    3: { label: tr("Download PDF"), can: chosen.length > 0 && (door || entrance) && !order.isPending, run: download },
+    3: { label: tr("Preview"), can: pages.length > 0 && !order.isPending, run: () => setStep(4) },
+    4: { label: tr("Download PDF"), can: pages.length > 0, run: download },
   }[step];
 
   return (
@@ -197,7 +200,7 @@ function DownloadCandidateLists({ handleClose }) {
         )}
 
         {step === 3 && (
-          <FlowStep number={3} total={STEPS} title={tr("Check and download")} context={examLabel}>
+          <FlowStep number={3} total={STEPS} title={tr("What should be printed?")} context={examLabel}>
             <div className="d-flex flex-column gap-3">
               {notReady.length > 0 && (
                 <div className="border rounded-3 p-2 d-flex flex-column gap-2" style={{ backgroundColor: "var(--surface-card, #fff)" }}>
@@ -277,14 +280,14 @@ function DownloadCandidateLists({ handleClose }) {
                 />
                 </ChoiceList>
               </div>
-              {chosen.length > 0 && (door || entrance) && (
-                <FlowNote>
-                  {door && count(chosen.reduce((sum, sitting) => sum + sitting.halls.length, 0), "door list", "door lists")}
-                  {door && entrance ? " · " : ""}
-                  {entrance && count(chosen.length, "entrance list", "entrance lists")}
-                </FlowNote>
-              )}
+              {pages.length > 0 && <FlowNote>{count(pages.length, "list to print", "lists to print")}</FlowNote>}
             </div>
+          </FlowStep>
+        )}
+
+        {step === 4 && (
+          <FlowStep number={4} total={STEPS} title={tr("Preview")} context={examLabel}>
+            <SheetPreview pages={pages} examLabel={examLabel} />
           </FlowStep>
         )}
       </div>
