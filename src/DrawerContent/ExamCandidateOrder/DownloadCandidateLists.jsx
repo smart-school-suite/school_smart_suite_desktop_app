@@ -202,6 +202,9 @@ function DownloadCandidateLists({ handleClose }) {
         {step === 3 && (
           <FlowStep number={3} total={STEPS} title={tr("What should be printed?")} context={examLabel}>
             <div className="d-flex flex-column gap-3">
+              <FlowNote>
+                {tr("Candidates are shared among halls by hall capacity. The lists give each candidate a hall, not a seat: the invigilators seat them.")}
+              </FlowNote>
               {notReady.length > 0 && (
                 <div className="border rounded-3 p-2 d-flex flex-column gap-2" style={{ backgroundColor: "var(--surface-card, #fff)" }}>
                   <span className="d-flex align-items-center gap-2 fw-medium">
@@ -223,7 +226,7 @@ function DownloadCandidateLists({ handleClose }) {
                     <Button size="sm" variant="secondary" icon={ListOrdered} loading={order.isPending} onClick={orderMissing}>
                       <T>Order them alphabetically</T>
                     </Button>
-                    <span className="font-size-xs text-iron-500"><T>Otherwise their halls show seat counts only.</T></span>
+                    <span className="font-size-xs text-iron-500"><T>Otherwise their halls show how many they hold, without names.</T></span>
                   </div>
                 </div>
               )}
@@ -251,7 +254,7 @@ function DownloadCandidateLists({ handleClose }) {
                       .join(" · ")}
                     note={
                       sitting.unplaced.length
-                        ? tr("{{count}} without a seat: the halls are full", {
+                        ? tr("{{count}} without a hall: the halls are full", {
                             count: sitting.unplaced.reduce((sum, item) => sum + item.count, 0),
                           })
                         : null
@@ -269,14 +272,14 @@ function DownloadCandidateLists({ handleClose }) {
                   selected={door}
                   onSelect={() => setDoor(!door)}
                   title={tr("Door lists")}
-                  detail={tr("One page per hall: who sits there, with seat numbers. Also the invigilators' roll call.")}
+                  detail={tr("One page per hall: who sits there. Also the invigilators' roll call.")}
                 />
                 <ChoiceRow
                   type="checkbox"
                   selected={entrance}
                   onSelect={() => setEntrance(!entrance)}
                   title={tr("Entrance list")}
-                  detail={tr("Every candidate A to Z with their hall and seat, for the main notice board.")}
+                  detail={tr("Every candidate A to Z with their hall, for the main notice board.")}
                 />
                 </ChoiceList>
               </div>

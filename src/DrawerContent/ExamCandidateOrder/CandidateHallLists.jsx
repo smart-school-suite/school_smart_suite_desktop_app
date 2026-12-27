@@ -63,7 +63,7 @@ function CandidateHallLists({ drawerData, handleClose }) {
           const label = seated.length
             ? seated.map((hall) => hall.hall_name).join(", ")
             : item.unplaced.some((c) => matches(c, needle))
-              ? tr("no seat")
+              ? tr("no hall")
               : null;
           return label && (groups.length > 1 ? `${papersLabel(item.papers, 1)}: ${label}` : label);
         })
@@ -164,7 +164,7 @@ function CandidateHallLists({ drawerData, handleClose }) {
                 hall={hall}
                 summary={
                   hall.candidates.length
-                    ? tr("{{first}} – {{last}} · {{count}} candidates", { first, last, count: hall.candidates.length })
+                    ? tr("No. {{first}} – {{last}} in the order · {{count}} candidates", { first, last, count: hall.candidates.length })
                     : tr("No candidates")
                 }
                 list={list}
@@ -178,10 +178,10 @@ function CandidateHallLists({ drawerData, handleClose }) {
             <div className="rounded-4 border p-2 d-flex flex-column gap-2" style={{ backgroundColor: "var(--surface-card, #fff)" }}>
               <span className="d-flex align-items-center gap-1 fw-medium text-old-lace-700">
                 <TriangleAlert size={14} />
-                {tr("{{count}} without a seat", { count: unplaced.length })}
+                {tr("{{count}} without a hall", { count: unplaced.length })}
               </span>
               <span className="font-size-xs text-iron-500">
-                <T>These papers have fewer seats than candidates. Generate the timetable again with more halls to seat them.</T>
+                <T>These papers' halls hold fewer candidates than sit them. Generate the timetable again with more halls to give everyone a hall.</T>
               </span>
               <CandidateList list={unplaced.filter((c) => matches(c, needle))} />
             </div>
@@ -238,7 +238,7 @@ export function CandidateList({ list }) {
     <ol className="list-unstyled m-0 d-flex flex-column scrollbar-sm overflow-auto" style={{ maxHeight: "16rem" }}>
       {list.map((candidate) => (
         <li key={candidate.candidate_id} className="d-flex align-items-center gap-2 py-1 font-size-xs" style={{ minWidth: 0 }}>
-          <span className="text-iron-400 tabular-nums text-end flex-shrink-0" style={{ width: "2rem" }}>
+          <span className="text-iron-400 tabular-nums text-end flex-shrink-0" style={{ width: "2rem" }} title={tr("Place in the order")}>
             {candidate.position}
           </span>
           <span className="text-truncate flex-grow-1" title={candidate.name}>{candidate.name}</span>

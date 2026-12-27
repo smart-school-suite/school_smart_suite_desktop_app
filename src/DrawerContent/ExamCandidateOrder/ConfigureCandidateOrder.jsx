@@ -53,11 +53,11 @@ function ConfigureCandidateOrder({ drawerData, handleClose }) {
               <span className="text-iron-500">
                 {source.perPaper
                   ? tr(
-                      "{{count}} students resit at least one course. Each paper's halls take the students resitting it, in this order: the first hall takes the first ones up to its seats, then the next hall.",
+                      "{{count}} students resit at least one course. Each paper's halls take the students resitting it, in this order: the first hall takes the first ones up to its capacity, then the next hall. The invigilators seat them inside each hall.",
                       { count: candidateCount },
                     )
                   : tr(
-                      "{{count}} candidates fill each paper's halls in this order: the first hall takes the first ones up to its seats, then the next hall.",
+                      "{{count}} candidates fill each paper's halls in this order: the first hall takes the first ones up to its capacity, then the next hall. The invigilators seat them inside each hall.",
                       { count: candidateCount },
                     )}
               </span>
@@ -190,7 +190,7 @@ export function HallSplit({ group, candidateCount: examCount }) {
         {unplaced > 0 && (
           <span className="d-flex align-items-center gap-1 font-size-xs text-old-lace-700">
             <TriangleAlert size={13} className="flex-shrink-0" />
-            {tr("The last {{count}} candidates have no seat on these papers.", { count: unplaced })}
+            {tr("The last {{count}} candidates have no hall on these papers.", { count: unplaced })}
           </span>
         )}
       </div>
@@ -206,8 +206,8 @@ function ShortNote({ papers, candidateCount: examCount }) {
     <div className="d-flex align-items-start gap-2 rounded-3 border p-2 font-size-xs" style={{ backgroundColor: "var(--surface-card, #fff)" }}>
       <TriangleAlert size={14} className="text-old-lace-500 flex-shrink-0 mt-1" />
       <span className="text-iron-500">
-        <T>Some papers have fewer seats than candidates.</T>{" "}
-        {tr("{{papers}} papers seat as few as {{seats}} of {{count}}. Generate the timetable again with more halls, or the last candidates in the order sit without a hall.", {
+        <T>Some papers' halls hold fewer candidates than sit them.</T>{" "}
+        {tr("{{papers}} papers hold as few as {{seats}} of {{count}}. Generate the timetable again with more halls, or the last candidates in the order sit without a hall.", {
           papers: papers.length,
           seats: fewest,
           count: candidateCount,
