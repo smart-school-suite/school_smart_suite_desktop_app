@@ -3,6 +3,7 @@ import {
   actionsColumn,
   dateColumn,
   numberColumn,
+  richTextColumn,
 } from "@/utils/table/columns";
 import { BadgeRenderer } from "@/components/Renderer/badges";
 import TextComponent from "../../../../components/DataTableComponents/TextComponent";
@@ -15,12 +16,7 @@ export function eventCategoryColDefs({ ActionComponent }) {
       hide: false,
       cellRenderer: TextComponent,
     }),
-    textColumn({
-      field: "description",
-      headerName: "Description",
-      hide: false,
-      cellRenderer: TextComponent,
-    }),
+    richTextColumn({ field: "description", headerName: "Description", hide: false }),
      textColumn({
       field: "status",
       headerName: "Status",
@@ -58,12 +54,7 @@ export function schoolEventColDefs({ ActionComponent }) {
       valueGetter: (params) => params.data?.title || "Untitled draft",
       cellRenderer: TextComponent,
     }),
-    textColumn({
-      field: "description",
-      headerName: "Description",
-      hide: true,
-      cellRenderer: TextComponent,
-    }),
+    richTextColumn({ field: "description", headerName: "Description", hide: true }),
     textColumn({
       field: "category_name",
       headerName: "Category",

@@ -2,9 +2,9 @@ import { BadgeRenderer } from "@/components/Renderer/badges";
 import {
   textColumn,
   actionsColumn,
-  dateColumn
+  dateColumn,
+  richTextColumn,
 } from "@/utils/table/columns";
-import { htmlToPlainText } from "../../../richText/richText";
 import TextComponent from "../../../../components/DataTableComponents/TextComponent";
 export function expenseCategoryColDefs({ ActionComponent }) {
   return [
@@ -14,16 +14,7 @@ export function expenseCategoryColDefs({ ActionComponent }) {
       hide: false,
       cellRenderer: TextComponent,
     }),
-    textColumn({
-      field: "description",
-      // Saved by the rich text editor as HTML; show its plain text.
-      valueGetter: (params) => htmlToPlainText(params.data?.description),
-      headerName: "Description",
-      hide: false,
-      cellRenderer: TextComponent,
-      cellRendererParams: { preserveCase: true },
-      tooltipValueGetter: (params) => htmlToPlainText(params.data?.description),
-    }),
+    richTextColumn({ field: "description", headerName: "Description", hide: false }),
      textColumn({
       field: "status",
       headerName: "Status",

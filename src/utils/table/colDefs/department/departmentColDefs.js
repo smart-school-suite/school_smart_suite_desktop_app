@@ -4,6 +4,7 @@ import {
   actionsColumn,
   dateColumn,
   numberColumn,
+  richTextColumn,
 } from "@/utils/table/columns";
 import TextComponent from "../../../../components/DataTableComponents/TextComponent";
 import CurrencyComponent from "../../../../components/DataTableComponents/CurrencyComponent";
@@ -15,12 +16,7 @@ export function departmentColDefs({ ActionComponent }) {
       hide: false,
       cellRenderer: TextComponent,
     }),
-    textColumn({
-      field: "description",
-      headerName: "Description",
-      hide: false,
-      cellRenderer: TextComponent,
-    }),
+    richTextColumn({ field: "description", headerName: "Description", hide: false }),
     textColumn({
       field: "status",
       headerName: "Status",
