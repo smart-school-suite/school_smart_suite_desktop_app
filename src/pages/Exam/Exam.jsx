@@ -1,5 +1,5 @@
 import { Icon } from "@iconify/react";
-import { FilePen, FileSliders, ReceiptText, Trash2 } from "lucide-react";
+import { FilePen, FileSliders, ReceiptText, Trash2, ArrowUpFromLine } from "lucide-react";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { useDispatch, useSelector } from "react-redux";
 import Button from "../../components/Buttons/Button";
@@ -89,7 +89,7 @@ function Exam() {
             <div className="d-flex flex-row align-items-center gap-2">
               <JobPopOver category={"Exam"} />
               <ModalButton>
-                <Button variant="secondary" iconRight="tabler:arrow-down">
+                <Button variant="secondary" iconRight={ArrowUpFromLine}>
                   <T>Import</T>
                 </Button>
               </ModalButton>

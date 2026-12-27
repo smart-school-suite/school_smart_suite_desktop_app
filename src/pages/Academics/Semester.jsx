@@ -1,5 +1,5 @@
 import { DRAWER_SIZE, MODAL_SIZE } from "@/constants/ui";
-import { ArrowDown, FilePen, ReceiptText } from "lucide-react";
+import { FilePen, ReceiptText, ArrowUpFromLine } from "lucide-react";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { useSelector } from "react-redux";
 import CreateSemester from "../../DrawerContent/Semester/CreateSemester";
@@ -80,7 +80,7 @@ function Semester() {
             <div className="d-flex flex-row align-items-center gap-2">
               <JobPopOver />
               <ModalButton>
-                <Button variant="secondary" iconRight={ArrowDown}>
+                <Button variant="secondary" iconRight={ArrowUpFromLine}>
                   <T>Import</T>
                 </Button>
               </ModalButton>

@@ -1,5 +1,5 @@
 import { Icon } from "@iconify/react";
-import { ArrowDown, ReceiptText, Trash2, UserRoundCheck } from "lucide-react";
+import { ReceiptText, Trash2, UserRoundCheck, ArrowUpFromLine } from "lucide-react";
 import HorizontalLine from "../../components/DashedLine/HorizontalLine";
 import React, {
   useCallback,
@@ -145,7 +145,7 @@ function StudentDropOuts() {
                       importModuleColDefs: studentColDefs,
                     }}
                   >
-                    <Button variant="secondary" iconRight={ArrowDown}>
+                    <Button variant="secondary" iconRight={ArrowUpFromLine}>
                       <T>Import</T>
                     </Button>
                   </ModalButton>

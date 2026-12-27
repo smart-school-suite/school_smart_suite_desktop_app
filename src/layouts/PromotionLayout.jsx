@@ -1,5 +1,5 @@
 import { motion } from "framer-motion";
-import { Podium } from "lucide-react";
+import { Podium, ArrowUpFromLine } from "lucide-react";
 import { useSelector } from "react-redux";
 import { Outlet, useNavigate } from "react-router-dom";
 import { ModalButton } from "../components/DataTableComponents/ActionComponent";
@@ -55,7 +55,7 @@ function PromotionLayout() {
               <JobPopOver category={"Resit Fee"} />
               <ModalButton
               >
-                <Button variant="secondary" iconRight="tabler:arrow-down">
+                <Button variant="secondary" iconRight={ArrowUpFromLine}>
                   <T>Import</T>
                 </Button>
               </ModalButton>
