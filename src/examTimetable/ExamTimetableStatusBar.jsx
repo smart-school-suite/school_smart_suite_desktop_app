@@ -6,6 +6,7 @@ import {
 } from "lucide-react";
 import { useState } from "react";
 import DrawerTrigger from "../components/drawer/DrawerTrigger";
+import { DRAWER_SIZE } from "@/constants/ui";
 import CustomModal from "../components/Modals/Modal";
 import { SCHEDULER_STATUS } from "../utils/semesterTimetable/schedulerStatus";
 import ActivateExamTimetableVersion from "./ActivateExamTimetableVersion";
@@ -71,7 +72,7 @@ function ExamTimetableStatusBar({ examCount }) {
 
       <div className="d-flex align-items-center gap-2 flex-shrink-0">
         {isPartial && (
-          <DrawerTrigger title={tr("Problems & solutions")} drawerChildren={DiagnosticWrapper}>
+          <DrawerTrigger title={tr("Problems & solutions")} size={DRAWER_SIZE.LG} drawerChildren={DiagnosticWrapper}>
             <Button variant="secondary" size="sm" className="text-nowrap"><T>Review requests</T></Button>
           </DrawerTrigger>
         )}
