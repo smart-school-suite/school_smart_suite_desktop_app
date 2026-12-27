@@ -11,6 +11,8 @@ export const additionalFeeKeys = {
   transactions: ["additionalFeeTransactions"],
   transaction: (transactionId) => ["additionalFeetransaction", transactionId],
   categories: ["additionalFeeCategories"],
+  /** Under the categories key, so a category change refreshes its details too. */
+  categoryDetail: (categoryId) => ["additionalFeeCategories", "detail", categoryId],
 };
 
 /**
@@ -19,6 +21,8 @@ export const additionalFeeKeys = {
  */
 export const invalidateAdditionalFees = (queryClient, feeIds = []) => {
   queryClient.invalidateQueries({ queryKey: additionalFeeKeys.list });
+  // A category's details sum what was billed and paid under it.
+  queryClient.invalidateQueries({ queryKey: ["additionalFeeCategories", "detail"] });
   [].concat(feeIds ?? [])
     .filter(Boolean)
     .forEach((feeId) => queryClient.invalidateQueries({ queryKey: additionalFeeKeys.detail(feeId) }));

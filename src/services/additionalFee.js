@@ -10,6 +10,12 @@ export const deleteAdditionalFeeCategory = async (categoryId) => {
      return response.data;
 }
 
+// One category with what was billed, paid and still owed under it, and its latest fees.
+export const getAdditionalFeeCategoryDetails = async (categoryId) => {
+     const response = await axiosInstance.get(`additional-fee-category/${categoryId}`);
+     return response.data;
+};
+
 export const getAdditionalFeeCategory = async () => {
      const response = await axiosInstance.get("additional-fee-category");
      return response.data;
