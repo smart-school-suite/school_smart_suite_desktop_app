@@ -700,7 +700,8 @@ const STEP_PHRASES = [
   [rx(String.raw`Move the break on (\w+) to TIME`), ([, day, time]) => tr("Move {{day}}'s break to {{tidySpan}}", { day, tidySpan: tidySpan(time) }), "Move the break"],
   [rx(String.raw`Have no break on (\w+)`), ([, day]) => tr("No break on {{day}}", { day }), "Remove the break"],
   // Exam and resit timetables
-  [rx(String.raw`Open (.+) for exams from (.+) \(it is (.+) now\)`), ([, day, to]) => tr("Exam hours on {{day}}: {{to}}", { day, to: tidySpan(to) }), "Extend the exam hours"],
+  [rx(String.raw`Open every exam day from (.+) \(it is (.+) now\)`), ([, to, from]) => tr("Every exam day: {{from}} → {{to}}", { from: tidySpan(from), to: tidySpan(to) }), "Extend the exam hours"],
+  [rx(String.raw`Open (.+) for exams from (.+) \(it is (.+) now\)`), ([, day, to, from]) => tr("{{day}} only: {{from}} → {{to}}", { day, from: tidySpan(from), to: tidySpan(to) }), "Extend one day's exam hours"],
   [rx(String.raw`Allow exams on (.+) \(it is excluded now\)`), ([, day]) => tr("Allow exams on {{day}}", { day }), "Allow the excluded date"],
   [rx("Allow exams on the excluded dates of the exam period"), () => tr("Allow exams on the excluded dates"), "Allow the excluded dates"],
   [rx(String.raw`Use the normal exam hours on (.+)`), ([, day]) => tr("Normal exam hours on {{day}}", { day }), "Use the normal exam hours"],
