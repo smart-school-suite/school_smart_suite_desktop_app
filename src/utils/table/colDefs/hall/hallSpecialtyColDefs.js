@@ -4,6 +4,7 @@ import {
   actionsColumn,
   dateColumn,
   numberColumn,
+  richTextColumn,
 } from "@/utils/table/columns";
 import TextComponent from "../../../../components/DataTableComponents/TextComponent";
 export const hallSpecialtyColDefs = ({ ActionComponent }) => {
@@ -26,12 +27,7 @@ export const hallSpecialtyColDefs = ({ ActionComponent }) => {
       hide: true,
       cellRenderer: TextComponent,
     }),
-    textColumn({
-      field: "description",
-      headerName: "Description",
-      hide: true,
-      cellRenderer: TextComponent,
-    }),
+    richTextColumn({ field: "description", headerName: "Description", hide: true }),
     textColumn({
       field: "assigned_hall_count",
       headerName: "Assigned Halls",

@@ -1,7 +1,8 @@
 import {
   actionsColumn,
   dateColumn,
-  textColumn
+  textColumn,
+  richTextColumn,
 } from "@/utils/table/columns";
 import TextComponent from "../../../../components/DataTableComponents/TextComponent";
 
@@ -13,12 +14,7 @@ export function graduationBatchColDefs({ ActionComponent }) {
       hide: false,
       cellRenderer: TextComponent,
     }),
-    textColumn({
-      field: "description",
-      headerName: "Description",
-      hide: false,
-      cellRenderer: TextComponent,
-    }),
+    richTextColumn({ field: "description", headerName: "Description", hide: false }),
     textColumn({
       field: "location",
       headerName: "Location",

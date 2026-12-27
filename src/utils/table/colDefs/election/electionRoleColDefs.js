@@ -1,5 +1,5 @@
 import { BadgeRenderer } from "@/components/Renderer/badges";
-import { textColumn, actionsColumn, dateColumn } from "@/utils/table/columns";
+import { textColumn, actionsColumn, dateColumn, richTextColumn } from "@/utils/table/columns";
 import TextComponent from "../../../../components/DataTableComponents/TextComponent";
 // Rows are flattened by the positions page (election_type_title, tenure).
 export function electionRoleColDefs({ ActionComponent }) {
@@ -8,7 +8,7 @@ export function electionRoleColDefs({ ActionComponent }) {
     textColumn({ field: "election_type_title", headerName: "Election Type", hide: false, cellRenderer: TextComponent }),
     textColumn({ field: "seats", headerName: "Seats", hide: false, cellRenderer: TextComponent }),
     textColumn({ field: "tenure", headerName: "Office Term", hide: false, cellRenderer: TextComponent }),
-    textColumn({ field: "description", headerName: "Description", hide: false, cellRenderer: TextComponent }),
+    richTextColumn({ field: "description", headerName: "Description", hide: false }),
     textColumn({ field: "status", headerName: "Status", hide: false, cellRenderer: BadgeRenderer }),
     dateColumn({ field: "created_at", headerName: "Created At", hide: false }),
     dateColumn({ field: "updated_at", headerName: "Updated At", hide: true }),
