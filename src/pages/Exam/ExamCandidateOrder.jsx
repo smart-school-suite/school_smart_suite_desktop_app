@@ -1,5 +1,6 @@
 import { CalendarDays, Download, ListOrdered, Users } from "lucide-react";
 import Button from "../../components/Buttons/Button";
+import { DRAWER_SIZE } from "@/constants/ui";
 import { useMemo, useRef, useState } from "react";
 import ActionButtonDropdown, { DropDownMenuItem } from "../../components/DataTableComponents/ActionComponent";
 import { Drawer } from "../../components/drawer/Drawer";
@@ -93,7 +94,7 @@ function DownloadListsButton() {
       <Button size="sm" icon={Download} onClick={() => setOpen(true)}>
         <T>Download order</T>
       </Button>
-      <Drawer isOpen={open} onClose={() => setOpen(false)} placement="right" title={tr("Download Candidate Lists")}>
+      <Drawer isOpen={open} onClose={() => setOpen(false)} placement="right" size={DRAWER_SIZE.LG} title={tr("Download Candidate Lists")}>
         {open && <DownloadCandidateLists handleClose={() => setOpen(false)} />}
       </Drawer>
     </>

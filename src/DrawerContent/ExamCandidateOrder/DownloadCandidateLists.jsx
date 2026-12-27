@@ -1,9 +1,10 @@
-import { CalendarDays, CircleCheck, DoorOpen, FileText, ListOrdered, TriangleAlert } from "lucide-react";
-import { useMemo, useState } from "react";
+import { ListOrdered, TriangleAlert } from "lucide-react";
+import { Children, useMemo, useState } from "react";
 import toast from "react-hot-toast";
 import Button from "../../components/Buttons/Button";
 import { FlowFooter, FlowNote, FlowSkeleton, FlowStep, dateSpan } from "../../components/CreationFlow/CreationFlow";
 import EmptyState from "../../components/errors/EmptyState";
+import Check from "../../components/FormComponents/InputComponents/Check";
 import QueryErrorState from "../../components/errors/QueryErrorState";
 import ToastSuccess from "../../components/Toast/ToastSuccess";
 import {
@@ -135,9 +136,9 @@ function DownloadCandidateLists({ handleClose }) {
       <div className="drawer-content scrollbar-xs ps-2 pt-3 pb-2 d-flex flex-column gap-4 font-size-sm">
         {step === 1 && (
           <FlowStep number={1} total={STEPS} title={tr("Which exam?")}>
-            <div className="d-flex flex-column gap-2" role="radiogroup" aria-label={tr("Exam")}>
+            <ChoiceList type="radio" label={tr("Exam")}>
               {groups.map((item) => (
-                <ChoiceCard
+                <ChoiceRow
                   key={item.key}
                   type="radio"
                   selected={group?.key === item.key}
@@ -146,7 +147,6 @@ function DownloadCandidateLists({ handleClose }) {
                     setDates([]);
                     setSkipped([]);
                   }}
-                  icon={FileText}
                   title={examTitle(item)}
                   detail={[
                     count(item.exams.length, "specialty", "specialties"),
@@ -157,7 +157,7 @@ function DownloadCandidateLists({ handleClose }) {
                     .join(" · ")}
                 />
               ))}
-            </div>
+            </ChoiceList>
           </FlowStep>
         )}
 
@@ -170,25 +170,19 @@ function DownloadCandidateLists({ handleClose }) {
             ) : days.length === 0 ? (
               <span className="text-iron-500"><T>No paper of this exam has a date yet.</T></span>
             ) : (
-              <div className="d-flex flex-column gap-2">
-                <div className="d-flex align-items-center justify-content-between">
-                  <span className="text-iron-500">{count(days.length, "exam day", "exam days")}</span>
-                  <Button
-                    variant="link"
-                    size="sm"
-                    className="px-0"
-                    onClick={() => setDates(dates.length === days.length ? [] : days.map((day) => day.date))}
-                  >
-                    {dates.length === days.length ? tr("Clear") : tr("Select all")}
-                  </Button>
-                </div>
+              <ChoiceList type="checkbox" label={tr("Exam days")}>
+                <AllRow
+                  label={tr("All {{count}} exam days", { count: days.length })}
+                  picked={dates.length}
+                  total={days.length}
+                  onChange={(all) => setDates(all ? days.map((day) => day.date) : [])}
+                />
                 {days.map((day) => (
-                  <ChoiceCard
+                  <ChoiceRow
                     key={day.date}
                     type="checkbox"
                     selected={dates.includes(day.date)}
                     onSelect={() => toggleDate(day.date)}
-                    icon={CalendarDays}
                     title={sittingDate(day, "EEEE d MMMM")}
                     detail={[
                       count(day.sittings.length, "sitting", "sittings"),
@@ -197,7 +191,7 @@ function DownloadCandidateLists({ handleClose }) {
                     ].join(" · ")}
                   />
                 ))}
-              </div>
+              </ChoiceList>
             )}
           </FlowStep>
         )}
@@ -233,8 +227,17 @@ function DownloadCandidateLists({ handleClose }) {
 
               <div className="d-flex flex-column gap-2">
                 <span className="fw-medium"><T>Sittings</T></span>
-                {sittings.map((sitting) => (
-                  <ChoiceCard
+                <ChoiceList type="checkbox" label={tr("Sittings")}>
+                  {sittings.length > 1 && (
+                    <AllRow
+                      label={tr("All {{count}} sittings", { count: sittings.length })}
+                      picked={chosen.length}
+                      total={sittings.length}
+                      onChange={(all) => setSkipped(all ? [] : sittings.map((sitting) => sitting.key))}
+                    />
+                  )}
+                  {sittings.map((sitting) => (
+                  <ChoiceRow
                     key={sitting.key}
                     type="checkbox"
                     selected={!skipped.includes(sitting.key)}
@@ -251,27 +254,28 @@ function DownloadCandidateLists({ handleClose }) {
                         : null
                     }
                   />
-                ))}
+                  ))}
+                </ChoiceList>
               </div>
 
               <div className="d-flex flex-column gap-2">
                 <span className="fw-medium"><T>Sheets</T></span>
-                <ChoiceCard
+                <ChoiceList type="checkbox" label={tr("Sheets")}>
+                <ChoiceRow
                   type="checkbox"
                   selected={door}
                   onSelect={() => setDoor(!door)}
-                  icon={DoorOpen}
                   title={tr("Door lists")}
                   detail={tr("One page per hall: who sits there, with seat numbers. Also the invigilators' roll call.")}
                 />
-                <ChoiceCard
+                <ChoiceRow
                   type="checkbox"
                   selected={entrance}
                   onSelect={() => setEntrance(!entrance)}
-                  icon={ListOrdered}
                   title={tr("Entrance list")}
                   detail={tr("Every candidate A to Z with their hall and seat, for the main notice board.")}
                 />
+                </ChoiceList>
               </div>
               {chosen.length > 0 && (door || entrance) && (
                 <FlowNote>
@@ -297,37 +301,61 @@ function DownloadCandidateLists({ handleClose }) {
   );
 }
 
-/** A choice in a list: a radio (one exam) or a checkbox (dates, sittings, sheets). */
-function ChoiceCard({ type, selected, onSelect, icon: Icon, title, detail, note }) {
+/** One bordered list of choices; its rows are split by dividers. */
+function ChoiceList({ type, label, children }) {
   return (
-    <button
-      type="button"
-      role={type}
-      aria-checked={selected}
-      onClick={onSelect}
-      className={`rounded-4 p-2 d-flex align-items-start gap-2 text-start w-100 transparent-bg ${selected ? "" : "semester-choice border"}`}
-      style={{
-        backgroundColor: "var(--surface-card, #fff)",
-        ...(selected && { border: "1px solid var(--primary-color-500)" }),
-      }}
+    <div
+      role={type === "radio" ? "radiogroup" : "group"}
+      aria-label={label}
+      className="border rounded-3 d-flex flex-column overflow-hidden"
+      style={{ backgroundColor: "var(--surface-card, #fff)" }}
     >
-      {Icon ? (
-        <span
-          className="d-grid place-items-center rounded-3 primary-background-50 color-primary flex-shrink-0"
-          style={{ width: "2.25rem", height: "2.25rem" }}
-        >
-          <Icon size={16} />
-        </span>
-      ) : (
-        <input type="checkbox" className="form-check-input m-0 mt-1 pe-none flex-shrink-0" checked={selected} readOnly tabIndex={-1} />
-      )}
+      {Children.toArray(children).map((child, index) => (
+        <div key={child.key ?? index} style={index ? DIVIDER : undefined}>
+          {child}
+        </div>
+      ))}
+    </div>
+  );
+}
+
+const ROW = "d-flex align-items-start gap-2 p-2 m-0 w-100 pointer-cursor";
+const DIVIDER = { borderTop: "1px solid var(--bs-border-color)" };
+
+/** A choice in a list: a radio (one exam) or a check (dates, sittings, sheets). Clicking anywhere on it picks it. */
+function ChoiceRow({ type, selected, onSelect, title, detail, note }) {
+  return (
+    <label className={ROW}>
+      <span className="flex-shrink-0 d-flex" style={{ paddingTop: "0.125rem" }}>
+        {type === "radio" ? (
+          <input type="radio" className="form-check-input m-0" checked={selected} onChange={onSelect} />
+        ) : (
+          <Check checked={selected} onChange={onSelect} size="1rem" />
+        )}
+      </span>
       <span className="d-flex flex-column flex-grow-1" style={{ minWidth: 0 }}>
-        <span className="fw-semibold">{title}</span>
+        <span className="fw-medium">{title}</span>
         {detail && <span className="font-size-xs text-iron-500">{detail}</span>}
         {note && <span className="font-size-xs text-old-lace-700">{note}</span>}
       </span>
-      {Icon && selected && <CircleCheck size={16} className="text-primary-500 flex-shrink-0" />}
-    </button>
+    </label>
+  );
+}
+
+/** The list's first row: picks or clears every row, and shows a dash when only some are picked. */
+function AllRow({ label, picked, total, onChange }) {
+  return (
+    <label className={`${ROW} text-iron-500`}>
+      <span className="flex-shrink-0 d-flex">
+        <Check
+          checked={picked === total}
+          indeterminate={picked > 0 && picked < total}
+          onChange={() => onChange(picked < total)}
+          size="1rem"
+        />
+      </span>
+      <span>{label}</span>
+    </label>
   );
 }
 
