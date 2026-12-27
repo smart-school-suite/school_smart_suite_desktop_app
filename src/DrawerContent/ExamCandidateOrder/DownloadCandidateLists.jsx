@@ -51,15 +51,18 @@ function datesOf(sittings = []) {
   }));
 }
 
-/** "First Semester Exam", with the semester only when the name doesn't already say it. */
-const examTitle = (group) => {
+/**
+ * "First Semester Exam", with the semester only when the name doesn't already
+ * say it; "Resit · First Semester Exam" for a resit.
+ */
+const examTitle = (group, kind) => {
   const name = group?.exam_name ?? "";
   const semester = group?.semester ?? "";
   const said = semester && name.toLowerCase().includes(semester.toLowerCase().replace(/\s*semester$/, ""));
-  return [name, said ? null : semester].filter(Boolean).join(" · ");
+  return [kind, name, said ? null : semester].filter(Boolean).join(" · ");
 };
 
-const examLabelOf = (group) => [examTitle(group), group?.academic_year].filter(Boolean).join(" · ");
+const examLabelOf = (group, kind) => [examTitle(group, kind), group?.academic_year].filter(Boolean).join(" · ");
 
 /** "1 hall", "3 halls". */
 const count = (n, one, many) => `${n} ${n === 1 ? tr(one) : tr(many)}`;
@@ -72,6 +75,7 @@ const count = (n, one, many) => `${n} ${n === 1 ? tr(one) : tr(many)}`;
  */
 function DownloadCandidateLists({ handleClose }) {
   const source = useCandidateOrderSource();
+  const copy = source.download;
   const exams = useCandidateOrderExams();
   const groups = useMemo(() => examGroups(exams.data?.data), [exams.data]);
   const [step, setStep] = useState(1);
@@ -104,7 +108,7 @@ function DownloadCandidateLists({ handleClose }) {
   const chosen = sittings.filter((sitting) => !skipped.includes(sitting.key));
   const pages = sheetPages(chosen, { door, entrance });
   const notReady = (sheets.data?.data?.exams ?? []).filter((exam) => exam.order?.status !== "configured");
-  const examLabel = examLabelOf(group);
+  const examLabel = examLabelOf(group, copy.kind);
   const toggleDate = (date) => setDates((current) => (current.includes(date) ? current.filter((d) => d !== date) : [...current, date].sort()));
   const toggleSitting = (key) => setSkipped((current) => (current.includes(key) ? current.filter((k) => k !== key) : [...current, key]));
 
@@ -117,7 +121,7 @@ function DownloadCandidateLists({ handleClose }) {
         sittings: chosen,
         door,
         entrance,
-        fileName: `${tr("candidate-lists")}-${(group?.exam_name ?? "exam").toLowerCase().replace(/[^a-z0-9]+/g, "-")}-${span}.pdf`,
+        fileName: `${tr(copy.filePrefix)}-${(group?.exam_name ?? "exam").toLowerCase().replace(/[^a-z0-9]+/g, "-")}-${span}.pdf`,
       });
       // Closing the Save As dialog without saving is not a failure: stay here.
       if (result.cancelled) return;
@@ -125,9 +129,7 @@ function DownloadCandidateLists({ handleClose }) {
         <ToastSuccess
           title={tr("Lists Saved")}
           description={
-            result.path
-              ? tr("Saved to {{path}}. Print them and post them before the exam starts.", { path: result.path })
-              : tr("Print them and post them before the exam starts.")
+            result.path ? copy.savedTo(result.path) : copy.savedHint
           }
         />,
       );
@@ -162,8 +164,8 @@ function DownloadCandidateLists({ handleClose }) {
     <>
       <div className="drawer-content scrollbar-xs ps-2 pt-3 pb-2 d-flex flex-column gap-4 font-size-sm">
         {step === 1 && (
-          <FlowStep number={1} total={STEPS} title={tr("Which exam?")}>
-            <ChoiceList type="radio" label={tr("Exam")}>
+          <FlowStep number={1} total={STEPS} title={copy.whichTitle}>
+            <ChoiceList type="radio" label={copy.whichTitle}>
               {groups.map((item) => (
                 <ChoiceRow
                   key={item.key}
@@ -174,7 +176,7 @@ function DownloadCandidateLists({ handleClose }) {
                     setDates([]);
                     setSkipped([]);
                   }}
-                  title={examTitle(item)}
+                  title={examTitle(item, copy.kind)}
                   detail={[
                     count(item.exams.length, "specialty", "specialties"),
                     item.start && item.end ? dateSpan(item.start, item.end) : null,
@@ -195,11 +197,11 @@ function DownloadCandidateLists({ handleClose }) {
             ) : sheets.error ? (
               <QueryErrorState error={sheets.error} fallbackTitle={tr("Couldn't load the halls")} onRetry={sheets.refetch} />
             ) : days.length === 0 ? (
-              <span className="text-iron-500"><T>No paper of this exam has a date yet.</T></span>
+              <span className="text-iron-500">{copy.noDates}</span>
             ) : (
-              <ChoiceList type="checkbox" label={tr("Exam days")}>
+              <ChoiceList type="checkbox" label={copy.daysLabel}>
                 <AllRow
-                  label={tr("All {{count}} exam days", { count: days.length })}
+                  label={copy.allDays(days.length)}
                   picked={dates.length}
                   total={days.length}
                   onChange={(all) => setDates(all ? days.map((day) => day.date) : [])}
@@ -226,9 +228,7 @@ function DownloadCandidateLists({ handleClose }) {
         {step === 3 && (
           <FlowStep number={3} total={STEPS} title={tr("What should be printed?")} context={examLabel}>
             <div className="d-flex flex-column gap-3">
-              <FlowNote>
-                {tr("Candidates are shared among halls by hall capacity. The lists give each candidate a hall, not a seat: the invigilators seat them.")}
-              </FlowNote>
+              <FlowNote>{copy.hallNote}</FlowNote>
               {notReady.length > 0 && (
                 <div className="border rounded-3 p-2 d-flex flex-column gap-2" style={{ backgroundColor: "var(--surface-card, #fff)" }}>
                   <span className="d-flex align-items-center gap-2 fw-medium">
