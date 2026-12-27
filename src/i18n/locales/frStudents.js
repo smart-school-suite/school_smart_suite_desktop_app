@@ -115,6 +115,22 @@ const frStudents = {
   "No graduates are in this batch yet.": "Aucun diplômé n'est encore dans cette promotion.",
   "Has clearance": "Quitus obtenu",
   "Continuing studies": "Poursuite d'études",
+  "Bought {{date}}": "Acheté le {{date}}",
+  "expires {{date}}": "expire le {{date}}",
+  "never expires": "n'expire jamais",
+  "Expires first": "Expire en premier",
+  "Find a code": "Trouver un code",
+  "Available codes": "Codes disponibles",
+  "No code matches “{{query}}”.": "Aucun code ne correspond à « {{query}} ».",
+  "Show {{count}} more": "Afficher {{count}} de plus",
+  "Type a code instead": "Saisir un code à la place",
+  "For a code that isn't listed here.": "Pour un code qui ne figure pas dans cette liste.",
+  "No code selected": "Aucun code sélectionné",
+  "Pick one of your available codes, or type a code.": "Choisissez l'un de vos codes disponibles, ou saisissez un code.",
+  "Access ends with this school year. Once a student is activated, the year's dates are locked.": "L'accès prend fin avec cette année scolaire. Une fois un élève activé, les dates de l'année sont verrouillées.",
+  "{{count}} available": "{{count}} disponible(s)",
+  "Your school has no unused student codes. Buy codes from Activation Codes, or type a code you have.": "Votre établissement n'a aucun code élève inutilisé. Achetez des codes depuis Codes d'activation, ou saisissez un code que vous avez.",
+  "Uses {{code}}": "Utilise {{code}}",
 };
 
 export default frStudents;
