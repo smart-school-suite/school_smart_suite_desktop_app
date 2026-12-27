@@ -37,17 +37,20 @@ export function EmptyLine({ children }) {
   return <span className="border rounded-3 p-2 text-iron-500">{children}</span>;
 }
 
-export function HeaderCard({ icon: HeaderIcon, title, subtitle, badge, facts = [] }) {
+/** `media` (e.g. a person's photo) takes the place of the icon. */
+export function HeaderCard({ icon: HeaderIcon, media, title, subtitle, badge, facts = [] }) {
   return (
     <section className="border rounded-3 d-flex flex-column">
       <div className="d-flex flex-row align-items-center gap-2 p-2">
-        <span
-          className="d-grid flex-shrink-0 rounded-3 bg-primary-100 text-primary-600"
-          style={{ width: "3.25rem", height: "3.25rem", placeItems: "center" }}
-          aria-hidden="true"
-        >
-          <HeaderIcon size={22} strokeWidth={1.75} />
-        </span>
+        {media ?? (
+          <span
+            className="d-grid flex-shrink-0 rounded-3 bg-primary-100 text-primary-600"
+            style={{ width: "3.25rem", height: "3.25rem", placeItems: "center" }}
+            aria-hidden="true"
+          >
+            <HeaderIcon size={22} strokeWidth={1.75} />
+          </span>
+        )}
         <div className="d-flex flex-column gap-1 overflow-hidden flex-grow-1">
           <span className="fs-6 fw-semibold text-truncate" title={typeof title === "string" ? title : undefined}>
             {title || "—"}
