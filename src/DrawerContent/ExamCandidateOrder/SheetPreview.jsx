@@ -1,140 +1,194 @@
-import { ChevronLeft, ChevronRight } from "lucide-react";
-import { useEffect, useState } from "react";
+import { useMemo, useState } from "react";
 import Button from "../../components/Buttons/Button";
+import SearchInput from "../../components/FormComponents/InputComponents/SearchInput";
+import { SegmentedTabs } from "../../components/SemesterTimetable/ConstraintWizard/WizardPrimitives";
 import T, { tr } from "../../i18n/T";
+import "../../styles/constraintWizard.css";
 import { entranceRows, groupTitle, listName, sittingDate, sittingTime } from "./candidateSheetsPdf";
 
-const pageTitle = (page) => (page.kind === "entrance" ? tr("Where to sit") : page.hall.hall_name ?? tr("Hall"));
+// The segmented tabs take their look from the wizard's .cw scope: keep only that, not its frame.
+const TABS_SCOPE = { height: "auto", background: "transparent" };
+// An entrance list can run to hundreds of names: the first ones, then the rest on demand.
+const FIRST_ROWS = 40;
+
+const specialtyOf = (group) => [group.specialty_name, group.level_name].filter(Boolean).join(" ");
 
 /**
- * The pages of the download before it is made: a list of every page on the
- * left, the chosen page on the right, laid out as it prints. `pages` come
- * from sheetPages(), the same list the PDF is built from.
+ * The lists of the download before it is made, across the drawer's width.
+ * Tabs pick the sitting (when there are several) and the sheet; door lists
+ * then show a tab per hall. `pages` come from sheetPages(), the list the PDF
+ * is built from, so only what will print can be picked here.
  */
 function SheetPreview({ pages, examLabel }) {
-  const [index, setIndex] = useState(0);
-  // The pages change when a sitting or sheet is unticked: stay in range.
-  useEffect(() => setIndex((current) => Math.min(current, Math.max(pages.length - 1, 0))), [pages.length]);
-  const page = pages[index];
-  if (!page) return null;
+  const sittings = useMemo(() => {
+    const byKey = new Map();
+    pages.forEach((page) => {
+      if (!byKey.has(page.sitting.key)) byKey.set(page.sitting.key, { sitting: page.sitting, entrance: false, halls: [] });
+      const entry = byKey.get(page.sitting.key);
+      if (page.kind === "entrance") entry.entrance = true;
+      else entry.halls.push(page.hall);
+    });
+    return [...byKey.values()];
+  }, [pages]);
 
-  let lastSitting = null;
+  const [sittingKey, setSittingKey] = useState(null);
+  const [kind, setKind] = useState(null);
+  const [hallId, setHallId] = useState(null);
+  const current = sittings.find((entry) => entry.sitting.key === sittingKey) ?? sittings[0];
+  if (!current) return null;
+
+  const kinds = [
+    ...(current.entrance ? [{ key: "entrance", label: tr("Where to sit") }] : []),
+    ...(current.halls.length ? [{ key: "door", label: tr("Door lists"), count: current.halls.length }] : []),
+  ];
+  const shownKind = kinds.some((item) => item.key === kind) ? kind : kinds[0].key;
+  const hall = current.halls.find((item) => item.hall_id === hallId) ?? current.halls[0];
+  const { sitting } = current;
+
   return (
-    <div className="d-flex gap-3 align-items-start">
-      <nav
-        aria-label={tr("Lists")}
-        className="d-flex flex-column flex-shrink-0 position-sticky top-0"
-        style={{ width: "13rem" }}
-      >
-        {pages.map((item, at) => {
-          const heading = item.sitting.key !== lastSitting;
-          lastSitting = item.sitting.key;
-          return (
-            <div key={item.key} className="d-flex flex-column">
-              {heading && (
-                <span className={`font-size-xs text-iron-500 px-2 pb-1 ${at ? "pt-2" : ""}`}>
-                  {sittingDate(item.sitting, "EEE d MMM")} · {item.sitting.start_time}
-                </span>
-              )}
-              <button
-                type="button"
-                onClick={() => setIndex(at)}
-                aria-current={at === index ? "page" : undefined}
-                className={`transparent-bg border-0 rounded-3 px-2 py-1 text-start d-flex align-items-center justify-content-between gap-2 ${
-                  at === index ? "primary-background-50 color-primary fw-medium" : ""
-                }`}
-              >
-                <span className="text-truncate">{pageTitle(item)}</span>
-                <span className="font-size-xs text-iron-500 flex-shrink-0">{at + 1}</span>
-              </button>
-            </div>
-          );
-        })}
-      </nav>
-
-      <div className="flex-grow-1 d-flex flex-column gap-2" style={{ minWidth: 0 }}>
-        <div className="d-flex align-items-center justify-content-between">
-          <span className="font-size-xs text-iron-500">
-            {tr("List {{page}} of {{total}}", { page: index + 1, total: pages.length })}
-          </span>
-          <div className="d-flex gap-1">
-            <Button
-              variant="secondary"
-              size="sm"
-              icon={ChevronLeft}
-              disabled={index === 0}
-              onClick={() => setIndex(index - 1)}
-              aria-label={tr("Previous list")}
-            />
-            <Button
-              variant="secondary"
-              size="sm"
-              icon={ChevronRight}
-              disabled={index === pages.length - 1}
-              onClick={() => setIndex(index + 1)}
-              aria-label={tr("Next list")}
-            />
+    <div className="d-flex flex-column gap-2">
+      <div className="cw d-flex flex-row flex-wrap align-items-center gap-2" style={TABS_SCOPE}>
+        {sittings.length > 1 && (
+          <div className="d-flex" style={{ minWidth: 0, maxWidth: "100%" }}>
+          <SegmentedTabs
+            ariaLabel={tr("Sittings")}
+            activeKey={sitting.key}
+            onChange={setSittingKey}
+            tabs={sittings.map((entry) => ({
+              key: entry.sitting.key,
+              label: `${sittingDate(entry.sitting, "EEE d MMM")} · ${entry.sitting.start_time}`,
+              fullLabel: `${sittingDate(entry.sitting)}, ${sittingTime(entry.sitting)}`,
+            }))}
+          />
           </div>
-        </div>
-        <article
-          className="border rounded-3 p-2 d-flex flex-column gap-2"
-          style={{ backgroundColor: "var(--surface-card, #fff)" }}
-          aria-label={pageTitle(page)}
-        >
-          {page.kind === "entrance" ? (
-            <EntrancePage examLabel={examLabel} sitting={page.sitting} />
-          ) : (
-            <DoorPage examLabel={examLabel} sitting={page.sitting} hall={page.hall} />
-          )}
-        </article>
+        )}
+        {kinds.length > 1 && (
+          <div className="d-flex">
+            <SegmentedTabs ariaLabel={tr("Sheet")} activeKey={shownKind} onChange={setKind} tabs={kinds} />
+          </div>
+        )}
       </div>
+
+      {shownKind === "door" && current.halls.length > 1 && (
+        <div className="cw d-flex flex-row" style={TABS_SCOPE}>
+          <SegmentedTabs
+            ariaLabel={tr("Halls")}
+            activeKey={hall.hall_id}
+            onChange={setHallId}
+            tabs={current.halls.map((item) => ({
+              key: item.hall_id,
+              label: item.hall_name ?? tr("Hall"),
+              fullLabel: tr("{{hall}}: {{count}} candidates", { hall: item.hall_name ?? tr("Hall"), count: item.candidate_count }),
+              count: item.candidate_count,
+            }))}
+          />
+        </div>
+      )}
+
+      <article
+        className="border rounded-3 p-2 d-flex flex-column gap-2"
+        style={{ backgroundColor: "var(--surface-card, #fff)" }}
+      >
+        {shownKind === "entrance" ? (
+          <EntrancePage key={sitting.key} examLabel={examLabel} sitting={sitting} />
+        ) : (
+          <DoorPage examLabel={examLabel} sitting={sitting} hall={hall} />
+        )}
+      </article>
     </div>
   );
 }
 
-function PageHeader({ examLabel, title, lines }) {
+function PageHeader({ examLabel, title, lines, aside }) {
   return (
-    <header className="d-flex flex-column border-bottom pb-2">
-      <span className="font-size-xs text-iron-500">{examLabel}</span>
-      <span className="fw-semibold" style={{ fontSize: "1.375rem" }}>{title}</span>
-      {lines.filter(Boolean).map((line) => (
-        <span key={line}>{line}</span>
-      ))}
+    <header className="d-flex align-items-end justify-content-between gap-2 border-bottom pb-2">
+      <div className="d-flex flex-column" style={{ minWidth: 0 }}>
+        <span className="font-size-xs text-iron-500 text-truncate">{examLabel}</span>
+        <span className="fw-semibold" style={{ fontSize: "1.375rem" }}>{title}</span>
+        {lines.filter(Boolean).map((line) => (
+          <span key={line}>{line}</span>
+        ))}
+      </div>
+      {aside}
     </header>
   );
 }
 
+const Th = ({ children, className = "", style }) => (
+  <th className={`font-size-xs fw-medium text-nowrap ${className}`} style={style}>{children}</th>
+);
+
+/** Which exam a row is for, short: the specialty, then the course code. The full name is on hover. */
+function ExamCell({ group }) {
+  return (
+    <td title={groupTitle(group)} style={{ maxWidth: "16rem" }}>
+      <span className="d-flex flex-column" style={{ minWidth: 0 }}>
+        <span className="text-truncate">{specialtyOf(group) || tr("Exam")}</span>
+        <span className="font-size-xs text-iron-500 text-truncate">{group.course_code ?? group.course_title}</span>
+      </span>
+    </td>
+  );
+}
+
 function EntrancePage({ examLabel, sitting }) {
-  const rows = entranceRows(sitting);
+  const rows = useMemo(() => entranceRows(sitting), [sitting]);
+  const [query, setQuery] = useState("");
+  const [showAll, setShowAll] = useState(false);
+  const needle = query.trim().toLowerCase();
+  const found = needle
+    ? rows.filter((row) => `${row.list_name} ${row.matricule ?? ""}`.toLowerCase().includes(needle))
+    : rows;
+  const shown = showAll || needle ? found : found.slice(0, FIRST_ROWS);
+
   return (
     <>
       <PageHeader
         examLabel={examLabel}
         title={tr("Where to sit")}
         lines={[`${sittingDate(sitting)}, ${sittingTime(sitting)}`, tr("Find your name, then go to your hall and seat.")]}
+        aside={
+          <div className="flex-shrink-0" style={{ width: "15rem" }}>
+            <SearchInput
+              size="sm"
+              value={query}
+              onChange={setQuery}
+              enableShortcut={false}
+              placeholder={tr("Find a candidate")}
+            />
+          </div>
+        }
       />
-      <table className="table table-sm table-bordered mb-0 font-size-sm align-middle">
-        <thead>
-          <tr>
-            <th className="font-size-xs fw-medium"><T>Name</T></th>
-            <th className="font-size-xs fw-medium"><T>Matricule</T></th>
-            <th className="font-size-xs fw-medium"><T>Exam</T></th>
-            <th className="font-size-xs fw-medium"><T>Hall</T></th>
-            <th className="font-size-xs fw-medium text-center"><T>Seat</T></th>
-          </tr>
-        </thead>
-        <tbody>
-          {rows.map((row) => (
-            <tr key={`${row.student_id}-${row.hall_name}-${row.seat}`}>
-              <td className="fw-semibold text-nowrap">{row.list_name}</td>
-              <td>{row.matricule ?? "—"}</td>
-              <td className="font-size-xs text-iron-500">{groupTitle(row.group)}</td>
-              <td className="fw-semibold text-nowrap">{row.hall_name ?? "—"}</td>
-              <td className="fw-semibold text-center">{row.seat}</td>
+      {found.length === 0 ? (
+        <span className="text-iron-500 py-2"><T>No candidate matches this search.</T></span>
+      ) : (
+        <table className="table table-sm table-bordered mb-0 font-size-sm align-middle">
+          <thead>
+            <tr>
+              <Th><T>Name</T></Th>
+              <Th><T>Matricule</T></Th>
+              <Th><T>Exam</T></Th>
+              <Th><T>Hall</T></Th>
+              <Th className="text-center"><T>Seat</T></Th>
             </tr>
-          ))}
-        </tbody>
-      </table>
+          </thead>
+          <tbody>
+            {shown.map((row) => (
+              <tr key={`${row.student_id}-${row.hall_name}-${row.seat}`}>
+                <td className="fw-semibold text-nowrap">{row.list_name}</td>
+                <td className="text-nowrap">{row.matricule ?? "—"}</td>
+                <ExamCell group={row.group} />
+                <td className="fw-semibold text-nowrap">{row.hall_name ?? "—"}</td>
+                <td className="fw-semibold text-center">{row.seat}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      )}
+      {shown.length < found.length && (
+        <Button variant="link" size="sm" className="align-self-start px-0" onClick={() => setShowAll(true)}>
+          {tr("Show all {{count}} candidates", { count: found.length })}
+        </Button>
+      )}
     </>
   );
 }
@@ -164,9 +218,9 @@ function DoorPage({ examLabel, sitting, hall }) {
             <table className="table table-sm table-bordered mb-0 font-size-sm align-middle">
               <thead>
                 <tr>
-                  <th className="font-size-xs fw-medium text-center" style={{ width: "4rem" }}><T>Seat</T></th>
-                  <th className="font-size-xs fw-medium" style={{ width: "9rem" }}><T>Matricule</T></th>
-                  <th className="font-size-xs fw-medium"><T>Name</T></th>
+                  <Th className="text-center" style={{ width: "4rem" }}><T>Seat</T></Th>
+                  <Th style={{ width: "10rem" }}><T>Matricule</T></Th>
+                  <Th><T>Name</T></Th>
                 </tr>
               </thead>
               <tbody>
