@@ -3,6 +3,7 @@ import autoTable from "jspdf-autotable";
 import { format } from "date-fns";
 import { toDate } from "../../components/CreationFlow/CreationFlow";
 import { tr } from "../../i18n/T";
+import { saveFile } from "../../utils/file/fileDownload";
 
 /**
  * The lists posted on the walls on exam days, as one PDF (portrait A4, large
@@ -197,10 +198,12 @@ export function sheetPages(sittings, { door, entrance }) {
 }
 
 /**
- * Builds and downloads the PDF.
+ * Builds the PDF in the app and saves it the app's way: the native Save As
+ * dialog on the desktop (a plain download in a browser).
  * @param {{ examLabel: string, sittings: object[], door: boolean, entrance: boolean, fileName: string }} options
+ * @returns {Promise<{success: boolean, cancelled: boolean, path?: string}>}
  */
-export function downloadCandidateSheets({ examLabel, sittings, door, entrance, fileName }) {
+export async function downloadCandidateSheets({ examLabel, sittings, door, entrance, fileName }) {
   const pdf = new jsPDF({ orientation: "portrait", unit: "mm", format: "a4", compress: true });
   sheetPages(sittings, { door, entrance }).forEach((page, index) => {
     if (index) pdf.addPage();
@@ -209,5 +212,5 @@ export function downloadCandidateSheets({ examLabel, sittings, door, entrance, f
   });
 
   footers(pdf, tr("Printed {{date}}", { date: format(new Date(), "d MMM yyyy, HH:mm") }));
-  pdf.save(fileName);
+  return saveFile(new Uint8Array(pdf.output("arraybuffer")), fileName, "application/pdf");
 }

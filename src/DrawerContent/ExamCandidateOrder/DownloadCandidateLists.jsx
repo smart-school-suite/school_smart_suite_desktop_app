@@ -6,6 +6,7 @@ import { FlowFooter, FlowNote, FlowSkeleton, FlowStep, dateSpan } from "../../co
 import EmptyState from "../../components/errors/EmptyState";
 import Check from "../../components/FormComponents/InputComponents/Check";
 import QueryErrorState from "../../components/errors/QueryErrorState";
+import ToastDanger from "../../components/Toast/ToastDanger";
 import ToastSuccess from "../../components/Toast/ToastSuccess";
 import {
   useCandidateOrderExams,
@@ -82,6 +83,7 @@ function DownloadCandidateLists({ handleClose }) {
   const [skipped, setSkipped] = useState([]);
   const [door, setDoor] = useState(true);
   const [entrance, setEntrance] = useState(true);
+  const [saving, setSaving] = useState(false);
   const order = useOrderManyCandidateOrders();
 
   if (exams.isLoading) return <FlowSkeleton />;
@@ -106,16 +108,38 @@ function DownloadCandidateLists({ handleClose }) {
   const toggleDate = (date) => setDates((current) => (current.includes(date) ? current.filter((d) => d !== date) : [...current, date].sort()));
   const toggleSitting = (key) => setSkipped((current) => (current.includes(key) ? current.filter((k) => k !== key) : [...current, key]));
 
-  const download = () => {
+  const download = async () => {
     const span = chosen.length ? (chosen[0].date === chosen[chosen.length - 1].date ? chosen[0].date : `${chosen[0].date}_${chosen[chosen.length - 1].date}`) : "";
-    downloadCandidateSheets({
-      examLabel,
-      sittings: chosen,
-      door,
-      entrance,
-      fileName: `${tr("candidate-lists")}-${(group?.exam_name ?? "exam").toLowerCase().replace(/[^a-z0-9]+/g, "-")}-${span}.pdf`,
-    });
-    toast.custom(<ToastSuccess title={tr("Lists Downloaded")} description={tr("Print them and post them before the exam starts.")} />);
+    setSaving(true);
+    try {
+      const result = await downloadCandidateSheets({
+        examLabel,
+        sittings: chosen,
+        door,
+        entrance,
+        fileName: `${tr("candidate-lists")}-${(group?.exam_name ?? "exam").toLowerCase().replace(/[^a-z0-9]+/g, "-")}-${span}.pdf`,
+      });
+      // Closing the Save As dialog without saving is not a failure: stay here.
+      if (result.cancelled) return;
+      toast.custom(
+        <ToastSuccess
+          title={tr("Lists Saved")}
+          description={
+            result.path
+              ? tr("Saved to {{path}}. Print them and post them before the exam starts.", { path: result.path })
+              : tr("Print them and post them before the exam starts.")
+          }
+        />,
+      );
+      handleClose?.();
+    } catch (error) {
+      console.error("Candidate lists could not be saved:", error);
+      toast.custom(
+        <ToastDanger title={tr("Could Not Save the Lists")} description={tr("The PDF could not be saved. Please try again.")} />,
+      );
+    } finally {
+      setSaving(false);
+    }
   };
 
   const orderMissing = () =>
@@ -131,7 +155,7 @@ function DownloadCandidateLists({ handleClose }) {
     1: { label: tr("Next"), can: Boolean(group), run: () => setStep(2) },
     2: { label: tr("Next"), can: dates.length > 0, run: () => setStep(3) },
     3: { label: tr("Preview"), can: pages.length > 0 && !order.isPending, run: () => setStep(4) },
-    4: { label: tr("Download PDF"), can: pages.length > 0, run: download },
+    4: { label: tr("Save PDF"), can: pages.length > 0 && !saving, run: download },
   }[step];
 
   return (
@@ -301,7 +325,7 @@ function DownloadCandidateLists({ handleClose }) {
         primaryLabel={primary.label}
         onPrimary={primary.run}
         canContinue={primary.can}
-        isPending={false}
+        isPending={saving}
       />
     </>
   );
