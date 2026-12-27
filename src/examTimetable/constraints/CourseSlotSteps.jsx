@@ -285,6 +285,8 @@ export function makeCourseSlotSteps(rowsOf, key = "course_requested_slot") {
   function TimesStep({ setup, constraints, state }) {
     const kind = useTimetableKind();
     const [query, setQuery] = useState("");
+    // Times that may conflict stay hidden until asked for; the scheduler decides whether they work.
+    const [showAll, setShowAll] = useState(false);
     const dispatch = useDispatch();
     const rows = rowsOf(constraints);
     const dates = state.dates ?? [];
@@ -333,6 +335,7 @@ export function makeCourseSlotSteps(rowsOf, key = "course_requested_slot") {
 
     const picked = courses.filter((id) => rowOf(id)?.date).length;
     const loading = server.enabled && !server.data && server.isFetching;
+    const hasHidden = !loading && !showAll;
     const timeQuery = asTimeQuery(query);
     const needle = timeQuery ? "" : query.trim().toLowerCase();
     const shownCourses = courses.filter((courseId) => {
@@ -351,6 +354,11 @@ export function makeCourseSlotSteps(rowsOf, key = "course_requested_slot") {
             {tr("{{picked}}/{{total}} set", { picked, total: courses.length })}
           </span>
         </div>
+        <label className="d-flex align-items-center gap-2 font-size-xs text-iron-600 align-self-start pointer-cursor">
+          <input type="checkbox" className="form-check-input m-0" checked={showAll} onChange={(event) => setShowAll(event.target.checked)} />
+          <span><T>Also show times that may conflict</T></span>
+          <span className="text-iron-500">· <T>the scheduler decides and suggests fixes</T></span>
+        </label>
         {server.enabled && server.isError && (
           <Note icon="lucide:triangle-alert">
             <T>Halls and invigilators could not be checked, so these times only follow the exam hours and the other exams. Generation still checks them.</T>
@@ -402,8 +410,8 @@ export function makeCourseSlotSteps(rowsOf, key = "course_requested_slot") {
                   <span className="font-size-xs text-iron-500">
                     {[course?.course_code, tr("{{length}} exam", { length: formatDuration(length) })].filter(Boolean).join(" · ")}
                   </span>
-                  {checked && chosen?.blocked && (
-                    <span className="font-size-xs text-warning-emphasis">{tr("This time no longer works: {{reason}}", { reason: chosen.blocked })}</span>
+                  {chosen?.blocked && (
+                    <span className="font-size-xs text-warning-emphasis">{tr("May conflict: {{reason}}. The scheduler will tell you if it can't be met.", { reason: chosen.blocked })}</span>
                   )}
                 </div>
                 {current?.date ? (
@@ -423,17 +431,19 @@ export function makeCourseSlotSteps(rowsOf, key = "course_requested_slot") {
               {!loading && !anyFree && (
                 <div className="px-2 pt-2">
                   <Note icon="lucide:triangle-alert">
-                    {tr("No time on the chosen dates fits this exam. Choose more dates, or change the exam hours or its length.")}
+                    {hasHidden
+                      ? tr("Every time on the chosen dates may conflict. Show them to pick one anyway, and the scheduler will suggest fixes.")
+                      : tr("Every time on the chosen dates may conflict. You can still pick one: the scheduler will suggest fixes.")}
                   </Note>
                 </div>
               )}
 
               <div className="d-flex flex-column">
                 {perDate.map(({ date, options, full, max }, index) => {
-                  // Only the times that work, plus the picked one if it no longer does.
+                  // The times likely to work, plus the picked one; every time when asked.
                   const usable = options.filter((option) => {
                     const selected = current?.date === date && current?.start_time === option.start;
-                    return (selected || !option.blocked) && (!timeQuery || option.start.startsWith(timeQuery));
+                    return (selected || showAll || !option.blocked) && (!timeQuery || option.start.startsWith(timeQuery));
                   });
                   if (timeQuery && usable.length === 0) return null;
                   return (
@@ -452,7 +462,7 @@ export function makeCourseSlotSteps(rowsOf, key = "course_requested_slot") {
                             ? tr("Full, {{count}} exams a day at most", { count: max })
                             : options.length === 0
                               ? tr("The exam hours of this date are shorter than the exam.")
-                              : tr("No time works on this date.")}
+                              : tr("Every time on this date may conflict.")}
                         </span>
                       ) : (
                         <ul
@@ -469,14 +479,14 @@ export function makeCourseSlotSteps(rowsOf, key = "course_requested_slot") {
                                   type="button"
                                   role="radio"
                                   aria-checked={selected}
-                                  title={option.blocked ? tr("This time no longer works: {{reason}}", { reason: option.blocked }) : undefined}
+                                  title={option.blocked ? tr("May conflict: {{reason}}", { reason: option.blocked }) : undefined}
                                   onClick={() => pick(courseId, date, option)}
                                   className={`cw-period cw-period--pick px-2 py-1 position-relative ${selected ? "is-free" : ""} ${option.blocked ? "is-stale" : ""}`}
                                   style={{ width: "auto" }}
                                 >
                                   <span className="cw-period__text" style={{ minWidth: 0 }}>
                                     <span className={`cw-period__range text-nowrap ${selected ? "fw-semibold" : "fw-medium"}`} style={{ fontSize: "0.8125rem" }}>{option.start} – {option.end}</span>
-                                    {option.blocked && <span className="cw-period__length text-truncate">{tr("No longer works")}</span>}
+                                    {option.blocked && <span className="cw-period__length text-truncate">{tr("May conflict")}</span>}
                                   </span>
                                   {/* On the corner, so the time keeps its one line. */}
                                   {selected && (
@@ -648,10 +658,9 @@ export function makeCourseSlotSteps(rowsOf, key = "course_requested_slot") {
                             <button
                               type="button"
                               aria-pressed={selected}
-                              disabled={inUse && !selected}
+                              title={inUse && !selected ? tr("In use then. You can still request it: the scheduler will say if it can't be met.") : undefined}
                               onClick={() => choose(selected ? hallIds.filter((id) => id !== hall.hall_id) : [...hallIds, hall.hall_id])}
                               className="transparent-bg border-0 w-100 d-flex align-items-center gap-2 px-2 py-2 text-start hover-bg-iron-50"
-                              style={{ opacity: inUse && !selected ? 0.55 : 1 }}
                             >
                               <span
                                 className={`d-grid place-items-center rounded-1 flex-shrink-0 ${selected ? "primary-background text-white" : "border"}`}
@@ -665,7 +674,7 @@ export function makeCourseSlotSteps(rowsOf, key = "course_requested_slot") {
                                 {hall.location && <span className="font-size-xs text-iron-500 text-truncate">{hall.location}</span>}
                               </span>
                               <span className="font-size-xs text-iron-500 text-nowrap tabular-nums">
-                                {inUse ? tr("In use then") : live?.shared ? tr("{{count}} free, shared", { count: free }) : tr("{{count}} seats", { count: hall.capacity })}
+                                {inUse ? <span className="text-warning-emphasis">{tr("In use then")}</span> : live?.shared ? tr("{{count}} free, shared", { count: free }) : tr("{{count}} seats", { count: hall.capacity })}
                               </span>
                             </button>
                           </li>
@@ -718,11 +727,11 @@ export function makeCourseSlotSteps(rowsOf, key = "course_requested_slot") {
           const needed = hallIds.length ? group?.invigilators_needed || invigilatorsFor(halls, candidates, ratio) : null;
           const freeIds = option?.free_invigilator_ids ? new Set(option.free_invigilator_ids) : null;
           const teachers = setup.invigilators.filter((person) => (person.courses_taught ?? []).includes(row.course_id));
+          // Everyone can be requested; those likely to conflict come last, labelled.
           const offered = setup.invigilators
-            .filter((person) => !teachers.includes(person))
             .filter((person) => !needle || (person.name ?? "").toLowerCase().includes(needle))
-            .map((person) => ({ person, busy: Boolean(freeIds) && !freeIds.has(person.invigilator_id) }))
-            .sort((a, b) => Number(a.busy) - Number(b.busy) || (a.person.name ?? "").localeCompare(b.person.name ?? ""));
+            .map((person) => ({ person, teaches: teachers.includes(person), busy: Boolean(freeIds) && !freeIds.has(person.invigilator_id) }))
+            .sort((a, b) => Number(a.teaches) - Number(b.teaches) || Number(a.busy) - Number(b.busy) || (a.person.name ?? "").localeCompare(b.person.name ?? ""));
           const toggle = (id) => setPeople(row, chosen.includes(id) ? chosen.filter((item) => item !== id) : [...chosen, id]);
 
           return (
@@ -754,23 +763,23 @@ export function makeCourseSlotSteps(rowsOf, key = "course_requested_slot") {
                 <span className="cw-muted font-size-xs">{tr("No invigilator matches “{{query}}”.", { query: query.trim() })}</span>
               ) : (
                 <ul className="list-unstyled m-0 rounded-3 border d-flex flex-column" style={card} aria-label={tr("Invigilators")}>
-                  {offered.map(({ person, busy }, index) => {
+                  {offered.map(({ person, busy, teaches }, index) => {
+                    const caution = teaches ? tr("Teaches this course") : busy ? tr("Busy then") : null;
                     const selected = chosen.includes(person.invigilator_id);
                     return (
                       <li key={person.invigilator_id} className={index ? "border-top" : ""}>
                         <button
                           type="button"
                           aria-pressed={selected}
-                          disabled={busy && !selected}
+                          title={caution ? tr("{{caution}}. You can still request them: the scheduler will say if it can't be met.", { caution }) : undefined}
                           onClick={() => toggle(person.invigilator_id)}
                           className="transparent-bg border-0 w-100 d-flex align-items-center gap-2 px-2 py-2 text-start hover-bg-iron-50"
-                          style={{ opacity: busy && !selected ? 0.55 : 1 }}
                         >
                           <TeacherAvatar teacher={person} size="1.75rem" />
                           <span className="d-flex flex-column flex-grow-1" style={{ minWidth: 0 }}>
                             <span className="fw-medium text-truncate" title={person.name}>{person.name ?? tr("Invigilator")}</span>
-                            <span className="font-size-xs text-iron-500">
-                              {busy ? tr("Busy then") : person.type === "school_admin" ? tr("School admin") : tr("Teacher")}
+                            <span className={`font-size-xs ${caution ? "text-warning-emphasis" : "text-iron-500"}`}>
+                              {caution ?? (person.type === "school_admin" ? tr("School admin") : tr("Teacher"))}
                             </span>
                           </span>
                           {selected && <CircleCheck size={16} className="text-primary-500 flex-shrink-0" />}
@@ -779,11 +788,6 @@ export function makeCourseSlotSteps(rowsOf, key = "course_requested_slot") {
                     );
                   })}
                 </ul>
-              )}
-              {teachers.length > 0 && (
-                <span className="font-size-xs text-iron-500">
-                  {tr("Not offered, they teach this course: {{names}}", { names: teachers.map((person) => person.name).join(", ") })}
-                </span>
               )}
             </CourseFold>
           );
