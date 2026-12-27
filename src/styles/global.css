@@ -3178,6 +3178,21 @@ textarea::-webkit-scrollbar-thumb:hover {
   color: var(--primary-color-500);
   transform: translateX(2px);
 }
+.constraint-summary__row--editable:focus-visible {
+  box-shadow: inset 0 0 0 2px var(--primary-color-300);
+}
+/* Dark: the light tint would flash near-white behind white text. */
+[data-bs-theme="dark"] .constraint-summary__row--editable:hover,
+[data-bs-theme="dark"] .constraint-summary__row--editable:focus-visible {
+  background: var(--surface-hover);
+}
+[data-bs-theme="dark"] .constraint-summary__row--editable:focus-visible {
+  box-shadow: inset 0 0 0 2px var(--primary-color-500);
+}
+[data-bs-theme="dark"] .constraint-summary__row--editable:hover .constraint-summary__chevron,
+[data-bs-theme="dark"] .constraint-summary__row--editable:focus-visible .constraint-summary__chevron {
+  color: var(--primary-color-300);
+}
 
 /* ---- Charts (src/components/Charts) ------------------------------------- */
 .sss-chart-card {
