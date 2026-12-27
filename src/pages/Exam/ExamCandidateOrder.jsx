@@ -1,4 +1,5 @@
-import { CalendarDays, ListOrdered, Users } from "lucide-react";
+import { CalendarDays, Download, ListOrdered, Users } from "lucide-react";
+import Button from "../../components/Buttons/Button";
 import { useMemo, useRef, useState } from "react";
 import ActionButtonDropdown, { DropDownMenuItem } from "../../components/DataTableComponents/ActionComponent";
 import { Drawer } from "../../components/drawer/Drawer";
@@ -12,6 +13,7 @@ import { useTableFilters } from "../../components/TableFilters/useTableFilters";
 import Table from "../../components/Tables/Tables";
 import CandidateHallLists from "../../DrawerContent/ExamCandidateOrder/CandidateHallLists";
 import ConfigureCandidateOrder from "../../DrawerContent/ExamCandidateOrder/ConfigureCandidateOrder";
+import DownloadCandidateLists from "../../DrawerContent/ExamCandidateOrder/DownloadCandidateLists";
 import PaperSeating from "../../DrawerContent/ExamCandidateOrder/PaperSeating";
 import { methodLabel } from "../../DrawerContent/ExamCandidateOrder/candidateOrder";
 import { CANDIDATE_ORDER_SOURCES, CandidateOrderSourceProvider, useCandidateOrderExams, useCandidateOrderSource } from "../../hooks/examCandidateOrder";
@@ -70,11 +72,31 @@ function CandidateOrderTable() {
 
   return (
     <div className="d-flex flex-column gap-2 h-100 pt-2">
-      <TableToolbar filters={filters} tableRef={tableRef} searchPlaceholder={source.id === "resit" ? "Search resit exam" : "Search exam"} />
+      <TableToolbar
+        filters={filters}
+        tableRef={tableRef}
+        searchPlaceholder={source.id === "resit" ? "Search resit exam" : "Search exam"}
+        actions={<DownloadListsButton />}
+      />
       <TableFilterLayout filters={filters} tableWrapperRef={tableWrapperRef}>
         <Table {...filters.gridProps} colDefs={colDefs} rowData={rows} ref={tableRef} />
       </TableFilterLayout>
     </div>
+  );
+}
+
+/** Opens the download of the lists posted on exam days, for every specialty of one exam. */
+function DownloadListsButton() {
+  const [open, setOpen] = useState(false);
+  return (
+    <>
+      <Button size="sm" icon={Download} onClick={() => setOpen(true)}>
+        <T>Download order</T>
+      </Button>
+      <Drawer isOpen={open} onClose={() => setOpen(false)} placement="right" title={tr("Download Candidate Lists")}>
+        {open && <DownloadCandidateLists handleClose={() => setOpen(false)} />}
+      </Drawer>
+    </>
   );
 }
 
