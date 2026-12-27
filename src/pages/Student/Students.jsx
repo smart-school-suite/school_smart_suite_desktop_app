@@ -1,4 +1,4 @@
-import { ArrowDown, CircleCheck, CircleOff, FilePen, ReceiptText, Trash, Trash2, UserRoundArrowLeft, UserRoundMinus, UserRoundPlus } from "lucide-react";
+import { CircleCheck, CircleOff, FilePen, ReceiptText, Trash, Trash2, UserRoundArrowLeft, UserRoundMinus, UserRoundPlus, ArrowUpFromLine } from "lucide-react";
 import HorizontalLine from "../../components/DashedLine/HorizontalLine";
 import {
   useCallback,
@@ -122,7 +122,7 @@ function Students() {
                   importModuleColDefs: studentColDefs,
                 }}
               >
-                <Button variant="secondary" iconRight={ArrowDown}>
+                <Button variant="secondary" iconRight={ArrowUpFromLine}>
                   <T>Import</T>
                 </Button>
               </ModalButton>

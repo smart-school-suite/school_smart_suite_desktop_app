@@ -1,3 +1,4 @@
+import { ArrowUpFromLine } from "lucide-react";
 import { ModalButton } from "../../components/DataTableComponents/ActionComponent";
 import ImportWizzard from "../../ModalContent/Import/ImportWizzard";
 import { COURSE_COLUMNS } from "../../utils/course/courseColumns";
@@ -39,7 +40,7 @@ function CourseImportTrigger() {
           importModuleColDefs: courseImportColDefs,
         }}
       >
-        <Button variant="secondary" iconRight="tabler:arrow-down">
+        <Button variant="secondary" iconRight={ArrowUpFromLine}>
           <T>Import</T>
         </Button>
       </ModalButton>

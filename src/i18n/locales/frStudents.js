@@ -94,6 +94,13 @@ const frStudents = {
   "guardian": "tuteur",
   "guardians": "tuteurs",
   "Has {{blockers}}": "A {{blockers}}",
+  "No specialty": "Aucune spécialité",
+  "Student batch · created {{date}}": "Promotion d'élèves · créée le {{date}}",
+  "No description was added for this batch.": "Aucune description n'a été ajoutée pour cette promotion.",
+  "By specialty": "Par spécialité",
+  "Show fewer": "Afficher moins",
+  "Show all {{count}} students": "Afficher les {{count}} élèves",
+  "No current students are in this batch yet.": "Aucun élève actuel n'est encore dans cette promotion.",
 };
 
 export default frStudents;

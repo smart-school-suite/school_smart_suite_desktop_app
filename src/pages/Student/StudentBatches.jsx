@@ -1,5 +1,5 @@
 import { Icon } from "@iconify/react";
-import { ArrowDown, CircleCheck, CircleOff, FilePen, ReceiptText, Trash2 } from "lucide-react";
+import { CircleCheck, CircleOff, FilePen, ReceiptText, Trash2, ArrowUpFromLine } from "lucide-react";
 import HorizontalLine from "../../components/DashedLine/HorizontalLine";
 import { useCallback, useMemo, useRef, useState } from "react";
 import { useDispatch, useSelector } from "react-redux";
@@ -111,7 +111,7 @@ function StudentBatches() {
                   importModuleColDefs: studentBatchColDefs,
                 }}
               >
-                <Button variant="secondary" iconRight={ArrowDown}>
+                <Button variant="secondary" iconRight={ArrowUpFromLine}>
                   <T>Import</T>
                 </Button>
               </ModalButton>
