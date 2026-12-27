@@ -15,8 +15,11 @@ export const PANEL = "bg-white border rounded-3";
  * does not use .border. SOLID_BORDER draws the width and style only, so a
  * border-* class sets the colour and hover-border-* classes can change it.
  */
-export const ironBorder = (shade) => ({ "--bs-border-color": `var(--iron-${shade})` });
-export const ironOutline = (shade) => ({ border: `1px solid ${shade === "transparent" ? "transparent" : `var(--iron-${shade})`}` });
+const ironLine = (shade) => `var(--billing-line-${shade}, var(--iron-${shade}))`;
+export const ironBorder = (shade) => ({ "--bs-border-color": ironLine(shade) });
+export const ironOutline = (shade) => ({ border: `1px solid ${shade === "transparent" ? "transparent" : ironLine(shade)}` });
+export const ACCENT_LINE = "var(--billing-accent-line, var(--primary-color-200))";
+export const ACCENT_RING = "var(--billing-accent-ring, var(--primary-color-100))";
 export const SOLID_BORDER = { borderWidth: 1, borderStyle: "solid" };
 
 /**

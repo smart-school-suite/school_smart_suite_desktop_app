@@ -11,7 +11,7 @@ import EmptyState from "../../components/errors/EmptyState";
 import { useGetPlanInsights } from "../../hooks/subscription/useGetPlanInsights";
 import ChangePlanDrawer from "../../DrawerContent/Subscription/ChangePlanDrawer";
 import PlanLimitsDrawer from "../../DrawerContent/Subscription/PlanLimitsDrawer";
-import { IconBox, PANEL, StatusLabel, ironBorder, ironOutline } from "../../components/Subscription/BillingParts";
+import { ACCENT_RING, IconBox, PANEL, StatusLabel, ironBorder, ironOutline } from "../../components/Subscription/BillingParts";
 import { PLAN_PROMISES, SALES_CONTACT_URL, formatDate, formatMoney } from "../../utils/subscription/planDisplay";
 import Button from "../../components/Buttons/Button";
 import { DRAWER_SIZE } from "@/constants/ui";
@@ -151,7 +151,7 @@ function Content({ insights, tab, setTab, showTab, plansRef }) {
                     ? "bg-primary-50 text-primary-700 fw-medium"
                     : "bg-transparent text-iron-500 hover-bg-primary-50 hover-text-primary-600"
                 }`}
-                style={{ border: `1px solid ${tab === item.id ? "var(--primary-color-100)" : "transparent"}` }}
+                style={{ border: `1px solid ${tab === item.id ? ACCENT_RING : "transparent"}` }}
               >
                 <T>{item.label}</T>
                 {item.id === "usage" && summary?.at_risk > 0 && (

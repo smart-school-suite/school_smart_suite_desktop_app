@@ -1,6 +1,6 @@
 import { Check, Crown, Sparkles, Star } from "lucide-react";
 import { formatLimit, formatMoney, planGains } from "../../utils/subscription/planDisplay";
-import { Price, SOLID_BORDER, ironBorder, ironOutline } from "./BillingParts";
+import { ACCENT_RING, Price, SOLID_BORDER, ironBorder, ironOutline } from "./BillingParts";
 import { tr } from "../../i18n/T";
 
 /**
@@ -35,7 +35,7 @@ export default function BillingPlanCard({ plan, currentPlan, cta, details, maxFe
   return (
     <article
       className={`h-100 d-flex flex-column rounded-4 overflow-hidden bg-white transition-all ${border}`}
-      style={{ ...SOLID_BORDER, ...ironBorder(200), ...(plan.is_recommended ? { boxShadow: "0 0 0 3px var(--primary-color-100)" } : {}) }}
+      style={{ ...SOLID_BORDER, ...ironBorder(200), ...(plan.is_recommended ? { boxShadow: `0 0 0 3px ${ACCENT_RING}` } : {}) }}
       aria-label={`${plan.name}${tag ? `, ${tag.label}` : ""}`}
     >
       <header className={`d-flex flex-column gap-3 px-3 pt-3 pb-2 border-bottom ${top}`}>
