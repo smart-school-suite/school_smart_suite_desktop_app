@@ -101,6 +101,20 @@ const frStudents = {
   "Show fewer": "Afficher moins",
   "Show all {{count}} students": "Afficher les {{count}} élèves",
   "No current students are in this batch yet.": "Aucun élève actuel n'est encore dans cette promotion.",
+  "{{count}} students": "{{count}} élèves",
+  "Department · created {{date}}": "Département · créé le {{date}}",
+  "No description was added for this department.": "Aucune description n'a été ajoutée pour ce département.",
+  "{{active}} of {{total}} active": "{{active}} sur {{total}} actives",
+  "Show all {{count}} specialties": "Afficher les {{count}} spécialités",
+  "No specialties belong to this department yet.": "Aucune spécialité n'appartient encore à ce département.",
+  "Pending review": "En attente de vérification",
+  "Graduation batch · {{year}}": "Promotion de diplômés · {{year}}",
+  "Graduation batch": "Promotion de diplômés",
+  "Graduation dates": "Dates de remise des diplômes",
+  "Progress": "Avancement",
+  "No graduates are in this batch yet.": "Aucun diplômé n'est encore dans cette promotion.",
+  "Has clearance": "Quitus obtenu",
+  "Continuing studies": "Poursuite d'études",
 };
 
 export default frStudents;

@@ -1,6 +1,5 @@
 import { Users } from "lucide-react";
 import { useMemo, useState } from "react";
-import Button from "../../components/Buttons/Button";
 import { NotFoundError } from "../../components/errors/Error";
 import ProfileAvatar, { getInitials } from "../../components/Profile/ProfileAvatar";
 import { Badge } from "../../components/Renderer/badges";
@@ -10,7 +9,7 @@ import { useGetStudents } from "../../hooks/student/useGetStudent";
 import { useGetStudentBatchDetails } from "../../hooks/studentBatch/useGetBatchDetails";
 import { DAY } from "../../ModalContent/ActivationCode/ActivationParts";
 import { assetUrl } from "../../utils/assets";
-import { SECTION_HEADING_CLASS } from "../../utils/finance/additionalFeePayment";
+import { CloseFooter, DetailsSkeleton, EmptyLine, HeaderCard, Section, ShareRow, hasText } from "../../components/Details/DrawerParts";
 import { Row, formatDate } from "../Finance/FeeTransactionDetails";
 import T, { tr } from "../../i18n/T";
 import { translateServer } from "../../i18n/serverText";
@@ -22,49 +21,6 @@ const studentName = (student) =>
 
 const programmeOf = (student) =>
   [student?.specialty?.specialty_name, student?.specialty?.level?.name].filter(Boolean).join(" · ");
-
-const hasText = (html) => Boolean(String(html ?? "").replace(/<[^>]*>/g, "").trim());
-
-function Fact({ label, value, last = false }) {
-  return (
-    <div
-      className={`d-flex flex-column gap-1 p-2 flex-grow-1 overflow-hidden ${last ? "" : "border-end"}`}
-      style={{ flexBasis: 0 }}
-    >
-      <span className="font-size-xs text-iron-500">{label}</span>
-      <span className="font-size-sm fw-semibold text-truncate">{value ?? "—"}</span>
-    </div>
-  );
-}
-
-function Section({ title, aside, children }) {
-  return (
-    <section className="d-flex flex-column gap-2">
-      <div className="d-flex flex-row align-items-center justify-content-between">
-        <span className={SECTION_HEADING_CLASS}>{title}</span>
-        {aside}
-      </div>
-      {children}
-    </section>
-  );
-}
-
-function ProgrammeRow({ label, count, total, last }) {
-  const percent = total ? Math.round((count / total) * 100) : 0;
-  return (
-    <div className={`d-flex flex-column gap-1 p-2 ${last ? "" : "border-bottom"}`}>
-      <div className="d-flex flex-row align-items-center justify-content-between gap-2">
-        <span className="text-truncate">{label}</span>
-        <span className="font-size-xs text-iron-500 flex-shrink-0">
-          <span className="fw-semibold text-iron-800">{count}</span> · {percent}%
-        </span>
-      </div>
-      <div className="rounded-pill overflow-hidden bg-iron-100" style={{ height: 4 }}>
-        <div className="h-100 rounded-pill primary-background" style={{ width: `${percent}%` }} />
-      </div>
-    </div>
-  );
-}
 
 function StudentItem({ student, last }) {
   const name = studentName(student);
@@ -83,33 +39,6 @@ function StudentItem({ student, last }) {
         </span>
       </div>
       {student.status && <Badge status={student.status} />}
-    </div>
-  );
-}
-
-function DetailsSkeleton() {
-  return (
-    <div className="d-flex flex-column gap-3">
-      <div className="border rounded-3 d-flex flex-column gap-2 p-2">
-        <div className="d-flex flex-row align-items-center gap-2">
-          <RectangleSkeleton width="3.25rem" height="3.25rem" />
-          <div className="d-flex flex-column gap-2 flex-grow-1">
-            <RectangleSkeleton width="40%" height="0.9rem" />
-            <RectangleSkeleton width="25%" height="0.7rem" />
-          </div>
-        </div>
-        <RectangleSkeleton width="100%" height="2.5rem" />
-      </div>
-      {[2, 3, 4, 2].map((rows, section) => (
-        <div key={section} className="d-flex flex-column gap-2">
-          <RectangleSkeleton width="20%" height="0.7rem" />
-          <div className="border rounded-3 d-flex flex-column gap-2 p-2">
-            {[...Array(rows)].map((_, index) => (
-              <RectangleSkeleton key={index} width="100%" height="0.9rem" />
-            ))}
-          </div>
-        </div>
-      ))}
     </div>
   );
 }
@@ -154,29 +83,17 @@ function BatchDetails({ handleClose, drawerData }) {
           />
         ) : (
           <div className="d-flex flex-column gap-3">
-            <section className="border rounded-3 d-flex flex-column">
-              <div className="d-flex flex-row align-items-center gap-2 p-2">
-                <span
-                  className="d-grid flex-shrink-0 rounded-3 bg-primary-100 text-primary-600"
-                  style={{ width: "3.25rem", height: "3.25rem", placeItems: "center" }}
-                  aria-hidden="true"
-                >
-                  <Users size={22} strokeWidth={1.75} />
-                </span>
-                <div className="d-flex flex-column gap-1 overflow-hidden flex-grow-1">
-                  <span className="fs-6 fw-semibold text-truncate">{batch.name || "—"}</span>
-                  <span className="font-size-xs text-iron-500 text-truncate">
-                    {tr("Student batch · created {{date}}", { date: formatDate(batch.created_at, DAY) })}
-                  </span>
-                </div>
-                {batch.status && <Badge status={batch.status} />}
-              </div>
-              <div className="d-flex flex-row border-top">
-                <Fact label={tr("Students")} value={studentsLoading ? "…" : students.length} />
-                <Fact label={tr("Active")} value={studentsLoading ? "…" : activeCount} />
-                <Fact label={tr("Specialties")} value={studentsLoading ? "…" : specialtyCount} last />
-              </div>
-            </section>
+            <HeaderCard
+              icon={Users}
+              title={batch.name}
+              subtitle={tr("Student batch · created {{date}}", { date: formatDate(batch.created_at, DAY) })}
+              badge={batch.status && <Badge status={batch.status} />}
+              facts={[
+                { label: tr("Students"), value: studentsLoading ? "…" : students.length },
+                { label: tr("Active"), value: studentsLoading ? "…" : activeCount },
+                { label: tr("Specialties"), value: studentsLoading ? "…" : specialtyCount },
+              ]}
+            />
 
             <Section title={tr("Description")}>
               <div className="border rounded-3 p-2">
@@ -192,7 +109,7 @@ function BatchDetails({ handleClose, drawerData }) {
               <Section title={tr("By specialty")}>
                 <div className="border rounded-3 d-flex flex-column">
                   {programmes.map((programme, index) => (
-                    <ProgrammeRow
+                    <ShareRow
                       key={programme.label}
                       label={programme.label}
                       count={programme.count}
@@ -236,9 +153,7 @@ function BatchDetails({ handleClose, drawerData }) {
                   )}
                 </div>
               ) : (
-                <span className="border rounded-3 p-2 text-iron-500">
-                  <T>No current students are in this batch yet.</T>
-                </span>
+                <EmptyLine><T>No current students are in this batch yet.</T></EmptyLine>
               )}
             </Section>
 
@@ -251,13 +166,7 @@ function BatchDetails({ handleClose, drawerData }) {
           </div>
         )}
       </div>
-      <div className="drawer-footer font-size-sm">
-        <div className="d-flex flex-row align-items-center justify-content-end w-100 p-2 border-top">
-          <Button variant="ghost" onClick={() => handleClose?.()}>
-            <T>Close</T>
-          </Button>
-        </div>
-      </div>
+      <CloseFooter onClose={handleClose} />
     </>
   );
 }
