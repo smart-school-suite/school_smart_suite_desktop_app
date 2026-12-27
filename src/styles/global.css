@@ -5682,7 +5682,7 @@ textarea::-webkit-scrollbar-thumb:hover {
   color: var(--primary-color-300);
 }
 [data-bs-theme="dark"] .profile-avatar.bg-primary-100 {
-  background-color: rgba(14, 167, 233, 0.14) !important;
+  background: linear-gradient(rgba(14, 167, 233, 0.16), rgba(14, 167, 233, 0.16)), var(--surface-raised) !important;
   color: var(--primary-color-300) !important;
 }
 [data-bs-theme="dark"] .ag-header-cell {
@@ -6010,3 +6010,44 @@ textarea::-webkit-scrollbar-thumb:hover {
   --tone-border-info: rgba(14, 167, 233, 0.4);
   --tone-border-muted: var(--line);
 }
+
+[data-bs-theme="dark"] .profile-card--dark .profile-cover {
+  background:
+    radial-gradient(120% 140% at 0% 0%, rgba(56, 191, 248, 0.22) 0%, transparent 60%),
+    linear-gradient(135deg, rgba(14, 167, 233, 0.16) 0%, rgba(14, 167, 233, 0.06) 55%, rgba(14, 167, 233, 0.02) 100%),
+    var(--surface-card);
+  border-bottom: 1px solid var(--line);
+}
+[data-bs-theme="dark"] .profile-card--dark.profile-card {
+  border-color: var(--line) !important;
+}
+[data-bs-theme="dark"] .profile-avatar-ring--dark .profile-avatar {
+  box-shadow: 0 0 0 4px var(--surface-card), 0 0 0 5px var(--line);
+}
+[data-bs-theme="dark"] .settings-card--danger {
+  border-color: rgba(255, 35, 35, 0.28) !important;
+  background-image: linear-gradient(rgba(255, 35, 35, 0.04), rgba(255, 35, 35, 0.04));
+}
+[data-bs-theme="dark"] .school-branches-table .ag-root-wrapper {
+  border-color: var(--line);
+  background-color: transparent;
+}
+
+[data-bs-theme="dark"] {
+  --billing-line-100: var(--line);
+  --billing-line-200: var(--line);
+  --billing-line-300: #3f3f46;
+  --billing-line-400: var(--text-muted);
+  --billing-accent-line: rgba(56, 191, 248, 0.4);
+  --billing-accent-ring: rgba(14, 167, 233, 0.22);
+}
+[data-bs-theme="dark"] .bg-iron-200 {
+  background-color: #3f3f46 !important;
+}
+[data-bs-theme="dark"] .border-iron-300 {
+  border-color: #3f3f46;
+}
+[data-bs-theme="dark"] .billing-current-col {
+  background-color: var(--surface-hover) !important;
+}
+

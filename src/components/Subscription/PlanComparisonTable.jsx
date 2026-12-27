@@ -1,6 +1,6 @@
 import { Check, Minus } from "lucide-react";
 import { formatLimit, formatMoney } from "../../utils/subscription/planDisplay";
-import { PANEL } from "./BillingParts";
+import { ACCENT_LINE, PANEL } from "./BillingParts";
 
 const BASE = "px-2 py-2 border-bottom text-nowrap align-middle";
 const CELL = `${BASE} text-center font-size-sm`;
@@ -25,9 +25,9 @@ export default function PlanComparisonTable({ plans = [] }) {
 
   const column = (plan) =>
     plan.is_current
-      ? { className: "bg-iron-50", head: "bg-iron-200" }
+      ? { className: "bg-iron-50 billing-current-col", head: "bg-iron-200 billing-current-col" }
       : plan.is_recommended
-        ? { style: { boxShadow: "inset 1px 0 0 var(--primary-color-200), inset -1px 0 0 var(--primary-color-200)" } }
+        ? { style: { boxShadow: `inset 1px 0 0 ${ACCENT_LINE}, inset -1px 0 0 ${ACCENT_LINE}` } }
         : {};
   const sticky = `${BASE} position-sticky start-0 text-start bg-white`;
 
