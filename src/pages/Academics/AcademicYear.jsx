@@ -266,7 +266,7 @@ export function ActionComponent(props) {
           }
           onClick={() =>
             handleShowDrawer(AcademicYearDetails, {
-              title: "Academic Year Details",
+              title: tr("Academic Year Details"),
               closeOnOutsideClick: true,
               showHeader: true,
               size: "md",
