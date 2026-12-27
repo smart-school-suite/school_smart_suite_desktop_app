@@ -29,7 +29,7 @@ export const sittingDate = (sitting, pattern = "EEEE d MMMM yyyy") => {
 
 export const sittingTime = (sitting) => `${sitting.start_time} – ${sitting.end_time}`;
 
-const groupTitle = (group) =>
+export const groupTitle = (group) =>
   [
     [group.specialty_name, group.level_name].filter(Boolean).join(" "),
     group.course_title ? `${group.course_title}${group.course_code ? ` (${group.course_code})` : ""}` : null,
@@ -174,28 +174,29 @@ function footers(pdf, note) {
 }
 
 /**
+ * The pages to print, in order: per sitting, its entrance list (when anyone
+ * is seated), then one door list per hall. The preview and the PDF both read
+ * this, so what is previewed is what prints.
+ */
+export function sheetPages(sittings, { door, entrance }) {
+  return sittings.flatMap((sitting) => [
+    ...(entrance && sitting.halls.some((hall) => hall.candidate_count > 0)
+      ? [{ key: `${sitting.key}|entrance`, kind: "entrance", sitting }]
+      : []),
+    ...(door ? sitting.halls.map((hall) => ({ key: `${sitting.key}|${hall.hall_id}`, kind: "door", sitting, hall })) : []),
+  ]);
+}
+
+/**
  * Builds and downloads the PDF.
  * @param {{ examLabel: string, sittings: object[], door: boolean, entrance: boolean, fileName: string }} options
  */
 export function downloadCandidateSheets({ examLabel, sittings, door, entrance, fileName }) {
   const pdf = new jsPDF({ orientation: "portrait", unit: "mm", format: "a4", compress: true });
-  let first = true;
-  const page = () => {
-    if (!first) pdf.addPage();
-    first = false;
-  };
-
-  sittings.forEach((sitting) => {
-    if (entrance && sitting.halls.some((hall) => hall.candidate_count > 0)) {
-      page();
-      entrancePages(pdf, { examLabel, sitting });
-    }
-    if (door) {
-      sitting.halls.forEach((hall) => {
-        page();
-        doorPage(pdf, { examLabel, sitting, hall });
-      });
-    }
+  sheetPages(sittings, { door, entrance }).forEach((page, index) => {
+    if (index) pdf.addPage();
+    if (page.kind === "entrance") entrancePages(pdf, { examLabel, sitting: page.sitting });
+    else doorPage(pdf, { examLabel, sitting: page.sitting, hall: page.hall });
   });
 
   footers(pdf, tr("Printed {{date}}", { date: format(new Date(), "d MMM yyyy, HH:mm") }));
