@@ -19,11 +19,19 @@ const getLastName = (data, field) =>
 const getUsername = (data, field) =>
   getFieldValue(data, field, ["username", "s_username", "t_username", "a_username"]);
 
-const getInitials = (data, firstNameField, lastNameField) =>
-  [getFirstName(data, firstNameField), getLastName(data, lastNameField)]
+const toInitials = (names) =>
+  names
     .filter(Boolean)
     .map((name) => name.charAt(0).toUpperCase())
     .join("");
+
+/** First and last name initials; rows that only carry a full name use its first and last words. */
+const getInitials = (data, firstNameField, lastNameField) => {
+  const initials = toInitials([getFirstName(data, firstNameField), getLastName(data, lastNameField)]);
+  if (initials) return initials;
+  const words = String(data?.name ?? "").trim().split(/\s+/).filter(Boolean);
+  return toInitials(words.length > 1 ? [words[0], words[words.length - 1]] : words);
+};
 
 const getAvatarSources = (props) => {
   const { data, value, avatarField, colDef } = props;
