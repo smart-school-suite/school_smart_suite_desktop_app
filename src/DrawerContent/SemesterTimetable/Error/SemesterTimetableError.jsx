@@ -331,11 +331,19 @@ function Meta({ items, className = "", style }) {
  * Holds an icon or control at the height of one line of the text beside it,
  * so it centres on that first line whatever the font size.
  */
+/**
+ * The line between icon-led rows. It starts where their text starts, so the
+ * icons stand free in the gutter. `as="li"` inside lists.
+ */
+function RowDivider({ as: Tag = "div" }) {
+  return <Tag className="border-top" style={{ marginLeft: INDENT.paddingLeft }} aria-hidden="true" role="presentation" />;
+}
+
 function Lead({ children, className = "" }) {
   return (
     <span
       className={`d-inline-flex align-items-center justify-content-center flex-shrink-0 ${className}`}
-      style={{ height: "1.5em" }}
+      style={{ height: "1.5em", minWidth: "1rem" }}
       aria-hidden="true"
     >
       {children}
@@ -405,7 +413,9 @@ export function SetupProblems({ problems, onNavigate }) {
     <div className="d-flex flex-column px-2 pb-2">
       <Label>Fix in your school setup first · {problems.length}</Label>
       {problems.map((problem, index) => (
-        <div key={problem.id} className={`d-flex align-items-start gap-2 py-2 ${index ? "border-top" : ""}`}>
+        <Fragment key={problem.id}>
+        {index > 0 && <RowDivider />}
+        <div className="d-flex align-items-start gap-2 py-2">
           <Lead><Wrench size={16} className="text-red-700" /></Lead>
           <div className="d-flex flex-column flex-grow-1" style={{ minWidth: 0 }}>
             <span className="fw-medium">{problem.title}</span>
@@ -427,6 +437,7 @@ export function SetupProblems({ problems, onNavigate }) {
             </Button>
           )}
         </div>
+        </Fragment>
       ))}
     </div>
   );
@@ -648,7 +659,8 @@ function ProblemRow({ problem, first, allProblems, selection, open, onToggle, on
   const bodyId = `tr-problem-${problem.id}`;
 
   return (
-    <div className={first ? "" : "border-top"}>
+    <div>
+      {!first && <RowDivider />}
       <button
         type="button"
         className="d-flex align-items-start gap-2 w-100 border-none bg-none text-start py-2 px-0"
@@ -792,7 +804,9 @@ function ProblemDetails({ model, issues, tone }) {
           {rows.map((row, index) => {
             const Icon = row.kind?.icon ?? CircleAlert;
             return (
-              <li key={row.issue.id} className={`d-flex align-items-start gap-2 py-2 ${above || index > 0 ? "border-top" : ""}`}>
+              <Fragment key={row.issue.id}>
+              {(above || index > 0) && <RowDivider as="li" />}
+              <li className="d-flex align-items-start gap-2 py-2">
                 <Lead className="text-iron-500"><Icon size={14} /></Lead>
                 <div className="d-flex flex-column flex-grow-1 gap-1" style={{ minWidth: 0 }}>
                   <span className="d-inline-flex align-items-center gap-1">
@@ -813,6 +827,7 @@ function ProblemDetails({ model, issues, tone }) {
                   </div>
                 )}
               </li>
+              </Fragment>
             );
           })}
         </ul>
@@ -1168,7 +1183,9 @@ function ConfirmView({ version, problems, selection, apply, onBack, onApply }) {
             const conflict = (problem.issues?.length ?? 0) > 1 ? describeConnected(problem) : null;
             const worded = wordOption(option, sharedCause(problem));
             return (
-            <div key={problem.id} className={`d-flex flex-column gap-2 py-2 ${index ? "border-top" : ""}`}>
+            <Fragment key={problem.id}>
+            {index > 0 && <RowDivider />}
+            <div className="d-flex flex-column gap-2 py-2">
               <div className="d-flex align-items-start gap-2">
                 <Lead><Check size={16} className="text-fern-600" /></Lead>
                 <div className="d-flex flex-column" style={{ minWidth: 0 }}>
@@ -1180,6 +1197,7 @@ function ConfirmView({ version, problems, selection, apply, onBack, onApply }) {
                 <StepList steps={worded.steps ?? option.steps ?? []} omit={[option.title, option.summary]} />
               </div>
             </div>
+            </Fragment>
             );
           })}
         </div>
@@ -1242,10 +1260,9 @@ function ResultView({ result, onClose, onOpenVersion }) {
           <div className="d-flex flex-column px-2 pb-3">
             <Label>Changes made · {changes.length}</Label>
             {changes.map((change, index) => (
-              <div
-                key={`${change.solution_id}-${change.step}-${index}`}
-                className={`d-flex align-items-start gap-2 py-2 ${index ? "border-top" : ""}`}
-              >
+              <Fragment key={`${change.solution_id}-${change.step}-${index}`}>
+              {index > 0 && <RowDivider />}
+              <div className="d-flex align-items-start gap-2 py-2">
                 {change.applied ? (
                   <Lead><Check size={16} className="text-fern-600" /></Lead>
                 ) : (
@@ -1259,6 +1276,7 @@ function ResultView({ result, onClose, onOpenVersion }) {
                   {change.reason && <span className="font-size-xs text-iron-500">{change.reason}</span>}
                 </div>
               </div>
+              </Fragment>
             ))}
             {failed > 0 && (
               <span className="font-size-xs text-old-lace-700 pt-1">
