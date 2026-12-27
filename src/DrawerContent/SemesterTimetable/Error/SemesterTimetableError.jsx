@@ -881,6 +881,8 @@ function Diagnostics({ issues }) {
 
 // Room around each option: dividers alone separate them, so give them air.
 const OPTION_PAD = { paddingTop: "0.75rem", paddingBottom: "0.75rem" };
+// An option's text starts past its row padding (0.5rem), radio (1rem) and gap (0.5rem).
+const OPTION_DIVIDER = { marginLeft: "2rem" };
 
 /**
  * The solutions, set apart from the problem by one divider. Options that share
@@ -919,9 +921,9 @@ function SolutionList({ problem, cause, selected, claimed, onSelect }) {
                 const previous = group.entries[index - 1]?.option;
                 return (
                   <Fragment key={option.id}>
-                    {/* Hairline between options, from the radio column; none next to the selected fill. */}
+                    {/* Hairline between options, from their text (past the radio); none next to the selected fill. */}
                     {index > 0 && selected?.id !== option.id && selected?.id !== previous?.id && (
-                      <div className="border-top" style={{ marginLeft: "0.5rem" }} aria-hidden="true" />
+                      <div className="border-top" style={OPTION_DIVIDER} aria-hidden="true" />
                     )}
                     {index > 0 && (selected?.id === option.id || selected?.id === previous?.id) && (
                       <div style={{ height: 1 }} aria-hidden="true" />
