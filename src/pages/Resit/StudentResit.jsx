@@ -231,7 +231,7 @@ export function ActionComponent(props) {
           }
           onClick={() =>
             handleShowDrawer(ResitDetails, {
-              title: "Resit Details",
+              title: tr("Resit Details"),
               closeOnOutsideClick: true,
               showHeader: true,
             })

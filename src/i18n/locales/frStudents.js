@@ -144,6 +144,16 @@ const frStudents = {
   "Linked records": "Éléments liés",
   "Editing": "Modification",
   "Academic Year Details": "Détails de l'année académique",
+  "{{paid}} of {{fee}} paid": "{{paid}} payés sur {{fee}}",
+  "Paid for this attempt": "Payé pour cette tentative",
+  "Each new attempt is paid again, so the balance covers the current attempt only.": "Chaque nouvelle tentative est payée à nouveau : le solde ne concerne que la tentative en cours.",
+  "Attempt {{count}}": "Tentative {{count}}",
+  "latest": "dernière",
+  "{{count}} credits": "{{count}} crédits",
+  "Failed exam": "Examen échoué",
+  "This resit has not been marked yet.": "Ce rattrapage n'a pas encore été noté.",
+  "Resit Details": "Détails du rattrapage",
+  "Level {{count}}": "Niveau {{count}}",
 };
 
 export default frStudents;
