@@ -700,6 +700,13 @@ const STEP_PHRASES = [
   [rx(String.raw`Move the break on (\w+) to TIME`), ([, day, time]) => tr("Move {{day}}'s break to {{tidySpan}}", { day, tidySpan: tidySpan(time) }), "Move the break"],
   [rx(String.raw`Have no break on (\w+)`), ([, day]) => tr("No break on {{day}}", { day }), "Remove the break"],
   // Exam and resit timetables
+  [rx(String.raw`Hold the (.+) exam on (.+) TIME`), ([, course, , time]) => tr("{{course}} exam at {{time}}", { course, time: tidySpan(time) }), "Hold an exam then"],
+  [rx(String.raw`Add more dates to the exam period.*`), () => tr("Change the exam's end date, then generate again"), "Add more exam dates"],
+  [rx(String.raw`Move the joint course exam (.+?)(?: \(TIME\))? to another time in the joint course schedule.*`), ([, course]) => tr("{{course}}, in the joint course schedule", { course }), "Move the joint course"],
+  [rx(String.raw`Assign at least (\d+) more invigilator\(s\) to this exam who do not teach (.+)`), ([, n, course]) => tr("{{n}} more who don't teach {{course}}", { n, course }), "Add invigilators"],
+  [rx(String.raw`Assign an invigilator to this exam who does not teach (.+)`), ([, course]) => tr("One who doesn't teach {{course}}", { course }), "Add an invigilator"],
+  [rx(String.raw`Give more halls the exam hall type, or raise hall capacity, so (\d+) candidates can sit at once`), ([, n]) => tr("Seats for {{n}} candidates at once", { n }), "Add hall seats"],
+  [rx(String.raw`Move the other exam these candidates sit.*`), () => tr("Or add dates to the exam period"), "Move the other exam"],
   [rx(String.raw`Open every exam day from (.+) \(it is (.+) now\)`), ([, to, from]) => tr("Every exam day: {{from}} → {{to}}", { from: tidySpan(from), to: tidySpan(to) }), "Extend the exam hours"],
   [rx(String.raw`Open (.+) for exams from (.+) \(it is (.+) now\)`), ([, day, to, from]) => tr("{{day}} only: {{from}} → {{to}}", { day, from: tidySpan(from), to: tidySpan(to) }), "Extend one day's exam hours"],
   [rx(String.raw`Allow exams on (.+) \(it is excluded now\)`), ([, day]) => tr("Allow exams on {{day}}", { day }), "Allow the excluded date"],
