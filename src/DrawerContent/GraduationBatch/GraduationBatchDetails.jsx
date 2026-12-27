@@ -1,128 +1,163 @@
+import { CalendarRange, GraduationCap, MapPin } from "lucide-react";
 import { Badge, BADGE_CONTEXT, APP_STATUS } from "@/components/Renderer/badges";
-import HorizontalDashedLine from "../../components/DashedLine/HorizonetalDashedLine";
-import RectangleSkeleton from "../../components/SkeletonPageLoader/RectangularSkeleton";
 import { NotFoundError } from "../../components/errors/Error";
 import RichTextContent from "../../components/TextComponents/RichTextContent";
+import {
+  Card,
+  CloseFooter,
+  DetailsSkeleton,
+  EmptyLine,
+  HeaderCard,
+  Section,
+  ShareRow,
+  SplitBar,
+  hasText,
+} from "../../components/Details/DrawerParts";
 import { useGetGraduationBatchDetails } from "../../hooks/graduationBatch/useGetGraduationBatchDetails";
-import { formatDate, formatNumber } from "../../utils/functions";
-
-
-import Button from "../../components/Buttons/Button";
+import { formatNumber } from "../../utils/functions";
+import { Row, formatDate } from "../Finance/FeeTransactionDetails";
 import T, { tr } from "../../i18n/T";
 import { translateServer } from "../../i18n/serverText";
+
 const count = (value) => formatNumber(Number(value ?? 0));
-const when = (value, fallback = "-") => (value ? formatDate(value) : fallback);
+const when = (value, fallback = "—") => (value ? formatDate(value) : fallback);
+const day = (value, fallback) => (value ? formatDate(value, "EEE d MMM yyyy") : fallback);
 
-/** "2 eligible · 1 pending review · 1 ineligible", skipping zeros. */
-const breakdown = (counts, labels) =>
-  Object.entries(labels)
-    .filter(([key]) => (counts?.[key] ?? 0) > 0)
-    .map(([key, label]) => `${count(counts[key])} ${label}`)
-    .join(" · ") || tr("None yet");
+const parts = (counts, config) =>
+  config.map(({ key, label, color }) => ({ key, label, color, count: Number(counts?.[key] ?? 0) }));
 
-function detailRows(batch) {
-  const year = batch.academic_year;
-  return [
-    { label: tr("Batch Name"), value: batch.name ?? "-" },
-    { label: tr("Description"), value: batch.description ? <RichTextContent content={batch.description} /> : tr("No description") },
-    { label: tr("Academic Year"), value: year ? `${year.name}${year.year_start ? ` (${year.year_start} – ${year.year_end})` : ""}` : "-" },
-    { label: tr("Ceremony"), value: <Badge status={batch.ceremony_status ?? APP_STATUS.NOT_SCHEDULED} context={BADGE_CONTEXT.GRADUATION_CEREMONY} /> },
-    { label: tr("Location"), value: batch.location || tr("Not set") },
-    { label: tr("Graduation Starts"), value: when(batch.graduation_start_date, tr("Not scheduled")) },
-    { label: tr("Graduation Ends"), value: when(batch.graduation_end_date, tr("Not scheduled")) },
-    { label: tr("Graduates"), value: count(batch.total_graduates) },
-    {
-      label: tr("Graduation Status"),
-      value: breakdown(batch.status_counts, { alumni: "alumni", continuing: "continuing", pending: "pending" }),
-    },
-    {
-      label: tr("Eligibility"),
-      value: breakdown(batch.eligibility_counts, { eligible: "eligible", pending_review: "pending review", ineligible: "ineligible" }),
-    },
-    {
-      label: tr("Clearance"),
-      value: breakdown(batch.clearance_counts, { cleared: "cleared", pending: "pending", blocked: "blocked" }),
-    },
-    { label: tr("Updated At"), value: when(batch.updated_at) },
-    { label: tr("Created At"), value: when(batch.created_at) },
-  ];
-}
-
-function Row({ label, value, first }) {
+function InfoLine({ icon: LineIcon, label, children }) {
   return (
-    <div>
-      {!first && <hr />}
-      <div className="d-flex align-items-center justify-content-between my-1 w-100">
-        <div className="py-2 d-flex flex-column align-items-start gap-1">
-          <span className="text-iron-500">{label}</span>
-          {/* A div, not a span: the description renders block HTML (paragraphs, lists). */}
-          <div>{value}</div>
-        </div>
+    <div className="d-flex flex-row align-items-start gap-2">
+      <LineIcon size={14} className="text-iron-400 flex-shrink-0 mt-1" />
+      <div className="d-flex flex-column overflow-hidden">
+        <span className="text-break">{children}</span>
+        <span className="font-size-xs text-iron-500">{label}</span>
       </div>
     </div>
   );
 }
 
-/** A graduation batch, laid out like the other details drawers. */
 function GraduationBatchDetails({ drawerData, handleClose }) {
   const { data, isLoading, error } = useGetGraduationBatchDetails(drawerData?.id);
-  const batch = data?.data;
+  const batch = data?.data ?? {};
+  const year = batch.academic_year;
+  const total = Number(batch.total_graduates ?? 0);
+  const specialties = [...(batch.specialties ?? [])].sort((a, b) => (b.graduates ?? 0) - (a.graduates ?? 0));
+
+  const status = parts(batch.status_counts, [
+    { key: "alumni", label: tr("Alumni"), color: "bg-fern-500" },
+    { key: "continuing", label: tr("Continuing studies"), color: "bg-primary-500" },
+    { key: "pending", label: tr("Pending"), color: "bg-iron-300" },
+  ]);
+  const eligibility = parts(batch.eligibility_counts, [
+    { key: "eligible", label: tr("Eligible"), color: "bg-fern-500" },
+    { key: "pending_review", label: tr("Pending review"), color: "bg-old-lace-400" },
+    { key: "ineligible", label: tr("Ineligible"), color: "bg-red-400" },
+  ]);
+  const clearance = parts(batch.clearance_counts, [
+    { key: "cleared", label: tr("Has clearance"), color: "bg-fern-500" },
+    { key: "pending", label: tr("Pending"), color: "bg-old-lace-400" },
+    { key: "blocked", label: tr("Blocked"), color: "bg-red-400" },
+  ]);
+  const alumni = status.find((part) => part.key === "alumni")?.count ?? 0;
+  const eligible = eligibility.find((part) => part.key === "eligible")?.count ?? 0;
+
+  const dates =
+    batch.graduation_start_date || batch.graduation_end_date
+      ? [day(batch.graduation_start_date, tr("Not scheduled")), day(batch.graduation_end_date, tr("Not scheduled"))].join(" – ")
+      : tr("Not scheduled");
 
   return (
-    <div className="font-size-sm d-flex flex-column gap-4 pt-2" style={{ flex: 1, minHeight: 0 }}>
-      {isLoading ? (
-        <div className="d-flex flex-column gap-4 ps-2">
-          {[...Array(8)].map((_, index) => (
-            <div className="d-flex gap-1 flex-column" key={index}>
-              <RectangleSkeleton height="1dvh" width="15%" />
-              <RectangleSkeleton height="1dvh" width="100%" />
-            </div>
-          ))}
-        </div>
-      ) : error ? (
-        <NotFoundError
-          title={translateServer(error?.response?.data?.errors?.title) ?? tr("Graduation Batch Not Found")}
-          description={translateServer(error?.response?.data?.errors?.description) ?? tr("Unable to load graduation batch details. Please try again.")}
-        />
-      ) : (
-        batch && (
-          <>
-            <div className="drawer-content px-2">
-              {detailRows(batch).map((row, index) => (
-                <Row key={row.label} label={row.label} value={row.value} first={index === 0} />
-              ))}
-              {batch.specialties?.length > 0 && (
-                <>
-                  <hr />
-                  <div className="py-2 d-flex flex-column gap-2">
-                    <span className="text-iron-500"><T>Graduates By Specialty</T></span>
-                    {batch.specialties.map((specialty) => (
-                      <div key={specialty.specialty_id} className="d-flex flex-row align-items-center justify-content-between gap-2">
-                        <span className="text-truncate">
-                          {specialty.specialty_name ?? tr("Unknown specialty")}
-                          {specialty.level_name && <span className="text-iron-400"> · {specialty.level_name}</span>}
-                        </span>
-                        <span className="fw-semibold flex-shrink-0">{count(specialty.graduates)}</span>
-                      </div>
-                    ))}
-                  </div>
-                </>
+    <>
+      <div className="drawer-content ps-2 pt-2 font-size-sm">
+        {isLoading ? (
+          <DetailsSkeleton sections={[3, 3, 3, 2]} />
+        ) : error ? (
+          <NotFoundError
+            title={translateServer(error?.response?.data?.errors?.title) ?? tr("Graduation Batch Not Found")}
+            description={translateServer(error?.response?.data?.errors?.description) ?? tr("Unable to load graduation batch details. Please try again.")}
+          />
+        ) : (
+          <div className="d-flex flex-column gap-3">
+            <HeaderCard
+              icon={GraduationCap}
+              title={batch.name}
+              subtitle={
+                year
+                  ? tr("Graduation batch · {{year}}", { year: `${year.name}${year.year_start ? ` (${year.year_start} – ${year.year_end})` : ""}` })
+                  : tr("Graduation batch")
+              }
+              badge={<Badge status={batch.ceremony_status ?? APP_STATUS.NOT_SCHEDULED} context={BADGE_CONTEXT.GRADUATION_CEREMONY} />}
+              facts={[
+                { label: tr("Graduates"), value: count(total) },
+                { label: tr("Eligible"), value: count(eligible) },
+                { label: tr("Alumni"), value: count(alumni) },
+              ]}
+            />
+
+            <Section title={tr("Ceremony")}>
+              <Card padded>
+                <InfoLine icon={CalendarRange} label={tr("Graduation dates")}>
+                  <span className={batch.graduation_start_date ? "" : "text-iron-500"}>{dates}</span>
+                </InfoLine>
+                <InfoLine icon={MapPin} label={tr("Location")}>
+                  <span className={batch.location ? "" : "text-iron-500"}>{batch.location || tr("Not set")}</span>
+                </InfoLine>
+              </Card>
+            </Section>
+
+            <Section title={tr("Description")}>
+              <Card padded>
+                {hasText(batch.description) ? (
+                  <RichTextContent content={batch.description} />
+                ) : (
+                  <span className="text-iron-500"><T>No description was added for this batch.</T></span>
+                )}
+              </Card>
+            </Section>
+
+            <Section title={tr("Progress")}>
+              <Card>
+                <SplitBar title={tr("Graduation Status")} parts={status} total={total} emptyText={tr("None yet")} />
+                <SplitBar title={tr("Eligibility")} parts={eligibility} total={total} emptyText={tr("None yet")} />
+                <SplitBar title={tr("Clearance")} parts={clearance} total={total} emptyText={tr("None yet")} last />
+              </Card>
+            </Section>
+
+            <Section
+              title={tr("Graduates By Specialty")}
+              aside={specialties.length > 0 && <span className="font-size-xs text-iron-500">{specialties.length}</span>}
+            >
+              {specialties.length ? (
+                <Card>
+                  {specialties.map((specialty, index) => (
+                    <ShareRow
+                      key={specialty.specialty_id}
+                      label={specialty.specialty_name ?? tr("Unknown specialty")}
+                      hint={specialty.level_name}
+                      count={Number(specialty.graduates ?? 0)}
+                      total={total}
+                      last={index === specialties.length - 1}
+                    />
+                  ))}
+                </Card>
+              ) : (
+                <EmptyLine><T>No graduates are in this batch yet.</T></EmptyLine>
               )}
-            </div>
-            <div className="drawer-footer font-size-sm">
-              <div className="d-flex flex-column w-100">
-                <HorizontalDashedLine dashed={false} color="#ccc" thickness={0.5} />
-                <div className="d-flex flex-row align-items-center justify-content-between py-3 px-2">
-                  <Button variant="ghost" onClick={() => handleClose?.()}>
-                    <T>Close</T>
-                  </Button>
-                </div>
-              </div>
-            </div>
-          </>
-        )
-      )}
-    </div>
+            </Section>
+
+            <Section title={tr("History")}>
+              <Card padded>
+                <Row label={tr("Created")}>{when(batch.created_at)}</Row>
+                <Row label={tr("Last updated")}>{when(batch.updated_at)}</Row>
+              </Card>
+            </Section>
+          </div>
+        )}
+      </div>
+      <CloseFooter onClose={handleClose} />
+    </>
   );
 }
 export default GraduationBatchDetails;
