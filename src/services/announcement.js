@@ -5,6 +5,12 @@ export const getAnnouncementCategories = async () => {
   return response.data;
 };
 
+// One category with how many of its announcements are in each state, and the latest ones.
+export const getAnnouncementCategoryDetails = async (categoryId) => {
+  const response = await axiosInstance.get(`announcement-category/${categoryId}`);
+  return response.data;
+};
+
 export const createAnnouncementCategory = async (categoryData) => {
   const response = await axiosInstance.post(
     "announcement-category",

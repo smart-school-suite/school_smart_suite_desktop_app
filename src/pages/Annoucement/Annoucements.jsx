@@ -253,27 +253,26 @@ export function ActionComponent(props) {
           </DropDownMenuItem>
         )}
         <HorizontalLine />
-        {rowData.status != "draft" && (
-          <DropDownMenuItem
-            className={
-              "remove-button-styles w-100 dropdown-item-table p-0 rounded-2 pointer-cursor"
-            }
-            onClick={() =>
-              handleShowDrawer(AnnouncementDetails, {
-                title: "Announcement Details",
-                closeOnOutsideClick: true,
-                showHeader: true,
-              })
-            }
-          >
-            <div>
-              <div className="px-2 d-flex flex-row align-items-center w-100 font-size-sm  justify-content-between">
-                <span><T>Announcement Details</T></span>
-                <ReceiptText size={16} strokeWidth={1.5} />
-              </div>
+        {/* Every announcement has details, drafts included. */}
+        <DropDownMenuItem
+          className={
+            "remove-button-styles w-100 dropdown-item-table p-0 rounded-2 pointer-cursor"
+          }
+          onClick={() =>
+            handleShowDrawer(AnnouncementDetails, {
+              title: "Announcement Details",
+              closeOnOutsideClick: true,
+              showHeader: true,
+            })
+          }
+        >
+          <div>
+            <div className="px-2 d-flex flex-row align-items-center w-100 font-size-sm  justify-content-between">
+              <span><T>Announcement Details</T></span>
+              <ReceiptText size={16} strokeWidth={1.5} />
             </div>
-          </DropDownMenuItem>
-        )}
+          </div>
+        </DropDownMenuItem>
         <HorizontalLine />
         {rowData?.status != "draft" && (
           <DropDownMenuItem
