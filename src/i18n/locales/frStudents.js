@@ -135,6 +135,15 @@ const frStudents = {
   "Teacher access always lasts {{count}} days from the day the code is used, whatever the academic year.": "L'accès enseignant dure toujours {{count}} jours à partir du jour où le code est utilisé, quelle que soit l'année académique.",
   "Your school has no unused teacher codes. Buy codes from Activation Codes, or type a code you have.": "Votre établissement n'a aucun code enseignant inutilisé. Achetez des codes depuis Codes d'activation, ou saisissez un code que vous avez.",
   "Teacher account": "Compte enseignant",
+  "Day {{elapsed}} of {{duration}} · {{left}} days left": "Jour {{elapsed}} sur {{duration}} · {{left}} jours restants",
+  "Ended on {{date}}": "Terminée le {{date}}",
+  "Activated students": "Étudiants activés",
+  "Fee schedules": "Échéanciers de frais",
+  "Can still be changed.": "Peut encore être modifiée.",
+  "No semesters have been created for this year yet.": "Aucun semestre n'a encore été créé pour cette année.",
+  "Linked records": "Éléments liés",
+  "Editing": "Modification",
+  "Academic Year Details": "Détails de l'année académique",
 };
 
 export default frStudents;
