@@ -19,6 +19,7 @@ import { DRAWER_SIZE, MODAL_SIZE } from "@/constants/ui";
 import CustomModal from "../components/Modals/Modal";
 import DeleteVersionDialog, { versionDeleteBlocker } from "./DeleteVersionDialog";
 import NewVersionDialog from "./NewVersionDialog";
+import CopySettingsDialog from "./CopySettingsDialog";
 import { useVersionSettingsStatus, useVersionSettingsSync } from "./useVersionSettings";
 import { CLEARABLE, isConfigured } from "../utils/examTimetable/versionSettings";
 import T, { tr } from "../i18n/T";
@@ -67,6 +68,10 @@ function VersionList() {
   // The selected version's settings are live in the store; the list lags.
   const settings = useVersionSettingsStatus();
   const [deleting, setDeleting] = useState(null); // { version, configuredCount }
+  const [dialog, setDialog] = useState(null); // "duplicate" | "copy"
+  const offerUndo = useConstraintUndo();
+  const selectedInList = list.find((version) => version.id === selected?.id) ?? null;
+  const hasOthers = list.some((version) => version.id !== selectedInList?.id);
 
   return (
     <section className="ctl-group ctl-group--versions">
@@ -95,7 +100,7 @@ function VersionList() {
                   const changed = isSelected ? settings.changedSinceGeneration : version.settings_changed;
                   const blocker = versionDeleteBlocker(version, kind);
                   return (
-                    <li key={version.id} className="ctl-row has-action">
+                    <li key={version.id} className={`ctl-row ${isSelected ? "" : "has-action"}`}>
                       <button
                         type="button"
                         className={`ctl-item ${isSelected ? "is-active" : ""}`}
@@ -117,15 +122,44 @@ function VersionList() {
                           )}
                         </span>
                       </button>
-                      <button
-                        type="button"
-                        className="ctl-remove"
-                        title={blocker ?? tr("Delete {{label}}", { label: version.label })}
-                        aria-label={tr("Delete {{label}}", { label: version.label })}
-                        onClick={() => setDeleting({ version, configuredCount })}
-                      >
-                        <Icon icon="lucide:trash-2" width={13} height={13} />
-                      </button>
+                      {!isSelected && (
+                        <button
+                          type="button"
+                          className="ctl-remove"
+                          title={blocker ?? tr("Delete {{label}}", { label: version.label })}
+                          aria-label={tr("Delete {{label}}", { label: version.label })}
+                          onClick={() => setDeleting({ version, configuredCount })}
+                        >
+                          <Icon icon="lucide:trash-2" width={13} height={13} />
+                        </button>
+                      )}
+                      {isSelected && (
+                        <div className="ctl-version-bar" role="toolbar" aria-label={tr("{{label}} actions", { label: selectedInList.label })}>
+                          <button type="button" className="ctl-bar-btn" onClick={() => setDialog("duplicate")} title={tr("Create a new version that starts with {{label}}'s settings", { label: selectedInList.label })}>
+                            <Icon icon="lucide:copy-plus" width={13} height={13} />
+                            <T>Duplicate</T>
+                          </button>
+                          <button
+                            type="button"
+                            className="ctl-bar-btn"
+                            disabled={!hasOthers}
+                            onClick={() => setDialog("copy")}
+                            title={hasOthers ? tr("Replace {{label}}'s settings with another version's", { label: selectedInList.label }) : tr("Create another version first")}
+                          >
+                            <Icon icon="lucide:arrow-down-to-line" width={13} height={13} />
+                            <T>Copy from…</T>
+                          </button>
+                          <button
+                            type="button"
+                            className="ctl-bar-btn ctl-bar-btn--danger"
+                            onClick={() => setDeleting({ version: selectedInList, configuredCount: settings.configured.length })}
+                            title={versionDeleteBlocker(selectedInList, kind) ?? tr("Delete {{label}}", { label: selectedInList.label })}
+                          >
+                            <Icon icon="lucide:trash-2" width={13} height={13} />
+                            <T>Delete</T>
+                          </button>
+                        </div>
+                      )}
                     </li>
                   );
                 })}
@@ -134,6 +168,26 @@ function VersionList() {
           </motion.div>
         )}
       </AnimatePresence>
+
+      <CustomModal show={dialog === "duplicate"} handleClose={() => setDialog(null)} size={MODAL_SIZE.MD} centered>
+        {dialog === "duplicate" && <NewVersionDialog versions={list} initialSource={selectedInList?.id} handleClose={() => setDialog(null)} />}
+      </CustomModal>
+      <CustomModal show={dialog === "copy"} handleClose={() => setDialog(null)} size={MODAL_SIZE.MD} centered>
+        {dialog === "copy" && selectedInList && (
+          <CopySettingsDialog
+            target={selectedInList}
+            versions={list}
+            handleClose={() => setDialog(null)}
+            onCopied={({ previous, from }) =>
+              offerUndo({
+                title: tr("Settings Copied"),
+                description: tr("{{target}} now has {{source}}'s settings.", { target: selectedInList.label, source: from?.label ?? tr("the other version") }),
+                previous,
+              })
+            }
+          />
+        )}
+      </CustomModal>
 
       <CustomModal show={Boolean(deleting)} handleClose={() => setDeleting(null)} size={MODAL_SIZE.MD} centered>
         {deleting && <DeleteVersionDialog version={deleting.version} configuredCount={deleting.configuredCount} handleClose={() => setDeleting(null)} />}
@@ -184,8 +238,50 @@ const matches = (constraint, category, query) =>
     .filter(Boolean)
     .every((term) => [constraint.name, constraint.description, category].filter(Boolean).join(" ").toLowerCase().includes(term));
 
-// Only the latest clear can be undone: a new one replaces the previous toast.
+// Only the latest change can be undone: a new one replaces the previous toast.
 let lastUndoToast = null;
+
+/**
+ * Constraint changes from the sidebar (clear, clear all, copy from another
+ * version) act at once and offer Undo, so a click is never lost to a confirm
+ * step. Undo only applies to the exam it was made for.
+ */
+function useConstraintUndo() {
+  const kind = useTimetableKind();
+  const dispatch = useDispatch();
+  const store = useStore();
+  const current = () => store.getState()[kind.stateKey];
+  return ({ title, description, previous }) => {
+    const examId = current()?.exam?.id ?? null;
+    const versionId = current()?.timetableVersion?.id ?? null;
+    if (lastUndoToast) toast.remove(lastUndoToast);
+    const id = (lastUndoToast = `exam-constraint-undo-${Date.now()}`);
+    const dismiss = () => {
+      toast.dismiss(id);
+      setTimeout(() => toast.remove(id), 200);
+    };
+    toast.custom(
+      (t) => (
+        <ToastSuccess
+          title={title}
+          description={description}
+          active={t.visible}
+          closeToast={dismiss}
+          action={{
+            label: tr("Undo"),
+            seconds: 8,
+            onClick: () => {
+              dismiss();
+              if ((current()?.exam?.id ?? null) !== examId || (current()?.timetableVersion?.id ?? null) !== versionId) return;
+              Object.entries(previous).forEach(([key, value]) => dispatch(kind.actions.setConstraint({ key, value })));
+            },
+          }}
+        />
+      ),
+      { id, duration: Infinity },
+    );
+  };
+}
 
 function ConstraintNavigator() {
   const kind = useTimetableKind();
@@ -225,37 +321,7 @@ function ConstraintNavigator() {
   const configured = new Set(CLEARABLE.filter((key) => isConfigured(values, key, defaults)));
   const current = () => store.getState()[kind.stateKey];
 
-  // Clearing acts at once and offers Undo, so a click is never lost to a confirm
-  // step. Undo only applies to the exam it was cleared for.
-  const offerUndo = ({ title, description, previous }) => {
-    const examId = current()?.exam?.id ?? null;
-    if (lastUndoToast) toast.remove(lastUndoToast);
-    const id = (lastUndoToast = `exam-constraint-undo-${Date.now()}`);
-    const dismiss = () => {
-      toast.dismiss(id);
-      setTimeout(() => toast.remove(id), 200);
-    };
-    toast.custom(
-      (t) => (
-        <ToastSuccess
-          title={title}
-          description={description}
-          active={t.visible}
-          closeToast={dismiss}
-          action={{
-            label: tr("Undo"),
-            seconds: 8,
-            onClick: () => {
-              dismiss();
-              if ((current()?.exam?.id ?? null) !== examId) return;
-              Object.entries(previous).forEach(([key, value]) => dispatch(kind.actions.setConstraint({ key, value })));
-            },
-          }}
-        />
-      ),
-      { id, duration: Infinity },
-    );
-  };
+  const offerUndo = useConstraintUndo();
 
   const reset = (key) => dispatch(kind.actions.setConstraint({ key, value: defaultConstraints(defaults ?? undefined)[key] }));
 
@@ -288,11 +354,17 @@ function ConstraintNavigator() {
         <span className="ctl-group__title"><T>Constraints</T></span>
         {total > 0 && (
           <span className="ctl-group__count">
-            {configured.size > 0 && !disabled ? tr("{{count}} of {{total}} set", { count: configured.size, total }) : total}
+            {!disabled ? tr("{{count}} of {{total}} set", { count: configured.size, total }) : total}
           </span>
         )}
-        {configured.size > 0 && !disabled && (
-          <button type="button" className="ctl-head-action" title={tr("Remove every constraint setting (you can undo)")} onClick={clearAll}>
+        {!disabled && total > 0 && (
+          <button
+            type="button"
+            className="ctl-head-action"
+            disabled={configured.size === 0}
+            title={configured.size ? tr("Remove every constraint setting (you can undo)") : tr("No constraint is set yet")}
+            onClick={clearAll}
+          >
             <T>Clear all</T>
           </button>
         )}

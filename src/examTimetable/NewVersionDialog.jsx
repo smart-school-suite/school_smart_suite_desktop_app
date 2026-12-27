@@ -18,7 +18,7 @@ const plural = (count, word) => `${count} ${word}${count === 1 ? "" : "s"}`;
  * earlier version, or empty. Each version keeps its own settings, so results
  * can be compared.
  */
-export default function NewVersionDialog({ versions = [], handleClose }) {
+export default function NewVersionDialog({ versions = [], initialSource = null, handleClose }) {
   const kind = useTimetableKind();
   const dispatch = useDispatch();
   const { exam, timetableVersion, constraints, defaults } = useKindState((state) => state);
@@ -32,8 +32,11 @@ export default function NewVersionDialog({ versions = [], handleClose }) {
   // With no version yet, the settings on screen belong to none: offer them.
   const offerCurrent = versions.length === 0 && live.configured.length > 0;
 
-  const initial =
-    (timetableVersion && configuredOf(timetableVersion).length > 0 && timetableVersion.id) ||
+  const duplicated = initialSource ? versions.find((version) => version.id === initialSource) : null;
+  // Duplicating a version copies its settings; one with none starts empty.
+  const initial = duplicated
+    ? configuredOf(duplicated).length > 0 ? duplicated.id : EMPTY
+    : (timetableVersion && configuredOf(timetableVersion).length > 0 && timetableVersion.id) ||
     sources.find((source) => source.configured.length > 0)?.version.id ||
     (offerCurrent ? CURRENT : EMPTY);
   const [source, setSource] = useState(initial);
