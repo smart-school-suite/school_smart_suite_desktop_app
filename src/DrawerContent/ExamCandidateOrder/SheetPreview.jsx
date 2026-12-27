@@ -4,14 +4,21 @@ import SearchInput from "../../components/FormComponents/InputComponents/SearchI
 import { SegmentedTabs } from "../../components/SemesterTimetable/ConstraintWizard/WizardPrimitives";
 import T, { tr } from "../../i18n/T";
 import "../../styles/constraintWizard.css";
-import { entranceRows, groupTitle, listName, sheetCopy, sittingDate, sittingTime } from "./candidateSheetsPdf";
+import {
+  doorRows,
+  entranceRows,
+  SHEET_COLUMNS,
+  sheetCopy,
+  sittingDate,
+  sittingTime,
+  unorderedGroups,
+  unorderedNote,
+} from "./candidateSheetsPdf";
 
 // The segmented tabs take their look from the wizard's .cw scope: keep only that, not its frame.
 const TABS_SCOPE = { height: "auto", background: "transparent" };
 // An entrance list can run to hundreds of names: the first ones, then the rest on demand.
 const FIRST_ROWS = 40;
-
-const specialtyOf = (group) => [group.specialty_name, group.level_name].filter(Boolean).join(" ");
 
 /**
  * The lists of the download before it is made, across the drawer's width.
@@ -118,15 +125,31 @@ const Th = ({ children, className = "", style }) => (
   <th className={`font-size-xs fw-medium text-nowrap ${className}`} style={style}>{children}</th>
 );
 
-/** Which exam a row is for, short: the specialty, then the course code. The full name is on hover. */
-function ExamCell({ group }) {
+/** One list as a table, with the same columns the PDF prints. */
+function SheetTable({ columns, rows, rowKey }) {
   return (
-    <td title={groupTitle(group)} style={{ maxWidth: "16rem" }}>
-      <span className="d-flex flex-column" style={{ minWidth: 0 }}>
-        <span className="text-truncate">{specialtyOf(group) || tr("Exam")}</span>
-        <span className="font-size-xs text-iron-500 text-truncate">{group.course_code ?? group.course_title}</span>
-      </span>
-    </td>
+    <div className="overflow-auto scrollbar-xs">
+      <table className="table table-sm table-bordered mb-0 font-size-sm align-middle">
+        <thead>
+          <tr>
+            {columns.map((column) => (
+              <Th key={column.key}>{column.header}</Th>
+            ))}
+          </tr>
+        </thead>
+        <tbody>
+          {rows.map((row) => (
+            <tr key={rowKey(row)}>
+              {columns.map((column) => (
+                <td key={column.key} className={column.strong ? "fw-semibold text-nowrap" : ""}>
+                  {column.value(row)}
+                </td>
+              ))}
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
   );
 }
 
@@ -161,26 +184,11 @@ function EntrancePage({ examLabel, sitting }) {
       {found.length === 0 ? (
         <span className="text-iron-500 py-2"><T>No candidate matches this search.</T></span>
       ) : (
-        <table className="table table-sm table-bordered mb-0 font-size-sm align-middle">
-          <thead>
-            <tr>
-              <Th><T>Name</T></Th>
-              <Th><T>Matricule</T></Th>
-              <Th><T>Exam</T></Th>
-              <Th><T>Hall</T></Th>
-            </tr>
-          </thead>
-          <tbody>
-            {shown.map((row) => (
-              <tr key={`${row.student_id}-${row.hall_name}-${row.group.exam_id}`}>
-                <td className="fw-semibold text-nowrap">{row.list_name}</td>
-                <td className="text-nowrap">{row.matricule ?? "—"}</td>
-                <ExamCell group={row.group} />
-                <td className="fw-semibold text-nowrap">{row.hall_name ?? "—"}</td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
+        <SheetTable
+          columns={SHEET_COLUMNS.entrance}
+          rows={shown}
+          rowKey={(row) => `${row.student_id}-${row.group.exam_id}-${row.group.course_code}`}
+        />
       )}
       {shown.length < found.length && (
         <Button variant="link" size="sm" className="align-self-start px-0" onClick={() => setShowAll(true)}>
@@ -192,6 +200,7 @@ function EntrancePage({ examLabel, sitting }) {
 }
 
 function DoorPage({ examLabel, sitting, hall }) {
+  const rows = doorRows(hall);
   return (
     <>
       <PageHeader
@@ -203,35 +212,17 @@ function DoorPage({ examLabel, sitting, hall }) {
           sheetCopy.doorNotice,
         ]}
       />
-      {hall.groups.map((group) => (
-        <section key={`${group.exam_id}-${group.course_code}`} className="d-flex flex-column gap-1">
-          <span className="d-flex flex-column">
-            <span className="fw-semibold">{groupTitle(group) || tr("Exam")}</span>
-            <span className="font-size-xs text-iron-500">
-              {group.candidates.length
-                ? tr("{{count}} candidates", { count: group.candidates.length })
-                : tr("Room for {{count}} · candidate order not set yet", { count: group.seats })}
-            </span>
-          </span>
-          {group.candidates.length > 0 && (
-            <table className="table table-sm table-bordered mb-0 font-size-sm align-middle">
-              <thead>
-                <tr>
-                  <Th style={{ width: "10rem" }}><T>Matricule</T></Th>
-                  <Th><T>Name</T></Th>
-                </tr>
-              </thead>
-              <tbody>
-                {group.candidates.map((candidate) => (
-                  <tr key={candidate.student_id}>
-                    <td>{candidate.matricule ?? "—"}</td>
-                    <td className="fw-semibold">{listName(candidate)}</td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          )}
-        </section>
+      {rows.length > 0 && (
+        <SheetTable
+          columns={SHEET_COLUMNS.door}
+          rows={rows}
+          rowKey={(row) => `${row.student_id}-${row.group.exam_id}-${row.group.course_code}`}
+        />
+      )}
+      {unorderedGroups(hall).map((group) => (
+        <span key={`${group.exam_id}-${group.course_code}`} className="font-size-xs text-iron-500">
+          {unorderedNote(group)}
+        </span>
       ))}
     </>
   );

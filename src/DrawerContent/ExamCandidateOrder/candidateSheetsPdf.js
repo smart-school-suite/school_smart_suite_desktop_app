@@ -6,11 +6,13 @@ import { tr } from "../../i18n/T";
 import { saveFile } from "../../utils/file/fileDownload";
 
 /**
- * The lists posted on the walls on exam days, as one PDF (portrait A4, large
- * type so they read from a few steps away):
+ * The lists posted on the walls on exam days, as one PDF (landscape A4, large
+ * type so they read from a few steps away). Every row names the candidate in
+ * full, with their specialty, level, course title and course code, so two
+ * students with the same name can't be confused:
  *
- *   door lists      one page per hall per sitting: the hall, when, and each
- *                   group's candidates
+ *   door lists      one page per hall per sitting: the hall, when, and
+ *                   everyone who sits in it
  *   entrance lists  per sitting, every candidate A to Z with their hall, for
  *                   the main notice board
  *
@@ -56,6 +58,39 @@ export const listName = (candidate) => {
   return last ? [last.toUpperCase(), first].filter(Boolean).join(" ") : candidate.name ?? "";
 };
 
+/**
+ * The columns of each list. Each row is a candidate with its `group` (their
+ * specialty, level and course) and, on the entrance list, `hall_name`. The
+ * preview shows the same columns.
+ */
+const IDENTITY = [
+  { key: "specialty", get header() { return tr("Specialty"); }, value: (row) => row.group.specialty_name ?? "—", pdf: {} },
+  { key: "level", get header() { return tr("Level"); }, value: (row) => row.group.level_name ?? "—", pdf: { cellWidth: 26 } },
+  { key: "course", get header() { return tr("Course title"); }, value: (row) => row.group.course_title ?? "—", pdf: {} },
+  { key: "code", get header() { return tr("Course code"); }, value: (row) => row.group.course_code ?? "—", pdf: { cellWidth: 28 } },
+];
+const NAME = { key: "name", get header() { return tr("Full name"); }, value: (row) => listName(row), pdf: { cellWidth: 60, fontStyle: "bold" }, strong: true };
+const MATRICULE = { key: "matricule", get header() { return tr("Matricule"); }, value: (row) => row.matricule ?? "—", pdf: { cellWidth: 30 } };
+const HALL = { key: "hall", get header() { return tr("Hall"); }, value: (row) => row.hall_name ?? "—", pdf: { cellWidth: 36, fontStyle: "bold" }, strong: true };
+
+export const SHEET_COLUMNS = {
+  // A student looks for their name, then reads their hall.
+  entrance: [NAME, MATRICULE, ...IDENTITY, HALL],
+  // An invigilator calls the roll by matricule and name.
+  door: [MATRICULE, NAME, ...IDENTITY],
+};
+
+/** A hall's candidates, group after group, each with its group. */
+export const doorRows = (hall) =>
+  hall.groups.flatMap((group) => group.candidates.map((candidate) => ({ ...candidate, group })));
+
+/** A hall's groups with no candidate order yet: they print as a note, not as rows. */
+export const unorderedGroups = (hall) => hall.groups.filter((group) => group.candidates.length === 0);
+
+/** "Networking Level 200 · Network Fundamentals (NET201): room for 3, candidate order not set yet". */
+export const unorderedNote = (group) =>
+  tr("{{exam}}: room for {{count}}, candidate order not set yet", { exam: groupTitle(group) || tr("Exam"), count: group.seats });
+
 /** Everyone given a hall in a sitting, A to Z by last name, with their hall. */
 export function entranceRows(sitting) {
   return sitting.halls
@@ -96,7 +131,7 @@ function header(pdf, { kicker, title, lines }) {
 const TABLE = {
   theme: "grid",
   margin: { left: MARGIN, right: MARGIN, bottom: MARGIN + 6 },
-  styles: { font: "helvetica", fontSize: 12, cellPadding: 2.2, textColor: INK, lineColor: LINE, lineWidth: 0.2 },
+  styles: { font: "helvetica", fontSize: 11, cellPadding: 2, textColor: INK, lineColor: LINE, lineWidth: 0.2 },
   headStyles: { fillColor: HEAD, textColor: INK, fontStyle: "bold", fontSize: 11 },
 };
 
@@ -111,40 +146,30 @@ function doorPage(pdf, { examLabel, sitting, hall }) {
     ],
   });
 
-  hall.groups.forEach((group) => {
-    pdf.setFont("helvetica", "bold");
-    pdf.setFontSize(13);
-    pdf.setTextColor(...INK);
-    if (y > pdf.internal.pageSize.getHeight() - 40) {
-      pdf.addPage();
-      y = MARGIN + 4;
-    }
-    pdf.text(groupTitle(group) || tr("Exam"), MARGIN, y);
-    pdf.setFont("helvetica", "normal");
-    pdf.setFontSize(10);
-    pdf.setTextColor(...MUTED);
-    pdf.text(
-      group.candidates.length
-        ? tr("{{count}} candidates", { count: group.candidates.length })
-        : tr("Room for {{count}} · candidate order not set yet", { count: group.seats }),
-      MARGIN,
-      y + 5,
-    );
+  const rows = doorRows(hall);
+  if (rows.length) {
+    autoTable(pdf, {
+      ...TABLE,
+      startY: y,
+      head: [SHEET_COLUMNS.door.map((column) => column.header)],
+      body: rows.map((row) => SHEET_COLUMNS.door.map((column) => column.value(row))),
+      columnStyles: columnStyles(SHEET_COLUMNS.door),
+    });
+    y = pdf.lastAutoTable.finalY + 7;
+  }
 
-    if (group.candidates.length) {
-      autoTable(pdf, {
-        ...TABLE,
-        startY: y + 8,
-        head: [[tr("Matricule"), tr("Name")]],
-        body: group.candidates.map((candidate) => [candidate.matricule ?? "—", listName(candidate)]),
-        columnStyles: { 0: { cellWidth: 42 }, 1: { fontStyle: "bold" } },
-      });
-      y = pdf.lastAutoTable.finalY + 9;
-    } else {
-      y += 13;
-    }
+  // Groups not ordered yet have no names: say how many the hall keeps for them.
+  pdf.setFont("helvetica", "normal");
+  pdf.setFontSize(10);
+  pdf.setTextColor(...MUTED);
+  unorderedGroups(hall).forEach((group) => {
+    const wrapped = pdf.splitTextToSize(unorderedNote(group), pdf.internal.pageSize.getWidth() - MARGIN * 2);
+    pdf.text(wrapped, MARGIN, y);
+    y += 5 * wrapped.length;
   });
 }
+
+const columnStyles = (columns) => Object.fromEntries(columns.map((column, index) => [index, column.pdf]));
 
 function entrancePages(pdf, { examLabel, sitting }) {
   const rows = entranceRows(sitting);
@@ -156,16 +181,9 @@ function entrancePages(pdf, { examLabel, sitting }) {
   autoTable(pdf, {
     ...TABLE,
     startY: y,
-    head: [[tr("Name"), tr("Matricule"), tr("Exam"), tr("Hall")]],
-    body: rows.map((row) => [row.list_name, row.matricule ?? "—", groupTitle(row.group), row.hall_name ?? "—"]),
-    styles: { ...TABLE.styles, fontSize: 11 },
-    // Name and hall are what a student looks for: wide and bold; the exam is small print.
-    columnStyles: {
-      0: { cellWidth: 62, fontStyle: "bold" },
-      1: { cellWidth: 30 },
-      2: { fontSize: 8.5, textColor: MUTED },
-      3: { cellWidth: 40, fontStyle: "bold" },
-    },
+    head: [SHEET_COLUMNS.entrance.map((column) => column.header)],
+    body: rows.map((row) => SHEET_COLUMNS.entrance.map((column) => column.value(row))),
+    columnStyles: columnStyles(SHEET_COLUMNS.entrance),
   });
 }
 
@@ -204,7 +222,8 @@ export function sheetPages(sittings, { door, entrance }) {
  * @returns {Promise<{success: boolean, cancelled: boolean, path?: string}>}
  */
 export async function downloadCandidateSheets({ examLabel, sittings, door, entrance, fileName }) {
-  const pdf = new jsPDF({ orientation: "portrait", unit: "mm", format: "a4", compress: true });
+  // Landscape: seven columns stay readable from a few steps away.
+  const pdf = new jsPDF({ orientation: "landscape", unit: "mm", format: "a4", compress: true });
   sheetPages(sittings, { door, entrance }).forEach((page, index) => {
     if (index) pdf.addPage();
     if (page.kind === "entrance") entrancePages(pdf, { examLabel, sitting: page.sitting });
