@@ -41,7 +41,7 @@
       "open": true
     },
     "updater": {
-      "pubkey": "",
+      "pubkey": "dW50cnVzdGVkIGNvbW1lbnQ6IG1pbmlzaWduIHB1YmxpYyBrZXk6IERDNTM5Q0UzOEE3MjA4MDUKUldRRkNIS0s0NXhUM0p0MFF6bnZwSmhJLzNXR2lLODdjY0hib3lxaXN5aHVxR2FuTld4VDBrdFcK",
       "endpoints": [
         "https://updates.smartschoolsuite.com/desktop/channels/{{channel}}/{{target}}-{{arch}}/latest.json"
       ],
