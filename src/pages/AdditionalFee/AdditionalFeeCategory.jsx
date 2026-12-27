@@ -1,4 +1,4 @@
-import { CircleCheck, CircleSlash, FilePen, Trash2 } from "lucide-react";
+import { CircleCheck, CircleSlash, FilePen, ReceiptText, Trash2 } from "lucide-react";
 import HorizontalLine from "../../components/DashedLine/HorizontalLine";
 import { useCallback, useMemo, useRef, useState } from "react";
 import { useDispatch } from "react-redux";
@@ -9,6 +9,7 @@ import ActionButtonDropdown, {
 import { Drawer } from "../../components/drawer/Drawer";
 import CreateFirstState from "../../components/errors/CreateFirstState";
 import QueryErrorState from "../../components/errors/QueryErrorState";
+import AdditionalFeeCategoryDetails from "../../DrawerContent/AdditionalFeeCategory/AdditionalFeeCategoryDetails";
 import CreateAdditionalFeeCategory from "../../DrawerContent/AdditionalFeeCategory/CreateAdditionalFeeCategory";
 import { isEmptyListError } from "../../utils/query/emptyList";
 import CustomModal from "../../components/Modals/Modal";
@@ -217,6 +218,26 @@ export function ActionComponent(props) {
             "remove-button-styles w-100 dropdown-item-table p-0 rounded-2 pointer-cursor"
           }
           onClick={() =>
+            handleShowDrawer(AdditionalFeeCategoryDetails, {
+              title: "Additional Fee Category Details",
+              closeOnOutsideClick: true,
+              showHeader: true,
+            })
+          }
+        >
+          <div>
+            <div className="px-2 d-flex flex-row align-items-center w-100 font-size-sm  justify-content-between">
+              <span><T>Category Details</T></span>
+              <ReceiptText size={16} strokeWidth={1.5} />
+            </div>
+          </div>
+        </DropDownMenuItem>
+        <HorizontalLine />
+        <DropDownMenuItem
+          className={
+            "remove-button-styles w-100 dropdown-item-table p-0 rounded-2 pointer-cursor"
+          }
+          onClick={() =>
             handleShowDrawer(UpdateAdditionalFeeCategory, {
               title: "Update Additional Fee Category",
               closeOnOutsideClick: true,
@@ -231,6 +252,7 @@ export function ActionComponent(props) {
             </div>
           </div>
         </DropDownMenuItem>
+        <HorizontalLine />
         <DropDownMenuItem
           className={
             "remove-button-styles w-100 dropdown-item-table p-0 rounded-2 pointer-cursor"
