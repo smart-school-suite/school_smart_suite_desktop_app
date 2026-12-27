@@ -24,10 +24,11 @@ export function configurationProblems(constraints) {
     }
   });
   const duration = Number(constraints?.session_duration?.duration);
+  // Only settings that can't be read block generation. Whether they can all be
+  // met (an exam longer than the day, a clash between requests) is for the
+  // scheduler to answer: it reports what can't be placed and how to fix it.
   if (!duration || duration < 1) {
     problems.push({ key: "session_duration", text: "Set how long an exam lasts." });
-  } else if (isRange(op.start_time, op.end_time) && duration > toMinutes(op.end_time) - toMinutes(op.start_time)) {
-    problems.push({ key: "session_duration", text: "An exam is longer than the daily exam hours." });
   }
   const load = constraints?.student_daily_load_range;
   if (load?.enabled && (!(load.max_sessions >= 1) || Number(load.min_sessions) > Number(load.max_sessions))) {

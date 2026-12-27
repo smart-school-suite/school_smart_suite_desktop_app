@@ -215,6 +215,8 @@ export function makeResourceSlotSteps(config, rowsOf) {
     const subjects = (state.subjects ?? []).map((id) => listOf(setup).find((item) => idOf(item) === id)).filter(Boolean);
     const [tab, setTab] = useState(dates[0]);
     const date = dates.includes(tab) ? tab : dates[0];
+    // Times that may conflict stay hidden until asked for; the scheduler decides whether they work.
+    const [showAll, setShowAll] = useState(false);
 
     if (!dates.length || !subjects.length) {
       return (
@@ -255,6 +257,13 @@ export function makeResourceSlotSteps(config, rowsOf) {
         />
         <TabPanel panelKey={date}>
           <div className="d-flex flex-column gap-3">
+            {windows.length > 0 && (
+              <label className="d-flex align-items-center gap-2 font-size-xs text-iron-600 align-self-start pointer-cursor">
+                <input type="checkbox" className="form-check-input m-0" checked={showAll} onChange={(event) => setShowAll(event.target.checked)} />
+                <span><T>Also show times that may conflict</T></span>
+                <span className="text-iron-500">· <T>the scheduler decides and suggests fixes</T></span>
+              </label>
+            )}
             {windows.length === 0 ? (
               <EmptyState icon="lucide:clock-alert" title={tr("No exam hours on this date")} text={tr("Set the exam hours first.")} />
             ) : (
@@ -310,18 +319,18 @@ export function makeResourceSlotSteps(config, rowsOf) {
                       </span>
                       {own.length > 0 && <span className="cw-tw__count">{tr("{{count}} picked", { count: own.length })}</span>}
                     </header>
-                    {/* Only the times without a conflict, plus what is already picked. */}
-                    {periods.some((period) => period.request || !period.blocked) ? (
+                    {/* The times without a conflict, plus what is picked; every time when asked. */}
+                    {periods.some((period) => period.request || showAll || !period.blocked) ? (
                       <ul className="cw-periods" style={PILL_ROW} aria-label={tr("Times for {{name}}", { name: nameOf(subject) })}>
                         {periods
-                          .filter((period) => period.request || !period.blocked)
+                          .filter((period) => period.request || showAll || !period.blocked)
                           .map((period) => (
                             <li key={`${period.start}-${period.end}`}>
                               <button
                                 type="button"
                                 aria-pressed={Boolean(period.request)}
-                                title={period.stale ? tr("Not an exam session") : undefined}
-                                className={`cw-period cw-period--pick px-2 py-1 position-relative ${period.request ? "is-free" : ""} ${period.stale ? "is-stale" : ""}`}
+                                title={period.stale ? tr("Not an exam session") : period.blocked ? tr("May conflict: {{reason}}", { reason: period.blocked }) : undefined}
+                                className={`cw-period cw-period--pick px-2 py-1 position-relative ${period.request ? "is-free" : ""} ${period.stale || period.blocked ? "is-stale" : ""}`}
                                 style={{ width: "auto" }}
                                 onClick={() => toggle(id, period, period.request)}
                               >
@@ -341,7 +350,7 @@ export function makeResourceSlotSteps(config, rowsOf) {
                           ))}
                       </ul>
                     ) : (
-                      <span className="cw-muted font-size-xs">{tr("No time works on this date.")}</span>
+                      <span className="cw-muted font-size-xs">{tr("Every time on this date may conflict. Show them to pick one anyway.")}</span>
                     )}
                   </section>
                 );
