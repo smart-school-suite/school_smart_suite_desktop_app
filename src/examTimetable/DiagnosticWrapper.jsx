@@ -11,6 +11,16 @@ const withDayLabel = (item) => ({
   day_label: item.date_label ?? tr("Whole exam period"),
 });
 
+// Exam hours share the semester's constraint key; renamed so the drawer words
+// them as exam hours, not school hours.
+const withExamType = (issue) =>
+  /^operational_period(_violation)?$/.test(issue.type ?? "") ? { ...issue, type: `exam_${issue.type}` } : issue;
+
+const EXAM_COPY = {
+  get searchPlaceholder() { return tr("Search courses, halls, invigilators or problems…"); },
+  get searchHint() { return tr("Try a course, hall, invigilator or problem name."); },
+};
+
 export const normalizeExamSolutions = (insight) =>
   insight && {
     ...insight,
@@ -19,7 +29,7 @@ export const normalizeExamSolutions = (insight) =>
       ...withDayLabel(date),
       problems: (date.problems ?? []).map((problem) => ({
         ...withDayLabel(problem),
-        issues: (problem.issues ?? []).map(withDayLabel),
+        issues: (problem.issues ?? []).map((issue) => withExamType(withDayLabel(issue))),
       })),
     })),
   };
@@ -41,6 +51,7 @@ function DiagnosticWrapper({ handleClose }) {
       query={query}
       apply={apply}
       normalize={normalizeExamSolutions}
+      copy={EXAM_COPY}
       onOpenVersion={(newVersion) => dispatch(kind.actions.setVersion(newVersion))}
       handleClose={handleClose}
     />
