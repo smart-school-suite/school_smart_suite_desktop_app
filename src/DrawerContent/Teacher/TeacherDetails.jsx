@@ -1,256 +1,195 @@
-import { Dot } from "lucide-react";
-import { Fragment } from "react";
-import HorizontalDashedLine from "../../components/DashedLine/HorizonetalDashedLine";
+import ProfileAvatar, { getInitials } from "../../components/Profile/ProfileAvatar";
+import { Badge } from "../../components/Renderer/badges";
 import { NotFoundError } from "../../components/errors/Error";
-import CircularSkeleton from "../../components/SkeletonPageLoader/CircularSkeleton";
-import RectangleSkeleton from "../../components/SkeletonPageLoader/RectangularSkeleton";
+import { Card, CloseFooter, DetailsSkeleton, EmptyLine, HeaderCard, Section } from "../../components/Details/DrawerParts";
 import { useGetTeacherDetails } from "../../hooks/teacher/useGetTeacherDetails";
-import { formatDate } from "../../utils/functions";
-import Button from "../../components/Buttons/Button";
-import T from "../../i18n/T";
+import { assetUrl } from "../../utils/assets";
+import { Row, formatDate } from "../Finance/FeeTransactionDetails";
+import { daysLabel, hoursLabel, levelLabel } from "../Course/CourseParts";
+import T, { tr } from "../../i18n/T";
 import { translateServer } from "../../i18n/serverText";
+
+const Chip = ({ children }) => (
+  <span className="rounded-pill px-2 font-size-xs primary-background-50 color-primary">{children}</span>
+);
+
+/** A value or a muted "Not set". */
+const orNotSet = (value) => (value ? value : <span className="text-iron-500">{tr("Not set")}</span>);
+
+/**
+ * A teacher: who they are and how to reach them, what they teach and how
+ * much of the week, their qualifications, availability and invigilation.
+ */
 function TeacherDetails({ drawerData, handleClose }) {
-  const { id: teacherId } = drawerData;
-  const { data: details, isLoading, error } = useGetTeacherDetails(teacherId);
+  const { data, isLoading, error } = useGetTeacherDetails(drawerData?.id);
+  const teacher = data?.data ?? {};
+  const overview = teacher.overview ?? {};
+  const schedule = overview.schedule ?? {};
+  const courses = overview.courses ?? [];
+  const specialties = overview.specialties ?? [];
+  const qualifications = teacher.qualifications ?? [];
+  const levels = teacher.levels ?? [];
+  const availability = overview.availability ?? {};
+  const invigilation = overview.invigilation ?? {};
+  const name = [teacher.first_name, teacher.last_name].filter(Boolean).join(" ") || teacher.name;
+
   return (
     <>
-      <div className="drawer-content pt-2 ps-2 font-size-sm">
+      <div className="drawer-content ps-2 pt-2 font-size-sm">
         {isLoading ? (
-          <div className="d-flex flex-column gap-5 px-2 pt-3">
-            <div className="d-flex flex-row align-items-center justify-content-center">
-              <div className="d-flex flex-column gap-4 align-items-center">
-                <CircularSkeleton size={100} />
-                <div className="d-flex flex-column gap-3 align-items-center">
-                  <div className="d-flex flex-column gap-2 align-items-center">
-                    <RectangleSkeleton width={"12rem"} height={"1.4dvh"} />
-                    <RectangleSkeleton width={"8rem"} height={"1.4dvh"} />
-                  </div>
-                  <div className="d-flex flex-row gap-2 align-items-center">
-                    <RectangleSkeleton width={"6rem"} height={"2.2dvh"} />
-                    <RectangleSkeleton width={"6rem"} height={"2.2dvh"} />
-                  </div>
-                  <div className="d-flex flex-row gap-2 align-items-center">
-                    <RectangleSkeleton width={"8rem"} height={"2.2dvh"} />
-                    <RectangleSkeleton width={"8rem"} height={"2.2dvh"} />
-                    <RectangleSkeleton width={"8rem"} height={"2.2dvh"} />
-                  </div>
-                </div>
-              </div>
-            </div>
-            <div className="d-flex flex-column gap-3">
-              <RectangleSkeleton width={"15%"} height={"1.2dvh"} />
-              {[...Array(4)].map((_, index) => (
-                <Fragment key={index}>
-                  <div className="d-flex flex-column gap-2">
-                    <RectangleSkeleton width={"20%"} height={"1.4dvh"} />
-                    <RectangleSkeleton width={"100%"} height={"1.4dvh"} />
-                  </div>
-                </Fragment>
-              ))}
-            </div>
-            <div className="d-flex flex-column gap-3">
-              <RectangleSkeleton width={"15%"} height={"1.2dvh"} />
-              {[...Array(4)].map((_, index) => (
-                <Fragment key={index}>
-                  <div className="d-flex flex-column gap-2">
-                    <RectangleSkeleton width={"20%"} height={"1.4dvh"} />
-                    <RectangleSkeleton width={"100%"} height={"1.4dvh"} />
-                  </div>
-                </Fragment>
-              ))}
-            </div>
-          </div>
+          <DetailsSkeleton sections={[3, 3, 4, 3]} />
         ) : error ? (
           <NotFoundError
             title={translateServer(error?.response?.data?.errors?.title)}
             description={translateServer(error?.response?.data?.errors?.description)}
-          ></NotFoundError>
+          />
         ) : (
-          <div className="d-flex flex-column">
-            <div className="d-flex flex-column align-items-center justify-content-center gap-2 mb-3">
-              <img
-                src="./images/user.png"
-                alt=""
-                style={{ width: "4rem", height: "4rem" }}
-                className="rounded-circle"
-              />
-              <div className="d-flex flex-column align-items-center">
-                <span className="fw-medium">{details?.data?.name}</span>
-                <span className="text-iron-400 fw-light">
-                  @{details?.data?.username}
-                </span>
-              </div>
-              <div className="d-flex flex-column align-items-center gap-2">
-                <div className="d-flex flex-row align-items-center gap-2">
-                  <span
-                    className="rounded-pill d-inline-flex align-items-center gap-1 border-0 fw-normal px-2 pointer-cursor primary-background-100 color-primary"
-                    style={{
-                      fontSize: "0.75rem",
-                      height: "1.4rem",
-                    }}
-                  >
-                    <span><T>Subscribed</T></span>
-                  </span>
-                  <span
-                    className="rounded-pill d-inline-flex align-items-center gap-1 border-0 fw-normal px-2 pointer-cursor bg-fern-100 text-fern-400"
-                    style={{
-                      fontSize: "0.75rem",
-                      height: "1.4rem",
-                    }}
-                  >
-                    <span><T>Active</T></span>
-                  </span>
-                </div>
-              </div>
-            </div>
-            <div className="d-flex flex-column pt-2 font-size-sm gap-3">
-              <div className="d-flex flex-column gap-3">
-                <span className="font-size-sm text-iron-400">
-                  <T>Personal Info</T>
-                </span>
-                <div className="d-flex flex-column gap-2">
-                  <div className="d-flex flex-column gap-1">
-                    <span className="fw-normal text-iron-500"><T>First Name</T></span>
-                    <span className="fw-medium">
-                      {details?.data?.first_name}
-                    </span>
-                  </div>
-                  <HorizontalDashedLine
-                    dashed={false}
-                    color="#ccc"
-                    thickness={0.2}
-                  />
-                  <div className="d-flex flex-column gap-1">
-                    <span className="fw-normal text-iron-500"><T>Last Name</T></span>
-                    <span className="fw-medium">
-                      {details?.data?.last_name}
-                    </span>
-                  </div>
-                  <HorizontalDashedLine
-                    dashed={false}
-                    color="#ccc"
-                    thickness={0.2}
-                  />
-                  <div className="d-flex flex-column gap-1">
-                    <span className="fw-normal text-iron-500"><T>E-mail</T></span>
-                    <span className="fw-medium">{details?.data?.email}</span>
-                  </div>
-                  <HorizontalDashedLine
-                    dashed={false}
-                    color="#ccc"
-                    thickness={0.2}
-                  />
-                  <div className="d-flex flex-column gap-1">
-                    <span className="fw-normal text-iron-500"><T>Phone</T></span>
-                    <span className="fw-medium">{details?.data?.phone}</span>
-                  </div>
-                  <HorizontalDashedLine
-                    dashed={false}
-                    color="#ccc"
-                    thickness={0.2}
-                  />
-                  <div className="d-flex flex-column gap-1">
-                    <span className="fw-normal text-iron-500"><T>Address</T></span>
-                    <span className="fw-medium">{details?.data?.address}</span>
-                  </div>
-                  <HorizontalDashedLine
-                    dashed={false}
-                    color="#ccc"
-                    thickness={0.2}
-                  />
-                  <div className="d-flex flex-column gap-1">
-                    <span className="fw-normal text-iron-500"><T>Gender</T></span>
-                    <span className="fw-medium">
-                      {details?.data?.gender?.name}
-                    </span>
-                  </div>
-                  <HorizontalDashedLine
-                    dashed={false}
-                    color="#ccc"
-                    thickness={0.2}
-                  />
-                  <div className="d-flex flex-column gap-1">
-                    <span className="fw-normal text-iron-500">
-                      <T>Qualifications</T>
-                    </span>
-                    <div className="d-flex flex-row align-items-center gap-2">
-                      {details?.data?.qualifications?.map((q) => (
-                        <Fragment>
-                          <span
-                            className="fw-medium bg-none px-2 font-size-sm border bg-primary-50 text-primary-500 d-flex flex-row align-items-center gap-1 rounded-pill"
-                            style={{ width: "fit-content" }}
-                          >
-                            <span>{q.abbreviation}</span>
-                            <Dot size={12} />
-                            <span>{q.pivot.field_of_study}</span>
-                          </span>
-                        </Fragment>
-                      ))}
+          <div className="d-flex flex-column gap-3">
+            <HeaderCard
+              media={
+                <ProfileAvatar
+                  src={[assetUrl(overview.avatar)].filter(Boolean)}
+                  initials={getInitials(teacher.first_name, teacher.last_name, teacher.name)}
+                  size="3.25rem"
+                  alt={name}
+                />
+              }
+              title={name}
+              subtitle={[teacher.username && `@${teacher.username}`, teacher.gender?.name].filter(Boolean).join(" · ")}
+              badge={teacher.status && <Badge status={teacher.status} />}
+              facts={[
+                { label: tr("Courses"), value: courses.length },
+                { label: tr("Specialties"), value: specialties.length },
+                { label: tr("Per week"), value: hoursLabel(schedule.weekly_minutes) },
+              ]}
+            />
+
+            <Section title={tr("Contact")}>
+              <Card padded>
+                <Row label={tr("E-mail")}>{orNotSet(teacher.email)}</Row>
+                <Row label={tr("Phone")}>{orNotSet(teacher.phone)}</Row>
+                <Row label={tr("Address")}>{orNotSet(teacher.address)}</Row>
+              </Card>
+            </Section>
+
+            <Section
+              title={tr("Can teach")}
+              aside={courses.length > 0 && <span className="font-size-xs text-iron-500">{tr("{{count}} courses", { count: courses.length })}</span>}
+            >
+              {courses.length ? (
+                <Card>
+                  {courses.map((course, index) => (
+                    <div
+                      key={course.id}
+                      className={`d-flex flex-row align-items-center justify-content-between gap-2 p-2 ${index === courses.length - 1 ? "" : "border-bottom"}`}
+                    >
+                      <div className="d-flex flex-column overflow-hidden">
+                        <span className="fw-semibold text-truncate">{course.course_title}</span>
+                        <span className="font-size-xs text-iron-500 text-truncate">
+                          {[course.course_code, course.semester && <span key="s" className="text-capitalize">{course.semester}</span>]
+                            .filter(Boolean)
+                            .reduce((all, part, i) => (i ? [...all, " · ", part] : [part]), [])}
+                        </span>
+                      </div>
+                      {course.credit != null && (
+                        <span className="font-size-xs text-iron-500 flex-shrink-0">{tr("{{count}} credits", { count: course.credit })}</span>
+                      )}
                     </div>
-                  </div>
-                  <HorizontalDashedLine
-                    dashed={false}
-                    color="#ccc"
-                    thickness={0.2}
-                  />
-                  <div className="d-flex flex-column gap-1">
-                    <span className="fw-normal text-iron-500">
-                      <T>Allowed Teaching Levels</T>
-                    </span>
-                    <div className="d-flex flex-row align-items-center gap-2">
-                      {details?.data?.levels?.map((l) => (
-                        <Fragment>
-                          <span
-                            className="fw-medium bg-none px-2 font-size-sm border bg-iron-50 text-iron-500 d-flex flex-row align-items-center gap-1 rounded-pill"
-                            style={{ width: "fit-content" }}
-                          >
-                            <span>
-                              {l?.name} ({l?.level})
-                            </span>
-                          </span>
-                        </Fragment>
-                      ))}
+                  ))}
+                </Card>
+              ) : (
+                <EmptyLine><T>No course chosen yet. The teacher picks the courses they can teach.</T></EmptyLine>
+              )}
+              {specialties.length > 0 && (
+                <div className="d-flex flex-row flex-wrap align-items-center gap-1">
+                  <span className="font-size-xs text-iron-500 me-1">{tr("Specialties")}</span>
+                  {specialties.map((specialty) => (
+                    <Chip key={specialty.id}>
+                      {[specialty.specialty_name, specialty.level_name].filter(Boolean).join(" · ")}
+                    </Chip>
+                  ))}
+                </div>
+              )}
+            </Section>
+
+            <Section title={tr("Each week")}>
+              {schedule.weekly_sessions ? (
+                <Card padded>
+                  <Row label={tr("Sessions")}>
+                    {schedule.weekly_sessions}
+                    {schedule.joint_sessions > 0 && (
+                      <span className="text-iron-500"> · {tr("{{count}} joint", { count: schedule.joint_sessions })}</span>
+                    )}
+                  </Row>
+                  <Row label={tr("Teaching time")}>{hoursLabel(schedule.weekly_minutes)}</Row>
+                  <Row label={tr("Days")}>{daysLabel(schedule.days) || "—"}</Row>
+                  <Row label={tr("Courses in the timetable")}>{schedule.course_count ?? 0}</Row>
+                </Card>
+              ) : (
+                <EmptyLine><T>Not in an active timetable yet.</T></EmptyLine>
+              )}
+            </Section>
+
+            <Section title={tr("Qualifications")}>
+              {qualifications.length ? (
+                <Card>
+                  {qualifications.map((qualification, index) => (
+                    <div
+                      key={qualification.pivot?.id ?? qualification.id}
+                      className={`d-flex flex-column p-2 ${index === qualifications.length - 1 ? "" : "border-bottom"}`}
+                    >
+                      <span className="fw-semibold">
+                        {[qualification.abbreviation ?? qualification.name, qualification.pivot?.field_of_study].filter(Boolean).join(" · ")}
+                      </span>
+                      {(qualification.pivot?.institution || qualification.pivot?.year) && (
+                        <span className="font-size-xs text-iron-500">
+                          {[qualification.pivot?.institution, qualification.pivot?.year].filter(Boolean).join(" · ")}
+                        </span>
+                      )}
                     </div>
-                  </div>
+                  ))}
+                </Card>
+              ) : (
+                <EmptyLine><T>No qualification added.</T></EmptyLine>
+              )}
+            </Section>
+
+            <Section title={tr("Levels they may teach")}>
+              {levels.length ? (
+                <div className="d-flex flex-row flex-wrap gap-1">
+                  {levels.map((level) => <Chip key={level.id}>{levelLabel(level)}</Chip>)}
                 </div>
-              </div>
-              <div className="d-flex flex-column gap-3 px-2">
-                <span className="font-size-sm text-iron-400"><T>System Info</T></span>
-                <div className="d-flex flex-column gap-2">
-                  <div className="d-flex flex-column gap-1">
-                    <span className="fw-normal text-iron-500"><T>Updated At</T></span>
-                    <span className="fw-semibold">
-                      {formatDate(details?.data?.updated_at)}
-                    </span>
-                  </div>
-                  <HorizontalDashedLine
-                    dashed={false}
-                    color="#ccc"
-                    thickness={0.2}
-                  />
-                  <div className="d-flex flex-column gap-1">
-                    <span className="fw-normal text-iron-500"><T>Created At</T></span>
-                    <span className="fw-semibold">
-                      {formatDate(details?.data?.created_at)}
-                    </span>
-                  </div>
-                </div>
-              </div>
-            </div>
+              ) : (
+                <EmptyLine><T>No level set.</T></EmptyLine>
+              )}
+            </Section>
+
+            <Section title={tr("Availability and exams")}>
+              <Card padded>
+                <Row label={tr("Availability given")}>
+                  {availability.semester_count
+                    ? tr("{{given}} of {{total}} semesters", { given: availability.given_count ?? 0, total: availability.semester_count })
+                    : <span className="text-iron-500">{tr("Not asked yet")}</span>}
+                </Row>
+                <Row label={tr("Invigilation sessions")}>{invigilation.session_count ?? 0}</Row>
+                <Row label={tr("Next invigilation")}>
+                  {invigilation.next_session_date ? formatDate(invigilation.next_session_date, "EEE dd MMM yyyy") : tr("None coming up")}
+                </Row>
+              </Card>
+            </Section>
+
+            <Section title={tr("Record")}>
+              <Card padded>
+                <Row label={tr("Joined")}>{formatDate(teacher.created_at)}</Row>
+                <Row label={tr("Last updated")}>{formatDate(teacher.updated_at)}</Row>
+              </Card>
+            </Section>
           </div>
         )}
       </div>
-      <div className="drawer-footer font-size-sm">
-        <div className="d-flex flex-column w-100">
-          <HorizontalDashedLine dashed={false} color="#ccc" thickness={0.5} />
-          <div className="d-flex flex-row align-items-center justify-content-between py-3 px-2">
-            <Button variant="ghost" onClick={() => handleClose()}>
-              <T>Close</T>
-            </Button>
-          </div>
-        </div>
-      </div>
+      <CloseFooter onClose={handleClose} />
     </>
   );
 }
+
 export default TeacherDetails;

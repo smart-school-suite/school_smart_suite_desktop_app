@@ -19,6 +19,9 @@ const DAYS = {
   get sunday() { return tr("Sun"); },
 };
 
+/** "Mon, Wed, Fri" from the API's lower-case day names. */
+export const daysLabel = (days = []) => days.map((day) => DAYS[day] ?? day).join(", ");
+
 /** "Level 200"; the level number is added only when the name doesn't say it ("Year One · 100"). */
 export const levelLabel = (level) => {
   const name = level?.name ?? "";
@@ -98,7 +101,7 @@ export function ScheduleSection({ schedule }) {
             )}
           </Row>
           <Row label={tr("Teaching time")}>{hoursLabel(schedule.weekly_minutes)}</Row>
-          <Row label={tr("Days")}>{(schedule.days ?? []).map((day) => DAYS[day] ?? day).join(", ") || "—"}</Row>
+          <Row label={tr("Days")}>{daysLabel(schedule.days) || "—"}</Row>
           <Row label={tr("Teachers in the timetable")}>{schedule.scheduled_teacher_count ?? 0}</Row>
         </Card>
       ) : (
