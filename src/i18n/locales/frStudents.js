@@ -131,6 +131,10 @@ const frStudents = {
   "{{count}} available": "{{count}} disponible(s)",
   "Your school has no unused student codes. Buy codes from Activation Codes, or type a code you have.": "Votre établissement n'a aucun code élève inutilisé. Achetez des codes depuis Codes d'activation, ou saisissez un code que vous avez.",
   "Uses {{code}}": "Utilise {{code}}",
+  "from today": "à partir d'aujourd'hui",
+  "Teacher access always lasts {{count}} days from the day the code is used, whatever the academic year.": "L'accès enseignant dure toujours {{count}} jours à partir du jour où le code est utilisé, quelle que soit l'année académique.",
+  "Your school has no unused teacher codes. Buy codes from Activation Codes, or type a code you have.": "Votre établissement n'a aucun code enseignant inutilisé. Achetez des codes depuis Codes d'activation, ou saisissez un code que vous avez.",
+  "Teacher account": "Compte enseignant",
 };
 
 export default frStudents;
