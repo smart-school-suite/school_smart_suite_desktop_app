@@ -3,8 +3,8 @@ import { createContext, useContext } from "react";
 import toast from "react-hot-toast";
 import ToastDanger from "../../components/Toast/ToastDanger";
 import ToastSuccess from "../../components/Toast/ToastSuccess";
-import { configureCandidateOrder, getCandidateOrder, getCandidateOrderExams } from "../../services/examCandidateOrder";
-import { configureResitCandidateOrder, getResitCandidateOrder, getResitCandidateOrderExams } from "../../services/resitCandidateOrder";
+import { configureCandidateOrder, getCandidateOrder, getCandidateOrderExams, getCandidateSheets } from "../../services/examCandidateOrder";
+import { configureResitCandidateOrder, getResitCandidateOrder, getResitCandidateOrderExams, getResitCandidateSheets } from "../../services/resitCandidateOrder";
 import { tr } from "../../i18n/T";
 import { translateServer } from "../../i18n/serverText";
 
@@ -17,8 +17,9 @@ export const CANDIDATE_ORDER_SOURCES = Object.freeze({
   exam: {
     id: "exam",
     idOf: (row) => row?.exam_id,
-    keys: { exams: "exam-candidate-order-exams", order: "exam-candidate-order" },
+    keys: { exams: "exam-candidate-order-exams", order: "exam-candidate-order", sheets: "exam-candidate-sheets" },
     list: getCandidateOrderExams,
+    sheets: getCandidateSheets,
     get: getCandidateOrder,
     configure: configureCandidateOrder,
     // Every paper is sat by all the exam's candidates.
@@ -30,8 +31,9 @@ export const CANDIDATE_ORDER_SOURCES = Object.freeze({
   resit: {
     id: "resit",
     idOf: (row) => row?.resit_exam_id,
-    keys: { exams: "resit-candidate-order-exams", order: "resit-candidate-order" },
+    keys: { exams: "resit-candidate-order-exams", order: "resit-candidate-order", sheets: "resit-candidate-sheets" },
     list: getResitCandidateOrderExams,
+    sheets: getResitCandidateSheets,
     get: getResitCandidateOrder,
     configure: configureResitCandidateOrder,
     // Each paper is sat only by the students resitting its course.
@@ -59,6 +61,47 @@ export const useCandidateOrder = (examId) => {
     queryKey: [source.keys.order, examId],
     queryFn: () => source.get(examId),
     enabled: !!examId,
+  });
+};
+
+/** The wall lists of several exams: every sitting with its halls (shared halls merged) and their candidates. */
+export const useCandidateSheets = (examIds) => {
+  const source = useCandidateOrderSource();
+  return useQuery({
+    queryKey: [source.keys.sheets, examIds],
+    queryFn: () => source.sheets(examIds),
+    enabled: examIds.length > 0,
+  });
+};
+
+/**
+ * Orders several exams' candidates at once (the ones not ordered yet, or
+ * out of date), then refreshes the lists. Quiet: the caller says it worked.
+ */
+export const useOrderManyCandidateOrders = () => {
+  const source = useCandidateOrderSource();
+  const queryClient = useQueryClient();
+  return useMutation({
+    mutationFn: async ({ examIds, method }) => {
+      for (const examId of examIds) {
+        // One after another: each one replaces that exam's order in a transaction.
+        await source.configure({ examId, method });
+      }
+    },
+    onSettled: () => {
+      queryClient.invalidateQueries({ queryKey: [source.keys.exams] });
+      queryClient.invalidateQueries({ queryKey: [source.keys.order] });
+      queryClient.invalidateQueries({ queryKey: [source.keys.sheets] });
+    },
+    onError: (error) =>
+      toast.custom(
+        <ToastDanger
+          title={translateServer(error?.response?.data?.errors?.title) ?? tr("Could Not Save the Order")}
+          description={
+            translateServer(error?.response?.data?.errors?.description) ?? tr("Something went wrong. Please try again.")
+          }
+        />,
+      ),
   });
 };
 

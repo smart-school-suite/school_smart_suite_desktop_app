@@ -7,6 +7,12 @@ export const getCandidateOrderExams = async () => {
   return response.data;
 };
 
+// The wall lists of several exams (one exam type, every specialty): each sitting's halls and candidates.
+export const getCandidateSheets = async (examIds) => {
+  const response = await axiosInstance.get("exam-timetable/candidate-order/sheets", { params: { exam_ids: examIds } });
+  return response.data;
+};
+
 export const getCandidateOrder = async (examId) => {
   const response = await axiosInstance.get(`exam-timetable/candidate-order/exam/${examId}`);
   return response.data;
