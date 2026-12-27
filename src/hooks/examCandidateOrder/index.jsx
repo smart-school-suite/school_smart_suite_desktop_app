@@ -25,6 +25,19 @@ export const CANDIDATE_ORDER_SOURCES = Object.freeze({
     // Every paper is sat by all the exam's candidates.
     perPaper: false,
     get examHeader() { return tr("Exam"); },
+    // The download of the lists posted on exam days.
+    download: {
+      kind: null,
+      filePrefix: "candidate-lists",
+      get drawerTitle() { return tr("Download Candidate Lists"); },
+      get whichTitle() { return tr("Which exam?"); },
+      get daysLabel() { return tr("Exam days"); },
+      allDays: (count) => tr("All {{count}} exam days", { count }),
+      get noDates() { return tr("No paper of this exam has a date yet."); },
+      get hallNote() { return tr("Candidates are shared among halls by hall capacity. The lists give each candidate a hall, not a seat: the invigilators seat them."); },
+      get savedHint() { return tr("Print them and post them before the exam starts."); },
+      savedTo: (path) => tr("Saved to {{path}}. Print them and post them before the exam starts.", { path }),
+    },
     get emptyTitle() { return tr("No exam timetables yet"); },
     get emptyText() { return tr("Exams appear here once their timetable is activated. Then you can decide which candidates sit in which hall."); },
   },
@@ -39,6 +52,19 @@ export const CANDIDATE_ORDER_SOURCES = Object.freeze({
     // Each paper is sat only by the students resitting its course.
     perPaper: true,
     get examHeader() { return tr("Resit Exam"); },
+    // Resit lists name the resit everywhere: the exam type alone reads like the normal exam on a notice board.
+    download: {
+      get kind() { return tr("Resit"); },
+      filePrefix: "resit-candidate-lists",
+      get drawerTitle() { return tr("Download Resit Candidate Lists"); },
+      get whichTitle() { return tr("Which resit?"); },
+      get daysLabel() { return tr("Resit days"); },
+      allDays: (count) => tr("All {{count}} resit days", { count }),
+      get noDates() { return tr("No paper of this resit has a date yet."); },
+      get hallNote() { return tr("Each paper lists only the students resitting its course, shared among its halls by hall capacity. The lists give each student a hall, not a seat: the invigilators seat them."); },
+      get savedHint() { return tr("Print them and post them before the resit starts."); },
+      savedTo: (path) => tr("Saved to {{path}}. Print them and post them before the resit starts.", { path }),
+    },
     get emptyTitle() { return tr("No resit timetables yet"); },
     get emptyText() { return tr("Resit exams appear here once their timetable is activated. Then you can decide which students sit in which hall."); },
   },

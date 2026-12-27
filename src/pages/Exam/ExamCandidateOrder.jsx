@@ -88,13 +88,14 @@ function CandidateOrderTable() {
 
 /** Opens the download of the lists posted on exam days, for every specialty of one exam. */
 function DownloadListsButton() {
+  const source = useCandidateOrderSource();
   const [open, setOpen] = useState(false);
   return (
     <>
       <Button size="sm" icon={Download} onClick={() => setOpen(true)}>
         <T>Download order</T>
       </Button>
-      <Drawer isOpen={open} onClose={() => setOpen(false)} placement="right" size={DRAWER_SIZE.LG} title={tr("Download Candidate Lists")}>
+      <Drawer isOpen={open} onClose={() => setOpen(false)} placement="right" size={DRAWER_SIZE.LG} title={source.download.drawerTitle}>
         {open && <DownloadCandidateLists handleClose={() => setOpen(false)} />}
       </Drawer>
     </>
