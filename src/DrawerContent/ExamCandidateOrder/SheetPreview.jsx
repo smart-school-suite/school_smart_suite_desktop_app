@@ -4,7 +4,7 @@ import SearchInput from "../../components/FormComponents/InputComponents/SearchI
 import { SegmentedTabs } from "../../components/SemesterTimetable/ConstraintWizard/WizardPrimitives";
 import T, { tr } from "../../i18n/T";
 import "../../styles/constraintWizard.css";
-import { entranceRows, groupTitle, listName, sittingDate, sittingTime } from "./candidateSheetsPdf";
+import { entranceRows, groupTitle, listName, sheetCopy, sittingDate, sittingTime } from "./candidateSheetsPdf";
 
 // The segmented tabs take their look from the wizard's .cw scope: keep only that, not its frame.
 const TABS_SCOPE = { height: "auto", background: "transparent" };
@@ -38,7 +38,7 @@ function SheetPreview({ pages, examLabel }) {
   if (!current) return null;
 
   const kinds = [
-    ...(current.entrance ? [{ key: "entrance", label: tr("Where to sit") }] : []),
+    ...(current.entrance ? [{ key: "entrance", label: sheetCopy.entranceTitle }] : []),
     ...(current.halls.length ? [{ key: "door", label: tr("Door lists"), count: current.halls.length }] : []),
   ];
   const shownKind = kinds.some((item) => item.key === kind) ? kind : kinds[0].key;
@@ -144,8 +144,8 @@ function EntrancePage({ examLabel, sitting }) {
     <>
       <PageHeader
         examLabel={examLabel}
-        title={tr("Where to sit")}
-        lines={[`${sittingDate(sitting)}, ${sittingTime(sitting)}`, tr("Find your name, then go to your hall and seat.")]}
+        title={sheetCopy.entranceTitle}
+        lines={[`${sittingDate(sitting)}, ${sittingTime(sitting)}`, sheetCopy.entranceNotice]}
         aside={
           <div className="flex-shrink-0" style={{ width: "15rem" }}>
             <SearchInput
@@ -168,17 +168,15 @@ function EntrancePage({ examLabel, sitting }) {
               <Th><T>Matricule</T></Th>
               <Th><T>Exam</T></Th>
               <Th><T>Hall</T></Th>
-              <Th className="text-center"><T>Seat</T></Th>
             </tr>
           </thead>
           <tbody>
             {shown.map((row) => (
-              <tr key={`${row.student_id}-${row.hall_name}-${row.seat}`}>
+              <tr key={`${row.student_id}-${row.hall_name}-${row.group.exam_id}`}>
                 <td className="fw-semibold text-nowrap">{row.list_name}</td>
                 <td className="text-nowrap">{row.matricule ?? "—"}</td>
                 <ExamCell group={row.group} />
                 <td className="fw-semibold text-nowrap">{row.hall_name ?? "—"}</td>
-                <td className="fw-semibold text-center">{row.seat}</td>
               </tr>
             ))}
           </tbody>
@@ -202,6 +200,7 @@ function DoorPage({ examLabel, sitting, hall }) {
         lines={[
           [hall.hall_location, `${sittingDate(sitting)}, ${sittingTime(sitting)}`].filter(Boolean).join("  ·  "),
           tr("{{count}} candidates", { count: hall.candidate_count }),
+          sheetCopy.doorNotice,
         ]}
       />
       {hall.groups.map((group) => (
@@ -210,15 +209,14 @@ function DoorPage({ examLabel, sitting, hall }) {
             <span className="fw-semibold">{groupTitle(group) || tr("Exam")}</span>
             <span className="font-size-xs text-iron-500">
               {group.candidates.length
-                ? tr("Seats {{first}}–{{last}}", { first: group.first_seat, last: group.first_seat + group.candidates.length - 1 })
-                : tr("{{count}} seats · candidate order not set yet", { count: group.seats })}
+                ? tr("{{count}} candidates", { count: group.candidates.length })
+                : tr("Room for {{count}} · candidate order not set yet", { count: group.seats })}
             </span>
           </span>
           {group.candidates.length > 0 && (
             <table className="table table-sm table-bordered mb-0 font-size-sm align-middle">
               <thead>
                 <tr>
-                  <Th className="text-center" style={{ width: "4rem" }}><T>Seat</T></Th>
                   <Th style={{ width: "10rem" }}><T>Matricule</T></Th>
                   <Th><T>Name</T></Th>
                 </tr>
@@ -226,9 +224,8 @@ function DoorPage({ examLabel, sitting, hall }) {
               <tbody>
                 {group.candidates.map((candidate) => (
                   <tr key={candidate.student_id}>
-                    <td className="fw-semibold text-center">{candidate.seat}</td>
                     <td>{candidate.matricule ?? "—"}</td>
-                    <td>{listName(candidate)}</td>
+                    <td className="fw-semibold">{listName(candidate)}</td>
                   </tr>
                 ))}
               </tbody>

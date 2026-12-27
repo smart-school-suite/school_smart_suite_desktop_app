@@ -9,12 +9,23 @@ import { tr } from "../../i18n/T";
  * type so they read from a few steps away):
  *
  *   door lists      one page per hall per sitting: the hall, when, and each
- *                   group's candidates with their seat numbers
- *   entrance lists  per sitting, every candidate A to Z with hall and seat,
- *                   for the main notice board
+ *                   group's candidates
+ *   entrance lists  per sitting, every candidate A to Z with their hall, for
+ *                   the main notice board
+ *
+ * Candidates are shared among halls by hall capacity only. The app does not
+ * know how a school seats candidates inside a hall, so the lists give a hall,
+ * never a seat, and say that the invigilators seat them.
  *
  * `sittings` come from the candidate sheets endpoint.
  */
+
+/** What every list says about seating; the preview shows the same words. */
+export const sheetCopy = {
+  get entranceTitle() { return tr("Find your hall"); },
+  get entranceNotice() { return tr("Find your name, then go to your hall. The invigilators will show you to a seat."); },
+  get doorNotice() { return tr("Candidates are given this hall by its capacity. The invigilators show each candidate to a seat."); },
+};
 
 const MARGIN = 14;
 const INK = [24, 24, 27];
@@ -44,7 +55,7 @@ export const listName = (candidate) => {
   return last ? [last.toUpperCase(), first].filter(Boolean).join(" ") : candidate.name ?? "";
 };
 
-/** Everyone seated in a sitting, A to Z by last name, with their hall and seat. */
+/** Everyone given a hall in a sitting, A to Z by last name, with their hall. */
 export function entranceRows(sitting) {
   return sitting.halls
     .flatMap((hall) =>
@@ -71,8 +82,10 @@ function header(pdf, { kicker, title, lines }) {
   pdf.setFont("helvetica", "normal");
   pdf.setFontSize(13);
   lines.filter(Boolean).forEach((line) => {
-    pdf.text(line, MARGIN, y);
-    y += 6.5;
+    // Long lines (the seating notice) wrap within the margins.
+    const wrapped = pdf.splitTextToSize(line, width - MARGIN * 2);
+    pdf.text(wrapped, MARGIN, y);
+    y += 6.5 * wrapped.length;
   });
   pdf.setDrawColor(...LINE);
   pdf.line(MARGIN, y, width - MARGIN, y);
@@ -93,11 +106,11 @@ function doorPage(pdf, { examLabel, sitting, hall }) {
     lines: [
       [hall.hall_location, `${sittingDate(sitting)}, ${sittingTime(sitting)}`].filter(Boolean).join("  ·  "),
       tr("{{count}} candidates", { count: hall.candidate_count }),
+      sheetCopy.doorNotice,
     ],
   });
 
   hall.groups.forEach((group) => {
-    const last = group.first_seat + group.candidates.length - 1;
     pdf.setFont("helvetica", "bold");
     pdf.setFontSize(13);
     pdf.setTextColor(...INK);
@@ -111,8 +124,8 @@ function doorPage(pdf, { examLabel, sitting, hall }) {
     pdf.setTextColor(...MUTED);
     pdf.text(
       group.candidates.length
-        ? tr("Seats {{first}}–{{last}}", { first: group.first_seat, last })
-        : tr("{{count}} seats · candidate order not set yet", { count: group.seats }),
+        ? tr("{{count}} candidates", { count: group.candidates.length })
+        : tr("Room for {{count}} · candidate order not set yet", { count: group.seats }),
       MARGIN,
       y + 5,
     );
@@ -121,9 +134,9 @@ function doorPage(pdf, { examLabel, sitting, hall }) {
       autoTable(pdf, {
         ...TABLE,
         startY: y + 8,
-        head: [[tr("Seat"), tr("Matricule"), tr("Name")]],
-        body: group.candidates.map((candidate) => [candidate.seat, candidate.matricule ?? "—", listName(candidate)]),
-        columnStyles: { 0: { cellWidth: 18, halign: "center", fontStyle: "bold" }, 1: { cellWidth: 42 } },
+        head: [[tr("Matricule"), tr("Name")]],
+        body: group.candidates.map((candidate) => [candidate.matricule ?? "—", listName(candidate)]),
+        columnStyles: { 0: { cellWidth: 42 }, 1: { fontStyle: "bold" } },
       });
       y = pdf.lastAutoTable.finalY + 9;
     } else {
@@ -136,25 +149,21 @@ function entrancePages(pdf, { examLabel, sitting }) {
   const rows = entranceRows(sitting);
   const y = header(pdf, {
     kicker: examLabel,
-    title: tr("Where to sit"),
-    lines: [
-      `${sittingDate(sitting)}, ${sittingTime(sitting)}`,
-      tr("Find your name, then go to your hall and seat."),
-    ],
+    title: sheetCopy.entranceTitle,
+    lines: [`${sittingDate(sitting)}, ${sittingTime(sitting)}`, sheetCopy.entranceNotice],
   });
   autoTable(pdf, {
     ...TABLE,
     startY: y,
-    head: [[tr("Name"), tr("Matricule"), tr("Exam"), tr("Hall"), tr("Seat")]],
-    body: rows.map((row) => [row.list_name, row.matricule ?? "—", groupTitle(row.group), row.hall_name ?? "—", row.seat]),
+    head: [[tr("Name"), tr("Matricule"), tr("Exam"), tr("Hall")]],
+    body: rows.map((row) => [row.list_name, row.matricule ?? "—", groupTitle(row.group), row.hall_name ?? "—"]),
     styles: { ...TABLE.styles, fontSize: 11 },
-    // Name, hall and seat are what a student looks for: wide and bold; the exam is small print.
+    // Name and hall are what a student looks for: wide and bold; the exam is small print.
     columnStyles: {
       0: { cellWidth: 62, fontStyle: "bold" },
       1: { cellWidth: 30 },
       2: { fontSize: 8.5, textColor: MUTED },
-      3: { cellWidth: 26, fontStyle: "bold" },
-      4: { cellWidth: 14, halign: "center", fontStyle: "bold" },
+      3: { cellWidth: 40, fontStyle: "bold" },
     },
   });
 }
@@ -175,7 +184,7 @@ function footers(pdf, note) {
 
 /**
  * The pages to print, in order: per sitting, its entrance list (when anyone
- * is seated), then one door list per hall. The preview and the PDF both read
+ * has a hall), then one door list per hall. The preview and the PDF both read
  * this, so what is previewed is what prints.
  */
 export function sheetPages(sittings, { door, entrance }) {

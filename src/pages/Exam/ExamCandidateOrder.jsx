@@ -104,7 +104,7 @@ function DownloadListsButton() {
 const ACTIONS = {
   configure: { component: ConfigureCandidateOrder, get title() { return tr("Candidate Order"); } },
   view: { component: CandidateHallLists, get title() { return tr("Hall Lists"); } },
-  seating: { component: PaperSeating, get title() { return tr("Seating by Paper"); } },
+  seating: { component: PaperSeating, get title() { return tr("Halls by Paper"); } },
 };
 
 function ActionComponent({ data: row }) {
@@ -146,7 +146,7 @@ function ActionComponent({ data: row }) {
               onClick={() => setAction("seating")}
             >
               <div className="px-2 d-flex flex-row align-items-center w-100 font-size-sm justify-content-between gap-2">
-                <span><T>Seating by course and date</T></span>
+                <span><T>Halls by course and date</T></span>
                 <CalendarDays size={16} strokeWidth={1.5} />
               </div>
             </DropDownMenuItem>

@@ -40,7 +40,7 @@ function PaperSeating({ drawerData, handleClose }) {
   if (error) {
     return (
       <div className="p-2">
-        <QueryErrorState error={error} fallbackTitle={tr("Couldn't load the seating")} onRetry={refetch} />
+        <QueryErrorState error={error} fallbackTitle={tr("Couldn't load the halls")} onRetry={refetch} />
       </div>
     );
   }
@@ -52,7 +52,7 @@ function PaperSeating({ drawerData, handleClose }) {
         mascot="empty"
         height="50dvh"
         mascotHeight="7rem"
-        title={tr("No seating yet")}
+        title={tr("No halls yet")}
         description={tr("Configure the candidate order to see who sits in each hall for every paper.")}
       />
     );
@@ -68,7 +68,7 @@ function PaperSeating({ drawerData, handleClose }) {
           const where = halls.length
             ? halls.map((hall) => hall.hall_name).join(", ")
             : paper.unplaced.some((c) => matches(c, needle))
-              ? tr("no seat")
+              ? tr("no hall")
               : null;
           return where ? [`${paper.course_title ?? paper.course_code} · ${item.label} · ${where}`] : [];
         }),
@@ -163,7 +163,7 @@ function PaperSeating({ drawerData, handleClose }) {
                   hall={hall}
                   summary={
                     hall.candidates.length
-                      ? tr("{{first}} – {{last}} · {{count}} candidates", { first, last, count: hall.candidates.length })
+                      ? tr("No. {{first}} – {{last}} in the order · {{count}} candidates", { first, last, count: hall.candidates.length })
                       : tr("No candidates")
                   }
                   list={list}
@@ -178,7 +178,7 @@ function PaperSeating({ drawerData, handleClose }) {
               <div className="rounded-4 border p-2 d-flex flex-column gap-2" style={{ backgroundColor: "var(--surface-card, #fff)" }}>
                 <span className="d-flex align-items-center gap-1 fw-medium text-old-lace-700">
                   <TriangleAlert size={14} />
-                  {tr("{{count}} without a seat", { count: paper.unplaced.length })}
+                  {tr("{{count}} without a hall", { count: paper.unplaced.length })}
                 </span>
                 <CandidateList list={paper.unplaced.filter((c) => matches(c, needle))} />
               </div>
