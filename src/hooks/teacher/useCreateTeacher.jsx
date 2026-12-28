@@ -11,6 +11,7 @@ export const useCreateTeacher = (handleClose) => {
       // They already had an account in another branch: it was added to this one.
       const existing = response?.data?.was_existing === true;
       queryClient.invalidateQueries({ queryKey: ["teachers"] });
+      queryClient.invalidateQueries({ queryKey: ["school-teachers"] });
       toast.custom(
         <ToastSuccess
           title={existing ? tr("Existing Teacher Added") : "Teacher Created Successfully"}

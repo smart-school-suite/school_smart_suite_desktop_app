@@ -1,17 +1,31 @@
 import {
   createDynamicRefCallback,
   isValidationSuccessful,
-  removeDynamicFieldValidation,
   removeDynamicRefs,
-  updateDynamicFieldValidation,
-  validateCustomRules,
   validateDynamicSection,
   validateRefs,
 } from "@/utils/form";
-import { AnimatePresence, motion } from "framer-motion";
-import { Plus, Trash2, X } from "lucide-react";
+import { ArrowLeft, ArrowRight, Plus, Trash2 } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { v4 as uuidv4 } from "uuid";
+import Button from "../../components/Buttons/Button";
+import CustomDropdown from "../../components/Dropdowns/Dropdowns";
+import FormErrorBanner from "../../components/errors/FormErrorBanner";
+import {
+  AcademicYearInput,
+  PhoneNumberInput,
+  TextInput,
+} from "../../components/FormComponents/InputComponents";
+import RectangleSkeleton from "../../components/SkeletonPageLoader/RectangularSkeleton";
+import TeacherPerson from "../../components/Teacher/TeacherPerson";
+import TeachingLevelPicker from "../../components/Teacher/TeachingLevelPicker";
+import WizardStepBar from "../../components/Wizard/WizardStepBar";
+import { useFormError } from "../../hooks/form/useFormError";
+import { useGetActiveGender } from "../../hooks/gender/useGetActiveGender";
+import { useGetQualifications } from "../../hooks/qualification/useGetQualification";
+import { useCreateTeacher } from "../../hooks/teacher/useCreateTeacher";
+import { useLookupTeacher } from "../../hooks/teacher/useLookupTeacher";
+import T, { tr } from "../../i18n/T";
 import {
   academicYearSchema,
   addressSchema,
@@ -20,408 +34,251 @@ import {
   phoneValidationSchema,
   titleSchema,
 } from "../../utils/validation";
-import HorizontalDashedLine from "../../components/DashedLine/HorizonetalDashedLine";
-import CustomDropdown from "../../components/Dropdowns/Dropdowns";
-import {
-  AcademicYearInput,
-  PhoneNumberInput,
-  TextInput,
-} from "../../components/FormComponents/InputComponents";
-import RectangleSkeleton from "../../components/SkeletonPageLoader/RectangularSkeleton";
-import { useGetActiveGender } from "../../hooks/gender/useGetActiveGender";
-import { useGetLevels } from "../../hooks/level/useGetLevels";
-import { useGetQualifications } from "../../hooks/qualification/useGetQualification";
-import { useCreateTeacher } from "../../hooks/teacher/useCreateTeacher";
-import { isLastElement } from "../../utils/functions";
-import Button from "../../components/Buttons/Button";
-import T, { tr } from "../../i18n/T";
-const qInstance = {
+
+const STEPS = [
+  { step: "details", get label() { return tr("Personal details"); } },
+  { step: "teaching", get label() { return tr("Levels and qualifications"); } },
+];
+
+const newQualification = () => ({
+  id: uuidv4(),
   qualification_id: "",
   field_of_study: "",
   year: "",
   institution: "",
-};
+});
 
-const containerVariants = {
-  hidden: { opacity: 0, y: 12 },
-  visible: { opacity: 1, y: 0, transition: { duration: 0.3, ease: "easeOut" } },
-};
+const fullName = (first, last) => [first, last].map((part) => part.trim()).filter(Boolean).join(" ");
 
-const itemVariants = {
-  hidden: { opacity: 0, y: -10, height: 0 },
-  visible: {
-    opacity: 1,
-    y: 0,
-    height: "auto",
-    transition: { duration: 0.25, ease: "easeOut" },
-  },
-  exit: {
-    opacity: 0,
-    y: -10,
-    height: 0,
-    transition: { duration: 0.2, ease: "easeIn" },
-  },
-};
+function Field({ label, wide = false, children }) {
+  return (
+    <div className={wide ? "col-12" : "col-6"}>
+      <span className="font-size-sm fw-semibold">{label}</span>
+      {children}
+    </div>
+  );
+}
 
-// Normalises the two error shapes the API returns:
-//  - Laravel validation: { message, errors: { field: ["msg", ...] } }
-//  - AppException:       { message, errors: { title, description, path } }
-const parseServerError = (error) => {
-  const data = error?.response?.data;
-  const errors = data?.errors;
-
-  if (errors && (errors.title || errors.description)) {
-    return {
-      title: errors.title || data?.message || tr("Failed To Create Teacher"),
-      messages: errors.description ? [errors.description] : [],
-    };
-  }
-
-  const fieldMessages =
-    errors && typeof errors === "object"
-      ? Object.values(errors).flat().filter(Boolean)
-      : [];
-
-  return {
-    title:
-      data?.message ||
-      error?.message ||
-      tr("Something went wrong while creating the teacher. Please try again."),
-    messages: fieldMessages,
-  };
-};
-
-function CreateTeacher({ handleClose }) {
+/**
+ * Registers a new teacher in two steps: who they are, then what they teach.
+ * Leaving the first step checks whether they already have an account, so that
+ * one is offered (`onUseExisting`) instead of a form that would be refused.
+ */
+function CreateTeacher({ handleClose, onBack, contact, onUseExisting }) {
+  const { data: genderData, isLoading: isGenderLoading, error: genderError } = useGetActiveGender();
   const {
-    data: genderData,
-    isLoading: isGenderLoading,
-    error: genderError,
-  } = useGetActiveGender();
-  const {
-    data: levels,
-    isLoading: isLevelLoading,
-    error: levelError,
-  } = useGetLevels();
-  const {
-    data: qualifications,
+    data: qualificationData,
     isLoading: isQualificationLoading,
     error: qualificationError,
   } = useGetQualifications();
 
-  const firstNameRef = useRef();
-  const lastNameRef = useRef();
-  const fullNameRef = useRef();
-  const emailRef = useRef();
-  const genderRef = useRef();
-  const phoneNumberRef = useRef();
-  const addressRef = useRef();
-  const formRefs = useRef({});
-  const errorBannerRef = useRef(null);
-
-  const [formData, setFormData] = useState({
-    email: "",
-    name: "",
-    last_name: "",
+  const [stepIndex, setStepIndex] = useState(0);
+  const [form, setForm] = useState({
     first_name: "",
+    last_name: "",
+    name: "",
+    email: contact?.email ?? "",
+    phone: contact?.phone ?? "",
+    address: "",
     gender_id: "",
-    phone: "",
-    address: "",
-    qualifications: [],
-    allowed_levels: [],
   });
+  const [levelIds, setLevelIds] = useState([]);
+  const [qualifications, setQualifications] = useState(() => [newQualification()]);
+  const [genderFieldError, setGenderFieldError] = useState("");
+  const [qualificationErrors, setQualificationErrors] = useState({});
+  const [showMissing, setShowMissing] = useState(false);
+  const [match, setMatch] = useState(null);
 
-  const [isFieldValid, setFieldValid] = useState({
-    email: "",
-    name: "",
-    last_name: "",
-    first_name: "",
-    phone: "",
-    address: "",
-    allowed_levels: "",
-    qualifications: "",
-  });
+  const detailRefs = useRef({});
+  const qualificationRefs = useRef({});
+  const contentRef = useRef(null);
+  // The full name follows the first and last name until it is typed by hand.
+  const nameTyped = useRef(false);
 
-  // Only the setter is needed by the dynamic validation helpers
-  const [, setDynamicFieldValid] = useState({});
+  const { mutate: lookup, isPending: isChecking } = useLookupTeacher();
+  const { mutate: createTeacher, isPending: isCreating } = useCreateTeacher(handleClose);
+  const { formError, errorBannerRef, setClientError, handleServerError, clearFormError } = useFormError(
+    tr("Failed To Create Teacher"),
+  );
+  const isBusy = isChecking || isCreating;
 
-  const [errors, setErrors] = useState({
-    gender: "",
-    qualifications: {},
-  });
+  const update = (changes) => {
+    clearFormError();
+    setMatch(null);
+    setForm((current) => {
+      const next = { ...current, ...changes };
+      if (!nameTyped.current && !("name" in changes)) next.name = fullName(next.first_name, next.last_name);
+      return next;
+    });
+  };
 
-  // Inline error banner (replaces the toast)
-  const [clientError, setClientError] = useState(null);
-  const [serverError, setServerError] = useState(null);
-
-  const { mutate: createTeacherMutation, isPending } =
-    useCreateTeacher(handleClose);
+  // Sent here from "add an existing teacher": keep the e-mail and phone already typed.
+  useEffect(() => {
+    if (!contact) return;
+    update(contact);
+    setStepIndex(0);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [contact]);
 
   useEffect(() => {
-    if ((clientError || serverError) && errorBannerRef.current) {
-      errorBannerRef.current.scrollIntoView({
-        behavior: "smooth",
-        block: "start",
-      });
-    }
-  }, [clientError, serverError]);
+    contentRef.current?.scrollTo({ top: 0 });
+  }, [stepIndex]);
 
-  const clearBannerErrors = () => {
-    setClientError(null);
-    setServerError(null);
+  const detailRef = (name) => (node) => {
+    detailRefs.current[name] = node;
   };
 
-  // Every formData update goes through here so the banner clears once the user edits
-  const updateFormData = (updater) => {
-    clearBannerErrors();
-    setFormData(updater);
-  };
-
-  const handleFormChange = (field, value) => {
-    updateFormData((prev) => ({ ...prev, [field]: value }));
-  };
-
-  const handleStateChange = (field, value, stateFn) => {
-    stateFn((prev) => ({ ...prev, [field]: value }));
-  };
-
-  const handleQualificationChange = (id, field, value) => {
-    updateFormData((prev) => ({
-      ...prev,
-      qualifications: prev.qualifications.map((q) =>
-        q.id === id ? { ...q, [field]: value } : q,
-      ),
-    }));
-  };
-
-  const handleQualificationDropdownError = (id, value) => {
-    setErrors((prev) => ({
-      ...prev,
-      qualifications: { ...prev.qualifications, [id]: value },
-    }));
+  const updateQualification = (id, field, value) => {
+    clearFormError();
+    setQualifications((current) => current.map((item) => (item.id === id ? { ...item, [field]: value } : item)));
   };
 
   const removeQualification = (id) => {
-    removeDynamicRefs(formRefs, "qualifications", id);
-    removeDynamicFieldValidation(setDynamicFieldValid, "qualifications", id);
-    setErrors((prev) => {
-      const { [id]: _removed, ...rest } = prev.qualifications;
-      return { ...prev, qualifications: rest };
-    });
-
-    const remaining = formData.qualifications.filter((q) => q.id !== id);
-    updateFormData((prev) => ({ ...prev, qualifications: remaining }));
-    if (isFieldValid.qualifications !== "") {
-      setFieldValid((prev) => ({
-        ...prev,
-        qualifications: remaining.length > 0,
-      }));
-    }
+    clearFormError();
+    removeDynamicRefs(qualificationRefs, "qualifications", id);
+    setQualifications((current) => current.filter((item) => item.id !== id));
   };
 
-  const addQualification = () => {
-    updateFormData((prev) => ({
-      ...prev,
-      qualifications: [...prev.qualifications, { ...qInstance, id: uuidv4() }],
-    }));
-    if (isFieldValid.qualifications !== "") {
-      setFieldValid((prev) => ({ ...prev, qualifications: true }));
-    }
-  };
-
-  const toggleLevelSelection = (levelId) => {
-    const exists = formData.allowed_levels.some(
-      (item) => item.allowed_level === levelId,
-    );
-    const nextLevels = exists
-      ? formData.allowed_levels.filter((item) => item.allowed_level !== levelId)
-      : [...formData.allowed_levels, { allowed_level: levelId }];
-
-    updateFormData((prev) => ({ ...prev, allowed_levels: nextLevels }));
-    setFieldValid((prev) => ({
-      ...prev,
-      allowed_levels: nextLevels.length > 0,
-    }));
-  };
-
-  const handlePrevalidation = async () => {
-    const staticValidation = await validateRefs({
-      firstName: firstNameRef.current,
-      lastName: lastNameRef.current,
-      fullName: fullNameRef.current,
-      email: emailRef.current,
-      gender: genderRef.current,
-      phoneNumber: phoneNumberRef.current,
-      address: addressRef.current,
-    });
-
-    const qualificationValidation = await validateDynamicSection(
-      formRefs.current.qualifications || {},
-    );
-
-    const customValidation = await validateCustomRules({
-      allowed_levels: () => formData.allowed_levels.length > 0,
-      qualifications: () => formData.qualifications.length > 0,
-    });
-
-    return {
-      static: staticValidation,
-      qualifications: qualificationValidation,
-      custom: customValidation,
-    };
-  };
-
-  const handleCreateTeacher = async () => {
-    clearBannerErrors();
-
-    const hasLevels = formData.allowed_levels.length > 0;
-    const hasQualifications = formData.qualifications.length > 0;
-    setFieldValid((prev) => ({
-      ...prev,
-      allowed_levels: hasLevels,
-      qualifications: hasQualifications,
-    }));
-
-    const validation = await handlePrevalidation();
-    if (!isValidationSuccessful(validation)) {
-      const messages = [];
-      if (!hasLevels) messages.push(tr("Select at least one teaching level."));
-      if (!hasQualifications) messages.push(tr("Add at least one qualification."));
-      setClientError({
-        title:
-          tr("Please correct the highlighted fields before creating a teacher."),
-        messages,
-      });
+  const goToTeaching = async () => {
+    clearFormError();
+    setMatch(null);
+    if (!isValidationSuccessful(await validateRefs(detailRefs.current))) {
+      setClientError(tr("Please correct the highlighted fields."));
       return;
     }
+    const name = form.name.trim();
+    lookup(
+      { email: form.email.trim(), phone: form.phone, name },
+      {
+        onError: handleServerError,
+        onSuccess: ({ data }) => {
+          if (data.status === "existing") {
+            setMatch(data.teacher);
+            contentRef.current?.scrollTo({ top: 0, behavior: "smooth" });
+          } else if (data.status === "in_branch") {
+            setClientError(tr("{{name}} already works in this branch.", { name: data.teacher.name }), tr("Their account uses this e-mail."));
+          } else if (data.status === "unconfirmed") {
+            setClientError(
+              tr("This e-mail already belongs to a teacher account."),
+              tr("If it is the same person, enter the phone number on their account. Otherwise use another e-mail."),
+            );
+          } else if (data.name_taken) {
+            setClientError(
+              tr("This branch already has a teacher named {{name}}.", { name }),
+              tr("If this is someone else, add a middle name or an initial to the full name."),
+            );
+          } else {
+            setStepIndex(1);
+          }
+        },
+      },
+    );
+  };
 
-    const payload = {
-      name: formData.name.trim(),
-      first_name: formData.first_name.trim(),
-      last_name: formData.last_name.trim(),
-      email: formData.email.trim(),
-      phone: formData.phone || null,
-      address: formData.address?.trim() || null,
-      gender_id: formData.gender_id?.id || formData.gender_id,
-      allowed_level_ids: formData.allowed_levels.map((al) => al.allowed_level),
-      qualifications: formData.qualifications.map((q) => ({
-        qualification_id: q.qualification_id?.id || q.qualification_id,
-        field_of_study: q.field_of_study.trim(),
-        institution: q.institution.trim(),
-        year: q.year.trim(),
-      })),
-    };
-
-    createTeacherMutation(payload, {
-      onError: (error) => setServerError(parseServerError(error)),
+  const handleCreate = async () => {
+    clearFormError();
+    setShowMissing(true);
+    const valid = isValidationSuccessful({
+      qualifications: await validateDynamicSection(qualificationRefs.current.qualifications || {}),
     });
+    if (!valid || levelIds.length === 0) {
+      setClientError(tr("Please correct the highlighted fields."));
+      return;
+    }
+    createTeacher(
+      {
+        name: form.name.trim(),
+        first_name: form.first_name.trim(),
+        last_name: form.last_name.trim(),
+        email: form.email.trim(),
+        phone: form.phone || null,
+        address: form.address.trim() || null,
+        gender_id: form.gender_id?.id || form.gender_id,
+        allowed_level_ids: levelIds,
+        qualifications: qualifications.map((item) => ({
+          qualification_id: item.qualification_id?.id || item.qualification_id,
+          field_of_study: item.field_of_study.trim(),
+          institution: item.institution.trim(),
+          year: item.year.trim(),
+        })),
+      },
+      { onError: handleServerError },
+    );
   };
-
-  const getValidationClass = (field) => {
-    if (field === false) return "border-danger";
-    if (field === true) return "border-success";
-    return "";
-  };
-
-  const bannerError = clientError || serverError;
 
   return (
-    <motion.div
-      variants={containerVariants}
-      initial="hidden"
-      animate="visible"
-      className="font-size-sm d-flex flex-column gap-4 pt-2"
-      style={{ flex: 1, minHeight: 0 }}
-    >
-      <div className="drawer-content px-2">
-        <AnimatePresence>
-          {bannerError && (
-            <motion.div
-              key="form-error"
-              ref={errorBannerRef}
-              initial={{ opacity: 0, y: -8 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: -8 }}
-              className="bg-red-100 p-2 rounded-3 text-red-700 mb-4 d-flex flex-row align-items-start justify-content-between gap-2"
-              role="alert"
-            >
-              <div className="d-flex flex-column gap-1">
-                <p className="m-0 fw-medium">{bannerError.title}</p>
-                {bannerError.messages?.length > 0 && (
-                  <ul className="m-0 ps-3">
-                    {bannerError.messages.map((msg, i) => (
-                      <li key={i}>{msg}</li>
-                    ))}
-                  </ul>
-                )}
-              </div>
-              <Button variant="ghost" size="sm" danger icon={X} onClick={clearBannerErrors} aria-label={tr("Dismiss error")} />
-            </motion.div>
-          )}
-        </AnimatePresence>
+    <>
+      <WizardStepBar
+        steps={STEPS}
+        stepIndex={stepIndex}
+        canJumpTo={(index) => index < stepIndex && !isBusy}
+        navigate={setStepIndex}
+        ariaLabel={tr("Steps to register a teacher")}
+        layoutId="create-teacher-active-step"
+      />
+      <div ref={contentRef} className="drawer-content p-3">
+        <FormErrorBanner ref={errorBannerRef} error={formError} onDismiss={clearFormError} className="mb-3" />
 
-        <div className="d-flex flex-column gap-2">
-          <span className="fw-light text-iron-500"><T>Personal Information</T></span>
-          <div className="d-flex flex-column gap-1">
-            <div className="d-flex flex-row align-items-center gap-2">
-              <div className="w-50">
-                <label htmlFor="firstName" className="font-size-sm fw-semibold">
-                  <T>First Name</T>
-                </label>
-                <TextInput
-                  placeholder={tr("Enter Teacher First Name")}
-                  onChange={(value) => handleFormChange("first_name", value)}
-                  onValidationChange={(value) =>
-                    handleStateChange("first_name", value, setFieldValid)
-                  }
-                  validationSchema={nameSchema({
-                    min: 3,
-                    max: 50,
-                    required: true,
-                    messages: {
-                      min: tr("First Name Must Be Atleast 3 Characters Long"),
-                      max: tr("First Name Must Not Exceed 50 Characters"),
-                      required: tr("First Name Required"),
-                    },
-                  })}
-                  value={formData.first_name}
-                  ref={firstNameRef}
-                />
-              </div>
-              <div className="w-50">
-                <label htmlFor="lastName" className="font-size-sm fw-semibold">
-                  <T>Last Name</T>
-                </label>
-                <TextInput
-                  placeholder={tr("Enter Teacher Last Name")}
-                  onChange={(value) => handleFormChange("last_name", value)}
-                  onValidationChange={(value) =>
-                    handleStateChange("last_name", value, setFieldValid)
-                  }
-                  validationSchema={nameSchema({
-                    min: 3,
-                    max: 50,
-                    required: true,
-                    messages: {
-                      min: tr("Last Name Must Be Atleast 3 Characters Long"),
-                      max: tr("Last Name Must Not Exceed 50 Characters"),
-                      required: tr("Last Name Required"),
-                    },
-                  })}
-                  value={formData.last_name}
-                  ref={lastNameRef}
-                />
-              </div>
+        {/* Both steps stay mounted: hiding one keeps its fields and their checks. */}
+        <div className={stepIndex === 0 ? "" : "d-none"}>
+          {match && (
+            <div className="teacher-card teacher-card--selected h-auto mb-3" role="status">
+              <span className="d-flex flex-column">
+                <span className="fw-semibold font-size-sm"><T>They already have a teacher account</T></span>
+                <span className="text-iron-500">
+                  <T>Add that account to this branch, so they keep one sign-in and one timetable.</T>
+                </span>
+              </span>
+              <TeacherPerson teacher={match}>
+                <Button size="sm" className="flex-shrink-0" onClick={() => onUseExisting(match)}><T>Use this account</T></Button>
+              </TeacherPerson>
             </div>
-            <div>
-              <label htmlFor="fullNames" className="font-size-sm fw-semibold">
-                <T>Full Names</T>
-              </label>
+          )}
+          <div className="row g-3">
+            <Field label={tr("First Name")}>
               <TextInput
-                onChange={(value) => handleFormChange("name", value)}
-                onValidationChange={(value) =>
-                  handleStateChange("name", value, setFieldValid)
-                }
-                value={formData.name}
+                placeholder={tr("Enter Teacher First Name")}
+                value={form.first_name}
+                onChange={(value) => update({ first_name: value })}
+                validationSchema={nameSchema({
+                  min: 3,
+                  max: 50,
+                  required: true,
+                  messages: {
+                    min: tr("First Name Must Be Atleast 3 Characters Long"),
+                    max: tr("First Name Must Not Exceed 50 Characters"),
+                    required: tr("First Name Required"),
+                  },
+                })}
+                ref={detailRef("first_name")}
+              />
+            </Field>
+            <Field label={tr("Last Name")}>
+              <TextInput
+                placeholder={tr("Enter Teacher Last Name")}
+                value={form.last_name}
+                onChange={(value) => update({ last_name: value })}
+                validationSchema={nameSchema({
+                  min: 3,
+                  max: 50,
+                  required: true,
+                  messages: {
+                    min: tr("Last Name Must Be Atleast 3 Characters Long"),
+                    max: tr("Last Name Must Not Exceed 50 Characters"),
+                    required: tr("Last Name Required"),
+                  },
+                })}
+                ref={detailRef("last_name")}
+              />
+            </Field>
+            <Field label={tr("Full Names")}>
+              <TextInput
+                placeholder={tr("Enter Teacher Full Names")}
+                value={form.name}
+                onChange={(value) => {
+                  nameTyped.current = value !== "";
+                  update({ name: value });
+                }}
                 validationSchema={nameSchema({
                   min: 3,
                   max: 50,
@@ -432,36 +289,60 @@ function CreateTeacher({ handleClose }) {
                     required: tr("Full Name Required"),
                   },
                 })}
-                placeholder={tr("Enter Teacher Full Names")}
-                ref={fullNameRef}
+                ref={detailRef("name")}
               />
-            </div>
-            <div>
-              <label htmlFor="email" className="font-size-sm fw-semibold">
-                <T>E-mail</T>
-              </label>
+            </Field>
+            <Field label={tr("Gender")}>
+              {isGenderLoading ? (
+                <RectangleSkeleton width="100%" height="2.5rem" />
+              ) : (
+                <CustomDropdown
+                  data={genderData?.data || []}
+                  displayKey={["name"]}
+                  valueKey={["id"]}
+                  onSelect={(value) => update({ gender_id: value })}
+                  onError={setGenderFieldError}
+                  error={genderFieldError}
+                  errorMessage={tr("Gender Required")}
+                  placeholder={tr("Select Gender")}
+                  value={form.gender_id?.id || form.gender_id}
+                  dropdownWidth="20rem"
+                  ref={detailRef("gender")}
+                />
+              )}
+              {genderError && (
+                <span className="font-size-sm text-danger">
+                  <T>Failed to load genders. Please refresh and try again.</T>
+                </span>
+              )}
+            </Field>
+            <Field label={tr("E-mail")}>
               <TextInput
                 type="email"
-                onChange={(value) => handleFormChange("email", value)}
-                onValidationChange={(value) =>
-                  handleStateChange("email", value, setFieldValid)
-                }
                 placeholder={"e.g example@gmail.com"}
+                value={form.email}
+                onChange={(value) => update({ email: value })}
                 validationSchema={emailValidationSchema({ required: true })}
-                value={formData.email}
-                ref={emailRef}
+                ref={detailRef("email")}
               />
-            </div>
-            <div>
-              <label htmlFor="address" className="font-size-sm fw-semibold">
-                <T>Address</T>
-              </label>
+            </Field>
+            <Field label={tr("Phone Number")}>
+              <PhoneNumberInput
+                value={form.phone}
+                onChange={(value) => update({ phone: value })}
+                validationSchema={phoneValidationSchema({
+                  optional: false,
+                  prefixes: ["6", "2"],
+                  messages: { required: tr("Phone Number Required") },
+                })}
+                ref={detailRef("phone")}
+              />
+            </Field>
+            <Field label={tr("Address")} wide>
               <TextInput
-                onChange={(value) => handleFormChange("address", value)}
-                onValidationChange={(value) =>
-                  handleStateChange("address", value, setFieldValid)
-                }
                 placeholder={"e.g Yaounde Avenue Charles De Gaulle"}
+                value={form.address}
+                onChange={(value) => update({ address: value })}
                 validationSchema={addressSchema({
                   min: 5,
                   max: 200,
@@ -472,406 +353,146 @@ function CreateTeacher({ handleClose }) {
                     required: tr("Address Required"),
                   },
                 })}
-                value={formData.address}
-                ref={addressRef}
+                ref={detailRef("address")}
               />
-            </div>
-            <div>
-              <label htmlFor="gender" className="font-size-sm fw-semibold">
-                <T>Gender</T>
-              </label>
-              {isGenderLoading ? (
-                <RectangleSkeleton width="100%" height="5dvh" />
-              ) : (
-                <CustomDropdown
-                  data={genderData?.data || []}
-                  displayKey={["name"]}
-                  valueKey={["id"]}
-                  direction="up"
-                  onSelect={(value) => handleFormChange("gender_id", value)}
-                  onError={(value) =>
-                    handleStateChange("gender", value, setErrors)
-                  }
-                  errorMessage={tr("Gender Required")}
-                  error={errors.gender}
-                  placeholder={tr("Select Gender")}
-                  ref={genderRef}
-                  value={formData.gender_id?.id || formData.gender_id}
-                />
-              )}
-              {genderError && (
-                <span className="font-size-sm text-danger">
-                  <T>Failed to load genders. Please refresh and try again.</T>
-                </span>
-              )}
-            </div>
-            <div>
-              <label htmlFor="phoneNumber" className="font-size-sm fw-semibold">
-                <T>Phone Number</T>
-              </label>
-              <PhoneNumberInput
-                onChange={(value) => handleFormChange("phone", value)}
-                onValidationChange={(value) =>
-                  handleStateChange("phone", value, setFieldValid)
-                }
-                value={formData.phone}
-                validationSchema={phoneValidationSchema({
-                  optional: false,
-                  prefixes: ["6", "2"],
-                  messages: { required: tr("Phone Number Required") },
-                })}
-                ref={phoneNumberRef}
-              />
-            </div>
+            </Field>
           </div>
         </div>
-        <hr />
-        <div className="d-flex flex-column gap-4">
-          <div className="d-flex flex-column gap-3">
-            <span className="fw-light text-iron-500"><T>Teaching Scope</T></span>
-            <div className="d-flex flex-column gap-3">
-              <div className="d-flex flex-column gap-1">
-                <span className="fw-semibold"><T>Teaching Levels</T></span>
-                <div className="input-container">
-                  <div
-                    className={`card rounded-3 p-2 ${getValidationClass(isFieldValid.allowed_levels)}`}
-                  >
-                    <span className="font-size-sm text-muted">
-                      {formData.allowed_levels.length > 0
-                        ? `${formData.allowed_levels.length} Level(s) Selected`
-                        : tr("Selected Levels Will Appear Here")}
-                    </span>
-                  </div>
-                  {isFieldValid.allowed_levels === false && (
-                    <div className="mt-auto">
-                      <span className="font-size-sm text-danger">
-                        <T>At Least One Level Is Required</T>
-                      </span>
-                    </div>
-                  )}
-                </div>
-              </div>
-              {isLevelLoading ? (
-                <div className="d-flex flex-row flex-wrap gap-2">
-                  {[...Array(5)].map((_, index) => (
-                    <RectangleSkeleton key={index} width="10rem" height="5dvh" />
-                  ))}
-                </div>
-              ) : levelError ? (
-                <div className="alert alert-warning font-size-sm">
-                  <T>An error occurred when fetching levels. Please try refreshing
-                  again.</T>
-                </div>
-              ) : (
-                <div className="d-flex flex-row flex-wrap gap-2">
-                  {levels?.data?.map((level) => {
-                    const isSelected = formData.allowed_levels.some(
-                      (al) => al.allowed_level === level.id,
-                    );
-                    return (
-                      <motion.button
-                        key={level.id}
-                        type="button"
-                        whileHover={{ scale: 1.03 }}
-                        whileTap={{ scale: 0.95 }}
-                        transition={{
-                          type: "spring",
-                          stiffness: 400,
-                          damping: 17,
-                        }}
-                        onClick={() => toggleLevelSelection(level.id)}
-                        className={`font-size-sm px-3 py-2 border rounded-pill ${
-                          isSelected
-                            ? "primary-background-100 color-primary"
-                            : "bg-transparent"
-                        }`}
-                      >
-                        {level?.name}
-                      </motion.button>
-                    );
-                  })}
-                </div>
-              )}
-            </div>
-          </div>
-          <div className="d-flex flex-column gap-3">
+
+        <div className={stepIndex === 1 ? "d-flex flex-column gap-4" : "d-none"}>
+          <TeachingLevelPicker
+            value={levelIds}
+            onChange={(ids) => {
+              clearFormError();
+              setLevelIds(ids);
+            }}
+            invalid={showMissing}
+          />
+          <div className="d-flex flex-column gap-2">
             <span className="fw-semibold"><T>Qualifications</T></span>
             {qualificationError && (
-              <div className="alert alert-warning font-size-sm m-0">
-                <T>An error occurred when fetching qualifications. Please try
-                refreshing again.</T>
-              </div>
+              <span className="text-red-700">
+                <T>An error occurred when fetching qualifications. Please try refreshing again.</T>
+              </span>
             )}
-            <AnimatePresence mode="wait">
-              {formData.qualifications.length === 0 ? (
-                <motion.div
-                  key="empty-qualifications"
-                  variants={itemVariants}
-                  initial="hidden"
-                  animate="visible"
-                  exit="exit"
-                >
-                  <div
-                    className={`d-flex flex-column gap-3 align-items-center justify-content-center card rounded-4 ${getValidationClass(isFieldValid.qualifications)}`}
-                    style={{ height: "40dvh" }}
-                  >
-                    <span>
-                      <T>No Qualifications Found. Please click on the button below
-                      to add qualifications.</T>
-                    </span>
-                    <motion.button
-                      whileHover={{ scale: 1.02 }}
-                      whileTap={{ scale: 0.98 }}
-                      type="button"
-                      className="border-none border p-2 font-size-sm outline-none bg-none rounded-3"
-                      onClick={addQualification}
-                    >
-                      <div className="d-flex flex-row align-items-center gap-2">
-                        <Plus size={16} />
-                        <span><T>Add Qualification</T></span>
-                      </div>
-                    </motion.button>
-                    {isFieldValid.qualifications === false && (
-                      <span className="font-size-sm text-danger">
-                        <T>At Least One Qualification Is Required</T>
-                      </span>
+            {qualifications.map((item, index) => {
+              const itemRef = (field) => createDynamicRefCallback(qualificationRefs, "qualifications", item.id, field);
+              return (
+                <div key={item.id} className="border rounded-3 p-3">
+                  <div className="d-flex flex-row align-items-center justify-content-between mb-2" style={{ minHeight: "2rem" }}>
+                    <span className="text-iron-500">{tr("Qualification {{number}}", { number: index + 1 })}</span>
+                    {qualifications.length > 1 && (
+                      <Button
+                        variant="ghost"
+                        size="sm"
+                        danger
+                        icon={Trash2}
+                        onClick={() => removeQualification(item.id)}
+                        aria-label={tr("Remove Qualification")}
+                      />
                     )}
                   </div>
-                </motion.div>
-              ) : (
-                <motion.div
-                  key="qualifications-list"
-                  className="d-flex flex-column gap-4"
-                >
-                  <AnimatePresence>
-                    {formData.qualifications.map((qualification, index) => (
-                      <motion.div
-                        key={qualification.id}
-                        layout
-                        variants={itemVariants}
-                        initial="hidden"
-                        animate="visible"
-                        exit="exit"
-                        className="d-flex flex-column gap-4"
-                      >
-                        <div
-                          className="d-flex flex-column gap-2 align-items-center justify-content-center w-100"
-                          style={{ minHeight: "40dvh" }}
-                        >
-                          <div className="d-flex w-100 justify-content-between align-items-center">
-                            <small className="text-muted">
-                              Qualification #{index + 1}
-                            </small>
-                            <Button
-                              variant="ghost"
-                              size="sm"
-                              danger
-                              icon={Trash2}
-                              onClick={() =>
-                                removeQualification(qualification.id)
-                              }
-                              title={tr("Remove Qualification")}
-                              aria-label={tr("Remove Qualification")}
-                            />
-                          </div>
-                          <div className="d-flex flex-column gap-1 w-100">
-                            <span className="fw-semibold"><T>Field of Study</T></span>
-                            <TextInput
-                              placeholder={tr("Enter Field of Study")}
-                              onChange={(value) =>
-                                handleQualificationChange(
-                                  qualification.id,
-                                  "field_of_study",
-                                  value,
-                                )
-                              }
-                              validationSchema={titleSchema({
-                                min: 3,
-                                max: 200,
-                                required: true,
-                                messages: {
-                                  min: tr("Field of Study Must Be Atleast 3 Characters Long"),
-                                  max: tr("Field of Study Must Not Exceed 200 Characters"),
-                                  required: tr("Field of Study Required"),
-                                },
-                              })}
-                              ref={createDynamicRefCallback(
-                                formRefs,
-                                "qualifications",
-                                qualification.id,
-                                "field_of_study",
-                              )}
-                              onValidationChange={(value) =>
-                                updateDynamicFieldValidation(
-                                  setDynamicFieldValid,
-                                  "qualifications",
-                                  qualification.id,
-                                  "field_of_study",
-                                  value,
-                                )
-                              }
-                              value={qualification.field_of_study}
-                            />
-                          </div>
-                          <div className="d-flex flex-column gap-1 w-100">
-                            <span className="fw-semibold"><T>Institution</T></span>
-                            <TextInput
-                              placeholder={tr("Enter Institution")}
-                              onChange={(value) =>
-                                handleQualificationChange(
-                                  qualification.id,
-                                  "institution",
-                                  value,
-                                )
-                              }
-                              validationSchema={titleSchema({
-                                min: 3,
-                                max: 150,
-                                required: true,
-                                messages: {
-                                  min: tr("Institution Must Be Atleast 3 Characters Long"),
-                                  max: tr("Institution Must Not Exceed 150 Characters"),
-                                  required: tr("Institution Required"),
-                                },
-                              })}
-                              ref={createDynamicRefCallback(
-                                formRefs,
-                                "qualifications",
-                                qualification.id,
-                                "institution",
-                              )}
-                              onValidationChange={(value) =>
-                                updateDynamicFieldValidation(
-                                  setDynamicFieldValid,
-                                  "qualifications",
-                                  qualification.id,
-                                  "institution",
-                                  value,
-                                )
-                              }
-                              value={qualification.institution}
-                            />
-                          </div>
-                          <div className="d-flex flex-column gap-1 w-100">
-                            <span className="fw-semibold"><T>Academic Year</T></span>
-                            <AcademicYearInput
-                              id={`year-${qualification.id}`}
-                              name={`year-${qualification.id}`}
-                              placeholder="e.g 2026-2027"
-                              value={qualification.year}
-                              onChange={(value) =>
-                                handleQualificationChange(
-                                  qualification.id,
-                                  "year",
-                                  value,
-                                )
-                              }
-                              validationSchema={academicYearSchema({
-                                required: true,
-                                messages: {
-                                  required: tr("Academic Year Required"),
-                                },
-                              })}
-                              ref={createDynamicRefCallback(
-                                formRefs,
-                                "qualifications",
-                                qualification.id,
-                                "year",
-                              )}
-                              onValidationChange={(value) =>
-                                updateDynamicFieldValidation(
-                                  setDynamicFieldValid,
-                                  "qualifications",
-                                  qualification.id,
-                                  "year",
-                                  value,
-                                )
-                              }
-                            />
-                          </div>
-                          <div className="d-flex flex-column gap-1 w-100">
-                            <span className="fw-semibold"><T>Qualification</T></span>
-                            {isQualificationLoading ? (
-                              <RectangleSkeleton width="100%" height="5dvh" />
-                            ) : (
-                              <CustomDropdown
-                                data={qualifications?.data || []}
-                                displayKey={["name"]}
-                                valueKey={["id"]}
-                                direction="up"
-                                onSelect={(value) =>
-                                  handleQualificationChange(
-                                    qualification.id,
-                                    "qualification_id",
-                                    value,
-                                  )
-                                }
-                                onError={(value) =>
-                                  handleQualificationDropdownError(
-                                    qualification.id,
-                                    value,
-                                  )
-                                }
-                                error={errors.qualifications[qualification.id]}
-                                errorMessage={tr("Qualification Required")}
-                                placeholder={tr("Select Qualification")}
-                                value={
-                                  qualification.qualification_id?.id ||
-                                  qualification.qualification_id
-                                }
-                                ref={createDynamicRefCallback(
-                                  formRefs,
-                                  "qualifications",
-                                  qualification.id,
-                                  "qualification_id",
-                                )}
-                              />
-                            )}
-                          </div>
-                        </div>
-                        {!isLastElement(index, formData.qualifications) && (
-                          <HorizontalDashedLine
-                            color={"#ccc"}
-                            thickness={0.5}
-                            dashed={false}
-                            className="mb-2"
-                          />
-                        )}
-                      </motion.div>
-                    ))}
-                  </AnimatePresence>
-                  <div className="d-flex flex-row justify-content-end mt-auto">
-                    <motion.button
-                      whileHover={{ scale: 1.02 }}
-                      whileTap={{ scale: 0.98 }}
-                      type="button"
-                      className="border-none border p-2 font-size-sm outline-none bg-none rounded-3"
-                      onClick={addQualification}
-                    >
-                      <div className="d-flex flex-row align-items-center gap-2">
-                        <Plus size={16} />
-                        <span><T>Add Qualification</T></span>
-                      </div>
-                    </motion.button>
+                  <div className="row g-3">
+                    <Field label={tr("Qualification")}>
+                      {isQualificationLoading ? (
+                        <RectangleSkeleton width="100%" height="2.5rem" />
+                      ) : (
+                        <CustomDropdown
+                          data={qualificationData?.data || []}
+                          displayKey={["name"]}
+                          valueKey={["id"]}
+                          onSelect={(value) => updateQualification(item.id, "qualification_id", value)}
+                          onError={(message) => setQualificationErrors((current) => ({ ...current, [item.id]: message }))}
+                          error={qualificationErrors[item.id]}
+                          errorMessage={tr("Qualification Required")}
+                          placeholder={tr("Select Qualification")}
+                          value={item.qualification_id?.id || item.qualification_id}
+                          dropdownWidth="20rem"
+                          ref={itemRef("qualification_id")}
+                        />
+                      )}
+                    </Field>
+                    <Field label={tr("Field of Study")}>
+                      <TextInput
+                        placeholder={tr("Enter Field of Study")}
+                        value={item.field_of_study}
+                        onChange={(value) => updateQualification(item.id, "field_of_study", value)}
+                        validationSchema={titleSchema({
+                          min: 3,
+                          max: 200,
+                          required: true,
+                          messages: {
+                            min: tr("Field of Study Must Be Atleast 3 Characters Long"),
+                            max: tr("Field of Study Must Not Exceed 200 Characters"),
+                            required: tr("Field of Study Required"),
+                          },
+                        })}
+                        ref={itemRef("field_of_study")}
+                      />
+                    </Field>
+                    <Field label={tr("Institution")}>
+                      <TextInput
+                        placeholder={tr("Enter Institution")}
+                        value={item.institution}
+                        onChange={(value) => updateQualification(item.id, "institution", value)}
+                        validationSchema={titleSchema({
+                          min: 3,
+                          max: 150,
+                          required: true,
+                          messages: {
+                            min: tr("Institution Must Be Atleast 3 Characters Long"),
+                            max: tr("Institution Must Not Exceed 150 Characters"),
+                            required: tr("Institution Required"),
+                          },
+                        })}
+                        ref={itemRef("institution")}
+                      />
+                    </Field>
+                    <Field label={tr("Academic Year")}>
+                      <AcademicYearInput
+                        id={`year-${item.id}`}
+                        name={`year-${item.id}`}
+                        placeholder="e.g 2026-2027"
+                        value={item.year}
+                        onChange={(value) => updateQualification(item.id, "year", value)}
+                        validationSchema={academicYearSchema({
+                          required: true,
+                          messages: { required: tr("Academic Year Required") },
+                        })}
+                        ref={itemRef("year")}
+                      />
+                    </Field>
                   </div>
-                </motion.div>
-              )}
-            </AnimatePresence>
-          </div>
-        </div>
-      </div>
-      <div className="drawer-footer">
-        <div className="d-flex flex-column w-100">
-          <HorizontalDashedLine dashed={false} color="#ccc" thickness={0.5} />
-          <div className="d-flex flex-row align-items-center justify-content-between p-2">
-            <Button variant="ghost" onClick={() => handleClose()} disabled={isPending}>
-              <T>Cancel</T>
+                </div>
+              );
+            })}
+            <Button
+              variant="soft"
+              icon={Plus}
+              className="align-self-start"
+              onClick={() => setQualifications((current) => [...current, newQualification()])}
+            >
+              <T>Add Qualification</T>
             </Button>
-            <Button onClick={handleCreateTeacher} loading={isPending}><T>Create Teacher</T></Button>
           </div>
         </div>
       </div>
-    </motion.div>
+      <div className="drawer-footer border-top p-2 justify-content-between">
+        <Button
+          variant="ghost"
+          icon={ArrowLeft}
+          onClick={stepIndex === 0 ? onBack : () => setStepIndex(0)}
+          disabled={isBusy}
+        >
+          <T>Back</T>
+        </Button>
+        {stepIndex === 0 ? (
+          <Button iconRight={ArrowRight} onClick={goToTeaching} loading={isChecking}><T>Continue</T></Button>
+        ) : (
+          <Button onClick={handleCreate} loading={isCreating}><T>Create Teacher</T></Button>
+        )}
+      </div>
+    </>
   );
 }
 
