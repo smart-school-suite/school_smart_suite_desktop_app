@@ -62,7 +62,35 @@ export const bulkDeactivateTeacher = async (deactivateData) => {
 };
 
 export const bulkDeleteTeacher = async (deleteData) => {
-  const response = await axiosInstance.post("teacher/bulk-delete", deleteData);
+  const response = await axiosInstance.delete("teacher/bulk-delete", { data: deleteData });
+  return response.data;
+};
+
+// ── Teachers and the branches they work in ──
+
+/** Teachers of the school's other branches who don't work in this one yet. */
+export const getSchoolTeachers = async (search) => {
+  const response = await axiosInstance.get("teacher/assignable", {
+    params: search ? { search } : {},
+  });
+  return response.data;
+};
+
+/** { teacher_id } or { email, phone }, with allowed_level_ids. */
+export const assignExistingTeacher = async (data) => {
+  const response = await axiosInstance.post("teacher/assign-existing", data);
+  return response.data;
+};
+
+export const getTeacherBranches = async (teacherId) => {
+  const response = await axiosInstance.get(`teacher/${teacherId}/branches`);
+  return response.data;
+};
+
+export const transferTeacher = async ({ teacherId, branchId }) => {
+  const response = await axiosInstance.post(`teacher/${teacherId}/transfer`, {
+    school_branch_id: branchId,
+  });
   return response.data;
 };
 

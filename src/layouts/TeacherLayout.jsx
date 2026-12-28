@@ -1,10 +1,12 @@
 import { motion } from "framer-motion";
+import { UserPlus } from "lucide-react";
 import { useMemo, useState } from "react";
 import { useSelector } from "react-redux";
 import { Outlet, useLocation, useNavigate } from "react-router-dom";
 import Button from "../components/Buttons/Button";
 import DrawerTrigger from "../components/drawer/DrawerTrigger";
 import JobPopOver from "../components/Popover/JobPopover";
+import AddExistingTeacher from "../DrawerContent/Teacher/AddExistingTeacher";
 import CreateTeacher from "../DrawerContent/Teacher/CreateTeacher";
 import { TeacherIcon } from "../icons/Icons";
 import { TEACHER_IMPORT_TRIGGER_MAP } from "../utils/maps/teacher/teacherImportMap";
@@ -52,6 +54,18 @@ function TeacherLayout() {
             <div className="d-flex flex-row align-items-center gap-2">
               <JobPopOver category="Teacher" />
               <ImportTrigger />
+              {location.pathname === sideBarData[0].path && (
+                <DrawerTrigger
+                  title={tr("Add Existing Teacher")}
+                  placement="right"
+                  drawerChildren={AddExistingTeacher}
+                  size="md"
+                >
+                  <Button variant="secondary" icon={UserPlus}>
+                    <T>Add existing</T>
+                  </Button>
+                </DrawerTrigger>
+              )}
               {location.pathname === sideBarData[0].path && (
                 <DrawerTrigger
                   title={tr("Create Teacher")}

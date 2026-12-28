@@ -27,6 +27,7 @@ const AGAINST = {
   get this_timetable() { return tr("Within this timetable"); },
   get active_timetable() { return tr("With another active timetable"); },
   get joint_course() { return tr("With a joint course"); },
+  get other_branch() { return tr("With the teacher's lessons in another branch"); },
 };
 
 /**

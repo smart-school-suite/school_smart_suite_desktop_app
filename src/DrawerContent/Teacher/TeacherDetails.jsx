@@ -3,6 +3,7 @@ import { Badge } from "../../components/Renderer/badges";
 import { NotFoundError } from "../../components/errors/Error";
 import { Card, CloseFooter, DetailsSkeleton, EmptyLine, HeaderCard, Section } from "../../components/Details/DrawerParts";
 import { useGetTeacherDetails } from "../../hooks/teacher/useGetTeacherDetails";
+import { useGetTeacherBranches } from "../../hooks/teacher/useGetTeacherBranches";
 import { assetUrl } from "../../utils/assets";
 import { Row, formatDate } from "../Finance/FeeTransactionDetails";
 import { daysLabel, hoursLabel, levelLabel } from "../Course/CourseParts";
@@ -15,6 +16,26 @@ const Chip = ({ children }) => (
 
 /** A value or a muted "Not set". */
 const orNotSet = (value) => (value ? value : <span className="text-iron-500">{tr("Not set")}</span>);
+
+/** The school's branches the teacher works or worked in. Shown once there is more than this one. */
+function TeacherBranches({ teacherId }) {
+  const { data } = useGetTeacherBranches(teacherId);
+  const branches = data?.data?.branches ?? [];
+  if (branches.length < 2) return null;
+  return (
+    <Section title={tr("Branches")}>
+      <Card padded>
+        {branches.map((branch) => (
+          <Row key={branch.school_branch_id} label={branch.is_current_branch ? tr("{{name}} (this branch)", { name: branch.name }) : branch.name}>
+            {branch.status === "left"
+              ? <span className="text-iron-500">{tr("Left on {{date}}", { date: formatDate(branch.left_at) })}</span>
+              : <Badge status={branch.status} />}
+          </Row>
+        ))}
+      </Card>
+    </Section>
+  );
+}
 
 /**
  * A teacher: who they are and how to reach them, what they teach and how
@@ -177,6 +198,8 @@ function TeacherDetails({ drawerData, handleClose }) {
                 </Row>
               </Card>
             </Section>
+
+            <TeacherBranches teacherId={teacher.id} />
 
             <Section title={tr("Record")}>
               <Card padded>

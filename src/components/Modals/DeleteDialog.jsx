@@ -19,6 +19,9 @@ import { tr } from "../../i18n/T";
  *     handleClose={handleClose}
  *   />
  *
+ * title, description and confirmLabel replace the wording, e.g. when a record
+ * is taken out of a list rather than deleted.
+ *
  * blocked (a sentence) turns it into an explanation with a single Close
  * button, for records that can't be deleted. A server refusal (e.g. "Still
  * In Use") shows in the error banner and the dialog stays open.
@@ -26,6 +29,7 @@ import { tr } from "../../i18n/T";
 export default function DeleteDialog({
   title,
   description: descriptionOverride,
+  confirmLabel,
   noun,
   nouns,
   items = [],
@@ -61,7 +65,7 @@ export default function DeleteDialog({
       icon={Trash2}
       tone="danger"
       description={description}
-      confirmLabel={single ? tr("Delete") : tr("Delete {{count}} {{nouns}}", { count: items.length, nouns })}
+      confirmLabel={confirmLabel ?? (single ? tr("Delete") : tr("Delete {{count}} {{nouns}}", { count: items.length, nouns }))}
       cancelLabel={blocked ? tr("Close") : tr("Cancel")}
       hideConfirm={Boolean(blocked)}
       onConfirm={handleConfirm}
