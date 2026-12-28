@@ -76,6 +76,12 @@ export const getSchoolTeachers = async (search) => {
   return response.data;
 };
 
+/** { email, phone?, name? }: whether they already have a teacher account. */
+export const lookupTeacher = async (data) => {
+  const response = await axiosInstance.post("teacher/lookup", data);
+  return response.data;
+};
+
 /** { teacher_id } or { email, phone }, with allowed_level_ids. */
 export const assignExistingTeacher = async (data) => {
   const response = await axiosInstance.post("teacher/assign-existing", data);

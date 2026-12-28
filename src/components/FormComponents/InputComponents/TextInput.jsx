@@ -31,17 +31,17 @@ export const TextInput = forwardRef(
 
     const validateInput = async (currentValue) => {
       if (!validationSchema) {
-        onValidationChange(true);
+        onValidationChange?.(true);
         return true;
       }
       try {
         await validationSchema.validate(currentValue);
         setInputError("");
-        onValidationChange(true);
+        onValidationChange?.(true);
         return true;
       } catch (err) {
         setInputError(translateServer(err.message));
-        onValidationChange(false);
+        onValidationChange?.(false);
         return false;
       }
     };

@@ -15,7 +15,7 @@ import {
   useRef,
   useState,
 } from "react";
-import CreateTeacher from "../../DrawerContent/Teacher/CreateTeacher";
+import AddTeacherButton from "../../components/Teacher/AddTeacherButton";
 import TeacherDetails from "../../DrawerContent/Teacher/TeacherDetails";
 import UpdateTeacher from "../../DrawerContent/Teacher/UpdateTeacher";
 import ActivateTeacher from "../../ModalContent/Teacher/ActivateTeacher";
@@ -25,7 +25,6 @@ import BulkDeleteTeacher from "../../ModalContent/Teacher/BulkDeleteTeacher";
 import DeactivateTeacher from "../../ModalContent/Teacher/DeactivateTeacher";
 import DeleteTeacher from "../../ModalContent/Teacher/DeleteTeacher";
 import TransferTeacher from "../../ModalContent/Teacher/TransferTeacher";
-import Button from "../../components/Buttons/Button";
 import HorizontalLine from "../../components/DashedLine/HorizontalLine";
 import ActionButtonDropdown, {
   DropDownMenuItem,
@@ -40,7 +39,6 @@ import Table from "../../components/Tables/Tables";
 import BulkActionsToast from "../../components/Toast/BulkActionsToast";
 import CustomTooltip from "../../components/Tooltips/Tooltip";
 import { Drawer } from "../../components/drawer/Drawer";
-import DrawerTrigger from "../../components/drawer/DrawerTrigger";
 import { useGetTeachers } from "../../hooks/teacher/useGetTeachers";
 import { teacherColDefs } from "../../utils/table/colDefs/teachers/teacherColDefs";
 import T, { tr } from "../../i18n/T";
@@ -104,16 +102,7 @@ function Teachers() {
                   "Something went wrong while fetching the teacher data. Please try again or create a new teacher."}
               </p>
               <div className="d-flex align-items-center gap-2">
-                <DrawerTrigger
-                  title={tr("Create Teacher")}
-                  placement="right"
-                  drawerChildren={CreateTeacher}
-                  size="lg"
-                >
-                  <Button className="text-capitalize">
-                    <span><T>Create Teacher</T></span>
-                  </Button>
-                </DrawerTrigger>
+                <AddTeacherButton />
               </div>
             </div>
           ) : !teachers?.data || teachers.data.length === 0 ? (
@@ -133,19 +122,10 @@ function Teachers() {
               </h5>
               <p className="text-muted font-size-sm mb-3 max-w-400">
                 <T>There are currently no teacher records available. Get started by
-                creating your first teacher.</T>
+                adding your first teacher.</T>
               </p>
               <div className="d-flex align-items-center gap-2">
-                <DrawerTrigger
-                  title={tr("Create Teacher")}
-                  placement="right"
-                  drawerChildren={CreateTeacher}
-                  size="lg"
-                >
-                  <Button className="text-capitalize">
-                    <span><T>Create Teacher</T></span>
-                  </Button>
-                </DrawerTrigger>
+                <AddTeacherButton />
               </div>
             </div>
           ) : (
