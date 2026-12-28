@@ -1,5 +1,6 @@
 import { MODAL_SIZE } from "@/constants/ui";
 import {
+  ArrowRightLeft,
   CircleCheck,
   CircleOff,
   FilePen,
@@ -23,6 +24,7 @@ import BulkDeactivateTeacher from "../../ModalContent/Teacher/BulkDeactivateTeac
 import BulkDeleteTeacher from "../../ModalContent/Teacher/BulkDeleteTeacher";
 import DeactivateTeacher from "../../ModalContent/Teacher/DeactivateTeacher";
 import DeleteTeacher from "../../ModalContent/Teacher/DeleteTeacher";
+import TransferTeacher from "../../ModalContent/Teacher/TransferTeacher";
 import Button from "../../components/Buttons/Button";
 import HorizontalLine from "../../components/DashedLine/HorizontalLine";
 import ActionButtonDropdown, {
@@ -360,6 +362,26 @@ export function ActionComponent(props) {
         <HorizontalLine />
         <DropDownMenuItem
           className={
+            "remove-button-styles w-100 dropdown-item-table p-0 rounded-3 pointer-cursor"
+          }
+          onClick={() =>
+            handleShowModal(TransferTeacher, {
+              size: MODAL_SIZE.MD,
+              closeOnOutsideClick: true,
+              closeOnEscape: true,
+            })
+          }
+        >
+          <div>
+            <div className="px-2 d-flex flex-row align-items-center w-100 font-size-sm  justify-content-between">
+              <span><T>Transfer</T></span>
+              <ArrowRightLeft size={16} strokeWidth={1.5} />
+            </div>
+          </div>
+        </DropDownMenuItem>
+        <HorizontalLine />
+        <DropDownMenuItem
+          className={
             "remove-button-styles w-100 dropdown-item-table dropdown-item-danger p-0 rounded-3 pointer-cursor"
           }
           onClick={() =>
@@ -372,7 +394,7 @@ export function ActionComponent(props) {
         >
           <div>
             <div className="px-2 d-flex flex-row align-items-center w-100 font-size-sm  justify-content-between">
-              <span><T>Delete</T></span>
+              <span><T>Remove from branch</T></span>
               <Trash2 size={16} strokeWidth={1.5} />
             </div>
           </div>

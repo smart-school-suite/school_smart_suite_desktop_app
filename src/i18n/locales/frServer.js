@@ -1864,6 +1864,21 @@ const frServer = {
   "{{v0}} has {{v1}}. Deactivate the account or mark the student as a drop-out to keep these records.": "{{v0}} a des {{v1}}. Désactivez le compte ou marquez l'élève comme abandon pour conserver ces dossiers.",
   "{{v0}} has {{v1}} (and {{v2}} more selected student have history). Deactivate the account or mark the student as a drop-out to keep these records.": "{{v0}} a des {{v1}} (et {{v2}} autre élève sélectionné a un historique). Désactivez le compte ou marquez l'élève comme abandon pour conserver ces dossiers.",
   "{{v0}} has {{v1}} (and {{v2}} more selected students have history). Deactivate the account or mark the student as a drop-out to keep these records.": "{{v0}} a des {{v1}} (et {{v2}} autres élèves sélectionnés ont un historique). Désactivez le compte ou marquez l'élève comme abandon pour conserver ces dossiers.",
+  "Email Already Registered": "E-mail déjà enregistré",
+  "Already In This Branch": "Déjà dans cet établissement",
+  "Shared Teacher Account": "Compte enseignant partagé",
+  "Choose Another Branch": "Choisissez un autre établissement",
+  "Teacher No Longer In This Branch": "L'enseignant n'est plus dans cet établissement",
+  "Timetable Changed": "Emploi du temps modifié",
+  "No teacher account matches these details. Check them, or register the teacher as a new one.": "Aucun compte enseignant ne correspond à ces informations. Vérifiez-les, ou enregistrez l'enseignant comme nouveau.",
+  "{{v0}} already works in this school branch.": "{{v0}} travaille déjà dans cet établissement.",
+  "A teacher can only be transferred to another branch of the same school.": "Un enseignant ne peut être transféré que vers un autre établissement de la même école.",
+  "This timetable was changed at the same moment. Please try again.": "Cet emploi du temps a été modifié au même moment. Veuillez réessayer.",
+  "{{v0}} no longer works in this branch. Generate the timetable again without them.": "{{v0}} ne travaille plus dans cet établissement. Générez à nouveau l'emploi du temps sans cette personne.",
+  "{{v0}} no longer work in this branch. Generate the timetable again without them.": "{{v0}} ne travaillent plus dans cet établissement. Générez à nouveau l'emploi du temps sans ces personnes.",
+  "{{v0}} also works for another institution, so their name and contact details can't be changed here. You can still change their levels, qualifications and status in this branch.": "{{v0}} travaille aussi pour une autre institution : son nom et ses coordonnées ne peuvent pas être modifiés ici. Vous pouvez toujours modifier ses niveaux, ses qualifications et son statut dans cet établissement.",
+  "'{{v0}}' is already the email of a teacher account. If this is the same person, enter the phone number on their account to add them to this branch. Otherwise use another email.": "« {{v0}} » est déjà l'e-mail d'un compte enseignant. S'il s'agit de la même personne, saisissez le numéro de téléphone de son compte pour l'ajouter à cet établissement. Sinon, utilisez un autre e-mail.",
+  "'{{v0}}' is already the email of another teacher account. Please use a different one.": "« {{v0}} » est déjà l'e-mail d'un autre compte enseignant. Veuillez en utiliser un autre.",
 };
 
 export default frServer;
