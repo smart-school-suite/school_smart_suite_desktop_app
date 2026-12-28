@@ -62,7 +62,7 @@ function SchoolTeachers({ onPick, onSearchByEmail }) {
           <button
             key={teacher.id}
             type="button"
-            className="teacher-card teacher-card--selectable w-100 h-auto"
+            className="teacher-card teacher-card--selectable p-2 w-100 h-auto"
             onClick={() => onPick(teacher)}
           >
             <TeacherPerson teacher={teacher}>
@@ -150,7 +150,7 @@ function FindByContact({ onPick, onRegisterNew, showError, clearError, onServerE
         <T>Find teacher</T>
       </Button>
       {isUnknown && (
-        <div className="border rounded-3 p-3 d-flex flex-row align-items-center justify-content-between gap-3" role="status">
+        <div className="border rounded-3 p-2 d-flex flex-row align-items-center justify-content-between gap-3" role="status">
           <span className="d-flex flex-column">
             <span className="fw-semibold"><T>No teacher account uses this e-mail</T></span>
             <span className="text-iron-500"><T>Check it, or register them as a new teacher.</T></span>
@@ -213,11 +213,11 @@ function AddExistingTeacher({ handleClose, onBack, found, onRegisterNew }) {
 
   return (
     <>
-      <div className="drawer-content p-3 d-flex flex-column gap-3">
+      <div className="drawer-content p-2 d-flex flex-column gap-2">
         <FormErrorBanner ref={errorBannerRef} error={formError} onDismiss={clearFormError} className="" />
         {person ? (
           <>
-            <div className="teacher-card h-auto">
+            <div className="teacher-card p-2 h-auto">
               <TeacherPerson teacher={person}>
                 <Button variant="secondary" size="sm" onClick={() => pick(null)} disabled={isPending}><T>Change</T></Button>
               </TeacherPerson>
