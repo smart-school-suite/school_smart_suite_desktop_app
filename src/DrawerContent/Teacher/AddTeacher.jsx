@@ -49,8 +49,8 @@ function AddTeacher({ handleClose }) {
   return (
     <div className="font-size-sm d-flex flex-column" style={{ flex: 1, minHeight: 0 }}>
       {mode === "choose" && (
-        <div className="drawer-content p-3 d-flex flex-column gap-3">
-          <div className="d-flex flex-column gap-1">
+        <div className="drawer-content p-2 d-flex flex-column gap-2">
+          <div className="d-flex flex-column">
             <span className="fw-semibold font-size-md"><T>Who are you adding?</T></span>
             <span className="text-iron-500">
               <T>Not sure? Register them as new: we check for an existing account before you fill in the rest.</T>
@@ -60,11 +60,11 @@ function AddTeacher({ handleClose }) {
             <button
               key={choice}
               type="button"
-              className="teacher-card teacher-card--selectable flex-row align-items-center gap-3 text-start w-100 h-auto"
+              className="teacher-card teacher-card--selectable flex-row align-items-center gap-2 p-2 text-start w-100 h-auto"
               onClick={() => open(choice)}
             >
               <span className="teacher-card__avatar primary-background-50 color-primary"><Icon size={18} /></span>
-              <span className="d-flex flex-column gap-1 flex-grow-1">
+              <span className="d-flex flex-column flex-grow-1">
                 <span className="fw-semibold font-size-sm">{title}</span>
                 <span className="text-iron-500">{description}</span>
               </span>

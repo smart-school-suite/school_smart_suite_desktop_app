@@ -9,6 +9,7 @@ import { ArrowLeft, ArrowRight, Plus, Trash2 } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { v4 as uuidv4 } from "uuid";
 import Button from "../../components/Buttons/Button";
+import ImportSteps from "../../components/Import/ImportSteps";
 import CustomDropdown from "../../components/Dropdowns/Dropdowns";
 import FormErrorBanner from "../../components/errors/FormErrorBanner";
 import {
@@ -19,7 +20,6 @@ import {
 import RectangleSkeleton from "../../components/SkeletonPageLoader/RectangularSkeleton";
 import TeacherPerson from "../../components/Teacher/TeacherPerson";
 import TeachingLevelPicker from "../../components/Teacher/TeachingLevelPicker";
-import WizardStepBar from "../../components/Wizard/WizardStepBar";
 import { useFormError } from "../../hooks/form/useFormError";
 import { useGetActiveGender } from "../../hooks/gender/useGetActiveGender";
 import { useGetQualifications } from "../../hooks/qualification/useGetQualification";
@@ -208,21 +208,20 @@ function CreateTeacher({ handleClose, onBack, contact, onUseExisting }) {
 
   return (
     <>
-      <WizardStepBar
+      <ImportSteps
         steps={STEPS}
         stepIndex={stepIndex}
         canJumpTo={(index) => index < stepIndex && !isBusy}
         navigate={setStepIndex}
         ariaLabel={tr("Steps to register a teacher")}
-        layoutId="create-teacher-active-step"
       />
-      <div ref={contentRef} className="drawer-content p-3">
-        <FormErrorBanner ref={errorBannerRef} error={formError} onDismiss={clearFormError} className="mb-3" />
+      <div ref={contentRef} className="drawer-content p-2">
+        <FormErrorBanner ref={errorBannerRef} error={formError} onDismiss={clearFormError} className="mb-2" />
 
         {/* Both steps stay mounted: hiding one keeps its fields and their checks. */}
         <div className={stepIndex === 0 ? "" : "d-none"}>
           {match && (
-            <div className="teacher-card teacher-card--selected h-auto mb-3" role="status">
+            <div className="teacher-card teacher-card--selected h-auto p-2 gap-2 mb-2" role="status">
               <span className="d-flex flex-column">
                 <span className="fw-semibold font-size-sm"><T>They already have a teacher account</T></span>
                 <span className="text-iron-500">
@@ -234,7 +233,7 @@ function CreateTeacher({ handleClose, onBack, contact, onUseExisting }) {
               </TeacherPerson>
             </div>
           )}
-          <div className="row g-3">
+          <div className="row g-2">
             <Field label={tr("First Name")}>
               <TextInput
                 placeholder={tr("Enter Teacher First Name")}
@@ -359,7 +358,7 @@ function CreateTeacher({ handleClose, onBack, contact, onUseExisting }) {
           </div>
         </div>
 
-        <div className={stepIndex === 1 ? "d-flex flex-column gap-4" : "d-none"}>
+        <div className={stepIndex === 1 ? "d-flex flex-column gap-3" : "d-none"}>
           <TeachingLevelPicker
             value={levelIds}
             onChange={(ids) => {
@@ -378,8 +377,8 @@ function CreateTeacher({ handleClose, onBack, contact, onUseExisting }) {
             {qualifications.map((item, index) => {
               const itemRef = (field) => createDynamicRefCallback(qualificationRefs, "qualifications", item.id, field);
               return (
-                <div key={item.id} className="border rounded-3 p-3">
-                  <div className="d-flex flex-row align-items-center justify-content-between mb-2" style={{ minHeight: "2rem" }}>
+                <div key={item.id} className="border rounded-3 p-2">
+                  <div className="d-flex flex-row align-items-center justify-content-between" style={{ minHeight: "2rem" }}>
                     <span className="text-iron-500">{tr("Qualification {{number}}", { number: index + 1 })}</span>
                     {qualifications.length > 1 && (
                       <Button
@@ -392,7 +391,7 @@ function CreateTeacher({ handleClose, onBack, contact, onUseExisting }) {
                       />
                     )}
                   </div>
-                  <div className="row g-3">
+                  <div className="row g-2">
                     <Field label={tr("Qualification")}>
                       {isQualificationLoading ? (
                         <RectangleSkeleton width="100%" height="2.5rem" />
