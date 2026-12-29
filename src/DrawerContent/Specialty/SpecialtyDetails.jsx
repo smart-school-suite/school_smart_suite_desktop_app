@@ -2,12 +2,13 @@ import { useSelector } from "react-redux";
 import { GraduationCap, TriangleAlert } from "lucide-react";
 import Button from "../../components/Buttons/Button";
 import { NotFoundError } from "../../components/errors/Error";
-import { Badge } from "../../components/Renderer/badges";
+import { BADGE_CONTEXT, Badge } from "../../components/Renderer/badges";
 import { DAY, DetailsSkeleton, Fact, Section, show } from "../../components/Details/DetailParts";
 import RichTextContent from "../../components/TextComponents/RichTextContent";
 import { useGetSpecialtyDetails } from "../../hooks/specialty/useGetSpecialtyDetail";
 import { Row, formatDate } from "../Finance/FeeTransactionDetails";
 import { formatMoney } from "../../utils/finance/additionalFeePayment";
+import { levelLabel } from "../Course/CourseParts";
 import T, { tr } from "../../i18n/T";
 import { translateServer } from "../../i18n/serverText";
 
@@ -30,7 +31,10 @@ function SpecialtyDetails({ handleClose, drawerData }) {
   const tuition = specialty.school_fee ?? row.tuition_fee;
   const total = registration === undefined && tuition === undefined ? null : (Number(registration) || 0) + (Number(tuition) || 0);
   const halls = specialty.total_halls ?? specialty.halls_count;
-  const levelLabel = [level?.name ?? row.level_name, level?.level ?? row.level_number].filter(Boolean);
+  const levelText = levelLabel({ name: level?.name ?? row.level_name, level: level?.level ?? row.level_number });
+  // A graduation class: students who pass graduate at the end of the year instead of moving up a level.
+  const graduationClass = Boolean(specialty.graduation_level ?? row.graduation_level);
+  const status = specialty.status ?? row.status;
 
   return (
     <>
@@ -59,9 +63,14 @@ function SpecialtyDetails({ handleClose, drawerData }) {
                   <span className="fs-6 fw-semibold text-break lh-sm">
                     {show(specialty.specialty_name ?? row.specialty_name)}
                   </span>
-                  <span className="font-size-xs text-iron-500 text-truncate">{show(levelLabel.join(" · "))}</span>
+                  <span className="font-size-xs text-iron-500 text-truncate">{show(levelText)}</span>
                 </div>
-                {(specialty.status ?? row.status) && <Badge status={specialty.status ?? row.status} />}
+                {(status || graduationClass) && (
+                  <div className="d-flex flex-column align-items-end gap-1 flex-shrink-0">
+                    {status && <Badge status={status} />}
+                    {graduationClass && <Badge status={true} context={BADGE_CONTEXT.GRADUATION_CLASS} />}
+                  </div>
+                )}
               </div>
               <div className="d-flex flex-row border-top">
                 <Fact label={tr("Students")} value={specialty.total_students ?? specialty.students_count} />
@@ -97,7 +106,10 @@ function SpecialtyDetails({ handleClose, drawerData }) {
                 <Row label={tr("Level")}>{show(level?.name ?? row.level_name)}</Row>
                 <Row label={tr("Level number")}>{show(level?.level ?? row.level_number)}</Row>
                 <Row label={tr("Graduation class")}>
-                  {specialty.graduation_level ? tr("Yes") : tr("No")}
+                  <Badge status={graduationClass} context={BADGE_CONTEXT.GRADUATION_CLASS} />
+                </Row>
+                <Row label={tr("End of year")}>
+                  {graduationClass ? tr("Students who pass graduate") : tr("Students who pass move up a level")}
                 </Row>
               </div>
             </Section>
