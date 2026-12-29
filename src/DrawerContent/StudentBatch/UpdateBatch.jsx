@@ -106,11 +106,14 @@ function UpdateBatch({ handleClose, drawerData }) {
                 value={formData.name}
                 validationSchema={nameSchema({
                   min: 3,
-                  max: 150,
+                  max: 100,
                   required: false,
                   messages: {
                     min: tr("Batch Title Must Be Atleast 3 Characters Long"),
-                    max: tr("Batch Title Must Not Exceed 150 Characters"),
+                    max: tr("Batch Title Must Not Exceed 100 Characters"),
+                    // same wording as the server's LetterName rule
+                    noNumbers: tr("The batch name cannot contain numbers."),
+                    invalid: tr("The batch name can only contain letters, spaces, apostrophes and hyphens."),
                   },
                 })}
               />
