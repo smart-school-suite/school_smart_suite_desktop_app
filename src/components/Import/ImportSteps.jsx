@@ -14,6 +14,10 @@ import { tr } from "../../i18n/T";
  * until the line fits. The current step always keeps its label; a step
  * without one shows its number, with its name on hover.
  *
+ * `isIncomplete(index)` (optional) marks a step before the current one that
+ * still needs work, with an amber "!" in place of the check.
+ * `padding` sets the side padding (px-3 in dialogs, px-2 in drawers).
+ *
  *   <ImportSteps steps={[{ step, label }]} stepIndex canJumpTo navigate ariaLabel />
  */
 export default function ImportSteps({
@@ -22,6 +26,8 @@ export default function ImportSteps({
   canJumpTo = () => false,
   navigate = () => {},
   ariaLabel = tr("Import steps"),
+  isIncomplete,
+  padding = "px-3",
   className = "",
 }) {
   const progress = steps.length > 1 ? (stepIndex / (steps.length - 1)) * 100 : 100;
@@ -55,7 +61,7 @@ export default function ImportSteps({
   }, [steps, stepIndex]);
 
   return (
-    <nav ref={navRef} aria-label={ariaLabel} className={`position-relative overflow-hidden border-bottom px-3 flex-shrink-0 ${className}`}>
+    <nav ref={navRef} aria-label={ariaLabel} className={`position-relative overflow-hidden border-bottom ${padding} flex-shrink-0 ${className}`}>
       <ol className="d-flex flex-row align-items-center gap-1 m-0 p-0 list-unstyled" style={{ height: "2.1rem" }}>
         {steps.map((step, index) => (
           <StepItem
@@ -64,6 +70,7 @@ export default function ImportSteps({
             index={index}
             stepIndex={stepIndex}
             last={index === steps.length - 1}
+            needsWork={index < stepIndex && Boolean(isIncomplete?.(index))}
             clickable={index !== stepIndex && canJumpTo(index)}
             showLabel={index === stepIndex || !fit.hidden.includes(index)}
             onClick={() => navigate(index)}
@@ -135,7 +142,7 @@ const LABEL_STYLE = {
   upcoming: { color: "var(--text-muted, var(--iron-400))", fontWeight: 400 },
 };
 
-function StepItem({ step, index, stepIndex, last, clickable = false, showLabel, onClick, measure = false }) {
+function StepItem({ step, index, stepIndex, last, needsWork = false, clickable = false, showLabel, onClick, measure = false }) {
   const active = index === stepIndex;
   const done = index < stepIndex;
   const state = active ? "active" : done ? "done" : "upcoming";
@@ -147,12 +154,16 @@ function StepItem({ step, index, stepIndex, last, clickable = false, showLabel, 
         onClick={() => clickable && onClick?.()}
         disabled={!clickable}
         aria-current={active && !measure ? "step" : undefined}
-        aria-label={tr("Step {{number}}: {{label}}", { number: index + 1, label: step.label })}
+        aria-label={
+          needsWork
+            ? tr("Step {{number}}: {{label}} (details missing)", { number: index + 1, label: step.label })
+            : tr("Step {{number}}: {{label}}", { number: index + 1, label: step.label })
+        }
         className="border-0 bg-transparent p-0 d-flex flex-row align-items-center gap-1 text-nowrap"
         style={{ cursor: clickable ? "pointer" : "default", fontSize: "0.75rem", lineHeight: 1.2 }}
         title={clickable ? tr("Back to {{label}}", { label: step.label }) : showLabel ? undefined : step.label}
       >
-        <StepDot index={index} active={active} done={done} />
+        <StepDot index={index} active={active} done={done} needsWork={needsWork && !measure} />
         {showLabel && (
           <span data-label="" style={LABEL_STYLE[state]}>
             {step.label}
@@ -180,15 +191,21 @@ function Counter({ stepIndex, total, measure = false }) {
 const sameFit = (a, b) =>
   a.counter === b.counter && a.hidden.length === b.hidden.length && a.hidden.every((index, i) => index === b.hidden[i]);
 
-function StepDot({ index, active = false, done = false }) {
+function StepDot({ index, active = false, done = false, needsWork = false }) {
   return (
     <span
       className={`d-grid rounded-circle flex-shrink-0 ${
-        active ? "bg-primary-500 text-white" : done ? "bg-primary-50 text-primary-600" : "bg-iron-100 text-iron-400"
+        active
+          ? "bg-primary-500 text-white"
+          : needsWork
+            ? "bg-warning-subtle text-warning-emphasis"
+            : done
+              ? "bg-primary-50 text-primary-600"
+              : "bg-iron-100 text-iron-400"
       }`}
       style={{ width: "1.1rem", height: "1.1rem", placeItems: "center", fontSize: "0.62rem", fontWeight: 600 }}
     >
-      {done ? <Check size={10} strokeWidth={3} /> : index + 1}
+      {needsWork ? "!" : done ? <Check size={10} strokeWidth={3} /> : index + 1}
     </span>
   );
 }

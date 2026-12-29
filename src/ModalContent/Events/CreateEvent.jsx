@@ -14,7 +14,8 @@ import {
   toImageOrderPayload,
 } from "../../components/FormComponents/MultiImageUploader";
 
-import Button, { CloseButton } from "../../components/Buttons/Button";
+import Button from "../../components/Buttons/Button";
+import { DialogHeader } from "../../components/Modals/ConfirmDialog";
 import { MODAL_SIZE } from "@/constants/ui";
 import T, { tr } from "../../i18n/T";
 /**
@@ -151,8 +152,8 @@ function lastSavedLabel(updatedAt) {
   // updated_at is a real moment in time (UTC), so compare it as one
   const savedAt = parseISO(String(updatedAt).replace(" ", "T"));
   if (Number.isNaN(savedAt.getTime())) return null;
-  if (savedAt > new Date()) return "just now";
-  return formatDistanceToNow(savedAt, { addSuffix: true });
+  if (savedAt > new Date()) return tr("Saved just now");
+  return tr("Saved {{when}}", { when: formatDistanceToNow(savedAt, { addSuffix: true }) });
 }
 
 // Drawer header: title, draft status, save draft and close, then the step bar.
@@ -198,13 +199,8 @@ export function EventWizardHeader({
           <span className="fw-medium text-truncate">{title}</span>
           {isDraft && (
             <span
-              className="rounded-pill px-2 fw-semibold flex-shrink-0"
-              style={{
-                fontSize: "0.65rem",
-                lineHeight: "1.2rem",
-                background: "#EAF7FD",
-                color: "#0EA7E9",
-              }}
+              className="rounded-pill px-2 fw-semibold flex-shrink-0 bg-primary-50 text-primary-600"
+              style={{ fontSize: "0.65rem", lineHeight: "1.2rem" }}
             >
               <T>Draft</T>
             </span>
@@ -222,7 +218,7 @@ export function EventWizardHeader({
               {isDirty
                 ? tr("Unsaved changes")
                 : isDraft && savedLabel
-                  ? `Saved ${savedLabel}`
+                  ? savedLabel
                   : ""}
             </motion.span>
           </AnimatePresence>
@@ -388,34 +384,27 @@ function EventDiscardWarning({ handleClose, rowData }) {
   return (
     <>
       <div className="w-100">
-        <div
-          className="border-bottom rounded-top-4 p-2 d-flex flex-column justify-content-center"
-          style={{ height: "6dvh", background: "#f9f9f9" }}
-        >
-          <div className="d-flex flex-row align-items-center justify-content-between">
-            <div>
-              <span className="font-size-sm fw-semibold">
-                <T>Dont Loose Progress</T>
-              </span>
-            </div>
-            <CloseButton onClick={() => handleClose()} disabled={isPending} />
-          </div>
-        </div>
+        <DialogHeader
+          icon={Save}
+          title={tr("Don't lose your progress")}
+          onClose={handleClose}
+          closeDisabled={isPending}
+        />
         <FormErrorBanner
           ref={errorBannerRef}
           error={formError}
           onDismiss={clearFormError}
           className="mx-2 mt-2 mb-0"
         />
-        <div className="px-1 d-flex flex-column gap-2 font-size-sm pt-3">
-          <span className="fw-semibold"><T>Save This School Event As A Draft?</T></span>
-          <p>
+        <div className="px-2 d-flex flex-column gap-1 font-size-sm pt-2">
+          <span className="fw-semibold"><T>Save this event as a draft?</T></span>
+          <p className="text-iron-500 mb-0">
             {isDraftEdit
               ? tr("You have unsaved changes to this draft. Save them to the draft, or discard them and keep the draft as it was.")
               : tr("You have unsaved changes. Save this school event as a draft to finish it later, or discard it. Discarded changes cannot be recovered.")}
           </p>
         </div>
-        <div className="mt-auto border-top p-2" style={{ height: "8dvh" }}>
+        <div className="mt-3 border-top p-2">
           <div className="d-flex flex-row align-items-center justify-content-end gap-2 w-100">
             <Button
               variant="secondary"
@@ -434,7 +423,7 @@ function EventDiscardWarning({ handleClose, rowData }) {
               }}
               loading={isPending}
             >
-              <T>Yes, Save to draft</T>
+              <T>Save draft</T>
             </Button>
           </div>
         </div>

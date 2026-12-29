@@ -902,7 +902,7 @@ export default function MultiImageUploader({
             className="fw-semibold"
             style={{
               fontSize: "0.75rem",
-              color: isFull ? tokens.blue : tokens.inkSoft,
+              color: isFull ? tokens.blue : darkMode ? "var(--text-secondary)" : tokens.inkSoft,
             }}
           >
             <motion.span
@@ -951,11 +951,13 @@ export default function MultiImageUploader({
         animate={{
           scale: isDragging && !reduceMotion ? 1.015 : 1,
           backgroundColor: isDragging
-            ? tokens.blueTint
+            ? darkMode
+              ? "rgba(14,167,233,0.12)"
+              : tokens.blueTint
             : darkMode
               ? "rgba(255,255,255,0.02)"
               : "#fbfcfd",
-          borderColor: isDragging ? tokens.blue : tokens.border,
+          borderColor: isDragging ? tokens.blue : darkMode ? "var(--field-line, #3f3f46)" : tokens.border,
         }}
         whileHover={
           isFull || reduceMotion ? undefined : { borderColor: tokens.blue }
@@ -972,13 +974,11 @@ export default function MultiImageUploader({
         }}
       >
         <motion.div
-          className="rounded-3 d-grid flex-shrink-0"
+          className="rounded-3 d-grid flex-shrink-0 bg-primary-50 text-primary-600"
           style={{
             width: "2.75rem",
             height: "2.75rem",
             placeItems: "center",
-            background: tokens.blueTint,
-            color: tokens.blue,
           }}
           animate={
             isDragging && !reduceMotion
@@ -997,7 +997,7 @@ export default function MultiImageUploader({
               exit={{ opacity: 0, y: -4 }}
               transition={{ duration: 0.15 }}
               className="fw-medium"
-              style={{ color: tokens.ink }}
+              style={{ color: darkMode ? "var(--text-primary)" : tokens.ink }}
             >
               {isFull ? (
                 `Maximum of ${maxFiles} images reached`

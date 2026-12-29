@@ -1,22 +1,13 @@
 import { AnimatePresence, motion } from "framer-motion";
-import {
-  CalendarDays,
-  ChevronRight,
-  CircleAlert,
-  MapPin,
-  UserRound,
-  Users,
-} from "lucide-react";
-import { Fragment, useRef } from "react";
+import { CalendarDays, ChevronRight, CircleAlert } from "lucide-react";
+import { useRef } from "react";
 import { useDispatch, useSelector } from "react-redux";
 import { dateTimeValidationSchema } from "../../../utils/validation";
-import HorizontalDashedLine from "../../../components/DashedLine/HorizonetalDashedLine";
 import { DateTimeInput } from "../../../components/FormComponents/InputComponents";
 import FormErrorBanner from "../../../components/errors/FormErrorBanner";
 import { useFormError } from "../../../hooks/form/useFormError";
 import { useCreateSchoolEvent } from "../../../hooks/schoolEvent/useCreateSchoolEvent";
 import { useUpdateDraftSchoolEvent } from "../../../hooks/schoolEvent/useUpdateDraftSchoolEvent";
-import { EventIcon } from "../../../icons/Icons";
 import {
   buildSchoolEventPayload,
   EventWizardHeader,
@@ -25,11 +16,15 @@ import {
   setPublicationType,
   setPublicationValue,
 } from "../../../Slices/schoolEvent/schoolEventSlice";
-import { formatISODate } from "../../../utils/functions";
 import { eventImageUrl } from "./EventContent";
 import ImageCarousel from "../../../components/image/ImageCarousel";
 import { orderImageItems } from "../../../components/FormComponents/MultiImageUploader";
-import { validateEventAudience } from "./EventAudience";
+import { EVENT_AUDIENCES, targetSummary, validateEventAudience } from "./EventAudience";
+import { EventStepFooter, EventStepIntro } from "./EventWizardSteps";
+import RichTextContent from "../../../components/TextComponents/RichTextContent";
+import { Card, EmptyLine, HeaderCard, Section, hasText } from "../../../components/Details/DrawerParts";
+import { Row } from "../../Finance/FeeTransactionDetails";
+import { eventDuration, showEventRange } from "../../../utils/schoolEvent/eventTime";
 import Button from "../../../components/Buttons/Button";
 import T, { tr } from "../../../i18n/T";
 // What an event still needs before it can be published, with the step to fix it.
@@ -51,14 +46,11 @@ export function getMissingForPublish(moduleState) {
   return missing;
 }
 
-function NotSet({ label = tr("Not set yet") }) {
-  return (
-    <span className="fst-italic" style={{ color: "rgba(8,48,73,0.38)" }}>
-      {label}
-    </span>
-  );
+function NotSet({ label }) {
+  return <span className="text-iron-400">{label ?? tr("Not set yet")}</span>;
 }
 
+// What still stops publishing, each a shortcut to the step that fixes it.
 function PublishChecklist({ missing, onFix }) {
   return (
     <AnimatePresence initial={false}>
@@ -71,40 +63,31 @@ function PublishChecklist({ missing, onFix }) {
           transition={{ duration: 0.2 }}
           className="overflow-hidden"
         >
-          <div
-            className="rounded-4 p-2 d-flex flex-column gap-2"
-            style={{ background: "#FFFAEB", border: "1px solid #FEDF89" }}
-          >
-            <div className="d-flex flex-row align-items-center gap-2" style={{ color: "#B54708" }}>
-              <CircleAlert size={15} />
+          <div className="rounded-3 p-2 d-flex flex-column gap-2 bg-warning-subtle text-warning-emphasis">
+            <div className="d-flex flex-row align-items-center gap-2">
+              <CircleAlert size={15} strokeWidth={1.75} />
               <span className="fw-medium">
-                Finish {missing.length === 1 ? "this detail" : tr("these {{missingCount}} details", { missingCount: missing.length })} to publish
+                {missing.length === 1
+                  ? tr("Finish this detail to publish")
+                  : tr("Finish these {{missingCount}} details to publish", { missingCount: missing.length })}
               </span>
             </div>
-            <div className="d-flex flex-row flex-wrap gap-2">
-              <AnimatePresence initial={false}>
-                {missing.map((item) => (
-                  <motion.button
-                    key={item.label}
-                    type="button"
-                    layout
-                    initial={{ opacity: 0, scale: 0.9 }}
-                    animate={{ opacity: 1, scale: 1 }}
-                    exit={{ opacity: 0, scale: 0.9 }}
-                    whileHover={{ y: -1 }}
-                    whileTap={{ scale: 0.97 }}
-                    onClick={() => onFix(item.step)}
-                    className="border-0 rounded-pill bg-white d-flex flex-row align-items-center gap-1 px-2 py-1 shadow-sm"
-                    style={{ fontSize: "0.75rem", color: "#083049", cursor: "pointer" }}
-                  >
-                    {item.label}
-                    <ChevronRight size={12} />
-                  </motion.button>
-                ))}
-              </AnimatePresence>
+            <div className="d-flex flex-row flex-wrap gap-1">
+              {missing.map((item) => (
+                <button
+                  key={item.label}
+                  type="button"
+                  onClick={() => onFix(item.step)}
+                  className="border rounded-pill bg-body d-flex flex-row align-items-center gap-1 px-2 py-1 font-size-xs"
+                  style={{ cursor: "pointer", color: "var(--text-primary, inherit)" }}
+                >
+                  {item.label}
+                  <ChevronRight size={12} />
+                </button>
+              ))}
             </div>
-            <span className="text-iron-400" style={{ fontSize: "0.72rem" }}>
-              <T>You can still save this as a draft from the header and finish it later.</T>
+            <span className="font-size-xs">
+              <T>You can save it as a draft from the header and finish it later.</T>
             </span>
           </div>
         </motion.div>
@@ -113,31 +96,28 @@ function PublishChecklist({ missing, onFix }) {
   );
 }
 
-const AUDIENCE_LABELS = {
-  get school_wide() { return tr("Everyone in the school"); },
-  get students() { return tr("Students"); },
-  get teachers() { return tr("Teachers"); },
-  schoolAdmins: "Administrators",
-};
+const EditLink = ({ onClick, disabled }) => (
+  <Button variant="link" onClick={onClick} disabled={disabled}>
+    <T>Edit</T>
+  </Button>
+);
 
 const PUBLICATION_OPTIONS = [
   {
     type: "active",
-    get title() { return tr("Publish Immediately"); },
-    get description() { return tr("Invitees can see the event as soon as it is created"); },
+    get title() { return tr("Publish now"); },
+    get description() { return tr("Invitees see it as soon as it is created."); },
   },
   {
     type: "scheduled",
-    get title() { return tr("Schedule For Later"); },
-    get description() { return tr("Choose when invitees can first see the event"); },
+    get title() { return tr("Schedule"); },
+    get description() { return tr("Choose when invitees first see it."); },
   },
 ];
 
 function EventReview({
   handleClose,
-  currentStep,
   previousStep,
-  fullStep,
   handleNavigate,
   images,
   imageOrder,
@@ -221,6 +201,11 @@ function EventReview({
     createSchoolEvent(payload, { onError: handleServerError });
   };
 
+  const types = moduleState?.audience?.types ?? [];
+  const range = showEventRange(content?.start_date?.value, content?.end_date?.value);
+  const lasts = eventDuration(content?.start_date?.value, content?.end_date?.value);
+  const tags = content?.tags?.value ?? [];
+
   return (
     <>
       <EventWizardHeader
@@ -229,241 +214,168 @@ function EventReview({
         imageOrder={imageOrder}
         disabled={isPending}
       />
-      <div className="d-flex flex-row justify-content-between px-2 pt-2 ">
-        <div className="d-flex flex-column font-size-sm">
-          <span className="fw-medium text-capitalize">
-            <T>Review Your School Event</T>
-          </span>
-          <p className="text-iron-400">
-            {canPublish
-              ? tr("Everything looks ready. Review the details below before publishing.")
-              : tr("A few details are still missing. Finish them to publish, or save this as a draft.")}
-          </p>
-        </div>
-        <div className="d-flex flex-row align-items-center gap-1 fw-semibold text-capitalize font-size-sm">
-          <span>step</span>
-          <span>{currentStep}</span>
-          <span>of</span>
-          <span>{fullStep}</span>
-          <span><T>Completed</T></span>
-        </div>
-      </div>
-      <div
-        className="drawer-content"
-        style={{ background: "#f9f9f9", paddingBottom: "10rem" }}
-      >
+      <EventStepIntro
+        title={tr("Review and publish")}
+        description={
+          canPublish
+            ? tr("Everything is ready. Check the details, then choose when it goes out.")
+            : tr("A few details are missing. Finish them to publish, or save a draft.")
+        }
+      />
+      <div className="drawer-content px-2 pt-2 font-size-sm">
         <FormErrorBanner
           ref={errorBannerRef}
           error={formError}
           onDismiss={clearFormError}
-          className="mx-2 mb-2"
+          className="mb-2"
         />
-        <div className="d-flex flex-column gap-3 pt-2 px-2 font-size-sm">
-          <div className="d-flex flex-column gap-1">
-            <span><T>Event Preview</T></span>
-            <div
-              className="card border-none border p-2 d-flex flex-column gap-3"
-              style={{ borderRadius: "0.85rem" }}
-            >
-              {orderedImages.length > 0 && (
-                <ImageCarousel
-                  slides={orderedImages.map((item) =>
-                    item.kind === "saved"
-                      ? {
-                          key: item.key,
-                          src: eventImageUrl(item.image.object_key),
-                          alt: tr("Event image"),
-                        }
-                      : { key: item.key, file: item.file, alt: item.file.name },
-                  )}
-                  height="15rem"
-                />
-              )}
-              <div className="d-flex flex-row align-items-center gap-2">
-                <div
-                  style={{
-                    width: "2.5rem",
-                    height: "2.5rem",
-                    display: "grid",
-                    placeItems: "center",
-                  }}
-                  className="primary-background-50 rounded-2 text-primary-600"
-                >
-                  <EventIcon size={20} />
-                </div>
-                <div className="d-flex flex-column">
-                  <span className="fw-light text-iron-500">
-                    {content?.category?.value?.name}
-                  </span>
-                  <span className="font-size-sm fw-semibold">
-                    {content?.title?.value || tr("Untitled draft")}
-                  </span>
-                </div>
-              </div>
-              <HorizontalDashedLine dashed={false} color="#ccc" thickness={0.2} />
-              <div className="d-flex flex-column gap-2">
-                <p className="text-iron-400 fw-light m-0">
-                  {content?.description?.value || <NotSet label={tr("No description yet")} />}
-                </p>
-                <div className="d-flex flex-row align-items-center flex-wrap gap-2">
-                  {content?.tags?.value?.map((tag) => (
-                    <Fragment key={tag?.id}>
-                      <span
-                        className="primary-background-100 color-primary rounded-pill px-2"
-                        style={{ fontSize: "0.7rem" }}
-                      >
-                        {tag?.name}
-                      </span>
-                    </Fragment>
-                  ))}
-                </div>
-              </div>
-              <HorizontalDashedLine dashed={false} color="#ccc" thickness={0.2} />
-              <div className="d-flex flex-column gap-2">
-                <div className="d-flex flex-row align-items-center gap-2">
-                  <CalendarDays size={14} />
-                  <span>
-                    {content?.start_date?.value && content?.end_date?.value ? (
-                      <>
-                        {formatISODate(content.start_date.value.replace(" ", "T"))} —{" "}
-                        {formatISODate(content.end_date.value.replace(" ", "T"))}
-                      </>
-                    ) : (
-                      <NotSet />
-                    )}
-                  </span>
-                </div>
-                <div className="d-flex flex-row align-items-center gap-2">
-                  <MapPin size={14} />
-                  <span>{content?.location?.value || <NotSet />}</span>
-                </div>
-                <div className="d-flex flex-row align-items-center gap-2">
-                  <UserRound size={14} />
-                  <span>{content?.organizer?.value || <NotSet />}</span>
-                </div>
-                <div className="d-flex flex-row align-items-center gap-2">
-                  <Users size={14} />
-                  <span>
-                    {(moduleState?.audience?.types ?? []).length ? (
-                      moduleState.audience.types
-                        .map((type) => AUDIENCE_LABELS[type])
-                        .join(", ")
-                    ) : (
-                      <NotSet label={tr("No invitees yet")} />
-                    )}
-                  </span>
-                </div>
-              </div>
-              <HorizontalDashedLine dashed={false} color="#ccc" thickness={0.2} />
-              <div className="d-flex flex-row align-items-center justify-content-end gap-2">
-                <Button
-                  variant="secondary"
-                  onClick={() => handleNavigate(2)}
-                  disabled={isPending}
-                >
-                  <T>Edit Invitees</T>
-                </Button>
-                <Button
-                  variant="secondary"
-                  onClick={() => handleNavigate(1)}
-                  disabled={isPending}
-                >
-                  <T>Edit Images</T>
-                </Button>
-                <Button
-                  variant="secondary"
-                  onClick={() => handleNavigate(0)}
-                  disabled={isPending}
-                >
-                  <T>Edit Content</T>
-                </Button>
-              </div>
-            </div>
-          </div>
-
+        <div className="d-flex flex-column gap-3">
           <PublishChecklist missing={missing} onFix={handleNavigate} />
 
-          <div className="d-flex flex-column gap-1">
-            <span><T>Publication</T></span>
-            <div className="d-flex flex-row align-items-center gap-2">
+          <HeaderCard
+            icon={CalendarDays}
+            title={content?.title?.value || tr("Untitled event")}
+            subtitle={content?.category?.value?.name ?? tr("No category yet")}
+          />
+
+          <Section title={tr("When and where")} aside={<EditLink onClick={() => handleNavigate(0)} disabled={isPending} />}>
+            <Card padded>
+              <Row label={tr("When")}>{range ?? <NotSet />}</Row>
+              {lasts && <Row label={tr("Lasts")}>{lasts}</Row>}
+              <Row label={tr("Location")}>{content?.location?.value || <NotSet />}</Row>
+              <Row label={tr("Organizer")}>{content?.organizer?.value || <NotSet />}</Row>
+            </Card>
+          </Section>
+
+          <Section title={tr("About")} aside={<EditLink onClick={() => handleNavigate(0)} disabled={isPending} />}>
+            {hasText(content?.description?.value) || tags.length ? (
+              <Card padded>
+                {hasText(content?.description?.value) && <RichTextContent content={content.description.value} />}
+                {tags.length > 0 && (
+                  <div className="d-flex flex-row flex-wrap align-items-center gap-1">
+                    {tags.map((tag) => (
+                      <span key={tag?.id} className="primary-background-100 color-primary rounded-pill px-2 font-size-xs">
+                        {tag?.name}
+                      </span>
+                    ))}
+                  </div>
+                )}
+              </Card>
+            ) : (
+              <EmptyLine><T>No description yet.</T></EmptyLine>
+            )}
+          </Section>
+
+          <Section
+            title={tr("Images")}
+            aside={<EditLink onClick={() => handleNavigate(1)} disabled={isPending} />}
+          >
+            {orderedImages.length ? (
+              <ImageCarousel
+                slides={orderedImages.map((item) =>
+                  item.kind === "saved"
+                    ? { key: item.key, src: eventImageUrl(item.image.object_key), alt: tr("Event image") }
+                    : { key: item.key, file: item.file, alt: item.file.name },
+                )}
+                height="13rem"
+              />
+            ) : (
+              <EmptyLine><T>No images. They are optional.</T></EmptyLine>
+            )}
+          </Section>
+
+          <Section title={tr("Invitees")} aside={<EditLink onClick={() => handleNavigate(2)} disabled={isPending} />}>
+            {types.length ? (
+              <Card padded>
+                {EVENT_AUDIENCES.filter((option) => types.includes(option.key)).map((option) => (
+                  <Row key={option.key} label={option.title}>
+                    {option.key === "school_wide"
+                      ? tr("Everyone")
+                      : targetSummary(option.key, moduleState?.audience?.targeting) ?? <NotSet label={tr("Not set up yet")} />}
+                  </Row>
+                ))}
+              </Card>
+            ) : (
+              <EmptyLine><T>No invitees yet.</T></EmptyLine>
+            )}
+          </Section>
+
+          <Section title={tr("Publishing")}>
+            <div role="radiogroup" aria-label={tr("Publishing")} className="d-flex flex-row gap-2">
               {PUBLICATION_OPTIONS.map((option) => {
                 const isSelected = publication?.type === option.type;
                 return (
-                  <motion.div
+                  <button
                     key={option.type}
-                    whileHover={{ scale: 1.01 }}
-                    whileTap={{ scale: 0.98 }}
-                    className={`card shadow-sm p-2 d-flex flex-column gap-4 w-50 transition-all hover-bg-primary-50 hover-text-primary-500
-                      ${isSelected ? "bg-primary-50 text-primary-500 border-primary-500" : "border border-none"}`}
+                    type="button"
+                    role="radio"
+                    aria-checked={isSelected}
+                    onClick={() => dispatch(setPublicationType({ type: option.type }))}
+                    disabled={isPending}
+                    className={`w-50 rounded-3 p-2 d-flex flex-row align-items-start gap-2 text-start ${
+                      isSelected ? "bg-primary-50" : "border bg-transparent"
+                    }`}
                     style={{
-                      borderRadius: "0.75rem",
-                      height: "14dvh",
                       cursor: "pointer",
+                      color: "inherit",
+                      border: isSelected ? "1px solid var(--primary-color-500)" : undefined,
+                      transition: "background-color 140ms ease, border-color 140ms ease",
                     }}
-                    onClick={() =>
-                      dispatch(setPublicationType({ type: option.type }))
-                    }
                   >
-                    <span>{option.title}</span>
-                    <p
-                      className={`p-0 m-0 mt-auto transition-all hover-text-primary-500 ${
-                        isSelected ? "text-primary-500" : "text-iron-400"
-                      }`}
+                    <span
+                      className={`d-grid rounded-circle flex-shrink-0 mt-1 ${isSelected ? "" : "border"}`}
+                      style={{
+                        width: "0.9rem",
+                        height: "0.9rem",
+                        placeItems: "center",
+                        border: isSelected ? "1px solid var(--primary-color-500)" : undefined,
+                      }}
+                      aria-hidden="true"
                     >
-                      {option.description}
-                    </p>
-                  </motion.div>
+                      {isSelected && <span className="rounded-circle bg-primary-500" style={{ width: "0.45rem", height: "0.45rem" }} />}
+                    </span>
+                    <span className="d-flex flex-column">
+                      <span className="fw-semibold">{option.title}</span>
+                      <span className="font-size-xs text-iron-500">{option.description}</span>
+                    </span>
+                  </button>
                 );
               })}
             </div>
-          </div>
-          {publication?.type === "scheduled" && (
-            <div className="d-flex flex-column gap-1">
-              <span><T>Publication Date & Time</T></span>
-              <DateTimeInput
-                onChange={(value) =>
-                  dispatch(setPublicationValue({ field: "value", value }))
-                }
-                onValidationChange={(value) =>
-                  dispatch(setPublicationValue({ field: "isValid", value }))
-                }
-                value={publication?.schedule?.value}
-                validationSchema={dateTimeValidationSchema({
-                  required: true,
-                  futureOrToday: true,
-                  messages: {
-                    required:
-                      tr("Published Date and Time Required For Scheduled Events"),
-                  },
-                })}
-                ref={publishedAtRef}
-              />
-            </div>
-          )}
+            {publication?.type === "scheduled" && (
+              <div className="d-flex flex-column gap-1">
+                <label className="font-size-sm"><T>Publish on</T></label>
+                <DateTimeInput
+                  onChange={(value) => dispatch(setPublicationValue({ field: "value", value }))}
+                  onValidationChange={(value) => dispatch(setPublicationValue({ field: "isValid", value }))}
+                  value={publication?.schedule?.value}
+                  validationSchema={dateTimeValidationSchema({
+                    required: true,
+                    futureOrToday: true,
+                    messages: {
+                      required: tr("Published Date and Time Required For Scheduled Events"),
+                    },
+                  })}
+                  ref={publishedAtRef}
+                />
+              </div>
+            )}
+          </Section>
         </div>
       </div>
-      <div className="drawer-footer font-size-sm">
-        <div className="d-flex flex-column w-100">
-          <HorizontalDashedLine dashed={false} color="#ccc" thickness={0.5} />
-          <div className="d-flex flex-row align-items-center justify-content-between p-2">
-            <Button variant="ghost" onClick={() => previousStep()} disabled={isPending}>
-              <span><T>Back To Invitees</T></span>
-            </Button>
-            <Button
-              onClick={() => handleSubmit()}
-              disabled={!canPublish}
-              title={canPublish ? undefined : tr("Finish the missing details to publish")}
-              loading={isPending}
-            >
-              {isDraftEdit ? (
-                tr("Publish Event")
-              ) : (
-                tr("Create Event")
-              )}
-            </Button>
-          </div>
-        </div>
-      </div>
+      <EventStepFooter
+        start={<Button variant="ghost" onClick={() => previousStep()} disabled={isPending}><T>Back</T></Button>}
+        end={
+          <Button
+            onClick={() => handleSubmit()}
+            disabled={!canPublish}
+            title={canPublish ? undefined : tr("Finish the missing details to publish")}
+            loading={isPending}
+          >
+            {isDraftEdit ? tr("Publish event") : tr("Create event")}
+          </Button>
+        }
+      />
     </>
   );
 }

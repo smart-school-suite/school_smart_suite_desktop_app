@@ -1,25 +1,26 @@
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { CalendarDays, ImagePlus, MapPin } from "lucide-react";
 import { useDispatch, useSelector } from "react-redux";
-import HorizontalDashedLine from "../../../components/DashedLine/HorizonetalDashedLine";
 import { orderImageItems } from "../../../components/FormComponents/MultiImageUploader";
 import { EventWizardHeader } from "../../../ModalContent/Events/CreateEvent";
 import {
   markCreateEventDirty,
   toggleRemoveImage,
 } from "../../../Slices/schoolEvent/schoolEventSlice";
-import { formatISODate } from "../../../utils/functions";
+import { showEventDate } from "../../../utils/schoolEvent/eventTime";
+import { EventStepFooter, EventStepIntro } from "./EventWizardSteps";
 import { EventImagesField, eventImageUrl, FilePreview } from "./EventContent";
 import Button from "../../../components/Buttons/Button";
 import T, { tr } from "../../../i18n/T";
+import "../../../styles/formLayout.css";
 // How the event card will look with the chosen cover image.
 function CoverPreview({ cover, content }) {
   const reduceMotion = useReducedMotion();
   const startsAt = content?.start_date?.value;
   return (
     <div
-      className="position-relative overflow-hidden rounded-4"
-      style={{ height: "13rem", background: "#EAF7FD" }}
+      className="position-relative overflow-hidden rounded-3 bg-primary-50"
+      style={{ height: "13rem" }}
     >
       <AnimatePresence initial={false} mode="popLayout">
         {cover ? (
@@ -44,19 +45,19 @@ function CoverPreview({ cover, content }) {
         ) : (
           <motion.div
             key="empty"
-            className="position-absolute top-0 start-0 w-100 h-100 d-flex flex-column align-items-center justify-content-center gap-2"
+            className="position-absolute top-0 start-0 w-100 h-100 d-flex flex-column align-items-center justify-content-center gap-2 text-primary-600"
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
-            style={{ color: "#0EA7E9" }}
+            style={{ paddingBottom: "4rem" }}
           >
-            <ImagePlus size={28} />
+            <ImagePlus size={24} strokeWidth={1.75} />
             <span className="font-size-sm"><T>Your cover image will appear here</T></span>
           </motion.div>
         )}
       </AnimatePresence>
       <div
-        className="position-absolute start-0 end-0 bottom-0 p-3 d-flex flex-column gap-1 text-white"
+        className="position-absolute start-0 end-0 bottom-0 p-2 d-flex flex-column gap-1 text-white"
         style={{
           background:
             "linear-gradient(180deg, rgba(8,48,73,0) 0%, rgba(8,48,73,0.78) 100%)",
@@ -75,7 +76,7 @@ function CoverPreview({ cover, content }) {
           {startsAt && (
             <span className="d-flex flex-row align-items-center gap-1">
               <CalendarDays size={12} />
-              {formatISODate(startsAt.replace(" ", "T"))}
+              {showEventDate(startsAt)}
             </span>
           )}
           {content?.location?.value && (
@@ -92,10 +93,8 @@ function CoverPreview({ cover, content }) {
 
 function EventImages({
   handleClose,
-  currentStep,
   nextStep,
   previousStep,
-  fullStep,
   images,
   setImages,
   imageOrder,
@@ -119,28 +118,14 @@ function EventImages({
         images={images}
         imageOrder={imageOrder}
       />
-      <div className="d-flex flex-row align-items-center justify-content-between font-size-sm px-2 pt-2">
-        <div className="d-flex flex-column">
-          <span className="fw-medium"><T>Event Images</T></span>
-          <p className="text-iron-400">
-            <T>Add photos that show what the event is about. They are optional.</T>
-          </p>
-        </div>
-        <div className="d-flex flex-row align-items-center gap-1 fw-semibold text-capitalize">
-          <span>step</span>
-          <span>{currentStep}</span>
-          <span>of</span>
-          <span>{fullStep}</span>
-          <span><T>Completed</T></span>
-        </div>
-      </div>
-      <div
-        className="drawer-content px-2 pt-2 font-size-sm"
-        style={{ paddingBottom: "10rem" }}
-      >
-        <div className="d-flex flex-column gap-3">
-          <div className="d-flex flex-column gap-1">
-            <span className="text-iron-400"><T>Cover Preview</T></span>
+      <EventStepIntro
+        title={tr("Images")}
+        description={tr("Optional. The first image is the cover; drag to change the order.")}
+      />
+      <div className="drawer-content px-2 pt-2 font-size-sm">
+        <div className="form-layout gap-3">
+          <div className="form-layout__section gap-2">
+            <span className="form-layout__heading mb-0"><T>How it will look</T></span>
             <CoverPreview cover={cover} content={moduleState?.content} />
           </div>
           <EventImagesField
@@ -162,30 +147,25 @@ function EventImages({
           />
         </div>
       </div>
-      <div className="drawer-footer font-size-sm">
-        <div className="d-flex flex-column w-100">
-          <HorizontalDashedLine dashed={false} color="#ccc" thickness={0.5} />
-          <div className="d-flex flex-row align-items-center justify-content-between p-2">
-            <Button variant="ghost" onClick={() => previousStep()}>
-              <span><T>Back To Content</T></span>
-            </Button>
-            <Button onClick={() => nextStep()}>
-              <AnimatePresence mode="wait" initial={false}>
-                <motion.span
-                  key={hasImages ? "next" : "skip"}
-                  className="d-inline-block"
-                  initial={{ opacity: 0, y: 4 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  exit={{ opacity: 0, y: -4 }}
-                  transition={{ duration: 0.15 }}
-                >
-                  {hasImages ? tr("Next") : tr("Skip For Now")}
-                </motion.span>
-              </AnimatePresence>
-            </Button>
-          </div>
-        </div>
-      </div>
+      <EventStepFooter
+        start={<Button variant="ghost" onClick={() => previousStep()}><T>Back</T></Button>}
+        end={
+          <Button onClick={() => nextStep()}>
+            <AnimatePresence mode="wait" initial={false}>
+              <motion.span
+                key={hasImages ? "next" : "skip"}
+                className="d-inline-block"
+                initial={{ opacity: 0, y: 4 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, y: -4 }}
+                transition={{ duration: 0.15 }}
+              >
+                {hasImages ? tr("Next") : tr("Skip for now")}
+              </motion.span>
+            </AnimatePresence>
+          </Button>
+        }
+      />
     </>
   );
 }

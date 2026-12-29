@@ -1,5 +1,4 @@
-import HorizontalDashedLine from "../../../components/DashedLine/HorizonetalDashedLine";
-import { School, GraduationCap, Users, ShieldCheck } from "lucide-react";
+import { Check, ChevronRight, GraduationCap, School, ShieldCheck, Users } from "lucide-react";
 import { useSelector, useDispatch } from "react-redux";
 import {
   setAudienceType,
@@ -12,53 +11,137 @@ import { ANNOUNCEMENT_TARGET_MAP } from "../../../utils/maps/announcement/announ
 import { useGetAudienceSummary } from "../../../hooks/Audience/useGetAudienceSummary";
 import { NotFoundError } from "../../../components/errors/Error";
 import RectangleSkeleton from "../../../components/SkeletonPageLoader/RectangularSkeleton";
-import {
-  AudienceCard,
-  tokens,
-} from "../../Announcement/CreateAnnouncement/AnnouncementAudience";
 import FormErrorBanner from "../../../components/errors/FormErrorBanner";
 import { useFormError } from "../../../hooks/form/useFormError";
 import { EventWizardHeader } from "../../../ModalContent/Events/CreateEvent";
 import Button from "../../../components/Buttons/Button";
 import T, { tr } from "../../../i18n/T";
 import { translateServer } from "../../../i18n/serverText";
+import { EventStepFooter, EventStepIntro } from "./EventWizardSteps";
 const selectEventTargeting = (state) =>
   state.schoolEvent.createEvent.audience.targeting;
 
-const audiences = [
+export const EVENT_AUDIENCES = [
   {
     key: "school_wide",
     icon: School,
-    get title() { return tr("School-wide"); },
-    get description() { return tr("Everyone in this school — students, teachers, and administrators — will be invited to this event."); },
-    countLabel: "invitees",
-    footer: { type: "info", get label() { return tr("Invites everyone — no targeting needed"); } },
+    get title() { return tr("Whole school"); },
+    get description() { return tr("Every student, teacher and administrator."); },
+    count: (n) => (n === 1 ? tr("1 person") : tr("{{count}} people", { count: n })),
   },
   {
     key: "students",
     icon: GraduationCap,
     get title() { return tr("Students"); },
-    get description() { return tr("Invite students across your academic structure. Target by department, specialty, level, or individual students."); },
-    countLabel: "students",
-    footer: { type: "action", get label() { return tr("Configure targeting"); } },
+    get description() { return tr("By department, specialty, level or by name."); },
+    count: (n) => (n === 1 ? tr("1 student") : tr("{{count}} students", { count: n })),
   },
   {
     key: "teachers",
     icon: Users,
     get title() { return tr("Teachers"); },
-    get description() { return tr("Invite teaching staff. Target by department, specialty, level or select individual teachers."); },
-    countLabel: "teachers",
-    footer: { type: "action", get label() { return tr("Configure targeting"); } },
+    get description() { return tr("By department, specialty, level or by name."); },
+    count: (n) => (n === 1 ? tr("1 teacher") : tr("{{count}} teachers", { count: n })),
   },
   {
     key: "schoolAdmins",
     icon: ShieldCheck,
     get title() { return tr("Administrators"); },
-    get description() { return tr("Invite school administrators responsible for managing and coordinating school operations."); },
-    countLabel: "administrators",
-    footer: { type: "action", get label() { return tr("Select administrators"); } },
+    get description() { return tr("Pick the administrators by name."); },
+    count: (n) => (n === 1 ? tr("1 administrator") : tr("{{count}} administrators", { count: n })),
   },
 ];
+
+const plural = (n, one, many) => (n === 1 ? tr(one) : tr(many, { count: n }));
+
+/** What has been picked for a group: "2 departments · 1 level", or null. */
+export function targetSummary(key, targeting) {
+  const group = key === "schoolAdmins" ? targeting?.administrators : targeting?.[key];
+  if (!group) return null;
+  const criteria = group.criteria ?? {};
+  const parts = [
+    criteria.departmentIds?.length && plural(criteria.departmentIds.length, "1 department", "{{count}} departments"),
+    criteria.specialtyIds?.length && plural(criteria.specialtyIds.length, "1 specialty", "{{count}} specialties"),
+    criteria.levelIds?.length && plural(criteria.levelIds.length, "1 level", "{{count}} levels"),
+    group.individualIds?.length && plural(group.individualIds.length, "1 person by name", "{{count}} people by name"),
+  ].filter(Boolean);
+  return parts.length ? parts.join(" · ") : null;
+}
+
+/**
+ * One group of invitees: tick it, then say who in it is invited. A ticked
+ * group that is not set up yet says so, since the event cannot be published.
+ */
+function AudienceOption({ option, count, selected, summary, onToggle, onConfigure }) {
+  const Icon = option.icon;
+  const configurable = option.key !== "school_wide";
+  return (
+    <div
+      role="checkbox"
+      aria-checked={selected}
+      tabIndex={0}
+      onClick={onToggle}
+      onKeyDown={(e) => {
+        if (e.key === "Enter" || e.key === " ") {
+          e.preventDefault();
+          onToggle();
+        }
+      }}
+      // Bootstrap's .border is !important, so a picked option sets its own border.
+      className={`rounded-3 d-flex flex-column ${selected ? "bg-primary-50" : "border"}`}
+      style={{
+        cursor: "pointer",
+        border: selected ? "1px solid var(--primary-color-500)" : undefined,
+        transition: "background-color 140ms ease, border-color 140ms ease",
+      }}
+    >
+      <div className="d-flex flex-row align-items-center gap-2 p-2">
+        <span
+          className={`d-grid rounded-2 border flex-shrink-0 ${selected ? "bg-primary-500 border-primary-500 text-white" : ""}`}
+          style={{ width: "1rem", height: "1rem", placeItems: "center" }}
+          aria-hidden="true"
+        >
+          {selected && <Check size={11} strokeWidth={3} />}
+        </span>
+        <span
+          className="d-grid rounded-3 bg-primary-100 text-primary-600 flex-shrink-0"
+          style={{ width: "2rem", height: "2rem", placeItems: "center" }}
+          aria-hidden="true"
+        >
+          <Icon size={15} strokeWidth={1.75} />
+        </span>
+        <div className="d-flex flex-column overflow-hidden flex-grow-1">
+          <span className="fw-semibold">{option.title}</span>
+          <span className="font-size-xs text-iron-500 text-truncate">{option.description}</span>
+        </div>
+        <span className="font-size-xs text-iron-500 flex-shrink-0">{option.count(count)}</span>
+      </div>
+      {selected && configurable && (
+        <div
+          className="d-flex flex-row align-items-center justify-content-between gap-2 px-2 py-1"
+          style={{ borderTop: "1px solid var(--primary-color-200)" }}
+        >
+          {summary ? (
+            <span className="font-size-xs text-iron-600 text-truncate">{summary}</span>
+          ) : (
+            <span className="font-size-xs text-warning-emphasis"><T>Choose who in this group is invited</T></span>
+          )}
+          <Button
+            variant="link"
+            className="flex-shrink-0"
+            onClick={(e) => {
+              e.stopPropagation();
+              onConfigure();
+            }}
+          >
+            {summary ? tr("Change") : tr("Set up")}
+            <ChevronRight size={13} strokeWidth={1.75} />
+          </Button>
+        </div>
+      )}
+    </div>
+  );
+}
 
 // Returns an error for the first selected audience that has no target configured.
 export function validateEventAudience(audience) {
@@ -105,10 +188,8 @@ export function validateEventAudience(audience) {
 
 function EventAudience({
   handleClose,
-  currentStep,
   nextStep,
   previousStep,
-  fullStep,
   images,
   imageOrder,
 }) {
@@ -116,6 +197,7 @@ function EventAudience({
   const moduleState = useSelector(
     (state) => state.schoolEvent.createEvent.audience,
   );
+  const targeting = useSelector(selectEventTargeting);
   const { formError, errorBannerRef, setClientError, clearFormError } =
     useFormError();
   const {
@@ -137,6 +219,7 @@ function EventAudience({
   };
 
   if (TargetComponent) {
+    const groupTitle = EVENT_AUDIENCES.find((a) => a.key === moduleState?.targetingContext)?.title;
     return (
       <>
         <EventWizardHeader
@@ -144,32 +227,21 @@ function EventAudience({
           images={images}
           imageOrder={imageOrder}
         />
-        <div className="d-flex flex-column px-2 pt-2 font-size-sm">
-          <span className="fw-medium"><T>Invitee Targeting</T></span>
-          <p className="text-iron-400">
-            <T>Choose exactly who in this group is invited to the event.</T>
-          </p>
-        </div>
-        <div
-          className="drawer-content"
-          style={{ background: "#f9f9f9", paddingBottom: "10rem" }}
-        >
+        <EventStepIntro
+          title={tr("Which {{group}}?", { group: String(groupTitle ?? "").toLowerCase() })}
+          description={tr("Choose exactly who in this group is invited.")}
+        />
+        <div className="drawer-content font-size-sm">
           <TargetComponent
             selectTargeting={selectEventTargeting}
             setTargetIndividuals={setTargetIndividuals}
             setTargetSelection={setTargetSelection}
           />
         </div>
-        <div className="drawer-footer font-size-sm ">
-          <div className="d-flex flex-column w-100">
-            <HorizontalDashedLine dashed={false} color="#ccc" thickness={0.5} />
-            <div className="d-flex flex-row align-items-center justify-content-between p-3">
-              <Button variant="ghost" onClick={() => dispatch(resetTargetingContext())}>
-                <span><T>Back To Invitees</T></span>
-              </Button>
-            </div>
-          </div>
-        </div>
+        <EventStepFooter
+          start={<Button variant="ghost" onClick={() => dispatch(resetTargetingContext())}><T>Back</T></Button>}
+          end={<Button onClick={() => dispatch(resetTargetingContext())}><T>Done</T></Button>}
+        />
       </>
     );
   }
@@ -177,97 +249,53 @@ function EventAudience({
   return (
     <>
       <EventWizardHeader
-          handleClose={handleClose}
-          images={images}
-          imageOrder={imageOrder}
-        />
-      <div className="d-flex flex-row align-items-center justify-content-between font-size-sm px-2 pt-2">
-        <div className="d-flex flex-column">
-          <span className="fw-medium"><T>Event Invitees</T></span>
-          <p className="text-iron-400">
-            <T>Choose the groups of people invited to this event.</T>
-          </p>
-        </div>
-        <div className="d-flex flex-row align-items-center gap-1 fw-semibold text-capitalize">
-          <span>step</span>
-          <span>{currentStep}</span>
-          <span>of</span>
-          <span>{fullStep}</span>
-          <span><T>Completed</T></span>
-        </div>
-      </div>
-      <div className="drawer-content font-size-sm">
+        handleClose={handleClose}
+        images={images}
+        imageOrder={imageOrder}
+      />
+      <EventStepIntro
+        title={tr("Who is invited?")}
+        description={tr("Invitees see the event in their app and are notified when it is published.")}
+      />
+      <div className="drawer-content px-2 pt-2 font-size-sm">
         <FormErrorBanner
           ref={errorBannerRef}
           error={formError}
           onDismiss={clearFormError}
-          className="mx-2 mb-2"
+          className="mb-2"
         />
-        <div
-          style={{
-            background: tokens.surface,
-            display: "flex",
-            justifyContent: "center",
-            paddingBottom: "24px",
-          }}
-          className="px-2 pt-3"
-        >
-          <div
-            role="group"
-            aria-label={tr("Select Event Invitees")}
-            style={{
-              display: "flex",
-              flexDirection: "column",
-              gap: 12,
-              width: "100%",
-            }}
-          >
-            {isSummaryLoading ? (
-              [...Array(4)].map((_, index) => (
-                <RectangleSkeleton height="16dvh" width="100%" key={index} />
-              ))
-            ) : summaryError ? (
-              <NotFoundError
-                title={translateServer(summaryError?.response?.data?.errors?.title)}
-                description={translateServer(summaryError?.response?.data?.errors?.description)}
-              ></NotFoundError>
-            ) : (
-              audiences.map((a) => (
-                <AudienceCard
-                  key={a.key}
-                  cardKey={a.key}
-                  icon={a.icon}
-                  title={a.title}
-                  description={a.description}
-                  count={summary?.data?.[a.key] ?? 0}
-                  countLabel={a.countLabel}
-                  footer={a.footer}
-                  selected={moduleState?.types?.includes(a.key)}
-                  onSelect={() =>
-                    dispatch(setAudienceType({ audienceType: a.key }))
-                  }
-                  onConfigure={(cardKey) =>
-                    dispatch(setTargetingContext({ targetContext: cardKey }))
-                  }
-                />
-              ))
-            )}
-          </div>
+        <div role="group" aria-label={tr("Select Event Invitees")} className="d-flex flex-column gap-2">
+          {isSummaryLoading ? (
+            [...Array(4)].map((_, index) => (
+              <RectangleSkeleton height="3.5rem" width="100%" key={index} />
+            ))
+          ) : summaryError ? (
+            <NotFoundError
+              title={translateServer(summaryError?.response?.data?.errors?.title)}
+              description={translateServer(summaryError?.response?.data?.errors?.description)}
+            />
+          ) : (
+            EVENT_AUDIENCES.map((option) => (
+              <AudienceOption
+                key={option.key}
+                option={option}
+                count={summary?.data?.[option.key] ?? 0}
+                selected={Boolean(moduleState?.types?.includes(option.key))}
+                summary={targetSummary(option.key, targeting)}
+                onToggle={() => {
+                  clearFormError();
+                  dispatch(setAudienceType({ audienceType: option.key }));
+                }}
+                onConfigure={() => dispatch(setTargetingContext({ targetContext: option.key }))}
+              />
+            ))
+          )}
         </div>
       </div>
-      <div className="drawer-footer font-size-sm">
-        <div className="d-flex flex-column w-100">
-          <HorizontalDashedLine dashed={false} color="#ccc" thickness={0.5} />
-          <div className="d-flex flex-row align-items-center justify-content-between p-2">
-            <Button variant="ghost" onClick={() => previousStep()}>
-              <span><T>Back To Images</T></span>
-            </Button>
-            <Button onClick={() => handleNext()}>
-              <T>Next</T>
-            </Button>
-          </div>
-        </div>
-      </div>
+      <EventStepFooter
+        start={<Button variant="ghost" onClick={() => previousStep()}><T>Back</T></Button>}
+        end={<Button onClick={() => handleNext()}><T>Next</T></Button>}
+      />
     </>
   );
 }
