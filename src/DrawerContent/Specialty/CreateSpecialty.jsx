@@ -316,9 +316,9 @@ function CreateSpecialty({ handleClose }) {
                 handleStateChange("description", value, setFormData)
               }
               placeholder={
-                formData.specialty_name === null || ""
-                  ? tr("Write A short Description Of Specialty")
-                  : tr(" Write A short Description Of {{specialty_name}}", { specialty_name: formData.specialty_name })
+                formData.specialty_name?.trim()
+                  ? tr(" Write A short Description Of {{specialty_name}}", { specialty_name: formData.specialty_name.trim() })
+                  : tr("Write A short Description Of Specialty")
               }
               validationSchema={textareaSchema({
                 min: 10,

@@ -148,7 +148,8 @@ function AlignDropdown({ editor }) {
 function ColorDropdown({ editor }) {
   const [open, setOpen] = useState(false);
   const ref = useClickOutside(() => setOpen(false));
-  const current = editor.getAttributes("textStyle").color || "#000000";
+  // No colour set means the theme's text colour, so the swatch follows it in dark mode.
+  const current = editor.getAttributes("textStyle").color || "currentColor";
 
   return (
     <div className="rte-dropdown" ref={ref}>
@@ -158,6 +159,18 @@ function ColorDropdown({ editor }) {
       </ToolbarButton>
       {open && (
         <div className="rte-menu rte-menu-row">
+          <button
+            type="button"
+            title={tr("Default")}
+            aria-label={tr("Default text color")}
+            className="rte-swatch-btn"
+            style={{ background: "currentColor" }}
+            onMouseDown={(e) => e.preventDefault()}
+            onClick={() => {
+              editor.chain().focus().unsetColor().run();
+              setOpen(false);
+            }}
+          />
           {COLOR_SWATCHES.map((c) => (
             <button
               type="button"

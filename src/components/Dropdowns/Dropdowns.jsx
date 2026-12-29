@@ -191,7 +191,7 @@ const CustomDropdown = forwardRef(
             <div
               className={`${
                 darkMode
-                  ? "dark-mode-text dark-mode-border dark-bg-light"
+                  ? "dark-mode-field"
                   : "bg-white border"
               } 
               d-flex flex-row px-2 justify-content-between rounded-2 pointer-cursor align-items-center
@@ -204,7 +204,10 @@ const CustomDropdown = forwardRef(
               }`}
               style={{ height: 36 }}
             >
-              <span className="text-overflow-elipse overflow-hidden my-0 text-start font-size-sm text-capitalize">
+              <span
+                className="text-overflow-elipse overflow-hidden my-0 text-start font-size-sm text-capitalize"
+                data-empty={!selectedItem}
+              >
                 {selectedItem ? selectedItem[displayKey[0]] : placeholder}
               </span>
               <span>
@@ -634,7 +637,7 @@ export const MultiSelectDropdown = forwardRef(
                   toggleDropdown();
                 }
               }}
-              className={`${darkMode ? "dark-mode-text dark-mode-border dark-bg-light" : "bg-white border"}
+              className={`${darkMode ? "dark-mode-field" : "bg-white border"}
               d-flex flex-row gap-2 justify-content-between rounded-2 pointer-cursor align-items-center
               ${error ? "border-danger" : feedback ? "border-success" : ""}`}
               style={{ minHeight: 36, padding: "0.25rem 0.5rem" }}

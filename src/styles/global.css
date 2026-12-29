@@ -5619,6 +5619,15 @@ textarea::-webkit-scrollbar-thumb:hover {
   color: var(--text-secondary);
   border-color: var(--line);
 }
+/* Room past the last field or section, so it can be scrolled clear of the
+   footer instead of ending pressed against it. A spacer rather than padding,
+   which the drawers' own p-2 / pb-* utilities would override. */
+.drawer-panel .drawer-content::after {
+  content: "";
+  display: block;
+  flex-shrink: 0;
+  height: clamp(4rem, 20vh, 10rem);
+}
 [data-bs-theme="dark"] .drawer-panel .drawer-content,
 [data-bs-theme="dark"] .drawer-panel .drawer-footer {
   scrollbar-color: var(--surface-hover) transparent;
@@ -5706,6 +5715,44 @@ textarea::-webkit-scrollbar-thumb:hover {
 [data-bs-theme="dark"] .dark-bg-light {
   --app-line: var(--line);
   --app-head-bg: var(--surface-page);
+}
+
+/* Form fields: inputs, input-group addons, dropdown boxes and the rich text
+   editor share one sunken surface, line and text, so a form reads as one set
+   of fields on the raised drawer. Typed values are primary text; only
+   placeholders are muted. */
+[data-bs-theme="dark"] {
+  --field-bg: var(--surface-card);
+  --field-line: #3f3f46;
+}
+[data-bs-theme="dark"] :is(.dark-mode-input, .dark-mode-input:focus, .input-group-text-dark, .dark-mode-field) {
+  background-color: var(--field-bg) !important;
+  color: var(--text-primary) !important;
+}
+/* :where keeps the line at the lowest weight, so valid / invalid / focus
+   borders (Bootstrap's and the dropdown's border-success / border-danger) win. */
+:where([data-bs-theme="dark"]) :where(.dark-mode-input, .input-group-text-dark, .dark-mode-field) {
+  border: 1px solid var(--field-line);
+}
+[data-bs-theme="dark"] :is(.dark-mode-input::placeholder, .dark-mode-field [data-empty="true"]) {
+  color: var(--text-muted) !important;
+}
+[data-bs-theme="dark"] .input-group-text-dark {
+  color: var(--text-tertiary) !important;
+}
+[data-bs-theme="dark"] .dark-mode-rte {
+  background: var(--field-bg);
+  border-color: var(--field-line);
+}
+[data-bs-theme="dark"] .dark-mode-rte .rte-toolbar {
+  background: var(--surface-raised);
+  border-bottom-color: var(--field-line);
+}
+[data-bs-theme="dark"] .dark-mode-rte .rte-content {
+  color: var(--text-primary);
+}
+[data-bs-theme="dark"] .dark-mode-rte .rte-content p.is-editor-empty:first-child::before {
+  color: var(--text-muted);
 }
 
 /* Choice tiles and brand-tinted panels (creation drawers) */
