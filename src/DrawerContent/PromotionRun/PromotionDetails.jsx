@@ -1,4 +1,4 @@
-import { Badge } from "@/components/Renderer/badges";
+import { BADGE_CONTEXT, Badge } from "@/components/Renderer/badges";
 import HorizontalDashedLine from "../../components/DashedLine/HorizonetalDashedLine";
 import RectangleSkeleton from "../../components/SkeletonPageLoader/RectangularSkeleton";
 import { NotFoundError } from "../../components/errors/Error";
@@ -14,20 +14,37 @@ const day = (value) =>
     ? new Date(value).toLocaleDateString(undefined, { day: "numeric", month: "short", year: "numeric" })
     : "-";
 
-/** The rows shown for a run; each is a label and its value. */
+/**
+ * The rows shown for a run; each is a label and its value. A graduation
+ * class's students graduate instead of being promoted, so a run shows the
+ * one of the two counts that can happen.
+ */
 function detailRows(run) {
+  const graduationClass = Boolean(run.graduation_class);
   return [
     { label: tr("Specialty Name"), value: run.specialty ?? "-" },
     { label: tr("Department Name"), value: run.department ?? "-" },
     { label: tr("Level Name"), value: run.level_name ?? "-" },
     { label: tr("Level Number"), value: run.level ?? "-" },
+    {
+      label: tr("Graduation Class"),
+      value: (
+        <span className="d-flex flex-column align-items-start gap-1">
+          <Badge status={graduationClass} context={BADGE_CONTEXT.GRADUATION_CLASS} />
+          <span className="text-iron-500 font-size-xs">
+            {graduationClass ? tr("Students who pass graduate.") : tr("Students who pass move up a level.")}
+          </span>
+        </span>
+      ),
+    },
     { label: tr("Academic Year"), value: run.academic_year ?? "-" },
     { label: tr("Academic Year Dates"), value: `${day(run.ac_start_date)} - ${day(run.ac_end_date)}` },
     { label: tr("Status"), value: <Badge status={run.status} /> },
     { label: tr("Students Evaluated"), value: `${count(run.processed_students)} of ${count(run.total_students)}` },
-    { label: tr("Promoted"), value: count(run.promoted_count) },
+    graduationClass
+      ? { label: tr("Graduated"), value: count(run.graduated_count) }
+      : { label: tr("Promoted"), value: count(run.promoted_count) },
     { label: tr("Retained"), value: count(run.repeated_count) },
-    { label: tr("Graduated"), value: count(run.graduated_count) },
     { label: tr("Needs Review"), value: count(run.review_count) },
     { label: tr("Excluded"), value: count(run.excluded_count) },
     { label: tr("Failed"), value: count(run.failed_count) },
