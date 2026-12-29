@@ -21,6 +21,7 @@ export const BADGE_CONTEXT = Object.freeze({
   ELECTION_CANDIDATE: "electionCandidate",
   EVALUATION: "evaluation",
   GRADUATION_CEREMONY: "graduationCeremony",
+  GRADUATION_CLASS: "graduationClass",
   OFFICE_HOLDER: "officeHolder",
   PROMOTION_OUTCOME: "promotionOutcome",
   RESULT_PUBLICATION: "resultPublication",
@@ -79,6 +80,14 @@ export const BADGE_CONTEXT_CONFIG = Object.freeze({
   [BADGE_CONTEXT.GRADUATION_CEREMONY]: {
     statuses: {
       [APP_STATUS.IN_PROGRESS]: { variant: SUCCESS },
+    },
+  },
+  // A specialty's graduation_level: its students graduate instead of moving up a level.
+  [BADGE_CONTEXT.GRADUATION_CLASS]: {
+    statusMap: booleanStatusMap(APP_STATUS.GRADUATED, APP_STATUS.PROMOTED),
+    statuses: {
+      [APP_STATUS.GRADUATED]: { label: "Graduation Class", variant: PRIMARY, icon: "iconoir:graduation-cap" },
+      [APP_STATUS.PROMOTED]: { label: "Regular Class", variant: NEUTRAL },
     },
   },
   [BADGE_CONTEXT.OFFICE_HOLDER]: {

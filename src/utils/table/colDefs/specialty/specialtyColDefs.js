@@ -1,4 +1,4 @@
-import { BadgeRenderer } from "@/components/Renderer/badges";
+import { BadgeRenderer, BADGE_CONTEXT } from "@/components/Renderer/badges";
 import {
   textColumn,
   actionsColumn,
@@ -45,6 +45,13 @@ export function specialtyColDefs({ ActionComponent }) {
       headerName: "Level Number",
       hide: true,
       cellRenderer: TextComponent,
+    }),
+    textColumn({
+      field: "graduation_level",
+      headerName: "Graduation Class",
+      hide: false,
+      cellRenderer: BadgeRenderer,
+      cellRendererParams: { context: BADGE_CONTEXT.GRADUATION_CLASS },
     }),
     textColumn({
       field:"description",
