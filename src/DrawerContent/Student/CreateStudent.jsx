@@ -2,7 +2,7 @@ import { Check, ChevronDown, CircleCheck, Dot, GraduationCap, Layers, Mars, Plus
 import { useMemo, useRef, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import * as Yup from "yup";
-import { emailValidationSchema, nameSchema } from "../../utils/validation";
+import { ageFromDateOfBirth, dateOfBirthSchema, emailValidationSchema, nameSchema } from "../../utils/validation";
 import {
   FlowFooter,
   FlowNote,
@@ -14,7 +14,7 @@ import CustomDropdown from "../../components/Dropdowns/Dropdowns";
 import EmptyState from "../../components/errors/EmptyState";
 import FormErrorBanner from "../../components/errors/FormErrorBanner";
 import QueryErrorState from "../../components/errors/QueryErrorState";
-import { TextInput } from "../../components/FormComponents/InputComponents";
+import { DateInput, TextInput } from "../../components/FormComponents/InputComponents";
 import SearchInput from "../../components/FormComponents/InputComponents/SearchInput";
 import EmailSuggestions from "../../components/FormComponents/EmailSuggestions";
 import { useDebounce } from "../../hooks/common/useDebounce";
@@ -41,6 +41,7 @@ const EMPTY_STUDENT = {
   name: "",
   email: "",
   matricule: "",
+  DOB: "",
   guardian: null,
   relationship_id: null,
 };
@@ -253,6 +254,7 @@ function CreateStudent({ handleClose }) {
   const nameRef = useRef();
   const emailRef = useRef();
   const matriculeRef = useRef();
+  const dobRef = useRef();
   const guardianRef = useRef();
   const [query, setQuery] = useState("");
   const debouncedQuery = useDebounce(query, 200);
@@ -326,6 +328,7 @@ function CreateStudent({ handleClose }) {
           () => tr("Another student already has this matricule"),
           (value) => !value || !takenMatricules.has(String(value).trim().toUpperCase()),
         ),
+      dob: dateOfBirthSchema(),
     }),
     [takenEmails, takenMatricules],
   );
@@ -344,12 +347,15 @@ function CreateStudent({ handleClose }) {
     (!student.name.trim() || schemas.name.isValidSync(student.name)) &&
     schemas.email.isValidSync(student.email) &&
     schemas.matricule.isValidSync(student.matricule) &&
+    schemas.dob.isValidSync(student.DOB) &&
     Boolean(genderId && batchId && student.guardian && student.relationship_id) &&
     !emailTaken &&
     !matriculeTaken &&
     !nameTaken;
 
-  const formEmpty = !student.first_name && !student.last_name && !student.email && !student.matricule && !student.guardian;
+  const formEmpty =
+    !student.first_name && !student.last_name && !student.email && !student.matricule && !student.DOB && !student.guardian;
+  const age = schemas.dob.isValidSync(student.DOB) ? ageFromDateOfBirth(student.DOB) : null;
   const canFinish = step === 2 && addedHere.length > 0 && formEmpty;
   const canContinue = step === 1 ? Boolean(specialty) : canFinish || (Boolean(specialty) && fieldsOk && !isPending);
 
@@ -382,6 +388,7 @@ function CreateStudent({ handleClose }) {
       nameRef.current?.triggerValidation(),
       emailRef.current?.triggerValidation(),
       matriculeRef.current?.triggerValidation(),
+      dobRef.current?.triggerValidation(),
       guardianRef.current?.triggerValidation(),
     ]);
     const missing = missingChoice();
@@ -407,6 +414,7 @@ function CreateStudent({ handleClose }) {
       name: finalName,
       email,
       matricule: matricule || null,
+      DOB: student.DOB.trim(),
       specialty_id: specialty.id,
       student_batch_id: batchId,
       gender_id: genderId,
@@ -562,6 +570,18 @@ function CreateStudent({ handleClose }) {
                       <FlowNote>A student named {finalName} already exists. Add a middle name to tell them apart.</FlowNote>
                     ) : (
                       autoName && !student.name && <FlowNote>Saved as "{autoName}". Type here to add a middle name.</FlowNote>
+                    )}
+                  </Field>
+                  <Field label={tr("Date of birth")}>
+                    <DateInput
+                      ref={dobRef}
+                      value={student.DOB}
+                      onChange={(value) => update("DOB", value)}
+                      validationSchema={schemas.dob}
+                      onValidationChange={ignore}
+                    />
+                    {age !== null && (
+                      <FlowNote>{age === 1 ? tr("1 year old") : tr("{{count}} years old", { count: age })}</FlowNote>
                     )}
                   </Field>
                 </div>

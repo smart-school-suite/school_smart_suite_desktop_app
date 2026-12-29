@@ -35,6 +35,13 @@ export const STUDENT_COLUMNS = [
     aliases: ["lname", "surname", "family_name", "lastname"],
   },
   {
+    program_name: "date_of_birth",
+    type: "standard_field",
+    label: "Date of Birth",
+    required: true,
+    aliases: ["dob", "birth_date", "birthdate", "date_of_birth", "birthday", "born_on"],
+  },
+  {
     program_name: "gender",
     type: "standard_field",
     label: "Gender",

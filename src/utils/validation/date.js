@@ -72,6 +72,38 @@ export const dateValidationSchema = ({
   return schema;
 };
 
+/** The earliest date of birth accepted, matching the API (App\Support\Student\DateOfBirth). */
+export const EARLIEST_DATE_OF_BIRTH = "1900-01-01";
+
+const isoDay = (date) =>
+  `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, "0")}-${String(date.getDate()).padStart(2, "0")}`;
+
+/** A student's date of birth: required, after 1 Jan 1900 and before today. */
+export const dateOfBirthSchema = () => {
+  const yesterday = new Date();
+  yesterday.setDate(yesterday.getDate() - 1);
+  return dateValidationSchema({
+    required: true,
+    min: { date: EARLIEST_DATE_OF_BIRTH },
+    max: { date: isoDay(yesterday) },
+    messages: {
+      required: () => tr("Date of birth is required"),
+      min: () => tr("Date of birth must be on or after 1 Jan 1900"),
+      max: () => tr("Date of birth must be in the past"),
+    },
+  });
+};
+
+/** Whole years between a YYYY-MM-DD date of birth and today, or null. */
+export const ageFromDateOfBirth = (value) => {
+  if (!value || !isValidMySQLDate(value)) return null;
+  const [year, month, day] = value.split("-").map(Number);
+  const today = new Date();
+  let age = today.getFullYear() - year;
+  if (today.getMonth() + 1 < month || (today.getMonth() + 1 === month && today.getDate() < day)) age -= 1;
+  return age >= 0 ? age : null;
+};
+
 export const dateRangeValidationSchema = ({
   optional = false,
   futureOnly = false,

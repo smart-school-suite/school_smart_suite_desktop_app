@@ -1,14 +1,17 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import CustomDropdown from "../../components/Dropdowns/Dropdowns";
 import { useUpdateStudent } from "../../hooks/student/useUpdateStudent";
 import { useGetSpecialties } from "../../hooks/specialty/useGetSpecialties";
 import { useGetAllParents } from "../../hooks/parent/useGetParents";
 import { useGetBatches } from "../../hooks/studentBatch/useGetBatches";
-import { TextInput } from "../../components/FormComponents/InputComponents";
+import { DateInput, TextInput } from "../../components/FormComponents/InputComponents";
 import {
+  ageFromDateOfBirth,
+  dateOfBirthSchema,
   emailValidationSchema,
   nameSchema,
 } from "../../utils/validation";
+import { FlowNote } from "../../components/CreationFlow/CreationFlow";
 import {
   hasNonEmptyValue,
   optionalValidateObject,
@@ -64,13 +67,19 @@ function UpdateStudent({ drawerData, handleClose }) {
     relationship: "",
     student_source: "",
     matricule: "",
+    DOB: "",
   });
+  const dobRef = useRef();
+  const [dobSchema] = useState(dateOfBirthSchema);
+  // Set once from the record: a date of birth can be corrected, never removed.
+  const savedDob = studentDetails?.data?.DOB ? String(studentDetails.data.DOB).slice(0, 10) : "";
   const [isValid, setIsValid] = useState({
     name: "",
     first_name: "",
     last_name: "",
     gender: "",
     email: "",
+    DOB: "",
   });
   const [errors, setErrors] = useState({
     specialty_id: "",
@@ -106,11 +115,20 @@ function UpdateStudent({ drawerData, handleClose }) {
         student_source: { id: studentDetails.data.student_source_id },
         email: studentDetails.data.email,
         matricule: studentDetails.data.matricule ?? "",
+        DOB: studentDetails.data.DOB ? String(studentDetails.data.DOB).slice(0, 10) : "",
       }));
     }
   }, [isStudentDetailsLoading, setFormData]);
 
-  const handleUpdateStudent = () => {
+  const dob = (formData.DOB ?? "").trim();
+  const age = dobSchema.isValidSync(dob) ? ageFromDateOfBirth(dob) : null;
+
+  const handleUpdateStudent = async () => {
+    // Once recorded, a date of birth can be corrected but not cleared.
+    if (savedDob && !(await dobRef.current?.triggerValidation())) {
+      setClientError(tr("Invalid Fields"), tr("Enter the student's date of birth."));
+      return;
+    }
     if (optionalValidateObject(isValid) == false) {
       setClientError(tr("Invalid Fields"), tr("Please Ensure All Fields Are Valid Before Submitting"));
       return;
@@ -131,6 +149,8 @@ function UpdateStudent({ drawerData, handleClose }) {
         guardian_id: formData.guardian_id.id,
         student_source_id: formData.student_source?.id ?? null,
         matricule: formData.matricule.trim().toUpperCase() || null,
+        // Left out while blank: older records may not have one yet.
+        DOB: dob || undefined,
       },
     }, { onError: handleServerError });
   };
@@ -172,7 +192,7 @@ function UpdateStudent({ drawerData, handleClose }) {
                     onChange={(value) =>
                       handleStateChange("first_name", value, setFormData)
                     }
-                    value={formData.name}
+                    value={formData.first_name}
                     validationSchema={nameSchema({
                       min: 3,
                       max: 50,
@@ -264,6 +284,25 @@ function UpdateStudent({ drawerData, handleClose }) {
                   value={formData.matricule}
                   placeholder="e.g. UB26S001"
                 />
+              </div>
+              <div>
+                <label htmlFor="dob" className="font-size-sm fw-medium">
+                  <T>Date of birth</T>
+                </label>
+                <DateInput
+                  id="dob"
+                  ref={dobRef}
+                  value={formData.DOB}
+                  onChange={(value) => handleStateChange("DOB", value, setFormData)}
+                  onValidationChange={(value) => handleStateChange("DOB", value, setIsValid)}
+                  validationSchema={dobSchema}
+                  optional={!savedDob}
+                />
+                {age !== null ? (
+                  <FlowNote>{age === 1 ? tr("1 year old") : tr("{{count}} years old", { count: age })}</FlowNote>
+                ) : (
+                  !savedDob && <FlowNote><T>Not recorded yet. Add it to complete the student's record.</T></FlowNote>
+                )}
               </div>
               <div className="d-flex flex-row align-items-center gap-2 w-100">
                 <div className="w-50">
