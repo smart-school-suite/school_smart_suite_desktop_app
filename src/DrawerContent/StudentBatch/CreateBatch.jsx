@@ -83,9 +83,12 @@ function CreateBatch({ handleClose }) {
                   min: tr("Batch Title Must Be Atleast 3 Characters Long"),
                   max: tr("Batch Title Must Not Exceed 100 Characters"),
                   required: tr("Batch Title Required"),
+                  // same wording as the server's LetterName rule
+                  noNumbers: tr("The batch name cannot contain numbers."),
+                  invalid: tr("The batch name can only contain letters, spaces, apostrophes and hyphens."),
                 },
               })}
-              placeholder={"e.g Batch Of 2027"}
+              placeholder={tr("e.g. Pioneers")}
               value={formData.name}
               ref={batchTitleRef}
             />
