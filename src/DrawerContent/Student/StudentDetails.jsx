@@ -29,11 +29,18 @@ const PAYMENT_FORMAT_LABEL = {
 const capitalize = (value) =>
   value ? String(value).charAt(0).toUpperCase() + String(value).slice(1) : value;
 
-function birthday(dob) {
-  if (!dob) return "—";
-  const date = parseISO(String(dob));
-  if (!isValid(date)) return dob;
-  return tr("{{date}} · {{years}} yrs", { date: formatDate(dob, DAY), years: differenceInYears(new Date(), date) });
+// The date of birth as a calendar day (parseISO reads "2008-05-14" as local
+// midnight), with the age in whole years.
+function birth(dob) {
+  const date = dob ? parseISO(String(dob).slice(0, 10)) : null;
+  if (!date || !isValid(date)) return null;
+  const today = new Date();
+  const age = differenceInYears(today, date);
+  return {
+    date: formatDate(String(dob).slice(0, 10), DAY),
+    age: age === 1 ? tr("1 year old") : tr("{{count}} years old", { count: age }),
+    birthdayToday: date.getDate() === today.getDate() && date.getMonth() === today.getMonth(),
+  };
 }
 
 
@@ -77,6 +84,7 @@ function StudentDetails({ handleClose, drawerData }) {
   const guardian = s.guardian;
   const specialty = s.specialty;
   const level = specialty?.level?.name;
+  const born = birth(s.DOB);
 
   return (
     <>
@@ -117,7 +125,8 @@ function StudentDetails({ handleClose, drawerData }) {
               <div className="d-flex flex-row border-top">
                 <Fact label={tr("Matricule")} value={s.matricule} />
                 <Fact label={tr("Level")} value={level} />
-                <Fact label={tr("Batch")} value={s.student_batch?.name} last />
+                <Fact label={tr("Batch")} value={s.student_batch?.name} />
+                <Fact label={tr("Age")} value={born?.age} last />
               </div>
             </section>
 
@@ -138,7 +147,16 @@ function StudentDetails({ handleClose, drawerData }) {
                 <Row label={tr("Email")}>{show(s.email)}</Row>
                 <Row label={tr("Phone")}>{show(s.phone)}</Row>
                 <Row label={tr("Gender")}>{show(translateServer(s.gender?.name))}</Row>
-                <Row label={tr("Date of birth")}>{birthday(s.DOB)}</Row>
+                <Row label={tr("Date of birth")}>
+                  {born ? (
+                    <span className="d-flex flex-row flex-wrap align-items-center justify-content-end gap-1">
+                      {born.date}
+                      {born.birthdayToday && <Badge status="birthday" label={tr("Birthday today")} variant={BADGE_VARIANT.PRIMARY} />}
+                    </span>
+                  ) : (
+                    <span className="text-iron-500"><T>Not recorded</T></span>
+                  )}
+                </Row>
               </div>
             </Section>
 
