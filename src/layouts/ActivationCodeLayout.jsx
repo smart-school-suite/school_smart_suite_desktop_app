@@ -6,6 +6,7 @@ import DrawerTrigger from "../components/drawer/DrawerTrigger";
 import ActivationCodePurchaseWizzard from "../DrawerContent/ActivationCode/ActivationCodePurchaseWizzard";
 import { ActivationCodeIcon } from "../icons/Icons";
 import T, { tr } from "../i18n/T";
+import { DRAWER_SIZE } from "@/constants/ui";
 function ActivationCodeLayout() {
   const darkMode = useSelector((state) => state.theme.darkMode);
   const navigate = useNavigate();
@@ -59,6 +60,7 @@ function ActivationCodeLayout() {
                 title={tr("Purchase Activation Code")}
                 placement="right"
                 drawerChildren={ActivationCodePurchaseWizzard}
+                size={DRAWER_SIZE.LG}
                 closeOnOutsideClick={false}
                 closeOnEscape={false}
               >

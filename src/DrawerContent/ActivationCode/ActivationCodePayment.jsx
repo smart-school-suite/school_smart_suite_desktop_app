@@ -3,6 +3,8 @@ import { formatNumber } from "../../utils/functions";
 import HorizontalDashedLine from "../../components/DashedLine/HorizonetalDashedLine";
 import { Fragment, useState } from "react";
 import { useSelector } from "react-redux";
+import { WizardStepIntro } from "../../components/CreationFlow/WizardSteps";
+import Button from "../../components/Buttons/Button";
 import { useGetPaymentMethod } from "../../hooks/paymentMethod/useGetPaymentMethod";
 import RectangleSkeleton from "../../components/SkeletonPageLoader/RectangularSkeleton";
 import { NotFoundError } from "../../components/errors/Error";
@@ -12,12 +14,7 @@ import CustomModal from "../../components/Modals/Modal";
 import { MODAL_SIZE } from "@/constants/ui";
 import T, { tr } from "../../i18n/T";
 import { translateServer } from "../../i18n/serverText";
-function ActivationCodePayment({
-  handleClose,
-  previousStep,
-  fullStep,
-  currentStep
-}) {
+function ActivationCodePayment({ handleClose, previousStep }) {
   const moduleState = useSelector((state) => state.activationCode.purchaseCode);
   const {
     data: methods,
@@ -25,23 +22,23 @@ function ActivationCodePayment({
     error,
   } = useGetPaymentMethod(moduleState?.country?.id);
   const [method, setMethod] = useState(null);
+  const summary = moduleState?.summary;
   return (
     <>
-      <div className="d-flex flex-row align-items-center justify-content-between font-size-sm p-2">
-        <div className="d-flex flex-column">
-          <span className="fw-medium"><T>Payment Method</T></span>
-          <span className="fw-light text-iron-400">
-            <T>Choose How you will like to pay for subscription</T>
-          </span>
-        </div>
-        <div className="d-flex flex-row align-items-center gap-1 fw-semibold text-capitalize">
-          <span>step</span>
-          <span>{currentStep}</span>
-          <span>of</span>
-          <span>{fullStep}</span>
-          <span><T>Completed</T></span>
-        </div>
-      </div>
+      <WizardStepIntro
+        title={tr("Choose how to pay")}
+        description={tr("Pick a payment method for these codes.")}
+        aside={
+          summary?.totalCodes > 0 && (
+            <span className="text-nowrap font-size-xs text-iron-500">
+              {tr("{{count}} codes", { count: summary.totalCodes })} ·{" "}
+              <span className="fw-semibold text-iron-800">
+                {formatNumber(summary.grandTotal)} {summary.currencySymbol}
+              </span>
+            </span>
+          )
+        }
+      />
       <div className="drawer-content font-size-sm bg-iron-100">
         <div className="d-flex flex-column gap-3 ps-2 pt-2">
           {isLoading ? (
@@ -83,14 +80,10 @@ function ActivationCodePayment({
       <div className="drawer-footer">
         <div className="d-flex flex-column w-100">
           <HorizontalDashedLine dashed={false} color="#ccc" thickness={0.5} />
-          <div className="d-flex flex-row align-items-center justify-content-between px-2 py-3">
-            <button
-              className="border-none bg-none border-bottom font-size-sm d-flex flex-row align-items-center gap-2"
-              onClick={() => previousStep()}
-            >
-              <ArrowLeft size={16} />
-              <span><T>Back to Review</T></span>
-            </button>
+          <div className="d-flex flex-row align-items-center justify-content-between p-2 font-size-sm">
+            <Button variant="ghost" icon={ArrowLeft} onClick={() => previousStep()}>
+              <T>Back to codes</T>
+            </Button>
           </div>
         </div>
       </div>

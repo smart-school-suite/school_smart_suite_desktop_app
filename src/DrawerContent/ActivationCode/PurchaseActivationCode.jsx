@@ -6,16 +6,12 @@ import { NotFoundError } from "../../components/errors/Error";
 import { formatNumber } from "../../utils/functions";
 import HorizontalDashedLine from "../../components/DashedLine/HorizonetalDashedLine";
 import { setPurchaseCodeContext } from "../../Slices/activationCode/activationCodeSlice";
-import { useDispatch } from "react-redux";
+import { useDispatch, useSelector } from "react-redux";
+import { WizardStepIntro } from "../../components/CreationFlow/WizardSteps";
 import Button from "../../components/Buttons/Button";
 import T, { tr } from "../../i18n/T";
 import { translateServer } from "../../i18n/serverText";
-function PurchaseActivationCode({
-  handleClose,
-  nextStep,
-  fullStep,
-  currentStep,
-}) {
+function PurchaseActivationCode({ handleClose, nextStep }) {
   const dispatch = useDispatch();
   const {
     data: activationCodeTypes,
@@ -25,7 +21,9 @@ function PurchaseActivationCode({
 
   const codeList = useMemo(() => activationCodeTypes?.data || [], [activationCodeTypes]);
 
-  const [quantities, setQuantities] = useState({});
+  // Coming back from payment keeps the quantities chosen.
+  const savedQuantities = useSelector((state) => state.activationCode.purchaseCode?.quantities);
+  const [quantities, setQuantities] = useState(() => savedQuantities ?? {});
 
   const handleQuantityChange = (id, value) => {
     const safeValue = Math.max(0, parseInt(value, 10) || 0);
@@ -97,21 +95,10 @@ function PurchaseActivationCode({
 
   return (
     <>
-      <div className="d-flex flex-row justify-content-between align-items-center font-size-sm p-2">
-        <div className="d-flex flex-column">
-          <span><T>Activation Codes</T></span>
-          <span className="fw-light text-iron-400">
-            <T>Select how many codes you need for each user type.</T>
-          </span>
-        </div>
-        <div className="d-flex flex-row align-items-center gap-1 fw-medium text-capitalize">
-          <span>step</span>
-          <span>{currentStep ?? 1}</span>
-          <span>of</span>
-          <span>{fullStep ?? 1}</span>
-          <span><T>Completed</T></span>
-        </div>
-      </div>
+      <WizardStepIntro
+        title={tr("Choose your codes")}
+        description={tr("Select how many codes you need for each user type.")}
+      />
 
       <div className="drawer-content bg-iron-100 font-size-sm pt-2 ps-2">
         <div className="d-flex flex-column gap-2">
