@@ -1,4 +1,5 @@
-import { differenceInCalendarDays, differenceInMinutes, format, isSameDay, parseISO } from "date-fns";
+import { differenceInCalendarDays, isSameDay } from "date-fns";
+import { eventDuration, showEventDate, wallClock } from "../../utils/schoolEvent/eventTime";
 import { CalendarDays } from "lucide-react";
 import { Badge } from "../../components/Renderer/badges";
 import { NotFoundError } from "../../components/errors/Error";
@@ -20,17 +21,7 @@ import { Row } from "../Finance/FeeTransactionDetails";
 import T, { tr } from "../../i18n/T";
 import { translateServer } from "../../i18n/serverText";
 
-// Event times are the wall-clock time the school entered: read them without
-// any timezone suffix, so they are not shifted to the viewer's timezone.
-const wallClock = (value) => {
-  const text = String(value ?? "").match(/^\d{4}-\d{2}-\d{2}[ T]\d{2}:\d{2}(:\d{2})?/)?.[0];
-  return text ? parseISO(text.replace(" ", "T")) : null;
-};
-const DAY_TIME = "EEE d MMM yyyy, HH:mm";
-const showDate = (value, pattern = DAY_TIME) => {
-  const date = wallClock(value);
-  return date ? format(date, pattern) : "—";
-};
+const showDate = showEventDate;
 
 const parseTags = (tags) => {
   if (!tags) return [];
@@ -41,20 +32,6 @@ const parseTags = (tags) => {
     return [];
   }
 };
-
-const count = (n, one, many) => (n === 1 ? tr(one) : tr(many, { count: n }));
-
-/** How long the event lasts: "45 min", "3 h 30 min", "2 days". */
-function duration(start, end) {
-  if (!start || !end || end < start) return null;
-  const days = differenceInCalendarDays(end, start);
-  if (days >= 1) return count(days + 1, "1 day", "{{count}} days");
-  const minutes = differenceInMinutes(end, start);
-  const hours = Math.floor(minutes / 60);
-  const rest = minutes % 60;
-  if (!hours) return tr("{{count}} min", { count: rest });
-  return rest ? tr("{{hours}} h {{minutes}} min", { hours, minutes: rest }) : tr("{{count}} h", { count: hours });
-}
 
 /** Where the event stands in time: "In 3 days", "Today", "Happening now", "Ended". */
 function timing(start, end) {
@@ -131,7 +108,7 @@ function SchoolEventDetails({ handleClose, drawerData }) {
                 <Row label={tr("Ends")}>
                   {start && end && isSameDay(start, end) ? showDate(event.end_date, "HH:mm") : showDate(event.end_date)}
                 </Row>
-                {duration(start, end) && <Row label={tr("Lasts")}>{duration(start, end)}</Row>}
+                {eventDuration(event.start_date, event.end_date) && <Row label={tr("Lasts")}>{eventDuration(event.start_date, event.end_date)}</Row>}
                 <Row label={tr("Location")}>{event.location || "—"}</Row>
                 <Row label={tr("Organizer")}>{event.organizer || "—"}</Row>
               </Card>
