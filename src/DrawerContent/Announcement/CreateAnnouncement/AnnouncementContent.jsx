@@ -29,6 +29,8 @@ const LABEL_LOOK = {
   urgent: { icon: ShieldAlert, get description() { return tr("Requires prompt action"); } },
 };
 const LABEL_ORDER = ["info", "important", "urgent"];
+// "all" is the apps' everything filter tab, not a label an announcement can have.
+const isAssignable = (label) => String(label?.name ?? "").toLowerCase() !== "all";
 
 function Field({ label, hint, children }) {
   return (
@@ -45,18 +47,18 @@ function Field({ label, hint, children }) {
 function LabelChoice({ labels, value, onChange, isLoading }) {
   if (isLoading) {
     return (
-      <div className="d-flex flex-row gap-2">
+      <div className="d-flex flex-row gap-3">
         {[...Array(3)].map((_, index) => (
           <RectangleSkeleton key={index} className="flex-fill" height="3.25rem" />
         ))}
       </div>
     );
   }
-  const ordered = [...labels].sort(
+  const ordered = labels.filter(isAssignable).sort(
     (a, b) => rank(a.name) - rank(b.name) || String(a.name).localeCompare(String(b.name)),
   );
   return (
-    <div role="radiogroup" aria-label={tr("Label")} className="d-flex flex-row gap-2">
+    <div role="radiogroup" aria-label={tr("Label")} className="d-flex flex-row gap-3">
       {ordered.map((label) => {
         const isSelected = value === label.id;
         const look = LABEL_LOOK[label.name] ?? { icon: Tag };
@@ -70,12 +72,14 @@ function LabelChoice({ labels, value, onChange, isLoading }) {
             aria-checked={isSelected}
             onClick={() => onChange(label)}
             // Bootstrap's .border is !important, so a picked label sets its own border.
-            className={`flex-fill rounded-3 p-2 d-flex flex-column gap-1 text-start ${
+            className={`rounded-3 p-2 d-flex flex-column gap-1 text-start ${
               isSelected ? "bg-primary-50" : "border bg-transparent"
             }`}
             style={{
               cursor: "pointer",
               color: "inherit",
+              // equal widths, whatever the label's name
+              flex: "1 1 0",
               minWidth: 0,
               border: isSelected ? "1px solid var(--primary-color-500)" : undefined,
               transition: "background-color 140ms ease, border-color 140ms ease",
@@ -156,8 +160,8 @@ function AnnouncementContent({ handleClose, nextStep }) {
       <div className="drawer-content px-2 pt-2 font-size-sm">
         <FormErrorBanner ref={errorBannerRef} error={formError} onDismiss={clearFormError} className="mb-2" />
         <div className="form-layout gap-3">
-          <div className="form-layout__section gap-2">
-            <span className="form-layout__heading mb-0"><T>Message</T></span>
+          <div className="form-layout__section gap-3">
+            <span className="form-layout__heading" style={{ marginBottom: "-0.5rem" }}><T>Message</T></span>
             <Field label={tr("Title")}>
               <TextInput
                 onChange={(value) => setField("title", { value })}
@@ -194,8 +198,8 @@ function AnnouncementContent({ handleClose, nextStep }) {
               />
             </Field>
           </div>
-          <div className="form-layout__section gap-2">
-            <span className="form-layout__heading mb-0"><T>Details</T></span>
+          <div className="form-layout__section gap-3">
+            <span className="form-layout__heading" style={{ marginBottom: "-0.5rem" }}><T>Details</T></span>
             <Field label={tr("Label")}>
               <LabelChoice
                 labels={labels?.data ?? []}
@@ -207,7 +211,7 @@ function AnnouncementContent({ handleClose, nextStep }) {
                 isLoading={isLabelLoading}
               />
             </Field>
-            <div className="d-flex flex-row gap-2">
+            <div className="d-flex flex-row gap-3">
               <div className="w-50">
                 <Field label={tr("Category")}>
                   <CustomDropdown
