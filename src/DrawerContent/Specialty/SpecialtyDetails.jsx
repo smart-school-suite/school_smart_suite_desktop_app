@@ -96,6 +96,9 @@ function SpecialtyDetails({ handleClose, drawerData }) {
                 <Row label={tr("Department")}>{show(specialty.department?.department_name ?? row.department)}</Row>
                 <Row label={tr("Level")}>{show(level?.name ?? row.level_name)}</Row>
                 <Row label={tr("Level number")}>{show(level?.level ?? row.level_number)}</Row>
+                <Row label={tr("Graduation class")}>
+                  {specialty.graduation_level ? tr("Yes") : tr("No")}
+                </Row>
               </div>
             </Section>
 

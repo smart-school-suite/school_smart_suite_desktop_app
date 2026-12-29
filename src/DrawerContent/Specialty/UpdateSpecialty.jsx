@@ -26,6 +26,7 @@ import {
 import { RichTextEditor } from "../../components/FormComponents/RichTextEditor/RichTextEditor";
 import Button from "../../components/Buttons/Button";
 import T, { tr } from "../../i18n/T";
+import GraduationClassToggle from "./GraduationClassToggle";
 import { translateServer } from "../../i18n/serverText";
 function UpdateSpecialty({ handleClose, drawerData }) {
   const { id: specialtyId } = drawerData;
@@ -63,6 +64,7 @@ function UpdateSpecialty({ handleClose, drawerData }) {
     department_id: "",
     level_id: "",
     description: "",
+    graduation_level: false,
   });
   const [isFieldValid, setIsFieldValid] = useState({
     specialty_name: null,
@@ -81,6 +83,7 @@ function UpdateSpecialty({ handleClose, drawerData }) {
         department_id: { id: specialtyDetails.data.department_id },
         level_id: { id: specialtyDetails.data.level_id },
         description: specialtyDetails.data.description,
+        graduation_level: Boolean(specialtyDetails.data.graduation_level),
       }));
     }
   }, [isSpecialtyDetailsLoading, setFormData]);
@@ -111,6 +114,7 @@ function UpdateSpecialty({ handleClose, drawerData }) {
       department_id: formData.department_id.id,
       level_id: formData.level_id.id,
       description: formData.description,
+      graduation_level: formData.graduation_level,
     };
     clearFormError();
     updateSpecialty(
@@ -276,13 +280,17 @@ function UpdateSpecialty({ handleClose, drawerData }) {
                     isLoading={educationIsLoading}
                     direction="up"
                     onSelect={(value) =>
-                      handleStateChange("level_id", value.id, setFormData)
+                      handleStateChange("level_id", value, setFormData)
                     }
                     placeholder={tr("Select Level")}
                     optional={true}
                     value={formData.level_id}
                   />
                 </div>
+                <GraduationClassToggle
+                  checked={formData.graduation_level}
+                  onChange={(checked) => handleStateChange("graduation_level", checked, setFormData)}
+                />
                 <div>
                   <label
                     htmlFor="specialtyDescription"

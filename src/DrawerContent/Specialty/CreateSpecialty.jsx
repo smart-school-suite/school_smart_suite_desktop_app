@@ -21,6 +21,7 @@ import { useFormError } from "../../hooks/form/useFormError";
 import { RichTextEditor } from "../../components/FormComponents/RichTextEditor/RichTextEditor";
 import Button from "../../components/Buttons/Button";
 import T, { tr } from "../../i18n/T";
+import GraduationClassToggle from "./GraduationClassToggle";
 function CreateSpecialty({ handleClose }) {
   const currency = useSelector(
     (state) => state.auth.user?.schoolDetails?.school?.country?.currency ?? "",
@@ -38,6 +39,7 @@ function CreateSpecialty({ handleClose }) {
     department_id: "",
     level_id: "",
     description: "",
+    graduation_level: false,
   });
   const [isFieldValid, setIsFieldValid] = useState({
     specialty_name: "",
@@ -80,6 +82,15 @@ function CreateSpecialty({ handleClose }) {
       : null;
     return fee === null || fee === undefined || fee === "" ? null : String(fee);
   };
+
+  // "Automatically Create Specialties Across All Levels": the other levels are made too.
+  const autoCreatesLevels = (() => {
+    const setting = settings?.data
+      ?.flatMap((category) => category.setting ?? [])
+      .find((s) => s.key === "specialties.auto_generate_levels");
+    const value = setting?.value ?? setting?.default_value;
+    return value === true || value === "true" || value === 1 || value === "1";
+  })();
 
   // Picking a level fills in its configured fees, but only in fee fields
   // that are still empty; the admin can still change them.
@@ -133,6 +144,7 @@ function CreateSpecialty({ handleClose }) {
       department_id: formData.department_id.id,
       level_id: formData.level_id.id,
       description: formData.description,
+      graduation_level: formData.graduation_level,
     };
     clearFormError();
     createSpecialtyMutation(payload, { onError: handleServerError });
@@ -283,6 +295,15 @@ function CreateSpecialty({ handleClose }) {
               value={formData.level_id}
             />
           </div>
+          <GraduationClassToggle
+            checked={formData.graduation_level}
+            onChange={(checked) => handleStateChange("graduation_level", checked, setFormData)}
+            note={
+              formData.graduation_level && autoCreatesLevels
+                ? tr("Only this level is the graduation class. The specialty is also created at your other levels as a regular class.")
+                : null
+            }
+          />
           <div>
             <label htmlFor="specialtyDescription" className="font-size-sm">
               <T>Specialty Description</T>
