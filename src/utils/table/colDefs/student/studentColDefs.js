@@ -1,9 +1,7 @@
-import { TeacherAvatarComponent } from "../../../../components/DataTableComponents/TeacherTableAvatar";
 import {
   textColumn,
   actionsColumn,
   dateColumn,
-  numberColumn,
 } from "@/utils/table/columns";
 import TextComponent from "../../../../components/DataTableComponents/TextComponent";
 import { AvatarRenderer } from "../../../../components/Renderer/AvatarRenderer";
@@ -39,18 +37,19 @@ export function studentColDefs({ ActionComponent }) {
       hide: true,
       cellRenderer: TextComponent,
     }),
-    dateColumn({
-      field: "dob",
-      headerName: tr("DOB"),
-      format: "dd/MM/yyyy",
-      hide: true,
-    }),
     textColumn({
       field: "gender",
       headerName: tr("Gender"),
       hide: false,
       cellRenderer: TextComponent,
       cellRendererParams: { translate: true },
+    }),
+    dateColumn({
+      field: "dob",
+      headerName: tr("Date of Birth"),
+      hide: false,
+      cellRenderer: TextComponent,
+      cellRendererParams: { formatted: true, preserveCase: true },
     }),
     textColumn({
       field: "phone",
