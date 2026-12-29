@@ -137,7 +137,7 @@ function StatusNote({ icon: Icon, children }) {
   );
 }
 
-function LabelChip({ label }) {
+export function LabelChip({ label }) {
   if (!label?.name) return null;
   const colors = labelColors(label);
   return (

@@ -3,20 +3,21 @@ import AnnouncementAudience from "../../../DrawerContent/Announcement/CreateAnno
 import AnnouncementContent from "../../../DrawerContent/Announcement/CreateAnnouncement/AnnouncementContent";
 import { tr } from "../../../i18n/T";
 
+// The create / edit-draft announcement drawer, in order.
 export const CREATE_ANNOUNCEMENT_STEP_FLOW = [
   {
     step: "ANNOUNCEMENT_CONTENT",
-    get lable() { return tr("Announcement Content"); },
+    get label() { return tr("Message"); },
     component: AnnouncementContent,
   },
   {
     step: "ANNOUNCEMENT_AUDIENCE",
-    get lable() { return tr("Announcement Audience"); },
+    get label() { return tr("Audience"); },
     component: AnnouncementAudience,
   },
   {
     step: "REVIEW_ANNOUNCEMENT",
-    get label() { return tr("Review Announcement"); },
+    get label() { return tr("Review"); },
     component: AnnouncementReview,
   },
 ];

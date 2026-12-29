@@ -147,7 +147,7 @@ function useSaveEventDraft(handleClose) {
   return { saveDraft, isSaving: isCreating || isUpdating };
 }
 
-function lastSavedLabel(updatedAt) {
+export function lastSavedLabel(updatedAt) {
   if (!updatedAt) return null;
   // updated_at is a real moment in time (UTC), so compare it as one
   const savedAt = parseISO(String(updatedAt).replace(" ", "T"));

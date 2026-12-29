@@ -3,6 +3,7 @@ import {
   actionsColumn,
   dateColumn,
   numberColumn,
+  richTextColumn,
 } from "@/utils/table/columns";
 import { BadgeRenderer } from "@/components/Renderer/badges";
 import TextComponent from "../../../../components/DataTableComponents/TextComponent";
@@ -20,11 +21,10 @@ export function activeAnnouncementColDefs({ ActionComponent }) {
       hide: false,
       cellRenderer: TextComponent,
     }),
-    textColumn({
+    richTextColumn({
       field: "content",
       headerName: "Content",
       hide: false,
-      cellRenderer: TextComponent,
     }),
     textColumn({
       field: "label_name",

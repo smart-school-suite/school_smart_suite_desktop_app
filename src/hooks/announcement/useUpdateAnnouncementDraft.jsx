@@ -1,39 +1,31 @@
 import { useMutation, useQueryClient } from "@tanstack/react-query";
+import { useDispatch } from "react-redux";
 import { updateDraftAnnouncement } from "../../services/announcement";
-import toast from "react-hot-toast";
-import ToastSuccess from "../../components/Toast/ToastSuccess";
+import { resetCreateAnnouncement } from "../../Slices/announcement/announcementSlice";
+import { afterAnnouncementSaved } from "./announcementSaved";
+
+/**
+ * Saves a draft announcement again, or publishes it. Takes the request body
+ * directly, or (older callers) as { updateData }.
+ */
 export const useUpdateAnnouncementDraft = (
   announcementId,
   handleClose,
   handleCloseDrawer,
 ) => {
   const queryClient = useQueryClient();
+  const dispatch = useDispatch();
   return useMutation({
-    mutationFn: ({ updateData }) => updateDraftAnnouncement(updateData),
-    onSuccess: () => {
-      queryClient.invalidateQueries({
-        queryKey: ["announcement", "scheduled"],
+    mutationFn: (payload) => updateDraftAnnouncement(payload?.updateData ?? payload),
+    onSuccess: (_data, payload) => {
+      const body = payload?.updateData ?? payload;
+      handleClose?.();
+      handleCloseDrawer?.();
+      afterAnnouncementSaved(queryClient, {
+        status: body?.status ?? "draft",
+        announcementId: body?.announcement_id ?? announcementId,
       });
-      queryClient.invalidateQueries({ queryKey: ["announcement", "active"] });
-      queryClient.invalidateQueries({ queryKey: ["announcement", "draft"] });
-      queryClient.invalidateQueries({
-        queryKey: ["announcement", announcementId],
-      });
-
-      if (handleClose) {
-        handleClose();
-      }
-
-      if (handleCloseDrawer) {
-        handleCloseDrawer();
-      }
-
-      toast.custom(
-        <ToastSuccess
-          title={"Update Successfull"}
-          description={"Announcement Updated  Successfully"}
-        />,
-      );
+      dispatch(resetCreateAnnouncement());
     },
   });
 };
