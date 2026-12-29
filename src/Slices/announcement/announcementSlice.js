@@ -18,6 +18,9 @@ const initialState = {
   },
   createAnnouncement: {
     isDirty: false,
+    // Set when the drawer edits a saved draft: its id and when it was last saved.
+    draftAnnouncementId: null,
+    draftUpdatedAt: null,
     content: {
       category: {
         error: "",
@@ -202,15 +205,18 @@ const announcementSlice = createSlice({
       }
       const targetField = state[actionType].content[field];
       if (!targetField) return;
-      if (value !== undefined) targetField.value = value;
+      // Validation updates (error, isValid) are not edits; only a new value is.
+      if (value !== undefined && JSON.stringify(value) !== JSON.stringify(targetField.value)) {
+        targetField.value = value;
+        state.createAnnouncement.isDirty = true;
+      }
       if (error !== undefined) targetField.error = error;
       if (isValid !== undefined) targetField.isValid = isValid;
-
-      state.createAnnouncement.isDirty = true;
     },
     setAudienceType: (state, action) => {
       const { audienceType } = action.payload;
       const types = state.createAnnouncement.audience.types;
+      state.createAnnouncement.isDirty = true;
       if (audienceType === "school_wide") {
         state.createAnnouncement.audience.types = ["school_wide"];
         return;
@@ -255,6 +261,7 @@ const announcementSlice = createSlice({
 
       if (group && "individualIds" in group) {
         group.individualIds = selectedIds;
+        state.createAnnouncement.isDirty = true;
       }
     },
     setTargetSelection: (state, action) => {
@@ -262,6 +269,7 @@ const announcementSlice = createSlice({
       const group = state.createAnnouncement.audience.targeting[targetGroup];
 
       if (!group) return;
+      state.createAnnouncement.isDirty = true;
 
       if (targetKey === "individualIds") {
         group.individualIds = selectedIds;
@@ -276,7 +284,7 @@ const announcementSlice = createSlice({
           mode: "all",
           individualIds: [],
         };
-      } else if (state.audience.targeting[targetGroup]) {
+      } else if (state.createAnnouncement.audience.targeting[targetGroup]) {
         state.createAnnouncement.audience.targeting[targetGroup] = {
           mode: "all",
           criteria: { departmentIds: [], specialtyIds: [], levelIds: [] },
@@ -296,6 +304,58 @@ const announcementSlice = createSlice({
     },
     resetCreateAnnouncement: (state) => {
       state.createAnnouncement = initialState.createAnnouncement;
+    },
+    // Opens a saved draft in the create drawer, to finish and publish it.
+    setCreateAnnouncementFromDraft: (state, action) => {
+      const { announcement } = action.payload;
+      if (!announcement) return;
+      const audience = parseJson(announcement.audience) ?? {};
+      const tags = parseJson(announcement.tags);
+      const students = audience?.student_audience?.[0] ?? {};
+      const teachers = audience?.teacher_audience?.[0] ?? {};
+      const admins = audience?.admin_audience?.[0] ?? {};
+      // The pickers keep departments, specialties and levels as { id } items.
+      const toRefs = (ids) => (ids ?? []).map((id) => ({ id }));
+
+      const types = [];
+      if (audience?.school_wide) {
+        types.push("school_wide");
+      } else {
+        if (hasTargets(students)) types.push("students");
+        if (hasTargets(teachers)) types.push("teachers");
+        if ((admins?.individual_ids ?? []).length > 0) types.push("schoolAdmins");
+      }
+      const group = (source) => ({
+        mode: "criteria",
+        criteria: {
+          departmentIds: toRefs(source?.department_ids),
+          specialtyIds: toRefs(source?.specialty_ids),
+          levelIds: toRefs(source?.level_ids),
+        },
+        individualIds: source?.individual_ids ?? [],
+      });
+
+      state.createAnnouncement = {
+        ...initialState.createAnnouncement,
+        draftAnnouncementId: announcement.id ?? null,
+        draftUpdatedAt: announcement.updated_at ?? null,
+        content: {
+          category: { error: "", value: announcement.announcement_category ?? "" },
+          label: { error: "", value: announcement.announcement_label ?? "" },
+          title: { isValid: "", value: announcement.title ?? "" },
+          content: { isValid: "", value: announcement.content ?? "" },
+          tags: { error: "", value: Array.isArray(tags) ? tags : [] },
+        },
+        audience: {
+          ...initialState.createAnnouncement.audience,
+          types,
+          targeting: {
+            students: group(students),
+            teachers: group(teachers),
+            administrators: { mode: "all", individualIds: admins?.individual_ids ?? [] },
+          },
+        },
+      };
     },
     setUpdateContentInitial: (state, action) => {
       const { announcement } = action.payload;
@@ -349,11 +409,31 @@ export const {
   setPublicationType,
   setPublicationValue,
   resetCreateAnnouncement,
+  setCreateAnnouncementFromDraft,
   setUpdateContentInitial,
   resetUpdateContent
 } = announcementSlice.actions;
 
 export default announcementSlice.reducer;
+
+/** Laravel may send JSON columns still encoded, sometimes twice. */
+function parseJson(value) {
+  let parsed = value;
+  for (let i = 0; i < 2 && typeof parsed === "string"; i += 1) {
+    try {
+      parsed = JSON.parse(parsed);
+    } catch {
+      return null;
+    }
+  }
+  return parsed ?? null;
+}
+
+function hasTargets(group) {
+  return ["individual_ids", "department_ids", "specialty_ids", "level_ids"].some(
+    (key) => (group?.[key] ?? []).length > 0,
+  );
+}
 
 function hasFormChanged(initialObj, draftObj) {
   function extractComparableValue(field) {

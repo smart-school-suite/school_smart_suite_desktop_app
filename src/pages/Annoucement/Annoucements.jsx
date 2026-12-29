@@ -11,7 +11,7 @@ import { useDispatch, useSelector } from "react-redux";
 import AnnouncementDetails from "../../DrawerContent/Announcement/AnnouncementDetails";
 import EngagementStats from "../../DrawerContent/Announcement/EngagementStats";
 import UpdateAnnouncementContent from "../../DrawerContent/Announcement/UpdateAnnouncementContent";
-import DraftAnnouncementWizzard from "../../DrawerContent/Announcement/UpdateDraftAnnouncement/DraftAnnouncementWizzard";
+import CreateAnnouncementWizzard from "../../DrawerContent/Announcement/CreateAnnouncement/CreateAnnouncementWizzard";
 import DeleteAnnouncement from "../../ModalContent/Announcement/DeleteAnnouncement";
 import ActionButtonDropdown, {
   DropDownMenuItem,
@@ -215,8 +215,8 @@ export function ActionComponent(props) {
               "remove-button-styles w-100 dropdown-item-table p-0 rounded-2 pointer-cursor"
             }
             onClick={() =>
-              handleShowDrawer(DraftAnnouncementWizzard, {
-                title: "Update Announcement Content",
+              handleShowDrawer(CreateAnnouncementWizzard, {
+                title: "Edit draft announcement",
                 closeOnOutsideClick: false,
                 showHeader: false,
               })
@@ -238,7 +238,7 @@ export function ActionComponent(props) {
             }
             onClick={() =>
               handleShowDrawer(UpdateAnnouncementContent, {
-                title: "Update Announcement Content",
+                title: "Edit draft announcement",
                 closeOnOutsideClick: true,
                 showHeader: false,
               })

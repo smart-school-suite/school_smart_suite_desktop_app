@@ -1,8 +1,8 @@
 import {
-  TextAreaInput,
   TextInput,
 } from "../../components/FormComponents/InputComponents";
 import HorizontalDashedLine from "../../components/DashedLine/HorizonetalDashedLine";
+import { RichTextEditor } from "../../components/FormComponents/RichTextEditor/RichTextEditor";
 import CustomDropdown, {
   MultiSelectDropdown,
 } from "../../components/Dropdowns/Dropdowns";
@@ -26,7 +26,6 @@ import {
   setUpdateContentInitial,
   setAnnouncementContent,
 } from "../../Slices/announcement/announcementSlice";
-import AnnouncementDiscardWarning from "../../ModalContent/Announcement/AnnouncementDiscardWarning";
 import { useGetAnnouncementDetails } from "../../hooks/announcement/useGetAnnouncementDetails";
 import UpdateContentDiscardWarning from "../../ModalContent/Announcement/UpdateContentDiscardWarning";
 import { NotFoundError } from "../../components/errors/Error";
@@ -494,8 +493,8 @@ function UpdateAnnouncementContent({ drawerData, handleClose }) {
                 />
               </div>
               <div className="d-flex flex-column gap-1">
-                <span className="fw-medium"><T>Content</T></span>
-                <TextAreaInput
+                <span className="fw-medium"><T>Message</T></span>
+                <RichTextEditor
                   onChange={(value) =>
                     dispatch(
                       setAnnouncementContent({
@@ -515,15 +514,16 @@ function UpdateAnnouncementContent({ drawerData, handleClose }) {
                     )
                   }
                   value={moduleState?.content?.value}
-                  placeholder={tr("Enter Announcement Content")}
+                  placeholder={tr("Write what people need to know")}
+                  minHeight={200}
                   validationSchema={textareaSchema({
                     min: 10,
-                    max: 1000,
+                    max: 5000,
                     required: true,
                     messages: {
-                      required: tr("Announcement Description Required"),
-                      min: tr("Announcement Description Must Be Atleast 10 Characters Long"),
-                      max: tr("Announcement Description Must Be Not Exceed 1000 Characters"),
+                      required: tr("Announcement Message Required"),
+                      min: tr("The message must be at least 10 characters long."),
+                      max: tr("The message must not exceed 5000 characters."),
                     },
                   })}
                   ref={contentRef}
@@ -542,7 +542,7 @@ function UpdateAnnouncementContent({ drawerData, handleClose }) {
                 {isDirty ? (
                   <ModalButton
                     action={{
-                      modalContent: AnnouncementDiscardWarning,
+                      modalContent: UpdateContentDiscardWarning,
                     }}
                     size={MODAL_SIZE.MD}
                     rowData={{ handleCloseDrawer: handleClose }}

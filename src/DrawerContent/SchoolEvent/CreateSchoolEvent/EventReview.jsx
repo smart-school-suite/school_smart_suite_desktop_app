@@ -1,5 +1,5 @@
-import { AnimatePresence, motion } from "framer-motion";
-import { CalendarDays, ChevronRight, CircleAlert } from "lucide-react";
+import { CalendarDays } from "lucide-react";
+import { EditLink, PublicationChoice, PublishChecklist } from "../../../components/CreationFlow/ReviewParts";
 import { useRef } from "react";
 import { useDispatch, useSelector } from "react-redux";
 import { dateTimeValidationSchema } from "../../../utils/validation";
@@ -49,58 +49,6 @@ export function getMissingForPublish(moduleState) {
 function NotSet({ label }) {
   return <span className="text-iron-400">{label ?? tr("Not set yet")}</span>;
 }
-
-// What still stops publishing, each a shortcut to the step that fixes it.
-function PublishChecklist({ missing, onFix }) {
-  return (
-    <AnimatePresence initial={false}>
-      {missing.length > 0 && (
-        <motion.div
-          key="checklist"
-          initial={{ opacity: 0, height: 0 }}
-          animate={{ opacity: 1, height: "auto" }}
-          exit={{ opacity: 0, height: 0 }}
-          transition={{ duration: 0.2 }}
-          className="overflow-hidden"
-        >
-          <div className="rounded-3 p-2 d-flex flex-column gap-2 bg-warning-subtle text-warning-emphasis">
-            <div className="d-flex flex-row align-items-center gap-2">
-              <CircleAlert size={15} strokeWidth={1.75} />
-              <span className="fw-medium">
-                {missing.length === 1
-                  ? tr("Finish this detail to publish")
-                  : tr("Finish these {{missingCount}} details to publish", { missingCount: missing.length })}
-              </span>
-            </div>
-            <div className="d-flex flex-row flex-wrap gap-1">
-              {missing.map((item) => (
-                <button
-                  key={item.label}
-                  type="button"
-                  onClick={() => onFix(item.step)}
-                  className="border rounded-pill bg-body d-flex flex-row align-items-center gap-1 px-2 py-1 font-size-xs"
-                  style={{ cursor: "pointer", color: "var(--text-primary, inherit)" }}
-                >
-                  {item.label}
-                  <ChevronRight size={12} />
-                </button>
-              ))}
-            </div>
-            <span className="font-size-xs">
-              <T>You can save it as a draft from the header and finish it later.</T>
-            </span>
-          </div>
-        </motion.div>
-      )}
-    </AnimatePresence>
-  );
-}
-
-const EditLink = ({ onClick, disabled }) => (
-  <Button variant="link" onClick={onClick} disabled={disabled}>
-    <T>Edit</T>
-  </Button>
-);
 
 const PUBLICATION_OPTIONS = [
   {
@@ -230,7 +178,11 @@ function EventReview({
           className="mb-2"
         />
         <div className="d-flex flex-column gap-3">
-          <PublishChecklist missing={missing} onFix={handleNavigate} />
+          <PublishChecklist
+            missing={missing}
+            onFix={handleNavigate}
+            hint={tr("You can save it as a draft from the header and finish it later.")}
+          />
 
           <HeaderCard
             icon={CalendarDays}
@@ -301,47 +253,13 @@ function EventReview({
           </Section>
 
           <Section title={tr("Publishing")}>
-            <div role="radiogroup" aria-label={tr("Publishing")} className="d-flex flex-row gap-2">
-              {PUBLICATION_OPTIONS.map((option) => {
-                const isSelected = publication?.type === option.type;
-                return (
-                  <button
-                    key={option.type}
-                    type="button"
-                    role="radio"
-                    aria-checked={isSelected}
-                    onClick={() => dispatch(setPublicationType({ type: option.type }))}
-                    disabled={isPending}
-                    className={`w-50 rounded-3 p-2 d-flex flex-row align-items-start gap-2 text-start ${
-                      isSelected ? "bg-primary-50" : "border bg-transparent"
-                    }`}
-                    style={{
-                      cursor: "pointer",
-                      color: "inherit",
-                      border: isSelected ? "1px solid var(--primary-color-500)" : undefined,
-                      transition: "background-color 140ms ease, border-color 140ms ease",
-                    }}
-                  >
-                    <span
-                      className={`d-grid rounded-circle flex-shrink-0 mt-1 ${isSelected ? "" : "border"}`}
-                      style={{
-                        width: "0.9rem",
-                        height: "0.9rem",
-                        placeItems: "center",
-                        border: isSelected ? "1px solid var(--primary-color-500)" : undefined,
-                      }}
-                      aria-hidden="true"
-                    >
-                      {isSelected && <span className="rounded-circle bg-primary-500" style={{ width: "0.45rem", height: "0.45rem" }} />}
-                    </span>
-                    <span className="d-flex flex-column">
-                      <span className="fw-semibold">{option.title}</span>
-                      <span className="font-size-xs text-iron-500">{option.description}</span>
-                    </span>
-                  </button>
-                );
-              })}
-            </div>
+            <PublicationChoice
+              options={PUBLICATION_OPTIONS}
+              value={publication?.type}
+              onChange={(type) => dispatch(setPublicationType({ type }))}
+              disabled={isPending}
+              ariaLabel={tr("Publishing")}
+            />
             {publication?.type === "scheduled" && (
               <div className="d-flex flex-column gap-1">
                 <label className="font-size-sm"><T>Publish on</T></label>

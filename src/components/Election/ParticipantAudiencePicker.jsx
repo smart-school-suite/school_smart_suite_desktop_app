@@ -4,7 +4,7 @@ import { MultiSelectAccordion } from "../Accordion/MultiSelectAccordion";
 import EmptyState from "../errors/EmptyState";
 import Switch from "../FormComponents/InputComponents/Switch";
 import RectangleSkeleton from "../SkeletonPageLoader/RectangularSkeleton";
-import { AudienceCard } from "../../DrawerContent/Announcement/CreateAnnouncement/AnnouncementAudience";
+import { AudienceCard } from "./AudienceCard";
 import { useGetAudienceSummary } from "../../hooks/Audience/useGetAudienceSummary";
 import { useGetStudentAudience } from "../../hooks/Audience/useGetStudentAudience";
 import { useGetTeacherAudience } from "../../hooks/Audience/useGetTeacherAudience";

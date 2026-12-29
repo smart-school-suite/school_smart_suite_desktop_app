@@ -1,341 +1,201 @@
-import { motion } from "framer-motion";
 import { Megaphone } from "lucide-react";
-import { Fragment, useRef } from "react";
+import { useRef } from "react";
 import { useDispatch, useSelector } from "react-redux";
 import { dateTimeValidationSchema } from "../../../utils/validation";
-import HorizontalDashedLine from "../../../components/DashedLine/HorizonetalDashedLine";
-import { ModalButton } from "../../../components/DataTableComponents/ActionComponent";
 import { DateTimeInput } from "../../../components/FormComponents/InputComponents";
 import { useCreateAnnouncement } from "../../../hooks/announcement/useCreateAnnouncement";
-import AnnouncementDiscardWarning from "../../../ModalContent/Announcement/AnnouncementDiscardWarning";
+import { useUpdateAnnouncementDraft } from "../../../hooks/announcement/useUpdateAnnouncementDraft";
 import {
   setPublicationType,
   setPublicationValue,
 } from "../../../Slices/announcement/announcementSlice";
 import FormErrorBanner from "../../../components/errors/FormErrorBanner";
 import { useFormError } from "../../../hooks/form/useFormError";
-import Button, { CloseButton } from "../../../components/Buttons/Button";
-import { MODAL_SIZE } from "@/constants/ui";
-import { parseLabelColor } from "@/utils/announcement/labelColor";
+import RichTextContent from "../../../components/TextComponents/RichTextContent";
+import { Card, EmptyLine, HeaderCard, Section, hasText } from "../../../components/Details/DrawerParts";
+import { Row } from "../../Finance/FeeTransactionDetails";
+import { AUDIENCE_GROUPS, targetSummary } from "../../../components/CreationFlow/AudienceOption";
+import { EditLink, PublicationChoice, PublishChecklist } from "../../../components/CreationFlow/ReviewParts";
+import { WizardStepFooter, WizardStepIntro } from "../../../components/CreationFlow/WizardSteps";
+import {
+  AUDIENCE_STEP,
+  MESSAGE_STEP,
+  buildAnnouncementPayload,
+  getMissingForPublish,
+} from "../../../utils/announcement/announcementWizard";
+import { LabelChip } from "../AnnouncementDetails";
+import { AnnouncementWizardHeader } from "./AnnouncementWizardHeader";
+import Button from "../../../components/Buttons/Button";
 import T, { tr } from "../../../i18n/T";
-function AnnouncementReview({
-  handleClose,
-  currentStep,
-  previousStep,
-  fullStep,
-  handleNavigate,
-}) {
-  const { mutate: createAnnouncement, isPending } =
-    useCreateAnnouncement(handleClose);
-  const { formError, errorBannerRef, handleServerError, clearFormError } =
-    useFormError();
+
+const PUBLICATION_OPTIONS = [
+  {
+    type: "published",
+    get title() { return tr("Publish now"); },
+    get description() { return tr("Its audience sees it as soon as it is created."); },
+  },
+  {
+    type: "scheduled",
+    get title() { return tr("Schedule"); },
+    get description() { return tr("Choose when it goes out, up to 30 days ahead."); },
+  },
+];
+
+function AnnouncementReview({ handleClose, previousStep, handleNavigate }) {
   const dispatch = useDispatch();
-  const moduleState = useSelector(
-    (state) => state.announcement.createAnnouncement,
+  const moduleState = useSelector((state) => state.announcement.createAnnouncement);
+  const isDraftEdit = Boolean(moduleState?.draftAnnouncementId);
+  const { mutate: create, isPending: isCreating } = useCreateAnnouncement(handleClose);
+  const { mutate: publishDraft, isPending: isPublishing } = useUpdateAnnouncementDraft(
+    moduleState?.draftAnnouncementId,
+    handleClose,
+  );
+  const isPending = isCreating || isPublishing;
+  const { formError, errorBannerRef, setClientError, handleServerError, clearFormError } = useFormError(
+    isDraftEdit ? tr("Failed To Publish Announcement") : tr("Failed To Create Announcement"),
   );
   const publishedAtRef = useRef();
   const content = moduleState?.content;
+  const publication = moduleState?.publication;
+  const missing = getMissingForPublish(moduleState);
+  const canPublish = missing.length === 0;
 
-  const handleCreate = () => {
-    const payload = {
-      title: content?.title?.value,
-      content: content?.content?.value,
-      status: moduleState?.publication?.type,
-      published_at: moduleState?.publication?.schedule?.value,
-      category_id: content?.category?.value?.id,
-      label_id: content?.label?.value?.id,
-      tag_ids: content?.tags?.value?.map((t) => ({ tag_id: t?.id })),
-      school_wide:
-        moduleState?.audience?.types?.includes("school_wide") ?? false,
-      admin_audience: [
-        {
-          individual_ids:
-            moduleState?.audience?.targeting?.administrators?.individualIds,
-        },
-      ],
-      student_audience: [
-        {
-          individual_ids:
-            moduleState?.audience?.targeting?.students?.individualIds,
-          department_ids:
-            moduleState?.audience?.targeting?.students?.criteria?.departmentIds?.map(
-              (d) => d?.id,
-            ),
-          specialty_ids:
-            moduleState?.audience?.targeting?.students?.criteria?.specialtyIds?.map(
-              (s) => s?.id,
-            ),
-          level_ids:
-            moduleState?.audience?.targeting?.students?.criteria?.levelIds?.map(
-              (l) => l?.id,
-            ),
-        },
-      ],
-      teacher_audience: [
-        {
-          individual_ids:
-            moduleState?.audience?.targeting?.teachers?.individualIds,
-          department_ids:
-            moduleState?.audience?.targeting?.teachers?.criteria?.departmentIds?.map(
-              (d) => d?.id,
-            ),
-          specialty_ids:
-            moduleState?.audience?.targeting?.teachers?.criteria?.specialtyIds?.map(
-              (s) => s?.id,
-            ),
-          level_ids:
-            moduleState?.audience?.targeting?.teachers?.criteria?.levelIds?.map(
-              (l) => l?.id,
-            ),
-        },
-      ],
-    };
-
+  const handleSubmit = async () => {
     clearFormError();
-    createAnnouncement(payload, { onError: handleServerError });
+    if (!canPublish) {
+      setClientError(
+        tr("Announcement Not Ready To Publish"),
+        missing.map((item) => tr("{{label}} is missing", { label: item.label })),
+      );
+      return;
+    }
+    if (!publication?.type) {
+      setClientError(tr("Publication Required"), tr("Choose whether to publish the announcement now or schedule it."));
+      return;
+    }
+    if (publication.type === "scheduled" && !(await publishedAtRef.current?.triggerValidation())) {
+      setClientError(tr("Publication Date Required"), tr("Enter a valid date and time to publish the announcement."));
+      return;
+    }
+    const payload = buildAnnouncementPayload(moduleState, { status: publication.type });
+    (isDraftEdit ? publishDraft : create)(payload, { onError: handleServerError });
   };
+
+  const types = moduleState?.audience?.types ?? [];
+  const tags = content?.tags?.value ?? [];
+
   return (
     <>
-      <div className="d-flex flex-row align-items-center justify-content-between border-bottom p-2 font-size-sm">
-        <span className="fw-medium"><T>Create Announcement</T></span>
-        {moduleState.isDirty ? (
-          <ModalButton
-            action={{
-              modalContent: AnnouncementDiscardWarning,
-            }}
-            size={MODAL_SIZE.MD}
-            rowData={{ handleCloseDrawer: handleClose }}
-            closeOnOutsideClick={false}
-            closeOnEscape={false}
-          >
-            <CloseButton disabled={isPending} />
-          </ModalButton>
-        ) : (
-          <CloseButton
-            aria-label={tr("Close drawer")}
-            onClick={() => {
-              handleClose();
-            }}
-            disabled={isPending}
+      <AnnouncementWizardHeader handleClose={handleClose} disabled={isPending} />
+      <WizardStepIntro
+        title={tr("Review and publish")}
+        description={
+          canPublish
+            ? tr("Everything is ready. Check it reads well, then choose when it goes out.")
+            : tr("A few details are missing. Finish them to publish, or save a draft.")
+        }
+      />
+      <div className="drawer-content px-2 pt-2 font-size-sm">
+        <FormErrorBanner ref={errorBannerRef} error={formError} onDismiss={clearFormError} className="mb-2" />
+        <div className="d-flex flex-column gap-3">
+          <PublishChecklist
+            missing={missing}
+            onFix={handleNavigate}
+            hint={tr("You can save it as a draft from the header and finish it later.")}
           />
-        )}
-      </div>
-      <div className="d-flex flex-row justify-content-between px-2 pt-2 ">
-        <div className="d-flex flex-column font-size-sm">
-          <span className="fw-medium text-capitalize">
-            <T>Review Your Announcement</T>
-          </span>
-          <p className="text-iron-400">
-            <T>Everything looks ready. Review the details below before publishing.</T>
-          </p>
-        </div>
-        <div className="d-flex flex-row align-items-center gap-1 fw-semibold text-capitalize font-size-sm">
-          <span>step</span>
-          <span>{currentStep}</span>
-          <span>of</span>
-          <span>{fullStep}</span>
-          <span><T>Completed</T></span>
-        </div>
-      </div>
-      <div
-        className="drawer-content"
-        style={{ background: "#f9f9f9", paddingBottom: "10rem" }}
-      >
-        <FormErrorBanner
-          ref={errorBannerRef}
-          error={formError}
-          onDismiss={clearFormError}
-          className="mb-2"
-        />
-        <div className="d-flex flex-column gap-3 pt-2 px-2 font-size-sm">
-          <div className="d-flex flex-column gap-1">
-            <span><T>Announcement Preview</T></span>
-            <div
-              className="card border-none border p-2 d-flex flex-column gap-3"
-              style={{ borderRadius: "0.85rem" }}
-            >
-              <div className="d-flex flex-row align-items-center justify-content-between">
-                <div className="d-flex flex-row align-items-center gap-1">
-                  <div
-                    style={{
-                      width: "2.5rem",
-                      height: "2.5rem",
-                      display: "grid",
-                      placeItems: "center",
-                    }}
-                    className="primary-background-50 rounded-2 text-primary-600"
-                  >
-                    <Megaphone size={20} />
-                  </div>
-                  <div className="d-flex flex-column">
-                    <span className="fw-light text-iron-500">
-                      {" "}
-                      {content?.category?.value?.name}{" "}
-                    </span>
-                    <span className="font-size-sm fw-semibold">
-                      {content?.title?.value}
-                    </span>
-                  </div>
-                </div>
-                <div
-                  className="d-flex flex-row align-items-center px-2 rounded-pill "
-                  style={{
-                    background: parseLabelColor(content?.label?.value?.color).color_light ?? "",
-                    color: parseLabelColor(content?.label?.value?.color).color_thick ?? "",
-                  }}
-                >
-                  <span>{content?.label?.value?.name}</span>
-                </div>
-              </div>
-              <HorizontalDashedLine
-                dashed={false}
-                color="#ccc"
-                thickness={0.2}
-              />
-              <div className="d-flex flex-column">
-                <p className="text-iron-400 fw-light">
-                  {content?.content?.value}
-                </p>
-                <div className="d-flex flex-row align-items-center flex-wrap gap-2">
-                  {content?.tags?.value?.map((tag, index) => (
-                    <Fragment key={tag?.id}>
-                      <span
-                        className="primary-background-100 color-primary rounded-pill px-2"
-                        style={{ fontSize: "0.7rem" }}
-                      >
+
+          <HeaderCard
+            icon={Megaphone}
+            title={content?.title?.value || tr("Untitled announcement")}
+            subtitle={content?.category?.value?.name ?? tr("No category yet")}
+            badge={<LabelChip label={content?.label?.value} />}
+          />
+
+          <Section
+            title={tr("Message")}
+            aside={<EditLink onClick={() => handleNavigate(MESSAGE_STEP)} disabled={isPending} />}
+          >
+            {hasText(content?.content?.value) ? (
+              <Card padded>
+                <RichTextContent content={content.content.value} />
+                {tags.length > 0 && (
+                  <div className="d-flex flex-row flex-wrap align-items-center gap-1">
+                    {tags.map((tag) => (
+                      <span key={tag?.id} className="primary-background-100 color-primary rounded-pill px-2 font-size-xs">
                         {tag?.name}
                       </span>
-                    </Fragment>
-                  ))}
-                </div>
-              </div>
-              <HorizontalDashedLine
-                dashed={false}
-                color="#ccc"
-                thickness={0.2}
-              />
-              <div className="d-flex flex-row align-items-center justify-content-end">
-                <Button variant="secondary" onClick={() => handleNavigate(0)}>
-                  <T>Edit</T>
-                </Button>
-              </div>
-            </div>
-          </div>
+                    ))}
+                  </div>
+                )}
+              </Card>
+            ) : (
+              <EmptyLine><T>No message yet.</T></EmptyLine>
+            )}
+          </Section>
 
-          <div className="d-flex flex-column gap-1">
-            <span><T>Publication</T></span>
-            <div className="d-flex flex-row align-items-center gap-2">
-              <motion.div
-                whileHover={{ scale: 1.01 }}
-                whileTap={{ scale: 0.98 }}
-                className={`card shadow-sm p-2 d-flex flex-column gap-4 w-50  transition-all hover-bg-primary-50 hover-text-primary-500
-                   ${moduleState?.publication?.type === "published" ? "bg-primary-50 text-primary-500 border-primary-500" : "border border-none "}
-                  `}
-                style={{
-                  borderRadius: "0.75rem",
-                  height: "14dvh",
-                  cursor: "pointer",
-                }}
-                onClick={() =>
-                  dispatch(
-                    setPublicationType({
-                      type: "published",
-                    }),
-                  )
-                }
-              >
-                <span><T>Publish Immediately</T></span>
-                <p
-                  className={`p-0 m-0 mt-auto transition-all hover-text-primary-500
-                     ${
-                       moduleState?.publication?.type === "published"
-                         ? "text-primary-500 "
-                         : "text-iron-400"
-                     }`}
-                >
-                  <T>The Announcement Will Become Visible As Soon As it is
-                  published</T>
-                </p>
-              </motion.div>
-              <motion.div
-                whileHover={{ scale: 1.01 }}
-                whileTap={{ scale: 0.98 }}
-                className={`card  shadow-sm p-2 d-flex flex-column gap-4 w-50  transition-all hover-bg-primary-50 hover-text-primary-500
-                   ${moduleState?.publication?.type === "scheduled" ? "bg-primary-50 text-primary-500 border-primary-500 border-1" : "border border-none"}
-                  `}
-                style={{
-                  borderRadius: "0.75rem",
-                  height: "14dvh",
-                  cursor: "pointer",
-                }}
-                onClick={() =>
-                  dispatch(
-                    setPublicationType({
-                      type: "scheduled",
-                    }),
-                  )
-                }
-              >
-                <span><T>Shedule For Later</T></span>
-                <p
-                  className={`p-0 m-0 mt-auto transition-all hover-text-primary-500
-                     ${
-                       moduleState?.publication?.type === "scheduled"
-                         ? "text-primary-500 "
-                         : "text-iron-400"
-                     }`}
-                >
-                  <T>Choose A Date and time for the publication</T>
-                </p>
-              </motion.div>
-            </div>
-          </div>
-          {moduleState?.publication?.type === "scheduled" && (
-            <div className="d-flex flex-column gap-1">
-              <span><T>Publication Date & Time</T></span>
-              <DateTimeInput
-                onChange={(value) =>
-                  dispatch(
-                    setPublicationValue({
-                      field: "value",
-                      value,
-                    }),
-                  )
-                }
-                onValidationChange={(value) =>
-                  dispatch(
-                    setPublicationValue({
-                      field: "isValid",
-                      value,
-                    }),
-                  )
-                }
-                value={moduleState?.publication?.schedule?.value}
-                validationSchema={dateTimeValidationSchema({
-                  required: true,
-                  futureOrToday: true,
-                  messages: {
-                    required:
-                      tr("Published Date and Time Required For Scheduled Announcements"),
-                  },
-                })}
-                ref={publishedAtRef}
-              />
-            </div>
-          )}
+          <Section
+            title={tr("Audience")}
+            aside={<EditLink onClick={() => handleNavigate(AUDIENCE_STEP)} disabled={isPending} />}
+          >
+            {types.length ? (
+              <Card padded>
+                {AUDIENCE_GROUPS.filter((group) => types.includes(group.key)).map((group) => (
+                  <Row key={group.key} label={group.title}>
+                    {group.key === "school_wide"
+                      ? tr("Everyone")
+                      : targetSummary(group.key, moduleState?.audience?.targeting) ?? (
+                          <span className="text-iron-400"><T>Not chosen yet</T></span>
+                        )}
+                  </Row>
+                ))}
+              </Card>
+            ) : (
+              <EmptyLine><T>No audience yet.</T></EmptyLine>
+            )}
+          </Section>
+
+          <Section title={tr("Publishing")}>
+            <PublicationChoice
+              options={PUBLICATION_OPTIONS}
+              value={publication?.type}
+              onChange={(type) => dispatch(setPublicationType({ type }))}
+              disabled={isPending}
+              ariaLabel={tr("Publishing")}
+            />
+            {publication?.type === "scheduled" && (
+              <div className="d-flex flex-column gap-1">
+                <label className="font-size-sm"><T>Publish on</T></label>
+                <DateTimeInput
+                  onChange={(value) => dispatch(setPublicationValue({ field: "value", value }))}
+                  onValidationChange={(value) => dispatch(setPublicationValue({ field: "isValid", value }))}
+                  value={publication?.schedule?.value}
+                  validationSchema={dateTimeValidationSchema({
+                    required: true,
+                    futureOrToday: true,
+                    messages: {
+                      required: tr("Published Date and Time Required For Scheduled Announcements"),
+                    },
+                  })}
+                  ref={publishedAtRef}
+                />
+              </div>
+            )}
+          </Section>
         </div>
       </div>
-      <div className="drawer-footer font-size-sm">
-        <div className="d-flex flex-column w-100">
-          <HorizontalDashedLine dashed={false} color="#ccc" thickness={0.5} />
-          <div className="d-flex flex-row align-items-center justify-content-between p-2">
-            <Button variant="ghost" onClick={() => previousStep()} disabled={isPending}>
-              <span><T>Back To Audience</T></span>
-            </Button>
-            <Button onClick={() => handleCreate()} loading={isPending}><T>Create Announcement</T></Button>
-          </div>
-        </div>
-      </div>
+      <WizardStepFooter
+        start={<Button variant="ghost" onClick={() => previousStep()} disabled={isPending}><T>Back</T></Button>}
+        end={
+          <Button
+            onClick={() => handleSubmit()}
+            disabled={!canPublish}
+            title={canPublish ? undefined : tr("Finish the missing details to publish")}
+            loading={isPending}
+          >
+            {publication?.type === "scheduled" ? tr("Schedule announcement") : tr("Publish announcement")}
+          </Button>
+        }
+      />
     </>
   );
 }

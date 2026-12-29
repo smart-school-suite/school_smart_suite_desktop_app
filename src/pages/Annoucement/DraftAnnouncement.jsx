@@ -20,7 +20,7 @@ import Table from "../../components/Tables/Tables";
 import CustomTooltip from "../../components/Tooltips/Tooltip";
 import AnnouncementDetails from "../../DrawerContent/Announcement/AnnouncementDetails";
 import EngagementStats from "../../DrawerContent/Announcement/EngagementStats";
-import DraftAnnouncementWizzard from "../../DrawerContent/Announcement/UpdateDraftAnnouncement/DraftAnnouncementWizzard";
+import CreateAnnouncementWizzard from "../../DrawerContent/Announcement/CreateAnnouncement/CreateAnnouncementWizzard";
 import { useGetAnnouncementByStatus } from "../../hooks/announcement/useGetAnnouncementByStatus";
 import { DeleteIcon, CreateIcon } from "../../icons/ActionIcons";
 import DeleteAnnouncement from "../../ModalContent/Announcement/DeleteAnnouncement";
@@ -216,8 +216,8 @@ export function ActionComponent(props) {
             "remove-button-styles w-100 dropdown-item-table p-0 rounded-2 pointer-cursor"
           }
           onClick={() =>
-            handleShowDrawer(DraftAnnouncementWizzard, {
-              title: "Update Announcement Content",
+            handleShowDrawer(CreateAnnouncementWizzard, {
+              title: "Edit draft announcement",
               closeOnOutsideClick: false,
               closeOnEscape: false,
               showHeader: false,
