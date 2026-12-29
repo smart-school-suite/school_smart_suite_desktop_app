@@ -11,7 +11,7 @@ import CustomDropdown, {
 } from "../../components/Dropdowns/Dropdowns";
 import {
   dateTimeRangeValidationSchema,
-  nameSchema,
+  freeTextSchema,
   textareaSchema,
 } from "../../utils/validation";
 import { ModalButton } from "../../components/DataTableComponents/ActionComponent";
@@ -299,18 +299,14 @@ function UpdateEventContent({ drawerData, handleClose }) {
               <TextInput
                 onChange={(value) => setField("title", { value })}
                 onValidationChange={(isValid) => setField("title", { isValid })}
-                validationSchema={nameSchema({
+                validationSchema={freeTextSchema({
+                  label: tr("Title"),
                   min: 3,
                   max: 150,
-                  required: true,
-                  messages: {
-                    required: tr("Event Title Required"),
-                    min: tr("Event Title Must Be Atleast 3 Characters Long"),
-                    max: tr("Event Title Must Not Exceed 150 Characters"),
-                  },
+                  messages: { required: tr("Event Title Required") },
                 })}
                 value={moduleState?.title?.value}
-                placeholder={"e.g Annual School Science Fair"}
+                placeholder={tr("e.g. Annual Science Fair")}
                 ref={titleRef}
               />
             </div>
@@ -367,18 +363,14 @@ function UpdateEventContent({ drawerData, handleClose }) {
                 onValidationChange={(isValid) =>
                   setField("location", { isValid })
                 }
-                validationSchema={nameSchema({
-                  min: 3,
+                validationSchema={freeTextSchema({
+                  label: tr("Location"),
+                  min: 2,
                   max: 150,
-                  required: true,
-                  messages: {
-                    required: tr("Event Location Required"),
-                    min: tr("Event Location Must Be Atleast 3 Characters Long"),
-                    max: tr("Event Location Must Not Exceed 150 Characters"),
-                  },
+                  messages: { required: tr("Event Location Required") },
                 })}
                 value={moduleState?.location?.value}
-                placeholder={"e.g Main School Hall"}
+                placeholder={tr("e.g. Main hall")}
                 ref={locationRef}
               />
             </div>
@@ -389,18 +381,14 @@ function UpdateEventContent({ drawerData, handleClose }) {
                 onValidationChange={(isValid) =>
                   setField("organizer", { isValid })
                 }
-                validationSchema={nameSchema({
-                  min: 3,
+                validationSchema={freeTextSchema({
+                  label: tr("Organizer"),
+                  min: 2,
                   max: 200,
-                  required: true,
-                  messages: {
-                    required: tr("Event Organizer Required"),
-                    min: tr("Event Organizer Must Be Atleast 3 Characters Long"),
-                    max: tr("Event Organizer Must Not Exceed 200 Characters"),
-                  },
+                  messages: { required: tr("Event Organizer Required") },
                 })}
                 value={moduleState?.organizer?.value}
-                placeholder={"e.g Science Department"}
+                placeholder={tr("e.g. Science department")}
                 ref={organizerRef}
               />
             </div>
