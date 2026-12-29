@@ -11,6 +11,7 @@ export const useUpdateDraftSchoolEvent = (handleClose, handleCloseDrawer) => {
     mutationFn: updateDraftSchoolEvent,
     onSuccess: (_, variables) => {
       queryClient.invalidateQueries({ queryKey: ["schoolEvents"] });
+      queryClient.invalidateQueries({ queryKey: ["eventCategoryDetails"] });
       queryClient.invalidateQueries({ queryKey: ["schoolEventSummary"] });
       queryClient.invalidateQueries({
         queryKey: ["schoolEvent", variables?.school_event_id],

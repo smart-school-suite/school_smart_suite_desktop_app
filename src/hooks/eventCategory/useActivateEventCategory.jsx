@@ -8,6 +8,7 @@ export const useActivateEventCategory = (handleClose) => {
     mutationFn:activateEventCategory,
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ["eventCategories"] });
+      queryClient.invalidateQueries({ queryKey: ["eventCategoryDetails"] });
       queryClient.invalidateQueries({ queryKey: ["activeEventCategories"]});
       if (handleClose) {
         handleClose();

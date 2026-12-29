@@ -8,6 +8,7 @@ export const useDeleteSchoolEvent = (handleClose) => {
     mutationFn: deleteSchoolEvent,
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ["schoolEvents"] });
+      queryClient.invalidateQueries({ queryKey: ["eventCategoryDetails"] });
       queryClient.invalidateQueries({ queryKey: ["schoolEventSummary"] });
 
       if (handleClose) {

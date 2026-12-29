@@ -12,6 +12,7 @@ export const useUpdateSchoolEventContent = (handleClose, handleCloseDrawer) => {
       updateSchoolEventContent(schoolEventId, updateData),
     onSuccess: (_, { schoolEventId }) => {
       queryClient.invalidateQueries({ queryKey: ["schoolEvents"] });
+      queryClient.invalidateQueries({ queryKey: ["eventCategoryDetails"] });
       queryClient.invalidateQueries({ queryKey: ["schoolEvent", schoolEventId] });
       if (handleClose) {
         handleClose();

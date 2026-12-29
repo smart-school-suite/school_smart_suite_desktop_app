@@ -9,6 +9,7 @@ export const useUpdateEventCategory = (handleClose) => {
       updateEventCategory(categoryId, updateData),
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ["eventCategories"] });
+      queryClient.invalidateQueries({ queryKey: ["eventCategoryDetails"] });
       queryClient.invalidateQueries({ queryKey: ["activeEventCategories"] });
 
       if (handleClose) {
