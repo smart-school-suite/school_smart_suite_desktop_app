@@ -54,6 +54,12 @@ export function examCandidateColDefs({ ActionComponent }) {
       cellRendererParams: { context: BADGE_CONTEXT.EVALUATION },
     }),
     textColumn({
+      field: "pending_courses",
+      headerName: "Courses Left to Mark",
+      hide: true,
+      cellRenderer: TextComponent,
+    }),
+    textColumn({
       field: "academic_year",
       headerName: "Academic Year",
       hide: false,

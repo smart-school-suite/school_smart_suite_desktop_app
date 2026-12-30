@@ -3,7 +3,6 @@ import { AnimatePresence } from "framer-motion";
 import { FileChartColumn, FilePen, FilePlus, Trash2 } from "lucide-react";
 import HorizontalLine from "../../components/DashedLine/HorizontalLine";
 import { useCallback, useMemo, useRef, useState } from "react";
-import toast from "react-hot-toast";
 import { useDispatch, useSelector } from "react-redux";
 import ActionButtonDropdown, {
   DropDownMenuItem,
@@ -16,7 +15,6 @@ import JobPopOver from "../../components/Popover/JobPopover";
 import RectangleSkeleton from "../../components/SkeletonPageLoader/RectangularSkeleton";
 import Table from "../../components/Tables/Tables";
 import BulkActionsToast from "../../components/Toast/BulkActionsToast";
-import ToastWarning from "../../components/Toast/ToastWarning";
 import CustomTooltip from "../../components/Tooltips/Tooltip";
 import CaScoreDetails from "../../DrawerContent/Evaluation/CaScoreDetails";
 import ExamScoreDetails from "../../DrawerContent/Evaluation/ExamScoreDetails";
@@ -178,8 +176,16 @@ function ExamCandidates() {
 }
 export default ExamCandidates;
 
+// A half-filled score form is never closed by accident.
+const SCORE_MODAL = {
+  size: MODAL_SIZE.XL,
+  closeOnOutsideClick: false,
+  closeOnEscape: false,
+};
+
 export function ActionComponent(props) {
   const rowData = props.data;
+  const isCa = rowData.exam_type === "ca";
   const [showModal, setShowModal] = useState(false);
   const [showDrawer, setShowDrawer] = useState(false);
   const [modalConfig, setModalConfig] = useState({
@@ -240,6 +246,8 @@ export function ActionComponent(props) {
     });
     setShowDrawer(true);
   };
+  // When teachers have marked only some courses, the rest can be added here
+  // and those already in can be changed.
   return (
     <>
       <ActionButtonDropdown
@@ -248,138 +256,35 @@ export function ActionComponent(props) {
           "tableActionButton primary-background text-white font-size-sm px-2"
         }
       >
-        {rowData.exam_type === "ca" ? (
-          <>
-            {rowData.is_student_evaluated ? (
-              <DropDownMenuItem
-                className={
-                  "remove-button-styles w-100 dropdown-item-table p-0 rounded-2 pointer-cursor"
-                }
-                onClick={() => {
-                  if (!rowData.is_student_evaluated) {
-                    toast.custom(
-                      <ToastWarning
-                        title={"Opps Something Not Right"}
-                        description={
-                          "Looks like this student has not been accessed you will need to create student scores before updating"
-                        }
-                      />,
-                    );
-                    return;
-                  }
-                  handleShowModal(UpdateCaScores, {
-                    size: MODAL_SIZE.XL,
-                    closeOnOutsideClick: false,
-                    closeOnEscape: false,
-                  });
-                }}
-              >
-                <div>
-                  <div className="px-2 d-flex flex-row align-items-center w-100 font-size-sm  justify-content-between">
-                    <span><T>Update CA Scores</T></span>
-                    <FilePen size={16} strokeWidth={1.5} />
-                  </div>
-                </div>
-              </DropDownMenuItem>
-            ) : (
-              <DropDownMenuItem
-                className={
-                  "remove-button-styles w-100 dropdown-item-table p-0 rounded-2 pointer-cursor"
-                }
-                onClick={() => {
-                  if (rowData.is_student_evaluated) {
-                    toast.custom(
-                      <ToastWarning
-                        title={"Opps Something Not Right"}
-                        description={
-                          "Looks like this student has been accessed for further changes you can update the student scores"
-                        }
-                      />,
-                    );
-                    return;
-                  }
-                  handleShowModal(AddCaScore, {
-                    size: MODAL_SIZE.XL,
-                    closeOnOutsideClick: false,
-                    closeOnEscape: false,
-                  });
-                }}
-              >
-                <div>
-                  <div className="px-2 d-flex flex-row align-items-center w-100 font-size-sm  justify-content-between">
-                    <span><T>Add CA Scores</T></span>
-                    <FilePlus size={16} strokeWidth={1.5} />
-                  </div>
-                </div>
-              </DropDownMenuItem>
-            )}
-          </>
-        ) : (
-          <>
-            {rowData?.is_student_evaluated ? (
-              <DropDownMenuItem
-                className={
-                  "remove-button-styles w-100 dropdown-item-table p-0 rounded-2 pointer-cursor"
-                }
-                onClick={() => {
-                  if (!rowData.is_student_evaluated) {
-                    toast.custom(
-                      <ToastWarning
-                        title={"Opps Something Not Right"}
-                        description={
-                          "Looks like this student has not been accessed add student exam marks before updating"
-                        }
-                      />,
-                    );
-                    return;
-                  }
-                  handleShowModal(UpdateExamScores, {
-                    size: MODAL_SIZE.XL,
-                    closeOnOutsideClick: false,
-                    closeOnEscape: false,
-                  });
-                }}
-              >
-                <div>
-                  <div className="px-2 d-flex flex-row align-items-center w-100 font-size-sm  justify-content-between">
-                    <span><T>Update Exam Scores</T></span>
-                    <FilePen size={16} strokeWidth={1.5} />
-                  </div>
-                </div>
-              </DropDownMenuItem>
-            ) : (
-              <DropDownMenuItem
-                className={
-                  "remove-button-styles w-100 dropdown-item-table p-0 rounded-2 pointer-cursor"
-                }
-                onClick={() => {
-                  if (rowData.is_student_evaluated) {
-                    toast.custom(
-                      <ToastWarning
-                        title={"Opps Something Not Right"}
-                        description={
-                          "Looks like this student has been accessed for further changes you can update the student scores"
-                        }
-                      />,
-                    );
-                    return;
-                  }
-                  handleShowModal(AddExamScores, {
-                    size: MODAL_SIZE.XL,
-                    closeOnOutsideClick: false,
-                    closeOnEscape: false,
-                  });
-                }}
-              >
-                <div>
-                  <div className="px-2 d-flex flex-row align-items-center w-100 font-size-sm  justify-content-between">
-                    <span><T>Add Exam Scores</T></span>
-                    <FilePlus size={16} strokeWidth={1.5} />
-                  </div>
-                </div>
-              </DropDownMenuItem>
-            )}
-          </>
+        {!rowData.is_student_evaluated && (
+          <DropDownMenuItem
+            className={
+              "remove-button-styles w-100 dropdown-item-table p-0 rounded-2 pointer-cursor"
+            }
+            onClick={() => handleShowModal(isCa ? AddCaScore : AddExamScores, SCORE_MODAL)}
+          >
+            <div>
+              <div className="px-2 d-flex flex-row align-items-center w-100 font-size-sm  justify-content-between">
+                <span>{isCa ? <T>Add CA Scores</T> : <T>Add Exam Scores</T>}</span>
+                <FilePlus size={16} strokeWidth={1.5} />
+              </div>
+            </div>
+          </DropDownMenuItem>
+        )}
+        {(rowData.is_student_evaluated || rowData.pending_courses > 0) && (
+          <DropDownMenuItem
+            className={
+              "remove-button-styles w-100 dropdown-item-table p-0 rounded-2 pointer-cursor"
+            }
+            onClick={() => handleShowModal(isCa ? UpdateCaScores : UpdateExamScores, SCORE_MODAL)}
+          >
+            <div>
+              <div className="px-2 d-flex flex-row align-items-center w-100 font-size-sm  justify-content-between">
+                <span>{isCa ? <T>Update CA Scores</T> : <T>Update Exam Scores</T>}</span>
+                <FilePen size={16} strokeWidth={1.5} />
+              </div>
+            </div>
+          </DropDownMenuItem>
         )}
         <HorizontalLine />
         {rowData.exam_type === "ca" ? (

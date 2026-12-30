@@ -5,6 +5,8 @@ import ExamDefaultMaxScoreSetting from "../../../../ModalContent/Setting/Exam/Ex
 import ResitExamDefaultMaxScoreSetting from "../../../../ModalContent/Setting/Exam/ResitExamDefaultMaxScoreSetting";
 import AutoCreateExamTypesSetting, { examTypeOptionLabel } from "../../../../ModalContent/Setting/Exam/AutoCreateExamTypesSetting";
 import AutoCreateLevelsSetting from "../../../../ModalContent/Setting/AutoCreation/AutoCreateLevelsSetting";
+import ScoreEntrySetting, { scoreEntryLabel } from "../../../../ModalContent/Setting/Exam/ScoreEntrySetting";
+import LevelScoreEntrySetting from "../../../../DrawerContent/Setting/Exam/LevelScoreEntrySetting";
 import { tr } from "../../../../i18n/T";
 
 const isOn = (value) => value === true || value === 1 || value === "1" || value === "true";
@@ -75,5 +77,24 @@ export const examSettingMap = {
     editor: "modal",
     valueType: "float",
     component: ResitExamDefaultMaxScoreSetting
+  },
+  "exam.score_entry": {
+    key: "exam.score_entry",
+    order: 8,
+    editor: "modal",
+    valueType: "string",
+    component: ScoreEntrySetting,
+    formatValue: scoreEntryLabel,
+  },
+  "exam.level_score_entry": {
+    key: "exam.level_score_entry",
+    order: 9,
+    editor: "drawer",
+    valueType: "json",
+    component: LevelScoreEntrySetting,
+    disabledReason: (values) =>
+      values["exam.score_entry"] === "by_level"
+        ? null
+        : tr("Set Who Enters Exam Scores to By level to change this setting."),
   },
 };
