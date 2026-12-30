@@ -109,6 +109,19 @@ const frSettings = {
   "{{label}} must be today or a future date": "Le champ « {{label}} » doit être aujourd'hui ou une date future",
   "{{label}} must be on or after {{date}}": "Le champ « {{label}} » doit être le {{date}} ou après",
   "{{label}} must be on or before {{date}}": "Le champ « {{label}} » doit être le {{date}} ou avant",
+  "School administration": "Administration de l'école",
+  "Both": "Les deux",
+  "Scores are only entered here, on the exam candidates page.": "Les notes ne sont saisies qu'ici, sur la page des candidats aux examens.",
+  "Each teacher enters the scores of the courses they teach, in the teacher app. The school administration can only view them.": "Chaque enseignant saisit les notes des cours qu'il enseigne, dans l'application enseignant. L'administration de l'école peut seulement les consulter.",
+  "Teachers and the school administration can each add, change and remove scores.": "Les enseignants et l'administration de l'école peuvent chacun ajouter, modifier et supprimer des notes.",
+  "Each level follows the choice made for it in Score Entry by Academic Level. Levels not set there are left to the school administration.": "Chaque niveau suit le choix fait dans « Saisie des notes par niveau académique ». Les niveaux non définis restent à la charge de l'administration de l'école.",
+  "Who Enters Exam Scores": "Qui saisit les notes d'examen",
+  "Choose who enters the CA and exam scores of students. Scores already entered stay as they are. Resits are always evaluated by the school administration.": "Choisissez qui saisit les notes de CC et d'examen des étudiants. Les notes déjà saisies restent inchangées. Les rattrapages sont toujours évalués par l'administration de l'école.",
+  "Score Entry by Academic Level": "Saisie des notes par niveau académique",
+  "You haven't made any changes yet. Change at least one level to save.": "Vous n'avez encore rien modifié. Modifiez au moins un niveau pour enregistrer.",
+  "Teachers enter the scores of the courses they teach, in the teacher app. With Both, the school administration can also add, change and remove them.": "Les enseignants saisissent les notes des cours qu'ils enseignent, dans l'application enseignant. Avec « Les deux », l'administration de l'école peut aussi les ajouter, les modifier et les supprimer.",
+  "Set Who Enters Exam Scores to By level to change this setting.": "Réglez « Qui saisit les notes d'examen » sur « Par niveau » pour modifier ce paramètre.",
+  "Courses Left to Mark": "Cours restant à noter",
 };
 
 export default frSettings;
