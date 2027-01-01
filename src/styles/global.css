@@ -1376,6 +1376,9 @@ hr {
   display: inline-flex;
   align-items: center;
   gap: 0.25rem;
+  /* A full line box, so the overflow kept for the ellipsis does not cut
+     the descenders of g, j, p, q and y (line-height: 1 is only the em box). */
+  line-height: 1.5;
   overflow: hidden;
   text-overflow: ellipsis;
 }
