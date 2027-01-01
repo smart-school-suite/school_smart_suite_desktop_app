@@ -4,7 +4,6 @@ import { useGetActivationCodeTypes } from "../../hooks/activationCode/useGetActi
 import RectangleSkeleton from "../../components/SkeletonPageLoader/RectangularSkeleton";
 import { NotFoundError } from "../../components/errors/Error";
 import { formatNumber } from "../../utils/functions";
-import HorizontalDashedLine from "../../components/DashedLine/HorizonetalDashedLine";
 import { setPurchaseCodeContext } from "../../Slices/activationCode/activationCodeSlice";
 import { useDispatch, useSelector } from "react-redux";
 import { WizardStepIntro } from "../../components/CreationFlow/WizardSteps";
@@ -252,7 +251,7 @@ function PurchaseActivationCode({ handleClose, nextStep }) {
               ))}
             </div>
 
-            <HorizontalDashedLine dashed={false} color="#ccc" thickness={0.2} />
+            <div className="border-top" aria-hidden="true" />
 
             <div className="d-flex flex-row align-items-center justify-content-between">
               <span className="fw-light">Total ({totalCodes} Codes)</span>
@@ -265,7 +264,7 @@ function PurchaseActivationCode({ handleClose, nextStep }) {
             </div>
           </div>
 
-          <HorizontalDashedLine dashed={false} color="#ccc" thickness={0.5} />
+          <div className="border-top" aria-hidden="true" />
 
           <div className="d-flex flex-row align-items-center justify-content-between p-2">
             <Button variant="ghost" onClick={() => handleClose && handleClose()}>
