@@ -134,3 +134,9 @@ export const getStudentCreationOptions = async () => {
   const response = await axiosInstance.get("student/creation-options");
   return response.data;
 };
+
+// Every enrolment of the student, oldest first (branch, specialty, level, year, status, dates).
+export const getStudentEnrollments = async (studentId) => {
+  const response = await axiosInstance.get(`student/${studentId}/enrollments`);
+  return response.data;
+};

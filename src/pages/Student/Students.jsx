@@ -1,4 +1,4 @@
-import { CircleCheck, CircleOff, FilePen, ReceiptText, Trash, Trash2, UserRoundArrowLeft, UserRoundMinus, UserRoundPlus, ArrowUpFromLine } from "lucide-react";
+import { ArrowLeftRight, CircleCheck, CircleOff, FilePen, ReceiptText, Trash, Trash2, UserRoundArrowLeft, UserRoundMinus, UserRoundPlus, ArrowUpFromLine } from "lucide-react";
 import HorizontalLine from "../../components/DashedLine/HorizontalLine";
 import {
   useCallback,
@@ -27,6 +27,7 @@ import CustomTooltip from "../../components/Tooltips/Tooltip";
 import CreateStudent from "../../DrawerContent/Student/CreateStudent";
 import { DRAWER_SIZE } from "@/constants/ui";
 import StudentDetails from "../../DrawerContent/Student/StudentDetails";
+import RequestTransfer from "../../DrawerContent/StudentTransfer/RequestTransfer";
 import UpdateStudent from "../../DrawerContent/Student/UpdateStudent";
 import { useGetStudents } from "../../hooks/student/useGetStudent";
 import { StudentIcon } from "../../icons/Icons";
@@ -284,6 +285,7 @@ export function ActionComponent(props) {
       placement = "right",
       closeOnOutsideClick = true,
       showHeader = true,
+      size,
     } = options;
 
     setDrawerConfig({
@@ -292,6 +294,7 @@ export function ActionComponent(props) {
       placement,
       closeOnOutsideClick,
       showHeader,
+      size,
     });
     setShowDrawer(true);
   };
@@ -359,6 +362,25 @@ export function ActionComponent(props) {
             <div className="px-2 d-flex flex-row align-items-center w-100 font-size-sm  justify-content-between">
               <span><T>Mark As Drop-out</T></span>
               <UserRoundArrowLeft size={16} strokeWidth={1.5} />
+            </div>
+          </div>
+        </DropDownMenuItem>
+        <HorizontalLine />
+        <DropDownMenuItem
+          className={
+            "remove-button-styles w-100 dropdown-item-table p-0 rounded-2 pointer-cursor"
+          }
+          onClick={() =>
+            handleShowDrawer(RequestTransfer, {
+              title: tr("Request transfer"),
+              size: DRAWER_SIZE.LG,
+            })
+          }
+        >
+          <div>
+            <div className="px-2 d-flex flex-row align-items-center w-100 font-size-sm  justify-content-between">
+              <span><T>Request Transfer</T></span>
+              <ArrowLeftRight size={16} strokeWidth={1.5} />
             </div>
           </div>
         </DropDownMenuItem>
@@ -432,6 +454,7 @@ export function ActionComponent(props) {
         title={drawerConfig.title}
         closeOnOutsideClick={drawerConfig.closeOnOutsideClick}
         showHeader={drawerConfig.showHeader}
+        size={drawerConfig.size}
       >
         {drawerConfig.component && (
           <drawerConfig.component

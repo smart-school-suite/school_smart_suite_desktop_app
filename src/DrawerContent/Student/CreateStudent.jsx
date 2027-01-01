@@ -52,7 +52,8 @@ const fullNameOf = (student) => [student.first_name.trim(), student.last_name.tr
 const matches = (specialty, query) =>
   matchesQuery([specialty.specialty_name, specialty.level_name, specialty.department_name], query);
 
-function SpecialtyCard({ specialty, selected, onSelect }) {
+/** A specialty to choose, with its level and department; `aside` replaces the student count. */
+export function SpecialtyCard({ specialty, selected, onSelect, aside }) {
   return (
     <div
       role="button"
@@ -100,14 +101,14 @@ function SpecialtyCard({ specialty, selected, onSelect }) {
       {selected ? (
         <CircleCheck size={16} className="text-primary-500 flex-shrink-0" />
       ) : (
-        <span className="font-size-xs text-iron-400 text-nowrap">{studentsLabel(specialty.students_count ?? 0)}</span>
+        <span className="font-size-xs text-iron-400 text-nowrap">{aside ?? studentsLabel(specialty.students_count ?? 0)}</span>
       )}
     </div>
   );
 }
 
 /** Single-choice pills for short lists (gender, relationship, batch). */
-function ChoiceChips({ items, value, onChange, disabled, allowClear = false }) {
+export function ChoiceChips({ items, value, onChange, disabled, allowClear = false }) {
   return (
     <div className="d-flex flex-wrap gap-2">
       {items.map((item) => {
@@ -177,7 +178,7 @@ function GenderTiles({ items, value, onChange, disabled }) {
 }
 
 /** Intake batches as tiles; the newest (first) is tagged. */
-function BatchTiles({ items, value, onChange, disabled }) {
+export function BatchTiles({ items, value, onChange, disabled }) {
   return (
     <div className="semester-choices d-grid gap-2">
       {items.map((item, index) => {
@@ -236,7 +237,7 @@ function AddedList({ students, open, onToggle }) {
   );
 }
 
-function Field({ label, optional, children }) {
+export function Field({ label, optional, children }) {
   return (
     <div className="d-flex flex-column gap-1">
       <label className="font-size-sm">
@@ -640,6 +641,12 @@ function CreateStudent({ handleClose }) {
                           ]
                             .filter(Boolean)
                             .join(" · ")}
+                        </span>
+                        {/* The year they are enrolled and billed in: the specialty's current academic year. */}
+                        <span className="font-size-xs text-iron-500 text-truncate">
+                          {specialty.academic_year?.name
+                            ? tr("Academic year {{name}}", { name: specialty.academic_year.name })
+                            : tr("No academic year yet: it is set once one is created")}
                         </span>
                       </div>
                       <Button variant="link" className="flex-shrink-0" onClick={() => setStep(1)} disabled={isPending}>
