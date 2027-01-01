@@ -1,50 +1,30 @@
 import { useTranslation } from "react-i18next";
+import { LogOut } from "lucide-react";
 import { useLogout } from "../../hooks/auth/useLogout";
-import Button, { CloseButton } from "../../components/Buttons/Button";
+import ConfirmDialog from "../../components/Modals/ConfirmDialog";
+
+/** Confirms signing out. Built on the shared ConfirmDialog so it follows the theme in light and dark mode. */
 function Logout({ handleClose }) {
   const { t } = useTranslation();
-  const { mutate:logout, isPending } = useLogout();
-  const handleLogout = () => {
-     logout();
-  }
+  const { mutate: logout, isPending } = useLogout();
   return (
-    <>
-      <div className="w-100">
-        <div
-          className="border-bottom rounded-top-4 p-2 d-flex flex-column justify-content-center"
-          style={{ height: "6dvh", background: "#f9f9f9" }}
-        >
-          <div className="d-flex flex-row align-items-center justify-content-between">
-            <div>
-              <span className="font-size-sm fw-semibold">
-                {t("logout.title")}
-              </span>
-            </div>
-            <CloseButton onClick={() => handleClose()} />
-          </div>
-        </div>
-        <div className="px-1 d-flex flex-column gap-2 font-size-sm pt-3">
-          <span className="fw-semibold">{t("logout.heading")}</span>
-          <p>{t("logout.body")}</p>
-        </div>
-        <div className="mt-auto border-top p-2" style={{ height: "8dvh" }}>
-          <div className="d-flex flex-row align-items-center justify-content-end gap-2 w-100">
-            <Button variant="secondary" className="w-50" onClick={handleClose}>
-              {t("cancel")}
-            </Button>
-            <Button
-              className="w-50"
-              onClick={() => {
-                handleLogout();
-              }}
-              loading={isPending}
-            >
-              {t("logout.confirm")}
-            </Button>
-          </div>
-        </div>
+    <ConfirmDialog
+      icon={LogOut}
+      title={t("logout.title")}
+      confirmLabel={t("logout.confirm")}
+      cancelLabel={t("cancel")}
+      onConfirm={() => logout()}
+      onCancel={handleClose}
+      cancelDisabled={isPending}
+      isPending={isPending}
+    >
+      <div className="d-flex flex-column gap-1">
+        <span className="fw-semibold">{t("logout.heading")}</span>
+        <p className="m-0 text-iron-600" style={{ lineHeight: 1.6 }}>
+          {t("logout.body")}
+        </p>
       </div>
-    </>
+    </ConfirmDialog>
   );
 }
 export default Logout;
