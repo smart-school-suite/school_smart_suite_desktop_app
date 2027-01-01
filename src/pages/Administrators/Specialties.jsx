@@ -1,3 +1,4 @@
+import { DRAWER_SIZE } from "@/constants/ui";
 import { MODAL_SIZE } from "@/constants/ui";
 import { ArrowUpFromLine, CircleCheck, CircleOff, FilePen, ReceiptText, Trash, Trash2 } from "lucide-react";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
@@ -123,7 +124,7 @@ function Specialties() {
                 title={tr("Create Specialty")}
                 placement="right"
                 drawerChildren={CreateSpecialty}
-                size="lg"
+                size={DRAWER_SIZE.MD}
               >
                 <Button className="text-capitalize">
                   <span><T>Create Specialty</T></span>
@@ -162,7 +163,7 @@ function Specialties() {
                   title={tr("Create Specialty")}
                   placement="right"
                   drawerChildren={CreateSpecialty}
-                  size="lg"
+                  size={DRAWER_SIZE.MD}
                 >
                   <Button className="text-capitalize">
                     <span><T>Create Specialty</T></span>
