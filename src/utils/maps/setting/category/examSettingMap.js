@@ -97,4 +97,11 @@ export const examSettingMap = {
         ? null
         : tr("Set Who Enters Exam Scores to By level to change this setting."),
   },
+  "exam.publish_before_full_evaluation": {
+    key: "exam.publish_before_full_evaluation",
+    order: 10,
+    editor: "switch",
+    valueType: "boolean",
+    component: Switch
+  },
 };
