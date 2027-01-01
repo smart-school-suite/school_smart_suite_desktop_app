@@ -75,6 +75,7 @@ export const StudentRoutes = [
   "/parents",
   "/student-batches",
   "/studentDropout",
+  "/student-transfers",
 ];
 
 export const electionRoutes = [

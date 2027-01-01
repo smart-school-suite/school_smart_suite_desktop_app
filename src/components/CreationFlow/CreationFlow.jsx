@@ -30,9 +30,11 @@ export function FlowStep({ number, total, title, context, tip, children }) {
   return (
     <section className="d-flex flex-column gap-2" aria-label={tr("Step {{number}} of {{total}}: {{title}}", { number, total, title })}>
       <div className="d-flex flex-column">
-        <span className="font-size-xs text-iron-400" aria-live="polite">
-          Step {number} of {total}
-        </span>
+        {total > 1 && (
+          <span className="font-size-xs text-iron-400" aria-live="polite">
+            Step {number} of {total}
+          </span>
+        )}
         <span className="fw-semibold font-size-md">{title}</span>
         {context && <span className="font-size-xs text-iron-500 text-truncate text-capitalize">{context}</span>}
       </div>

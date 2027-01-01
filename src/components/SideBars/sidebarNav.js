@@ -1,5 +1,6 @@
 import {
   Activity,
+  ArrowLeftRight,
   Award,
   BarChart2,
   BookOpen,
@@ -152,6 +153,7 @@ export const sideBarData = [
     menuItems: [
       { title: "Students", icon: Users, path: "/students" },
       { title: "Dropouts", icon: UserX, path: "/studentDropout" },
+      { title: "Transfers", icon: ArrowLeftRight, path: "/student-transfers" },
       { title: "Guardians", icon: Users, path: "/parents" },
       { title: "Batches", icon: Boxes, path: "/student-batches" },
     ],

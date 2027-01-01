@@ -60,6 +60,7 @@ const fr = {
     Students: "Étudiants",
     Teachers: "Enseignants",
     Timetable: "Emploi du temps",
+    Transfers: "Transferts",
     "Tuition Fees": "Frais de scolarité",
   },
   pages: {

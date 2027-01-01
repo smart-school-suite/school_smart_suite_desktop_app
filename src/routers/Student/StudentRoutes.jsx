@@ -4,6 +4,7 @@ const Parents = React.lazy(() => import("../../pages/Student/Parents"));
 const Students = React.lazy(() => import("../../pages/Student/Students"));
 const StudentBatches = React.lazy(() => import("../../pages/Student/StudentBatches"));
 const StudentDropouts = React.lazy(() => import("../../pages/Student/StudentDropouts"));
+const StudentTransfers = React.lazy(() => import("../../pages/Student/StudentTransfers"));
 const StudentRoutes = [
     <Route key={"parents"} path="/parents" element={
         <Suspense>
@@ -19,6 +20,11 @@ const StudentRoutes = [
          </Suspense>
       }
     />,
+    <Route key={"studentTransfers"} path="/student-transfers" element={
+        <Suspense>
+            <StudentTransfers />
+        </Suspense>
+    }/>,
     <Route key={"students"} path="/students" element={
         <Suspense>
             <Students />

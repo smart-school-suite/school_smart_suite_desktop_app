@@ -6,6 +6,8 @@ import ProfileAvatar, { getInitials } from "../../components/Profile/ProfileAvat
 import { Badge, BADGE_VARIANT } from "../../components/Renderer/badges";
 import RectangleSkeleton from "../../components/SkeletonPageLoader/RectangularSkeleton";
 import { useGetStudentDetails } from "../../hooks/student/useGetStudentDetails";
+import { useGetStudentEnrollments } from "../../hooks/student/useGetStudentEnrollments";
+import EnrollmentHistory from "../../components/Student/EnrollmentHistory";
 import { DAY } from "../../ModalContent/ActivationCode/ActivationParts";
 import { assetUrl } from "../../utils/assets";
 import { Fact, Section, show } from "../../components/Details/DetailParts";
@@ -79,6 +81,7 @@ function DetailsSkeleton() {
 function StudentDetails({ handleClose, drawerData }) {
   const { id: studentId } = drawerData ?? {};
   const { data, isLoading, error } = useGetStudentDetails(studentId);
+  const { data: enrollmentData, isLoading: enrollmentsLoading } = useGetStudentEnrollments(studentId);
   const s = data?.data ?? {};
   const name = s.name || [s.first_name, s.last_name].filter(Boolean).join(" ");
   const guardian = s.guardian;
@@ -140,6 +143,14 @@ function StudentDetails({ handleClose, drawerData }) {
                 <Row label={tr("Admitted")}>{formatDate(s.created_at, DAY)}</Row>
                 <Row label={tr("Heard about us")}>{show(translateName(s.student_source?.name))}</Row>
               </div>
+            </Section>
+
+            <Section title={tr("Enrolment history")}>
+              {enrollmentsLoading ? (
+                <RectangleSkeleton width="100%" height="4rem" />
+              ) : (
+                <EnrollmentHistory enrollments={enrollmentData?.data ?? []} />
+              )}
             </Section>
 
             <Section title={tr("Personal")}>
