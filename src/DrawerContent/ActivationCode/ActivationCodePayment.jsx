@@ -159,8 +159,8 @@ function MethodCard({
         transition={{ type: "spring", stiffness: 400, damping: 25 }}
         className={`card d-flex flex-column gap-3 pointer-cursor ${
           isSelected
-            ? "border-1 border-primary-500 bg-primary-100"
-            : "border-none border bg-white"
+            ? "border-1 border-primary-500 bg-primary-50"
+            : "border"
         }`}
         style={{
           padding: "0.7rem",
@@ -230,7 +230,8 @@ function MethodCard({
           </div>
         </div>
 
-        <HorizontalDashedLine dashed={false} color="#ccc" thickness={0.2} />
+        {/* A themed divider: the fixed #ccc line was too bright on a dark card. */}
+        <div className="border-top" aria-hidden="true" />
 
         <div className="d-flex flex-row align-items-center gap-2">
           <div className="d-flex flex-row align-items-start gap-1">

@@ -2562,6 +2562,10 @@ textarea::-webkit-scrollbar-thumb:hover {
 .app-sidebar__subrow,
 .app-sidebar__rail-item,
 .app-sidebar__popover-item {
+  /* A full line box: the labels truncate (overflow hidden), and at
+     line-height 1 that cut the descenders of g, j, p, q and y. The rows
+     have fixed heights, so this does not move anything. */
+  line-height: 1.5;
   background-color: transparent;
   text-decoration: none;
   transition: background-color 0.12s ease, color 0.12s ease;

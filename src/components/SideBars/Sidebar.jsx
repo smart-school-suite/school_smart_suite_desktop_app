@@ -60,7 +60,7 @@ const SIDEBAR_TONE = {
 const sidebarTone = (darkMode) => SIDEBAR_TONE[darkMode ? "dark" : "light"];
 
 const ROW_CLASS =
-  "app-sidebar__row d-flex align-items-center gap-2-5 w-100 px-2 border-0 rounded-2 text-start cursor-pointer font-size-sm lh-none";
+  "app-sidebar__row d-flex align-items-center gap-2-5 w-100 px-2 border-0 rounded-2 text-start cursor-pointer font-size-sm";
 const RAIL_ITEM_CLASS =
   "app-sidebar__rail-item d-grid place-items-center p-0 border-0 rounded-3 cursor-pointer";
 const ICON_PROPS = { size: 16, strokeWidth: 1.6 };
@@ -217,7 +217,7 @@ function SideBarLg({ darkMode, onCollapse }) {
                           <NavLink
                             to={item.path}
                             className={() =>
-                              `app-sidebar__subrow d-flex align-items-center px-2 rounded-2 text-truncate font-size-sm lh-none ${
+                              `app-sidebar__subrow d-flex align-items-center px-2 rounded-2 text-truncate font-size-sm ${
                                 isRouteActive(item, pathname) ? tone.selected : tone.idle
                               }`
                             }
@@ -382,7 +382,7 @@ function SideBarSmTab({ items, darkMode }) {
                     <button
                       type="button"
                       key={item.path}
-                      className={`app-sidebar__popover-item d-flex align-items-center gap-2 w-100 px-2 border-0 rounded-2 text-start text-nowrap cursor-pointer lh-none ${
+                      className={`app-sidebar__popover-item d-flex align-items-center gap-2 w-100 px-2 border-0 rounded-2 text-start text-nowrap cursor-pointer ${
                         itemActive ? tone.selected : tone.idle
                       }`}
                       onClick={() => {
