@@ -14,6 +14,7 @@ function HorizontalLine({
   inset = "0.25rem",
   className = "",
   style,
+  themed = true, // follow the theme's line colour in dark mode (see .app-divider)
 }) {
   return (
     <div
@@ -33,6 +34,7 @@ function HorizontalLine({
         style={{ display: "block", overflow: "visible" }}
       >
         <line
+          className={themed ? "app-divider" : undefined}
           x1="0"
           y1="50%"
           x2="100%"

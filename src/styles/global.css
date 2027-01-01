@@ -5842,6 +5842,13 @@ textarea::-webkit-scrollbar-thumb:hover {
 [data-bs-theme="dark"] .dialog-header.bg-iron-50 {
   background-color: var(--surface-card) !important;
 }
+/* Dividers (HorizontalLine, HorizontalDashedLine, VerticalDashedLine) are SVG
+   lines whose callers pass a fixed light grey (#ccc, #ddd, #eee) or black. In
+   dark mode those glare or vanish, so they take the same line colour as
+   borders. CSS beats the stroke attribute; pass themed={false} to keep one. */
+[data-bs-theme="dark"] line.app-divider {
+  stroke: var(--line);
+}
 /* Checkout drawers (activation codes, subscription): a grey canvas behind
    white cards in light mode. Keep that depth in dark mode: the canvas sinks
    to the page colour and the cards rise, instead of the canvas being the
