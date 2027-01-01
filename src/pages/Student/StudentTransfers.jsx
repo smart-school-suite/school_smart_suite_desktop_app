@@ -9,7 +9,7 @@ import EmptyState from "../../components/errors/EmptyState";
 import QueryErrorState from "../../components/errors/QueryErrorState";
 import CustomModal from "../../components/Modals/Modal";
 import RectangleSkeleton from "../../components/SkeletonPageLoader/RectangularSkeleton";
-import { branchLabel } from "../../components/Student/TransferParts";
+import { branchLabel, TRANSFER_STATUS } from "../../components/Student/TransferParts";
 import { TableFilterLayout } from "../../components/TableFilters/TableFilterPanel";
 import TableToolbar from "../../components/TableFilters/TableToolbar";
 import { useTableFilters } from "../../components/TableFilters/useTableFilters";
@@ -23,133 +23,100 @@ import { studentTransferColDefs } from "../../utils/table/colDefs/studentTransfe
 import { DRAWER_SIZE, MODAL_SIZE } from "@/constants/ui";
 import T, { tr } from "../../i18n/T";
 
-const DIRECTIONS = [
-  { key: "incoming", get label() { return tr("Incoming"); } },
-  { key: "outgoing", get label() { return tr("Outgoing"); } },
-];
+const statusLabel = (status) => TRANSFER_STATUS[status]?.label ?? status;
 
-const STATUSES = [
-  { key: "pending", get label() { return tr("Pending"); } },
-  { key: "approved", get label() { return tr("Approved"); } },
-  { key: "rejected", get label() { return tr("Rejected"); } },
-  { key: "cancelled", get label() { return tr("Cancelled"); } },
-  { key: "all", get label() { return tr("All"); } },
-];
-
-const EMPTY = {
-  incoming: {
-    get title() { return tr("No transfer requests received"); },
-    get description() { return tr("When another school or branch asks to transfer a student to you, the request appears here for you to review."); },
-  },
-  outgoing: {
-    get title() { return tr("No transfer requests sent"); },
-    get description() { return tr("Ask another school or branch to take one of your students in. They review the student's record and decide."); },
-  },
-};
-
-/** Segmented tabs with counts, as on the office holders page. */
-function Tabs({ items, value, onChange, counts, label }) {
-  return (
-    <div className="d-flex flex-row align-items-center gap-1 bg-white border rounded-3 p-1" role="tablist" aria-label={label}>
-      {items.map((item) => (
-        <button
-          key={item.key}
-          type="button"
-          role="tab"
-          aria-selected={value === item.key}
-          onClick={() => onChange(item.key)}
-          className={`border-none rounded-2 font-size-xs px-2 py-1 d-flex flex-row gap-1 ${value === item.key ? "bg-primary-50 text-primary-600 fw-semibold" : "bg-transparent text-iron-500"}`}
-        >
-          <span>{item.label}</span>
-          {counts && <span className={value === item.key ? "text-primary-500" : "text-iron-400"}>{counts[item.key] ?? 0}</span>}
-        </button>
-      ))}
-    </div>
-  );
-}
-
+// One row per request, received or sent, with text fields the search and filters can use.
 const flatten = (request, direction) => ({
   ...request,
+  direction,
+  direction_label: direction === "incoming" ? tr("Incoming") : tr("Outgoing"),
+  status_label: statusLabel(request.status),
   student_name: request.student?.name,
   matricule: request.student?.matricule,
-  school: branchLabel(direction === "incoming" ? request.from_school_branch : request.to_school_branch),
+  from_school: branchLabel(request.from_school_branch),
+  to_school: branchLabel(request.to_school_branch),
   placement: [request.from_placement?.specialty, request.from_placement?.level].filter(Boolean).join(" · "),
-  direction,
 });
 
+// Pending first (they need a decision), then newest.
+const byUrgency = (a, b) =>
+  Number(b.status === "pending") - Number(a.status === "pending") ||
+  String(b.requested_at ?? "").localeCompare(String(a.requested_at ?? ""));
+
 /**
- * Transfer requests between school branches. Incoming: other branches ask
- * to send a student here, and this branch approves or rejects. Outgoing:
- * requests this branch sent, which it can cancel while they are pending.
+ * Transfer requests between school branches, received and sent, in one
+ * table with the usual search, filters, export and column settings. A
+ * received request is approved or rejected here; a sent one can be
+ * cancelled while it is pending.
  */
 function StudentTransfers() {
   const darkMode = useSelector((state) => state.theme.darkMode);
-  const [direction, setDirection] = useState("incoming");
-  const [status, setStatus] = useState("pending");
   const [showRequest, setShowRequest] = useState(false);
-  const tableRef = useRef();
-  const filters = useTableFilters(`student/student-transfers-${direction}`, tableRef);
+  const tableRef = useRef(null);
+  const tableWrapperRef = useRef(null);
+  const filters = useTableFilters("student/student-transfers", tableRef);
   const incoming = useGetTransferRequests("incoming");
   const outgoing = useGetTransferRequests("outgoing");
-  const current = direction === "incoming" ? incoming : outgoing;
+  const isLoading = incoming.isLoading || outgoing.isLoading;
+  const error = incoming.error || outgoing.error;
 
-  const all = useMemo(() => (current.data?.data ?? []).map((request) => flatten(request, direction)), [current.data, direction]);
-  const rows = useMemo(() => (status === "all" ? all : all.filter((request) => request.status === status)), [all, status]);
-  const statusCounts = useMemo(
-    () => all.reduce((counts, request) => ({ ...counts, [request.status]: (counts[request.status] ?? 0) + 1 }), { all: all.length }),
-    [all],
+  const rows = useMemo(
+    () =>
+      [
+        ...(incoming.data?.data ?? []).map((request) => flatten(request, "incoming")),
+        ...(outgoing.data?.data ?? []).map((request) => flatten(request, "outgoing")),
+      ].sort(byUrgency),
+    [incoming.data, outgoing.data],
   );
-  const pendingCount = (query) => (query.data?.data ?? []).filter((request) => request.status === "pending").length;
-  const directionCounts = { incoming: pendingCount(incoming), outgoing: pendingCount(outgoing) };
-  const colDefs = useMemo(() => studentTransferColDefs({ ActionComponent, direction }), [direction]);
+  const colDefs = useMemo(() => studentTransferColDefs({ ActionComponent }), []);
+  const openRequest = () => setShowRequest(true);
 
   return (
-    <main className="main-container gap-2">
-      <div className="d-flex flex-column gap-2 h-100">
-        <div className="page-head page-head--bar">
-          <div className="d-flex align-items-center gap-2">
-            <div
-              className={`${darkMode ? "dark-mode-active" : "light-mode-active"} d-flex justify-content-center align-items-center`}
-              style={{ width: "2rem", height: "2rem", borderRadius: "0.5rem" }}
-            >
-              <ArrowLeftRight size={16} strokeWidth={1.75} />
-            </div>
-            <span className="fw-semibold font-size-sm"><T>Student Transfers</T></span>
+    <main className="main-container gap-2 h-100">
+      <div className="page-head page-head--bar">
+        <div className="d-flex align-items-center gap-2">
+          <div
+            className={`${darkMode ? "dark-mode-active" : "light-mode-active"} d-flex justify-content-center align-items-center`}
+            style={{ width: "2rem", height: "2rem", borderRadius: "0.5rem" }}
+          >
+            <ArrowLeftRight size={16} strokeWidth={1.75} />
           </div>
-          <Button icon={ArrowLeftRight} onClick={() => setShowRequest(true)}>
-            <T>Request transfer</T>
-          </Button>
+          <span className="fw-semibold font-size-sm"><T>Student Transfers</T></span>
         </div>
-
-        <div className="d-flex flex-row flex-wrap align-items-center justify-content-between gap-2">
-          <Tabs items={DIRECTIONS} value={direction} onChange={setDirection} counts={directionCounts} label={tr("Direction")} />
-          <Tabs items={STATUSES} value={status} onChange={setStatus} counts={statusCounts} label={tr("Status")} />
-        </div>
-
-        {current.isLoading ? (
-          <RectangleSkeleton width="100%" height="100%" speed={0.5} />
-        ) : current.error ? (
-          <QueryErrorState error={current.error} fallbackTitle={tr("Couldn't load the transfer requests")} onRetry={current.refetch} />
-        ) : all.length === 0 ? (
-          <EmptyState
-            title={EMPTY[direction].title}
-            description={EMPTY[direction].description}
-            height="60dvh"
-            actions={
-              direction === "outgoing" ? (
-                <Button icon={ArrowLeftRight} onClick={() => setShowRequest(true)}><T>Request transfer</T></Button>
-              ) : null
-            }
-          />
-        ) : (
-          <>
-            <TableToolbar filters={filters} tableRef={tableRef} searchPlaceholder={tr("Search student or school")} />
-            <TableFilterLayout filters={filters}>
-              <Table {...filters.gridProps} colDefs={colDefs} rowData={rows} ref={tableRef} selectable={false} />
-            </TableFilterLayout>
-          </>
-        )}
+        <Button className="text-capitalize" onClick={openRequest}>
+          <T>Request transfer</T>
+        </Button>
       </div>
+
+      {isLoading ? (
+        <div className="flex-grow-1 w-100 h-100">
+          <RectangleSkeleton width="100%" height="100%" speed={0.5} />
+        </div>
+      ) : error ? (
+        <QueryErrorState
+          error={error}
+          fallbackTitle={tr("Couldn't load the transfer requests")}
+          onRetry={() => { incoming.refetch(); outgoing.refetch(); }}
+        />
+      ) : rows.length === 0 ? (
+        <EmptyState
+          title={tr("No transfer requests yet")}
+          description={tr("Requests you send to another school or branch, and requests they send you, appear here.")}
+          height="60dvh"
+          actions={<Button onClick={openRequest}><T>Request transfer</T></Button>}
+        />
+      ) : (
+        <div className="d-flex flex-column gap-2 h-100" style={{ minHeight: 0 }}>
+          <TableToolbar
+            filters={filters}
+            tableRef={tableRef}
+            searchPlaceholder={tr("Search student, matricule, school or reason")}
+          />
+          <TableFilterLayout filters={filters} tableWrapperRef={tableWrapperRef}>
+            <Table {...filters.gridProps} colDefs={colDefs} rowData={rows} ref={tableRef} selectable={false} />
+          </TableFilterLayout>
+        </div>
+      )}
 
       <Drawer isOpen={showRequest} onClose={() => setShowRequest(false)} title={tr("Request transfer")} size={DRAWER_SIZE.LG}>
         {showRequest && <RequestTransfer handleClose={() => setShowRequest(false)} />}

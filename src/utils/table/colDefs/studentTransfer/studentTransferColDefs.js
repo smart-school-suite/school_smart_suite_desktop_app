@@ -1,27 +1,30 @@
 import { textColumn, actionsColumn, dateColumn } from "@/utils/table/columns";
 import TextComponent from "../../../../components/DataTableComponents/TextComponent";
 import { tr } from "../../../../i18n/T";
-import { TransferStatusRenderer } from "../../../../components/Student/TransferParts";
+import { TransferDirectionRenderer, TransferStatusRenderer } from "../../../../components/Student/TransferParts";
+
+const FREE_TEXT = { preserveCase: true };
 
 /**
- * Transfer requests, as flattened by the Transfers page: `school` is the
- * other side (the sender for incoming, the receiver for outgoing).
+ * Transfer requests, received and sent, as flattened by the Transfers page.
+ * Direction and status come first so they are the default quick filters;
+ * their fields hold readable labels, the badges read the raw values.
  */
-export function studentTransferColDefs({ ActionComponent, direction }) {
+export function studentTransferColDefs({ ActionComponent }) {
   return [
+    textColumn({ field: "direction_label", headerName: tr("Direction"), cellRenderer: TransferDirectionRenderer }),
+    textColumn({ field: "status_label", headerName: tr("Status"), cellRenderer: TransferStatusRenderer }),
     textColumn({ field: "student_name", headerName: tr("Student"), cellRenderer: TextComponent }),
     textColumn({ field: "matricule", headerName: tr("Matricule"), cellRenderer: TextComponent }),
-    textColumn({
-      field: "school",
-      headerName: direction === "incoming" ? tr("From") : tr("To"),
-      cellRenderer: TextComponent, cellRendererParams: { preserveCase: true },
-    }),
-    textColumn({ field: "placement", headerName: tr("Studies now"), cellRenderer: TextComponent, cellRendererParams: { preserveCase: true } }),
-    textColumn({ field: "reason", headerName: tr("Reason"), cellRenderer: TextComponent, cellRendererParams: { preserveCase: true } }),
-    textColumn({ field: "status", headerName: tr("Status"), cellRenderer: TransferStatusRenderer }),
+    textColumn({ field: "from_school", headerName: tr("From"), cellRenderer: TextComponent, cellRendererParams: FREE_TEXT }),
+    textColumn({ field: "to_school", headerName: tr("To"), cellRenderer: TextComponent, cellRendererParams: FREE_TEXT }),
+    textColumn({ field: "placement", headerName: tr("Specialty"), cellRenderer: TextComponent, cellRendererParams: FREE_TEXT }),
+    textColumn({ field: "reason", headerName: tr("Reason"), cellRenderer: TextComponent, cellRendererParams: FREE_TEXT }),
     textColumn({ field: "requested_by", headerName: tr("Requested by"), hide: true, cellRenderer: TextComponent }),
     dateColumn({ field: "requested_at", headerName: tr("Requested on"), format: "dd/MM/yyyy" }),
+    textColumn({ field: "decided_by", headerName: tr("Decided by"), hide: true, cellRenderer: TextComponent }),
     dateColumn({ field: "decided_at", headerName: tr("Decided on"), format: "dd/MM/yyyy", hide: true }),
+    textColumn({ field: "decision_note", headerName: tr("Decision note"), hide: true, cellRenderer: TextComponent, cellRendererParams: FREE_TEXT }),
     actionsColumn({ cellRenderer: ActionComponent }),
   ];
 }
