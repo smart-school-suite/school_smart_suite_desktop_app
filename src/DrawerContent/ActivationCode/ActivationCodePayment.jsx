@@ -1,6 +1,5 @@
 import { ArrowLeft, Check, Minus } from "lucide-react";
 import { formatNumber } from "../../utils/functions";
-import HorizontalDashedLine from "../../components/DashedLine/HorizonetalDashedLine";
 import { Fragment, useState } from "react";
 import { useSelector } from "react-redux";
 import { WizardStepIntro } from "../../components/CreationFlow/WizardSteps";
@@ -79,7 +78,7 @@ function ActivationCodePayment({ handleClose, previousStep }) {
       </div>
       <div className="drawer-footer">
         <div className="d-flex flex-column w-100">
-          <HorizontalDashedLine dashed={false} color="#ccc" thickness={0.5} />
+          <div className="border-top" aria-hidden="true" />
           <div className="d-flex flex-row align-items-center justify-content-between p-2 font-size-sm">
             <Button variant="ghost" icon={ArrowLeft} onClick={() => previousStep()}>
               <T>Back to codes</T>
