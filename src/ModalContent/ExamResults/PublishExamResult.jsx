@@ -13,8 +13,10 @@ const MODES = [
 ];
 
 /**
- * Publishes an exam's results, now or at a set time. Only offered once every
- * candidate is evaluated; the API checks again.
+ * Publishes an exam's results, now or at a set time. Offered once every
+ * candidate is evaluated, or earlier when the school turned on "Publish
+ * Results Before Every Candidate Is Evaluated" (the exam row's can_publish);
+ * the API checks again.
  */
 function PublishExamResult({ handleClose, rowData }) {
   const { mutate: publish, isPending } = usePublishExamResult(handleClose);
@@ -29,7 +31,9 @@ function PublishExamResult({ handleClose, rowData }) {
   const status = rowData?.publication_status;
   const rescheduling = status === "scheduled";
   const published = status === "published";
-  const ready = Boolean(rowData?.is_ready_to_publish) && !published;
+  const ready = Boolean(rowData?.can_publish ?? rowData?.is_ready_to_publish) && !published;
+  const total = rowData?.total_candidates ?? 0;
+  const early = ready && pending > 0;
 
   const handleConfirm = () => {
     clearFormError();
@@ -46,9 +50,13 @@ function PublishExamResult({ handleClose, rowData }) {
       description={
         published
           ? tr("These results are already published. Students can see them.")
+          : early
+          ? tr("{{pending}} of {{total}} candidates are not evaluated yet. Those evaluated see their results when they're released; each of the others sees theirs, and is notified, once their last mark is entered.", { pending, total })
           : ready
-          ? tr("Results of {{value}} for {{value2}} candidates will be released to students. Once released, they stay published.", { value: rowData?.exam_name ?? tr("this exam"), value2: rowData?.total_candidates ?? 0 })
-          : tr("{{pending}} {{value}} not been evaluated yet. Evaluate every candidate before publishing.", { pending, value: pending === 1 ? tr("candidate has") : tr("candidates have") })
+          ? tr("Results of {{value}} for {{value2}} candidates will be released to students. Once released, they stay published.", { value: rowData?.exam_name ?? tr("this exam"), value2: total })
+          : total === 0
+          ? tr("This exam has no candidates, so there are no results to publish.")
+          : tr("{{pending}} {{value}} not been evaluated yet. Evaluate every candidate before publishing, or turn on Publish Results Before Every Candidate Is Evaluated in the exam settings.", { pending, value: pending === 1 ? tr("candidate has") : tr("candidates have") })
       }
       confirmLabel={scheduled ? tr("Schedule") : tr("Publish")}
       onConfirm={handleConfirm}

@@ -27,6 +27,8 @@ const STATUS_NOTE = {
   get scheduled() { return tr("Students will see their results at the time below."); },
   get ready_to_publish() { return tr("Every candidate is evaluated. The results can be published."); },
   get pending_evaluation() { return tr("Results can be published once every candidate is evaluated."); },
+  // The school publishes before every candidate is evaluated.
+  get pending_evaluation_publishable() { return tr("Some candidates are not evaluated yet. Your exam settings allow publishing now: each of them sees their result once evaluated."); },
 };
 
 /** The exam these details are for, as a quiet header. */
@@ -95,7 +97,9 @@ function ExamPublicationDetails({ drawerData, handleClose }) {
                   <span className="fw-semibold"><T>Publication</T></span>
                   <Badge status={status} context={BADGE_CONTEXT.RESULT_PUBLICATION} />
                 </div>
-                <span className="font-size-xs text-iron-500">{tr(STATUS_NOTE[status])}</span>
+                <span className="font-size-xs text-iron-500">
+                  {tr(STATUS_NOTE[status === "pending_evaluation" && exam?.can_publish ? "pending_evaluation_publishable" : status])}
+                </span>
                 {publication?.published_at && (
                   <span className="d-inline-flex align-items-center gap-1 font-size-xs fw-medium text-iron-700 tabular-nums">
                     <CalendarClock size={13} className="flex-shrink-0" aria-hidden="true" />
