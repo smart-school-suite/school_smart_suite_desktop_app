@@ -6,7 +6,8 @@ const HorizontalDashedLine = ({
   dashArray = '10, 5',     
   rounded = true,          
   className = '',          
-  dashed = true            // NEW: toggle between dashed and solid
+  dashed = true,           // toggle between dashed and solid
+  themed = true            // follow the theme's line colour in dark mode (see .app-divider)
 }) => {
   // If dashed is false, use an empty dashArray for a solid line
   const finalDashArray = dashed ? dashArray : 'none';
@@ -19,6 +20,7 @@ const HorizontalDashedLine = ({
         style={{ display: 'block', overflow: 'visible' }}
       >
         <line 
+          className={themed ? 'app-divider' : undefined}
           x1="0" 
           y1={thickness / 2} 
           x2="100%" 

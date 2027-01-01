@@ -11,6 +11,7 @@ const VerticalDashedLine = ({
   minHeight = "auto", // Optional min-height
   maxHeight = "none", // Optional max-height
   width = "auto", // Optional width control
+  themed = true, // follow the theme's line colour in dark mode (see .app-divider)
 }) => {
   const finalDashArray = dashed ? dashArray : "none";
   
@@ -38,6 +39,7 @@ const VerticalDashedLine = ({
         }}
       >
         <line
+          className={themed ? "app-divider" : undefined}
           x1={thickness / 2}
           y1="0"
           x2={thickness / 2}
