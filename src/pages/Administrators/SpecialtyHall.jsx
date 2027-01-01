@@ -1,3 +1,4 @@
+import { DRAWER_SIZE } from "@/constants/ui";
 import {
   CircleMinus,
   CirclePlus,
@@ -93,6 +94,7 @@ function SpecialtyHall() {
                   title={tr("Create Specialty")}
                   placement="right"
                   drawerChildren={CreateSpecialty}
+                  size={DRAWER_SIZE.MD}
                 >
                   <Button className="text-capitalize">
                     <span><T>Create Specialty</T></span>
@@ -124,6 +126,7 @@ function SpecialtyHall() {
                   title={tr("Create Specialty")}
                   placement="right"
                   drawerChildren={CreateSpecialty}
+                  size={DRAWER_SIZE.MD}
                 >
                   <Button className="text-capitalize">
                     <span><T>Create Specialty</T></span>
