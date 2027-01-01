@@ -13,8 +13,10 @@ const MODES = [
 ];
 
 /**
- * Publishes a resit exam's results, now or at a set time. Only offered
- * once every candidate is evaluated; the API checks again.
+ * Publishes a resit exam's results, now or at a set time. Offered once every
+ * candidate is evaluated, or earlier when the school turned on "Publish Resit
+ * Results Before Every Candidate Is Evaluated" (the row's can_publish); the
+ * API checks again.
  */
 function PublishResitResult({ handleClose, rowData }) {
   const { mutate: publish, isPending } = usePublishResitResult(handleClose, rowData?.id);
@@ -27,7 +29,9 @@ function PublishResitResult({ handleClose, rowData }) {
   const scheduled = mode === "scheduled";
   const rescheduling = rowData?.publication_status === "scheduled";
   const pending = rowData?.not_evaluated_candidates ?? 0;
-  const ready = rowData?.is_ready_to_publish || rescheduling;
+  const ready = Boolean(rowData?.can_publish ?? rowData?.is_ready_to_publish) || rescheduling;
+  const total = rowData?.total_candidates ?? 0;
+  const early = ready && !rescheduling && pending > 0;
 
   const handleConfirm = () => {
     clearFormError();
@@ -42,9 +46,13 @@ function PublishResitResult({ handleClose, rowData }) {
       title={rescheduling ? tr("Reschedule Resit Results") : tr("Publish Resit Results")}
       icon={Megaphone}
       description={
-        ready
-          ? tr("Results of {{value}} for {{value2}} candidates will be released to students. Once released, they stay published.", { value: rowData?.exam_name ?? tr("this resit exam"), value2: rowData?.total_candidates ?? 0 })
-          : tr("{{pending}} {{value}} not been evaluated yet. Evaluate every candidate before publishing.", { pending, value: pending === 1 ? tr("candidate has") : tr("candidates have") })
+        early
+          ? tr("{{pending}} of {{total}} candidates are not evaluated yet. Those evaluated see their resit results when they're released; each of the others sees theirs, and is notified, once their resit scores are entered.", { pending, total })
+          : ready
+          ? tr("Results of {{value}} for {{value2}} candidates will be released to students. Once released, they stay published.", { value: rowData?.exam_name ?? tr("this resit exam"), value2: total })
+          : total === 0
+          ? tr("This resit exam has no candidates, so there are no results to publish.")
+          : tr("{{pending}} {{value}} not been evaluated yet. Evaluate every candidate before publishing, or turn on Publish Resit Results Before Every Candidate Is Evaluated in the resit settings.", { pending, value: pending === 1 ? tr("candidate has") : tr("candidates have") })
       }
       confirmLabel={scheduled ? tr("Schedule") : tr("Publish")}
       onConfirm={handleConfirm}
@@ -70,7 +78,7 @@ function PublishResitResult({ handleClose, rowData }) {
                     aria-checked={selected}
                     onClick={() => setMode(option.value)}
                     className={`w-100 h-100 text-start rounded-3 p-2 d-flex flex-row align-items-start gap-2 font-size-sm ${
-                      selected ? "border border-primary-500 bg-primary-50 text-primary-600" : "border bg-white text-iron-700"
+                      selected ? "border border-primary-300 bg-primary-50 text-primary-600" : "border bg-transparent text-iron-700 hover-bg-iron-50"
                     }`}
                   >
                     <OptionIcon size={16} className="flex-shrink-0" style={{ marginTop: "0.15rem" }} />

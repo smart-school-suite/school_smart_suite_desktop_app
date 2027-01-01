@@ -71,4 +71,11 @@ export const resitSettingMap = {
         ? null
         : tr("Set When Resits Are Written to By level to change this setting."),
   },
+  "resit.publish_before_full_evaluation": {
+    key: "resit.publish_before_full_evaluation",
+    order: 7,
+    editor: "switch",
+    valueType: "boolean",
+    component: Switch,
+  },
 };
