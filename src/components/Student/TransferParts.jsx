@@ -88,7 +88,21 @@ export function DestinationCard({ destination, selected, disabled, note, onSelec
   );
 }
 
-/** Table cell for a request's status. */
-export function TransferStatusRenderer({ value }) {
-  return value ? <TransferStatusBadge status={value} /> : null;
+/** Table cell for a request's status: the column holds the label (for filters), the row the status. */
+export function TransferStatusRenderer({ data }) {
+  return data?.status ? <TransferStatusBadge status={data.status} /> : null;
+}
+
+/** Table cell for whether the request was received or sent. */
+export function TransferDirectionRenderer({ data }) {
+  if (!data?.direction) return null;
+  const incoming = data.direction === "incoming";
+  return (
+    <Badge
+      status={data.direction}
+      label={incoming ? tr("Incoming") : tr("Outgoing")}
+      variant={incoming ? BADGE_VARIANT.PRIMARY : BADGE_VARIANT.NEUTRAL}
+      showIcon={false}
+    />
+  );
 }

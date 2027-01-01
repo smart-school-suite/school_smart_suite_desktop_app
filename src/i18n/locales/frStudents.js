@@ -159,7 +159,6 @@ const frStudents = {
   "Academic year {{name}}": "Année académique {{name}}",
   "Age": "Âge",
   "Approve transfer": "Approuver le transfert",
-  "Ask another school or branch to take one of your students in. They review the student's record and decide.": "Demandez à un autre établissement ou à une autre antenne d'accueillir l'un de vos élèves. Ils examinent son dossier et décident.",
   "Birthday today": "Anniversaire aujourd'hui",
   "Blocked while tuition is owed": "Bloqué tant que la scolarité est due",
   "Cancel request": "Annuler la demande",
@@ -193,8 +192,6 @@ const frStudents = {
   "No fees recorded.": "Aucun frais enregistré.",
   "No matching schools": "Aucun établissement correspondant",
   "No resits.": "Aucun rattrapage.",
-  "No transfer requests received": "Aucune demande de transfert reçue",
-  "No transfer requests sent": "Aucune demande de transfert envoyée",
   "Not recorded": "Non renseigné",
   "Cancelled on": "Annulée le",
   "Only students currently enrolled in your branch can be transferred.": "Seuls les élèves actuellement inscrits dans votre antenne peuvent être transférés.",
@@ -245,7 +242,6 @@ const frStudents = {
   "Transfer request": "Demande de transfert",
   "Transferred": "Transféré",
   "What happens next": "Ce qui se passe ensuite",
-  "When another school or branch asks to transfer a student to you, the request appears here for you to review.": "Lorsqu'un autre établissement ou une autre antenne demande à vous transférer un élève, la demande apparaît ici pour examen.",
   "Where are they transferring to?": "Vers où l'élève est-il transféré ?",
   "Where will they study?": "Où étudiera-t-il ?",
   "Which student is transferring?": "Quel élève est transféré ?",
@@ -263,6 +259,10 @@ const frStudents = {
   "{{paid}} of {{total}} paid": "{{paid}} sur {{total}} payés",
   "{{school}} asked you to take this student in.": "{{school}} vous demande d'accueillir cet élève.",
   "{{school}} can no longer see the student's record.": "{{school}} ne voit plus le dossier de l'élève.",
+  "No transfer requests yet": "Aucune demande de transfert pour l'instant",
+  "Requests you send to another school or branch, and requests they send you, appear here.": "Les demandes que vous envoyez à un autre établissement ou à une autre antenne, et celles qu'ils vous envoient, apparaissent ici.",
+  "Search student, matricule, school or reason": "Rechercher un élève, un matricule, un établissement ou un motif",
+  "Decision note": "Note de décision",
 };
 
 export default frStudents;
