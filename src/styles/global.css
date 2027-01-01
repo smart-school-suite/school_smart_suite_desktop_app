@@ -5842,6 +5842,16 @@ textarea::-webkit-scrollbar-thumb:hover {
 [data-bs-theme="dark"] .dialog-header.bg-iron-50 {
   background-color: var(--surface-card) !important;
 }
+/* Checkout drawers (activation codes, subscription): a grey canvas behind
+   white cards in light mode. Keep that depth in dark mode: the canvas sinks
+   to the page colour and the cards rise, instead of the canvas being the
+   lighter of the two. */
+[data-bs-theme="dark"] .drawer-content.bg-iron-100 {
+  background-color: var(--surface-page) !important;
+}
+[data-bs-theme="dark"] .drawer-content.bg-iron-100 .card {
+  background-color: var(--surface-raised);
+}
 [data-bs-theme="dark"] .app-popover {
   background: var(--surface-raised);
   border-color: var(--line);

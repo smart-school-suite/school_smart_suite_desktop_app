@@ -92,8 +92,8 @@ function OrangeMobileMoneyPayment({ handleClose, rowData }) {
   return (
     <>
       <div
-        className="border-bottom rounded-top-4 p-2 d-flex flex-column justify-content-center"
-        style={{ height: "6dvh", background: "#f9f9f9" }}
+        className="dialog-header bg-iron-50 border-bottom rounded-top-4 p-2 d-flex flex-column justify-content-center"
+        style={{ height: "6dvh" }}
       >
         <div className="d-flex flex-row align-items-center justify-content-between">
           <div>
