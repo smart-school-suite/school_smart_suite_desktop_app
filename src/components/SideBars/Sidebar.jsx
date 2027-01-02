@@ -316,9 +316,9 @@ function SideBarSmTab({ items, darkMode }) {
     onOpenChange: setIsOpen,
     placement: "right-start",
     transform: false,
-    // Up by half the difference between the header band (2.75rem) and the rail
+    // Up by half the difference between the header band (2.5rem) and the rail
     // button (2.25rem), plus the border, so the title sits level with the icon.
-    middleware: [offset({ mainAxis: 10, crossAxis: -5 }), flip(), shift({ padding: 8 })],
+    middleware: [offset({ mainAxis: 10, crossAxis: -3 }), flip(), shift({ padding: 8 })],
     whileElementsMounted: autoUpdate,
   });
 
@@ -364,7 +364,7 @@ function SideBarSmTab({ items, darkMode }) {
                 ref={refs.setFloating}
                 style={{ ...floatingStyles, zIndex: 9999 }}
                 {...getFloatingProps()}
-                className={`app-sidebar__popover d-flex flex-column rounded-4 overflow-hidden font-size-sm ${tone.surface} ${
+                className={`app-sidebar__popover d-flex flex-column overflow-hidden font-size-sm ${tone.surface} ${
                   darkMode ? "app-sidebar__popover--dark" : ""
                 }`}
                 initial={{ opacity: 0, x: -6 }}
@@ -389,7 +389,7 @@ function SideBarSmTab({ items, darkMode }) {
                         {index > 0 && <div className="app-sidebar__popover-divider border-top" aria-hidden="true" />}
                         <button
                           type="button"
-                          className={`app-sidebar__popover-item d-flex align-items-center gap-2 w-100 px-1 border-0 rounded-3 text-start text-nowrap cursor-pointer ${
+                          className={`app-sidebar__popover-item d-flex align-items-center gap-2 w-100 px-1 border-0 rounded-2 text-start text-nowrap cursor-pointer ${
                             itemActive ? tone.selected : tone.idle
                           }`}
                           onClick={() => {
