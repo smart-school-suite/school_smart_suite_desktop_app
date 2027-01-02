@@ -18,7 +18,7 @@ import {
   LogOut,
   Settings,
 } from "lucide-react";
-import { useCallback, useEffect, useState } from "react";
+import { Fragment, useCallback, useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { useSelector } from "react-redux";
 import { NavLink, useLocation, useNavigate } from "react-router-dom";
@@ -316,7 +316,9 @@ function SideBarSmTab({ items, darkMode }) {
     onOpenChange: setIsOpen,
     placement: "right-start",
     transform: false,
-    middleware: [offset(10), flip(), shift({ padding: 8 })],
+    // Up by half the difference between the header band (2.75rem) and the rail
+    // button (2.25rem), plus the border, so the title sits level with the icon.
+    middleware: [offset({ mainAxis: 10, crossAxis: -5 }), flip(), shift({ padding: 8 })],
     whileElementsMounted: autoUpdate,
   });
 
@@ -362,7 +364,7 @@ function SideBarSmTab({ items, darkMode }) {
                 ref={refs.setFloating}
                 style={{ ...floatingStyles, zIndex: 9999 }}
                 {...getFloatingProps()}
-                className={`app-sidebar__popover d-flex flex-column p-1-5 rounded-3 font-size-sm ${tone.surface} ${
+                className={`app-sidebar__popover d-flex flex-column rounded-4 overflow-hidden font-size-sm ${tone.surface} ${
                   darkMode ? "app-sidebar__popover--dark" : ""
                 }`}
                 initial={{ opacity: 0, x: -6 }}
@@ -370,37 +372,46 @@ function SideBarSmTab({ items, darkMode }) {
                 exit={{ opacity: 0, x: -6 }}
                 transition={{ duration: 0.14, ease: "easeOut" }}
               >
-                <span
-                  className={`d-block px-2 pt-1 pb-1-5 font-size-xs fw-semibold text-uppercase tracking-wider ${tone.muted}`}
-                >
-                  {t(items.title)}
-                </span>
-                {items.menuItems.map((item) => {
-                  const SubMenuIcon = item.icon;
-                  const itemActive = isRouteActive(item, pathname);
-                  return (
-                    <button
-                      type="button"
-                      key={item.path}
-                      className={`app-sidebar__popover-item d-flex align-items-center gap-2 w-100 px-2 border-0 rounded-2 text-start text-nowrap cursor-pointer ${
-                        itemActive ? tone.selected : tone.idle
-                      }`}
-                      onClick={() => {
-                        navigate(item.path);
-                        setIsOpen(false);
-                      }}
-                    >
-                      {SubMenuIcon && (
-                        <SubMenuIcon
-                          size={15}
-                          strokeWidth={1.6}
-                          className={`app-sidebar__icon ${itemActive ? "" : tone.icon}`}
-                        />
-                      )}
-                      <span>{t(item.title)}</span>
-                    </button>
-                  );
-                })}
+                <div className="app-sidebar__popover-head d-flex align-items-center gap-2 px-2 border-bottom">
+                  <span className="app-sidebar__popover-tile d-grid place-items-center rounded-2 text-primary-500">
+                    <MainIcon size={15} strokeWidth={1.8} />
+                  </span>
+                  <span className={`font-size-xs fw-semibold text-uppercase tracking-wider ${tone.muted}`}>
+                    {t(items.title)}
+                  </span>
+                </div>
+                <div className="d-flex flex-column p-1">
+                  {items.menuItems.map((item, index) => {
+                    const SubMenuIcon = item.icon;
+                    const itemActive = isRouteActive(item, pathname);
+                    return (
+                      <Fragment key={item.path}>
+                        {index > 0 && <div className="app-sidebar__popover-divider border-top" aria-hidden="true" />}
+                        <button
+                          type="button"
+                          className={`app-sidebar__popover-item d-flex align-items-center gap-2 w-100 px-1 border-0 rounded-3 text-start text-nowrap cursor-pointer ${
+                            itemActive ? tone.selected : tone.idle
+                          }`}
+                          onClick={() => {
+                            navigate(item.path);
+                            setIsOpen(false);
+                          }}
+                        >
+                          <span className="app-sidebar__popover-tile d-grid place-items-center rounded-2">
+                            {SubMenuIcon && (
+                              <SubMenuIcon
+                                size={15}
+                                strokeWidth={1.6}
+                                className={`app-sidebar__icon ${itemActive ? "" : tone.icon}`}
+                              />
+                            )}
+                          </span>
+                          <span>{t(item.title)}</span>
+                        </button>
+                      </Fragment>
+                    );
+                  })}
+                </div>
               </motion.div>
             )}
           </AnimatePresence>
