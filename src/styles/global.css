@@ -2585,7 +2585,7 @@ textarea::-webkit-scrollbar-thumb:hover {
 }
 
 .app-sidebar__popover-item {
-  height: 1.875rem;
+  height: 2.25rem;
 }
 
 .app-sidebar__icon {
@@ -2615,9 +2615,29 @@ textarea::-webkit-scrollbar-thumb:hover {
 }
 
 .app-sidebar__popover {
-  min-width: 11rem;
+  min-width: 14.5rem;
   border: 1px solid var(--iron-200);
-  box-shadow: 0 8px 24px rgba(16, 24, 40, 0.12);
+  box-shadow: 0 12px 32px -6px rgba(16, 24, 40, 0.16);
+}
+
+/* Header band. The popover is nudged up (Sidebar.jsx, crossAxis offset) so
+   this band's centre is level with the rail button that opened it. */
+.app-sidebar__popover-head {
+  height: 2.75rem;
+}
+
+/* A fixed slot for every icon, header and rows alike, so the labels start on
+   one line whatever each icon's shape. */
+.app-sidebar__popover-tile {
+  width: 1.75rem;
+  height: 1.75rem;
+  flex-shrink: 0;
+}
+
+/* Row dividers start under the label, not the icon, and never touch the
+   highlighted row's rounded corners. */
+.app-sidebar__popover-divider {
+  margin: 0.125rem 0.5rem 0.125rem 2.5rem;
 }
 
 .app-sidebar__popover--dark {
